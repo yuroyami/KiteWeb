@@ -1,11 +1,11 @@
-site_name: KiteWebView
-site_url: https://yuroyami.github.io/KiteWebView/
+site_name: KiteWeb
+site_url: https://yuroyami.github.io/KiteWeb/
 site_description: A web view for Kotlin Multiplatform with its own engine.
 site_author: yuroyami
 copyright: Apache-2.0
 
-repo_name: yuroyami/KiteWebView
-repo_url: https://github.com/yuroyami/KiteWebView
+repo_name: yuroyami/KiteWeb
+repo_url: https://github.com/yuroyami/KiteWeb
 edit_uri: edit/main/docs/
 
 docs_dir: docs
@@ -71,4 +71,4 @@ plugins:
 nav:
   - Home: index.md
   - Reference:
-      - API reference: https://yuroyami.github.io/KiteWebView/api/
+      - API reference: https://yuroyami.github.io/KiteWeb/api/

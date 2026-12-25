@@ -1,6 +1,6 @@
-# Contributing to KiteWebView
+# Contributing to KiteWeb
 
-KiteWebView is a web view for Kotlin Multiplatform with its own engine. This file holds the rules for a change and the commands to run before a commit.
+KiteWeb is a web view for Kotlin Multiplatform with its own engine. This file holds the rules for a change and the commands to run before a commit.
 
 ## The gate
 
@@ -44,4 +44,4 @@ The klib dump covers the native and web platforms. Compile each platform first, 
 
 ## Plans
 
-Plans, audits and task lists live in the [issues](https://github.com/yuroyami/KiteWebView/issues), not in files.
+Plans, audits and task lists live in the [issues](https://github.com/yuroyami/KiteWeb/issues), not in files.

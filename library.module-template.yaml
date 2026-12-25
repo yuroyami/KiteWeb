@@ -1,4 +1,4 @@
-# Settings that every published KiteWebView module shares. Each module.yaml applies this file
+# Settings that every published KiteWeb module shares. Each module.yaml applies this file
 # and adds its own platforms, dependencies, Android namespace and POM text.
 
 # `./kotlin publish mavenLocal -m <module>` puts a build into ~/.m2 for tests in other projects.
@@ -22,7 +22,7 @@ settings:
     group: io.github.yuroyami
     version: 0.1.0
     pom:
-      url: https://github.com/yuroyami/KiteWebView
+      url: https://github.com/yuroyami/KiteWeb
       licenses:
         - name: The Apache License, Version 2.0
           url: https://www.apache.org/licenses/LICENSE-2.0.txt
@@ -31,9 +31,9 @@ settings:
           name: yuroyami
           url: https://github.com/yuroyami
       scm:
-        url: https://github.com/yuroyami/KiteWebView
-        connection: scm:git:git://github.com/yuroyami/KiteWebView.git
-        developerConnection: scm:git:ssh://git@github.com/yuroyami/KiteWebView.git
+        url: https://github.com/yuroyami/KiteWeb
+        connection: scm:git:git://github.com/yuroyami/KiteWeb.git
+        developerConnection: scm:git:ssh://git@github.com/yuroyami/KiteWeb.git
     signArtifacts: true
     publishSources: true
     mavenCentral:

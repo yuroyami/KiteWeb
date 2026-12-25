@@ -1,4 +1,4 @@
-# KiteWebView
+# KiteWeb
 
 A web view for Kotlin Multiplatform with its own engine. It does not use the web view of the system.
 
@@ -10,12 +10,13 @@ direction and review of its author.</sub>
 
 ## State
 
-KiteWebView is in design. There is no code yet, and nothing is published to Maven Central.
+KiteWeb is in design. There is no code yet, and nothing is published to Maven Central. The composable that shows a page
+will be named `KiteWebView`.
 
 ## Why
 
 The web view libraries for Compose Multiplatform wrap a different browser engine on each platform: Android WebView,
-WKWebView on iOS and Chromium on desktop. KiteWebView is one engine, so a page gets the same layout on every platform.
+WKWebView on iOS and Chromium on desktop. KiteWeb is one engine, so a page gets the same layout on every platform.
 
 ## License
 
