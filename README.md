@@ -13,10 +13,21 @@ direction and review of its author.</sub>
 KiteWeb is in design. There is no code yet, and nothing is published to Maven Central. The composable that shows a page
 will be named `KiteWebView`.
 
+[Issue 1](https://github.com/yuroyami/KiteWeb/issues/1) holds the plan: what KiteWeb promises, how it works inside, and
+the order of work.
+
 ## Why
 
 The web view libraries for Compose Multiplatform wrap a different browser engine on each platform: Android WebView,
-WKWebView on iOS and Chromium on desktop. KiteWeb is one engine, so a page gets the same layout on every platform.
+WKWebView on iOS and Chromium on desktop. KiteWeb is one engine, so a page runs on the same code on every platform.
+
+## Planned
+
+- It opens any address. Not every site will work, and each release will list how 200 big sites do.
+- A page is a part of the Compose tree. It clips, scrolls with its parents and can take the height of its content.
+- A composable can stand inside a page of your app, at the place of an element.
+- Kotlin and the pages of your app exchange typed messages.
+- A page runs without a window, for tests, pictures and servers.
 
 ## License
 
