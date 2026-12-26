@@ -2,6 +2,7 @@ modules:
   - build-plugins/abi-check
   - build-plugins/dokka
   - kiteweb-base
+  - kiteweb-dom
 
 plugins:
   - //build-plugins/abi-check

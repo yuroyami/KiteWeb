@@ -1,0 +1,337 @@
+public final class io/github/yuroyami/kiteweb/base/Bidi {
+	public static final field AL I
+	public static final field AN I
+	public static final field B I
+	public static final field BN I
+	public static final field CS I
+	public static final field EN I
+	public static final field ES I
+	public static final field ET I
+	public static final field FSI I
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/base/Bidi;
+	public static final field L I
+	public static final field LRE I
+	public static final field LRI I
+	public static final field LRO I
+	public static final field NSM I
+	public static final field ON I
+	public static final field PDF I
+	public static final field PDI I
+	public static final field R I
+	public static final field RLE I
+	public static final field RLI I
+	public static final field RLO I
+	public static final field S I
+	public static final field WS I
+	public final fun baseLevel ([ILjava/lang/Integer;)I
+	public static synthetic fun baseLevel$default (Lio/github/yuroyami/kiteweb/base/Bidi;[ILjava/lang/Integer;ILjava/lang/Object;)I
+	public final fun classify (I)I
+	public final fun lineLevels ([I[II)[I
+	public final fun logicalEdges ([D[I[I)[D
+	public final fun logicalOrder (Ljava/lang/CharSequence;Ljava/lang/Integer;)Lkotlin/Pair;
+	public static synthetic fun logicalOrder$default (Lio/github/yuroyami/kiteweb/base/Bidi;Ljava/lang/CharSequence;Ljava/lang/Integer;ILjava/lang/Object;)Lkotlin/Pair;
+	public final fun reorderVisually ([I)[I
+	public final fun resolveLevels ([II)[I
+}
+
+public final class io/github/yuroyami/kiteweb/base/CssToken {
+	public static final field Companion Lio/github/yuroyami/kiteweb/base/CssToken$Companion;
+	public fun <init> (Lio/github/yuroyami/kiteweb/base/CssTokenType;Ljava/lang/String;DZZLjava/util/List;II)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/base/CssTokenType;Ljava/lang/String;DZZLjava/util/List;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getChildren ()Ljava/util/List;
+	public final fun getEnd ()I
+	public final fun getFlag ()Z
+	public final fun getNumber ()D
+	public final fun getSigned ()Z
+	public final fun getStart ()I
+	public final fun getText ()Ljava/lang/String;
+	public final fun getType ()Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public final fun isDelim (C)Z
+	public final fun isFunction (Ljava/lang/String;)Z
+	public final fun isIdent (Ljava/lang/String;)Z
+	public fun toString ()Ljava/lang/String;
+	public final fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/base/CssToken$Companion {
+	public final fun equalsAscii (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun formatNumber (D)Ljava/lang/String;
+	public final fun text (Ljava/util/List;)Ljava/lang/String;
+	public final fun writeAll (Ljava/lang/StringBuilder;Ljava/util/List;)V
+	public final fun writeIdent (Ljava/lang/StringBuilder;Ljava/lang/String;)V
+	public final fun writeString (Ljava/lang/StringBuilder;Ljava/lang/String;)V
+}
+
+public final class io/github/yuroyami/kiteweb/base/CssTokenType : java/lang/Enum {
+	public static final field AT_KEYWORD Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field BAD_STRING Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field BAD_URL Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field CDC Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field CDO Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field CLOSE Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field COLON Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field COMMA Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field CURLY Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field DELIM Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field DIMENSION Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field FUNCTION Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field HASH Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field IDENT Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field NUMBER Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field PERCENTAGE Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field ROUND Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field SEMICOLON Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field SPACE Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field SQUARE Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field STRING Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static final field URL Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/base/CssTokenType;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/base/CssTokenType;
+}
+
+public final class io/github/yuroyami/kiteweb/base/CssTokenizer {
+	public static final field Companion Lio/github/yuroyami/kiteweb/base/CssTokenizer$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public final fun readAll ()Ljava/util/List;
+}
+
+public final class io/github/yuroyami/kiteweb/base/CssTokenizer$Companion {
+	public final fun tokenize (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class io/github/yuroyami/kiteweb/base/EncodingSniffer {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/base/EncodingSniffer;
+	public final fun charsetFromContent (Ljava/lang/String;)Ljava/lang/String;
+	public final fun forMeta (Ljava/lang/String;)Ljava/lang/String;
+	public final fun fromByteOrderMark ([B)Ljava/lang/String;
+	public final fun guess ([BLjava/lang/String;)Lio/github/yuroyami/kiteweb/base/EncodingSniffer$Result;
+	public static synthetic fun guess$default (Lio/github/yuroyami/kiteweb/base/EncodingSniffer;[BLjava/lang/String;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/base/EncodingSniffer$Result;
+	public final fun prescan ([BI)Ljava/lang/String;
+	public static synthetic fun prescan$default (Lio/github/yuroyami/kiteweb/base/EncodingSniffer;[BIILjava/lang/Object;)Ljava/lang/String;
+	public final fun sniff ([BLjava/lang/String;Ljava/lang/String;)Lio/github/yuroyami/kiteweb/base/EncodingSniffer$Result;
+	public static synthetic fun sniff$default (Lio/github/yuroyami/kiteweb/base/EncodingSniffer;[BLjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/base/EncodingSniffer$Result;
+}
+
+public final class io/github/yuroyami/kiteweb/base/EncodingSniffer$Result {
+	public fun <init> (Ljava/lang/String;Lio/github/yuroyami/kiteweb/base/EncodingSniffer$Source;)V
+	public final fun getEncoding ()Ljava/lang/String;
+	public final fun getSource ()Lio/github/yuroyami/kiteweb/base/EncodingSniffer$Source;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/base/EncodingSniffer$Source : java/lang/Enum {
+	public static final field BYTE_ORDER_MARK Lio/github/yuroyami/kiteweb/base/EncodingSniffer$Source;
+	public static final field DEFAULT Lio/github/yuroyami/kiteweb/base/EncodingSniffer$Source;
+	public static final field GUESSED Lio/github/yuroyami/kiteweb/base/EncodingSniffer$Source;
+	public static final field HEADER Lio/github/yuroyami/kiteweb/base/EncodingSniffer$Source;
+	public static final field META Lio/github/yuroyami/kiteweb/base/EncodingSniffer$Source;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/base/EncodingSniffer$Source;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/base/EncodingSniffer$Source;
+}
+
+public final class io/github/yuroyami/kiteweb/base/Idna {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/base/Idna;
+	public final fun status (I)I
+	public final fun toAscii (Ljava/lang/String;ZZZZZZZ)Ljava/lang/String;
+	public static synthetic fun toAscii$default (Lio/github/yuroyami/kiteweb/base/Idna;Ljava/lang/String;ZZZZZZZILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/base/IntBuffer {
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun add (I)V
+	public final fun get (I)I
+	public final fun getSize ()I
+	public final fun set (II)V
+	public final fun toArray ()[I
+}
+
+public abstract interface annotation class io/github/yuroyami/kiteweb/base/InternalKiteWebApi : java/lang/annotation/Annotation {
+}
+
+public final class io/github/yuroyami/kiteweb/base/KiteMemoryLimitException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class io/github/yuroyami/kiteweb/base/KiteOrigin {
+	public static final field Companion Lio/github/yuroyami/kiteweb/base/KiteOrigin$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHost ()Ljava/lang/String;
+	public final fun getPort ()Ljava/lang/Integer;
+	public final fun getScheme ()Ljava/lang/String;
+	public final fun getSite ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isOpaque ()Z
+	public final fun isSameSite (Lio/github/yuroyami/kiteweb/base/KiteOrigin;)Z
+	public final fun isTrustworthy ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/base/KiteOrigin$Companion {
+	public final fun of (Lio/github/yuroyami/kiteweb/base/KiteUrl;)Lio/github/yuroyami/kiteweb/base/KiteOrigin;
+	public final fun opaque ()Lio/github/yuroyami/kiteweb/base/KiteOrigin;
+	public final fun parse (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/base/KiteOrigin;
+}
+
+public final class io/github/yuroyami/kiteweb/base/KiteUrl {
+	public static final field Companion Lio/github/yuroyami/kiteweb/base/KiteUrl$Companion;
+	public final fun getCannotHaveUsernamePasswordPort ()Z
+	public final fun getFragment ()Ljava/lang/String;
+	public final fun getHasOpaquePath ()Z
+	public final fun getHash ()Ljava/lang/String;
+	public final fun getHost ()Ljava/lang/String;
+	public final fun getHostWithPort ()Ljava/lang/String;
+	public final fun getHostname ()Ljava/lang/String;
+	public final fun getOpaquePath ()Ljava/lang/String;
+	public final fun getPassword ()Ljava/lang/String;
+	public final fun getPath ()Ljava/util/List;
+	public final fun getPathname ()Ljava/lang/String;
+	public final fun getPort ()Ljava/lang/Integer;
+	public final fun getPortString ()Ljava/lang/String;
+	public final fun getProtocol ()Ljava/lang/String;
+	public final fun getQuery ()Ljava/lang/String;
+	public final fun getScheme ()Ljava/lang/String;
+	public final fun getSearch ()Ljava/lang/String;
+	public final fun getUsername ()Ljava/lang/String;
+	public final fun href (Z)Ljava/lang/String;
+	public static synthetic fun href$default (Lio/github/yuroyami/kiteweb/base/KiteUrl;ZILjava/lang/Object;)Ljava/lang/String;
+	public final fun isSpecial ()Z
+	public final fun origin (Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun origin$default (Lio/github/yuroyami/kiteweb/base/KiteUrl;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun set (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun setFragment (Ljava/lang/String;)V
+	public final fun setHost (Ljava/lang/String;)V
+	public final fun setLocationHash (Ljava/lang/String;)V
+	public final fun setOpaquePath (Ljava/lang/String;)V
+	public final fun setPassword (Ljava/lang/String;)V
+	public final fun setPort (Ljava/lang/Integer;)V
+	public final fun setQuery (Ljava/lang/String;)V
+	public final fun setScheme (Ljava/lang/String;)V
+	public final fun setUsername (Ljava/lang/String;)V
+}
+
+public final class io/github/yuroyami/kiteweb/base/KiteUrl$Companion {
+	public final fun domainToAscii (Ljava/lang/String;)Ljava/lang/String;
+	public final fun inC0ControlSet (I)Z
+	public final fun inComponentSet (I)Z
+	public final fun inFormSet (I)Z
+	public final fun inFragmentSet (I)Z
+	public final fun inPathSet (I)Z
+	public final fun inQuerySet (I)Z
+	public final fun inSpecialQuerySet (I)Z
+	public final fun inUserinfoSet (I)Z
+	public final fun parse (Ljava/lang/String;Lio/github/yuroyami/kiteweb/base/KiteUrl;)Lio/github/yuroyami/kiteweb/base/KiteUrl;
+	public final fun parse (Ljava/lang/String;Ljava/lang/String;)Lio/github/yuroyami/kiteweb/base/KiteUrl;
+	public static synthetic fun parse$default (Lio/github/yuroyami/kiteweb/base/KiteUrl$Companion;Ljava/lang/String;Lio/github/yuroyami/kiteweb/base/KiteUrl;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/base/KiteUrl;
+	public final fun parseForm (Ljava/lang/String;)Ljava/util/List;
+	public final fun parseHost (Ljava/lang/String;Z)Ljava/lang/String;
+	public final fun percentDecode (Ljava/lang/String;)[B
+	public final fun percentEncode (ILkotlin/jvm/functions/Function1;)Ljava/lang/String;
+	public final fun percentEncode (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Z)Ljava/lang/String;
+	public static synthetic fun percentEncode$default (Lio/github/yuroyami/kiteweb/base/KiteUrl$Companion;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ZILjava/lang/Object;)Ljava/lang/String;
+	public final fun serializeForm (Ljava/util/List;)Ljava/lang/String;
+	public final fun utf8Decode ([B)Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/base/MemoryAccount {
+	public fun <init> (JLio/github/yuroyami/kiteweb/base/MemoryAccount;)V
+	public synthetic fun <init> (JLio/github/yuroyami/kiteweb/base/MemoryAccount;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun charge (J)V
+	public final fun close ()V
+	public final fun getLimit ()J
+	public final fun getUsed ()J
+}
+
+public final class io/github/yuroyami/kiteweb/base/MimeType {
+	public static final field Companion Lio/github/yuroyami/kiteweb/base/MimeType$Companion;
+	public final fun getEssence ()Ljava/lang/String;
+	public final fun getParameters ()Ljava/util/Map;
+	public final fun getSubtype ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public final fun serialize ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/base/MimeType$Companion {
+	public final fun parse (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/base/MimeType;
+}
+
+public final class io/github/yuroyami/kiteweb/base/Nfc {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/base/Nfc;
+	public final fun combiningClass (I)I
+	public final fun decompose ([I)[I
+	public final fun isNormalized ([I)Z
+	public final fun normalize (Ljava/lang/String;)Ljava/lang/String;
+	public final fun normalize ([I)[I
+}
+
+public final class io/github/yuroyami/kiteweb/base/NfcKt {
+	public static final fun appendCodePoint (Ljava/lang/StringBuilder;I)V
+	public static final fun codePoints (Ljava/lang/String;)[I
+	public static final fun fromCodePoints ([III)Ljava/lang/String;
+	public static synthetic fun fromCodePoints$default ([IIIILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/base/PublicSuffixes {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/base/PublicSuffixes;
+	public final fun registrableDomain (Ljava/lang/String;)Ljava/lang/String;
+	public final fun suffixOf (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/base/TreeLoop {
+	public static final field Companion Lio/github/yuroyami/kiteweb/base/TreeLoop$Companion;
+	public final fun checkpoint (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun nest (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/yuroyami/kiteweb/base/TreeLoop$Companion {
+	public final fun run (Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;
+	public final fun task (Lkotlin/jvm/functions/Function2;)Lio/github/yuroyami/kiteweb/base/TreeLoop$Task;
+}
+
+public final class io/github/yuroyami/kiteweb/base/TreeLoop$Task {
+	public final fun advance (Lkotlin/jvm/functions/Function0;)Z
+	public static synthetic fun advance$default (Lio/github/yuroyami/kiteweb/base/TreeLoop$Task;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Z
+	public final fun finish ()Ljava/lang/Object;
+	public final fun isDone ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/base/Vlq {
+	public static final field Companion Lio/github/yuroyami/kiteweb/base/Vlq$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getDone ()Z
+	public final fun next ()I
+}
+
+public final class io/github/yuroyami/kiteweb/base/Vlq$Companion {
+	public final fun unzigzag (I)I
+}
+
+public final class io/github/yuroyami/kiteweb/base/WebDecoder {
+	public fun <init> (Ljava/lang/String;ZZLjava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;ZZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun decode ([BIIZ)Ljava/lang/String;
+	public static synthetic fun decode$default (Lio/github/yuroyami/kiteweb/base/WebDecoder;[BIIZILjava/lang/Object;)Ljava/lang/String;
+	public final fun getEncoding ()Ljava/lang/String;
+	public final fun getState ()Ljava/util/List;
+}
+
+public final class io/github/yuroyami/kiteweb/base/WebEncoding {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/base/WebEncoding;
+	public final fun atob (Ljava/lang/String;)Ljava/lang/String;
+	public final fun btoa (Ljava/lang/String;)Ljava/lang/String;
+	public final fun decode ([BLjava/lang/String;)Ljava/lang/String;
+	public final fun forLabel (Ljava/lang/String;)Ljava/lang/String;
+	public final fun gbRangesCodePoint (I)I
+	public final fun getBig5 ()[I
+	public final fun getEucKr ()[I
+	public final fun getGb18030 ()[I
+	public final fun getJis0208 ()[I
+	public final fun getJis0212 ()[I
+	public final fun singleByteIndex (Ljava/lang/String;)[I
+	public final fun utf8Encode (Ljava/lang/String;)[B
+	public final fun utf8EncodeInto (Ljava/lang/String;I)Lkotlin/Pair;
+}
+

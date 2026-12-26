@@ -10,8 +10,19 @@ direction and review of its author.</sub>
 
 ## State
 
-KiteWeb is in design. There is no code yet, and nothing is published to Maven Central. The composable that shows a page
-will be named `KiteWebView`.
+KiteWeb is being built, and nothing is published to Maven Central. It cannot show a page yet. The composable that shows
+a page will be named `KiteWebView`.
+
+| Module | What works |
+|---|---|
+| `kiteweb-base` | URLs, encodings, MIME types, host names, origins, public suffixes |
+| `kiteweb-dom` | the page tree, the HTML and XML parsers, selectors, ranges |
+
+The tree works alone, without a view and without scripts:
+
+```kotlin
+KiteDocument.parse(html).querySelector("h1")?.textContent
+```
 
 [Issue 1](https://github.com/yuroyami/KiteWeb/issues/1) holds the plan: what KiteWeb promises, how it works inside, and
 the order of work.

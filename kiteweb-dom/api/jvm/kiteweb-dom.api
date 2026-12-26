@@ -1,0 +1,520 @@
+public final class io/github/yuroyami/kiteweb/dom/Combinator : java/lang/Enum {
+	public static final field CHILD Lio/github/yuroyami/kiteweb/dom/Combinator;
+	public static final field DESCENDANT Lio/github/yuroyami/kiteweb/dom/Combinator;
+	public static final field LATER_SIBLING Lio/github/yuroyami/kiteweb/dom/Combinator;
+	public static final field NEXT_SIBLING Lio/github/yuroyami/kiteweb/dom/Combinator;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/Combinator;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/dom/Combinator;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/ComplexSelector {
+	public fun <init> (Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/dom/Combinator;Ljava/lang/String;Lio/github/yuroyami/kiteweb/dom/CompoundSelector;Ljava/lang/String;Ljava/util/List;)V
+	public final fun getCombinators ()Ljava/util/List;
+	public final fun getCompounds ()Ljava/util/List;
+	public final fun getLeading ()Lio/github/yuroyami/kiteweb/dom/Combinator;
+	public final fun getPseudoArgument ()Lio/github/yuroyami/kiteweb/dom/CompoundSelector;
+	public final fun getPseudoArgumentText ()Ljava/lang/String;
+	public final fun getPseudoElement ()Ljava/lang/String;
+	public final fun getPseudoStates ()Ljava/util/List;
+	public final fun getSpecificity ()I
+	public final fun matches (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/MatchContext;)Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/CompoundSelector {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getParts ()Ljava/util/List;
+	public final fun matches (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/MatchContext;)Z
+}
+
+public abstract interface class io/github/yuroyami/kiteweb/dom/ElementStates {
+	public abstract fun matches (Lio/github/yuroyami/kiteweb/dom/KiteElement;Ljava/lang/String;)Ljava/lang/Boolean;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/HtmlParser {
+	public fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteDocument;Lio/github/yuroyami/kiteweb/dom/KiteElement;Z)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteDocument;Lio/github/yuroyami/kiteweb/dom/KiteElement;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun abort ()V
+	public final fun documentWrite (Ljava/lang/CharSequence;)V
+	public final fun end ()V
+	public final fun getAllowShadowRoots ()Z
+	public final fun getDocument ()Lio/github/yuroyami/kiteweb/dom/KiteDocument;
+	public final fun getOnEncoding ()Lkotlin/jvm/functions/Function1;
+	public final fun getOnScript ()Lkotlin/jvm/functions/Function1;
+	public final fun getParserForms ()Ljava/util/HashMap;
+	public final fun getPendingScript ()Z
+	public final fun isFinished ()Z
+	public final fun isPaused ()Z
+	public final fun isSrcdoc ()Z
+	public final fun lookahead (I)Ljava/lang/String;
+	public static synthetic fun lookahead$default (Lio/github/yuroyami/kiteweb/dom/HtmlParser;IILjava/lang/Object;)Ljava/lang/String;
+	public final fun resume ()V
+	public final fun setAllowShadowRoots (Z)V
+	public final fun setOnEncoding (Lkotlin/jvm/functions/Function1;)V
+	public final fun setOnScript (Lkotlin/jvm/functions/Function1;)V
+	public final fun setPendingScript (Z)V
+	public final fun setSrcdoc (Z)V
+	public final fun write (Ljava/lang/CharSequence;)V
+}
+
+public final class io/github/yuroyami/kiteweb/dom/HtmlSerializer {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/dom/HtmlSerializer;
+	public final fun inner (Lio/github/yuroyami/kiteweb/dom/KiteNode;)Ljava/lang/String;
+	public final fun outer (Lio/github/yuroyami/kiteweb/dom/KiteNode;)Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/KiteAttribute {
+	public final fun getLocalName ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNamespace ()Ljava/lang/String;
+	public final fun getPrefix ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/KiteCData : io/github/yuroyami/kiteweb/dom/KiteText {
+	public fun getNodeName ()Ljava/lang/String;
+	public fun getNodeType ()I
+}
+
+public abstract class io/github/yuroyami/kiteweb/dom/KiteCharacterData : io/github/yuroyami/kiteweb/dom/KiteNode {
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteDocument;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getData ()Ljava/lang/String;
+	public fun getTextContent ()Ljava/lang/String;
+	public final fun replaceData (IILjava/lang/String;)V
+	public final fun setData (Ljava/lang/String;)V
+	public fun setTextContent (Ljava/lang/String;)V
+}
+
+public final class io/github/yuroyami/kiteweb/dom/KiteComment : io/github/yuroyami/kiteweb/dom/KiteCharacterData {
+	public fun getNodeName ()Ljava/lang/String;
+	public fun getNodeType ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/KiteDoctype : io/github/yuroyami/kiteweb/dom/KiteNode {
+	public final fun getName ()Ljava/lang/String;
+	public fun getNodeName ()Ljava/lang/String;
+	public fun getNodeType ()I
+	public final fun getPublicId ()Ljava/lang/String;
+	public final fun getSystemId ()Ljava/lang/String;
+	public fun getTextContent ()Ljava/lang/String;
+	public fun setTextContent (Ljava/lang/String;)V
+}
+
+public final class io/github/yuroyami/kiteweb/dom/KiteDocument : io/github/yuroyami/kiteweb/dom/KiteNode {
+	public static final field Companion Lio/github/yuroyami/kiteweb/dom/KiteDocument$Companion;
+	public final fun adopt (Lio/github/yuroyami/kiteweb/dom/KiteNode;)Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun createCData (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteCData;
+	public final fun createComment (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteComment;
+	public final fun createDoctype (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteDoctype;
+	public static synthetic fun createDoctype$default (Lio/github/yuroyami/kiteweb/dom/KiteDocument;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/dom/KiteDoctype;
+	public final fun createElement (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun createElementNS (Ljava/lang/String;Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun createFragment ()Lio/github/yuroyami/kiteweb/dom/KiteFragment;
+	public final fun createProcessingInstruction (Ljava/lang/String;Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteProcessingInstruction;
+	public final fun createText (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteText;
+	public final fun getAccount ()Lio/github/yuroyami/kiteweb/base/MemoryAccount;
+	public final fun getBody ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun getDoctype ()Lio/github/yuroyami/kiteweb/dom/KiteDoctype;
+	public final fun getDocumentElement ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun getElementById (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun getEncoding ()Ljava/lang/String;
+	public final fun getHead ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun getListeners ()Ljava/util/List;
+	public fun getNodeName ()Ljava/lang/String;
+	public fun getNodeType ()I
+	public final fun getQuirksMode ()Lio/github/yuroyami/kiteweb/dom/QuirksMode;
+	public final fun getStates ()Lio/github/yuroyami/kiteweb/dom/ElementStates;
+	public fun getTextContent ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun getVersion ()I
+	public final fun isHtml ()Z
+	public final fun setAccount (Lio/github/yuroyami/kiteweb/base/MemoryAccount;)V
+	public final fun setEncoding (Ljava/lang/String;)V
+	public final fun setListeners (Ljava/util/List;)V
+	public final fun setStates (Lio/github/yuroyami/kiteweb/dom/ElementStates;)V
+	public fun setTextContent (Ljava/lang/String;)V
+	public final fun setUrl (Ljava/lang/String;)V
+	public final fun toHtml ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/KiteDocument$Companion {
+	public final fun empty (Z)Lio/github/yuroyami/kiteweb/dom/KiteDocument;
+	public static synthetic fun empty$default (Lio/github/yuroyami/kiteweb/dom/KiteDocument$Companion;ZILjava/lang/Object;)Lio/github/yuroyami/kiteweb/dom/KiteDocument;
+	public final fun parse (Ljava/lang/String;Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteDocument;
+	public final fun parse ([BLjava/lang/String;Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteDocument;
+	public static synthetic fun parse$default (Lio/github/yuroyami/kiteweb/dom/KiteDocument$Companion;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/dom/KiteDocument;
+	public static synthetic fun parse$default (Lio/github/yuroyami/kiteweb/dom/KiteDocument$Companion;[BLjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/dom/KiteDocument;
+	public final fun parseFragment (Ljava/lang/String;Lio/github/yuroyami/kiteweb/dom/KiteElement;ZZ)Lio/github/yuroyami/kiteweb/dom/KiteFragment;
+	public static synthetic fun parseFragment$default (Lio/github/yuroyami/kiteweb/dom/KiteDocument$Companion;Ljava/lang/String;Lio/github/yuroyami/kiteweb/dom/KiteElement;ZZILjava/lang/Object;)Lio/github/yuroyami/kiteweb/dom/KiteFragment;
+	public final fun parseXml (Ljava/lang/String;Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteDocument;
+	public static synthetic fun parseXml$default (Lio/github/yuroyami/kiteweb/dom/KiteDocument$Companion;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/dom/KiteDocument;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/KiteDomException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getName ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/KiteElement : io/github/yuroyami/kiteweb/dom/KiteNode {
+	public final fun attachShadow (ZZZZZ)Lio/github/yuroyami/kiteweb/dom/KiteShadowRoot;
+	public static synthetic fun attachShadow$default (Lio/github/yuroyami/kiteweb/dom/KiteElement;ZZZZZILjava/lang/Object;)Lio/github/yuroyami/kiteweb/dom/KiteShadowRoot;
+	public final fun attribute (Ljava/lang/String;)Ljava/lang/String;
+	public final fun closest (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun getAttribute (Ljava/lang/String;)Ljava/lang/String;
+	public final fun getAttributeNS (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun getAttributes ()Ljava/util/List;
+	public final fun getClasses ()Ljava/util/List;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getInnerHtml ()Ljava/lang/String;
+	public final fun getLocalName ()Ljava/lang/String;
+	public final fun getNamespace ()Ljava/lang/String;
+	public fun getNodeName ()Ljava/lang/String;
+	public fun getNodeType ()I
+	public final fun getOuterHtml ()Ljava/lang/String;
+	public final fun getPrefix ()Ljava/lang/String;
+	public final fun getQualifiedName ()Ljava/lang/String;
+	public final fun getShadowRoot ()Lio/github/yuroyami/kiteweb/dom/KiteShadowRoot;
+	public final fun getState ()Ljava/lang/Object;
+	public final fun getTemplateContents ()Lio/github/yuroyami/kiteweb/dom/KiteFragment;
+	public final fun hasAttribute (Ljava/lang/String;)Z
+	public final fun isAlreadyStarted ()Z
+	public final fun isHtml ()Z
+	public final fun isHtml (Ljava/lang/String;)Z
+	public final fun isParserInserted ()Z
+	public final fun isSvg ()Z
+	public final fun matches (Ljava/lang/String;)Z
+	public final fun removeAttribute (Ljava/lang/String;)Z
+	public final fun removeAttributeNS (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun setAlreadyStarted (Z)V
+	public final fun setAttribute (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun setAttributeNS (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun setInnerHtml (Ljava/lang/String;)V
+	public final fun setParserInserted (Z)V
+	public final fun setState (Ljava/lang/Object;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public class io/github/yuroyami/kiteweb/dom/KiteFragment : io/github/yuroyami/kiteweb/dom/KiteNode {
+	public fun getNodeName ()Ljava/lang/String;
+	public fun getNodeType ()I
+	public final fun getTemplateHost ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
+}
+
+public abstract class io/github/yuroyami/kiteweb/dom/KiteNode {
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteDocument;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun appendChild (Lio/github/yuroyami/kiteweb/dom/KiteNode;)Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun cloneNode (ZLio/github/yuroyami/kiteweb/dom/KiteDocument;)Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public static synthetic fun cloneNode$default (Lio/github/yuroyami/kiteweb/dom/KiteNode;ZLio/github/yuroyami/kiteweb/dom/KiteDocument;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun compareDocumentPosition (Lio/github/yuroyami/kiteweb/dom/KiteNode;)I
+	public final fun contains (Lio/github/yuroyami/kiteweb/dom/KiteNode;)Z
+	public final fun getChildElements ()Lkotlin/sequences/Sequence;
+	public final fun getChildren ()Lkotlin/sequences/Sequence;
+	public final fun getComposedRoot ()Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun getDescendants ()Lkotlin/sequences/Sequence;
+	public final fun getFirstChild ()Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun getIndex ()I
+	public final fun getLastChild ()Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun getNextSibling ()Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public abstract fun getNodeName ()Ljava/lang/String;
+	public abstract fun getNodeType ()I
+	public final fun getOwnerDocument ()Lio/github/yuroyami/kiteweb/dom/KiteDocument;
+	public final fun getParent ()Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun getParentElement ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun getPreviousSibling ()Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun getRenderData ()Ljava/lang/Object;
+	public final fun getRoot ()Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun getScriptHandle ()I
+	public fun getTextContent ()Ljava/lang/String;
+	public final fun insertBefore (Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;)Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun isConnected ()Z
+	public final fun next (Lio/github/yuroyami/kiteweb/dom/KiteNode;)Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public static synthetic fun next$default (Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun nextSkippingChildren (Lio/github/yuroyami/kiteweb/dom/KiteNode;)Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public static synthetic fun nextSkippingChildren$default (Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun normalize ()V
+	public final fun previous (Lio/github/yuroyami/kiteweb/dom/KiteNode;)Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public static synthetic fun previous$default (Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun querySelector (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun querySelectorAll (Ljava/lang/String;)Ljava/util/List;
+	public final fun remove ()V
+	public final fun removeChild (Lio/github/yuroyami/kiteweb/dom/KiteNode;)Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun replaceAll (Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
+	public final fun replaceChild (Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;)Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun setRenderData (Ljava/lang/Object;)V
+	public final fun setScriptHandle (I)V
+	public fun setTextContent (Ljava/lang/String;)V
+}
+
+public final class io/github/yuroyami/kiteweb/dom/KiteProcessingInstruction : io/github/yuroyami/kiteweb/dom/KiteCharacterData {
+	public fun getNodeName ()Ljava/lang/String;
+	public fun getNodeType ()I
+	public final fun getTarget ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/KiteRange {
+	public final fun collapse (Z)V
+	public final fun deleteContents ()V
+	public final fun detach ()V
+	public final fun extractContents (Z)Lio/github/yuroyami/kiteweb/dom/KiteFragment;
+	public static synthetic fun extractContents$default (Lio/github/yuroyami/kiteweb/dom/KiteRange;ZILjava/lang/Object;)Lio/github/yuroyami/kiteweb/dom/KiteFragment;
+	public final fun getCommonAncestor ()Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun getEnd ()Lio/github/yuroyami/kiteweb/dom/TreePoint;
+	public final fun getStart ()Lio/github/yuroyami/kiteweb/dom/TreePoint;
+	public final fun getText ()Ljava/lang/String;
+	public final fun insertNode (Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
+	public final fun isCollapsed ()Z
+	public final fun selectNode (Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
+	public final fun selectNodeContents (Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
+	public final fun setEnd (Lio/github/yuroyami/kiteweb/dom/KiteNode;I)V
+	public final fun setStart (Lio/github/yuroyami/kiteweb/dom/KiteNode;I)V
+}
+
+public final class io/github/yuroyami/kiteweb/dom/KiteShadowRoot : io/github/yuroyami/kiteweb/dom/KiteFragment {
+	public final fun getDelegatesFocus ()Z
+	public final fun getHost ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun isClonable ()Z
+	public final fun isDeclarative ()Z
+	public final fun isManualSlotAssignment ()Z
+	public final fun isOpen ()Z
+	public final fun isSerializable ()Z
+}
+
+public class io/github/yuroyami/kiteweb/dom/KiteText : io/github/yuroyami/kiteweb/dom/KiteCharacterData {
+	public fun getNodeName ()Ljava/lang/String;
+	public fun getNodeType ()I
+	public final fun splitText (I)Lio/github/yuroyami/kiteweb/dom/KiteText;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/KiteXmlException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;II)V
+	public final fun getColumn ()I
+	public final fun getLine ()I
+	public final fun getProblem ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/MatchContext {
+	public fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteNode;ZLio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/ElementStates;)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteNode;ZLio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/ElementStates;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getHost ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun getQuirks ()Z
+	public final fun getScope ()Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun getStates ()Lio/github/yuroyami/kiteweb/dom/ElementStates;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/NamesKt {
+	public static final fun equalsIgnoreAsciiCase (Ljava/lang/String;Ljava/lang/String;)Z
+	public static final fun isCustomElementName (Ljava/lang/String;)Z
+	public static final fun lowercaseAscii (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun splitWords (Ljava/lang/String;)Ljava/util/List;
+	public static final fun uppercaseAscii (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/Namespaces {
+	public static final field HTML Ljava/lang/String;
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/dom/Namespaces;
+	public static final field MATHML Ljava/lang/String;
+	public static final field SVG Ljava/lang/String;
+	public static final field XLINK Ljava/lang/String;
+	public static final field XML Ljava/lang/String;
+	public static final field XMLNS Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/Preload {
+	public fun <init> (Lio/github/yuroyami/kiteweb/dom/Preload$Kind;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+	public final fun getAddress ()Ljava/lang/String;
+	public final fun getAttributes ()Ljava/util/Map;
+	public final fun getBase ()Ljava/lang/String;
+	public final fun getKind ()Lio/github/yuroyami/kiteweb/dom/Preload$Kind;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/Preload$Kind : java/lang/Enum {
+	public static final field FONT Lio/github/yuroyami/kiteweb/dom/Preload$Kind;
+	public static final field IMAGE Lio/github/yuroyami/kiteweb/dom/Preload$Kind;
+	public static final field MODULE Lio/github/yuroyami/kiteweb/dom/Preload$Kind;
+	public static final field OTHER Lio/github/yuroyami/kiteweb/dom/Preload$Kind;
+	public static final field PRECONNECT Lio/github/yuroyami/kiteweb/dom/Preload$Kind;
+	public static final field SCRIPT Lio/github/yuroyami/kiteweb/dom/Preload$Kind;
+	public static final field STYLE Lio/github/yuroyami/kiteweb/dom/Preload$Kind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/Preload$Kind;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/dom/Preload$Kind;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/PreloadScanner {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+	public final fun write (Ljava/lang/CharSequence;)V
+}
+
+public final class io/github/yuroyami/kiteweb/dom/QuirksMode : java/lang/Enum {
+	public static final field LIMITED Lio/github/yuroyami/kiteweb/dom/QuirksMode;
+	public static final field NONE Lio/github/yuroyami/kiteweb/dom/QuirksMode;
+	public static final field QUIRKS Lio/github/yuroyami/kiteweb/dom/QuirksMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/QuirksMode;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/dom/QuirksMode;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/RangeSet : io/github/yuroyami/kiteweb/dom/TreeListener {
+	public fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteDocument;)V
+	public fun adopted (Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteDocument;)V
+	public fun attributeChanged (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/KiteAttribute;Ljava/lang/String;Ljava/lang/String;)V
+	public fun childrenChanged (Lio/github/yuroyami/kiteweb/dom/KiteNode;Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
+	public final fun create ()Lio/github/yuroyami/kiteweb/dom/KiteRange;
+	public fun elementCloned (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public fun parserFinished (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public fun removing (Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
+	public fun shadowAttached (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public fun textChanged (Lio/github/yuroyami/kiteweb/dom/KiteCharacterData;Ljava/lang/String;III)V
+	public fun textSplit (Lio/github/yuroyami/kiteweb/dom/KiteText;Lio/github/yuroyami/kiteweb/dom/KiteText;I)V
+	public fun textsJoining (Lio/github/yuroyami/kiteweb/dom/KiteText;Lio/github/yuroyami/kiteweb/dom/KiteText;I)V
+}
+
+public final class io/github/yuroyami/kiteweb/dom/SelectorList {
+	public static final field Companion Lio/github/yuroyami/kiteweb/dom/SelectorList$Companion;
+	public fun <init> (Ljava/util/List;)V
+	public final fun getSelectors ()Ljava/util/List;
+	public final fun getSpecificity ()I
+	public final fun matches (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/KiteNode;)Z
+	public final fun matches (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/MatchContext;)Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/SelectorList$Companion {
+	public final fun parse (Ljava/lang/String;Lio/github/yuroyami/kiteweb/dom/KiteDocument;)Lio/github/yuroyami/kiteweb/dom/SelectorList;
+	public static synthetic fun parse$default (Lio/github/yuroyami/kiteweb/dom/SelectorList$Companion;Ljava/lang/String;Lio/github/yuroyami/kiteweb/dom/KiteDocument;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/dom/SelectorList;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/SelectorParser {
+	public fun <init> (Ljava/util/List;Lio/github/yuroyami/kiteweb/dom/SelectorList;Ljava/util/Map;ZZZ)V
+	public synthetic fun <init> (Ljava/util/List;Lio/github/yuroyami/kiteweb/dom/SelectorList;Ljava/util/Map;ZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun parseForgiving ()Lio/github/yuroyami/kiteweb/dom/SelectorList;
+	public final fun parseList ()Lio/github/yuroyami/kiteweb/dom/SelectorList;
+}
+
+public abstract class io/github/yuroyami/kiteweb/dom/SimpleSelector {
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/SimpleSelector$AnyOf : io/github/yuroyami/kiteweb/dom/SimpleSelector {
+	public fun <init> (Lio/github/yuroyami/kiteweb/dom/SelectorList;ZLjava/lang/String;)V
+	public final fun getList ()Lio/github/yuroyami/kiteweb/dom/SelectorList;
+	public final fun getText ()Ljava/lang/String;
+	public final fun isWhere ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/dom/SimpleSelector$Attribute : io/github/yuroyami/kiteweb/dom/SimpleSelector {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZCLjava/lang/String;Ljava/lang/Boolean;)V
+	public final fun getAnyNamespace ()Z
+	public final fun getIgnoreCase ()Ljava/lang/Boolean;
+	public final fun getLower ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNamespace ()Ljava/lang/String;
+	public final fun getOperator ()C
+	public final fun getValue ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/SimpleSelector$Class : io/github/yuroyami/kiteweb/dom/SimpleSelector {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getName ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/SimpleSelector$Dir : io/github/yuroyami/kiteweb/dom/SimpleSelector {
+	public fun <init> (Ljava/lang/Boolean;)V
+	public final fun getRtl ()Ljava/lang/Boolean;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/SimpleSelector$Has : io/github/yuroyami/kiteweb/dom/SimpleSelector {
+	public fun <init> (Lio/github/yuroyami/kiteweb/dom/SelectorList;)V
+	public final fun getList ()Lio/github/yuroyami/kiteweb/dom/SelectorList;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/SimpleSelector$Host : io/github/yuroyami/kiteweb/dom/SimpleSelector {
+	public fun <init> (Lio/github/yuroyami/kiteweb/dom/SelectorList;Z)V
+	public final fun getList ()Lio/github/yuroyami/kiteweb/dom/SelectorList;
+	public final fun getOuter ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/dom/SimpleSelector$Id : io/github/yuroyami/kiteweb/dom/SimpleSelector {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getId ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/SimpleSelector$Lang : io/github/yuroyami/kiteweb/dom/SimpleSelector {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getRanges ()Ljava/util/List;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/SimpleSelector$Not : io/github/yuroyami/kiteweb/dom/SimpleSelector {
+	public fun <init> (Lio/github/yuroyami/kiteweb/dom/SelectorList;)V
+	public final fun getList ()Lio/github/yuroyami/kiteweb/dom/SelectorList;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/SimpleSelector$Nth : io/github/yuroyami/kiteweb/dom/SimpleSelector {
+	public fun <init> (IIZZLio/github/yuroyami/kiteweb/dom/SelectorList;)V
+	public final fun getA ()I
+	public final fun getB ()I
+	public final fun getLast ()Z
+	public final fun getOf ()Lio/github/yuroyami/kiteweb/dom/SelectorList;
+	public final fun getOfType ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/dom/SimpleSelector$Pseudo : io/github/yuroyami/kiteweb/dom/SimpleSelector {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getArgument ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/SimpleSelector$Type : io/github/yuroyami/kiteweb/dom/SimpleSelector {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+	public final fun getAnyNamespace ()Z
+	public final fun getLower ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNamespace ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/SimpleSelector$Universal : io/github/yuroyami/kiteweb/dom/SimpleSelector {
+	public fun <init> (Ljava/lang/String;Z)V
+	public final fun getAnyNamespace ()Z
+	public final fun getNamespace ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/yuroyami/kiteweb/dom/TreeListener {
+	public fun adopted (Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteDocument;)V
+	public fun attributeChanged (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/KiteAttribute;Ljava/lang/String;Ljava/lang/String;)V
+	public fun childrenChanged (Lio/github/yuroyami/kiteweb/dom/KiteNode;Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
+	public fun elementCloned (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public fun parserFinished (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public fun removing (Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
+	public fun shadowAttached (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public fun textChanged (Lio/github/yuroyami/kiteweb/dom/KiteCharacterData;Ljava/lang/String;III)V
+	public fun textSplit (Lio/github/yuroyami/kiteweb/dom/KiteText;Lio/github/yuroyami/kiteweb/dom/KiteText;I)V
+	public fun textsJoining (Lio/github/yuroyami/kiteweb/dom/KiteText;Lio/github/yuroyami/kiteweb/dom/KiteText;I)V
+}
+
+public final class io/github/yuroyami/kiteweb/dom/TreeListener$DefaultImpls {
+	public static fun adopted (Lio/github/yuroyami/kiteweb/dom/TreeListener;Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteDocument;)V
+	public static fun attributeChanged (Lio/github/yuroyami/kiteweb/dom/TreeListener;Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/KiteAttribute;Ljava/lang/String;Ljava/lang/String;)V
+	public static fun childrenChanged (Lio/github/yuroyami/kiteweb/dom/TreeListener;Lio/github/yuroyami/kiteweb/dom/KiteNode;Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
+	public static fun elementCloned (Lio/github/yuroyami/kiteweb/dom/TreeListener;Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public static fun parserFinished (Lio/github/yuroyami/kiteweb/dom/TreeListener;Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public static fun removing (Lio/github/yuroyami/kiteweb/dom/TreeListener;Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
+	public static fun shadowAttached (Lio/github/yuroyami/kiteweb/dom/TreeListener;Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public static fun textChanged (Lio/github/yuroyami/kiteweb/dom/TreeListener;Lio/github/yuroyami/kiteweb/dom/KiteCharacterData;Ljava/lang/String;III)V
+	public static fun textSplit (Lio/github/yuroyami/kiteweb/dom/TreeListener;Lio/github/yuroyami/kiteweb/dom/KiteText;Lio/github/yuroyami/kiteweb/dom/KiteText;I)V
+	public static fun textsJoining (Lio/github/yuroyami/kiteweb/dom/TreeListener;Lio/github/yuroyami/kiteweb/dom/KiteText;Lio/github/yuroyami/kiteweb/dom/KiteText;I)V
+}
+
+public final class io/github/yuroyami/kiteweb/dom/TreePoint {
+	public fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteNode;I)V
+	public final fun compareTo (Lio/github/yuroyami/kiteweb/dom/TreePoint;)I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNode ()Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun getOffset ()I
+	public fun hashCode ()I
+}
+

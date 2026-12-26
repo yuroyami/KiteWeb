@@ -25,6 +25,10 @@ Data and algorithms from others
    Copyright 2006-2013 James Graham, Geoffrey Sneddon and other contributors,
    licensed MIT.
 
+5. Named character references of the HTML Standard
+   Used in: kiteweb-dom .../dom/HtmlEntityData.kt
+   Copyright WHATWG (Apple, Google, Mozilla, Microsoft), licensed BSD-3-Clause.
+
 The code for URLs, encodings, MIME types, host names and the bidirectional
 algorithm in kiteweb-base comes from KitePDF (https://github.com/yuroyami/KitePDF),
 Apache License 2.0.
