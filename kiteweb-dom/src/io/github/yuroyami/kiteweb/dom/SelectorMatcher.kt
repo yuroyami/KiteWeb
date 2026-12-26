@@ -36,9 +36,36 @@ internal object SelectorMatcher {
         return null
     }
 
+    /**
+     * From inside of its shadow tree the host has no features: only `:host` can match it. Null says that a selector cannot speak about the host
+     * at all, so `:not()` around it does not match either.
+     */
+    fun matchesHost(compound: CompoundSelector, element: KiteElement, context: MatchContext): Boolean? {
+        var result = true
+        var speaks = false
+        for (part in compound.parts) {
+            val r = when (part) {
+                is SimpleSelector.Host -> host(part, element, context).also { speaks = true }
+                is SimpleSelector.AnyOf -> (listMatchesHost(part.list, element, context) ?: return null).also { speaks = true }
+                is SimpleSelector.Not -> !(listMatchesHost(part.list, element, context) ?: return null).also { speaks = true }
+                is SimpleSelector.Has, is SimpleSelector.Pseudo -> matches(part, element, context)
+                else -> return null
+            }
+            if (!r) result = false
+        }
+        return if (speaks) result else null
+    }
+    private fun listMatchesHost(list: SelectorList, element: KiteElement, context: MatchContext): Boolean? {
+        var result: Boolean? = null
+        for (s in list.selectors) {
+            val r = matchesHost(s.compounds[0], element, context) ?: continue
+            if (r && (s.compounds.size == 1 || matchFrom(s, 0, element, context))) return true
+            result = false
+        }
+        return result
+    }
+
     fun matches(part: SimpleSelector, element: KiteElement, context: MatchContext): Boolean {
-        // From inside its shadow tree, only `:host` can match the host.
-        if (context.host === element && part !is SimpleSelector.Host && !(part is SimpleSelector.AnyOf || part is SimpleSelector.Not || part is SimpleSelector.Has || part is SimpleSelector.Pseudo)) return false
         return when (part) {
             is SimpleSelector.Type -> (if (element.isHtml && element.ownerDocument.isHtml) part.lower == element.localName else part.name == element.localName) &&
                 (part.anyNamespace || part.namespace == element.namespace)
@@ -253,7 +280,23 @@ internal object SelectorMatcher {
         return true
     }
 
+    /** The level of a heading: that of its tag and what `headingoffset` adds around it, or 0. */
+    fun headingLevel(e: KiteElement): Int {
+        if (!e.isHtml || e.localName.length != 2 || e.localName[0] != 'h' || e.localName[1] !in '1'..'6') return 0
+        var level = e.localName[1] - '0'
+        var x: KiteElement? = e
+        while (x != null) {
+            if (x.isHtml) {
+                x.attribute("headingoffset")?.trim()?.toIntOrNull()?.let { if (it > 0) level += minOf(it, 8) }
+                if (x.attribute("headingreset") != null) break
+            }
+            x = x.parentElement ?: (x.parent as? KiteShadowRoot)?.host
+        }
+        return minOf(level, 9)
+    }
+
     private fun pseudo(part: SimpleSelector.Pseudo, element: KiteElement, context: MatchContext): Boolean {
+        if (part.name == "heading") return headingLevel(element).let { l -> l > 0 && (part.argument == null || part.argument.split(", ").any { it == l.toString() }) }
         context.states?.matches(element, if (part.argument == null) part.name else "${part.name}(${part.argument})")?.let { return it }
         return when (part.name) {
             "root" -> element.parent is KiteDocument

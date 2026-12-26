@@ -21,7 +21,6 @@ class ReactTest {
         page.collect(); page.collect()
         val before = page.objectCount
         repeat(3) { round ->
-            println("DBG " + eval("ReactDOM.flushSync(() => ReactDOM.createRoot(document.createElement(\"p\")).render(h(App))); document.body.innerHTML.slice(0,300)") + log)
             eval("var root = ReactDOM.createRoot(document.getElementById('root')); ReactDOM.flushSync(() => root.render(h(App))); 0")
             assertEquals("[1000,\"row 0\",\"width: 7px\"]", eval("[document.querySelectorAll('tr').length, document.querySelector('a').textContent, document.querySelectorAll('tr')[7].lastChild.getAttribute('style').split('; ')[1].replace(';', '')]"))
             eval("document.querySelectorAll('a')[3].click()")
@@ -33,8 +32,8 @@ class ReactTest {
         }
         eval("set = null; 0"); settle()
         page.collect(); page.collect(); page.collect()
-        // React keeps the last fiber it worked on, and with it a few objects.
-        assertTrue(page.objectCount < before + 40, "${page.objectCount} objects, $before before")
+        // Only the window, the document and three elements that are still on the page: html, body and #root.
+        assertEquals(before + 3, page.objectCount)
         assertEquals(emptyList(), log)
     }
 }

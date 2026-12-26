@@ -45,7 +45,8 @@ public class CssColor(
             space.isInColorFunction -> out.append("color(").append(space.cssName).append(' ')
             else -> out.append(space.cssName).append('(')
         }
-        out.append(n(a)).append(' ').append(n(b)).append(' ').append(n(c))
+        val unit = if (space == ColorSpace.HSL || space == ColorSpace.HWB) "%" else ""
+        out.append(n(a)).append(' ').append(n(b)).append(if (b.isNaN()) "" else unit).append(' ').append(n(c)).append(if (c.isNaN()) "" else unit)
         if (al != 1.0) out.append(" / ").append(n(al))
         out.append(')')
     }
@@ -58,6 +59,8 @@ public class CssColor(
     }
 
     public fun withAlpha(alpha: Double): CssColor = CssColor(space, a, b, c, alpha, isLegacy)
+    /** hsl and hwb become sRGB, but not when a channel is `none`, because sRGB has no place for that. */
+    internal fun old() = if ((space == ColorSpace.HSL || space == ColorSpace.HWB) && !a.isNaN() && !b.isNaN() && !c.isNaN()) to(ColorSpace.SRGB) else this
     internal fun without() = if (name == null) this else CssColor(space, a, b, c, alpha, isLegacy)
 
     public fun to(target: ColorSpace): CssColor {
@@ -291,12 +294,11 @@ public class ColorMix internal constructor(internal val space: ColorSpace, inter
         val shares = given.map { it ?: ((100 - sum).coerceAtLeast(0.0) / missing) }
         val total = shares.sum()
         val alpha = if (total < 100) total / 100 else 1.0
-        if (total == 0.0) return ColorMath.mix(colors[0], colors[1 % colors.size], 0.5, space, hue ?: "shorter", 0.0).let { if (space == ColorSpace.HSL || space == ColorSpace.HWB) it.to(ColorSpace.SRGB) else it }
+        if (total == 0.0) return ColorMath.mix(colors[0], colors[1 % colors.size], 0.5, space, hue ?: "shorter", 0.0).old().let { it }
         var at = colors[0]
         var weight = shares[0]
         for (i in 1 until colors.size) { weight += shares[i]; at = ColorMath.mix(at, colors[i], if (weight == 0.0) 0.5 else shares[i] / weight, space, hue ?: "shorter") }
-        val r = if (space == ColorSpace.HSL || space == ColorSpace.HWB) at.to(ColorSpace.SRGB) else at
-        return CssColor(r.space, r.a, r.b, r.c, r.alpha * alpha)
+        return CssColor(at.space, at.a, at.b, at.c, at.alpha * alpha).old()
     }
     override fun equals(other: Any?): Boolean = other is ColorMix && other.toString() == toString()
     override fun hashCode(): Int = parts.hashCode()
@@ -316,7 +318,8 @@ public class RelativeColor internal constructor(internal val space: ColorSpace, 
     override fun equals(other: Any?): Boolean = other is RelativeColor && other.toString() == toString()
     override fun hashCode(): Int = channels.hashCode()
 
-    internal fun resolve(from: CssColor): CssColor? {
+    internal fun alpha(from: CssColor): Double? = read(from) { o, channel -> if (alpha == null) o.alpha else channel(alpha, 3)?.let { if (it.isNaN()) it else it.coerceIn(0.0, 1.0) } }
+    private fun <T> read(from: CssColor, use: (CssColor, (CssValue, Int) -> Double?) -> T?): T? {
         val o = ColorMath.convertForMix(from.without(), space)
         val scale = if (isRgb) 255.0 else 1.0
         val names = Colors.channels(space, isRgb)
@@ -330,11 +333,29 @@ public class RelativeColor internal constructor(internal val space: ColorSpace, 
             is Dimension -> v.value * Units.factor(v.unit)
             else -> null
         }
-        val v = channels.mapIndexed { i, c -> (channel(c, i) ?: return null) / scale }
-        val al = if (alpha == null) o.alpha else (channel(alpha, 3) ?: return null).let { if (it.isNaN()) it else it.coerceIn(0.0, 1.0) }
+        return use(o, ::channel)
+    }
+
+    internal fun resolve(from: CssColor): CssColor? = read(from) { o, channel ->
+        val scale = if (isRgb) 255.0 else 1.0
+        val v = channels.mapIndexed { i, c -> (channel(c, i) ?: return@read null) / scale }
+        val al = if (alpha == null) o.alpha else (channel(alpha, 3) ?: return@read null).let { if (it.isNaN()) it else it.coerceIn(0.0, 1.0) }
         val r = Colors.make(space, v[0], v[1], v[2], al)
         // The old forms show their relative colors as color(srgb ...).
-        return if (space == ColorSpace.HSL || space == ColorSpace.HWB) r.to(ColorSpace.SRGB) else r
+        r.old()
+    }
+}
+
+/** `alpha(from red / 50%)`: the same color with another alpha. */
+@InternalKiteWebApi
+public class AlphaColor internal constructor(internal val origin: CssValue, internal val alpha: CssValue?) : CssValue() {
+    override fun write(out: StringBuilder) { out.append("alpha(from "); origin.write(out); if (alpha != null) { out.append(" / "); alpha.write(out) }; out.append(')') }
+    override fun equals(other: Any?): Boolean = other is AlphaColor && other.toString() == toString()
+    override fun hashCode(): Int = origin.hashCode()
+    internal fun resolve(from: CssColor): CssColor? {
+        val c = from.without()
+        val a = if (alpha == null) c.alpha else RelativeColor(c.space, false, true, c, List(3) { NumberValue.ONE }, alpha).alpha(c) ?: return null
+        return if (c.isLegacy) CssColor(ColorSpace.SRGB, CssColor.zero(c.a), CssColor.zero(c.b), CssColor.zero(c.c), a) else CssColor(c.space, c.a, c.b, c.c, a)
     }
 }
 

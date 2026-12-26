@@ -1,4 +1,4 @@
-# css/cssom of the Web Platform Tests: 2833 of 3889 tests in 268 files pass. 170 files are clean, 4 gave no result.
+# css/cssom of the Web Platform Tests: 2855 of 3904 tests in 268 files pass. 173 files are clean, 2 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/cssom/CSS-escape-numeric-id.html 2/2
 css/cssom/CSS-namespace-object-class-string.html 4/4
@@ -54,8 +54,8 @@ css/cssom/CSSStyleRule-set-selectorText.html 79/82
   - CSSStyleRule: selectorText value: |:lang(tr-AZ)| isMatch: false: assert_equals: expected ":lang(tr-AZ)" but got ":lang(tr-az)"
 css/cssom/CSSStyleRule.html 10/10
 css/cssom/CSSStyleSheet-constructable-baseURL.html 1/3
-  - Constructing sheet with custom base URL ueses that URL for CSS rules: assert_equals: expected "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@444359bd\")" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@15b9b663\")"
-  - Constructing sheet with relative URL adds to the constructor document's base URL: assert_equals: expected "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@6f774ba\")" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@5ea5cba3\")"
+  - Constructing sheet with custom base URL ueses that URL for CSS rules: assert_equals: expected "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@32854621\")" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@7350703\")"
+  - Constructing sheet with relative URL adds to the constructor document's base URL: assert_equals: expected "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@767ca671\")" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@59deaf56\")"
 css/cssom/CSSStyleSheet-constructable-cssRules.html 1/1
 css/cssom/CSSStyleSheet-constructable-disabled-regular-sheet-insertion.html 1/1
 css/cssom/CSSStyleSheet-constructable-duplicate.html 4/4
@@ -64,11 +64,11 @@ css/cssom/CSSStyleSheet-constructable-replace-cssRules.html 2/2
 css/cssom/CSSStyleSheet-constructable-replace-on-regular-sheet.html 3/3
 css/cssom/CSSStyleSheet-constructable-replace-thenable.html 1/1
 css/cssom/CSSStyleSheet-constructable-replaceSync-detached.html 5/5
-css/cssom/CSSStyleSheet-constructable.html 19/32
+css/cssom/CSSStyleSheet-constructable.html 25/32
   - new CSSStyleSheet produces empty CSSStyleSheet: assert_equals: expected null but got Document node with 2 children
-  - CSSStyleSheet.replace produces Promise<CSSStyleSheet>: not a function
-  - Changes to constructed stylesheets through CSSOM is reflected: not a function
-  - and 10 more
+  - CSSStyleSheet.replace produces Promise<CSSStyleSheet>: assert_equals: expected null but got Document node with 2 children
+  - Constructed stylesheet can be used and modified in multiple TreeScopes: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"
+  - and 4 more
 css/cssom/CSSStyleSheet-insertRule-computed.html 1/1
 css/cssom/CSSStyleSheet-modify-after-removal.html 2/2
 css/cssom/CSSStyleSheet-replace-detach-old-rules.html 0/4
@@ -96,8 +96,7 @@ css/cssom/HTMLLinkElement-load-event.html 0/1
 css/cssom/HTMLStyleElement-load-event.html 1/1
 css/cssom/MediaList-parsing.html 13/13
 css/cssom/MediaList.html 1/1
-css/cssom/MediaList2.xhtml 0/1
-  - MediaList: cannot read property 'ownerNode' of undefined
+css/cssom/MediaList2.xhtml 5/5
 css/cssom/MutationObserver-style.html 2/2
 css/cssom/StyleSheet-properties.html 35/35
 css/cssom/StyleSheetList-constructable-shadow-with-style-recalc.html 1/1
@@ -115,7 +114,7 @@ css/cssom/adoptedstylesheets-observablearray.html 3/5
 css/cssom/at-namespace.html 0/1
   - CSS Test: @namespace in CSSOM is not severely broken: assert_throws_dom: function "function() {     s.sheet.insertRule("myhtml|div { color: red !important }", 0);   }" did not throw
 css/cssom/base-uri.html 0/3
-  - setProperty: assert_true: url("io.github.yuroyami.kiteweb.base.KiteUrl@1679f017") expected true got false
+  - setProperty: assert_true: url("io.github.yuroyami.kiteweb.base.KiteUrl@5d2684b9") expected true got false
   - KeyframeEffect constructor: promise_test: Unhandled rejection with value: object "ReferenceError: KeyframeEffect is not defined"
   - KeyframeEffect.setKeyframes: promise_test: Unhandled rejection with value: object "ReferenceError: KeyframeEffect is not defined"
 css/cssom/border-shorthand-serialization.html 3/3
@@ -161,7 +160,7 @@ css/cssom/computed-style-set-property.html 5/5
 css/cssom/css-rule-selector-text.html 1/2
   - Each cssRule: assert_equals: selectorText matches expected "svg|a" but got "a"
 css/cssom/css-style-attr-decl-block.html 6/7
-  - Changes to CSS declaration block after a base URL change: assert_equals: getComputedStyle(elem).backgroundImage after setting background-color expected "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@38e4d2ea\")" but got "url(\"io.github.yuroyami.kiteweb.base
+  - Changes to CSS declaration block after a base URL change: assert_equals: getComputedStyle(elem).backgroundImage after setting background-color expected "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@5a18e02a\")" but got "url(\"io.github.yuroyami.kiteweb.base
 css/cssom/css-style-attribute-modifications.html 1/1
 css/cssom/css-style-declaration-modifications.html 4/4
 css/cssom/css-style-reparse.html 2/2
@@ -355,7 +354,7 @@ css/cssom/grouping-rule-no-nested-declarations.html 5/5
 css/cssom/historical.html 20/20
 css/cssom/idlharness.html 0/1
   - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/cssom.idl."
-css/cssom/import-namespace-invalid-prelude.html 0/0 [no result]
+css/cssom/import-namespace-invalid-prelude.html 8/8
 css/cssom/inline-style-001.html 5/5
 css/cssom/insertRule-across-context.html 0/2
   - The constructor of inserted rule object must be from iframe: assert_equals: expected function "function CSSStyleRule() {     [native code] }" but got function "function CSSStyleRule() {     [native code] }"
@@ -430,7 +429,7 @@ css/cssom/shadow-dom-style-sheet.html 3/3
 css/cssom/shorthand-serialization.html 7/7
 css/cssom/shorthand-values.html 20/20
 css/cssom/style-attr-update-across-documents.html 1/1
-css/cssom/style-background-position-longhands.html 0/0 [no result]
+css/cssom/style-background-position-longhands.html 3/3
 css/cssom/style-background-position.html 5/7
   - 3 values: assert_equals: expected "left 10px top" but got "left 10px top 0%"
   - Multiple background positions: assert_equals: expected "left 10px top, right 20px bottom" but got "left 10px top 0%, right 20px bottom 0%"

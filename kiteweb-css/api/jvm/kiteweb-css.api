@@ -1,3 +1,9 @@
+public final class io/github/yuroyami/kiteweb/css/AlphaColor : io/github/yuroyami/kiteweb/css/CssValue {
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
 public final class io/github/yuroyami/kiteweb/css/Calc {
 	public static final field INSTANCE Lio/github/yuroyami/kiteweb/css/Calc;
 	public final fun evaluate (Lio/github/yuroyami/kiteweb/css/CalcNode;D)D
@@ -1126,7 +1132,14 @@ public final class io/github/yuroyami/kiteweb/css/Substitution {
 public abstract interface class io/github/yuroyami/kiteweb/css/Substitution$Source {
 	public abstract fun attribute (Ljava/lang/String;)Ljava/lang/String;
 	public abstract fun environment (Ljava/lang/String;)Ljava/util/List;
+	public fun holds (Ljava/util/List;)Z
+	public fun parentVariable (Ljava/lang/String;)Ljava/util/List;
 	public abstract fun variable (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class io/github/yuroyami/kiteweb/css/Substitution$Source$DefaultImpls {
+	public static fun holds (Lio/github/yuroyami/kiteweb/css/Substitution$Source;Ljava/util/List;)Z
+	public static fun parentVariable (Lio/github/yuroyami/kiteweb/css/Substitution$Source;Ljava/lang/String;)Ljava/util/List;
 }
 
 public final class io/github/yuroyami/kiteweb/css/Supports {

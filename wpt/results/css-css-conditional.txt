@@ -1,4 +1,4 @@
-# css/css-conditional of the Web Platform Tests: 2056 of 2766 tests in 240 files pass. 23 files are clean, 78 gave no result.
+# css/css-conditional of the Web Platform Tests: 2161 of 2760 tests in 240 files pass. 25 files are clean, 81 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/css-conditional/at-media-matches-001.html 2/2
 css/css-conditional/at-media-matches-002.html 1/2
@@ -32,16 +32,16 @@ css/css-conditional/container-queries/animation-nested-transition.html 0/1
 css/css-conditional/container-queries/aspect-ratio-feature-evaluation.html 0/2
   - @container queries with aspect-ratio and size containment: assert_equals: Should match for block-size containment expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
   - @container query with aspect-ratio change after resize: assert_equals: Should match 2/1 min-ratio expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/css-conditional/container-queries/at-container-parsing.html 32/117
-  - Query condition should be valid: (width): assert_equals: expected 2 but got 0
-  - Query condition should be valid: (min-width: 0px): assert_equals: expected 2 but got 0
-  - Query condition should be valid: (max-width: 0px): assert_equals: expected 2 but got 0
-  - and 82 more
-css/css-conditional/container-queries/at-container-serialization.html 0/19
+css/css-conditional/container-queries/at-container-parsing.html 62/117
+  - Query condition should be valid: (width): assert_equals: expected "true" but got ""
+  - Query condition should be valid: (min-width: 0px): assert_equals: expected "true" but got ""
+  - Query condition should be valid: (max-width: 0px): assert_equals: expected "true" but got ""
+  - and 52 more
+css/css-conditional/container-queries/at-container-serialization.html 8/19
   - Serialization of conditionText: assert_equals: expected "(width = 100px)" but got "(width=100px)"
   - Serialization of inner @container rule: assert_equals: expected "@container \\!-name (inline-size > 200px) {\n  #id { color: lime; }\n}" but got "@container \\!-name (inline-size > 200px ) {\n  #id { color: lime; }\n}"
   - Serialization of nested @container rule: assert_equals: expected "@container (width = 100px) {\n  @container \\!-name (inline-size > 200px) {\n  #id { color: lime; }\n}\n  #id { color: green; }\n}" but got "@container (width=100px) {\n  @con
-  - and 16 more
+  - and 8 more
 css/css-conditional/container-queries/at-container-style-parsing.html 0/0 [error: Error: assert_implements: Basic support for style container queries required undefined]
 css/css-conditional/container-queries/at-container-style-serialization.html 0/0 [error: Error: assert_implements: Basic support for style container queries required undefined]
 css/css-conditional/container-queries/auto-scrollbars.html 0/2
@@ -67,8 +67,7 @@ css/css-conditional/container-queries/comma-separated-invalidation.html 1/3
   - Second @container rule matches after container-type change: assert_equals: expected "yes" but got "no"
 css/css-conditional/container-queries/comma-separated-skip-invalid.html 1/2
   - Should allow <general-enclosed> but match the valid query: assert_equals: expected "yes" but got "no"
-css/css-conditional/container-queries/conditional-container-status.html 0/1
-  - Conditionally applying container-type:initial: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
+css/css-conditional/container-queries/conditional-container-status.html 0/0 [no result]
 css/css-conditional/container-queries/container-computed.html 14/14
 css/css-conditional/container-queries/container-for-shadow-dom.html 0/21
   - Match container in outer tree: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
@@ -80,11 +79,7 @@ css/css-conditional/container-queries/container-for-slot-descendants.html 0/8
   - Match container in the parent shadow tree from the shadow tree of a slotted element: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
   - Match named container in the parent shadow tree from the shadow tree of a slotted element: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
   - and 5 more
-css/css-conditional/container-queries/container-ident-function.html 0/4
-  - Property container-name value 'ident("--myident" calc(42 * sign(1em - 1px)))': assert_true: 'ident("--myident" calc(42 * sign(1em - 1px)))' is a supported value for container-name. expected true got false
-  - Property container-name value '--c ident("--myident" calc(42 * sign(1em - 1px)))': assert_true: '--c ident("--myident" calc(42 * sign(1em - 1px)))' is a supported value for container-name. expected true got false
-  - Property container value 'ident("--myident" calc(42 * sign(1em - 1px)))': assert_true: 'ident("--myident" calc(42 * sign(1em - 1px)))' is a supported value for container. expected true got false
-  - and 1 more
+css/css-conditional/container-queries/container-ident-function.html 0/0 [no result]
 css/css-conditional/container-queries/container-inheritance.html 4/4
 css/css-conditional/container-queries/container-inner-at-rules.html 1/6
   - @keyframes is defined regardless of evaluation: assert_equals: expected "true" but got ""
@@ -256,8 +251,7 @@ css/css-conditional/container-queries/iframe-invalidation.html 0/1
 css/css-conditional/container-queries/ineligible-containment.html 1/2
   - Changing containment eligibility invalidates style: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 128, 0)"
 css/css-conditional/container-queries/inheritance-from-container.html 4/4
-css/css-conditional/container-queries/inline-size-and-min-width.html 0/1
-  - min-width of inline-size container affects container size: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
+css/css-conditional/container-queries/inline-size-and-min-width.html 0/0 [no result]
 css/css-conditional/container-queries/inline-size-containment-vertical-rl.html 0/1
   - inline-size containment only: assert_equals: expected (number) 400 but got (undefined) undefined
 css/css-conditional/container-queries/inline-size-containment.html 0/1
@@ -328,16 +322,12 @@ css/css-conditional/container-queries/query-content-box.html 0/6
   - Size queries with border-box sizing: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
   - Size queries with content-box sizing and overflow:scroll: assert_equals: expected "rgb(0, 0, 255)" but got "rgba(0, 0, 0, 0)"
   - and 3 more
-css/css-conditional/container-queries/query-evaluation-style-range-negative.html 8/22
-  - style(-1 = -1): assert_equals: expected "true" but got "false"
-  - style(-1 > -2): assert_equals: expected "true" but got "false"
-  - style(-1 >= -2): assert_equals: expected "true" but got "false"
-  - and 11 more
-css/css-conditional/container-queries/query-evaluation-style.html 36/91
-  - style((--foo: bar)): assert_equals: expected "true" but got "false"
-  - style(not (--baz: qux)): assert_equals: expected "true" but got "false"
-  - style((--foo: bar) and (--foo: bar)): assert_equals: expected "true" but got "false"
-  - and 52 more
+css/css-conditional/container-queries/query-evaluation-style-range-negative.html 22/22
+css/css-conditional/container-queries/query-evaluation-style.html 86/91
+  - style((unknown) or (--foo: bar) or (--foo: bar)): assert_equals: expected "false" but got "true"
+  - style((--foo: bar) or (unknown) or (--foo: bar)): assert_equals: expected "false" but got "true"
+  - style((--foo: bar) or (--foo: bar) or (unknown)): assert_equals: expected "false" but got "true"
+  - and 2 more
 css/css-conditional/container-queries/query-evaluation.html 25/38
   - (width): assert_equals: expected "true" but got "false"
   - ((width)): assert_equals: expected "true" but got "false"
@@ -442,11 +432,11 @@ css/css-conditional/container-queries/style-change-in-container.html 0/1
   - Basic test for container query evaluation stability: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
 css/css-conditional/container-queries/style-container-for-shadow-dom.html 0/0 [error: Error: assert_implements: Basic support for style container queries required undefined]
 css/css-conditional/container-queries/style-container-invalidation-inheritance.html 0/0 [error: Error: assert_implements: Basic support for style container queries required undefined]
-css/css-conditional/container-queries/style-container-size-unit-invalidation.html 0/7
-  - Initial state with 300px outer size container: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"
+css/css-conditional/container-queries/style-container-size-unit-invalidation.html 2/7
   - Resizing outer size container to 200px matches equality style() query: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
   - Resizing outer size container to 150px matches range style() query and if(): assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
-  - and 4 more
+  - Changing :root line-height invalidates style() query using rlh: assert_equals: updated 1rlh = 40px expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+  - and 2 more
 css/css-conditional/container-queries/style-container-viewport-unit-invalidation.html 0/1
   - Changing writing-mode invalidates style() query using vi: assert_equals: vertical-rl 100vi = 200px expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
 css/css-conditional/container-queries/style-not-sharing-float.html 0/1
@@ -470,8 +460,7 @@ css/css-conditional/container-queries/style-query-custom-attr-nested-name-change
   - and 3 more
 css/css-conditional/container-queries/style-query-document-element.html 1/1
 css/css-conditional/container-queries/style-query-no-cycle.html 0/0 [error: Error: assert_implements: Basic support for style container queries required undefined]
-css/css-conditional/container-queries/style-query-registered-custom-em-change.html 1/2
-  - Changing the container's font-size to 10px makes 1em (10px) + 10px evaluate to 20px. Target matches.: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+css/css-conditional/container-queries/style-query-registered-custom-em-change.html 2/2
 css/css-conditional/container-queries/style-query-registered-custom-rem-change.html 1/2
   - Changing the :root font-size to 10px makes 1rem * 10 evaluate to 100px: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
 css/css-conditional/container-queries/style-query-registered-custom-removed-initial.html 0/0 [error: Error: assert_implements: Basic support for style container queries required undefined]

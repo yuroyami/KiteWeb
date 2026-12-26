@@ -92,6 +92,13 @@ internal object Types {
         var name = Matcher.lower(t.text)
         when (name) {
             "color-mix" -> return mix(inner)
+            "alpha" -> {
+                if (all.getOrNull(0)?.isIdent("from") != true) return null
+                val origin = color(all.getOrNull(1) ?: return null, inner) ?: return null
+                if (all.size == 2) return AlphaColor(origin, null)
+                if (all.size != 4 || !all[2].isDelim('/')) return null
+                return AlphaColor(origin, channel(all[3], false, listOf("alpha")) ?: return null)
+            }
             "light-dark" -> {
                 val at = all.indexOfFirst { it.type == CssTokenType.COMMA }
                 if (at != 1 || all.size != 3) return null
@@ -130,6 +137,10 @@ internal object Types {
         if (!old) return Colors.make(space, v[0], v[1], v[2], al)
         // The old forms hold bytes, so what is outside of them is cut.
         fun z(x: Double) = if (x.isNaN()) 0.0 else x
+        if (space != ColorSpace.SRGB && v.any { it.isNaN() }) {
+            fun cut(x: Double) = if (x.isNaN()) x else x.coerceIn(0.0, 100.0)
+            return Colors.make(space, v[0], cut(v[1]), cut(v[2]), al)
+        }
         val c = if (space == ColorSpace.SRGB) CssColor(space, z(v[0]).coerceIn(0.0, 1.0), z(v[1]).coerceIn(0.0, 1.0), z(v[2]).coerceIn(0.0, 1.0), z(al), true)
             else CssColor(space, if (v[0].isInfinite()) 0.0 else z(v[0]), z(v[1]).coerceIn(0.0, 100.0), z(v[2]).coerceIn(0.0, 100.0), z(al), true).to(ColorSpace.SRGB)
         return CssColor(ColorSpace.SRGB, c.a, c.b, c.c, z(al), true)

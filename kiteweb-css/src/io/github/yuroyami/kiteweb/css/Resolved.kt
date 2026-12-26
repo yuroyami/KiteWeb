@@ -61,12 +61,12 @@ public object Resolved {
 
     /** `currentcolor` inside of shadows and gradients is told as the color. */
     private fun colors(v: CssValue, s: ComputedStyle): CssValue = when {
-        v == Keyword.CURRENT_COLOR || v is ColorMix || v is RelativeColor || v is LightDark -> s.color(v)
+        v == Keyword.CURRENT_COLOR || v is ColorMix || v is RelativeColor || v is AlphaColor || v is LightDark -> s.color(v)
         v is ListValue -> if (v.items.any { has(it) }) ListValue(v.items.map { colors(it, s) }, v.separator) else v
         v is FunctionValue && v.argument != null && has(v.argument) -> FunctionValue(v.name, colors(v.argument, s))
         else -> v
     }
-    private fun has(v: CssValue): Boolean = v == Keyword.CURRENT_COLOR || v is ColorMix || v is RelativeColor || v is LightDark || v is ListValue && v.items.any { has(it) } || v is FunctionValue && v.argument != null && has(v.argument)
+    private fun has(v: CssValue): Boolean = v == Keyword.CURRENT_COLOR || v is ColorMix || v is RelativeColor || v is AlphaColor || v is LightDark || v is ListValue && v.items.any { has(it) } || v is FunctionValue && v.argument != null && has(v.argument)
 
     private fun unzoom(v: CssValue, zoom: Double): CssValue = if (zoom == 1.0) v else when (v) {
         is Dimension -> if (v.unit == "px") Dimension.px(v.value / zoom) else v

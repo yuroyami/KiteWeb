@@ -65,6 +65,7 @@ public sealed class SimpleSelector {
 @InternalKiteWebApi
 public class CompoundSelector(public val parts: List<SimpleSelector>) {
     public fun matches(element: KiteElement, context: MatchContext): Boolean {
+        if (context.host === element) return SelectorMatcher.matchesHost(this, element, context) == true
         for (i in parts.indices) if (!SelectorMatcher.matches(parts[i], element, context)) return false
         return true
     }
@@ -404,6 +405,10 @@ public class SelectorParser(
                     if (word.size != 1 || word[0].type != CssTokenType.IDENT) fail()
                     SimpleSelector.Dir(when (word[0].text.lowercaseAscii()) { "ltr" -> false; "rtl" -> true; else -> null })
                 }
+                "heading" -> {
+                    val levels = splitCommas(inner).map { part -> part.filter { it.type != CssTokenType.SPACE }.singleOrNull()?.takeIf { it.type == CssTokenType.NUMBER && it.flag } ?: fail() }
+                    SimpleSelector.Pseudo("heading", levels.joinToString(", ") { it.number.toLong().toString() })
+                }
                 "state" -> {
                     val word = inner.filter { it.type != CssTokenType.SPACE }
                     if (word.size != 1 || word[0].type != CssTokenType.IDENT) fail()
@@ -526,7 +531,7 @@ public class SelectorParser(
             "-webkit-autofill" to "autofill", "-webkit-any-link" to "any-link", "-webkit-full-screen" to "fullscreen",
         )
         val PSEUDO_CLASSES = (
-            "active any-link autofill -webkit-autofill -webkit-any-link -webkit-full-screen buffering checked closed current default defined disabled empty enabled focus " +
+            "active any-link autofill -webkit-autofill -webkit-any-link -webkit-full-screen buffering checked closed current default defined disabled empty enabled focus heading " +
                 "focus-visible focus-within fullscreen future hover in-range indeterminate invalid link modal muted only-child only-of-type open " +
                 "optional out-of-range past paused picture-in-picture placeholder-shown playing popover-open read-only read-write required root " +
                 "scope seeking stalled target user-invalid user-valid valid visited volume-locked"

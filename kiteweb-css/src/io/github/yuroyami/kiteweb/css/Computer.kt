@@ -82,6 +82,7 @@ internal class Computer(
             val parts = v.parts.map { walk(it.first) to it.second?.let { p -> walk(p) } }
             if (parts.any { !isKnown(it.first) }) ColorMix(v.space, v.hue, parts, v.space != ColorSpace.OKLAB) else ColorMix(v.space, v.hue, parts, true).resolve({ it as? CssColor }) { (it as? Percentage)?.value ?: 0.0 } ?: CssColor.TRANSPARENT
         }
+        is AlphaColor -> { val o = walk(v.origin); val a = v.alpha?.let { if (it is CalcValue) it else walk(it) }; if (o is CssColor) AlphaColor(o, a).resolve(o) ?: CssColor.TRANSPARENT else AlphaColor(o, a) }
         is RelativeColor -> { val o = walk(v.origin); val c = v.channels.map { if (it is CalcValue) it else walk(it) }; if (o is CssColor) RelativeColor(v.space, v.isRgb, v.hasAlpha, o, c, v.alpha).resolve(o) ?: CssColor.TRANSPARENT else RelativeColor(v.space, v.isRgb, v.hasAlpha, o, c, v.alpha) }
         is Keyword -> if (v.name.length > 3 && Colors.isSystem(v.name)) Colors.system(v.name, isDark)!! else v
         else -> v

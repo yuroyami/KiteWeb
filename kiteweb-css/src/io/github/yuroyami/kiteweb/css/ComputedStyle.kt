@@ -51,6 +51,7 @@ public class ComputedStyle internal constructor(
         is Keyword -> if (v == Keyword.CURRENT_COLOR || v == Keyword.AUTO) textColor else Colors.system(v.name, isDark) ?: textColor
         is LightDark -> color(if (isDark) v.dark else v.light)
         is ColorMix -> v.resolve({ color(it) }) { (it as? Percentage)?.value ?: 0.0 } ?: CssColor.TRANSPARENT
+        is AlphaColor -> v.resolve(color(v.origin)) ?: CssColor.TRANSPARENT
         is RelativeColor -> v.resolve(color(v.origin)) ?: CssColor.TRANSPARENT
         else -> textColor
     }

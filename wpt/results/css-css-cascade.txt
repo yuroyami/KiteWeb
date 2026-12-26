@@ -1,4 +1,4 @@
-# css/css-cascade of the Web Platform Tests: 467 of 658 tests in 99 files pass. 45 files are clean, 3 gave no result.
+# css/css-cascade of the Web Platform Tests: 481 of 657 tests in 99 files pass. 44 files are clean, 4 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/css-cascade/all-prop-initial-xml.html 3/3
 css/css-cascade/all-prop-revert-layer-noop.html 0/0 [error: Uncaught ReferenceError: HTML5_ELEMENTS is not defined]
@@ -19,11 +19,10 @@ css/css-cascade/duplicate-stylesheets.html 16/17
   - Identical implicitly scoped sheets keep their own scope roots: assert_not_equals: implicitly scoped duplicate does not apply outside either subtree got disallowed value "rgb(255, 0, 0)"
 css/css-cascade/idlharness.html 0/1
   - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/css-cascade.idl."
-css/css-cascade/import-conditions.html 11/29
-  - supports(display:block) is a valid import condition: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
-  - supports((display:flex)) is a valid import condition: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
-  - supports((display:block) and (display:flex)) is a valid import condition: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
-  - and 15 more
+css/css-cascade/import-conditions.html 26/29
+  - supports(font-tech(color-COLRv1)) is a valid import condition: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+  - supports(at-rule(@import)) is a valid import condition: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+  - supports(at-rule(@media) or at-rule(@doesnotexist)) is a valid import condition: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
 css/css-cascade/import-inline-after-data-document.html 2/2
 css/css-cascade/import-mime-type-quirks.html 6/7
   - Cross-origin @import with text/css: assert_true: styles should apply expected true got false
@@ -182,7 +181,7 @@ css/css-cascade/scope-proximity.html 5/5
 css/css-cascade/scope-pseudo-element-matching.html 2/4
   - Failed ::before match in inner @scope activation does not match ::marker: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 128, 0)"
   - Failed @scope activation does not generate ::before: assert_equals: expected "none" but got "normal"
-css/css-cascade/scope-rule-attr-with-colons.html 1/1
+css/css-cascade/scope-rule-attr-with-colons.html 0/0 [no result]
 css/css-cascade/scope-shadow-host-outer-and-inner-scope.html 1/2
   - Shadow root @scope rule applies to a host that no document @scope rule is scoped to: assert_equals: expected "1" but got "auto"
 css/css-cascade/scope-shadow.html 0/9

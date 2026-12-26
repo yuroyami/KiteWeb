@@ -1,4 +1,4 @@
-# css/css-variables of the Web Platform Tests: 392 of 565 tests in 65 files pass. 34 files are clean, 3 gave no result.
+# css/css-variables of the Web Platform Tests: 392 of 563 tests in 65 files pass. 34 files are clean, 4 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/css-variables/css-variable-change-style-001.html 9/9
 css/css-variables/css-variable-change-style-002.html 3/3
@@ -61,9 +61,7 @@ css/css-variables/variable-animation-substitute-into-keyframe.html 0/0 [no resul
 css/css-variables/variable-animation-substitute-within-keyframe-fallback.html 0/2 [timeout]
   - Verify color before animation: assert_in_array: color is blue before animation runs value "rgb(255, 0, 0)" not in array ["rgb(0, 0, 255)", "rgba(0, 0, 255, 1)"]
   - Verify color after animation: Test timed out
-css/css-variables/variable-animation-substitute-within-keyframe-multiple.html 0/2 [timeout]
-  - Verify color before animation: assert_in_array: color is blue before animation runs value "rgb(255, 0, 0)" not in array ["rgb(0, 0, 255)", "rgba(0, 0, 255, 1)"]
-  - Verify color after animation: Test timed out
+css/css-variables/variable-animation-substitute-within-keyframe-multiple.html 0/0 [no result]
 css/css-variables/variable-animation-substitute-within-keyframe.html 0/2 [timeout]
   - Verify color before animation: assert_in_array: color is blue before animation runs value "rgb(255, 0, 0)" not in array ["rgb(0, 0, 255)", "rgba(0, 0, 255, 1)"]
   - Verify color after animation: Test timed out
@@ -127,7 +125,7 @@ css/css-variables/variable-reference.html 10/18
   - and 5 more
 css/css-variables/variable-resolution-during-prioritary-properties.html 5/5
 css/css-variables/variable-substitution-background-properties.html 7/10
-  - background-image-url: assert_regexp_match: Actual value should contain expected substring expected object "/green-16x16/" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@1a5e5207\")"
+  - background-image-url: assert_regexp_match: Actual value should contain expected substring expected object "/green-16x16/" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@23a5062d\")"
   - background-image-linear-gradient: assert_equals: Expected Value should match actual value expected "linear-gradient(rgb(30, 87, 0) 0%, rgb(125, 232, 185) 100%)" but got "linear-gradient(to bottom, rgb(30, 87, 0) 0%, rgb(125, 232, 185)
   - background-image-radial-gradient: assert_equals: Expected Value should match actual value expected "radial-gradient(at 25px 25px, rgb(0, 0, 0) 10%, rgb(0, 128, 0) 90%)" but got "radial-gradient(ellipse farthest-corner at 25px 25px, rg
 css/css-variables/variable-substitution-basic.html 13/13

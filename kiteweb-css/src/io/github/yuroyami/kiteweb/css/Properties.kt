@@ -130,7 +130,7 @@ public object Properties {
 /** Reads the values of properties. */
 @InternalKiteWebApi
 public object ValueParser {
-    private val SUBSTITUTIONS = setOf("var", "env", "attr", "if")
+    private val SUBSTITUTIONS = setOf("var", "env", "attr", "if", "inherit")
 
     /** Whether [tokens] hold `var()` or a function like it, so that their meaning is known only for one element. */
     public fun hasSubstitution(tokens: List<CssToken>): Boolean {

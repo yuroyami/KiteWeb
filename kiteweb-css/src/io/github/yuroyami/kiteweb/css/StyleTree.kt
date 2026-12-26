@@ -296,20 +296,83 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
                     val computer = Computer(style, document.documentElement?.let { data(it).style }, environment, fonts, pageUrl, { vertical -> containerSize(c, vertical) }, null).also { it.fontSize = style.fontSize; it.own = style }
                     Condition.compare(x, v) { t -> when (t.type) { CssTokenType.NUMBER -> t.number; CssTokenType.DIMENSION -> computer.px(t.number, Matcher.lower(t.text)); CssTokenType.FUNCTION -> (Calc.parse(t, null)?.let { computer.walk(CalcValue(it.first, it.second)) }).let { (it as? Dimension)?.value ?: (it as? NumberValue)?.value }; else -> null } }
                 }
-                is Condition.Style -> {
-                    if (x.name.startsWith("--")) {
-                        val v = style.custom[x.name]
-                        if (x.value == null) v != null && v.tokens.isNotEmpty() else v != null && CssToken.text(DeclarationBlock.trim(Substitution.apply(x.value, sourceOf(style, c)) ?: return@test null)) == v.text.trim()
-                    } else {
-                        val p = Properties[Matcher.lower(x.name)] ?: return@test null
-                        val out = ArrayList<Boolean>()
-                        val ok = ValueParser.parseDeclaration(p, x.value ?: return@test null, ValueContext()) { id, v -> val computer = Computer(ComputedStyle.initial, null, environment, fonts, pageUrl, null, null).also { it.fontSize = style.fontSize; it.own = style }; out.add(id < Properties.computedCount && (if (v is TokenValue) null else computer.compute(id, v)) == style[id]) }
-                        ok && out.all { it }
-                    }
-                }
+                is Condition.Style, is Condition.Range -> styleHolds(x, StyleQuery(c, style, { style.custom[it] }, { n -> flatParent(c)?.let { data(it).style }?.custom?.get(n) }))
                 else -> null
             }
         } == true
+    }
+    /** What a style condition asks about: the element, what is known of its style, and the custom properties of it and of its parent. */
+    internal class StyleQuery(val element: KiteElement, val style: ComputedStyle, val custom: (String) -> CustomValue?, val inherited: (String) -> CustomValue?, val computer: Computer? = null)
+
+    internal fun styleHolds(x: Condition, q: StyleQuery): Boolean? {
+        val computer = q.computer ?: Computer(ComputedStyle.initial, document.documentElement?.let { data(it).style }, environment, fonts, pageUrl, null, null).also { it.fontSize = q.style.fontSize; it.own = q.style }
+        val source = object : Substitution.Source {
+            override fun variable(name: String) = q.custom(name)?.tokens
+            override fun parentVariable(name: String) = q.inherited(name)?.tokens
+            override fun environment(name: String) = environmentValue(name)
+            override fun attribute(name: String) = q.element.getAttribute(name)
+        }
+        if (x is Condition.Range) {
+            // A name alone stands for the value of the property.
+            val v = x.values.map { t ->
+                val raw = t.singleOrNull()?.takeIf { it.type == CssTokenType.IDENT && it.text.startsWith("--") }?.let { q.custom(it.text)?.tokens ?: return null } ?: Substitution.apply(t, source) ?: return null
+                measure(DeclarationBlock.trim(raw), computer) ?: return null
+            }
+            if (v.any { it.second != v[0].second && !(it.first == 0.0 && it.second == CalcType.NUMBER) && !(v[0].first == 0.0 && v[0].second == CalcType.NUMBER) }) return null
+            return x.signs.indices.all { i ->
+                val c = if (kotlin.math.abs(v[i].first - v[i + 1].first) < 1e-6) 0 else v[i].first.compareTo(v[i + 1].first)
+                when (x.signs[i]) { "<" -> c < 0; "<=" -> c <= 0; ">" -> c > 0; ">=" -> c >= 0; else -> c == 0 }
+            }
+        }
+        x as Condition.Style
+        if (!x.name.startsWith("--")) {
+            if (q.computer != null) return null
+            val p = Properties[Matcher.lower(x.name)] ?: return null
+            val out = ArrayList<Boolean>()
+            val ok = ValueParser.parseDeclaration(p, x.value ?: return null, ValueContext()) { id, v -> out.add(computer.walk(v) == q.style[id]) }
+            return ok && out.all { it }
+        }
+        val v = q.custom(x.name)
+        val known = registered[x.name]
+        if (x.value == null) return v != null && (known == null || v.text != known.initial?.text)
+        val wide = x.value.singleOrNull()?.takeIf { it.type == CssTokenType.IDENT }?.let { WideKeyword.of(it.text) }
+        if (wide != null) return when (wide) {
+            WideKeyword.INITIAL -> v?.text == known?.initial?.text
+            WideKeyword.INHERIT -> v?.text == q.inherited(x.name)?.text
+            WideKeyword.UNSET -> v?.text == (if (known?.inherits == false) known.initial else q.inherited(x.name))?.text
+            else -> null
+        }
+        val tokens = DeclarationBlock.trim(Substitution.apply(x.value, source) ?: return null)
+        val text = if (known == null || known.syntax.isUniversal) CssToken.text(tokens) else computer.walk(known.syntax.parse(tokens, ValueContext()) ?: return false).toString()
+        return v != null && text == v.text.trim()
+    }
+    private fun measure(t: List<CssToken>, computer: Computer): Pair<Double, CalcType>? {
+        val one = t.singleOrNull() ?: return null
+        val v = when (one.type) {
+            CssTokenType.NUMBER -> return one.number to CalcType.NUMBER
+            CssTokenType.PERCENTAGE -> return one.number to CalcType.PERCENT
+            CssTokenType.DIMENSION -> computer.walk(Dimension(one.number, Matcher.lower(one.text)))
+            CssTokenType.FUNCTION -> Calc.parse(one, null)?.let { computer.walk(CalcValue(it.first, it.second)) }
+            else -> null
+        }
+        return when (v) {
+            is NumberValue -> v.value to CalcType.NUMBER
+            is Percentage -> v.value to CalcType.PERCENT
+            is Dimension -> CalcType.ofUnit(v.unit)?.let { v.value * Units.factor(v.unit) to it }
+            else -> null
+        }
+    }
+    /** The condition of one branch of `if()`. */
+    internal fun branchHolds(condition: List<CssToken>, query: () -> StyleQuery): Boolean {
+        val c = Condition.parse(Condition.parts(condition)) { x ->
+            when {
+                x.isFunction("style") -> Condition.style(x)
+                x.isFunction("supports") -> Condition.Known(Supports.test(CssToken.text(x.children)), x.toString())
+                x.isFunction("media") -> Condition.Known(MediaList.parse(CssToken.text(x.children)).matches(environment), x.toString())
+                else -> null
+            }
+        } ?: return false
+        return c.test { styleHolds(it, query()) } == true
     }
     private fun sourceOf(s: ComputedStyle, e: KiteElement) = object : Substitution.Source {
         override fun variable(name: String) = s.custom[name]?.tokens

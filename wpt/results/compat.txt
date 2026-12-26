@@ -1,11 +1,11 @@
-# compat of the Web Platform Tests: 68 of 76 tests in 14 files pass. 8 files are clean, 3 gave no result.
+# compat of the Web Platform Tests: 69 of 77 tests in 14 files pass. 9 files are clean, 2 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 compat/css-style-declaration-alias-enumeration.html 51/51
 compat/historical.html 3/3
 compat/idlharness.window.html 0/1
   - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/compat.idl."
 compat/webkit-box-item-shrink-001.html 0/0 [timeout]
-compat/webkit-box-item-shrink-002.html 0/0 [timeout]
+compat/webkit-box-item-shrink-002.html 0/0 [no result]
 compat/webkit-box-removing-triggering-anonymous-merge.html 1/1
 compat/webkit-box-vertically-centered.html 0/1
   - Child in vertically centered webkit-box is centered: assert_greater_than: expected a number but got a "undefined"
@@ -18,5 +18,5 @@ compat/webkit-mask-box-enumeration.html 0/6
   - webkitMaskBoxImageRepeat found on CSSStyleDeclaration: assert_true: expected true got false
   - and 3 more
 compat/webkit-radial-gradient-radii.html 3/3
-compat/webkit-scrollbar-parse.html 0/0 [no result]
+compat/webkit-scrollbar-parse.html 1/1
 compat/webkit-text-fill-color-currentColor.html 1/1

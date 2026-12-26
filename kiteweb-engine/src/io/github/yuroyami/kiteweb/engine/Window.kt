@@ -217,8 +217,9 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
             xml.clear()
             d.url = document.url
             d.contentType = contentType
-            forEachInclusive(d) { if (it is KiteElement && it.localName == "script") { it.isParserInserted = true; it.isAlreadyStarted = false; xmlScripts.add(it) } }
+            forEachInclusive(d) { if (it is KiteElement) it.isParserInserted = false; if (it is KiteElement && it.localName == "script") { it.isParserInserted = true; it.isAlreadyStarted = false; xmlScripts.add(it) } }
             replaceDocument(d)
+            styles.added(d)
             pumpXml()
             forEachInclusive(d) { if (it is KiteElement && it.isFrame) page.frames.added(it) }
         } else pump()

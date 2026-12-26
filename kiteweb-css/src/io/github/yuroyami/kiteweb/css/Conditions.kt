@@ -39,6 +39,8 @@ internal sealed class Condition {
     /** Something in the right form whose meaning nobody knows. */
     class Unknown(val text: String) : Condition()
     class Style(val name: String, val value: List<CssToken>?, val text: String) : Condition()
+    /** `style(10px < --x <= 20px)`. */
+    class Range(val values: List<List<CssToken>>, val signs: List<String>, val text: String) : Condition()
 
     fun write(out: StringBuilder, inner: Boolean = false) {
         when (this) {
@@ -46,6 +48,7 @@ internal sealed class Condition {
             is Known -> out.append(text)
             is Unknown -> out.append(text)
             is Style -> out.append(text)
+            is Range -> out.append(text)
             is Not -> { if (inner) out.append('('); out.append("not "); of.write(out, true); if (inner) out.append(')') }
             is All, is Any -> {
                 if (inner) out.append('(')
@@ -68,6 +71,37 @@ internal sealed class Condition {
 
     companion object {
         fun parts(tokens: List<CssToken>) = tokens.filter { it.type != CssTokenType.SPACE }
+
+        /** Reads the inside of `style(...)`. */
+        fun style(x: CssToken): Condition? {
+            fun range(u: List<CssToken>): Condition? {
+                val values = ArrayList<List<CssToken>>(); val signs = ArrayList<String>()
+                var now = ArrayList<CssToken>()
+                var i = 0
+                while (i < u.size) {
+                    val t = u[i]
+                    if (t.isDelim('<') || t.isDelim('>') || t.isDelim('=')) {
+                        val two = !t.isDelim('=') && u.getOrNull(i + 1)?.isDelim('=') == true
+                        signs.add(t.text + if (two) "=" else ""); values.add(DeclarationBlock.trim(now)); now = ArrayList()
+                        i += if (two) 2 else 1
+                    } else { now.add(t); i++ }
+                }
+                values.add(DeclarationBlock.trim(now))
+                if (signs.size !in 1..2 || values.any { it.isEmpty() } || signs.size == 2 && (signs[0][0] != signs[1][0] || signs[0] == "=")) return null
+                return Range(values, signs, x.toString())
+            }
+            fun one(t: List<CssToken>): Condition? {
+                val u = DeclarationBlock.trim(t)
+                val c = u.indexOfFirst { it.type == CssTokenType.COLON }
+                val name = u.firstOrNull()?.takeIf { it.type == CssTokenType.IDENT }
+                if (name == null || c < 0 && u.size > 1) return range(u)
+                if (c < 0) return Style(name.text, null, x.toString())
+                if (u.subList(1, c).any { it.type != CssTokenType.SPACE }) return null
+                return Style(name.text, DeclarationBlock.trim(u.subList(c + 1, u.size)), x.toString())
+            }
+            val inner = DeclarationBlock.trim(x.children)
+            return one(inner) ?: parse(parts(inner)) { b -> if (b.type == CssTokenType.ROUND) one(b.children) else null }
+        }
 
         /** Reads `not X`, `X and Y`, `X or Y`. [leaf] reads one bracket or function. */
         fun parse(t: List<CssToken>, allowOr: Boolean = true, depth: Int = 0, leaf: (CssToken) -> Condition?): Condition? {

@@ -41,6 +41,13 @@ for (const C of [G.Document, G.ShadowRoot]) defineProperty(C.prototype, 'adopted
 // ---- CSS ----
 
 {
+  // The rules change at once, and the answer comes later.
+  const { replace } = { replace(text) {
+    need(1, arguments, "replace' on 'CSSStyleSheet");
+    try { this.replaceSync(text); } catch (e) { return Promise.reject(e); }
+    return Promise.resolve(this);
+  } };
+  defineProperty(G.CSSStyleSheet.prototype, 'replace', { value: replace, writable: true, enumerable: true, configurable: true });
   const CSS = {
     escape(ident) { need(1, arguments, "escape' on 'CSS"); return H.cssEscape(str(ident)); },
     registerProperty(definition) { need(1, arguments, "registerProperty' on 'CSS"); if (!isObject(definition)) throw type("Failed to execute 'registerProperty' on 'CSS': parameter 1 is not of type 'PropertyDefinition'."); H.cssRegister(definition); },

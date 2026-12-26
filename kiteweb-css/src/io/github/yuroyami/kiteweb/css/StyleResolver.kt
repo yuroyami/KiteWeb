@@ -196,6 +196,8 @@ internal class StyleResolver(private val tree: StyleTree) {
             override fun variable(name: String) = custom[name]?.tokens
             override fun environment(name: String) = tree.environmentValue(name)
             override fun attribute(name: String) = e.getAttribute(name)
+            override fun parentVariable(name: String) = parent.custom[name]?.tokens
+            override fun holds(condition: List<CssToken>) = tree.branchHolds(condition) { StyleTree.StyleQuery(e, parent, { custom[it] }, { parent.custom[it] }, computer) }
         }
 
         fun specified(id: Int): CssValue? {
@@ -404,6 +406,8 @@ internal class StyleResolver(private val tree: StyleTree) {
         override fun variable(name: String): List<CssToken>? = value(name)?.tokens
         override fun environment(name: String) = tree.environmentValue(name)
         override fun attribute(name: String) = e.getAttribute(name)
+        override fun parentVariable(name: String) = (parent.custom[name] ?: tree.registered[name]?.initial)?.tokens
+        override fun holds(condition: List<CssToken>) = tree.branchHolds(condition) { StyleTree.StyleQuery(e, parent, { value(it) }, { parent.custom[it] ?: tree.registered[it]?.initial }, computer) }
     }
 
     private companion object {

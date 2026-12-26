@@ -1,4 +1,4 @@
-# css/selectors of the Web Platform Tests: 4951 of 6171 tests in 474 files pass. 127 files are clean, 6 gave no result.
+# css/selectors of the Web Platform Tests: 5602 of 6180 tests in 474 files pass. 300 files are clean, 7 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/selectors/active-after-relayouts.html 0/1
   - :active pseudo-class works properly when triggering a layout that changes the target's position: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
@@ -19,22 +19,10 @@ css/selectors/active-toplayer-001.html 0/3
   - With nested top layer elements, :active should stop at the innermost top layer boundary.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
 css/selectors/attribute-selector-escape.html 1/1
 css/selectors/attribute-selectors/attribute-case/cssom.html 96/96
-css/selectors/attribute-selectors/attribute-case/semantics.html 794/955
-  - [foo='BAR'] /* sanity check (match) */ <div foo="BAR"> in XML: cannot read property 'cssRules' of null
-  - [foo='bar'] /* sanity check (match) */ <div foo="bar"> in XML: cannot read property 'cssRules' of null
-  - [align='left'] /* sanity check (match) */ <div align="left"> in XML: cannot read property 'cssRules' of null
-  - and 158 more
-css/selectors/attribute-selectors/attribute-case/syntax.html 440/528
-  - [foo='BAR'] /* sanity check (valid) */ in XML: cannot read property 'cssRules' of null
-  - [baz='quux'] /* sanity check (valid) */ in XML: cannot read property 'cssRules' of null
-  - [foo='bar' i] in XML: cannot read property 'cssRules' of null
-  - and 85 more
+css/selectors/attribute-selectors/attribute-case/semantics.html 955/955
+css/selectors/attribute-selectors/attribute-case/syntax.html 528/528
 css/selectors/attribute-selectors/attribute-case/value-case-sensitivity-svg.html 3/3
-css/selectors/attribute-selectors/attribute-case/xhtml-mixed-case-attribute-ancestor.xhtml 0/4
-  - [fooBar] descendant combinator matches mixed-case attribute on HTML element: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-  - [dataItem] child combinator matches mixed-case attribute on HTML element: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-  - [fooBar] matches through an intermediate ancestor: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-  - and 1 more
+css/selectors/attribute-selectors/attribute-case/xhtml-mixed-case-attribute-ancestor.xhtml 4/4
 css/selectors/attribute-selectors/style-attribute-selector.html 11/11
 css/selectors/child-indexed-during-parse.html 6/6
 css/selectors/child-indexed-pseudo-class.html 57/57
@@ -46,11 +34,7 @@ css/selectors/dir-pseudo-on-input-element.html 10/20
   - input element whose type attribute is in the password state: assert_false: expected false got true
   - input element whose type attribute is in the text state: assert_false: expected false got true
   - and 7 more
-css/selectors/dir-selector-auto.html 17/22
-  - Updated  directionality of element div1 is rtl: assert_false: expected false got true
-  - Updated  directionality of element div1_1 is rtl: assert_false: expected false got true
-  - Updated  directionality of element div4 is rtl: assert_false: expected false got true
-  - and 2 more
+css/selectors/dir-selector-auto.html 22/22
 css/selectors/dir-selector-querySelector.html 4/4
 css/selectors/featureless-006.html 37/46
   - :not(:not(:host)) matches the shadow host: assert_equals: expected true but got false
@@ -72,7 +56,11 @@ css/selectors/focus-in-focusin-event-001.html 3/3
 css/selectors/focus-visible-001.html 0/1
   - Keyboard focus should match :focus-visible: not a function
 css/selectors/focus-visible-002.html 0/0 [no result]
-css/selectors/focus-visible-003.html 0/0 [no result]
+css/selectors/focus-visible-003.html 0/12 [timeout]
+  - Focus element SPAN#el-1 via mouse should NOT match :focus-visible as it does NOT support keyboard input: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Focus element SPAN#el-2 via mouse should NOT match :focus-visible as it does NOT support keyboard input: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Focus element SPAN#el-3 via mouse should NOT match :focus-visible as it does NOT support keyboard input: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 9 more
 css/selectors/focus-visible-004.html 0/10 [timeout]
   - Focus element SPAN#el-1 via mouse should NOT match :focus-visible as it does NOT support keyboard input - not affected by "appearance: none": promise_test: Unhandled rejection with value: object "TypeError: not a function"
   - Focus element SPAN#el-2 via mouse should NOT match :focus-visible as it does NOT support keyboard input - not affected by "appearance: none": promise_test: Unhandled rejection with value: object "TypeError: not a function"
@@ -98,7 +86,8 @@ css/selectors/focus-visible-013.html 0/1 [timeout]
 css/selectors/focus-visible-014.html 1/1
 css/selectors/focus-visible-015.html 0/1 [timeout]
   - :focus-visible does not match after script focus move: not a function
-css/selectors/focus-visible-016.html 0/0 [no result]
+css/selectors/focus-visible-016.html 0/1 [timeout]
+  - :focus-visible always match on text inputs: not a function
 css/selectors/focus-visible-017-2.html 38/38
 css/selectors/focus-visible-017.html 2/2
 css/selectors/focus-visible-018-2.html 0/0 [no result]
@@ -130,8 +119,7 @@ css/selectors/focus-visible-script-focus-005.html 1/2
   - Script focus after blur after keyboard event does match :focus-visible: not a function
 css/selectors/focus-visible-script-focus-008-b.html 1/2 [timeout]
   - Script focus after mouse click on a button that does not match :focus-visible, does NOT match :focus-visible: not a function
-css/selectors/focus-visible-script-focus-008.html 1/2 [timeout]
-  - Script focus after mouse click on a focusable element that does not match :focus-visible, does NOT match :focus-visible: not a function
+css/selectors/focus-visible-script-focus-008.html 0/0 [no result]
 css/selectors/focus-visible-script-focus-009.html 1/2 [timeout]
   - Script focus after blur after mouse click on a focusable element that does not match :focus-visible, does NOT match :focus-visible: not a function
 css/selectors/focus-visible-script-focus-010.html 1/2 [timeout]
@@ -179,16 +167,8 @@ css/selectors/has-specificity.html 8/8
 css/selectors/has-where-computed.html 1/1
 css/selectors/hash-collision-cssom.html 1/1
 css/selectors/hash-collision.html 1/1
-css/selectors/heading-prefixed.html 0/6
-  - :heading(1) matches <h:h1> in the HTML namespace: ':heading(1)' is not a valid selector.
-  - :heading(2) matches <h:h2> in the HTML namespace: ':heading(2)' is not a valid selector.
-  - :heading(3) matches <h:h3> in the HTML namespace: ':heading(3)' is not a valid selector.
-  - and 3 more
-css/selectors/heading.html 0/182
-  - <h1 data-expect-match="1"></h1> :heading: ':heading' is not a valid selector.
-  - <h1 data-expect-match="1"></h1> :heading(1): ':heading(1)' is not a valid selector.
-  - <h1 data-expect-match="1"></h1> :heading(2): ':heading(2)' is not a valid selector.
-  - and 179 more
+css/selectors/heading-prefixed.html 6/6
+css/selectors/heading.html 182/182
 css/selectors/hover-002.html 0/2 [error: Unhandled rejection: action_sequence() is not implemented by testdriver-vendor.js]
   - Hover #hovered element should make it go green: Test timed out
   - Hover #hoveredContents child should make it go green: Test timed out
@@ -218,8 +198,7 @@ css/selectors/i18n/css3-selectors-lang-010.html 0/1
   - A :lang value and a lang attribute value will NOT match if their region subtags differ.: assert_equals: expected (number) 0 but got (undefined) undefined
 css/selectors/i18n/css3-selectors-lang-011.html 0/1
   - A :lang value with language, script and region subtags will match a lang attribute value with the same language, script and region subtags.: assert_equals: expected (number) 0 but got (undefined) undefined
-css/selectors/i18n/css3-selectors-lang-012.html 0/1
-  - A :lang value with language, script and region subtags will NOT match a lang attribute value with the script subtag missing.: assert_equals: expected (number) 0 but got (undefined) undefined
+css/selectors/i18n/css3-selectors-lang-012.html 0/0 [no result]
 css/selectors/i18n/css3-selectors-lang-014.html 0/1
   - A :lang value with language and region subtags will match a lang attribute value with language, script and region subtags under CSS Selectors 4, but n: assert_equals: expected (number) 0 but got (undefined) undefined
 css/selectors/i18n/css3-selectors-lang-015.html 0/1
@@ -283,8 +262,7 @@ css/selectors/i18n/css3-selectors-lang-055.html 0/1
 css/selectors/i18n/css3-selectors-lang-056.html 0/1
   - A [lang='es'] value that matches an identical xml:lang attribute value will NOT produce styling in pages served as HTML.: assert_equals: expected (number) 50 but got (undefined) undefined
 css/selectors/i18n/lang-pseudo-class-disconnected.html 1/1
-css/selectors/i18n/lang-pseudo-class-empty-attribute.xhtml 0/1
-  - Test if empty language attributes are supported: assert_equals: expected "rgb(255, 255, 255)" but got "rgba(0, 0, 0, 0)"
+css/selectors/i18n/lang-pseudo-class-empty-attribute.xhtml 1/1
 css/selectors/invalidation/any-link-pseudo.html 1/1
 css/selectors/invalidation/attribute-added-and-removed.html 3/5
   - :nth-last-child(2 of [data-x]) after a later sibling gets the attribute: assert_array_equals: expected property 0 to be "10px" but got "20px" (expected array ["10px", "20px", "10px"] got ["20px", "10px", "10px"])
@@ -347,21 +325,17 @@ css/selectors/invalidation/has-with-pseudo-class.html 27/41
   - Set select on option: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(128, 128, 128)"
   - Before set disabled on optgroup, testing subject2: assert_equals: expected "rgb(128, 128, 128)" but got "rgb(255, 255, 0)"
   - and 11 more
-css/selectors/invalidation/heading-pseudo-class-in-has-with-headingoffset.html 33/56
-  - Initial colors: #has_heading_1: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(128, 128, 128)"
-  - Initial colors: #has_heading_1_2: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(128, 128, 128)"
+css/selectors/invalidation/heading-pseudo-class-in-has-with-headingoffset.html 35/56
+  - h1[headingoffset=1]: #has_heading_1: assert_equals: expected "rgb(128, 128, 128)" but got "rgb(255, 0, 0)"
   - h1[headingoffset=1]: #has_heading_2: assert_equals: expected "rgb(255, 165, 0)" but got "rgb(128, 128, 128)"
-  - and 20 more
-css/selectors/invalidation/heading-pseudo-class-in-has-with-slot-reassignment.html 26/39
-  - Initial (h1 slotted into slot_a): #has_heading_1: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(128, 128, 128)"
-  - h1.slot = 'b': #has_heading_1: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(128, 128, 128)"
-  - h1.slot = 'nonexistent': #has_heading_1: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(128, 128, 128)"
-  - and 10 more
-css/selectors/invalidation/heading-pseudo-class-in-has.html 55/72
-  - Append h1 to #ancestor: #has_heading_1: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(128, 128, 128)"
-  - Append h1 to #ancestor: #has_heading_1_2: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(128, 128, 128)"
-  - Append h2 to #ancestor: #has_heading_1: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(128, 128, 128)"
-  - and 14 more
+  - h1[headingoffset=2]: #has_heading_1: assert_equals: expected "rgb(128, 128, 128)" but got "rgb(255, 0, 0)"
+  - and 18 more
+css/selectors/invalidation/heading-pseudo-class-in-has-with-slot-reassignment.html 33/39
+  - ancestor[headingoffset=2]: #has_heading_1: assert_equals: expected "rgb(128, 128, 128)" but got "rgb(255, 0, 0)"
+  - ancestor[headingoffset=2]: #has_heading_3: assert_equals: expected "rgb(255, 255, 0)" but got "rgb(128, 128, 128)"
+  - h1.slot = 'b' with ancestor[headingoffset=2]: #has_heading_1: assert_equals: expected "rgb(128, 128, 128)" but got "rgb(255, 0, 0)"
+  - and 3 more
+css/selectors/invalidation/heading-pseudo-class-in-has.html 72/72
 css/selectors/invalidation/host-context-pseudo-class-in-has.html 4/6
   - After adding 'a' to #host_parent: Check #subject1 color: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
   - After adding 'a' to #host_parent: Check #subject2 color: assert_equals: expected "rgb(0, 0, 255)" but got "rgb(255, 0, 0)"
@@ -461,8 +435,7 @@ css/selectors/invalidation/state-in-has.html 0/1 [error: Uncaught TypeError: not
   - Test :has() invalidation with :state() pseudo-classes: cannot read property 'states' of undefined
 css/selectors/invalidation/subject-has-invalidation-with-display-none-anchor-element.html 0/1
   - CSS Selectors Invalidation: subject :has() invalidation with display: none anchor element: assert_equals: target display should be none expected "none" but got "block"
-css/selectors/invalidation/svg-mixed-case-attribute-xml.xhtml 0/1
-  - Mixed-case SVG attribute invalidates in XML documents: assert_equals: expected "rgb(0, 0, 0)" but got "rgba(0, 0, 0, 0)"
+css/selectors/invalidation/svg-mixed-case-attribute-xml.xhtml 1/1
 css/selectors/invalidation/svg-mixed-case-attribute.html 1/1
 css/selectors/invalidation/target-pseudo-in-has.html 0/1
   - CSS Selectors Invalidation: :target pseudo-class in :has() argument: assert_equals: parent1 should be grey without :target expected "rgb(128, 128, 128)" but got "rgb(0, 128, 0)"
@@ -520,142 +493,76 @@ css/selectors/nth-child-large-negative-b-no-overflow.html 1/7
 css/selectors/nth-last-child-invalid.html 1/1
 css/selectors/nth-last-of-type-namespace.html 2/2
 css/selectors/nth-of-type-namespace.html 3/3
-css/selectors/old-tests/css3-modsel-1.xml 0/1
-  - Groups of selectors: assert_equals: First li should be lime expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-10.xml 0/1
-  - Substring matching attribute selector (end): assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-100.xml 0/1
-  - Attribute dash-separated value selector with declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-100b.xml 0/1
-  - Attribute dash-separated value selector with declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-102b.xml 0/1
-  - Substring matching attribute value selector on end with declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-104.xml 0/1
-  - Attribute existence selector with universal namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-104b.xml 0/1
-  - Attribute existence selector with universal namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-107.xml 0/1
-  - Attribute dash-separated value selector with universal namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-107b.xml 0/1
-  - Attribute dash-separated value selector with universal namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-11.xml 0/1
-  - p[title*='bar'] matches: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-111.xml 0/1
-  - Attribute existence selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-111b.xml 0/1
-  - Attribute existence selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-113.xml 0/1
-  - Attribute space-separated value selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-113b.xml 0/1
-  - Attribute space-separated value selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-114.xml 0/1
-  - Attribute dash-separated value selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-114b.xml 0/1
-  - Attribute dash-separated value selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-118.xml 0/1
-  - NEGATED type element selector with declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-119.xml 0/1
-  - NEGATED type element selector with universal namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-120.xml 0/1
-  - NEGATED type element selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-121.xml 0/1
-  - NEGATED universal selector with declared namespace: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-123.xml 0/1
-  - NEGATED universal selector with declared namespace: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-123b.xml 0/1
-  - NEGATED universal selector with declared namespace: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-124.xml 0/1
-  - NEGATED Attribute value selector with declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-124b.xml 0/1
-  - NEGATED Attribute value selector with declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-13.xml 0/1
-  - Class selectors: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-130.xml 0/1
-  - NEGATED Attribute existence selector with universal namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-130b.xml 0/1
-  - NEGATED Attribute existence selector with universal namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-131.xml 0/1
-  - NEGATED Attribute value selector with universal namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-131b.xml 0/1
-  - NEGATED Attribute value selector with universal namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-132.xml 0/1
-  - NEGATED Attribute space-separated value selector with universal namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-132b.xml 0/1
-  - NEGATED Attribute space-separated value selector with universal namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-133.xml 0/1
-  - NEGATED Attribute dash-separated value selector with universal namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-133b.xml 0/1
-  - NEGATED Attribute dash-separated value selector with universal namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-137.xml 0/1
-  - NEGATED Attribute existence selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-137b.xml 0/1
-  - NEGATED Attribute existence selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-138.xml 0/1
-  - NEGATED Attribute value selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-138b.xml 0/1
-  - NEGATED Attribute value selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-139.xml 0/1
-  - NEGATED Attribute space-separated value selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-139b.xml 0/1
-  - NEGATED Attribute space-separated value selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-14.xml 0/2
-  - p.t1.t2 should have green background and border: assert_equals: background-color expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-  - div.test should have green background: assert_equals: background-color expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-140.xml 0/1
-  - NEGATED Attribute dash-separated value selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-140b.xml 0/1
-  - NEGATED Attribute dash-separated value selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-144.xml 0/1
-  - NEGATED :enabled:disabled pseudo-classes: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-145a.xml 0/1
-  - nth-of-type with hidden elements: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-145b.xml 0/1
-  - nth-of-type() counting includes hidden elements: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-146a.xml 0/1
-  - nth-child selector matches correctly: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-146b.xml 0/1
-  - nth-child with hidden elements: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-147a.xml 0/1
-  - nth-last-of-type() pseudo-class with collapsed elements: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-147b.xml 0/1
-  - nth-last-of-type with collapsed elements: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-14c.xml 0/1
-  - More than one class selector: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-14d.xml 0/1
-  - NEGATED More than one class selector: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-14e.xml 0/1
-  - NEGATED More than one class selector: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-15.xml 0/1
-  - ID selectors match correctly: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-150.xml 0/1
-  - :empty matches elements with only comments and PIs: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-153.xml 0/1
-  - Empty CDATA section makes the element match :empty: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-159.xml 0/1
-  - Syntax and parsing of new pseudo-elements: assert_equals: ::selection background should be lime expected "rgb(0, 255, 0)" but got "rgb(30, 144, 255)"
-css/selectors/old-tests/css3-modsel-161.xml 0/1
-  - Syntax and parsing of unknown pseudo-classes and pseudo-elements: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-171.xml 0/1
-  - Classes: XHTML global class attribute: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-174a.xml 0/1
-  - Attribute selectors with multiple attributes: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-174b.xml 0/1
-  - NEGATED Attribute selectors with multiple attributes: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-177a.xml 0/1
-  - Invalid pseudo-element selector :selection should be ignored: cannot read property 'cssRules' of undefined
+css/selectors/old-tests/css3-modsel-1.xml 1/1
+css/selectors/old-tests/css3-modsel-10.xml 1/1
+css/selectors/old-tests/css3-modsel-100.xml 1/1
+css/selectors/old-tests/css3-modsel-100b.xml 1/1
+css/selectors/old-tests/css3-modsel-102b.xml 1/1
+css/selectors/old-tests/css3-modsel-104.xml 1/1
+css/selectors/old-tests/css3-modsel-104b.xml 1/1
+css/selectors/old-tests/css3-modsel-107.xml 1/1
+css/selectors/old-tests/css3-modsel-107b.xml 1/1
+css/selectors/old-tests/css3-modsel-11.xml 1/1
+css/selectors/old-tests/css3-modsel-111.xml 1/1
+css/selectors/old-tests/css3-modsel-111b.xml 1/1
+css/selectors/old-tests/css3-modsel-113.xml 1/1
+css/selectors/old-tests/css3-modsel-113b.xml 1/1
+css/selectors/old-tests/css3-modsel-114.xml 1/1
+css/selectors/old-tests/css3-modsel-114b.xml 1/1
+css/selectors/old-tests/css3-modsel-118.xml 1/1
+css/selectors/old-tests/css3-modsel-119.xml 1/1
+css/selectors/old-tests/css3-modsel-120.xml 1/1
+css/selectors/old-tests/css3-modsel-121.xml 1/1
+css/selectors/old-tests/css3-modsel-123.xml 0/0 [no result]
+css/selectors/old-tests/css3-modsel-123b.xml 1/1
+css/selectors/old-tests/css3-modsel-124.xml 1/1
+css/selectors/old-tests/css3-modsel-124b.xml 1/1
+css/selectors/old-tests/css3-modsel-13.xml 1/1
+css/selectors/old-tests/css3-modsel-130.xml 1/1
+css/selectors/old-tests/css3-modsel-130b.xml 1/1
+css/selectors/old-tests/css3-modsel-131.xml 1/1
+css/selectors/old-tests/css3-modsel-131b.xml 1/1
+css/selectors/old-tests/css3-modsel-132.xml 1/1
+css/selectors/old-tests/css3-modsel-132b.xml 1/1
+css/selectors/old-tests/css3-modsel-133.xml 1/1
+css/selectors/old-tests/css3-modsel-133b.xml 1/1
+css/selectors/old-tests/css3-modsel-137.xml 1/1
+css/selectors/old-tests/css3-modsel-137b.xml 1/1
+css/selectors/old-tests/css3-modsel-138.xml 1/1
+css/selectors/old-tests/css3-modsel-138b.xml 1/1
+css/selectors/old-tests/css3-modsel-139.xml 1/1
+css/selectors/old-tests/css3-modsel-139b.xml 1/1
+css/selectors/old-tests/css3-modsel-14.xml 2/2
+css/selectors/old-tests/css3-modsel-140.xml 1/1
+css/selectors/old-tests/css3-modsel-140b.xml 1/1
+css/selectors/old-tests/css3-modsel-144.xml 1/1
+css/selectors/old-tests/css3-modsel-145a.xml 1/1
+css/selectors/old-tests/css3-modsel-145b.xml 1/1
+css/selectors/old-tests/css3-modsel-146a.xml 1/1
+css/selectors/old-tests/css3-modsel-146b.xml 1/1
+css/selectors/old-tests/css3-modsel-147a.xml 1/1
+css/selectors/old-tests/css3-modsel-147b.xml 1/1
+css/selectors/old-tests/css3-modsel-14c.xml 1/1
+css/selectors/old-tests/css3-modsel-14d.xml 1/1
+css/selectors/old-tests/css3-modsel-14e.xml 1/1
+css/selectors/old-tests/css3-modsel-15.xml 1/1
+css/selectors/old-tests/css3-modsel-150.xml 1/1
+css/selectors/old-tests/css3-modsel-153.xml 1/1
+css/selectors/old-tests/css3-modsel-159.xml 1/1
+css/selectors/old-tests/css3-modsel-161.xml 1/1
+css/selectors/old-tests/css3-modsel-171.xml 1/1
+css/selectors/old-tests/css3-modsel-174a.xml 1/1
+css/selectors/old-tests/css3-modsel-174b.xml 1/1
+css/selectors/old-tests/css3-modsel-177a.xml 1/1
 css/selectors/old-tests/css3-modsel-18.xml 0/1
   - Verify :hover styles: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
-css/selectors/old-tests/css3-modsel-181.xml 0/1
-  - Case sensitivity of selectors in XML: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-182.xml 0/1
-  - Namespaces and \: in selectors: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-183.xml 0/1
-  - Syntax and parsing of class selectors: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-18a.xml 0/4
-  - Initial states: assert_equals: t2 should be green initially expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
+css/selectors/old-tests/css3-modsel-181.xml 1/1
+css/selectors/old-tests/css3-modsel-182.xml 1/1
+css/selectors/old-tests/css3-modsel-183.xml 1/1
+css/selectors/old-tests/css3-modsel-18a.xml 1/4
   - t1 hover: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
   - t2 hover: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
-  - and 1 more
+  - t3 hover: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
 css/selectors/old-tests/css3-modsel-18b.xml 0/1
   - div:hover > p:first-child: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
 css/selectors/old-tests/css3-modsel-18c.xml 0/1
@@ -664,216 +571,117 @@ css/selectors/old-tests/css3-modsel-19.xml 0/1
   - Verify :active styles: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
 css/selectors/old-tests/css3-modsel-19b.xml 0/1
   - active pseudo-class on button: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
-css/selectors/old-tests/css3-modsel-2.xml 0/1
-  - address elements should have a green background.: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
+css/selectors/old-tests/css3-modsel-2.xml 1/1
 css/selectors/old-tests/css3-modsel-20.xml 0/1
   - Verify :focus matches focused elements: promise_test: Unhandled rejection with value: object "TypeError: not a function"
 css/selectors/old-tests/css3-modsel-21.xml 0/1
   - CSS3 :target pseudo-class: assert_equals: second should be green when targeted expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-21b.xml 0/1
-  - Paragraph is not target, should be green: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-21c.xml 0/1
-  - Root element background-color: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-22.xml 0/1
-  - li:lang(en-GB) matches: assert_equals: lang=en-GB should be green expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-25.xml 0/1
-  - checked pseudo-class: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-27.xml 0/1
-  - The background of the root element should be lime: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-27b.xml 0/1
-  - Impossible rules (* html, * :root) should not match: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-28.xml 0/1
-  - nth-child elements should have green background: assert_equals: t1 should be green expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-28b.xml 0/1
-  - nth-child matching elements should have green background: assert_equals: t1 should be green expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-29.xml 0/1
-  - nth-last-child matching elements should have green background: assert_equals: Element t1 should have green background expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-29b.xml 0/1
-  - nth-last-child pseudo-class matches correctly: assert_equals: t1 should be green expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-3.xml 0/1
-  - Universal selector matches expected elements: assert_equals: expected "rgb(0, 255, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-30.xml 0/1
-  - nth-of-type selector tests: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-31.xml 0/1
-  - nth-last-of-type: assert_equals: t1: p:nth-last-of-type(3) expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-32.xml 0/1
-  - CSS Selectors: :first-child: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-33.xml 0/1
-  - :last-child: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-34.xml 0/1
-  - :first-of-type: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-35.xml 0/1
-  - :last-of-type: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-36.xml 0/1
-  - :only-child matching: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-37.xml 0/1
-  - :only-of-type: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-38.xml 0/1
-  - ::first-line background-color should be lime: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-39.xml 0/1
-  - ::first-letter pseudo-element background-color should be lime: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-39a.xml 0/1
-  - ::first-letter on ::before content should be lime: assert_equals: expected "rgb(0, 255, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-39b.xml 0/1
-  - ::first-letter pseudo-element background-color should be lime: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-39c.xml 0/1
-  - ::first-letter pseudo-element with ::before pseudo-element: assert_equals: expected "rgb(0, 255, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-3a.xml 0/1
-  - Universal selector matches elements: assert_equals: expected "rgb(0, 255, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-4.xml 0/1
-  - Omitted universal selector: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-41.xml 0/1
-  - ::before pseudo-element background-color: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-41a.xml 0/1
-  - p::before has green background: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-42.xml 0/1
-  - ::after pseudo-element background-color should be lime: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-42a.xml 0/1
-  - p:after pseudo-element: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-43.xml 0/1
-  - Descendant combinator: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-43b.xml 0/1
-  - Descendant combinator: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-44.xml 0/1
-  - Child combinator: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-44b.xml 0/1
-  - Child combinator: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-44c.xml 0/1
-  - Child combinator and classes: assert_equals: t2 should be green expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-44d.xml 0/1
-  - Child combinator and IDs: assert_equals: p should have green background expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-45.xml 0/1
-  - Direct adjacent combinator: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-45b.xml 0/1
-  - Direct adjacent combinator: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-45c.xml 0/1
-  - Direct adjacent combinator and classes: assert_equals: t1 should have lime background expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-46.xml 0/1
-  - Indirect adjacent combinator: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-46b.xml 0/1
-  - Indirect adjacent combinator: assert_equals: Second paragraph should be green expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-47.xml 0/1
-  - NEGATED type element selector: assert_equals: span should be green expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-5.xml 0/1
-  - Attribute existence selector: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-50.xml 0/1
-  - NEGATED attribute existence selector: assert_equals: expected "rgb(0, 255, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-51.xml 0/1
-  - NEGATED attribute value selector: assert_equals: expected "rgb(0, 255, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-52.xml 0/1
-  - NEGATED attribute space-separated value selector: assert_equals: expected "rgb(0, 255, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-53.xml 0/1
-  - CSS3 Negated attribute dash-separated value selector: assert_equals: expected "rgb(0, 255, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-57.xml 0/1
-  - NEGATED Attribute existence selector with declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-57b.xml 0/1
-  - NEGATED Attribute existence selector with declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-6.xml 0/1
-  - address[title=foo] should be lime: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
+css/selectors/old-tests/css3-modsel-21b.xml 1/1
+css/selectors/old-tests/css3-modsel-21c.xml 1/1
+css/selectors/old-tests/css3-modsel-22.xml 1/1
+css/selectors/old-tests/css3-modsel-25.xml 1/1
+css/selectors/old-tests/css3-modsel-27.xml 1/1
+css/selectors/old-tests/css3-modsel-27b.xml 1/1
+css/selectors/old-tests/css3-modsel-28.xml 1/1
+css/selectors/old-tests/css3-modsel-28b.xml 1/1
+css/selectors/old-tests/css3-modsel-29.xml 1/1
+css/selectors/old-tests/css3-modsel-29b.xml 1/1
+css/selectors/old-tests/css3-modsel-3.xml 1/1
+css/selectors/old-tests/css3-modsel-30.xml 1/1
+css/selectors/old-tests/css3-modsel-31.xml 1/1
+css/selectors/old-tests/css3-modsel-32.xml 1/1
+css/selectors/old-tests/css3-modsel-33.xml 1/1
+css/selectors/old-tests/css3-modsel-34.xml 1/1
+css/selectors/old-tests/css3-modsel-35.xml 1/1
+css/selectors/old-tests/css3-modsel-36.xml 1/1
+css/selectors/old-tests/css3-modsel-37.xml 1/1
+css/selectors/old-tests/css3-modsel-38.xml 1/1
+css/selectors/old-tests/css3-modsel-39.xml 1/1
+css/selectors/old-tests/css3-modsel-39a.xml 1/1
+css/selectors/old-tests/css3-modsel-39b.xml 1/1
+css/selectors/old-tests/css3-modsel-39c.xml 1/1
+css/selectors/old-tests/css3-modsel-3a.xml 1/1
+css/selectors/old-tests/css3-modsel-4.xml 1/1
+css/selectors/old-tests/css3-modsel-41.xml 1/1
+css/selectors/old-tests/css3-modsel-41a.xml 1/1
+css/selectors/old-tests/css3-modsel-42.xml 1/1
+css/selectors/old-tests/css3-modsel-42a.xml 1/1
+css/selectors/old-tests/css3-modsel-43.xml 1/1
+css/selectors/old-tests/css3-modsel-43b.xml 1/1
+css/selectors/old-tests/css3-modsel-44.xml 1/1
+css/selectors/old-tests/css3-modsel-44b.xml 1/1
+css/selectors/old-tests/css3-modsel-44c.xml 1/1
+css/selectors/old-tests/css3-modsel-44d.xml 1/1
+css/selectors/old-tests/css3-modsel-45.xml 1/1
+css/selectors/old-tests/css3-modsel-45b.xml 1/1
+css/selectors/old-tests/css3-modsel-45c.xml 1/1
+css/selectors/old-tests/css3-modsel-46.xml 1/1
+css/selectors/old-tests/css3-modsel-46b.xml 1/1
+css/selectors/old-tests/css3-modsel-47.xml 1/1
+css/selectors/old-tests/css3-modsel-5.xml 1/1
+css/selectors/old-tests/css3-modsel-50.xml 1/1
+css/selectors/old-tests/css3-modsel-51.xml 1/1
+css/selectors/old-tests/css3-modsel-52.xml 1/1
+css/selectors/old-tests/css3-modsel-53.xml 1/1
+css/selectors/old-tests/css3-modsel-57.xml 1/1
+css/selectors/old-tests/css3-modsel-57b.xml 1/1
+css/selectors/old-tests/css3-modsel-6.xml 1/1
 css/selectors/old-tests/css3-modsel-63.xml 0/2
   - Negated :hover on span: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
-  - Negated :hover on link: assert_equals: Initially black expected "rgb(0, 0, 0)" but got "rgb(0, 0, 238)"
+  - Negated :hover on link: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
 css/selectors/old-tests/css3-modsel-64.xml 0/2
-  - a:active: assert_equals: Initially not active expected "rgb(0, 0, 0)" but got "rgb(0, 0, 238)"
+  - a:active: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
   - button:active: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
-css/selectors/old-tests/css3-modsel-65.xml 0/1
-  - NEGATED :focus pseudo-class: assert_equals: t1 focused is lime expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
+css/selectors/old-tests/css3-modsel-65.xml 1/1
 css/selectors/old-tests/css3-modsel-66.xml 0/1
-  - NEGATED :target pseudo-class: assert_equals: expected "rgb(255, 255, 255)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-66b.xml 0/1
-  - NEGATED :target pseudo-class: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-67.xml 0/1
-  - NEGATED :lang() pseudo-class: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-7.xml 0/1
-  - Attribute multivalue selector: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-70.xml 0/1
-  - NEGATED :checked pseudo-class: assert_equals: input should be green expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-72.xml 0/1
-  - NEGATED :root pseudo-class: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-72b.xml 0/1
-  - NEGATED :root pseudo-class: assert_equals: p should be green expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-73.xml 0/1
-  - NEGATED :nth-child() pseudo-class: assert_equals: t1 should be green expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-73b.xml 0/1
-  - NEGATED :nth-child() pseudo-class: assert_equals: t1 should be lime expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-74.xml 0/1
-  - NEGATED :nth-last-child() pseudo-class: assert_equals: u1 should be green expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-74b.xml 0/1
-  - NEGATED :nth-last-child() pseudo-class: assert_equals: t1 should have lime background expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-75.xml 0/1
-  - NEGATED :nth-of-type() pseudo-class: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-75b.xml 0/1
-  - NEGATED :nth-of-type() pseudo-class: assert_equals: t1 should be green expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-76.xml 0/1
-  - NEGATED :nth-last-of-type() pseudo-class: assert_equals: t1 should be green expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-76b.xml 0/1
-  - NEGATED :nth-last-of-type() pseudo-class: assert_equals: t1 should be green expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-77.xml 0/1
-  - NEGATED :first-child pseudo-class: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-77b.xml 0/1
-  - NEGATED :first-child pseudo-class: assert_equals: green1 should be green expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-78.xml 0/1
-  - NEGATED :last-child pseudo-class: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-78b.xml 0/1
-  - NEGATED :last-child pseudo-class: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-79.xml 0/1
-  - NEGATED :first-of-type pseudo-class: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-8.xml 0/1
-  - Attribute value selectors: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-80.xml 0/1
-  - NEGATED :last-of-type pseudo-class: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-81.xml 0/1
-  - NEGATED :only-child pseudo-class: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-81b.xml 0/1
-  - NEGATED :only-child pseudo-class: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-82.xml 0/1
-  - NEGATED :only-of-type pseudo-class: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-82b.xml 0/1
-  - NEGATED :only-of-type pseudo-class: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-86.xml 0/1
-  - Nondeterministic matching of descendant and child combinators: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-88.xml 0/1
-  - Nondeterministic matching of descendant and direct adjacent combinators: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-88b.xml 0/1
-  - Nondeterministic matching of descendant and direct adjacent combinators: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-89.xml 0/1
-  - Simple combination of descendant and child combinators: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-css/selectors/old-tests/css3-modsel-9.xml 0/1
-  - Substring matching attribute selector (beginning): assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-91.xml 0/1
-  - Type element selector with declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-92.xml 0/1
-  - Type element selector with universal namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-93.xml 0/1
-  - Type element selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-94.xml 0/1
-  - Universal selector with declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-94b.xml 0/1
-  - Universal selector with declared namespace: assert_equals: t1 should be green expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-95.xml 0/1
-  - Universal selector with universal namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-96.xml 0/1
-  - Universal selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-96b.xml 0/1
-  - Universal selector without declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-97.xml 0/1
-  - Attribute existence selector with declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-97b.xml 0/1
-  - Attribute existence selector with declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-98.xml 0/1
-  - Attribute value selector with declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-98b.xml 0/1
-  - Attribute value selector with declared namespace: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-d1.xml 0/1
-  - NEGATED Dynamic handling of :empty: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-d1b.xml 0/1
-  - Dynamic handling of :empty: assert_equals: #test1 should be green expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-d2.xml 0/1
-  - Dynamic handling of combinators: assert_equals: Initial color should be red expected "rgb(255, 0, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-d3.xml 0/1
-  - Dynamic handling of attribute selectors: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
-css/selectors/old-tests/css3-modsel-d4.xml 0/1
-  - Dynamic updating of :first-child and :last-child: assert_equals: #three should be lime expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
+  - NEGATED :target pseudo-class: assert_equals: expected "rgb(0, 0, 128)" but got "rgb(255, 255, 255)"
+css/selectors/old-tests/css3-modsel-66b.xml 1/1
+css/selectors/old-tests/css3-modsel-67.xml 1/1
+css/selectors/old-tests/css3-modsel-7.xml 1/1
+css/selectors/old-tests/css3-modsel-70.xml 1/1
+css/selectors/old-tests/css3-modsel-72.xml 1/1
+css/selectors/old-tests/css3-modsel-72b.xml 1/1
+css/selectors/old-tests/css3-modsel-73.xml 1/1
+css/selectors/old-tests/css3-modsel-73b.xml 1/1
+css/selectors/old-tests/css3-modsel-74.xml 1/1
+css/selectors/old-tests/css3-modsel-74b.xml 1/1
+css/selectors/old-tests/css3-modsel-75.xml 1/1
+css/selectors/old-tests/css3-modsel-75b.xml 1/1
+css/selectors/old-tests/css3-modsel-76.xml 1/1
+css/selectors/old-tests/css3-modsel-76b.xml 1/1
+css/selectors/old-tests/css3-modsel-77.xml 1/1
+css/selectors/old-tests/css3-modsel-77b.xml 1/1
+css/selectors/old-tests/css3-modsel-78.xml 1/1
+css/selectors/old-tests/css3-modsel-78b.xml 1/1
+css/selectors/old-tests/css3-modsel-79.xml 1/1
+css/selectors/old-tests/css3-modsel-8.xml 1/1
+css/selectors/old-tests/css3-modsel-80.xml 1/1
+css/selectors/old-tests/css3-modsel-81.xml 1/1
+css/selectors/old-tests/css3-modsel-81b.xml 1/1
+css/selectors/old-tests/css3-modsel-82.xml 1/1
+css/selectors/old-tests/css3-modsel-82b.xml 1/1
+css/selectors/old-tests/css3-modsel-86.xml 1/1
+css/selectors/old-tests/css3-modsel-88.xml 1/1
+css/selectors/old-tests/css3-modsel-88b.xml 1/1
+css/selectors/old-tests/css3-modsel-89.xml 1/1
+css/selectors/old-tests/css3-modsel-9.xml 1/1
+css/selectors/old-tests/css3-modsel-91.xml 1/1
+css/selectors/old-tests/css3-modsel-92.xml 1/1
+css/selectors/old-tests/css3-modsel-93.xml 1/1
+css/selectors/old-tests/css3-modsel-94.xml 1/1
+css/selectors/old-tests/css3-modsel-94b.xml 1/1
+css/selectors/old-tests/css3-modsel-95.xml 1/1
+css/selectors/old-tests/css3-modsel-96.xml 1/1
+css/selectors/old-tests/css3-modsel-96b.xml 1/1
+css/selectors/old-tests/css3-modsel-97.xml 1/1
+css/selectors/old-tests/css3-modsel-97b.xml 1/1
+css/selectors/old-tests/css3-modsel-98.xml 1/1
+css/selectors/old-tests/css3-modsel-98b.xml 1/1
+css/selectors/old-tests/css3-modsel-d1.xml 1/1
+css/selectors/old-tests/css3-modsel-d1b.xml 1/1
+css/selectors/old-tests/css3-modsel-d2.xml 1/1
+css/selectors/old-tests/css3-modsel-d3.xml 1/1
+css/selectors/old-tests/css3-modsel-d4.xml 1/1
 css/selectors/only-child.html 5/5
 css/selectors/only-of-type.html 5/5
 css/selectors/open-pseudo.html 1/3
@@ -893,11 +701,7 @@ css/selectors/parsing/parse-has-forgiving-selector.html 0/3
   - ":has(:where(:has(*)))" should be a valid selector: assert_equals: CSS.supports() reports the expected value expected false but got true
   - ":has(:is(.a, 123))" should be a valid selector: assert_equals: serialization should be canonical expected ":has(:is(.a, 123))" but got ":has(:is(.a))"
 css/selectors/parsing/parse-has.html 29/29
-css/selectors/parsing/parse-heading.html 18/28
-  - ":heading" should be a valid selector: ':heading' is not a valid selector.
-  - ":heading(2)" should be a valid selector: ':heading(2)' is not a valid selector.
-  - ":heading(99999)" should be a valid selector: ':heading(99999)' is not a valid selector.
-  - and 7 more
+css/selectors/parsing/parse-heading.html 28/28
 css/selectors/parsing/parse-id.html 3/3
 css/selectors/parsing/parse-is-where.html 24/45
   - ":host(:is(div .foo))" should be a valid selector: assert_equals: CSS.supports() reports the expected value expected false but got true
@@ -967,8 +771,4 @@ css/selectors/valid-invalid-pseudo.html 0/4
 css/selectors/webkit-pseudo-element.html 5/6
   - webkit-prefixed pseudo-element selectors should be accessible from CSSOM: assert_equals: expected "span::-webkit-something-invalid, #test, ::-webkit-something-nonexist123, ::-webkit-\\ escaped" but got "span::-webkit-something-invalid, #test, ::-webkit-something-nonexist123
 css/selectors/x-pseudo-element.html 1/1
-css/selectors/xml-class-selector-combinators.xml 0/4
-  - Class selector matches an ancestor in an XML namespace: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-  - Class selector matches a parent in an XML namespace: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-  - Class selector matches a previous sibling in an XML namespace: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-  - and 1 more
+css/selectors/xml-class-selector-combinators.xml 4/4

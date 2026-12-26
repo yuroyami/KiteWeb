@@ -53,7 +53,7 @@ internal class Bindings private constructor() {
     private class Entry(val name: String, val parent: String, val flags: String) { val lines = ArrayList<String>() }
 
     init {
-        val known = Behaviours().apply { nodes(); elements(); collections(); windows(); internals(); documents(); network(); forms(); selections(); styles(); layout() }.all
+        val known = Behaviours().apply { nodes(); elements(); collections(); windows(); internals(); documents(); network(); forms(); selections(); styles(); innerText(); layout() }.all
         val entries = LinkedHashMap<String, Entry>()
         var entry: Entry? = null
         for (line in (Embedded.interfacesTxt() + EXTRA + STYLE_LINES).lineSequence()) {

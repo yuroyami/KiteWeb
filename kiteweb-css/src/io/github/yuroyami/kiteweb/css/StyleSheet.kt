@@ -409,17 +409,7 @@ internal class SheetParser(private val sheet: StyleSheet) {
         return ContainerRule(if (named) t[0].text else null, condition, CssToken.text(prelude))
     }
     private fun containerLeaf(x: CssToken): Condition? {
-        if (x.isFunction("style")) {
-            val inner = DeclarationBlock.trim(x.children)
-            fun style(t: List<CssToken>): Condition? {
-                val u = DeclarationBlock.trim(t)
-                val name = u.firstOrNull()?.takeIf { it.type == CssTokenType.IDENT } ?: return null
-                val c = u.indexOfFirst { it.type == CssTokenType.COLON }
-                if (c < 0) return if (u.size == 1) Condition.Style(name.text, null, x.toString()) else null
-                return Condition.Style(name.text, DeclarationBlock.trim(u.subList(c + 1, u.size)), x.toString())
-            }
-            return style(inner) ?: Condition.parse(Condition.parts(inner)) { b -> style(b.children) }
-        }
+        if (x.isFunction("style")) return Condition.style(x)
         return Condition.feature(x, CONTAINER, CONTAINER - "orientation")
     }
 

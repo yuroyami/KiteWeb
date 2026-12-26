@@ -1,4 +1,4 @@
-# css/css-syntax of the Web Platform Tests: 386 of 527 tests in 46 files pass. 33 files are clean, 0 gave no result.
+# css/css-syntax of the Web Platform Tests: 385 of 527 tests in 46 files pass. 32 files are clean, 0 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/css-syntax/anb-parsing.html 65/67
   - "1" becomes "1": assert_equals: expected "1" but got ""
@@ -63,7 +63,8 @@ css/css-syntax/serialize-consecutive-tokens.html 57/72
   - Serialization of consecutive foo and --> tokens.: assert_not_equals: Result must have a comment between foo and --> got disallowed value "foo-->"
   - Serialization of consecutive @foo and url(bar) tokens.: assert_equals: Result must end with url(bar) expected "url(bar)" but got "l(\"bar\")"
   - and 12 more
-css/css-syntax/serialize-escape-identifiers.html 1/1
+css/css-syntax/serialize-escape-identifiers.html 0/1
+  - Rules must be the same after serialization round-trip, even with escaped characters: assert_equals: expected "@import url(\"abc\") layer({});\n@counter-style abc\\{\\}oops { }\n@keyframes abc\\{\\}oops { \n}\n@layer abc;oops!;\n@media \\( {\n}\n@counter-style abc\\{\\}oops { }\n@page 
 css/css-syntax/trailing-braces.html 1/1
 css/css-syntax/unclosed-constructs.html 4/4
 css/css-syntax/unclosed-url-at-eof.html 2/2

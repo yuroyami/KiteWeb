@@ -205,7 +205,8 @@ public object Substitution {
             if (t.type == CssTokenType.FUNCTION) {
                 val name = Matcher.lower(t.text)
                 val inner = t.children.filter { it.type != CssTokenType.SPACE }
-                if (name == "var" && (inner.isEmpty() || inner[0].type != CssTokenType.IDENT || !inner[0].text.startsWith("--") || inner[0].text.length < 3 || inner.size > 1 && inner[1].type != CssTokenType.COMMA)) return false
+                if ((name == "var" || name == "inherit") && (inner.isEmpty() || inner[0].type != CssTokenType.IDENT || !inner[0].text.startsWith("--") || inner[0].text.length < 3 || inner.size > 1 && inner[1].type != CssTokenType.COMMA)) return false
+                if (name == "if" && (inner.isEmpty() || branches(t.children) == null)) return false
                 if ((name == "env" || name == "attr") && (inner.isEmpty() || inner[0].type != CssTokenType.IDENT)) return false
             }
             if (t.children.isNotEmpty() && !isWellFormed(t.children, depth + 1)) return false
@@ -220,6 +221,10 @@ public object Substitution {
         public fun environment(name: String): List<CssToken>?
         /** The value of an attribute, or null. */
         public fun attribute(name: String): String?
+        /** What the parent has for the custom property [name]. */
+        public fun parentVariable(name: String): List<CssToken>? = null
+        /** Whether the condition of a branch of `if()` holds. */
+        public fun holds(condition: List<CssToken>): Boolean = false
     }
 
     /** More tokens than this are an attack, such as a chain of properties that each repeat the one before. */
@@ -234,7 +239,15 @@ public object Substitution {
         for (t in tokens) {
             if (t.type == CssTokenType.FUNCTION) {
                 val name = Matcher.lower(t.text)
-                if (name == "var" || name == "env" || name == "attr") {
+                if (name == "if") {
+                    var value: List<CssToken> = emptyList()
+                    for ((condition, result) in branches(t.children) ?: return null) if (condition == null || source.holds(condition)) { value = apply(result, source, depth + 1, budget) ?: return null; break }
+                    budget[0] -= value.size
+                    if (budget[0] < 0) return null
+                    out.addAll(value)
+                    continue
+                }
+                if (name == "var" || name == "env" || name == "attr" || name == "inherit") {
                     val inner = t.children
                     val first = inner.indexOfFirst { it.type != CssTokenType.SPACE }
                     val comma = inner.indexOfFirst { it.type == CssTokenType.COMMA }
@@ -242,6 +255,7 @@ public object Substitution {
                     val fallback = if (comma < 0) null else inner.subList(comma + 1, inner.size)
                     val value = when (name) {
                         "var" -> source.variable(key)
+                        "inherit" -> source.parentVariable(key)
                         "env" -> source.environment(key)
                         else -> source.attribute(key)?.let { attribute(it, inner.subList(first + 1, if (comma < 0) inner.size else comma)) } ?: if (fallback == null && inner.drop(first + 1).all { it.type == CssTokenType.SPACE }) listOf(CssToken(CssTokenType.STRING, "")) else null
                     } ?: (if (fallback != null) apply(DeclarationBlock.trim(fallback), source, depth + 1, budget) else null) ?: return null
@@ -255,6 +269,26 @@ public object Substitution {
             else out.add(CssToken(t.type, t.text, t.number, t.flag, t.signed, apply(t.children, source, depth + 1, budget) ?: return null, t.start, t.end))
         }
         return out
+    }
+
+    /** The branches of `if()`: a condition, or null for `else`, and what stands for it. Null when the form is wrong. */
+    internal fun branches(tokens: List<CssToken>): List<Pair<List<CssToken>?, List<CssToken>>>? {
+        val out = ArrayList<Pair<List<CssToken>?, List<CssToken>>>()
+        var from = 0
+        while (from < tokens.size) {
+            var end = from
+            while (end < tokens.size && tokens[end].type != CssTokenType.SEMICOLON) end++
+            val part = tokens.subList(from, end)
+            from = end + 1
+            if (part.all { it.type == CssTokenType.SPACE }) { if (from >= tokens.size && out.isNotEmpty()) break else return null }
+            val colon = part.indexOfFirst { it.type == CssTokenType.COLON }
+            if (colon < 0) return null
+            val condition = DeclarationBlock.trim(part.subList(0, colon))
+            val isElse = condition.singleOrNull()?.isIdent("else") == true
+            if (!isElse && (condition.isEmpty() || condition.any { it.type != CssTokenType.SPACE && it.type != CssTokenType.ROUND && it.type != CssTokenType.FUNCTION && !it.isIdent("not") && !it.isIdent("and") && !it.isIdent("or") })) return null
+            out.add((if (isElse) null else condition) to part.subList(colon + 1, part.size).dropWhile { it.type == CssTokenType.SPACE })
+        }
+        return out.ifEmpty { null }
     }
 
     /** `attr(name)` is a string, `attr(name type(...))`, `attr(name px)` and `attr(name raw-string)` more than that. */
