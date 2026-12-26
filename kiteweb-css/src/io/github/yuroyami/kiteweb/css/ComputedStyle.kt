@@ -29,6 +29,9 @@ public class ComputedStyle internal constructor(
     /** A place for what the layout derives from this style once. */
     public var derived: Any? = null
 
+    /** Whether the box would stand in a line if it were not out of the flow, a float or an item of a flex box. */
+    public val wasInline: Boolean get() = dependence and WAS_INLINE != 0
+
     public operator fun get(id: Int): CssValue = groups[GROUP[id]][SLOT[id]]
     public operator fun get(name: String): CssValue = get(Properties.id(name))
 
@@ -72,7 +75,7 @@ public class ComputedStyle internal constructor(
     /** Whether children of an element with this style get the same from [other]. */
     internal fun inheritsLike(other: ComputedStyle): Boolean {
         if (this === other) return true
-        if (custom !== other.custom && custom != other.custom || zoom != other.zoom || isDark != other.isDark) return false
+        if (custom !== other.custom && custom != other.custom || zoom != other.zoom || isDark != other.isDark || (dependence xor other.dependence) and FIXED_SIZE != 0) return false
         for (g in groups.indices) if (Properties.groupInherits[g] && groups[g] !== other.groups[g] && !groups[g].contentEquals(other.groups[g])) return false
         return true
     }
@@ -103,6 +106,9 @@ public class ComputedStyle internal constructor(
         internal const val USES_PLACE = 4
         internal const val USES_FONT = 8
         internal const val USES_ROOT = 16
+        internal const val WAS_INLINE = 32
+        /** The font size comes from a length, so it does not follow the usual size of the font family. */
+        internal const val FIXED_SIZE = 64
 
         /** The style that the root inherits from. */
         public val initial: ComputedStyle by lazy {

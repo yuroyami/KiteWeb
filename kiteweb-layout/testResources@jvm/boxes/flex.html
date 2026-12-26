@@ -1,0 +1,19 @@
+<!doctype html><style>.f{display:flex;border:1px solid;margin:4px}.f>*{border:1px solid red}.g{gap:10px}</style>
+<div class=f><div>one</div><div>two words</div><div style="flex:1">three</div></div>
+<div class=f><div style="flex:1">a</div><div style="flex:2">b</div><div style="flex:1 1 200px">c</div></div>
+<div class="f g" style="width:300px"><div style="flex:0 1 200px">a long text in here</div><div style="flex:0 1 300px;min-width:180px">b</div></div>
+<div class="f g" style="flex-wrap:wrap;width:300px"><div style="width:100px">1</div><div style="width:120px;height:40px">2</div><div style="width:130px">3</div><div style="flex:1">4</div><div>5555</div></div>
+<div class=f style="height:100px;align-items:center;justify-content:space-between"><div>a</div><div style="align-self:flex-end">b</div><div style="align-self:stretch">c</div><div style="align-self:flex-start">d</div></div>
+<div class=f style="flex-direction:column;height:200px"><div>h</div><div style="flex:1"><div style="height:50%">half</div></div><div style="align-self:center">foot</div></div>
+<div class=f style="flex-direction:column"><div>auto</div><div style="margin-top:auto">b</div><div style="width:50%">w</div></div>
+<div class=f style="align-items:baseline"><div style="font-size:30px">big</div><div>small</div><div style="padding:10px">p</div></div>
+<div class=f style="flex-direction:row-reverse"><div>a</div><div>b</div><div style="margin-right:auto">c</div></div>
+<div class=f style="justify-content:space-around;position:relative;height:50px"><div style="margin:auto">a</div><div style="position:absolute">abs</div><div>c</div></div>
+<div class=f style="justify-content:center;align-items:center;height:60px;position:relative"><span style="position:absolute">abs</span></div>
+<div class=f style="flex-flow:column wrap;height:100px;align-content:flex-start"><div style="height:40px">a</div><div style="height:40px">bbb</div><div style="height:40px">c</div></div>
+<div class=f style="flex-wrap:wrap-reverse;height:120px"><div style="width:60%">a</div><div style="width:60%">b</div></div>
+<div class=f><img style="width:50px;height:20px"><div style="overflow:hidden;flex:1;min-width:0;white-space:nowrap">very long text that does not wrap at all and goes on and on until the end of the line and then even more so that it is longer than the box</div></div>
+<div class=f><div style="white-space:nowrap">text</div><div>a long text that has to wrap because there is not enough room for it in this line so it goes to the next one, as you can see here in this example</div></div>
+<div style="display:inline-flex" class=f><div>in</div><div>line</div></div> text
+<div class=f><div style="display:flex;flex-direction:column"><div style="display:flex"><b>x</b><i>y</i></div><p>para</p></div><div>z</div></div>
+<div class=f style="display:-webkit-box"><div style="-webkit-box-flex:1">a</div><div>b</div></div>

@@ -1,0 +1,8 @@
+public final class io/github/yuroyami/kiteweb/testkit/SystemFonts : io/github/yuroyami/kiteweb/layout/FontSource {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/testkit/SystemFonts;
+	public fun fallback (ILjava/lang/String;IZ)Lio/github/yuroyami/kiteweb/layout/FontFace;
+	public fun family (Ljava/lang/String;)Ljava/util/List;
+	public fun generic (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+	public fun local (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/layout/FontFace;
+}
+

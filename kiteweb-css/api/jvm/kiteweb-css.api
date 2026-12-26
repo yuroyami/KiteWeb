@@ -146,6 +146,7 @@ public final class io/github/yuroyami/kiteweb/css/ComputedStyle {
 	public final fun getDerived ()Ljava/lang/Object;
 	public final fun getFontSize ()D
 	public final fun getTextColor ()Lio/github/yuroyami/kiteweb/css/CssColor;
+	public final fun getWasInline ()Z
 	public final fun getZoom ()D
 	public final fun isDark ()Z
 	public final fun isRtl ()Z

@@ -10,7 +10,9 @@ Data and algorithms from others
    Copyright WHATWG (Apple, Google, Mozilla, Microsoft), licensed BSD-3-Clause.
 
 2. Unicode Character Database 17
-   Used in: kiteweb-base .../base/IdnaData.kt and Bidi.kt
+   Used in: kiteweb-base .../base/IdnaData.kt and Bidi.kt,
+   kiteweb-layout/embed/characters.txt, and the break tests in
+   kiteweb-layout/testResources@jvm/unicode
    Copyright 1991-2025 Unicode, Inc., under the Unicode License v3
    (https://www.unicode.org/license.txt).
 
@@ -51,5 +53,5 @@ Data and algorithms from others
    Copyright W3C, licensed MIT.
 
 The code for URLs, encodings, MIME types, host names and the bidirectional
-algorithm in kiteweb-base comes from KitePDF (https://github.com/yuroyami/KitePDF),
+algorithm in kiteweb-base and the WOFF 1.0 reader in kiteweb-layout come from KitePDF (https://github.com/yuroyami/KitePDF),
 Apache License 2.0.

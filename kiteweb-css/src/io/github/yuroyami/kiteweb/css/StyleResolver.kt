@@ -260,13 +260,23 @@ internal class StyleResolver(private val tree: StyleTree) {
         computer.mathDepth = (get(P.MATH_DEPTH) as? NumberValue)?.value ?: 0.0
         early.add(P.FONT_SIZE)
         val size = specified(P.FONT_SIZE)
-        if (size != null && !(size is WideKeyword && size !== WideKeyword.INITIAL)) set(P.FONT_SIZE, Dimension.px(Computer.fontSize(computer, if (size is WideKeyword) Keyword.of("medium") else size, get(P.FONT_FAMILY))))
+        // The usual size of `monospace` is smaller, so a size that comes from a word changes with the family.
+        val mono = get(P.FONT_FAMILY).isKeyword("monospace"); val was = parent.groups.isNotEmpty() && parent[P.FONT_FAMILY].isKeyword("monospace")
+        val familyFactor = if (mono == was || parent.dependence and ComputedStyle.FIXED_SIZE != 0) 1.0 else if (mono) 13.0 / 16 else 16.0 / 13
+        var isFixed = parent.dependence and ComputedStyle.FIXED_SIZE != 0
+        if (size != null && !(size is WideKeyword && size !== WideKeyword.INITIAL)) {
+            val v = if (size is WideKeyword) Keyword.of("medium") else size
+            var px = Computer.fontSize(computer, v, get(P.FONT_FAMILY))
+            if (v is Keyword && v.name !in RELATIVE_SIZES) isFixed = false
+            else if (v is Keyword || v is Percentage || v is Dimension && v.unit in FONT_UNITS) px *= familyFactor
+            else isFixed = true
+            set(P.FONT_SIZE, Dimension.px(px))
+        }
         else if (parent.groups.isNotEmpty()) {
-            // The usual size of `monospace` is smaller, so a size that no rule named changes with the family.
-            val mono = get(P.FONT_FAMILY).isKeyword("monospace"); val was = parent[P.FONT_FAMILY].isKeyword("monospace")
-            val f = computer.zoom / parent.zoom * if (mono == was) 1.0 else if (mono) 13.0 / 16 else 16.0 / 13
+            val f = computer.zoom / parent.zoom * familyFactor
             if (f != 1.0) set(P.FONT_SIZE, Dimension.px(parent.fontSize * f))
         }
+        if (isFixed) computer.dependence = computer.dependence or ComputedStyle.FIXED_SIZE
         computer.fontSize = (get(P.FONT_SIZE) as Dimension).value
         fun snapshot() = ComputedStyle(Array(groups.size) { groups[it]?.copyOf() ?: base(it) }, custom, 0, computer.zoom, computer.isDark)
         for (id in FONT_FIRST) first(id) { computer.compute(id, it) }
@@ -302,8 +312,11 @@ internal class StyleResolver(private val tree: StyleTree) {
         val display = get(P.DISPLAY)
         if (!display.isKeyword("none") && !display.isKeyword("contents")) {
             if (isOut && !get(P.FLOAT).isKeyword("none")) set(P.FLOAT, Keyword.NONE)
-            val inFlex = parent.takeIf { it.groups.isNotEmpty() }?.word(P.DISPLAY)?.let { it.endsWith("flex") || it.endsWith("grid") } == true
-            if (isOut || !get(P.FLOAT).isKeyword("none") || root == null && pseudo == null || inFlex && pseudo != "marker") set(P.DISPLAY, Computer.blockify(display))
+            val inFlex = parent.takeIf { it.groups.isNotEmpty() }?.word(P.DISPLAY)?.let { it.endsWith("flex") || it.endsWith("grid") || it.endsWith("box") } == true
+            if (isOut || !get(P.FLOAT).isKeyword("none") || root == null && pseudo == null || inFlex && pseudo != "marker") {
+                if (display.isKeyword("inline") || display.toString().startsWith("inline") || display.isKeyword("ruby")) computer.dependence = computer.dependence or ComputedStyle.WAS_INLINE
+                set(P.DISPLAY, Computer.blockify(display))
+            }
         } else if (display.isKeyword("contents") && root == null && pseudo == null) set(P.DISPLAY, Keyword.of("block"))
         if (pseudo == "before" || pseudo == "after") { if (get(P.CONTENT).isKeyword("normal")) set(P.CONTENT, Keyword.NONE) }
         for (g in groups.indices) { val a = groups[g] ?: continue; val b = base(g); if (a.contentEquals(b)) groups[g] = b }
@@ -475,3 +488,6 @@ public object Logical {
         return if (name.startsWith("inset")) id(side) else id(name.replace("$axis-start", "-$side").replace("$axis-end", "-$side"))
     }
 }
+
+private val RELATIVE_SIZES = setOf("larger", "smaller", "math")
+private val FONT_UNITS = setOf("em", "rem", "ex", "ch", "ic", "cap", "lh", "rlh", "rex", "rch", "ric", "rcap")

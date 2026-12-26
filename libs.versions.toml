@@ -1,6 +1,10 @@
 [versions]
 # The Kotlin version is in library.module-template.yaml.
 kotlinxSerialization = "1.13.0"
+kitefont = "0.1.0"
+archivekodec = "0.2.0"
 
 [libraries]
+archivekodec = { module = "io.github.yuroyami:archivekodec", version.ref = "archivekodec" }
+kitefont = { module = "io.github.yuroyami:kitefont", version.ref = "kitefont" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerialization" }

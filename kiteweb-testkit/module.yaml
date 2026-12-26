@@ -1,0 +1,33 @@
+# Helpers for tests without a window.
+
+product:
+  type: kmp/lib
+  platforms:
+    - jvm
+
+apply:
+  - //library.module-template.yaml
+
+dependencies:
+  - //kiteweb-layout: exported
+
+settings:
+  publishing:
+    pom:
+      name: KiteWeb Testkit
+      description: >-
+        Helpers for tests of web pages without a window: the fonts of the machine and pages that run by themselves.
+
+plugins:
+  abi-check:
+    enabled: true
+    # The klibAbi check reads the klibs of these platforms, so compile them first.
+    klibPlatforms: [  ]
+  dokka:
+    enabled: true
+    moduleName: kiteweb-testkit
+    includes: [ Module.md ]
+    customStyleSheets: [ ../docs/api-theme/kite.css ]
+    templatesDir: ../dokka-templates
+    footerMessage: Apache-2.0 · KiteWeb is part of the Kite family.
+    sourceLinkUrl: https://github.com/yuroyami/KiteWeb/blob/main/kiteweb-testkit/src
