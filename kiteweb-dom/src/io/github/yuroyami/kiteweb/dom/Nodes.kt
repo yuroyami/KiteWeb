@@ -235,7 +235,7 @@ public sealed class KiteNode(ownerDocument: KiteDocument?) {
                     sibling.remove()
                     sibling = after
                 }
-                node.data = all.toString()
+                node.replaceData(node.data.length, 0, all.substring(node.data.length))
             }
             node = node.next(this)
         }

@@ -1,0 +1,422 @@
+package io.github.yuroyami.kiteweb.engine
+
+import io.github.yuroyami.kiteweb.base.*
+import io.github.yuroyami.kiteweb.dom.*
+import io.github.yuroyami.kiteweb.protocol.*
+import io.github.yuroyami.kiteweb.script.*
+
+/** A window: a document with its global object, its address and its history. */
+@OptIn(InternalKiteWebApi::class)
+internal class Window(val page: Page, document: KiteDocument, var name: String, val referrer: String) : WebObject("Window") {
+    var document: KiteDocument = document
+        private set
+    var realm = -1
+        private set
+    private var out: ScriptHandle? = null
+    private val functions = HashMap<String, ScriptHandle>()
+    var url: KiteUrl = KiteUrl.parse(document.url) ?: KiteUrl.parse("about:blank")!!
+    var origin: KiteOrigin = KiteOrigin.of(url)
+    var isFocused = false
+    var focused: KiteElement? = null
+    var isVisible = true
+    var readyState = "loading"
+    var currentScript: KiteElement? = null
+    var parser: HtmlParser? = null
+    var isClosed = false
+    val singles = HashMap<String, WebObject>()
+    val ranges = HashMap<KiteDocument, RangeSet>()
+    val observers = Observers(this)
+    val policy = Policy()
+    val waiting = Scripts.Waiting()
+
+    // Frames.
+    var parent: Window? = null
+    var frame: KiteElement? = null
+    val children = ArrayList<Window>()
+
+    /** The empty document that a frame has before it loads. */
+    var isInitial = false
+    var runsScripts = true
+
+    /** Counts the addresses that the frame went to. */
+    var navigation = 0
+
+    /** Whether the `load` event of the window around it waits for this one. */
+    var isWaited = false
+
+    /** How many loads the `load` event waits for. */
+    var blockLoad = 0
+
+    fun release() { if (isWaited) { isWaited = false; parent?.let { it.blockLoad--; it.checkLoaded() } } }
+
+    /** Tells the host something that only counts for the page itself. */
+    private fun tell(message: FromPage) { if (parent == null) page.host.send(message) }
+
+    /** The states of the history of this document: the address and the state as JSON. */
+    private class Entry(val url: String, val state: String?)
+    private val history = arrayListOf(Entry(document.url, null)).also { page.account.charge(entrySize(document.url, null)) }
+    var historyIndex = 0
+        private set
+    val historyLength: Int get() = history.size
+    val historyState: String? get() = history[historyIndex].state
+
+    /** Makes the script side of the window. A page without scripts has none. */
+    fun start() {
+        take(document)
+        if (!page.scriptsAllowed) return
+        val e = page.requireEngine()
+        page.number(this)
+        realm = e.newRealm(number, page.bindings.numbers.getValue("Window"))
+        e.drop(e.handle(realm, page.value(document, realm)))
+        // The document lives as long as the window, and so does all that hangs in it.
+        e.pin(document.scriptHandle, true)
+        e.chain(realm, page.bindings.numbers.getValue("Window"), page.value(singles.getOrPut("names") { NamedWindow(this) }, realm) as HostObject)
+        val source = "(function(H,T,DATA){" + Embedded.preludeJs() + "\n" + Embedded.webJs() + "\nreturn out;})"
+        val main = e.evaluate(realm, source, "kiteweb:prelude") as ScriptHandle
+        val tools = e.tools(realm)
+        out = try {
+            e.call(realm, main, Undefined, page.value(singles.getOrPut("internals") { Internals() }, realm), tools, page.bindings.events.toString()) as ScriptHandle
+        } catch (t: ScriptThrow) {
+            error("the prelude failed: " + e.string(realm, t.value) + "\n" + (t.value as? ScriptHandle)?.let { e.get(realm, it, "stack") })
+        }
+        e.drop(main); e.drop(tools)
+    }
+
+    private fun take(d: KiteDocument) {
+        page.adoptDocument(d)
+        d.listeners += observers
+        document = d
+    }
+
+    fun replaceDocument(d: KiteDocument) {
+        val e = page.engine?.takeIf { it.ended == null }
+        if (e != null && realm >= 0 && document.scriptHandle != 0) e.pin(document.scriptHandle, false)
+        take(d)
+        url = KiteUrl.parse(d.url) ?: url
+        page.account.charge(entrySize(d.url, null)); history[historyIndex].let { page.account.charge(-(entrySize(it.url, it.state))) }
+        history[historyIndex] = Entry(d.url, null)
+        if (e != null && realm >= 0) {
+            e.drop(e.handle(realm, page.value(d, realm)))
+            e.pin(d.scriptHandle, true)
+        }
+    }
+
+    /** Makes the window ready for new text. */
+    fun restart() { inputEnded = false; contentLoaded = false; loaded = false; readyState = "loading" }
+
+    /** Calls a function of the prelude. */
+    fun call(name: String, vararg arguments: Any?): Any? {
+        val e = page.engine ?: return Undefined
+        val f = functions.getOrPut(name) { e.get(realm, out ?: return Undefined, name) as? ScriptHandle ?: error("the prelude has no $name") }
+        return page.script(this) { e.call(realm, f, Undefined, *Array(arguments.size) { page.value(arguments[it], realm) }) }
+    }
+
+    fun function(name: String): ScriptHandle = functions.getOrPut(name) { page.engine!!.get(realm, out!!, name) as ScriptHandle }
+
+    /** The same inside of a behaviour, where errors go to the caller. */
+    fun callInside(name: String, vararg arguments: Any?): Any? {
+        val e = page.engine!!
+        return e.call(realm, function(name), Undefined, *Array(arguments.size) { page.value(arguments[it], realm) })
+    }
+
+    /** Fires an event. [init] is JSON. False when a listener said no. */
+    fun fire(target: Any, name: String, kind: String = "Event", init: String? = null, bubbles: Boolean = false, cancelable: Boolean = false): Boolean {
+        if (realm < 0 || !page.loop.let { true }) return true
+        if (name !in heard && "on$name" !in heard && !mayHaveHandler(name)) return true
+        val json = init ?: "{\"bubbles\":$bubbles,\"cancelable\":$cancelable}"
+        return call("fire", target, name, kind, ScriptJson(json)) != false
+    }
+
+    /** The names of events that somebody listens to. An event that nobody hears needs no script. */
+    val heard = HashSet<String>()
+    private var handlerVersion = -1
+    private val handlerNames = HashSet<String>()
+
+    private fun mayHaveHandler(name: String): Boolean {
+        val version = document.version
+        if (handlerVersion != version) {
+            handlerVersion = version
+            handlerNames.clear()
+            forEachInclusive(document) { n -> if (n is KiteElement) for (a in n.attributes) if (a.localName.startsWith("on")) handlerNames.add(a.localName) }
+        }
+        return "on$name" in handlerNames
+    }
+
+    fun report(value: Any?) {
+        if (reporting) return
+        reporting = true
+        try { call("report", value) } finally { reporting = false }
+    }
+
+    private var reporting = false
+
+    fun expose(name: String) { if (realm >= 0) call("expose", name) }
+
+    // ---- Loading ----
+
+    fun load(address: String, html: String?) {
+        tell(FromPage.Loading(0))
+        when {
+            html != null -> page.loop.post { feed(html); finish() }
+            address.startsWith("about:") -> page.loop.post { feed(""); finish() }
+            else -> page.loads.document(this, address)
+        }
+    }
+
+    fun begin(): HtmlParser = HtmlParser(document).also { p ->
+        parser = p
+        p.onScript = { page.scripts.fromParser(this, it) }
+    }
+
+    var contentType = "text/html"
+
+    /** Whether `document.open` made the parser, so that only `document.close` ends it. */
+    var isOpened = false
+    var scrollRestoration = "auto"
+
+    // What `named` keeps.
+    var names: Set<String> = emptySet()
+    var namesVersion = -1
+    var namesOf: KiteDocument? = null
+
+    /** `document.open`: throws the page away and waits for new text. */
+    fun reopen() {
+        document.replaceAll(null)
+        contentType = "text/html"
+        begin()
+        isOpened = true
+        restart()
+    }
+
+    fun feed(html: String) {
+        if (contentType.endsWith("xml")) { xml.append(html); return }
+        val p = parser ?: begin()
+        page.guard(this) { p.write(html) }
+        pump()
+    }
+
+    private var inputEnded = false
+    private val xml = StringBuilder()
+    private val xmlScripts = ArrayDeque<KiteElement>()
+
+    fun finish() {
+        inputEnded = true
+        if (contentType.endsWith("xml") && !isOpened) {
+            val d = parseXml(xml.toString())
+            xml.clear()
+            d.url = document.url
+            d.contentType = contentType
+            forEachInclusive(d) { if (it is KiteElement && it.localName == "script") { it.isParserInserted = true; it.isAlreadyStarted = false; xmlScripts.add(it) } }
+            replaceDocument(d)
+            pumpXml()
+            forEachInclusive(d) { if (it is KiteElement && it.isFrame) page.frames.added(it) }
+        } else pump()
+    }
+
+    private fun pumpXml() {
+        while (true) {
+            if (waiting.parserBlocking != null && !page.scripts.runBlocking(this)) return
+            page.scripts.fromParser(this, xmlScripts.removeFirstOrNull() ?: break)
+        }
+        ending()
+    }
+
+    /** Lets the parser go on after a script, and ends the page when all is read. */
+    fun pump() {
+        val p = parser ?: run { if (waiting.parserBlocking != null) pumpXml(); return }
+        while (p.isPaused) {
+            val script = waiting.parserBlocking
+            if (script != null) {
+                if (!page.scripts.runBlocking(this)) return
+            } else page.guard(this) { p.resume() }
+        }
+        if (inputEnded && !p.isFinished) { page.guard(this) { p.end() }; if (p.isPaused) { pump(); return } }
+        if (p.isFinished) { parser = null; ending() }
+    }
+
+    private fun ending() {
+        setReady("interactive")
+        page.scripts.afterParsing(this)
+    }
+
+    fun setReady(state: String) {
+        if (readyState == state) return
+        readyState = state
+        fire(document, "readystatechange")
+    }
+
+    private var contentLoaded = false
+    private var loaded = false
+
+    /** All deferred scripts ran. */
+    fun contentIsLoaded() {
+        if (contentLoaded) return
+        contentLoaded = true
+        fire(document, "DOMContentLoaded", bubbles = true)
+        tell(FromPage.Loading(1))
+        checkLoaded()
+    }
+
+    /** Fires `load` when nothing is missing any more. */
+    fun checkLoaded() {
+        if (!contentLoaded || loaded || blockLoad > 0) return
+        loaded = true
+        page.loop.post {
+            setReady("complete")
+            fire(this, "load")
+            fire(this, "pageshow", "PageTransitionEvent", "{\"persisted\":false}")
+            tell(FromPage.Loading(2))
+            frame?.let { f -> parent?.takeIf { !isClosed }?.fire(f, "load") }
+            release()
+        }
+    }
+
+    fun render() { observers.beforeRender() }
+
+    // ---- Address and history ----
+
+    fun navigate(address: String, replace: Boolean = false, byPerson: Boolean = false) {
+        val target = KiteUrl.parse(address, page.baseOf(document)) ?: throw ScriptError("SyntaxError", "'$address' is not a valid URL.")
+        if (target.scheme == "javascript") {
+            val code = KiteUrl.utf8Decode(KiteUrl.percentDecode(target.href().removePrefix("javascript:")))
+            page.loop.post { page.script(this) { e -> e.drop(e.evaluate(realm, code, document.url)) } }
+            return
+        }
+        if (target.fragment != null && target.href(true) == url.href(true)) {
+            val old = url.href()
+            val new = target.href()
+            if (old == new) return
+            setAddress(new, null, replace)
+            page.loop.post {
+                fire(this, "hashchange", "HashChangeEvent", "{\"oldURL\":${json(old)},\"newURL\":${json(new)}}")
+            }
+            return
+        }
+        send(target.href(), "GET", null, "", replace, byPerson)
+    }
+
+    /** Goes to another address, in this window. */
+    fun send(address: String, method: String, body: ByteArray?, mime: String, replace: Boolean, byPerson: Boolean) {
+        if (parent != null) page.frames.go(this, address, null, method, body, mime)
+        else page.host.send(FromPage.Navigate(address, "_self", method, body, mime, replace, byPerson, url.href(true)))
+    }
+
+    /** The same for the window that [target] names. */
+    fun sendTo(target: String, address: String, method: String, body: ByteArray?, mime: String, byPerson: Boolean) {
+        val w = page.frames.named(this, target)
+        if (w == null) page.host.send(FromPage.Navigate(address, target, method, body, mime, false, byPerson, url.href(true)))
+        else if (method == "GET") w.navigate(address, byPerson = byPerson) else w.send(address, method, body, mime, false, byPerson)
+    }
+
+    private fun entrySize(address: String, state: String?) = 100L + address.length * 2L + (state?.length ?: 0) * 2L
+    private fun drop(index: Int) { history.removeAt(index).let { page.account.charge(-(entrySize(it.url, it.state))) } }
+
+    private fun setAddress(address: String, state: String?, replace: Boolean) {
+        url = KiteUrl.parse(address)!!
+        document.url = address
+        page.account.charge(entrySize(address, state))
+        if (replace) { history[historyIndex].let { page.account.charge(-(entrySize(it.url, it.state))) }; history[historyIndex] = Entry(address, state) } else {
+            while (history.size > historyIndex + 1) drop(history.size - 1)
+            history.add(Entry(address, state))
+            historyIndex++
+            // Like other browsers, KiteWeb forgets the oldest entry after fifty.
+            if (history.size > 50) { drop(0); historyIndex-- }
+        }
+        tell(FromPage.Address(address, historyIndex, history.size, !replace))
+    }
+
+    fun pushState(state: String?, address: String?, replace: Boolean) {
+        val target = if (address == null) url else KiteUrl.parse(address, page.baseOf(document)) ?: throw ScriptError("SecurityError", "'$address' is not a valid URL.")
+        val same = KiteOrigin.of(target) == origin && target.username == url.username && target.password == url.password
+        if (!same && target.href() != url.href()) throw ScriptError("SecurityError", "A history state object with URL '${target.href()}' cannot be created in a document with origin '$origin' and URL '${url.href()}'.")
+        setAddress(target.href(), state, replace)
+    }
+
+    fun go(delta: Int) {
+        if (delta == 0) { reload(); return }
+        val to = historyIndex + delta
+        if (to in history.indices) page.loop.post { traverse(to) } else page.host.send(FromPage.Traverse(delta))
+    }
+
+    fun traverse(index: Int) {
+        if (index !in history.indices || index == historyIndex) return
+        val old = url.href()
+        historyIndex = index
+        val e = history[index]
+        url = KiteUrl.parse(e.url)!!
+        document.url = e.url
+        tell(FromPage.Address(e.url, index, history.size, false))
+        call("popState", e.state)
+        val new = url.href()
+        if (old != new && url.href(true) == KiteUrl.parse(old)!!.href(true)) fire(this, "hashchange", "HashChangeEvent", "{\"oldURL\":${json(old)},\"newURL\":${json(new)}}")
+    }
+
+    fun reload() { if (parent != null) page.frames.go(this, url.href(), frame?.attribute("srcdoc")) else page.host.send(FromPage.Navigate(url.href(), "_self", "GET", null, "", true, false, referrer)) }
+
+    fun storageChanged(m: ToPage.StorageChanged) {
+        if (m.origin != origin.toString()) return
+        val area = page.storage(0, m.origin)
+        val old = m.key?.let { area.map[it] }
+        when { m.key == null -> area.map.clear(); m.value == null -> area.map.remove(m.key!!); else -> area.map[m.key!!] = m.value!! }
+        call("storageEvent", m.key, old, m.value, m.url)
+    }
+
+    fun rangeSet(d: KiteDocument): RangeSet = ranges.getOrPut(d) { RangeSet(d).also { d.listeners += it } }
+}
+
+/** A text as JSON writes it. */
+internal fun json(text: String): String = buildString {
+    append('"')
+    for (c in text) when {
+        c == '"' -> append("\\\"")
+        c == '\\' -> append("\\\\")
+        c.code < 32 || c.code in 0xD800..0xDFFF -> append("\\u").append(c.code.toString(16).padStart(4, '0'))
+        else -> append(c)
+    }
+    append('"')
+}
+
+/** The object behind `window` that finds elements by their id or name. */
+@OptIn(InternalKiteWebApi::class)
+internal class NamedWindow(val window: Window) : WebObject("WindowProperties")
+
+@OptIn(InternalKiteWebApi::class)
+internal class Internals : WebObject("KiteInternals")
+
+/** `localStorage` or `sessionStorage` of one origin. */
+@OptIn(InternalKiteWebApi::class)
+internal class StorageArea(private val page: Page, val area: Int, val origin: String) : WebObject("Storage") {
+    val map = LinkedHashMap<String, String>()
+    private var bytes = 0L
+
+    fun load(entries: List<Pair<String, String>>) { map.clear(); entries.forEach { map[it.first] = it.second } }
+
+    fun set(key: String, value: String) {
+        val old = map[key]
+        if (old == value) return
+        val grown = bytes + value.length - (old?.length ?: -key.length)
+        if (grown > 5L shl 20) throw ScriptError("QuotaExceededError", "Setting the value of '$key' exceeded the quota.")
+        bytes = grown
+        map[key] = value
+        page.host.send(FromPage.StorageWrite(area, origin, key, value))
+    }
+
+    fun remove(key: String) {
+        val old = map.remove(key) ?: return
+        bytes -= old.length + key.length
+        page.host.send(FromPage.StorageWrite(area, origin, key, null))
+    }
+
+    fun clear() { if (map.isEmpty()) return; map.clear(); bytes = 0; page.host.send(FromPage.StorageWrite(area, origin, null, null)) }
+}
+
+/** The address after the network followed redirects. */
+@OptIn(InternalKiteWebApi::class)
+internal fun Window.redirected(to: String) {
+    val u = KiteUrl.parse(to) ?: return
+    if (u.fragment == null) u.fragment = url.fragment
+    url = u
+    document.url = u.href()
+    origin = KiteOrigin.of(u)
+    if (parent == null) page.host.send(FromPage.Address(document.url, 0, 1, false))
+}

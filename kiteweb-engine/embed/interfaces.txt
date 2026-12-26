@@ -1,0 +1,7621 @@
+# Made by tools/generate_interfaces.mjs from @webref/idl 3.88.3, which W3C extracts from the standards (MIT licence). Do not edit.
+AbortController: WK
+ a signal - - o(AbortSignal)
+ x new 0
+ m abort - 0 !a
+EventTarget: WK
+ x new 0
+ m addEventListener - 2 S?C!a
+ m removeEventListener - 2 S?C!a
+ m dispatchEvent - 1 o(Event)
+ m when - 1 S!D
+AbortSignal:EventTarget WK
+ a aborted - - b
+ a reason - - a
+ h onabort
+ m abort s 0 !a
+ m timeout s 1 l
+ m any s 1 a
+ m throwIfAborted - 0
+AbstractRange: W
+ a startOffset - - u
+ a endOffset - - u
+ a collapsed - - b
+AudioNode:EventTarget W
+ a context - - o(BaseAudioContext)
+ a numberOfInputs - - u
+ a numberOfOutputs - - u
+ a channelCount w - u
+ a channelCountMode w - S
+ a channelInterpretation w - S
+ m connect - 1 a!uu
+ m disconnect - 0 !auu
+AnalyserNode:AudioNode W
+ a fftSize w - u
+ a frequencyBinCount - - u
+ a minDecibels w - d
+ a maxDecibels w - d
+ a smoothingTimeConstant w - d
+ x new 1 o(BaseAudioContext)!D
+ m getFloatFrequencyData - 1 z
+ m getByteFrequencyData - 1 z
+ m getFloatTimeDomainData - 1 z
+ m getByteTimeDomainData - 1 z
+Animation:EventTarget W
+ a id w - S
+ a effect w - ?o(AnimationEffect)
+ a timeline w - ?o(AnimationTimeline)
+ a playbackRate w - d
+ a playState - - S
+ a replaceState - - S
+ a pending - - b
+ a ready - - a
+ a finished - - a
+ h onfinish
+ h oncancel
+ h onremove
+ x new 0 !?o(AnimationEffect)?o(AnimationTimeline)
+ m cancel - 0
+ m finish - 0
+ m play - 0
+ m pause - 0
+ m updatePlaybackRate - 1 d
+ m reverse - 0
+ m persist - 0
+ m commitStyles c 0
+AnimationEffect: W
+ m getTiming - 0
+ m getComputedTiming - 0
+ m updateTiming - 0 !D
+Event: WK
+ a type - - S
+ a target - - ?o(EventTarget)
+ a srcElement - - ?o(EventTarget)
+ a currentTarget - - ?o(EventTarget)
+ k NONE 0
+ k CAPTURING_PHASE 1
+ k AT_TARGET 2
+ k BUBBLING_PHASE 3
+ a eventPhase - - h
+ a cancelBubble w - b
+ a bubbles - - b
+ a cancelable - - b
+ a returnValue w - b
+ a defaultPrevented - - b
+ a composed - - b
+ a isTrusted u - b
+ a timeStamp - - d
+ x new 1 S!D
+ m composedPath - 0
+ m stopPropagation - 0
+ m stopImmediatePropagation - 0
+ m preventDefault - 0
+ m initEvent - 1 S!bb
+AnimationEvent:Event W
+ e animationName ""
+ e elapsedTime 0
+ e pseudoElement ""
+ e animation null
+ a animationName - - S
+ a elapsedTime - - d
+ a pseudoElement - - S
+ a animation - - ?o(CSSAnimation)
+ x new 1 S!D
+AnimationTimeline: W
+Node:EventTarget W
+ k ELEMENT_NODE 1
+ k ATTRIBUTE_NODE 2
+ k TEXT_NODE 3
+ k CDATA_SECTION_NODE 4
+ k ENTITY_REFERENCE_NODE 5
+ k ENTITY_NODE 6
+ k PROCESSING_INSTRUCTION_NODE 7
+ k COMMENT_NODE 8
+ k DOCUMENT_NODE 9
+ k DOCUMENT_TYPE_NODE 10
+ k DOCUMENT_FRAGMENT_NODE 11
+ k NOTATION_NODE 12
+ a nodeType - - h
+ a nodeName - - S
+ a baseURI - - S
+ a isConnected - - b
+ a ownerDocument - - ?o(Document)
+ a parentNode - - ?o(Node)
+ a parentElement - - ?o(Element)
+ a childNodes - - o(NodeList)
+ a firstChild - - ?o(Node)
+ a lastChild - - ?o(Node)
+ a previousSibling - - ?o(Node)
+ a nextSibling - - ?o(Node)
+ a nodeValue wc - ?S
+ a textContent wc - ?S
+ k DOCUMENT_POSITION_DISCONNECTED 1
+ k DOCUMENT_POSITION_PRECEDING 2
+ k DOCUMENT_POSITION_FOLLOWING 4
+ k DOCUMENT_POSITION_CONTAINS 8
+ k DOCUMENT_POSITION_CONTAINED_BY 16
+ k DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC 32
+ m getRootNode - 0 !D
+ m hasChildNodes - 0
+ m normalize c 0
+ m cloneNode c 0 !b
+ m isEqualNode - 1 ?o(Node)
+ m isSameNode - 1 ?o(Node)
+ m compareDocumentPosition - 1 o(Node)
+ m contains - 1 ?o(Node)
+ m lookupPrefix - 1 ?S
+ m lookupNamespaceURI - 1 ?S
+ m isDefaultNamespace - 1 ?S
+ m insertBefore c 2 o(Node)?o(Node)
+ m appendChild c 1 o(Node)
+ m replaceChild c 2 o(Node)o(Node)
+ m removeChild c 1 o(Node)
+Attr:Node W
+ a namespaceURI - - ?S
+ a prefix - - ?S
+ a localName - - S
+ a name - - S
+ a value wc - S
+ a ownerElement - - ?o(Element)
+ a specified - - b
+AudioBuffer: W
+ a sampleRate - - d
+ a length - - u
+ a duration - - d
+ a numberOfChannels - - u
+ x new 1 D
+ m getChannelData - 1 u
+ m copyFromChannel - 2 zu!u
+ m copyToChannel - 2 zu!u
+AudioScheduledSourceNode:AudioNode W
+ h onended
+ m start - 0 !d
+ m stop - 0 !d
+AudioBufferSourceNode:AudioScheduledSourceNode W
+ a buffer w - ?o(AudioBuffer)
+ a playbackRate - - o(AudioParam)
+ a detune - - o(AudioParam)
+ a loop w - b
+ a loopStart w - d
+ a loopEnd w - d
+ x new 1 o(BaseAudioContext)!D
+ m start - 0 !ddd
+BaseAudioContext:EventTarget W
+ a destination - - o(AudioDestinationNode)
+ a sampleRate - - d
+ a currentTime - - d
+ a listener - - o(AudioListener)
+ a state - - S
+ a renderQuantumSize - - u
+ a audioWorklet - - o(AudioWorklet)
+ h onstatechange
+ m createAnalyser - 0
+ m createBiquadFilter - 0
+ m createBuffer - 3 uud
+ m createBufferSource - 0
+ m createChannelMerger - 0 !u
+ m createChannelSplitter - 0 !u
+ m createConstantSource - 0
+ m createConvolver - 0
+ m createDelay - 0 !d
+ m createDynamicsCompressor - 0
+ m createGain - 0
+ m createIIRFilter - 2 aa
+ m createOscillator - 0
+ m createPanner - 0
+ m createPeriodicWave - 2 aa!D
+ m createScriptProcessor - 0 !uuu
+ m createStereoPanner - 0
+ m createWaveShaper - 0
+ m decodeAudioData p 1 z!?c?c
+AudioContext:BaseAudioContext W
+ a baseLatency - - d
+ a outputLatency - - d
+ a sinkId - - w(AudioSinkInfo)
+ h onsinkchange
+ h onerror
+ a playbackStats - - o(AudioPlaybackStats)
+ x new 0 !D
+ m getOutputTimestamp - 0
+ m resume p 0
+ m suspend p 0
+ m close p 0
+ m setSinkId p 1 a
+ m createMediaElementSource - 1 o(HTMLMediaElement)
+ m createMediaStreamSource - 1 o(MediaStream)
+ m createMediaStreamTrackSource - 1 o(MediaStreamTrack)
+ m createMediaStreamDestination - 0
+AudioDestinationNode:AudioNode W
+ a maxChannelCount - - u
+AudioListener: W
+ a positionX - - o(AudioParam)
+ a positionY - - o(AudioParam)
+ a positionZ - - o(AudioParam)
+ a forwardX - - o(AudioParam)
+ a forwardY - - o(AudioParam)
+ a forwardZ - - o(AudioParam)
+ a upX - - o(AudioParam)
+ a upY - - o(AudioParam)
+ a upZ - - o(AudioParam)
+ m setPosition - 3 ddd
+ m setOrientation - 6 dddddd
+AudioParam: W
+ a value w - d
+ a automationRate w - S
+ a defaultValue - - d
+ a minValue - - d
+ a maxValue - - d
+ m setValueAtTime - 2 dd
+ m linearRampToValueAtTime - 2 dd
+ m exponentialRampToValueAtTime - 2 dd
+ m setTargetAtTime - 3 ddd
+ m setValueCurveAtTime - 3 add
+ m cancelScheduledValues - 1 d
+ m cancelAndHoldAtTime - 1 d
+AudioParamMap: W
+ i m
+AudioPlaybackStats: W
+ a underrunDuration - - d
+ a underrunEvents - - u
+ a totalDuration - - d
+ a averageLatency - - d
+ a minimumLatency - - d
+ a maximumLatency - - d
+ m resetLatency - 0
+ m toJSON - 0
+AudioProcessingEvent:Event W
+ e playbackTime 0
+ e inputBuffer null
+ e outputBuffer null
+ a playbackTime - - d
+ a inputBuffer - - o(AudioBuffer)
+ a outputBuffer - - o(AudioBuffer)
+ x new 2 SD
+AudioSinkInfo: W
+ a type - - S
+AudioTrack: W
+ a id - - S
+ a kind - - S
+ a label - - S
+ a language - - S
+ a enabled w - b
+ a sourceBuffer - - ?o(SourceBuffer)
+AudioTrackList:EventTarget W
+ a length - - u
+ h onchange
+ h onaddtrack
+ h onremovetrack
+ x index-get 1 u
+ m getTrackById - 1 S
+Worklet: W
+ m addModule p 1 S!D
+AudioWorklet:Worklet W
+ a port - - o(MessagePort)
+WorkletGlobalScope: 
+AudioWorkletGlobalScope:WorkletGlobalScope g
+ a currentFrame - - l
+ a currentTime - - d
+ a sampleRate - - d
+ a renderQuantumSize - - u
+ a port - - o(MessagePort)
+ a performance r - o(WorkletPerformance)
+ m registerProcessor - 2 Sc
+AudioWorkletNode:AudioNode W
+ a parameters - - o(AudioParamMap)
+ a port - - o(MessagePort)
+ h onprocessorerror
+ x new 2 o(BaseAudioContext)S!D
+AudioWorkletProcessor: 
+ a port - - o(MessagePort)
+ x new 0
+BarProp: W
+ a visible - - b
+BeforeUnloadEvent:Event W
+ e returnValue ""
+ a returnValue w - S
+BiquadFilterNode:AudioNode W
+ a type w - S
+ a frequency - - o(AudioParam)
+ a detune - - o(AudioParam)
+ a Q - - o(AudioParam)
+ a gain - - o(AudioParam)
+ x new 1 o(BaseAudioContext)!D
+ m getFrequencyResponse - 3 zzz
+Blob: WK
+ a size - - l
+ a type - - S
+ x new 0 !aD
+ m slice - 0 !llS
+ m stream - 0
+ m text p 0
+ m arrayBuffer p 0
+ m textStream - 0
+ m bytes p 0
+BlobEvent:Event W
+ e data null
+ e timecode 0
+ a data - - o(Blob)
+ a timecode - - d
+ x new 2 SD
+BroadcastChannel:EventTarget WK
+ a name - - S
+ h onmessage
+ h onmessageerror
+ x new 1 S
+ m postMessage - 1 a
+ m close - 0
+BufferedChangeEvent:Event WK
+ e addedRanges null
+ e removedRanges null
+ a addedRanges - - o(TimeRanges)
+ a removedRanges - - o(TimeRanges)
+ x new 1 S!D
+ByteLengthQueuingStrategy: WK
+ a highWaterMark - - f
+ a size - - c
+ x new 1 D
+CharacterData:Node W
+ a data w - N
+ a length - - u
+ a previousElementSibling - - ?o(Element)
+ a nextElementSibling - - ?o(Element)
+ m substringData - 2 uu
+ m appendData - 1 S
+ m insertData - 2 uS
+ m deleteData - 2 uu
+ m replaceData - 3 uuS
+ m beforeHTML c 1 S!D
+ m afterHTML c 1 S!D
+ m replaceWithHTML c 1 S!D
+ m streamBeforeHTML - 0 !D
+ m streamAfterHTML - 0 !D
+ m streamReplaceWithHTML c 0 !D
+ m beforeHTMLUnsafe c 1 S!D
+ m afterHTMLUnsafe c 1 S!D
+ m replaceWithHTMLUnsafe c 1 S!D
+ m streamBeforeHTMLUnsafe - 0 !D
+ m streamAfterHTMLUnsafe - 0 !D
+ m streamReplaceWithHTMLUnsafe c 0 !D
+ m before c 0 *w(Node)
+ m after c 0 *w(Node)
+ m replaceWith c 0 *w(Node)
+ m remove c 0
+Text:CharacterData W
+ a wholeText - - S
+ a assignedSlot - - ?o(HTMLSlotElement)
+ x new 0 !S
+ m splitText - 1 u
+ m getBoxQuads - 0 !D
+ m convertQuadFromNode - 2 Da!D
+ m convertRectFromNode - 2 o(DOMRectReadOnly)a!D
+ m convertPointFromNode - 2 Da!D
+CDATASection:Text W
+CSS: WKN
+ a highlights - - o(HighlightRegistry)
+ a elementSources - - a
+ m escape - 1 S
+ m supports - 1 S!S
+ m registerProperty - 1 D
+ m number - 1 d
+ m percent - 1 d
+ m cap - 1 d
+ m ch - 1 d
+ m em - 1 d
+ m ex - 1 d
+ m ic - 1 d
+ m lh - 1 d
+ m rcap - 1 d
+ m rch - 1 d
+ m rem - 1 d
+ m rex - 1 d
+ m ric - 1 d
+ m rlh - 1 d
+ m vw - 1 d
+ m vh - 1 d
+ m vi - 1 d
+ m vb - 1 d
+ m vmin - 1 d
+ m vmax - 1 d
+ m svw - 1 d
+ m svh - 1 d
+ m svi - 1 d
+ m svb - 1 d
+ m svmin - 1 d
+ m svmax - 1 d
+ m lvw - 1 d
+ m lvh - 1 d
+ m lvi - 1 d
+ m lvb - 1 d
+ m lvmin - 1 d
+ m lvmax - 1 d
+ m dvw - 1 d
+ m dvh - 1 d
+ m dvi - 1 d
+ m dvb - 1 d
+ m dvmin - 1 d
+ m dvmax - 1 d
+ m cqw - 1 d
+ m cqh - 1 d
+ m cqi - 1 d
+ m cqb - 1 d
+ m cqmin - 1 d
+ m cqmax - 1 d
+ m cm - 1 d
+ m mm - 1 d
+ m Q - 1 d
+ m in - 1 d
+ m pt - 1 d
+ m pc - 1 d
+ m px - 1 d
+ m deg - 1 d
+ m grad - 1 d
+ m rad - 1 d
+ m turn - 1 d
+ m s - 1 d
+ m ms - 1 d
+ m Hz - 1 d
+ m kHz - 1 d
+ m dpi - 1 d
+ m dpcm - 1 d
+ m dppx - 1 d
+ m fr - 1 d
+CSSAnimation:Animation W
+ a animationName - - S
+CSSStyleValue: WK
+ m toString - 0 
+ m parse s 2 SS
+ m parseAll s 2 SS
+CSSColorValue:CSSStyleValue WK
+ m parse s 1 S
+CSSColor:CSSColorValue WK
+ a colorSpace w - w(CSSKeywordValue)
+ a channels w - a
+ a alpha w - a
+ x new 2 w(CSSKeywordValue)a!a
+CSSRule: W
+ a cssText w - S
+ a parentRule - - ?o(CSSRule)
+ a parentStyleSheet - - ?o(CSSStyleSheet)
+ a type - - h
+ k STYLE_RULE 1
+ k CHARSET_RULE 2
+ k IMPORT_RULE 3
+ k MEDIA_RULE 4
+ k FONT_FACE_RULE 5
+ k PAGE_RULE 6
+ k MARGIN_RULE 9
+ k NAMESPACE_RULE 10
+ k KEYFRAMES_RULE 7
+ k KEYFRAME_RULE 8
+ k SUPPORTS_RULE 12
+ k COUNTER_STYLE_RULE 11
+ k FONT_FEATURE_VALUES_RULE 14
+CSSGroupingRule:CSSRule W
+ a cssRules - - o(CSSRuleList)
+ m insertRule - 1 S!u
+ m deleteRule - 1 u
+CSSConditionRule:CSSGroupingRule W
+ a conditionText - - S
+CSSCounterStyleRule:CSSRule W
+ a name w - S
+ a system w - S
+ a symbols w - S
+ a additiveSymbols w - S
+ a negative w - S
+ a prefix w - S
+ a suffix w - S
+ a range w - S
+ a pad w - S
+ a speakAs w - S
+ a fallback w - S
+CSSCustomMediaRule:CSSRule W
+ a name - - S
+ a query - - a
+CSSFontFeatureValuesMap: W
+ i m
+ m set - 2 Sa
+CSSFontFeatureValuesRule:CSSRule W
+ a fontFamily w - S
+ a annotation - - o(CSSFontFeatureValuesMap)
+ a ornaments - - o(CSSFontFeatureValuesMap)
+ a stylistic - - o(CSSFontFeatureValuesMap)
+ a swash - - o(CSSFontFeatureValuesMap)
+ a characterVariant - - o(CSSFontFeatureValuesMap)
+ a styleset - - o(CSSFontFeatureValuesMap)
+CSSFontPaletteValuesRule:CSSRule W
+ a name - - S
+ a fontFamily - - S
+ a basePalette - - S
+ a overrideColors - - S
+CSSHSL:CSSColorValue WK
+ a h w - a
+ a s w - a
+ a l w - a
+ a alpha w - a
+ x new 3 aaa!a
+CSSHWB:CSSColorValue WK
+ a h w - o(CSSNumericValue)
+ a w w - a
+ a b w - a
+ a alpha w - a
+ x new 3 o(CSSNumericValue)aa!a
+CSSImageValue:CSSStyleValue WK
+CSSImportRule:CSSRule W
+ a href - - S
+ a media w - a
+ a styleSheet - - ?o(CSSStyleSheet)
+ a layerName - - ?S
+ a supportsText - - ?S
+CSSKeyframeRule:CSSRule W
+ a keyText w - S
+ a style w - a
+CSSKeyframesRule:CSSRule W
+ a name w - S
+ a cssRules - - o(CSSRuleList)
+ a length - - u
+ x index-get 1 u
+ m appendRule - 1 S
+ m deleteRule - 1 S
+ m findRule - 1 S
+CSSKeywordValue:CSSStyleValue WK
+ a value w - S
+ x new 1 S
+CSSLCH:CSSColorValue WK
+ a l w - a
+ a c w - a
+ a h w - a
+ a alpha w - a
+ x new 3 aaa!a
+CSSLab:CSSColorValue WK
+ a l w - a
+ a a w - a
+ a b w - a
+ a alpha w - a
+ x new 3 aaa!a
+CSSLayerBlockRule:CSSGroupingRule W
+ a name - - S
+CSSLayerStatementRule:CSSRule W
+ a nameList - - a
+CSSMarginRule:CSSRule W
+ a name - - S
+ a style w - a
+CSSNumericValue:CSSStyleValue WK
+ m add - 0 *a
+ m sub - 0 *a
+ m mul - 0 *a
+ m div - 0 *a
+ m min - 0 *a
+ m max - 0 *a
+ m equals - 0 *a
+ m to - 1 S
+ m toSum - 0 *S
+ m type - 0
+ m parse s 1 S
+CSSMathValue:CSSNumericValue WK
+ a operator - - S
+CSSMathClamp:CSSMathValue WK
+ a lower - - o(CSSNumericValue)
+ a value - - o(CSSNumericValue)
+ a upper - - o(CSSNumericValue)
+ x new 3 aaa
+CSSMathInvert:CSSMathValue WK
+ a value - - o(CSSNumericValue)
+ x new 1 a
+CSSMathMax:CSSMathValue WK
+ a values - - o(CSSNumericArray)
+ x new 0 *a
+CSSMathMin:CSSMathValue WK
+ a values - - o(CSSNumericArray)
+ x new 0 *a
+CSSMathNegate:CSSMathValue WK
+ a value - - o(CSSNumericValue)
+ x new 1 a
+CSSMathProduct:CSSMathValue WK
+ a values - - o(CSSNumericArray)
+ x new 0 *a
+CSSMathSum:CSSMathValue WK
+ a values - - o(CSSNumericArray)
+ x new 0 *a
+CSSTransformComponent: WK
+ m toString - 0 
+ a is2D w - b
+ m toMatrix - 0
+CSSMatrixComponent:CSSTransformComponent WK
+ a matrix w - o(DOMMatrix)
+ x new 1 o(DOMMatrixReadOnly)!D
+CSSMediaRule:CSSConditionRule W
+ a media w - a
+ a matches - - b
+CSSNamespaceRule:CSSRule W
+ a namespaceURI - - S
+ a prefix - - S
+CSSNestedDeclarations:CSSRule W
+ a style w - a
+CSSNumericArray: WK
+ i v
+ a length - - u
+ x index-get 1 u
+CSSOKLCH:CSSColorValue WK
+ a l w - a
+ a c w - a
+ a h w - a
+ a alpha w - a
+ x new 3 aaa!a
+CSSOKLab:CSSColorValue WK
+ a l w - a
+ a a w - a
+ a b w - a
+ a alpha w - a
+ x new 3 aaa!a
+CSSStyleDeclaration: W
+ a cssText wc - S
+ a length - - u
+ a parentRule - - ?o(CSSRule)
+ x index-get 1 u
+ m item - 1 u
+ m getPropertyValue - 1 S
+ m getPropertyPriority - 1 S
+ m setProperty c 2 SN!N
+ m removeProperty c 1 S
+CSSPageDescriptors:CSSStyleDeclaration W
+ a margin w - N
+ a marginTop w - N
+ a marginRight w - N
+ a marginBottom w - N
+ a marginLeft w - N
+ a margin-top w - N
+ a margin-right w - N
+ a margin-bottom w - N
+ a margin-left w - N
+ a size w - N
+ a pageOrientation w - N
+ a page-orientation w - N
+ a marks w - N
+ a bleed w - N
+CSSPageRule:CSSGroupingRule W
+ a selectorText w - S
+ a style w - a
+CSSPerspective:CSSTransformComponent WK
+ a length w - a
+ x new 1 a
+CSSPositionTryDescriptors:CSSStyleDeclaration W
+ a margin w - S
+ a marginTop w - S
+ a marginRight w - S
+ a marginBottom w - S
+ a marginLeft w - S
+ a marginBlock w - S
+ a marginBlockStart w - S
+ a marginBlockEnd w - S
+ a marginInline w - S
+ a marginInlineStart w - S
+ a marginInlineEnd w - S
+ a margin-top w - S
+ a margin-right w - S
+ a margin-bottom w - S
+ a margin-left w - S
+ a margin-block w - S
+ a margin-block-start w - S
+ a margin-block-end w - S
+ a margin-inline w - S
+ a margin-inline-start w - S
+ a margin-inline-end w - S
+ a inset w - S
+ a insetBlock w - S
+ a insetBlockStart w - S
+ a insetBlockEnd w - S
+ a insetInline w - S
+ a insetInlineStart w - S
+ a insetInlineEnd w - S
+ a top w - S
+ a left w - S
+ a right w - S
+ a bottom w - S
+ a inset-block w - S
+ a inset-block-start w - S
+ a inset-block-end w - S
+ a inset-inline w - S
+ a inset-inline-start w - S
+ a inset-inline-end w - S
+ a width w - S
+ a minWidth w - S
+ a maxWidth w - S
+ a height w - S
+ a minHeight w - S
+ a maxHeight w - S
+ a blockSize w - S
+ a minBlockSize w - S
+ a maxBlockSize w - S
+ a inlineSize w - S
+ a minInlineSize w - S
+ a maxInlineSize w - S
+ a min-width w - S
+ a max-width w - S
+ a min-height w - S
+ a max-height w - S
+ a block-size w - S
+ a min-block-size w - S
+ a max-block-size w - S
+ a inline-size w - S
+ a min-inline-size w - S
+ a max-inline-size w - S
+ a placeSelf w - S
+ a alignSelf w - S
+ a justifySelf w - S
+ a place-self w - S
+ a align-self w - S
+ a justify-self w - S
+ a positionAnchor w - S
+ a position-anchor w - S
+ a positionArea w - S
+ a position-area w - S
+CSSPositionTryRule:CSSRule W
+ a name - - S
+ a style w - a
+CSSPropertyRule:CSSRule W
+ a name - - S
+ a syntax - - S
+ a inherits - - b
+ a initialValue - - ?S
+CSSPseudoElement: W
+ a type - - S
+ a element - - o(Element)
+ a parent - - a
+ a selectorText - - S
+ m pseudo - 1 S
+ m getBoxQuads - 0 !D
+ m convertQuadFromNode - 2 Da!D
+ m convertRectFromNode - 2 o(DOMRectReadOnly)a!D
+ m convertPointFromNode - 2 Da!D
+CSSRGB:CSSColorValue WK
+ a r w - a
+ a g w - a
+ a b w - a
+ a alpha w - a
+ x new 3 aaa!a
+CSSRotate:CSSTransformComponent WK
+ a x w - a
+ a y w - a
+ a z w - a
+ a angle w - o(CSSNumericValue)
+ x new 1 a!aao(CSSNumericValue)
+CSSRuleList: W
+ a length - - u
+ x index-get 1 u
+ m item - 1 u
+CSSScale:CSSTransformComponent WK
+ a x w - a
+ a y w - a
+ a z w - a
+ x new 2 aa!a
+CSSScopeRule:CSSGroupingRule W
+ a start - - ?S
+ a end - - ?S
+CSSSkew:CSSTransformComponent WK
+ a ax w - o(CSSNumericValue)
+ a ay w - o(CSSNumericValue)
+ x new 2 o(CSSNumericValue)o(CSSNumericValue)
+CSSSkewX:CSSTransformComponent WK
+ a ax w - o(CSSNumericValue)
+ x new 1 o(CSSNumericValue)
+CSSSkewY:CSSTransformComponent WK
+ a ay w - o(CSSNumericValue)
+ x new 1 o(CSSNumericValue)
+CSSStartingStyleRule:CSSGroupingRule W
+CSSStyleProperties:CSSStyleDeclaration W
+ a cssFloat wc - N
+CSSStyleRule:CSSGroupingRule W
+ a selectorText w - S
+ a style w - a
+ a styleMap - - o(StylePropertyMap)
+StyleSheet: W
+ a type - - S
+ a href - - ?S
+ a ownerNode - - a
+ a parentStyleSheet - - ?o(CSSStyleSheet)
+ a title - - ?S
+ a media w - a
+ a disabled w - b
+CSSStyleSheet:StyleSheet W
+ a ownerRule - - ?o(CSSRule)
+ a cssRules - - o(CSSRuleList)
+ a rules - - o(CSSRuleList)
+ x new 0 !D
+ m insertRule - 1 S!u
+ m deleteRule - 1 u
+ m replace p 1 S
+ m replaceSync - 1 S
+ m addRule - 0 !SSu
+ m removeRule - 0 !u
+CSSSupportsRule:CSSConditionRule W
+ a matches - - b
+CSSTransformValue:CSSStyleValue WK
+ i v
+ a length - - u
+ a is2D - - b
+ x new 1 a
+ x index-get 1 u
+ x index-set 2 uo(CSSTransformComponent)
+ m toMatrix - 0
+CSSTransition:Animation W
+ a transitionProperty - - S
+CSSTranslate:CSSTransformComponent WK
+ a x w - o(CSSNumericValue)
+ a y w - o(CSSNumericValue)
+ a z w - o(CSSNumericValue)
+ x new 2 o(CSSNumericValue)o(CSSNumericValue)!o(CSSNumericValue)
+CSSUnitValue:CSSNumericValue WK
+ a value w - d
+ a unit - - S
+ x new 2 dS
+CSSUnparsedValue:CSSStyleValue WK
+ i v
+ a length - - u
+ x new 1 a
+ x index-get 1 u
+ x index-set 2 uw(CSSVariableReferenceValue)
+CSSVariableReferenceValue: WK
+ a variable w - S
+ a fallback - - ?o(CSSUnparsedValue)
+ x new 1 S!?o(CSSUnparsedValue)
+CSSViewTransitionRule:CSSRule W
+ a navigation - - S
+ a types - - a
+Cache: WK
+ m match p 1 w(Request)!D
+ m matchAll p 0 !w(Request)D
+ m add p 1 w(Request)
+ m addAll p 1 a
+ m put p 2 w(Request)o(Response)
+ m delete p 1 w(Request)!D
+ m keys p 0 !w(Request)D
+CacheStorage: WK
+ m match p 1 w(Request)!D
+ m has p 1 S
+ m open p 1 S
+ m delete p 1 S
+ m keys p 0
+MediaStreamTrack:EventTarget WK
+ a kind - - S
+ a id - - S
+ a label - - S
+ a enabled w - b
+ a muted - - b
+ h onmute
+ h onunmute
+ a readyState - - S
+ h onended
+ a contentHint w - S
+ m clone - 0
+ m stop - 0
+ m getCapabilities - 0
+ m getConstraints - 0
+ m getSettings - 0
+ m applyConstraints p 0 !D
+CanvasCaptureMediaStreamTrack:MediaStreamTrack W
+ a canvas - - o(HTMLCanvasElement)
+ m requestFrame - 0
+CanvasGradient: WK
+ m addColorStop - 2 dS
+CanvasPattern: WK
+ m setTransform - 0 !D
+CanvasRenderingContext2D: W
+ a canvas - - o(HTMLCanvasElement)
+ a globalAlpha w - f
+ a globalCompositeOperation w - S
+ a imageSmoothingEnabled w - b
+ a imageSmoothingQuality w - S
+ a strokeStyle w - a
+ a fillStyle w - a
+ a shadowOffsetX w - f
+ a shadowOffsetY w - f
+ a shadowBlur w - f
+ a shadowColor w - S
+ a filter w - S
+ a lineWidth w - f
+ a lineCap w - S
+ a lineJoin w - S
+ a miterLimit w - f
+ a lineDashOffset w - f
+ a lang w - S
+ a font w - S
+ a textAlign w - S
+ a textBaseline w - S
+ a direction w - S
+ a letterSpacing w - S
+ a fontKerning w - S
+ a fontStretch w - S
+ a fontVariantCaps w - S
+ a textRendering w - S
+ a wordSpacing w - S
+ m getContextAttributes - 0
+ m save - 0
+ m restore - 0
+ m reset - 0
+ m isContextLost - 0
+ m scale - 2 ff
+ m rotate - 1 f
+ m translate - 2 ff
+ m transform - 6 ffffff
+ m getTransform - 0
+ m setTransform - 0 !afffff
+ m resetTransform - 0
+ m createLinearGradient - 4 dddd
+ m createRadialGradient - 6 dddddd
+ m createConicGradient - 3 ddd
+ m createPattern - 2 aN
+ m clearRect - 4 ffff
+ m fillRect - 4 ffff
+ m strokeRect - 4 ffff
+ m beginPath - 0
+ m fill - 0 !w(Path2D)S
+ m stroke - 0 !o(Path2D)
+ m clip - 0 !w(Path2D)S
+ m isPointInPath - 2 af!aS
+ m isPointInStroke - 2 af!f
+ m drawFocusIfNeeded - 1 a!o(Element)
+ m fillText - 3 Sff!f
+ m strokeText - 3 Sff!f
+ m measureText - 1 S
+ m drawImage - 3 aff!ffffff
+ m createImageData - 1 a!iD
+ m getImageData - 4 iiii!D
+ m putImageData - 3 o(ImageData)ii!iiii
+ m setLineDash - 1 a
+ m getLineDash - 0
+ m closePath - 0
+ m moveTo - 2 ff
+ m lineTo - 2 ff
+ m quadraticCurveTo - 4 ffff
+ m bezierCurveTo - 6 ffffff
+ m arcTo - 5 fffff
+ m rect - 4 ffff
+ m roundRect - 4 ffff!a
+ m arc - 5 fffff!b
+ m ellipse - 7 fffffff!b
+CaretPosition: W
+ a offsetNode - - o(Node)
+ a offset - - u
+ m getClientRect - 0
+ChannelMergerNode:AudioNode W
+ x new 1 o(BaseAudioContext)!D
+ChannelSplitterNode:AudioNode W
+ x new 1 o(BaseAudioContext)!D
+ChapterInformation: W
+ a title - - S
+ a startTime - - d
+ a artwork - - a
+CharacterBoundsUpdateEvent:Event W
+ e rangeStart 0
+ e rangeEnd 0
+ a rangeStart - - u
+ a rangeEnd - - u
+ x new 1 S!D
+Client: K
+ a url - - S
+ a frameType - - S
+ a id - - S
+ a type - - S
+ a lifecycleState - - S
+ m postMessage - 1 a!a
+Clients: K
+ m get p 1 S
+ m matchAll p 0 !D
+ m openWindow p 1 S
+ m claim p 0
+Clipboard:EventTarget W
+ m read p 0 !D
+ m readText p 0
+ m write p 1 a
+ m writeText p 1 S
+ClipboardChangeEvent:Event W
+ e types []
+ e changeId 0
+ a types - - a
+ a changeId - - a
+ x new 1 S!D
+ClipboardEvent:Event W
+ e clipboardData null
+ a clipboardData - - ?o(DataTransfer)
+ x new 1 S!D
+ClipboardItem: W
+ a presentationStyle - - S
+ a types - - a
+ x new 1 a!D
+ m getType p 1 S
+ m supports s 1 S
+CloseEvent:Event WK
+ e wasClean false
+ e code 0
+ e reason ""
+ a wasClean - - b
+ a code - - h
+ a reason - - S
+ x new 1 S!D
+CloseWatcher:EventTarget W
+ h oncancel
+ h onclose
+ x new 0 !D
+ m requestClose - 0
+ m close - 0
+ m destroy - 0
+CommandEvent:Event W
+ e source null
+ e command ""
+ a source - - ?o(Element)
+ a command - - S
+ x new 1 S!D
+Comment:CharacterData W
+ x new 0 !S
+UIEvent:Event W
+ e view null
+ e detail 0
+ e which 0
+ a view - - ?o(Window)
+ a detail - - i
+ a which - - u
+ x new 1 S!D
+ m initUIEvent - 1 S!bb?o(Window)i
+CompositionEvent:UIEvent W
+ e data ""
+ a data - - S
+ x new 1 S!D
+ m initCompositionEvent - 1 S!bbaS
+CompressionStream: WK
+ a readable - - o(ReadableStream)
+ a writable - - o(WritableStream)
+ x new 1 S
+ConstantSourceNode:AudioScheduledSourceNode W
+ a offset - - o(AudioParam)
+ x new 1 o(BaseAudioContext)!D
+ContentVisibilityAutoStateChangeEvent:Event W
+ e skipped false
+ a skipped - - b
+ x new 1 S!D
+ConvolverNode:AudioNode W
+ a buffer w - ?o(AudioBuffer)
+ a normalize w - b
+ x new 1 o(BaseAudioContext)!D
+CookieChangeEvent:Event W
+ e changed null
+ e deleted null
+ a changed - - a
+ a deleted - - a
+ x new 1 S!D
+CookieStore:EventTarget WK
+ h onchange
+ m get p 0 !a
+ m getAll p 0 !a
+ m set p 1 a!S
+ m delete p 1 a
+CookieStoreManager: WK
+ m subscribe p 1 a
+ m getSubscriptions p 0
+ m unsubscribe p 1 a
+CountQueuingStrategy: WK
+ a highWaterMark - - f
+ a size - - c
+ x new 1 D
+Crypto: WK
+ a subtle - - o(SubtleCrypto)
+ m getRandomValues - 1 z
+ m randomUUID - 0
+CryptoKey: WK
+ a type - - S
+ a extractable - - b
+ a algorithm - - a
+ a usages - - a
+CustomElementRegistry: W
+ x new 0
+ m define c 2 Sc!D
+ m get - 1 S
+ m getName - 1 c
+ m whenDefined p 1 S
+ m upgrade c 1 o(Node)
+ m initialize c 1 o(Node)
+CustomEvent:Event WK
+ e detail null
+ a detail - - a
+ x new 1 S!D
+ m initCustomEvent - 1 S!bba
+CustomStateSet: W
+ i s
+DOMException: WK
+ a name - - S
+ a message - - S
+ a code - - h
+ k INDEX_SIZE_ERR 1
+ k DOMSTRING_SIZE_ERR 2
+ k HIERARCHY_REQUEST_ERR 3
+ k WRONG_DOCUMENT_ERR 4
+ k INVALID_CHARACTER_ERR 5
+ k NO_DATA_ALLOWED_ERR 6
+ k NO_MODIFICATION_ALLOWED_ERR 7
+ k NOT_FOUND_ERR 8
+ k NOT_SUPPORTED_ERR 9
+ k INUSE_ATTRIBUTE_ERR 10
+ k INVALID_STATE_ERR 11
+ k SYNTAX_ERR 12
+ k INVALID_MODIFICATION_ERR 13
+ k NAMESPACE_ERR 14
+ k INVALID_ACCESS_ERR 15
+ k VALIDATION_ERR 16
+ k TYPE_MISMATCH_ERR 17
+ k SECURITY_ERR 18
+ k NETWORK_ERR 19
+ k ABORT_ERR 20
+ k URL_MISMATCH_ERR 21
+ k QUOTA_EXCEEDED_ERR 22
+ k TIMEOUT_ERR 23
+ k INVALID_NODE_TYPE_ERR 24
+ k DATA_CLONE_ERR 25
+ x new 0 !SS
+DOMImplementation: W
+ m createDocumentType - 3 SSS
+ m createDocument - 2 ?SN!?o(DocumentType)
+ m createHTMLDocument - 0 !S
+ m hasFeature - 0
+DOMMatrixReadOnly: WK
+ a a - - f
+ a b - - f
+ a c - - f
+ a d - - f
+ a e - - f
+ a f - - f
+ a m11 - - f
+ a m12 - - f
+ a m13 - - f
+ a m14 - - f
+ a m21 - - f
+ a m22 - - f
+ a m23 - - f
+ a m24 - - f
+ a m31 - - f
+ a m32 - - f
+ a m33 - - f
+ a m34 - - f
+ a m41 - - f
+ a m42 - - f
+ a m43 - - f
+ a m44 - - f
+ a is2D - - b
+ a isIdentity - - b
+ m toString - 0 
+ x new 0 !a
+ m fromMatrix s 0 !D
+ m fromFloat32Array s 1 z
+ m fromFloat64Array s 1 z
+ m translate - 0 !fff
+ m scale - 0 !ffffff
+ m scaleNonUniform - 0 !ff
+ m scale3d - 0 !ffff
+ m rotate - 0 !fff
+ m rotateFromVector - 0 !ff
+ m rotateAxisAngle - 0 !ffff
+ m skewX - 0 !f
+ m skewY - 0 !f
+ m multiply - 0 !D
+ m flipX - 0
+ m flipY - 0
+ m inverse - 0
+ m transformPoint - 0 !D
+ m toFloat32Array - 0
+ m toFloat64Array - 0
+ m toJSON - 0
+DOMMatrix:DOMMatrixReadOnly WK
+ a a w - f
+ a b w - f
+ a c w - f
+ a d w - f
+ a e w - f
+ a f w - f
+ a m11 w - f
+ a m12 w - f
+ a m13 w - f
+ a m14 w - f
+ a m21 w - f
+ a m22 w - f
+ a m23 w - f
+ a m24 w - f
+ a m31 w - f
+ a m32 w - f
+ a m33 w - f
+ a m34 w - f
+ a m41 w - f
+ a m42 w - f
+ a m43 w - f
+ a m44 w - f
+ x new 0 !a
+ m fromMatrix s 0 !D
+ m fromFloat32Array s 1 z
+ m fromFloat64Array s 1 z
+ m multiplySelf - 0 !D
+ m preMultiplySelf - 0 !D
+ m translateSelf - 0 !fff
+ m scaleSelf - 0 !ffffff
+ m scale3dSelf - 0 !ffff
+ m rotateSelf - 0 !fff
+ m rotateFromVectorSelf - 0 !ff
+ m rotateAxisAngleSelf - 0 !ffff
+ m skewXSelf - 0 !f
+ m skewYSelf - 0 !f
+ m invertSelf - 0
+ m setMatrixValue - 1 S
+DOMParser: W
+ x new 0
+ m parseFromString - 2 SS
+DOMPointReadOnly: WK
+ a x - - f
+ a y - - f
+ a z - - f
+ a w - - f
+ x new 0 !ffff
+ m fromPoint s 0 !D
+ m matrixTransform - 0 !D
+ m toJSON - 0
+DOMPoint:DOMPointReadOnly WK
+ a x w - f
+ a y w - f
+ a z w - f
+ a w w - f
+ x new 0 !ffff
+ m fromPoint s 0 !D
+DOMQuad: WK
+ a p1 - - o(DOMPoint)
+ a p2 - - o(DOMPoint)
+ a p3 - - o(DOMPoint)
+ a p4 - - o(DOMPoint)
+ x new 0 !DDDD
+ m fromRect s 0 !D
+ m fromQuad s 0 !D
+ m getBounds - 0
+ m toJSON - 0
+DOMRectReadOnly: WK
+ a x - - f
+ a y - - f
+ a width - - f
+ a height - - f
+ a top - - f
+ a right - - f
+ a bottom - - f
+ a left - - f
+ x new 0 !ffff
+ m fromRect s 0 !D
+ m toJSON - 0
+DOMRect:DOMRectReadOnly WK
+ a x w - f
+ a y w - f
+ a width w - f
+ a height w - f
+ x new 0 !ffff
+ m fromRect s 0 !D
+DOMRectList: W
+ a length - - u
+ x index-get 1 u
+ m item - 1 u
+DOMStringList: WK
+ a length - - u
+ x index-get 1 u
+ m item - 1 u
+ m contains - 1 S
+DOMStringMap: Wo
+ x name-get 1 S
+ x name-set 2 SS
+ x name-delete 1 S
+DOMTokenList: W
+ a length - - u
+ a value wc - S
+ t value
+ i v
+ x index-get 1 u
+ m item - 1 u
+ m contains - 1 S
+ m add c 0 *S
+ m remove c 0 *S
+ m toggle c 1 S!b
+ m replace c 2 SS
+ m supports - 1 S
+DataTransfer: W
+ a dropEffect w - S
+ a effectAllowed w - S
+ a items - - o(DataTransferItemList)
+ a types - - a
+ a files - - o(FileList)
+ x new 0
+ m setDragImage - 3 o(Element)ii
+ m getData - 1 S
+ m setData - 2 SS
+ m clearData - 0 !S
+DataTransferItem: W
+ a kind - - S
+ a type - - S
+ m getAsString - 1 ?c
+ m getAsFile - 0
+DataTransferItemList: W
+ a length - - u
+ x index-get 1 u
+ m add - 1 w(File)!S
+ m remove - 1 u
+ m clear - 0
+DecompressionStream: WK
+ a readable - - o(ReadableStream)
+ a writable - - o(WritableStream)
+ x new 1 S
+WorkerGlobalScope:EventTarget K
+ a self - - o(WorkerGlobalScope)
+ a location - - o(WorkerLocation)
+ a navigator - - o(WorkerNavigator)
+ h onerror
+ h onlanguagechange
+ h onoffline
+ h ononline
+ h onrejectionhandled
+ h onunhandledrejection
+ a fonts - - o(FontFaceSet)
+ a origin r - S
+ a isSecureContext - - b
+ a crossOriginIsolated - - b
+ a performance r - o(Performance)
+ a scheduler r - o(Scheduler)
+ a caches - - o(CacheStorage)
+ a trustedTypes - - o(TrustedTypePolicyFactory)
+ a crypto - - o(Crypto)
+ m importScripts - 0 *S
+ m reportError - 1 a
+ m btoa - 1 S
+ m atob - 1 S
+ m setTimeout - 1 a!i*a
+ m clearTimeout - 0 !i
+ m setInterval - 1 a!i*a
+ m clearInterval - 0 !i
+ m queueMicrotask - 1 c
+ m createImageBitmap p 1 a!aiiiD
+ m structuredClone - 1 a!D
+ m fetch p 1 w(Request)!D
+DedicatedWorkerGlobalScope:WorkerGlobalScope Kg
+ a name r - S
+ h onmessage
+ h onmessageerror
+ m postMessage - 1 a!a
+ m close - 0
+ m requestAnimationFrame - 1 c
+ m cancelAnimationFrame - 1 u
+DelayNode:AudioNode W
+ a delayTime - - o(AudioParam)
+ x new 1 o(BaseAudioContext)!D
+DeviceChangeEvent:Event W
+ e devices []
+ e userInsertedDevices null
+ a devices - - a
+ a userInsertedDevices - - a
+ x new 1 S!D
+DeviceMotionEvent:Event W
+ e acceleration null
+ e accelerationIncludingGravity null
+ e rotationRate null
+ e interval 0
+ a acceleration - - ?o(DeviceMotionEventAcceleration)
+ a accelerationIncludingGravity - - ?o(DeviceMotionEventAcceleration)
+ a rotationRate - - ?o(DeviceMotionEventRotationRate)
+ a interval - - d
+ x new 1 S!D
+ m requestPermission sp 0
+DeviceMotionEventAcceleration: W
+ a x - - ?d
+ a y - - ?d
+ a z - - ?d
+DeviceMotionEventRotationRate: W
+ a alpha - - ?d
+ a beta - - ?d
+ a gamma - - ?d
+DeviceOrientationEvent:Event W
+ e alpha null
+ e beta null
+ e gamma null
+ e absolute false
+ a alpha - - ?d
+ a beta - - ?d
+ a gamma - - ?d
+ a absolute - - b
+ x new 1 S!D
+ m requestPermission sp 0 !b
+Document:Node W
+ a implementation - - o(DOMImplementation)
+ a URL - - S
+ a documentURI - - S
+ a compatMode - - S
+ a characterSet - - S
+ a charset - - S
+ a inputEncoding - - S
+ a contentType - - S
+ a doctype - - ?o(DocumentType)
+ a documentElement - - ?o(Element)
+ a rootElement - - ?o(SVGSVGElement)
+ a activeViewTransition - - ?o(ViewTransition)
+ a scrollingElement - - ?o(Element)
+ a fullscreenEnabled - - b
+ a fullscreen - - b
+ h onfullscreenchange
+ h onfullscreenerror
+ a location wu - a
+ a domain w - S
+ a referrer - - S
+ a cookie w - S
+ a lastModified - - S
+ a readyState - - S
+ a title wc - S
+ a dir wc - S
+ a body wc - ?o(HTMLElement)
+ a head - - ?o(HTMLHeadElement)
+ a images - - o(HTMLCollection)
+ a embeds - - o(HTMLCollection)
+ a plugins - - o(HTMLCollection)
+ a links - - o(HTMLCollection)
+ a forms - - o(HTMLCollection)
+ a scripts - - o(HTMLCollection)
+ a currentScript - - a
+ a defaultView - - a
+ a designMode wc - S
+ a hidden - - b
+ a visibilityState - - S
+ h onreadystatechange
+ h onvisibilitychange
+ a fgColor wc - N
+ a linkColor wc - N
+ a vlinkColor wc - N
+ a alinkColor wc - N
+ a bgColor wc - N
+ a anchors - - o(HTMLCollection)
+ a applets - - o(HTMLCollection)
+ a all - - o(HTMLAllCollection)
+ h onfreeze
+ h onresume
+ a wasDiscarded - - b
+ a pictureInPictureEnabled - - b
+ h onpointerlockchange
+ h onpointerlockerror
+ a timeline - - o(DocumentTimeline)
+ a fonts - - o(FontFaceSet)
+ a customElementRegistry - - ?o(CustomElementRegistry)
+ a styleSheets - - o(StyleSheetList)
+ a adoptedStyleSheets w - a
+ a fullscreenElement - - ?o(Element)
+ a activeElement - - ?o(Element)
+ a pictureInPictureElement - - ?o(Element)
+ a pointerLockElement - - ?o(Element)
+ a children - - o(HTMLCollection)
+ a firstElementChild - - ?o(Element)
+ a lastElementChild - - ?o(Element)
+ a childElementCount - - u
+ h onabort
+ h onauxclick
+ h onbeforeinput
+ h onbeforematch
+ h onbeforetoggle
+ h onblur
+ h oncancel
+ h oncanplay
+ h oncanplaythrough
+ h onchange
+ h onclick
+ h onclose
+ h oncommand
+ h oncontextlost
+ h oncontextmenu
+ h oncontextrestored
+ h oncopy
+ h oncuechange
+ h oncut
+ h ondblclick
+ h ondrag
+ h ondragend
+ h ondragenter
+ h ondragleave
+ h ondragover
+ h ondragstart
+ h ondrop
+ h ondurationchange
+ h onemptied
+ h onended
+ h onerror
+ h onfocus
+ h onformdata
+ h oninput
+ h oninvalid
+ h onkeydown
+ h onkeypress
+ h onkeyup
+ h onload
+ h onloadeddata
+ h onloadedmetadata
+ h onloadstart
+ h onmousedown
+ h onmouseenter
+ h onmouseleave
+ h onmousemove
+ h onmouseout
+ h onmouseover
+ h onmouseup
+ h onpaste
+ h onpause
+ h onplay
+ h onplaying
+ h onprogress
+ h onratechange
+ h onreset
+ h onresize
+ h onscroll
+ h onscrollend
+ h onsecuritypolicyviolation
+ h onseeked
+ h onseeking
+ h onselect
+ h onslotchange
+ h onstalled
+ h onsubmit
+ h onsuspend
+ h ontimeupdate
+ h ontoggle
+ h onvolumechange
+ h onwaiting
+ h onwebkitanimationend
+ h onwebkitanimationiteration
+ h onwebkitanimationstart
+ h onwebkittransitionend
+ h onwheel
+ h onanimationstart
+ h onanimationiteration
+ h onanimationend
+ h onanimationcancel
+ h onsnapchanged
+ h onsnapchanging
+ h ontransitionrun
+ h ontransitionstart
+ h ontransitionend
+ h ontransitioncancel
+ h onpointerover
+ h onpointerenter
+ h onpointerdown
+ h onpointermove
+ h onpointerrawupdate
+ h onpointerup
+ h onpointercancel
+ h onpointerout
+ h onpointerleave
+ h ongotpointercapture
+ h onlostpointercapture
+ h onselectstart
+ h onselectionchange
+ h ontouchstart
+ h ontouchend
+ h ontouchmove
+ h ontouchcancel
+ x new 0
+ m getElementsByTagName - 1 S
+ m getElementsByTagNameNS - 2 ?SS
+ m getElementsByClassName - 1 S
+ m createElement c 1 S!a
+ m createElementNS c 2 ?SS!a
+ m createDocumentFragment - 0
+ m createTextNode - 1 S
+ m createCDATASection - 1 S
+ m createComment - 1 S
+ m createProcessingInstruction - 2 SS
+ m importNode c 1 o(Node)!a
+ m adoptNode c 1 o(Node)
+ m createAttribute - 1 S
+ m createAttributeNS - 2 ?SS
+ m createEvent - 1 S
+ m createRange - 0
+ m createNodeIterator - 1 o(Node)!u?C
+ m createTreeWalker - 1 o(Node)!u?C
+ m startViewTransition - 0 !a
+ m elementFromPoint - 2 dd
+ m elementsFromPoint - 2 dd
+ m caretPositionFromPoint - 2 dd!D
+ m exitFullscreen p 0
+ m parseHTMLUnsafe s 1 S!D
+ m parseHTML s 1 S!D
+ x name-get 1 S
+ m getElementsByName - 1 S
+ m open - 0 !SSS
+ m close c 0
+ m write c 0 *S
+ m writeln c 0 *S
+ m hasFocus - 0
+ m execCommand c 1 S!bS
+ m queryCommandEnabled - 1 S
+ m queryCommandIndeterm - 1 S
+ m queryCommandState - 1 S
+ m queryCommandSupported - 1 S
+ m queryCommandValue - 1 S
+ m clear - 0
+ m captureEvents - 0
+ m releaseEvents - 0
+ m exitPictureInPicture p 0
+ m exitPointerLock - 0
+ m getSelection - 0
+ m getBoxQuads - 0 !D
+ m convertQuadFromNode - 2 Da!D
+ m convertRectFromNode - 2 o(DOMRectReadOnly)a!D
+ m convertPointFromNode - 2 Da!D
+ m getElementById - 1 S
+ m getAnimations - 0
+ m prepend c 0 *w(Node)
+ m append c 0 *w(Node)
+ m replaceChildren c 0 *w(Node)
+ m moveBefore c 2 o(Node)?o(Node)
+ m querySelector - 1 S
+ m querySelectorAll - 1 S
+ m createExpression - 1 S!?C
+ m createNSResolver - 1 o(Node)
+ m evaluate - 2 So(Node)!?Ch?o(XPathResult)
+ m ariaNotify - 1 S!D
+DocumentFragment:Node W
+ a children - - o(HTMLCollection)
+ a firstElementChild - - ?o(Element)
+ a lastElementChild - - ?o(Element)
+ a childElementCount - - u
+ x new 0
+ m getElementById - 1 S
+ m prepend c 0 *w(Node)
+ m append c 0 *w(Node)
+ m replaceChildren c 0 *w(Node)
+ m moveBefore c 2 o(Node)?o(Node)
+ m querySelector - 1 S
+ m querySelectorAll - 1 S
+DocumentTimeline:AnimationTimeline W
+ x new 0 !D
+DocumentType:Node W
+ a name - - S
+ a publicId - - S
+ a systemId - - S
+ m before c 0 *w(Node)
+ m after c 0 *w(Node)
+ m replaceWith c 0 *w(Node)
+ m remove c 0
+MouseEvent:UIEvent W
+ e screenX 0
+ e screenY 0
+ e clientX 0
+ e clientY 0
+ e layerX 0
+ e layerY 0
+ e ctrlKey false
+ e shiftKey false
+ e altKey false
+ e metaKey false
+ e button 0
+ e buttons 0
+ e relatedTarget null
+ e pageX 0
+ e pageY 0
+ e x 0
+ e y 0
+ e offsetX 0
+ e offsetY 0
+ e movementX 0
+ e movementY 0
+ a screenX - - i
+ a screenY - - i
+ a clientX - - i
+ a clientY - - i
+ a layerX - - i
+ a layerY - - i
+ a ctrlKey - - b
+ a shiftKey - - b
+ a altKey - - b
+ a metaKey - - b
+ a button - - j
+ a buttons - - h
+ a relatedTarget - - ?o(EventTarget)
+ a pageX - - d
+ a pageY - - d
+ a x - - d
+ a y - - d
+ a offsetX - - d
+ a offsetY - - d
+ a movementX - - d
+ a movementY - - d
+ x new 1 S!D
+ m getModifierState - 1 S
+ m initMouseEvent - 1 S!bb?o(Window)iiiiibbbbj?o(EventTarget)
+DragEvent:MouseEvent W
+ e dataTransfer null
+ a dataTransfer - - ?o(DataTransfer)
+ x new 1 S!D
+DynamicsCompressorNode:AudioNode W
+ a threshold - - o(AudioParam)
+ a knee - - o(AudioParam)
+ a ratio - - o(AudioParam)
+ a reduction - - d
+ a attack - - o(AudioParam)
+ a release - - o(AudioParam)
+ a makeupGain - - o(AudioParam)
+ x new 1 o(BaseAudioContext)!D
+EditContext:EventTarget W
+ a text - - S
+ a selectionStart - - u
+ a selectionEnd - - u
+ a characterBoundsRangeStart - - u
+ h ontextupdate
+ h ontextformatupdate
+ h oncharacterboundsupdate
+ h oncompositionstart
+ h oncompositionend
+ x new 0 !D
+ m updateText - 3 uuS
+ m updateSelection - 2 uu
+ m updateControlBounds - 1 o(DOMRect)
+ m updateSelectionBounds - 1 o(DOMRect)
+ m updateCharacterBounds - 2 ua
+ m attachedElements - 0
+ m characterBounds - 0
+Element:Node W
+ a namespaceURI - - ?S
+ a prefix - - ?S
+ a localName - - S
+ a tagName - - S
+ a id wc - S
+ a className wc - S
+ a classList w - a
+ a slot wc - S
+ a attributes - - o(NamedNodeMap)
+ a shadowRoot - - ?o(ShadowRoot)
+ a customElementRegistry - - ?o(CustomElementRegistry)
+ a activeViewTransition - - ?o(ViewTransition)
+ a scrollTop w - f
+ a scrollLeft w - f
+ a scrollWidth - - i
+ a scrollHeight - - i
+ a clientTop - - i
+ a clientLeft - - i
+ a clientWidth - - i
+ a clientHeight - - i
+ a currentCSSZoom - - d
+ h onfullscreenchange
+ h onfullscreenerror
+ a innerHTML wc - N
+ a outerHTML wc - N
+ a children - - o(HTMLCollection)
+ a firstElementChild - - ?o(Element)
+ a lastElementChild - - ?o(Element)
+ a childElementCount - - u
+ a previousElementSibling - - ?o(Element)
+ a nextElementSibling - - ?o(Element)
+ a assignedSlot - - ?o(HTMLSlotElement)
+ a role wc role ?S
+ a ariaActiveDescendantElement wc aria-activedescendant ?o(Element)
+ a ariaAtomic wc aria-atomic ?S
+ a ariaAutoComplete wc aria-autocomplete ?S
+ a ariaBrailleLabel wc aria-braillelabel ?S
+ a ariaBrailleRoleDescription wc aria-brailleroledescription ?S
+ a ariaBusy wc aria-busy ?S
+ a ariaChecked wc aria-checked ?S
+ a ariaColCount wc aria-colcount ?S
+ a ariaColIndex wc aria-colindex ?S
+ a ariaColIndexText wc aria-colindextext ?S
+ a ariaColSpan wc aria-colspan ?S
+ a ariaControlsElements wc aria-controls a
+ a ariaCurrent wc aria-current ?S
+ a ariaDescribedByElements wc aria-describedby a
+ a ariaDescription wc aria-description ?S
+ a ariaDetailsElements wc aria-details a
+ a ariaDisabled wc aria-disabled ?S
+ a ariaErrorMessageElements wc aria-errormessage a
+ a ariaExpanded wc aria-expanded ?S
+ a ariaFlowToElements wc aria-flowto a
+ a ariaHasPopup wc aria-haspopup ?S
+ a ariaHidden wc aria-hidden ?S
+ a ariaInvalid wc aria-invalid ?S
+ a ariaKeyShortcuts wc aria-keyshortcuts ?S
+ a ariaLabel wc aria-label ?S
+ a ariaLabelledByElements wc aria-labelledby a
+ a ariaLevel wc aria-level ?S
+ a ariaLive wc aria-live ?S
+ a ariaModal wc aria-modal ?S
+ a ariaMultiLine wc aria-multiline ?S
+ a ariaMultiSelectable wc aria-multiselectable ?S
+ a ariaOrientation wc aria-orientation ?S
+ a ariaOwnsElements wc aria-owns a
+ a ariaPlaceholder wc aria-placeholder ?S
+ a ariaPosInSet wc aria-posinset ?S
+ a ariaPressed wc aria-pressed ?S
+ a ariaReadOnly wc aria-readonly ?S
+ a ariaRelevant wc aria-relevant ?S
+ a ariaRequired wc aria-required ?S
+ a ariaRoleDescription wc aria-roledescription ?S
+ a ariaRowCount wc aria-rowcount ?S
+ a ariaRowIndex wc aria-rowindex ?S
+ a ariaRowIndexText wc aria-rowindextext ?S
+ a ariaRowSpan wc aria-rowspan ?S
+ a ariaSelected wc aria-selected ?S
+ a ariaSetSize wc aria-setsize ?S
+ a ariaSort wc aria-sort ?S
+ a ariaValueMax wc aria-valuemax ?S
+ a ariaValueMin wc aria-valuemin ?S
+ a ariaValueNow wc aria-valuenow ?S
+ a ariaValueText wc aria-valuetext ?S
+ m hasAttributes - 0
+ m getAttributeNames - 0
+ m getAttribute - 1 S
+ m getAttributeNS - 2 ?SS
+ m setAttribute c 2 SS
+ m setAttributeNS c 3 ?SSS
+ m removeAttribute c 1 S
+ m removeAttributeNS c 2 ?SS
+ m toggleAttribute c 1 S!b
+ m hasAttribute - 1 S
+ m hasAttributeNS - 2 ?SS
+ m getAttributeNode - 1 S
+ m getAttributeNodeNS - 2 ?SS
+ m setAttributeNode c 1 o(Attr)
+ m setAttributeNodeNS c 1 o(Attr)
+ m removeAttributeNode c 1 o(Attr)
+ m attachShadow - 1 D
+ m closest - 1 S
+ m matches - 1 S
+ m webkitMatchesSelector - 1 S
+ m getElementsByTagName - 1 S
+ m getElementsByTagNameNS - 2 ?SS
+ m getElementsByClassName - 1 S
+ m insertAdjacentElement c 2 So(Element)
+ m insertAdjacentText - 2 SS
+ m pseudo - 1 S
+ m computedStyleMap - 0
+ m startViewTransition - 0 !a
+ m getClientRects - 0
+ m getBoundingClientRect - 0
+ m checkVisibility - 0 !D
+ m scrollIntoView p 0 !a
+ m scroll p 0 !af
+ m scrollTo p 0 !af
+ m scrollBy p 0 !af
+ m requestFullscreen p 0 !D
+ m setHTML c 1 S!D
+ m appendHTML c 1 S!D
+ m prependHTML c 1 S!D
+ m streamHTML c 0 !D
+ m streamAppendHTML - 0 !D
+ m streamPrependHTML - 0 !D
+ m setHTMLUnsafe c 1 S!D
+ m appendHTMLUnsafe c 1 S!D
+ m prependHTMLUnsafe c 1 S!D
+ m streamHTMLUnsafe c 0 !D
+ m streamAppendHTMLUnsafe - 0 !D
+ m streamPrependHTMLUnsafe - 0 !D
+ m getHTML - 0 !D
+ m insertAdjacentHTML c 2 SS
+ m setPointerCapture - 1 i
+ m releasePointerCapture - 1 i
+ m hasPointerCapture - 1 i
+ m requestPointerLock p 0 !D
+ m getBoxQuads - 0 !D
+ m convertQuadFromNode - 2 Da!D
+ m convertRectFromNode - 2 o(DOMRectReadOnly)a!D
+ m convertPointFromNode - 2 Da!D
+ m prepend c 0 *w(Node)
+ m append c 0 *w(Node)
+ m replaceChildren c 0 *w(Node)
+ m moveBefore c 2 o(Node)?o(Node)
+ m querySelector - 1 S
+ m querySelectorAll - 1 S
+ m beforeHTML c 1 S!D
+ m afterHTML c 1 S!D
+ m replaceWithHTML c 1 S!D
+ m streamBeforeHTML - 0 !D
+ m streamAfterHTML - 0 !D
+ m streamReplaceWithHTML c 0 !D
+ m beforeHTMLUnsafe c 1 S!D
+ m afterHTMLUnsafe c 1 S!D
+ m replaceWithHTMLUnsafe c 1 S!D
+ m streamBeforeHTMLUnsafe - 0 !D
+ m streamAfterHTMLUnsafe - 0 !D
+ m streamReplaceWithHTMLUnsafe c 0 !D
+ m before c 0 *w(Node)
+ m after c 0 *w(Node)
+ m replaceWith c 0 *w(Node)
+ m remove c 0
+ m ariaNotify - 1 S!D
+ m animate - 1 a!a
+ m getAnimations - 0 !D
+ElementInternals: W
+ a shadowRoot - - ?o(ShadowRoot)
+ a form - - ?o(HTMLFormElement)
+ a willValidate - - b
+ a validity - - o(ValidityState)
+ a validationMessage - - S
+ a labels - - o(NodeList)
+ a states - - o(CustomStateSet)
+ a role wc role ?S
+ a ariaActiveDescendantElement wc aria-activedescendant ?o(Element)
+ a ariaAtomic wc aria-atomic ?S
+ a ariaAutoComplete wc aria-autocomplete ?S
+ a ariaBrailleLabel wc aria-braillelabel ?S
+ a ariaBrailleRoleDescription wc aria-brailleroledescription ?S
+ a ariaBusy wc aria-busy ?S
+ a ariaChecked wc aria-checked ?S
+ a ariaColCount wc aria-colcount ?S
+ a ariaColIndex wc aria-colindex ?S
+ a ariaColIndexText wc aria-colindextext ?S
+ a ariaColSpan wc aria-colspan ?S
+ a ariaControlsElements wc aria-controls a
+ a ariaCurrent wc aria-current ?S
+ a ariaDescribedByElements wc aria-describedby a
+ a ariaDescription wc aria-description ?S
+ a ariaDetailsElements wc aria-details a
+ a ariaDisabled wc aria-disabled ?S
+ a ariaErrorMessageElements wc aria-errormessage a
+ a ariaExpanded wc aria-expanded ?S
+ a ariaFlowToElements wc aria-flowto a
+ a ariaHasPopup wc aria-haspopup ?S
+ a ariaHidden wc aria-hidden ?S
+ a ariaInvalid wc aria-invalid ?S
+ a ariaKeyShortcuts wc aria-keyshortcuts ?S
+ a ariaLabel wc aria-label ?S
+ a ariaLabelledByElements wc aria-labelledby a
+ a ariaLevel wc aria-level ?S
+ a ariaLive wc aria-live ?S
+ a ariaModal wc aria-modal ?S
+ a ariaMultiLine wc aria-multiline ?S
+ a ariaMultiSelectable wc aria-multiselectable ?S
+ a ariaOrientation wc aria-orientation ?S
+ a ariaOwnsElements wc aria-owns a
+ a ariaPlaceholder wc aria-placeholder ?S
+ a ariaPosInSet wc aria-posinset ?S
+ a ariaPressed wc aria-pressed ?S
+ a ariaReadOnly wc aria-readonly ?S
+ a ariaRelevant wc aria-relevant ?S
+ a ariaRequired wc aria-required ?S
+ a ariaRoleDescription wc aria-roledescription ?S
+ a ariaRowCount wc aria-rowcount ?S
+ a ariaRowIndex wc aria-rowindex ?S
+ a ariaRowIndexText wc aria-rowindextext ?S
+ a ariaRowSpan wc aria-rowspan ?S
+ a ariaSelected wc aria-selected ?S
+ a ariaSetSize wc aria-setsize ?S
+ a ariaSort wc aria-sort ?S
+ a ariaValueMax wc aria-valuemax ?S
+ a ariaValueMin wc aria-valuemin ?S
+ a ariaValueNow wc aria-valuenow ?S
+ a ariaValueText wc aria-valuetext ?S
+ m setFormValue - 1 a!a
+ m setValidity - 0 !DSo(HTMLElement)
+ m checkValidity - 0
+ m reportValidity - 0
+ErrorEvent:Event WK
+ e message ""
+ e filename ""
+ e lineno 0
+ e colno 0
+ e error null
+ a message - - S
+ a filename - - S
+ a lineno - - u
+ a colno - - u
+ a error - - a
+ x new 1 S!D
+EventCounts: W
+ i m
+EventSource:EventTarget WK
+ a url - - S
+ a withCredentials - - b
+ k CONNECTING 0
+ k OPEN 1
+ k CLOSED 2
+ a readyState - - h
+ h onopen
+ h onmessage
+ h onerror
+ x new 1 S!D
+ m close - 0
+ExtendableEvent:Event K
+ x new 1 S!D
+ m waitUntil - 1 a
+ExtendableCookieChangeEvent:ExtendableEvent K
+ e changed null
+ e deleted null
+ a changed - - a
+ a deleted - - a
+ x new 1 S!D
+ExtendableMessageEvent:ExtendableEvent K
+ e data null
+ e origin ""
+ e lastEventId ""
+ e source null
+ e ports []
+ a data - - a
+ a origin - - S
+ a lastEventId - - S
+ a source - - a
+ a ports - - a
+ x new 1 S!D
+External: W
+ m AddSearchProvider - 0
+ m IsSearchProviderInstalled - 0
+FetchEvent:ExtendableEvent K
+ e request null
+ e preloadResponse null
+ e clientId ""
+ e resultingClientId ""
+ e replacesClientId ""
+ e handled null
+ a request - - o(Request)
+ a preloadResponse - - a
+ a clientId - - S
+ a resultingClientId - - S
+ a replacesClientId - - S
+ a handled - - a
+ x new 2 SD
+ m respondWith - 1 a
+FetchLaterResult: W
+ a activated - - b
+File:Blob WK
+ a name - - S
+ a lastModified - - l
+ x new 2 aS!D
+FileList: WK
+ a length - - u
+ x index-get 1 u
+ m item - 1 u
+FileReader:EventTarget WK
+ k EMPTY 0
+ k LOADING 1
+ k DONE 2
+ a readyState - - h
+ a result - - ?z
+ a error - - ?o(DOMException)
+ h onloadstart
+ h onprogress
+ h onload
+ h onabort
+ h onerror
+ h onloadend
+ x new 0
+ m readAsArrayBuffer - 1 o(Blob)
+ m readAsBinaryString - 1 o(Blob)
+ m readAsText - 1 o(Blob)!S
+ m readAsDataURL - 1 o(Blob)
+ m abort - 0
+FileReaderSync: K
+ x new 0
+ m readAsArrayBuffer - 1 o(Blob)
+ m readAsBinaryString - 1 o(Blob)
+ m readAsText - 1 o(Blob)!S
+ m readAsDataURL - 1 o(Blob)
+FocusEvent:UIEvent W
+ e relatedTarget null
+ a relatedTarget - - ?o(EventTarget)
+ x new 1 S!D
+FontFace: WK
+ a family w - S
+ a style w - S
+ a weight w - S
+ a width w - S
+ a unicodeRange w - S
+ a variant w - S
+ a featureSettings w - S
+ a variationSettings w - S
+ a display w - S
+ a ascentOverride w - S
+ a descentOverride w - S
+ a lineGapOverride w - S
+ a sizeAdjust w - S
+ a status - - S
+ a loaded - - a
+ a features - - o(FontFaceFeatures)
+ a variations - - o(FontFaceVariations)
+ a palettes - - o(FontFacePalettes)
+ x new 2 Sz!D
+ m load p 0
+FontFaceFeatures: WK
+FontFacePalette: WK
+ i v
+ a length - - u
+ a usableWithLightBackground - - b
+ a usableWithDarkBackground - - b
+ x index-get 1 u
+FontFacePalettes: WK
+ i v
+ a length - - u
+ x index-get 1 u
+FontFaceSet:EventTarget WK
+ i s
+ h onloading
+ h onloadingdone
+ h onloadingerror
+ a ready - - a
+ a status - - S
+ m add - 1 o(FontFace)
+ m delete - 1 o(FontFace)
+ m clear - 0
+ m load p 1 S!S
+ m check - 1 S!S
+FontFaceSetLoadEvent:Event WK
+ e fontfaces []
+ a fontfaces - - a
+ x new 1 S!D
+FontFaceVariationAxis: WK
+ a name - - S
+ a axisTag - - S
+ a minimumValue - - d
+ a maximumValue - - d
+ a defaultValue - - d
+FontFaceVariations: WK
+ i s
+FormData: WK
+ i p
+ x new 0 !o(HTMLFormElement)?o(HTMLElement)
+ m append - 2 Sw(Blob)!S
+ m delete - 1 S
+ m get - 1 S
+ m getAll - 1 S
+ m has - 1 S
+ m set - 2 Sw(Blob)!S
+FormDataEvent:Event W
+ e formData null
+ a formData - - o(FormData)
+ x new 2 SD
+GainNode:AudioNode W
+ a gain - - o(AudioParam)
+ x new 1 o(BaseAudioContext)!D
+Gamepad: W
+ a id - - S
+ a index - - i
+ a connected - - b
+ a timestamp - - d
+ a mapping - - S
+ a axes - - a
+ a buttons - - a
+ a touches - - a
+ a vibrationActuator - - o(GamepadHapticActuator)
+GamepadButton: W
+ a pressed - - b
+ a touched - - b
+ a value - - d
+GamepadEvent:Event W
+ e gamepad null
+ a gamepad - - o(Gamepad)
+ x new 1 S!D
+GamepadHapticActuator: W
+ a effects - - a
+ m playEffect p 1 S!D
+ m reset p 0
+Geolocation: W
+ m getCurrentPosition - 1 c!?cD
+ m watchPosition - 1 c!?cD
+ m clearWatch - 1 i
+GeolocationCoordinates: W
+ a accuracy - - d
+ a latitude - - d
+ a longitude - - d
+ a altitude - - ?d
+ a altitudeAccuracy - - ?d
+ a heading - - ?d
+ a speed - - ?d
+ m toJSON - 0
+GeolocationPosition: W
+ a coords - - o(GeolocationCoordinates)
+ a timestamp - - l
+ m toJSON - 0
+GeolocationPositionError: W
+ k PERMISSION_DENIED 1
+ k POSITION_UNAVAILABLE 2
+ k TIMEOUT 3
+ a code - - h
+ a message - - S
+HTMLAllCollection: Wh
+ a length - - u
+ x index-get 1 u
+ x name-get 1 S
+ m namedItem - 1 S
+ m item - 0 !S
+HTMLElement:Element W
+ a title wc title S
+ a lang wc lang S
+ a translate wc - b
+ a dir wc - S
+ a hidden wc - a
+ a inert wc inert b
+ a accessKey wc accesskey S
+ a accessKeyLabel - - S
+ a draggable wc - b
+ a spellcheck wc - b
+ a writingSuggestions wc ~writingsuggestions S
+ a autocapitalize wc ~autocapitalize S
+ a autocorrect wc - b
+ a htmlCustomElementRegistry wc customelementregistry S
+ a innerText wc - N
+ a outerText wc - N
+ a popover wc - ?S
+ a headingOffset wc headingoffset u
+ a headingReset wc headingreset b
+ a scrollParent - - ?o(Element)
+ a offsetParent - - ?o(Element)
+ a offsetTop - - i
+ a offsetLeft - - i
+ a offsetWidth - - i
+ a offsetHeight - - i
+ a editContext w - ?o(EditContext)
+ a style w - a
+ a attributeStyleMap - - o(StylePropertyMap)
+ h onabort
+ h onauxclick
+ h onbeforeinput
+ h onbeforematch
+ h onbeforetoggle
+ h onblur
+ h oncancel
+ h oncanplay
+ h oncanplaythrough
+ h onchange
+ h onclick
+ h onclose
+ h oncommand
+ h oncontextlost
+ h oncontextmenu
+ h oncontextrestored
+ h oncopy
+ h oncuechange
+ h oncut
+ h ondblclick
+ h ondrag
+ h ondragend
+ h ondragenter
+ h ondragleave
+ h ondragover
+ h ondragstart
+ h ondrop
+ h ondurationchange
+ h onemptied
+ h onended
+ h onerror
+ h onfocus
+ h onformdata
+ h oninput
+ h oninvalid
+ h onkeydown
+ h onkeypress
+ h onkeyup
+ h onload
+ h onloadeddata
+ h onloadedmetadata
+ h onloadstart
+ h onmousedown
+ h onmouseenter
+ h onmouseleave
+ h onmousemove
+ h onmouseout
+ h onmouseover
+ h onmouseup
+ h onpaste
+ h onpause
+ h onplay
+ h onplaying
+ h onprogress
+ h onratechange
+ h onreset
+ h onresize
+ h onscroll
+ h onscrollend
+ h onsecuritypolicyviolation
+ h onseeked
+ h onseeking
+ h onselect
+ h onslotchange
+ h onstalled
+ h onsubmit
+ h onsuspend
+ h ontimeupdate
+ h ontoggle
+ h onvolumechange
+ h onwaiting
+ h onwebkitanimationend
+ h onwebkitanimationiteration
+ h onwebkitanimationstart
+ h onwebkittransitionend
+ h onwheel
+ h onanimationstart
+ h onanimationiteration
+ h onanimationend
+ h onanimationcancel
+ h onsnapchanged
+ h onsnapchanging
+ h ontransitionrun
+ h ontransitionstart
+ h ontransitionend
+ h ontransitioncancel
+ h onpointerover
+ h onpointerenter
+ h onpointerdown
+ h onpointermove
+ h onpointerrawupdate
+ h onpointerup
+ h onpointercancel
+ h onpointerout
+ h onpointerleave
+ h ongotpointercapture
+ h onlostpointercapture
+ h onselectstart
+ h onselectionchange
+ h ontouchstart
+ h ontouchend
+ h ontouchmove
+ h ontouchcancel
+ a contentEditable wc - S
+ a enterKeyHint wc - S
+ a isContentEditable - - b
+ a inputMode wc - S
+ a virtualKeyboardPolicy wc - S
+ a dataset - - o(DOMStringMap)
+ a nonce w - S
+ a autofocus wc autofocus b
+ a tabIndex wc ~tabindex i
+ x new 0
+ m click - 0
+ m attachInternals - 0
+ m showPopover - 0 !D
+ m hidePopover - 0
+ m togglePopover - 0 !a
+ m focus - 0 !D
+ m blur - 0
+HTMLAnchorElement:HTMLElement W
+ a download wc download S
+ a ping wc ping S
+ a rel wc rel S
+ a relList w rel a
+ a text wc - S
+ a referrerPolicy wc - S
+ a coords wc coords S
+ a charset wc charset S
+ a name wc name S
+ a rev wc rev S
+ a shape wc shape S
+ a origin - - S
+ a protocol wc - S
+ a username wc - S
+ a password wc - S
+ a host wc - S
+ a hostname wc - S
+ a port wc - S
+ a pathname wc - S
+ a search wc - S
+ a hash wc - S
+ a hreflang wc hreflang S
+ a type wc type S
+ a href wc ~href S
+ t href
+ a target wc target S
+ x new 0
+HTMLAreaElement:HTMLElement W
+ a alt wc alt S
+ a coords wc coords S
+ a shape wc shape S
+ a download wc download S
+ a ping wc ping S
+ a rel wc rel S
+ a relList w rel a
+ a referrerPolicy wc - S
+ a noHref wc nohref b
+ a origin - - S
+ a protocol wc - S
+ a username wc - S
+ a password wc - S
+ a host wc - S
+ a hostname wc - S
+ a port wc - S
+ a pathname wc - S
+ a search wc - S
+ a hash wc - S
+ a hreflang wc hreflang S
+ a type wc type S
+ a href wc ~href S
+ t href
+ a target wc target S
+ x new 0
+HTMLMediaElement:HTMLElement W
+ a error - - ?o(MediaError)
+ a src wc @src S
+ a srcObject w - a
+ a currentSrc - - S
+ a crossOrigin wc - ?S
+ k NETWORK_EMPTY 0
+ k NETWORK_IDLE 1
+ k NETWORK_LOADING 2
+ k NETWORK_NO_SOURCE 3
+ a networkState - - h
+ a preload wc - S
+ a buffered - - o(TimeRanges)
+ k HAVE_NOTHING 0
+ k HAVE_METADATA 1
+ k HAVE_CURRENT_DATA 2
+ k HAVE_FUTURE_DATA 3
+ k HAVE_ENOUGH_DATA 4
+ a readyState - - h
+ a seeking - - b
+ a currentTime w - d
+ a duration - - f
+ a paused - - b
+ a defaultPlaybackRate w - d
+ a playbackRate w - d
+ a preservesPitch w - b
+ a played - - o(TimeRanges)
+ a seekable - - o(TimeRanges)
+ a ended - - b
+ a autoplay wc autoplay b
+ a loop wc loop b
+ a controls wc controls b
+ a volume w - d
+ a muted w - b
+ a defaultMuted wc muted b
+ a loading wc - S
+ a audioTracks - - o(AudioTrackList)
+ a videoTracks - - o(VideoTrackList)
+ a textTracks - - o(TextTrackList)
+ a remote - - o(RemotePlayback)
+ a disableRemotePlayback wc - b
+ m load - 0
+ m canPlayType - 1 S
+ m fastSeek - 1 d
+ m getStartDate - 0
+ m play p 0
+ m pause - 0
+ m addTextTrack - 1 S!SS
+ m captureStream - 0
+HTMLAudioElement:HTMLMediaElement W
+ x new 0
+HTMLBRElement:HTMLElement W
+ a clear wc clear S
+ x new 0
+HTMLBaseElement:HTMLElement W
+ a href wc ~href S
+ a target wc target S
+ x new 0
+HTMLBodyElement:HTMLElement W
+ h onorientationchange
+ a text wc text N
+ a link wc link N
+ a vLink wc vlink N
+ a aLink wc alink N
+ a bgColor wc bgcolor N
+ a background wc background S
+ h onafterprint
+ h onbeforeprint
+ h onbeforeunload
+ h onhashchange
+ h onlanguagechange
+ h onmessage
+ h onmessageerror
+ h onoffline
+ h ononline
+ h onpagehide
+ h onpagereveal
+ h onpageshow
+ h onpageswap
+ h onpopstate
+ h onrejectionhandled
+ h onstorage
+ h onunhandledrejection
+ h onunload
+ h ongamepadconnected
+ h ongamepaddisconnected
+ x new 0
+HTMLButtonElement:HTMLElement W
+ a command wc ~command S
+ a commandForElement wc commandfor ?o(Element)
+ a disabled wc disabled b
+ a form - - ?o(HTMLFormElement)
+ a formAction wc ~formaction S
+ a formEnctype wc - S
+ a formMethod wc - S
+ a formNoValidate wc formnovalidate b
+ a formTarget wc formtarget S
+ a name wc name S
+ a type wc ~type S
+ a value wc value S
+ a willValidate - - b
+ a validity - - o(ValidityState)
+ a validationMessage - - S
+ a labels - - o(NodeList)
+ a popoverTargetElement wc popovertarget ?o(Element)
+ a popoverTargetAction wc - S
+ x new 0
+ m checkValidity - 0
+ m reportValidity - 0
+ m setCustomValidity - 1 S
+HTMLCanvasElement:HTMLElement W
+ a width wc - u
+ a height wc - u
+ x new 0
+ m getContext - 1 S!a
+ m toDataURL - 0 !Sa
+ m toBlob - 1 c!Sa
+ m transferControlToOffscreen - 0
+ m captureStream - 0 !d
+HTMLCollection: Wh
+ a length - - u
+ x index-get 1 u
+ m item - 1 u
+ x name-get 1 S
+ m namedItem - 1 S
+HTMLDListElement:HTMLElement W
+ a compact wc compact b
+ x new 0
+HTMLDataElement:HTMLElement W
+ a value wc value S
+ x new 0
+HTMLDataListElement:HTMLElement W
+ a options - - o(HTMLCollection)
+ x new 0
+HTMLDetailsElement:HTMLElement W
+ a name wc name S
+ a open wc open b
+ x new 0
+HTMLDialogElement:HTMLElement W
+ a open wc open b
+ a returnValue w - S
+ a closedBy wc ~closedby S
+ x new 0
+ m show c 0
+ m showModal c 0
+ m close c 0 !S
+ m requestClose c 0 !S
+HTMLDirectoryElement:HTMLElement W
+ a compact wc compact b
+ x new 0
+HTMLDivElement:HTMLElement W
+ a align wc align S
+ x new 0
+HTMLEmbedElement:HTMLElement W
+ a src wc @src S
+ a type wc type S
+ a width wc width S
+ a height wc height S
+ a align wc align S
+ a name wc name S
+ a hspace wc hspace u
+ a vspace wc vspace u
+ x new 0
+ m getSVGDocument - 0
+HTMLFieldSetElement:HTMLElement W
+ a disabled wc disabled b
+ a form - - ?o(HTMLFormElement)
+ a name wc name S
+ a type - - S
+ a elements - - o(HTMLCollection)
+ a willValidate - - b
+ a validity - - o(ValidityState)
+ a validationMessage - - S
+ x new 0
+ m checkValidity - 0
+ m reportValidity - 0
+ m setCustomValidity - 1 S
+HTMLFontElement:HTMLElement W
+ a color wc color N
+ a face wc face S
+ a size wc size S
+ x new 0
+HTMLFormControlsCollection:HTMLCollection W
+ x name-get 1 S
+ m namedItem - 1 S
+HTMLFormElement:HTMLElement Woh
+ a acceptCharset wc accept-charset S
+ a action wc ~action S
+ a autocomplete wc - S
+ a enctype wc - S
+ a encoding wc - S
+ a method wc - S
+ a name wc name S
+ a noValidate wc novalidate b
+ a target wc target S
+ a rel wc rel S
+ a relList w rel a
+ a elements - - o(HTMLFormControlsCollection)
+ a length - - u
+ x new 0
+ x index-get 1 u
+ x name-get 1 S
+ m submit - 0
+ m requestSubmit - 0 !?o(HTMLElement)
+ m reset c 0
+ m checkValidity - 0
+ m reportValidity - 0
+HTMLFrameElement:HTMLElement W
+ a name wc name S
+ a scrolling wc scrolling S
+ a src wc @src S
+ a frameBorder wc frameborder S
+ a longDesc wc @longdesc S
+ a noResize wc noresize b
+ a contentDocument - - ?o(Document)
+ a contentWindow - - a
+ a marginHeight wc marginheight N
+ a marginWidth wc marginwidth N
+ x new 0
+HTMLFrameSetElement:HTMLElement W
+ a cols wc cols S
+ a rows wc rows S
+ h onafterprint
+ h onbeforeprint
+ h onbeforeunload
+ h onhashchange
+ h onlanguagechange
+ h onmessage
+ h onmessageerror
+ h onoffline
+ h ononline
+ h onpagehide
+ h onpagereveal
+ h onpageshow
+ h onpageswap
+ h onpopstate
+ h onrejectionhandled
+ h onstorage
+ h onunhandledrejection
+ h onunload
+ h ongamepadconnected
+ h ongamepaddisconnected
+ x new 0
+HTMLHRElement:HTMLElement W
+ a align wc align S
+ a color wc color S
+ a noShade wc noshade b
+ a size wc size S
+ a width wc width S
+ x new 0
+HTMLHeadElement:HTMLElement W
+ x new 0
+HTMLHeadingElement:HTMLElement W
+ a align wc align S
+ x new 0
+HTMLHtmlElement:HTMLElement W
+ a version wc version S
+ x new 0
+HTMLIFrameElement:HTMLElement W
+ a src wc @src S
+ a srcdoc wc - S
+ a name wc name S
+ a sandbox w sandbox a
+ a allow wc allow S
+ a allowFullscreen wc allowfullscreen b
+ a width wc width S
+ a height wc height S
+ a referrerPolicy wc - S
+ a loading wc - S
+ a contentDocument - - ?o(Document)
+ a contentWindow - - a
+ a align wc align S
+ a scrolling wc scrolling S
+ a frameBorder wc frameborder S
+ a longDesc wc @longdesc S
+ a marginHeight wc marginheight N
+ a marginWidth wc marginwidth N
+ x new 0
+ m getSVGDocument - 0
+HTMLImageElement:HTMLElement W
+ a alt wc alt S
+ a src wc @src S
+ a srcset wc srcset S
+ a sizes wc sizes S
+ a crossOrigin wc - ?S
+ a useMap wc usemap S
+ a isMap wc ismap b
+ a controls wc controls b
+ a width wc ~width u
+ a height wc ~height u
+ a naturalWidth - - u
+ a naturalHeight - - u
+ a complete - - b
+ a currentSrc - - S
+ a referrerPolicy wc - S
+ a decoding wc - S
+ a loading wc - S
+ a fetchPriority wc - S
+ a x - - i
+ a y - - i
+ a name wc name S
+ a lowsrc wc @lowsrc S
+ a align wc align S
+ a hspace wc hspace u
+ a vspace wc vspace u
+ a longDesc wc @longdesc S
+ a border wc border N
+ x new 0
+ m decode p 0
+HTMLInputElement:HTMLElement W
+ a accept wc accept S
+ a alpha wc alpha b
+ a alt wc alt S
+ a autocomplete wc ~autocomplete S
+ a defaultChecked wc checked b
+ a checked w - b
+ a colorSpace wc - S
+ a dirName wc dirname S
+ a disabled wc disabled b
+ a form - - ?o(HTMLFormElement)
+ a files w - ?o(FileList)
+ a formAction wc ~formaction S
+ a formEnctype wc - S
+ a formMethod wc - S
+ a formNoValidate wc formnovalidate b
+ a formTarget wc formtarget S
+ a height wc ~height u
+ a indeterminate w - b
+ a list - - ?o(HTMLDataListElement)
+ a max wc max S
+ a maxLength wc - i
+ a min wc min S
+ a minLength wc - i
+ a multiple wc multiple b
+ a name wc name S
+ a pattern wc pattern S
+ a placeholder wc placeholder S
+ a readOnly wc readonly b
+ a required wc required b
+ a size wc size u
+ a src wc @src S
+ a step wc step S
+ a switch wc switch b
+ a type wc - S
+ a defaultValue wc value S
+ a value wc - N
+ a valueAsDate w - a
+ a valueAsNumber w - f
+ a width wc ~width u
+ a willValidate - - b
+ a validity - - o(ValidityState)
+ a validationMessage - - S
+ a labels - - ?o(NodeList)
+ a selectionStart w - ?u
+ a selectionEnd w - ?u
+ a selectionDirection w - ?S
+ a align wc align S
+ a useMap wc usemap S
+ a hspace wc hspace u
+ a vspace wc vspace u
+ a popoverTargetElement wc popovertarget ?o(Element)
+ a popoverTargetAction wc - S
+ x new 0
+ m stepUp - 0 !i
+ m stepDown - 0 !i
+ m checkValidity - 0
+ m reportValidity - 0
+ m setCustomValidity - 1 S
+ m select - 0
+ m setRangeText - 1 S!uuS
+ m setSelectionRange - 2 uu!S
+ m showPicker - 0
+HTMLLIElement:HTMLElement W
+ a value wc value i
+ a type wc type S
+ x new 0
+HTMLLabelElement:HTMLElement W
+ a form - - ?o(HTMLFormElement)
+ a htmlFor wc for S
+ a control - - ?o(HTMLElement)
+ x new 0
+HTMLLegendElement:HTMLElement W
+ a form - - ?o(HTMLFormElement)
+ a align wc align S
+ x new 0
+HTMLLinkElement:HTMLElement W
+ a href wc @href S
+ a crossOrigin wc - ?S
+ a rel wc rel S
+ a as wc - S
+ a relList w rel a
+ a media wc media S
+ a integrity wc integrity S
+ a hreflang wc hreflang S
+ a type wc type S
+ a sizes w sizes a
+ a imageSrcset wc imagesrcset S
+ a imageSizes wc imagesizes S
+ a referrerPolicy wc - S
+ a blocking w blocking a
+ a disabled wc disabled b
+ a fetchPriority wc - S
+ a charset wc charset S
+ a rev wc rev S
+ a target wc target S
+ a sheet - - ?o(CSSStyleSheet)
+ x new 0
+HTMLMapElement:HTMLElement W
+ a name wc name S
+ a areas - - o(HTMLCollection)
+ x new 0
+HTMLMarqueeElement:HTMLElement W
+ a behavior wc behavior S
+ a bgColor wc bgcolor S
+ a direction wc direction S
+ a height wc height S
+ a hspace wc hspace u
+ a loop wc - i
+ a scrollAmount wc scrollamount=6 u
+ a scrollDelay wc scrolldelay=85 u
+ a trueSpeed wc truespeed b
+ a vspace wc vspace u
+ a width wc width S
+ x new 0
+ m start - 0
+ m stop - 0
+HTMLMenuElement:HTMLElement W
+ a compact wc compact b
+ x new 0
+HTMLMetaElement:HTMLElement W
+ a name wc name S
+ a httpEquiv wc http-equiv S
+ a content wc content S
+ a media wc media S
+ a scheme wc scheme S
+ x new 0
+HTMLMeterElement:HTMLElement W
+ a value wc ~value d
+ a min wc ~min d
+ a max wc ~max d
+ a low wc ~low d
+ a high wc ~high d
+ a optimum wc ~optimum d
+ a labels - - o(NodeList)
+ x new 0
+HTMLModElement:HTMLElement W
+ a cite wc @cite S
+ a dateTime wc datetime S
+ x new 0
+HTMLOListElement:HTMLElement W
+ a reversed wc reversed b
+ a start wc start=1 i
+ a type wc type S
+ a compact wc compact b
+ x new 0
+HTMLObjectElement:HTMLElement W
+ a data wc @data S
+ a type wc type S
+ a name wc name S
+ a form - - ?o(HTMLFormElement)
+ a width wc width S
+ a height wc height S
+ a contentDocument - - ?o(Document)
+ a contentWindow - - a
+ a willValidate - - b
+ a validity - - o(ValidityState)
+ a validationMessage - - S
+ a align wc align S
+ a archive wc archive S
+ a code wc code S
+ a declare wc declare b
+ a hspace wc hspace u
+ a standby wc standby S
+ a vspace wc vspace u
+ a codeBase wc @codebase S
+ a codeType wc codetype S
+ a useMap wc usemap S
+ a border wc border N
+ x new 0
+ m getSVGDocument - 0
+ m checkValidity - 0
+ m reportValidity - 0
+ m setCustomValidity - 1 S
+HTMLOptGroupElement:HTMLElement W
+ a disabled wc disabled b
+ a label wc label S
+ x new 0
+HTMLOptionElement:HTMLElement W
+ a disabled wc disabled b
+ a form - - ?o(HTMLFormElement)
+ a label wc ~label S
+ a defaultSelected wc selected b
+ a selected wc - b
+ a value wc ~value S
+ a text wc - S
+ a index - - i
+ x new 0
+HTMLOptionsCollection:HTMLCollection W
+ a length wc - u
+ a selectedIndex wc - i
+ x index-set 2 u?o(HTMLOptionElement)
+ m add c 1 a!a
+ m remove c 1 i
+HTMLOutputElement:HTMLElement W
+ a htmlFor w for a
+ a form - - ?o(HTMLFormElement)
+ a name wc name S
+ a type - - S
+ a defaultValue wc - S
+ a value wc - S
+ a willValidate - - b
+ a validity - - o(ValidityState)
+ a validationMessage - - S
+ a labels - - o(NodeList)
+ x new 0
+ m checkValidity - 0
+ m reportValidity - 0
+ m setCustomValidity - 1 S
+HTMLParagraphElement:HTMLElement W
+ a align wc align S
+ x new 0
+HTMLParamElement:HTMLElement W
+ a name wc name S
+ a value wc value S
+ a type wc type S
+ a valueType wc valuetype S
+ x new 0
+HTMLPictureElement:HTMLElement W
+ x new 0
+HTMLPreElement:HTMLElement W
+ a width wc width i
+ x new 0
+HTMLProgressElement:HTMLElement W
+ a value wc ~value d
+ a max wc - d
+ a position - - d
+ a labels - - o(NodeList)
+ x new 0
+HTMLQuoteElement:HTMLElement W
+ a cite wc @cite S
+ x new 0
+HTMLScriptElement:HTMLElement W
+ a type wc type S
+ a src wc - S
+ a noModule wc nomodule b
+ a async wc - b
+ a defer wc defer b
+ a blocking w blocking a
+ a crossOrigin wc - ?S
+ a referrerPolicy wc - S
+ a integrity wc integrity S
+ a fetchPriority wc - S
+ a innerText wc - N
+ a textContent wc - ?S
+ a text wc - S
+ a charset wc charset S
+ a event wc event S
+ a htmlFor wc for S
+ x new 0
+ m supports s 1 S
+HTMLSelectElement:HTMLElement W
+ a autocomplete wc ~autocomplete S
+ a disabled wc disabled b
+ a form - - ?o(HTMLFormElement)
+ a multiple wc multiple b
+ a name wc name S
+ a required wc required b
+ a size wc size=0 u
+ a type - - S
+ a options - - o(HTMLOptionsCollection)
+ a length wc - u
+ a selectedOptions - - o(HTMLCollection)
+ a selectedIndex wc - i
+ a value wc - S
+ a willValidate - - b
+ a validity - - o(ValidityState)
+ a validationMessage - - S
+ a labels - - o(NodeList)
+ x new 0
+ x index-get 1 u
+ m item - 1 u
+ m namedItem - 1 S
+ m add c 1 a!a
+ m remove c 0 !i
+ x index-set 2 u?o(HTMLOptionElement)
+ m checkValidity - 0
+ m reportValidity - 0
+ m setCustomValidity - 1 S
+ m showPicker - 0
+HTMLSelectedContentElement:HTMLElement W
+ x new 0
+HTMLSlotElement:HTMLElement W
+ a name wc name S
+ x new 0
+ m assignedNodes - 0 !D
+ m assignedElements - 0 !D
+ m assign - 0 *a
+HTMLSourceElement:HTMLElement W
+ a src wc @src S
+ a type wc type S
+ a srcset wc srcset S
+ a sizes wc sizes S
+ a media wc media S
+ a width wc width u
+ a height wc height u
+ x new 0
+HTMLSpanElement:HTMLElement W
+ x new 0
+HTMLStyleElement:HTMLElement W
+ a disabled w - b
+ a media wc media S
+ a blocking w blocking a
+ a type wc type S
+ a sheet - - ?o(CSSStyleSheet)
+ x new 0
+HTMLTableCaptionElement:HTMLElement W
+ a align wc align S
+ x new 0
+HTMLTableCellElement:HTMLElement W
+ a colSpan wc colspan=1 u
+ a rowSpan wc rowspan=1 u
+ a headers wc headers S
+ a cellIndex - - i
+ a scope wc - S
+ a abbr wc abbr S
+ a align wc align S
+ a axis wc axis S
+ a height wc height S
+ a width wc width S
+ a ch wc char S
+ a chOff wc charoff S
+ a noWrap wc nowrap b
+ a vAlign wc valign S
+ a bgColor wc bgcolor N
+ x new 0
+HTMLTableColElement:HTMLElement W
+ a span wc span=1 u
+ a align wc align S
+ a ch wc char S
+ a chOff wc charoff S
+ a vAlign wc valign S
+ a width wc width S
+ x new 0
+HTMLTableElement:HTMLElement W
+ a caption wc - ?o(HTMLTableCaptionElement)
+ a tHead wc - ?o(HTMLTableSectionElement)
+ a tFoot wc - ?o(HTMLTableSectionElement)
+ a tBodies - - o(HTMLCollection)
+ a rows - - o(HTMLCollection)
+ a align wc align S
+ a border wc border S
+ a frame wc frame S
+ a rules wc rules S
+ a summary wc summary S
+ a width wc width S
+ a bgColor wc bgcolor N
+ a cellPadding wc cellpadding N
+ a cellSpacing wc cellspacing N
+ x new 0
+ m createCaption - 0
+ m deleteCaption c 0
+ m createTHead - 0
+ m deleteTHead c 0
+ m createTFoot - 0
+ m deleteTFoot c 0
+ m createTBody - 0
+ m insertRow - 0 !i
+ m deleteRow c 1 i
+HTMLTableRowElement:HTMLElement W
+ a rowIndex - - i
+ a sectionRowIndex - - i
+ a cells - - o(HTMLCollection)
+ a align wc align S
+ a ch wc char S
+ a chOff wc charoff S
+ a vAlign wc valign S
+ a bgColor wc bgcolor N
+ x new 0
+ m insertCell - 0 !i
+ m deleteCell c 1 i
+HTMLTableSectionElement:HTMLElement W
+ a rows - - o(HTMLCollection)
+ a align wc align S
+ a ch wc char S
+ a chOff wc charoff S
+ a vAlign wc valign S
+ x new 0
+ m insertRow - 0 !i
+ m deleteRow c 1 i
+HTMLTemplateElement:HTMLElement W
+ a content - - o(DocumentFragment)
+ a htmlFor wc for S
+ a shadowRootMode wc - S
+ a shadowRootDelegatesFocus wc shadowrootdelegatesfocus b
+ a shadowRootSerializable wc shadowrootserializable b
+ a shadowRootSlotAssignment wc - S
+ a shadowRootClonable wc shadowrootclonable b
+ a shadowRootCustomElementRegistry wc shadowrootcustomelementregistry S
+ x new 0
+HTMLTextAreaElement:HTMLElement W
+ a autocomplete wc ~autocomplete S
+ a cols wc - u
+ a dirName wc dirname S
+ a disabled wc disabled b
+ a form - - ?o(HTMLFormElement)
+ a maxLength wc - i
+ a minLength wc - i
+ a name wc name S
+ a placeholder wc placeholder S
+ a readOnly wc readonly b
+ a required wc required b
+ a rows wc - u
+ a wrap wc wrap S
+ a type - - S
+ a defaultValue wc - S
+ a value w - N
+ a textLength - - u
+ a willValidate - - b
+ a validity - - o(ValidityState)
+ a validationMessage - - S
+ a labels - - o(NodeList)
+ a selectionStart w - u
+ a selectionEnd w - u
+ a selectionDirection w - S
+ x new 0
+ m checkValidity - 0
+ m reportValidity - 0
+ m setCustomValidity - 1 S
+ m select - 0
+ m setRangeText - 1 S!uuS
+ m setSelectionRange - 2 uu!S
+HTMLTimeElement:HTMLElement W
+ a dateTime wc datetime S
+ x new 0
+HTMLTitleElement:HTMLElement W
+ a text wc - S
+ x new 0
+HTMLTrackElement:HTMLElement W
+ a kind wc - S
+ a src wc @src S
+ a srclang wc srclang S
+ a label wc label S
+ a default wc default b
+ k NONE 0
+ k LOADING 1
+ k LOADED 2
+ k ERROR 3
+ a readyState - - h
+ a track - - o(TextTrack)
+ x new 0
+HTMLUListElement:HTMLElement W
+ a compact wc compact b
+ a type wc type S
+ x new 0
+HTMLUnknownElement:HTMLElement W
+HTMLVideoElement:HTMLMediaElement W
+ a width wc width u
+ a height wc height u
+ a videoWidth - - u
+ a videoHeight - - u
+ a poster wc @poster S
+ a playsInline wc playsinline b
+ h onenterpictureinpicture
+ h onleavepictureinpicture
+ a disablePictureInPicture wc - b
+ x new 0
+ m requestPictureInPicture p 0
+ m requestVideoFrameCallback - 1 c
+ m cancelVideoFrameCallback - 1 u
+HashChangeEvent:Event W
+ e oldURL ""
+ e newURL ""
+ a oldURL - - S
+ a newURL - - S
+ x new 1 S!D
+Headers: WK
+ i p
+ x new 0 !a
+ m append - 2 SS
+ m delete - 1 S
+ m get - 1 S
+ m getSetCookie - 0
+ m has - 1 S
+ m set - 2 SS
+Highlight: W
+ i s
+ a priority w - i
+ a type w - S
+ x new 0 *o(AbstractRange)
+HighlightRegistry: W
+ i m
+ m highlightsFromPoint - 2 dd!D
+History: W
+ a length - - u
+ a scrollRestoration w - S
+ a state - - a
+ m go - 0 !i
+ m back - 0
+ m forward - 0
+ m pushState - 2 aS!?S
+ m replaceState - 2 aS!?S
+IIRFilterNode:AudioNode W
+ x new 2 o(BaseAudioContext)D
+ m getFrequencyResponse - 3 zzz
+IdleDeadline: W
+ a didTimeout - - b
+ m timeRemaining - 0
+ImageBitmap: WK
+ a width - - u
+ a height - - u
+ m close - 0
+ImageBitmapRenderingContext: WK
+ a canvas - - a
+ m transferFromImageBitmap - 1 ?o(ImageBitmap)
+ImageData: WK
+ a width - - u
+ a height - - u
+ a data - - z
+ a pixelFormat - - S
+ a colorSpace - - S
+ x new 2 au!aD
+MediaDeviceInfo: W
+ a deviceId - - S
+ a kind - - S
+ a label - - S
+ a groupId - - S
+ m toJSON - 0
+InputDeviceInfo:MediaDeviceInfo W
+ m getCapabilities - 0
+InputEvent:UIEvent W
+ e data null
+ e isComposing false
+ e inputType ""
+ e dataTransfer null
+ a data - - ?S
+ a isComposing - - b
+ a inputType - - S
+ a dataTransfer - - ?o(DataTransfer)
+ x new 1 S!D
+ m getTargetRanges - 0
+InstallEvent:ExtendableEvent K
+ x new 1 S!D
+ m addRoutes p 1 a
+IntersectionObserver: W
+ a root - - a
+ a rootMargin - - S
+ a scrollMargin - - S
+ a thresholds - - a
+ a delay - - i
+ a trackVisibility - - b
+ x new 1 c!D
+ m observe - 1 o(Element)
+ m unobserve - 1 o(Element)
+ m disconnect - 0
+ m takeRecords - 0
+IntersectionObserverEntry: W
+ a time - - d
+ a rootBounds - - ?o(DOMRectReadOnly)
+ a boundingClientRect - - o(DOMRectReadOnly)
+ a intersectionRect - - o(DOMRectReadOnly)
+ a isIntersecting - - b
+ a isVisible - - b
+ a intersectionRatio - - d
+ a target - - o(Element)
+ x new 1 D
+KeyboardEvent:UIEvent W
+ e key ""
+ e code ""
+ e location 0
+ e ctrlKey false
+ e shiftKey false
+ e altKey false
+ e metaKey false
+ e repeat false
+ e isComposing false
+ e charCode 0
+ e keyCode 0
+ k DOM_KEY_LOCATION_STANDARD 0
+ k DOM_KEY_LOCATION_LEFT 1
+ k DOM_KEY_LOCATION_RIGHT 2
+ k DOM_KEY_LOCATION_NUMPAD 3
+ a key - - S
+ a code - - S
+ a location - - u
+ a ctrlKey - - b
+ a shiftKey - - b
+ a altKey - - b
+ a metaKey - - b
+ a repeat - - b
+ a isComposing - - b
+ a charCode - - u
+ a keyCode - - u
+ x new 1 S!D
+ m getModifierState - 1 S
+ m initKeyboardEvent - 1 S!bb?o(Window)Subbbb
+KeyframeEffect:AnimationEffect W
+ a target w - ?o(Element)
+ a pseudoElement w - ?S
+ a composite w - S
+ x new 1 a!aa
+ m getKeyframes - 0
+ m setKeyframes - 1 a
+PerformanceEntry: WK
+ a name - - S
+ a entryType - - S
+ a startTime - - d
+ a duration - - d
+ a navigationId - - l
+ m toJSON - 0
+LargestContentfulPaint:PerformanceEntry W
+ a loadTime - - d
+ a size - - u
+ a id - - S
+ a url - - S
+ a element - - ?o(Element)
+ a paintTime - - d
+ a presentationTime - - ?d
+ a renderTime - - d
+ m toJSON - 0
+LayoutShift:PerformanceEntry W
+ a value - - d
+ a hadRecentInput - - b
+ a lastInputTime - - d
+ a sources - - a
+ m toJSON - 0
+LayoutShiftAttribution: W
+ a node - - ?o(Node)
+ a previousRect - - o(DOMRectReadOnly)
+ a currentRect - - o(DOMRectReadOnly)
+Location: W
+ a href wu - S
+ t href
+ a origin u - S
+ a protocol wu - S
+ a host wu - S
+ a hostname wu - S
+ a port wu - S
+ a pathname wu - S
+ a search wu - S
+ a hash wu - S
+ a ancestorOrigins u - o(DOMStringList)
+ m assign u 1 S
+ m replace u 1 S
+ m reload u 0
+Lock: WK
+ a name - - S
+ a mode - - S
+LockManager: WK
+ m request p 2 Sa!c
+ m query p 0
+MediaSource:EventTarget WK
+ a handle - - o(MediaSourceHandle)
+ a sourceBuffers - - o(SourceBufferList)
+ a activeSourceBuffers - - o(SourceBufferList)
+ a readyState - - S
+ a duration w - f
+ h onsourceopen
+ h onsourceended
+ h onsourceclose
+ a canConstructInDedicatedWorker s - b
+ x new 0
+ m addSourceBuffer - 1 S
+ m removeSourceBuffer - 1 o(SourceBuffer)
+ m endOfStream - 0 !S
+ m setLiveSeekableRange - 2 dd
+ m clearLiveSeekableRange - 0
+ m isTypeSupported s 1 S
+ManagedMediaSource:MediaSource WK
+ a streaming - - b
+ h onstartstreaming
+ h onendstreaming
+ x new 0
+SourceBuffer:EventTarget WK
+ a mode w - S
+ a updating - - b
+ a buffered - - o(TimeRanges)
+ a timestampOffset w - d
+ a audioTracks - - o(AudioTrackList)
+ a videoTracks - - o(VideoTrackList)
+ a textTracks - - o(TextTrackList)
+ a appendWindowStart w - d
+ a appendWindowEnd w - f
+ h onupdatestart
+ h onupdate
+ h onupdateend
+ h onerror
+ h onabort
+ m appendBuffer - 1 z
+ m abort - 0
+ m changeType - 1 S
+ m remove - 2 df
+ManagedSourceBuffer:SourceBuffer WK
+ h onbufferedchange
+MathMLElement:Element W
+ a style w - a
+ a attributeStyleMap - - o(StylePropertyMap)
+ h onabort
+ h onauxclick
+ h onbeforeinput
+ h onbeforematch
+ h onbeforetoggle
+ h onblur
+ h oncancel
+ h oncanplay
+ h oncanplaythrough
+ h onchange
+ h onclick
+ h onclose
+ h oncommand
+ h oncontextlost
+ h oncontextmenu
+ h oncontextrestored
+ h oncopy
+ h oncuechange
+ h oncut
+ h ondblclick
+ h ondrag
+ h ondragend
+ h ondragenter
+ h ondragleave
+ h ondragover
+ h ondragstart
+ h ondrop
+ h ondurationchange
+ h onemptied
+ h onended
+ h onerror
+ h onfocus
+ h onformdata
+ h oninput
+ h oninvalid
+ h onkeydown
+ h onkeypress
+ h onkeyup
+ h onload
+ h onloadeddata
+ h onloadedmetadata
+ h onloadstart
+ h onmousedown
+ h onmouseenter
+ h onmouseleave
+ h onmousemove
+ h onmouseout
+ h onmouseover
+ h onmouseup
+ h onpaste
+ h onpause
+ h onplay
+ h onplaying
+ h onprogress
+ h onratechange
+ h onreset
+ h onresize
+ h onscroll
+ h onscrollend
+ h onsecuritypolicyviolation
+ h onseeked
+ h onseeking
+ h onselect
+ h onslotchange
+ h onstalled
+ h onsubmit
+ h onsuspend
+ h ontimeupdate
+ h ontoggle
+ h onvolumechange
+ h onwaiting
+ h onwebkitanimationend
+ h onwebkitanimationiteration
+ h onwebkitanimationstart
+ h onwebkittransitionend
+ h onwheel
+ h onanimationstart
+ h onanimationiteration
+ h onanimationend
+ h onanimationcancel
+ h onsnapchanged
+ h onsnapchanging
+ h ontransitionrun
+ h ontransitionstart
+ h ontransitionend
+ h ontransitioncancel
+ h onpointerover
+ h onpointerenter
+ h onpointerdown
+ h onpointermove
+ h onpointerrawupdate
+ h onpointerup
+ h onpointercancel
+ h onpointerout
+ h onpointerleave
+ h ongotpointercapture
+ h onlostpointercapture
+ h onselectstart
+ h onselectionchange
+ h ontouchstart
+ h ontouchend
+ h ontouchmove
+ h ontouchcancel
+ a dataset - - o(DOMStringMap)
+ a nonce w - S
+ a autofocus wc autofocus b
+ a tabIndex wc ~tabindex i
+ m focus - 0 !D
+ m blur - 0
+MathMLAnchorElement:MathMLElement W
+ a href w ~href S
+ a target w target S
+ a origin - - S
+ a protocol wc - S
+ a username wc - S
+ a password wc - S
+ a host wc - S
+ a hostname wc - S
+ a port wc - S
+ a pathname wc - S
+ a search wc - S
+ a hash wc - S
+ a hreflang wc hreflang S
+ a type wc type S
+MediaCapabilities: WK
+ m decodingInfo p 1 D
+ m encodingInfo p 1 D
+MediaDevices:EventTarget W
+ h ondevicechange
+ m enumerateDevices p 0
+ m getSupportedConstraints - 0
+ m getUserMedia p 0 !D
+MediaElementAudioSourceNode:AudioNode W
+ a mediaElement - - o(HTMLMediaElement)
+ x new 2 o(AudioContext)D
+MediaError: W
+ k MEDIA_ERR_ABORTED 1
+ k MEDIA_ERR_NETWORK 2
+ k MEDIA_ERR_DECODE 3
+ k MEDIA_ERR_SRC_NOT_SUPPORTED 4
+ a code - - h
+ a message - - S
+MediaList: W
+ a mediaText w - N
+ t mediaText
+ a length - - u
+ x index-get 1 u
+ m item - 1 u
+ m appendMedium - 1 S
+ m deleteMedium - 1 S
+MediaMetadata: W
+ a title w - S
+ a artist w - S
+ a album w - S
+ a artwork w - a
+ a chapterInfo - - a
+ x new 0 !D
+MediaQueryList:EventTarget W
+ a media - - S
+ a matches - - b
+ h onchange
+ m addListener - 1 ?C
+ m removeListener - 1 ?C
+MediaQueryListEvent:Event W
+ e media ""
+ e matches false
+ a media - - S
+ a matches - - b
+ x new 1 S!D
+MediaRecorder:EventTarget W
+ a stream - - o(MediaStream)
+ a mimeType - - S
+ a state - - S
+ h onstart
+ h onstop
+ h ondataavailable
+ h onpause
+ h onresume
+ h onerror
+ a videoBitsPerSecond - - u
+ a audioBitsPerSecond - - u
+ a audioBitrateMode - - S
+ x new 1 o(MediaStream)!D
+ m start - 0 !u
+ m stop - 0
+ m pause - 0
+ m resume - 0
+ m requestData - 0
+ m isTypeSupported s 1 S
+MediaSession: W
+ a metadata w - ?o(MediaMetadata)
+ a playbackState w - S
+ m setActionHandler - 2 S?c
+ m setPositionState - 0 !D
+ m setMicrophoneActive p 1 b
+ m setCameraActive p 1 b
+ m setScreenshareActive p 1 b
+MediaSourceHandle: WK
+MediaStream:EventTarget W
+ a id - - S
+ a active - - b
+ h onaddtrack
+ h onremovetrack
+ x new 0 !a
+ m getAudioTracks - 0
+ m getVideoTracks - 0
+ m getTracks - 0
+ m getTrackById - 1 S
+ m addTrack - 1 o(MediaStreamTrack)
+ m removeTrack - 1 o(MediaStreamTrack)
+ m clone - 0
+MediaStreamAudioDestinationNode:AudioNode W
+ a stream - - o(MediaStream)
+ x new 1 o(AudioContext)!D
+MediaStreamAudioSourceNode:AudioNode W
+ a mediaStream - - o(MediaStream)
+ x new 2 o(AudioContext)D
+MediaStreamTrackAudioSourceNode:AudioNode W
+ x new 2 o(AudioContext)D
+MediaStreamTrackEvent:Event W
+ e track null
+ a track - - o(MediaStreamTrack)
+ x new 2 SD
+MessageChannel: WK
+ a port1 - - o(MessagePort)
+ a port2 - - o(MessagePort)
+ x new 0
+MessageEvent:Event WK
+ e data null
+ e origin ""
+ e lastEventId ""
+ e source null
+ e ports []
+ a data - - a
+ a origin - - S
+ a lastEventId - - S
+ a source - - a
+ a ports - - a
+ x new 1 S!D
+ m initMessageEvent - 1 S!bbaSSaa
+MessagePort:EventTarget WK
+ h onmessage
+ h onmessageerror
+ m postMessage - 1 a!a
+ m start - 0
+ m close - 0
+MimeType: W
+ a type - - S
+ a description - - S
+ a suffixes - - S
+ a enabledPlugin - - o(Plugin)
+MimeTypeArray: Wh
+ a length - - u
+ x index-get 1 u
+ m item - 1 u
+ x name-get 1 S
+ m namedItem - 1 S
+MutationObserver: W
+ x new 1 c
+ m observe - 1 o(Node)!D
+ m disconnect - 0
+ m takeRecords - 0
+MutationRecord: W
+ a type - - S
+ a target - - o(Node)
+ a addedNodes - - o(NodeList)
+ a removedNodes - - o(NodeList)
+ a previousSibling - - ?o(Node)
+ a nextSibling - - ?o(Node)
+ a attributeName - - ?S
+ a attributeNamespace - - ?S
+ a oldValue - - ?S
+NamedNodeMap: Wh
+ a length - - u
+ x index-get 1 u
+ m item - 1 u
+ x name-get 1 S
+ m getNamedItem - 1 S
+ m getNamedItemNS - 2 ?SS
+ m setNamedItem c 1 o(Attr)
+ m setNamedItemNS c 1 o(Attr)
+ m removeNamedItem c 1 S
+ m removeNamedItemNS c 2 ?SS
+NavigateEvent:Event W
+ e navigationType "push"
+ e destination null
+ e canIntercept false
+ e userInitiated false
+ e hashChange false
+ e signal null
+ e formData null
+ e downloadRequest null
+ e info null
+ e hasUAVisualTransition false
+ e sourceElement null
+ a navigationType - - S
+ a destination - - o(NavigationDestination)
+ a canIntercept - - b
+ a userInitiated - - b
+ a hashChange - - b
+ a signal - - o(AbortSignal)
+ a formData - - ?o(FormData)
+ a downloadRequest - - ?S
+ a info - - a
+ a hasUAVisualTransition - - b
+ a sourceElement - - ?o(Element)
+ x new 2 SD
+ m intercept - 0 !D
+ m scroll - 0
+Navigation:EventTarget W
+ a currentEntry - - ?o(NavigationHistoryEntry)
+ a transition - - ?o(NavigationTransition)
+ a activation - - ?o(NavigationActivation)
+ a canGoBack - - b
+ a canGoForward - - b
+ h onnavigate
+ h onnavigatesuccess
+ h onnavigateerror
+ h oncurrententrychange
+ m entries - 0
+ m updateCurrentEntry - 1 D
+ m navigate - 1 S!D
+ m reload - 0 !D
+ m traverseTo - 1 S!D
+ m back - 0 !D
+ m forward - 0 !D
+NavigationActivation: W
+ a from - - ?o(NavigationHistoryEntry)
+ a entry - - o(NavigationHistoryEntry)
+ a navigationType - - S
+NavigationCurrentEntryChangeEvent:Event W
+ e navigationType null
+ e from null
+ a navigationType - - ?S
+ a from - - o(NavigationHistoryEntry)
+ x new 2 SD
+NavigationDestination: W
+ a url - - S
+ a key - - S
+ a id - - S
+ a index - - l
+ a sameDocument - - b
+ m getState - 0
+NavigationHistoryEntry:EventTarget W
+ a url - - ?S
+ a key - - S
+ a id - - S
+ a index - - l
+ a sameDocument - - b
+ h ondispose
+ m getState - 0
+NavigationPrecommitController: W
+ m redirect - 1 S!D
+ m addHandler - 1 c
+NavigationPreloadManager: WK
+ m enable p 0
+ m disable p 0
+ m setHeaderValue p 1 S
+ m getState p 0
+NavigationTransition: W
+ a navigationType - - S
+ a from - - o(NavigationHistoryEntry)
+ a to - - o(NavigationDestination)
+ a committed - - a
+ a finished - - a
+Navigator: W
+ a clipboard - - o(Clipboard)
+ a geolocation - - o(Geolocation)
+ a userActivation - - o(UserActivation)
+ a mediaCapabilities - - o(MediaCapabilities)
+ a mediaDevices - - o(MediaDevices)
+ a preferences - - o(PreferenceManager)
+ a mediaSession - - o(MediaSession)
+ a permissions - - o(Permissions)
+ a maxTouchPoints - - i
+ a wakeLock - - o(WakeLock)
+ a serviceWorker - - o(ServiceWorkerContainer)
+ a virtualKeyboard - - o(VirtualKeyboard)
+ a deviceMemory - - d
+ a globalPrivacyControl - - b
+ a appCodeName - - S
+ a appName - - S
+ a appVersion - - S
+ a platform - - S
+ a product - - S
+ a productSub - - S
+ a userAgent - - S
+ a vendor - - S
+ a vendorSub - - S
+ a oscpu - - S
+ a language - - S
+ a languages - - a
+ a onLine - - b
+ a cookieEnabled - - b
+ a plugins - - o(PluginArray)
+ a mimeTypes - - o(MimeTypeArray)
+ a pdfViewerEnabled - - b
+ a hardwareConcurrency - - l
+ a connection - - o(NetworkInformation)
+ a storage - - o(StorageManager)
+ a userAgentData - - o(NavigatorUAData)
+ a locks - - o(LockManager)
+ m sendBeacon - 1 S!a
+ m getGamepads - 0
+ m vibrate - 1 a
+ m share p 0 !D
+ m canShare - 0 !D
+ m setAppBadge p 0 !l
+ m clearAppBadge p 0
+ m taintEnabled - 0
+ m registerProtocolHandler - 2 SS
+ m unregisterProtocolHandler - 2 SS
+ m javaEnabled - 0
+NavigatorUAData: WK
+ a brands - - a
+ a mobile - - b
+ a platform - - S
+ m getHighEntropyValues p 1 a
+ m toJSON - 0
+NetworkInformation:EventTarget WK
+ a type - - S
+ a effectiveType - - S
+ a downlinkMax - - f
+ a downlink - - f
+ a rtt - - l
+ h onchange
+ a saveData - - b
+NodeFilter: WKN
+ k FILTER_ACCEPT 1
+ k FILTER_REJECT 2
+ k FILTER_SKIP 3
+ k SHOW_ALL 4294967295
+ k SHOW_ELEMENT 1
+ k SHOW_ATTRIBUTE 2
+ k SHOW_TEXT 4
+ k SHOW_CDATA_SECTION 8
+ k SHOW_ENTITY_REFERENCE 16
+ k SHOW_ENTITY 32
+ k SHOW_PROCESSING_INSTRUCTION 64
+ k SHOW_COMMENT 128
+ k SHOW_DOCUMENT 256
+ k SHOW_DOCUMENT_TYPE 512
+ k SHOW_DOCUMENT_FRAGMENT 1024
+ k SHOW_NOTATION 2048
+NodeIterator: W
+ a root - - o(Node)
+ a referenceNode - - o(Node)
+ a pointerBeforeReferenceNode - - b
+ a whatToShow - - u
+ a filter - - ?C
+ m nextNode - 0
+ m previousNode - 0
+ m detach - 0
+NodeList: W
+ a length - - u
+ i v
+ x index-get 1 u
+ m item - 1 u
+NodeRange:AbstractRange W
+ a startContainer - - o(Node)
+ a endContainer - - o(Node)
+NotRestoredReasonDetails: W
+ a reason - - S
+ m toJSON - 0
+NotRestoredReasons: W
+ a src - - ?S
+ a id - - ?S
+ a name - - ?S
+ a url - - ?S
+ a reasons - - a
+ a children - - a
+ m toJSON - 0
+Notification:EventTarget WK
+ a permission s - S
+ a maxActions s - u
+ h onclick
+ h onshow
+ h onerror
+ h onclose
+ a title - - S
+ a dir - - S
+ a lang - - S
+ a body - - S
+ a navigate - - S
+ a tag - - S
+ a image - - S
+ a icon - - S
+ a badge - - S
+ a timestamp - - l
+ a renotify - - b
+ a silent - - ?b
+ a requireInteraction - - b
+ a data - - a
+ a actions - - a
+ x new 1 S!D
+ m requestPermission sp 0 !c
+ m close - 0
+NotificationEvent:ExtendableEvent K
+ e notification null
+ e action ""
+ a notification - - o(Notification)
+ a action - - S
+ x new 2 SD
+Observable: WK
+ x new 1 c
+ m subscribe - 0 !aD
+ m from s 1 a
+ m takeUntil - 1 a
+ m map - 1 c
+ m filter - 1 c
+ m take - 1 l
+ m drop - 1 l
+ m flatMap - 1 c
+ m switchMap - 1 c
+ m inspect - 0 !a
+ m catch - 1 c
+ m finally - 1 c
+ m toArray p 0 !D
+ m forEach p 1 c!D
+ m every p 1 c!D
+ m first p 0 !D
+ m last p 0 !D
+ m find p 1 c!D
+ m some p 1 c!D
+ m reduce p 1 c!aD
+OfflineAudioCompletionEvent:Event W
+ e renderedBuffer null
+ a renderedBuffer - - o(AudioBuffer)
+ x new 2 SD
+OfflineAudioContext:BaseAudioContext W
+ a length - - ?u
+ h oncomplete
+ x new 1 a!ud
+ m startRendering p 0 !?u
+ m resume p 0
+ m suspend p 1 d
+ m close p 0
+OffscreenCanvas:EventTarget WK
+ a width w - l
+ a height w - l
+ h oncontextlost
+ h oncontextrestored
+ x new 2 ll
+ m getContext - 1 S!a
+ m transferToImageBitmap - 0
+ m convertToBlob p 0 !D
+OffscreenCanvasRenderingContext2D: WK
+ a canvas - - o(OffscreenCanvas)
+ a globalAlpha w - f
+ a globalCompositeOperation w - S
+ a imageSmoothingEnabled w - b
+ a imageSmoothingQuality w - S
+ a strokeStyle w - a
+ a fillStyle w - a
+ a shadowOffsetX w - f
+ a shadowOffsetY w - f
+ a shadowBlur w - f
+ a shadowColor w - S
+ a filter w - S
+ a lineWidth w - f
+ a lineCap w - S
+ a lineJoin w - S
+ a miterLimit w - f
+ a lineDashOffset w - f
+ a lang w - S
+ a font w - S
+ a textAlign w - S
+ a textBaseline w - S
+ a direction w - S
+ a letterSpacing w - S
+ a fontKerning w - S
+ a fontStretch w - S
+ a fontVariantCaps w - S
+ a textRendering w - S
+ a wordSpacing w - S
+ m getContextAttributes - 0
+ m save - 0
+ m restore - 0
+ m reset - 0
+ m isContextLost - 0
+ m scale - 2 ff
+ m rotate - 1 f
+ m translate - 2 ff
+ m transform - 6 ffffff
+ m getTransform - 0
+ m setTransform - 0 !afffff
+ m resetTransform - 0
+ m createLinearGradient - 4 dddd
+ m createRadialGradient - 6 dddddd
+ m createConicGradient - 3 ddd
+ m createPattern - 2 aN
+ m clearRect - 4 ffff
+ m fillRect - 4 ffff
+ m strokeRect - 4 ffff
+ m beginPath - 0
+ m fill - 0 !w(Path2D)S
+ m stroke - 0 !o(Path2D)
+ m clip - 0 !w(Path2D)S
+ m isPointInPath - 2 af!aS
+ m isPointInStroke - 2 af!f
+ m fillText - 3 Sff!f
+ m strokeText - 3 Sff!f
+ m measureText - 1 S
+ m drawImage - 3 aff!ffffff
+ m createImageData - 1 a!iD
+ m getImageData - 4 iiii!D
+ m putImageData - 3 o(ImageData)ii!iiii
+ m setLineDash - 1 a
+ m getLineDash - 0
+ m closePath - 0
+ m moveTo - 2 ff
+ m lineTo - 2 ff
+ m quadraticCurveTo - 4 ffff
+ m bezierCurveTo - 6 ffffff
+ m arcTo - 5 fffff
+ m rect - 4 ffff
+ m roundRect - 4 ffff!a
+ m arc - 5 fffff!b
+ m ellipse - 7 fffffff!b
+Origin: WK
+ a opaque - - b
+ x new 0
+ m from s 1 a
+ m isSameOrigin - 1 o(Origin)
+ m isSameSite - 1 o(Origin)
+OscillatorNode:AudioScheduledSourceNode W
+ a type w - S
+ a frequency - - o(AudioParam)
+ a detune - - o(AudioParam)
+ x new 1 o(BaseAudioContext)!D
+ m setPeriodicWave - 1 o(PeriodicWave)
+OverconstrainedError:DOMException WK
+ a constraint - - S
+ x new 1 S!S
+PageRevealEvent:Event W
+ e viewTransition null
+ a viewTransition - - ?o(ViewTransition)
+ x new 1 S!D
+PageSwapEvent:Event W
+ e activation null
+ e viewTransition null
+ a activation - - ?o(NavigationActivation)
+ a viewTransition - - ?o(ViewTransition)
+ x new 1 S!D
+PageTransitionEvent:Event W
+ e persisted false
+ a persisted - - b
+ x new 1 S!D
+PannerNode:AudioNode W
+ a panningModel w - S
+ a positionX - - o(AudioParam)
+ a positionY - - o(AudioParam)
+ a positionZ - - o(AudioParam)
+ a orientationX - - o(AudioParam)
+ a orientationY - - o(AudioParam)
+ a orientationZ - - o(AudioParam)
+ a distanceModel w - S
+ a refDistance w - d
+ a maxDistance w - d
+ a rolloffFactor w - d
+ a coneInnerAngle w - d
+ a coneOuterAngle w - d
+ a coneOuterGain w - d
+ x new 1 o(BaseAudioContext)!D
+ m setPosition - 3 ddd
+ m setOrientation - 3 ddd
+Path2D: WK
+ x new 0 !w(Path2D)
+ m addPath - 1 o(Path2D)!D
+ m closePath - 0
+ m moveTo - 2 ff
+ m lineTo - 2 ff
+ m quadraticCurveTo - 4 ffff
+ m bezierCurveTo - 6 ffffff
+ m arcTo - 5 fffff
+ m rect - 4 ffff
+ m roundRect - 4 ffff!a
+ m arc - 5 fffff!b
+ m ellipse - 7 fffffff!b
+Performance:EventTarget WK
+ a timeOrigin - - d
+ a eventCounts - - o(EventCounts)
+ a interactionCount - - l
+ a timing - - o(PerformanceTiming)
+ a navigation - - o(PerformanceNavigation)
+ h onresourcetimingbufferfull
+ m now - 0
+ m toJSON - 0
+ m getEntries - 0
+ m getEntriesByType - 1 S
+ m getEntriesByName - 1 S!S
+ m clearResourceTimings - 0
+ m setResourceTimingBufferSize - 1 u
+ m mark - 1 S!D
+ m clearMarks - 0 !S
+ m measure - 1 S!aS
+ m clearMeasures - 0 !S
+PerformanceEventTiming:PerformanceEntry W
+ a processingStart - - d
+ a processingEnd - - d
+ a cancelable - - b
+ a target - - ?o(Node)
+ a targetSelector - - S
+ a interactionId - - l
+ m toJSON - 0
+PerformanceLongTaskTiming:PerformanceEntry W
+ a startTime - - d
+ a duration - - d
+ a name - - S
+ a entryType - - S
+ a attribution - - a
+ m toJSON - 0
+PerformanceMark:PerformanceEntry WK
+ a detail - - a
+ x new 1 S!D
+PerformanceMeasure:PerformanceEntry WK
+ a detail - - a
+PerformanceNavigation: W
+ k TYPE_NAVIGATE 0
+ k TYPE_RELOAD 1
+ k TYPE_BACK_FORWARD 2
+ k TYPE_RESERVED 255
+ a type - - h
+ a redirectCount - - h
+ m toJSON - 0
+PerformanceResourceTiming:PerformanceEntry WK
+ a initiatorType - - S
+ a deliveryType - - S
+ a nextHopProtocol - - S
+ a workerStart - - d
+ a redirectStart - - d
+ a redirectEnd - - d
+ a fetchStart - - d
+ a domainLookupStart - - d
+ a domainLookupEnd - - d
+ a connectStart - - d
+ a connectEnd - - d
+ a secureConnectionStart - - d
+ a requestStart - - d
+ a finalResponseHeadersStart - - d
+ a firstInterimResponseStart - - d
+ a responseStart - - d
+ a responseEnd - - d
+ a workerRouterEvaluationStart - - d
+ a workerCacheLookupStart - - d
+ a workerMatchedSourceType - - S
+ a workerFinalSourceType - - S
+ a transferSize - - l
+ a encodedBodySize - - l
+ a decodedBodySize - - l
+ a responseStatus - - h
+ a renderBlockingStatus - - S
+ a contentType - - S
+ a contentEncoding - - S
+ a serverTiming - - a
+ m toJSON - 0
+PerformanceNavigationTiming:PerformanceResourceTiming W
+ a unloadEventStart - - d
+ a unloadEventEnd - - d
+ a domInteractive - - d
+ a domContentLoadedEventStart - - d
+ a domContentLoadedEventEnd - - d
+ a domComplete - - d
+ a loadEventStart - - d
+ a loadEventEnd - - d
+ a type - - S
+ a redirectCount - - h
+ a criticalCHRestart - - d
+ a notRestoredReasons - - ?o(NotRestoredReasons)
+ a confidence - - ?o(PerformanceTimingConfidence)
+ m toJSON - 0
+PerformanceObserver: WK
+ a supportedEntryTypes s - a
+ x new 1 c
+ m observe - 0 !D
+ m disconnect - 0
+ m takeRecords - 0
+PerformanceObserverEntryList: WK
+ m getEntries - 0
+ m getEntriesByType - 1 S
+ m getEntriesByName - 1 S!S
+PerformancePaintTiming:PerformanceEntry W
+ a paintTime - - d
+ a presentationTime - - ?d
+ a renderTime - - d
+ m toJSON - 0
+PerformanceServerTiming: WK
+ a name - - S
+ a duration - - d
+ a description - - S
+ m toJSON - 0
+PerformanceTiming: W
+ a navigationStart - - l
+ a unloadEventStart - - l
+ a unloadEventEnd - - l
+ a redirectStart - - l
+ a redirectEnd - - l
+ a fetchStart - - l
+ a domainLookupStart - - l
+ a domainLookupEnd - - l
+ a connectStart - - l
+ a connectEnd - - l
+ a secureConnectionStart - - l
+ a requestStart - - l
+ a responseStart - - l
+ a responseEnd - - l
+ a domLoading - - l
+ a domInteractive - - l
+ a domContentLoadedEventStart - - l
+ a domContentLoadedEventEnd - - l
+ a domComplete - - l
+ a loadEventStart - - l
+ a loadEventEnd - - l
+ m toJSON - 0
+PerformanceTimingConfidence: W
+ a randomizedTriggerRate - - d
+ a value - - S
+ m toJSON - 0
+PeriodicWave: W
+ x new 1 o(BaseAudioContext)!D
+PermissionStatus:EventTarget WK
+ a state - - S
+ a name - - S
+ h onchange
+Permissions: WK
+ m query p 1 a
+PictureInPictureEvent:Event W
+ e pictureInPictureWindow null
+ a pictureInPictureWindow - - o(PictureInPictureWindow)
+ x new 2 SD
+PictureInPictureWindow:EventTarget W
+ a width - - i
+ a height - - i
+ h onresize
+Plugin: Wh
+ a name - - S
+ a description - - S
+ a filename - - S
+ a length - - u
+ x index-get 1 u
+ m item - 1 u
+ x name-get 1 S
+ m namedItem - 1 S
+PluginArray: Wh
+ a length - - u
+ m refresh - 0
+ x index-get 1 u
+ m item - 1 u
+ x name-get 1 S
+ m namedItem - 1 S
+PointerEvent:MouseEvent W
+ e pointerId 0
+ e width 1
+ e height 1
+ e pressure 0
+ e tangentialPressure 0
+ e tiltX 0
+ e tiltY 0
+ e twist 0
+ e altitudeAngle 0
+ e azimuthAngle 0
+ e pointerType ""
+ e isPrimary false
+ e persistentDeviceId 0
+ a pointerId - - i
+ a width - - d
+ a height - - d
+ a pressure - - d
+ a tangentialPressure - - d
+ a tiltX - - i
+ a tiltY - - i
+ a twist - - i
+ a altitudeAngle - - d
+ a azimuthAngle - - d
+ a pointerType - - S
+ a isPrimary - - b
+ a persistentDeviceId - - i
+ x new 1 S!D
+ m getCoalescedEvents - 0
+ m getPredictedEvents - 0
+PopStateEvent:Event W
+ e state null
+ e hasUAVisualTransition false
+ a state - - a
+ a hasUAVisualTransition - - b
+ x new 1 S!D
+PreferenceManager: W
+ a colorScheme - - o(PreferenceObject)
+ a contrast - - o(PreferenceObject)
+ a reducedMotion - - o(PreferenceObject)
+ a reducedTransparency - - o(PreferenceObject)
+ a reducedData - - o(PreferenceObject)
+PreferenceObject:EventTarget W
+ a override - - ?S
+ a value - - S
+ a validValues - - a
+ h onchange
+ m clearOverride - 0
+ m requestOverride p 1 ?S
+ProcessingInstruction:CharacterData W
+ a target - - S
+ a sheet - - ?o(CSSStyleSheet)
+ x new 1 S!S
+ m hasAttributes - 0
+ m getAttributeNames - 0
+ m getAttribute - 1 S
+ m setAttribute - 2 SS
+ m removeAttribute - 1 S
+ m toggleAttribute - 1 S!b
+ m hasAttribute - 1 S
+ProgressEvent:Event WK
+ e lengthComputable false
+ e loaded 0
+ e total 0
+ a lengthComputable - - b
+ a loaded - - d
+ a total - - d
+ x new 1 S!D
+PromiseRejectionEvent:Event WK
+ e promise null
+ e reason null
+ a promise - - a
+ a reason - - a
+ x new 2 SD
+QuotaExceededError:DOMException WK
+ a quota - - ?d
+ a requested - - ?d
+ x new 0 !SD
+RadioNodeList:NodeList W
+ a value w - S
+Range:NodeRange W
+ a commonAncestorContainer - - o(Node)
+ k START_TO_START 0
+ k START_TO_END 1
+ k END_TO_END 2
+ k END_TO_START 3
+ m toString - 0 
+ x new 0
+ m setStart - 2 o(Node)u
+ m setEnd - 2 o(Node)u
+ m setStartBefore - 1 o(Node)
+ m setStartAfter - 1 o(Node)
+ m setEndBefore - 1 o(Node)
+ m setEndAfter - 1 o(Node)
+ m collapse - 0 !b
+ m selectNode - 1 o(Node)
+ m selectNodeContents - 1 o(Node)
+ m compareBoundaryPoints - 2 ho(Range)
+ m deleteContents c 0
+ m extractContents c 0
+ m cloneContents c 0
+ m insertNode c 1 o(Node)
+ m surroundContents c 1 o(Node)
+ m cloneRange - 0
+ m detach - 0
+ m isPointInRange - 2 o(Node)u
+ m comparePoint - 2 o(Node)u
+ m intersectsNode - 1 o(Node)
+ m getClientRects - 0
+ m getBoundingClientRect - 0
+ m createContextualFragment c 1 S
+ReadableByteStreamController: WK
+ a byobRequest - - ?o(ReadableStreamBYOBRequest)
+ a desiredSize - - ?f
+ m close - 0
+ m enqueue - 1 z
+ m error - 0 !a
+ReadableStream: WK
+ a locked - - b
+ x new 0 !aD
+ m from s 1 a
+ m cancel p 0 !a
+ m getReader - 0 !D
+ m pipeThrough - 1 D!D
+ m pipeTo p 1 o(WritableStream)!D
+ m tee - 0
+ReadableStreamBYOBReader: WK
+ a closed - - a
+ x new 1 o(ReadableStream)
+ m read p 1 z!D
+ m releaseLock - 0
+ m cancel p 0 !a
+ReadableStreamBYOBRequest: WK
+ a view - - ?z
+ m respond - 1 l
+ m respondWithNewView - 1 z
+ReadableStreamDefaultController: WK
+ a desiredSize - - ?f
+ m close - 0
+ m enqueue - 0 !a
+ m error - 0 !a
+ReadableStreamDefaultReader: WK
+ a closed - - a
+ x new 1 o(ReadableStream)
+ m read p 0
+ m releaseLock - 0
+ m cancel p 0 !a
+RemotePlayback:EventTarget W
+ a state - - S
+ h onconnecting
+ h onconnect
+ h ondisconnect
+ m watchAvailability p 1 c
+ m cancelWatchAvailability p 0 !i
+ m prompt p 0
+Request: WK
+ a method - - S
+ a url - - S
+ a headers - - o(Headers)
+ a destination - - S
+ a referrer - - S
+ a referrerPolicy - - S
+ a mode - - S
+ a credentials - - S
+ a cache - - S
+ a redirect - - S
+ a integrity - - S
+ a keepalive - - b
+ a isReloadNavigation - - b
+ a isHistoryNavigation - - b
+ a signal - - o(AbortSignal)
+ a duplex - - S
+ a body - - ?o(ReadableStream)
+ a bodyUsed - - b
+ x new 1 w(Request)!D
+ m clone - 0
+ m arrayBuffer p 0
+ m blob p 0
+ m bytes p 0
+ m formData p 0
+ m json p 0
+ m text p 0
+ m textStream - 0
+ResizeObserver: W
+ x new 1 c
+ m observe - 1 o(Element)!D
+ m unobserve - 1 o(Element)
+ m disconnect - 0
+ResizeObserverEntry: W
+ a target - - o(Element)
+ a contentRect - - o(DOMRectReadOnly)
+ a borderBoxSize - - a
+ a contentBoxSize - - a
+ a devicePixelContentBoxSize - - a
+ResizeObserverSize: W
+ a inlineSize - - f
+ a blockSize - - f
+Response: WK
+ a type - - S
+ a url - - S
+ a redirected - - b
+ a status - - h
+ a ok - - b
+ a statusText - - S
+ a headers - - o(Headers)
+ a body - - ?o(ReadableStream)
+ a bodyUsed - - b
+ x new 0 !aD
+ m error s 0
+ m redirect s 1 S!h
+ m json p 0 !aD
+ m clone - 0
+ m arrayBuffer p 0
+ m blob p 0
+ m bytes p 0
+ m formData p 0
+ m text p 0
+ m textStream - 0
+SVGElement:Element W
+ a className - - o(SVGAnimatedString)
+ a ownerSVGElement - - ?o(SVGSVGElement)
+ a viewportElement - - ?o(SVGElement)
+ h onabort
+ h onauxclick
+ h onbeforeinput
+ h onbeforematch
+ h onbeforetoggle
+ h onblur
+ h oncancel
+ h oncanplay
+ h oncanplaythrough
+ h onchange
+ h onclick
+ h onclose
+ h oncommand
+ h oncontextlost
+ h oncontextmenu
+ h oncontextrestored
+ h oncopy
+ h oncuechange
+ h oncut
+ h ondblclick
+ h ondrag
+ h ondragend
+ h ondragenter
+ h ondragleave
+ h ondragover
+ h ondragstart
+ h ondrop
+ h ondurationchange
+ h onemptied
+ h onended
+ h onerror
+ h onfocus
+ h onformdata
+ h oninput
+ h oninvalid
+ h onkeydown
+ h onkeypress
+ h onkeyup
+ h onload
+ h onloadeddata
+ h onloadedmetadata
+ h onloadstart
+ h onmousedown
+ h onmouseenter
+ h onmouseleave
+ h onmousemove
+ h onmouseout
+ h onmouseover
+ h onmouseup
+ h onpaste
+ h onpause
+ h onplay
+ h onplaying
+ h onprogress
+ h onratechange
+ h onreset
+ h onresize
+ h onscroll
+ h onscrollend
+ h onsecuritypolicyviolation
+ h onseeked
+ h onseeking
+ h onselect
+ h onslotchange
+ h onstalled
+ h onsubmit
+ h onsuspend
+ h ontimeupdate
+ h ontoggle
+ h onvolumechange
+ h onwaiting
+ h onwebkitanimationend
+ h onwebkitanimationiteration
+ h onwebkitanimationstart
+ h onwebkittransitionend
+ h onwheel
+ h onanimationstart
+ h onanimationiteration
+ h onanimationend
+ h onanimationcancel
+ h onsnapchanged
+ h onsnapchanging
+ h ontransitionrun
+ h ontransitionstart
+ h ontransitionend
+ h ontransitioncancel
+ h onpointerover
+ h onpointerenter
+ h onpointerdown
+ h onpointermove
+ h onpointerrawupdate
+ h onpointerup
+ h onpointercancel
+ h onpointerout
+ h onpointerleave
+ h ongotpointercapture
+ h onlostpointercapture
+ h onselectstart
+ h onselectionchange
+ h ontouchstart
+ h ontouchend
+ h ontouchmove
+ h ontouchcancel
+ a dataset - - o(DOMStringMap)
+ a nonce w - S
+ a autofocus wc autofocus b
+ a tabIndex wc ~tabindex i
+ a style w - a
+ a attributeStyleMap - - o(StylePropertyMap)
+ m focus - 0 !D
+ m blur - 0
+SVGGraphicsElement:SVGElement W
+ a transform - - o(SVGAnimatedTransformList)
+ a requiredExtensions - - o(SVGStringList)
+ a systemLanguage - - o(SVGStringList)
+ m getBBox - 0 !D
+ m getCTM - 0
+ m getScreenCTM - 0
+SVGAElement:SVGGraphicsElement W
+ a target - target o(SVGAnimatedString)
+ a download w download S
+ a ping w ping S
+ a rel w rel S
+ a relList w rel a
+ a referrerPolicy w - S
+ a href - - o(SVGAnimatedString)
+ a origin - - S
+ a protocol wc - S
+ a username wc - S
+ a password wc - S
+ a host wc - S
+ a hostname wc - S
+ a port wc - S
+ a pathname wc - S
+ a search wc - S
+ a hash wc - S
+ a hreflang wc hreflang S
+ a type wc type S
+SVGAngle: W
+ k SVG_ANGLETYPE_UNKNOWN 0
+ k SVG_ANGLETYPE_UNSPECIFIED 1
+ k SVG_ANGLETYPE_DEG 2
+ k SVG_ANGLETYPE_RAD 3
+ k SVG_ANGLETYPE_GRAD 4
+ a unitType - - h
+ a value w - d
+ a valueInSpecifiedUnits w - d
+ a valueAsString w - S
+ m newValueSpecifiedUnits - 2 hd
+ m convertToSpecifiedUnits - 1 h
+SVGAnimationElement:SVGElement W
+ a targetElement - - ?o(SVGElement)
+ h onbegin
+ h onend
+ h onrepeat
+ a requiredExtensions - - o(SVGStringList)
+ a systemLanguage - - o(SVGStringList)
+ m getStartTime - 0
+ m getCurrentTime - 0
+ m getSimpleDuration - 0
+ m beginElement - 0
+ m beginElementAt - 1 d
+ m endElement - 0
+ m endElementAt - 1 d
+SVGAnimateElement:SVGAnimationElement W
+SVGAnimateMotionElement:SVGAnimationElement W
+SVGAnimateTransformElement:SVGAnimationElement W
+SVGAnimatedAngle: W
+ a baseVal - - o(SVGAngle)
+ a animVal - - o(SVGAngle)
+SVGAnimatedBoolean: W
+ a baseVal w - b
+ a animVal - - b
+SVGAnimatedEnumeration: W
+ a baseVal w - h
+ a animVal - - h
+SVGAnimatedInteger: W
+ a baseVal w - i
+ a animVal - - i
+SVGAnimatedLength: W
+ a baseVal - - o(SVGLength)
+ a animVal - - o(SVGLength)
+SVGAnimatedLengthList: W
+ a baseVal - - o(SVGLengthList)
+ a animVal - - o(SVGLengthList)
+SVGAnimatedNumber: W
+ a baseVal w - d
+ a animVal - - d
+SVGAnimatedNumberList: W
+ a baseVal - - o(SVGNumberList)
+ a animVal - - o(SVGNumberList)
+SVGAnimatedPreserveAspectRatio: W
+ a baseVal - - o(SVGPreserveAspectRatio)
+ a animVal - - o(SVGPreserveAspectRatio)
+SVGAnimatedRect: W
+ a baseVal - - a
+ a animVal - - a
+SVGAnimatedString: W
+ a baseVal w - S
+ a animVal - - S
+SVGAnimatedTransformList: W
+ a baseVal - - o(SVGTransformList)
+ a animVal - - o(SVGTransformList)
+SVGGeometryElement:SVGGraphicsElement W
+ a pathLength - - o(SVGAnimatedNumber)
+ m isPointInFill - 0 !D
+ m isPointInStroke - 0 !D
+ m getTotalLength - 0
+ m getPointAtLength - 1 d
+SVGCircleElement:SVGGeometryElement W
+ a cx - - o(SVGAnimatedLength)
+ a cy - - o(SVGAnimatedLength)
+ a r - - o(SVGAnimatedLength)
+SVGClipPathElement:SVGElement W
+ a clipPathUnits - - o(SVGAnimatedEnumeration)
+ a transform - - o(SVGAnimatedTransformList)
+SVGComponentTransferFunctionElement:SVGElement W
+ k SVG_FECOMPONENTTRANSFER_TYPE_UNKNOWN 0
+ k SVG_FECOMPONENTTRANSFER_TYPE_IDENTITY 1
+ k SVG_FECOMPONENTTRANSFER_TYPE_TABLE 2
+ k SVG_FECOMPONENTTRANSFER_TYPE_DISCRETE 3
+ k SVG_FECOMPONENTTRANSFER_TYPE_LINEAR 4
+ k SVG_FECOMPONENTTRANSFER_TYPE_GAMMA 5
+ a type - - o(SVGAnimatedEnumeration)
+ a tableValues - - o(SVGAnimatedNumberList)
+ a slope - - o(SVGAnimatedNumber)
+ a intercept - - o(SVGAnimatedNumber)
+ a amplitude - - o(SVGAnimatedNumber)
+ a exponent - - o(SVGAnimatedNumber)
+ a offset - - o(SVGAnimatedNumber)
+SVGDefsElement:SVGGraphicsElement W
+SVGDescElement:SVGElement W
+SVGEllipseElement:SVGGeometryElement W
+ a cx - - o(SVGAnimatedLength)
+ a cy - - o(SVGAnimatedLength)
+ a rx - - o(SVGAnimatedLength)
+ a ry - - o(SVGAnimatedLength)
+SVGFEBlendElement:SVGElement W
+ k SVG_FEBLEND_MODE_UNKNOWN 0
+ k SVG_FEBLEND_MODE_NORMAL 1
+ k SVG_FEBLEND_MODE_MULTIPLY 2
+ k SVG_FEBLEND_MODE_SCREEN 3
+ k SVG_FEBLEND_MODE_DARKEN 4
+ k SVG_FEBLEND_MODE_LIGHTEN 5
+ k SVG_FEBLEND_MODE_OVERLAY 6
+ k SVG_FEBLEND_MODE_COLOR_DODGE 7
+ k SVG_FEBLEND_MODE_COLOR_BURN 8
+ k SVG_FEBLEND_MODE_HARD_LIGHT 9
+ k SVG_FEBLEND_MODE_SOFT_LIGHT 10
+ k SVG_FEBLEND_MODE_DIFFERENCE 11
+ k SVG_FEBLEND_MODE_EXCLUSION 12
+ k SVG_FEBLEND_MODE_HUE 13
+ k SVG_FEBLEND_MODE_SATURATION 14
+ k SVG_FEBLEND_MODE_COLOR 15
+ k SVG_FEBLEND_MODE_LUMINOSITY 16
+ a in1 - - o(SVGAnimatedString)
+ a in2 - - o(SVGAnimatedString)
+ a mode - - o(SVGAnimatedEnumeration)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a result - - o(SVGAnimatedString)
+SVGFEColorMatrixElement:SVGElement W
+ k SVG_FECOLORMATRIX_TYPE_UNKNOWN 0
+ k SVG_FECOLORMATRIX_TYPE_MATRIX 1
+ k SVG_FECOLORMATRIX_TYPE_SATURATE 2
+ k SVG_FECOLORMATRIX_TYPE_HUEROTATE 3
+ k SVG_FECOLORMATRIX_TYPE_LUMINANCETOALPHA 4
+ a in1 - - o(SVGAnimatedString)
+ a type - - o(SVGAnimatedEnumeration)
+ a values - - o(SVGAnimatedNumberList)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a result - - o(SVGAnimatedString)
+SVGFEComponentTransferElement:SVGElement W
+ a in1 - - o(SVGAnimatedString)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a result - - o(SVGAnimatedString)
+SVGFECompositeElement:SVGElement W
+ k SVG_FECOMPOSITE_OPERATOR_UNKNOWN 0
+ k SVG_FECOMPOSITE_OPERATOR_OVER 1
+ k SVG_FECOMPOSITE_OPERATOR_IN 2
+ k SVG_FECOMPOSITE_OPERATOR_OUT 3
+ k SVG_FECOMPOSITE_OPERATOR_ATOP 4
+ k SVG_FECOMPOSITE_OPERATOR_XOR 5
+ k SVG_FECOMPOSITE_OPERATOR_ARITHMETIC 6
+ a in1 - - o(SVGAnimatedString)
+ a in2 - - o(SVGAnimatedString)
+ a operator - - o(SVGAnimatedEnumeration)
+ a k1 - - o(SVGAnimatedNumber)
+ a k2 - - o(SVGAnimatedNumber)
+ a k3 - - o(SVGAnimatedNumber)
+ a k4 - - o(SVGAnimatedNumber)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a result - - o(SVGAnimatedString)
+SVGFEConvolveMatrixElement:SVGElement W
+ k SVG_EDGEMODE_UNKNOWN 0
+ k SVG_EDGEMODE_DUPLICATE 1
+ k SVG_EDGEMODE_WRAP 2
+ k SVG_EDGEMODE_NONE 3
+ a in1 - - o(SVGAnimatedString)
+ a orderX - - o(SVGAnimatedInteger)
+ a orderY - - o(SVGAnimatedInteger)
+ a kernelMatrix - - o(SVGAnimatedNumberList)
+ a divisor - - o(SVGAnimatedNumber)
+ a bias - - o(SVGAnimatedNumber)
+ a targetX - - o(SVGAnimatedInteger)
+ a targetY - - o(SVGAnimatedInteger)
+ a edgeMode - - o(SVGAnimatedEnumeration)
+ a kernelUnitLengthX - - o(SVGAnimatedNumber)
+ a kernelUnitLengthY - - o(SVGAnimatedNumber)
+ a preserveAlpha - - o(SVGAnimatedBoolean)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a result - - o(SVGAnimatedString)
+SVGFEDiffuseLightingElement:SVGElement W
+ a in1 - - o(SVGAnimatedString)
+ a surfaceScale - - o(SVGAnimatedNumber)
+ a diffuseConstant - - o(SVGAnimatedNumber)
+ a kernelUnitLengthX - - o(SVGAnimatedNumber)
+ a kernelUnitLengthY - - o(SVGAnimatedNumber)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a result - - o(SVGAnimatedString)
+SVGFEDisplacementMapElement:SVGElement W
+ k SVG_CHANNEL_UNKNOWN 0
+ k SVG_CHANNEL_R 1
+ k SVG_CHANNEL_G 2
+ k SVG_CHANNEL_B 3
+ k SVG_CHANNEL_A 4
+ a in1 - - o(SVGAnimatedString)
+ a in2 - - o(SVGAnimatedString)
+ a scale - - o(SVGAnimatedNumber)
+ a xChannelSelector - - o(SVGAnimatedEnumeration)
+ a yChannelSelector - - o(SVGAnimatedEnumeration)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a result - - o(SVGAnimatedString)
+SVGFEDistantLightElement:SVGElement W
+ a azimuth - - o(SVGAnimatedNumber)
+ a elevation - - o(SVGAnimatedNumber)
+SVGFEDropShadowElement:SVGElement W
+ a in1 - - o(SVGAnimatedString)
+ a dx - - o(SVGAnimatedNumber)
+ a dy - - o(SVGAnimatedNumber)
+ a stdDeviationX - - o(SVGAnimatedNumber)
+ a stdDeviationY - - o(SVGAnimatedNumber)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a result - - o(SVGAnimatedString)
+ m setStdDeviation - 2 dd
+SVGFEFloodElement:SVGElement W
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a result - - o(SVGAnimatedString)
+SVGFEFuncAElement:SVGComponentTransferFunctionElement W
+SVGFEFuncBElement:SVGComponentTransferFunctionElement W
+SVGFEFuncGElement:SVGComponentTransferFunctionElement W
+SVGFEFuncRElement:SVGComponentTransferFunctionElement W
+SVGFEGaussianBlurElement:SVGElement W
+ k SVG_EDGEMODE_UNKNOWN 0
+ k SVG_EDGEMODE_DUPLICATE 1
+ k SVG_EDGEMODE_WRAP 2
+ k SVG_EDGEMODE_NONE 3
+ a in1 - - o(SVGAnimatedString)
+ a stdDeviationX - - o(SVGAnimatedNumber)
+ a stdDeviationY - - o(SVGAnimatedNumber)
+ a edgeMode - - o(SVGAnimatedEnumeration)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a result - - o(SVGAnimatedString)
+ m setStdDeviation - 2 dd
+SVGFEImageElement:SVGElement W
+ a preserveAspectRatio - - o(SVGAnimatedPreserveAspectRatio)
+ a crossOrigin - - o(SVGAnimatedString)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a result - - o(SVGAnimatedString)
+ a href - - o(SVGAnimatedString)
+SVGFEMergeElement:SVGElement W
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a result - - o(SVGAnimatedString)
+SVGFEMergeNodeElement:SVGElement W
+ a in1 - - o(SVGAnimatedString)
+SVGFEMorphologyElement:SVGElement W
+ k SVG_MORPHOLOGY_OPERATOR_UNKNOWN 0
+ k SVG_MORPHOLOGY_OPERATOR_ERODE 1
+ k SVG_MORPHOLOGY_OPERATOR_DILATE 2
+ a in1 - - o(SVGAnimatedString)
+ a operator - - o(SVGAnimatedEnumeration)
+ a radiusX - - o(SVGAnimatedNumber)
+ a radiusY - - o(SVGAnimatedNumber)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a result - - o(SVGAnimatedString)
+SVGFEOffsetElement:SVGElement W
+ a in1 - - o(SVGAnimatedString)
+ a dx - - o(SVGAnimatedNumber)
+ a dy - - o(SVGAnimatedNumber)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a result - - o(SVGAnimatedString)
+SVGFEPointLightElement:SVGElement W
+ a x - - o(SVGAnimatedNumber)
+ a y - - o(SVGAnimatedNumber)
+ a z - - o(SVGAnimatedNumber)
+SVGFESpecularLightingElement:SVGElement W
+ a in1 - - o(SVGAnimatedString)
+ a surfaceScale - - o(SVGAnimatedNumber)
+ a specularConstant - - o(SVGAnimatedNumber)
+ a specularExponent - - o(SVGAnimatedNumber)
+ a kernelUnitLengthX - - o(SVGAnimatedNumber)
+ a kernelUnitLengthY - - o(SVGAnimatedNumber)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a result - - o(SVGAnimatedString)
+SVGFESpotLightElement:SVGElement W
+ a x - - o(SVGAnimatedNumber)
+ a y - - o(SVGAnimatedNumber)
+ a z - - o(SVGAnimatedNumber)
+ a pointsAtX - - o(SVGAnimatedNumber)
+ a pointsAtY - - o(SVGAnimatedNumber)
+ a pointsAtZ - - o(SVGAnimatedNumber)
+ a specularExponent - - o(SVGAnimatedNumber)
+ a limitingConeAngle - - o(SVGAnimatedNumber)
+SVGFETileElement:SVGElement W
+ a in1 - - o(SVGAnimatedString)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a result - - o(SVGAnimatedString)
+SVGFETurbulenceElement:SVGElement W
+ k SVG_TURBULENCE_TYPE_UNKNOWN 0
+ k SVG_TURBULENCE_TYPE_FRACTALNOISE 1
+ k SVG_TURBULENCE_TYPE_TURBULENCE 2
+ k SVG_STITCHTYPE_UNKNOWN 0
+ k SVG_STITCHTYPE_STITCH 1
+ k SVG_STITCHTYPE_NOSTITCH 2
+ a baseFrequencyX - - o(SVGAnimatedNumber)
+ a baseFrequencyY - - o(SVGAnimatedNumber)
+ a numOctaves - - o(SVGAnimatedInteger)
+ a seed - - o(SVGAnimatedNumber)
+ a stitchTiles - - o(SVGAnimatedEnumeration)
+ a type - - o(SVGAnimatedEnumeration)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a result - - o(SVGAnimatedString)
+SVGFilterElement:SVGElement W
+ a filterUnits - - o(SVGAnimatedEnumeration)
+ a primitiveUnits - - o(SVGAnimatedEnumeration)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+SVGForeignObjectElement:SVGGraphicsElement W
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+SVGGElement:SVGGraphicsElement W
+SVGGradientElement:SVGElement W
+ k SVG_SPREADMETHOD_UNKNOWN 0
+ k SVG_SPREADMETHOD_PAD 1
+ k SVG_SPREADMETHOD_REFLECT 2
+ k SVG_SPREADMETHOD_REPEAT 3
+ a gradientUnits - - o(SVGAnimatedEnumeration)
+ a gradientTransform - - o(SVGAnimatedTransformList)
+ a spreadMethod - - o(SVGAnimatedEnumeration)
+ a href - - o(SVGAnimatedString)
+SVGImageElement:SVGGraphicsElement W
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a preserveAspectRatio - - o(SVGAnimatedPreserveAspectRatio)
+ a crossOrigin w - ?S
+ a referrerPolicy w - S
+ a href - - o(SVGAnimatedString)
+SVGLength: W
+ k SVG_LENGTHTYPE_UNKNOWN 0
+ k SVG_LENGTHTYPE_NUMBER 1
+ k SVG_LENGTHTYPE_PERCENTAGE 2
+ k SVG_LENGTHTYPE_EMS 3
+ k SVG_LENGTHTYPE_EXS 4
+ k SVG_LENGTHTYPE_PX 5
+ k SVG_LENGTHTYPE_CM 6
+ k SVG_LENGTHTYPE_MM 7
+ k SVG_LENGTHTYPE_IN 8
+ k SVG_LENGTHTYPE_PT 9
+ k SVG_LENGTHTYPE_PC 10
+ a unitType - - h
+ a value w - d
+ a valueInSpecifiedUnits w - d
+ a valueAsString w - S
+ m newValueSpecifiedUnits - 2 hd
+ m convertToSpecifiedUnits - 1 h
+SVGLengthList: W
+ a length - - u
+ a numberOfItems - - u
+ m clear - 0
+ m initialize - 1 o(SVGLength)
+ x index-get 1 u
+ m getItem - 1 u
+ m insertItemBefore - 2 o(SVGLength)u
+ m replaceItem - 2 o(SVGLength)u
+ m removeItem - 1 u
+ m appendItem - 1 o(SVGLength)
+ x index-set 2 uo(SVGLength)
+SVGLineElement:SVGGeometryElement W
+ a x1 - - o(SVGAnimatedLength)
+ a y1 - - o(SVGAnimatedLength)
+ a x2 - - o(SVGAnimatedLength)
+ a y2 - - o(SVGAnimatedLength)
+SVGLinearGradientElement:SVGGradientElement W
+ a x1 - - o(SVGAnimatedLength)
+ a y1 - - o(SVGAnimatedLength)
+ a x2 - - o(SVGAnimatedLength)
+ a y2 - - o(SVGAnimatedLength)
+SVGMPathElement:SVGElement W
+ a href - - o(SVGAnimatedString)
+SVGMarkerElement:SVGElement W
+ k SVG_MARKERUNITS_UNKNOWN 0
+ k SVG_MARKERUNITS_USERSPACEONUSE 1
+ k SVG_MARKERUNITS_STROKEWIDTH 2
+ k SVG_MARKER_ORIENT_UNKNOWN 0
+ k SVG_MARKER_ORIENT_AUTO 1
+ k SVG_MARKER_ORIENT_ANGLE 2
+ k SVG_MARKER_ORIENT_AUTO_START_REVERSE 3
+ a refX - - o(SVGAnimatedLength)
+ a refY - - o(SVGAnimatedLength)
+ a markerUnits - - o(SVGAnimatedEnumeration)
+ a markerWidth - - o(SVGAnimatedLength)
+ a markerHeight - - o(SVGAnimatedLength)
+ a orientType - - o(SVGAnimatedEnumeration)
+ a orientAngle - - o(SVGAnimatedAngle)
+ a orient w - S
+ a viewBox - - o(SVGAnimatedRect)
+ a preserveAspectRatio - - o(SVGAnimatedPreserveAspectRatio)
+ m setOrientToAuto - 0
+ m setOrientToAngle - 1 o(SVGAngle)
+SVGMaskElement:SVGElement W
+ a maskUnits - - o(SVGAnimatedEnumeration)
+ a maskContentUnits - - o(SVGAnimatedEnumeration)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+SVGMetadataElement:SVGElement W
+SVGNumber: W
+ a value w - d
+SVGNumberList: W
+ a length - - u
+ a numberOfItems - - u
+ m clear - 0
+ m initialize - 1 o(SVGNumber)
+ x index-get 1 u
+ m getItem - 1 u
+ m insertItemBefore - 2 o(SVGNumber)u
+ m replaceItem - 2 o(SVGNumber)u
+ m removeItem - 1 u
+ m appendItem - 1 o(SVGNumber)
+ x index-set 2 uo(SVGNumber)
+SVGPathElement:SVGGeometryElement W
+ a pathLength - - o(SVGAnimatedNumber)
+ m getTotalLength - 0
+ m getPointAtLength - 1 d
+ m getPathSegmentAtLength - 1 d
+ m getPathData - 0 !D
+ m setPathData - 1 a
+SVGPathSegment: Wn
+ a type w - S
+ a values w - a
+SVGPatternElement:SVGElement W
+ a patternUnits - - o(SVGAnimatedEnumeration)
+ a patternContentUnits - - o(SVGAnimatedEnumeration)
+ a patternTransform - - o(SVGAnimatedTransformList)
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a viewBox - - o(SVGAnimatedRect)
+ a preserveAspectRatio - - o(SVGAnimatedPreserveAspectRatio)
+ a href - - o(SVGAnimatedString)
+SVGPointList: W
+ a length - - u
+ a numberOfItems - - u
+ m clear - 0
+ m initialize - 1 a
+ x index-get 1 u
+ m getItem - 1 u
+ m insertItemBefore - 2 au
+ m replaceItem - 2 au
+ m removeItem - 1 u
+ m appendItem - 1 a
+ x index-set 2 ua
+SVGPolygonElement:SVGGeometryElement W
+ a points - - o(SVGPointList)
+ a animatedPoints - - o(SVGPointList)
+SVGPolylineElement:SVGGeometryElement W
+ a points - - o(SVGPointList)
+ a animatedPoints - - o(SVGPointList)
+SVGPreserveAspectRatio: W
+ k SVG_PRESERVEASPECTRATIO_UNKNOWN 0
+ k SVG_PRESERVEASPECTRATIO_NONE 1
+ k SVG_PRESERVEASPECTRATIO_XMINYMIN 2
+ k SVG_PRESERVEASPECTRATIO_XMIDYMIN 3
+ k SVG_PRESERVEASPECTRATIO_XMAXYMIN 4
+ k SVG_PRESERVEASPECTRATIO_XMINYMID 5
+ k SVG_PRESERVEASPECTRATIO_XMIDYMID 6
+ k SVG_PRESERVEASPECTRATIO_XMAXYMID 7
+ k SVG_PRESERVEASPECTRATIO_XMINYMAX 8
+ k SVG_PRESERVEASPECTRATIO_XMIDYMAX 9
+ k SVG_PRESERVEASPECTRATIO_XMAXYMAX 10
+ k SVG_MEETORSLICE_UNKNOWN 0
+ k SVG_MEETORSLICE_MEET 1
+ k SVG_MEETORSLICE_SLICE 2
+ a align w - h
+ a meetOrSlice w - h
+SVGRadialGradientElement:SVGGradientElement W
+ a cx - - o(SVGAnimatedLength)
+ a cy - - o(SVGAnimatedLength)
+ a r - - o(SVGAnimatedLength)
+ a fx - - o(SVGAnimatedLength)
+ a fy - - o(SVGAnimatedLength)
+ a fr - - o(SVGAnimatedLength)
+SVGRectElement:SVGGeometryElement W
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a rx - - o(SVGAnimatedLength)
+ a ry - - o(SVGAnimatedLength)
+SVGSVGElement:SVGGraphicsElement W
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a currentScale w - d
+ a currentTranslate - - a
+ a viewBox - - o(SVGAnimatedRect)
+ a preserveAspectRatio - - o(SVGAnimatedPreserveAspectRatio)
+ h onafterprint
+ h onbeforeprint
+ h onbeforeunload
+ h onhashchange
+ h onlanguagechange
+ h onmessage
+ h onmessageerror
+ h onoffline
+ h ononline
+ h onpagehide
+ h onpagereveal
+ h onpageshow
+ h onpageswap
+ h onpopstate
+ h onrejectionhandled
+ h onstorage
+ h onunhandledrejection
+ h onunload
+ h ongamepadconnected
+ h ongamepaddisconnected
+ m getIntersectionList - 2 a?o(SVGElement)
+ m getEnclosureList - 2 a?o(SVGElement)
+ m checkIntersection - 2 o(SVGElement)a
+ m checkEnclosure - 2 o(SVGElement)a
+ m deselectAll - 0
+ m createSVGNumber - 0
+ m createSVGLength - 0
+ m createSVGAngle - 0
+ m createSVGPoint - 0
+ m createSVGMatrix - 0
+ m createSVGRect - 0
+ m createSVGTransform - 0
+ m createSVGTransformFromMatrix - 0 !D
+ m getElementById - 1 S
+ m suspendRedraw - 1 u
+ m unsuspendRedraw - 1 u
+ m unsuspendRedrawAll - 0
+ m forceRedraw - 0
+ m pauseAnimations - 0
+ m unpauseAnimations - 0
+ m animationsPaused - 0
+ m getCurrentTime - 0
+ m setCurrentTime - 1 d
+SVGScriptElement:SVGElement W
+ a type w type S
+ a crossOrigin w - ?S
+ a referrerPolicy w - S
+ a href - - o(SVGAnimatedString)
+SVGSetElement:SVGAnimationElement W
+SVGStopElement:SVGElement W
+ a offset - - o(SVGAnimatedNumber)
+SVGStringList: W
+ a length - - u
+ a numberOfItems - - u
+ m clear - 0
+ m initialize - 1 S
+ x index-get 1 u
+ m getItem - 1 u
+ m insertItemBefore - 2 Su
+ m replaceItem - 2 Su
+ m removeItem - 1 u
+ m appendItem - 1 S
+ x index-set 2 uS
+SVGStyleElement:SVGElement W
+ a type w type S
+ a media w media S
+ a title w title S
+ a disabled w - b
+ a sheet - - ?o(CSSStyleSheet)
+SVGSwitchElement:SVGGraphicsElement W
+SVGSymbolElement:SVGGraphicsElement W
+ a viewBox - - o(SVGAnimatedRect)
+ a preserveAspectRatio - - o(SVGAnimatedPreserveAspectRatio)
+SVGTextContentElement:SVGGraphicsElement W
+ k LENGTHADJUST_UNKNOWN 0
+ k LENGTHADJUST_SPACING 1
+ k LENGTHADJUST_SPACINGANDGLYPHS 2
+ a textLength - - o(SVGAnimatedLength)
+ a lengthAdjust - - o(SVGAnimatedEnumeration)
+ m getNumberOfChars - 0
+ m getComputedTextLength - 0
+ m getSubStringLength - 2 uu
+ m getStartPositionOfChar - 1 u
+ m getEndPositionOfChar - 1 u
+ m getExtentOfChar - 1 u
+ m getRotationOfChar - 1 u
+ m getCharNumAtPosition - 0 !D
+ m selectSubString - 2 uu
+SVGTextPositioningElement:SVGTextContentElement W
+ a x - - o(SVGAnimatedLengthList)
+ a y - - o(SVGAnimatedLengthList)
+ a dx - - o(SVGAnimatedLengthList)
+ a dy - - o(SVGAnimatedLengthList)
+ a rotate - - o(SVGAnimatedNumberList)
+SVGTSpanElement:SVGTextPositioningElement W
+SVGTextElement:SVGTextPositioningElement W
+SVGTextPathElement:SVGTextContentElement W
+ k TEXTPATH_METHODTYPE_UNKNOWN 0
+ k TEXTPATH_METHODTYPE_ALIGN 1
+ k TEXTPATH_METHODTYPE_STRETCH 2
+ k TEXTPATH_SPACINGTYPE_UNKNOWN 0
+ k TEXTPATH_SPACINGTYPE_AUTO 1
+ k TEXTPATH_SPACINGTYPE_EXACT 2
+ k TEXTPATH_SIDETYPE_UNKNOWN 0
+ k TEXTPATH_SIDETYPE_LEFT 1
+ k TEXTPATH_SIDETYPE_RIGHT 2
+ a startOffset - - o(SVGAnimatedLength)
+ a method - - o(SVGAnimatedEnumeration)
+ a spacing - - o(SVGAnimatedEnumeration)
+ a side - - o(SVGAnimatedEnumeration)
+ a href - - o(SVGAnimatedString)
+SVGTitleElement:SVGElement W
+SVGTransform: W
+ k SVG_TRANSFORM_UNKNOWN 0
+ k SVG_TRANSFORM_MATRIX 1
+ k SVG_TRANSFORM_TRANSLATE 2
+ k SVG_TRANSFORM_SCALE 3
+ k SVG_TRANSFORM_ROTATE 4
+ k SVG_TRANSFORM_SKEWX 5
+ k SVG_TRANSFORM_SKEWY 6
+ a type - - h
+ a matrix - - a
+ a angle - - d
+ m setMatrix - 0 !D
+ m setTranslate - 2 dd
+ m setScale - 2 dd
+ m setRotate - 3 ddd
+ m setSkewX - 1 d
+ m setSkewY - 1 d
+SVGTransformList: W
+ a length - - u
+ a numberOfItems - - u
+ m clear - 0
+ m initialize - 1 o(SVGTransform)
+ x index-get 1 u
+ m getItem - 1 u
+ m insertItemBefore - 2 o(SVGTransform)u
+ m replaceItem - 2 o(SVGTransform)u
+ m removeItem - 1 u
+ m appendItem - 1 o(SVGTransform)
+ x index-set 2 uo(SVGTransform)
+ m createSVGTransformFromMatrix - 0 !D
+ m consolidate - 0
+SVGUnitTypes: W
+ k SVG_UNIT_TYPE_UNKNOWN 0
+ k SVG_UNIT_TYPE_USERSPACEONUSE 1
+ k SVG_UNIT_TYPE_OBJECTBOUNDINGBOX 2
+SVGUseElement:SVGGraphicsElement W
+ a x - - o(SVGAnimatedLength)
+ a y - - o(SVGAnimatedLength)
+ a width - - o(SVGAnimatedLength)
+ a height - - o(SVGAnimatedLength)
+ a href - - o(SVGAnimatedString)
+SVGViewElement:SVGElement W
+ a viewBox - - o(SVGAnimatedRect)
+ a preserveAspectRatio - - o(SVGAnimatedPreserveAspectRatio)
+Sanitizer: W
+ x new 0 !a
+ m get - 0
+ m allowElement - 1 a
+ m removeElement - 1 a
+ m replaceElementWithChildren - 1 a
+ m allowProcessingInstruction - 1 a
+ m removeProcessingInstruction - 1 a
+ m allowAttribute - 1 a
+ m removeAttribute - 1 a
+ m setComments - 1 b
+ m setDataAttributes - 1 b
+ m setJavascriptURLs - 1 b
+ m removeUnsafe - 0
+Scheduler: WK
+ m postTask p 1 c!D
+ m yield p 0
+Screen: W
+ a availWidth - - i
+ a availHeight - - i
+ a width - - i
+ a height - - i
+ a colorDepth - - u
+ a pixelDepth - - u
+ a orientation - - o(ScreenOrientation)
+ScreenOrientation:EventTarget W
+ a type - - S
+ a angle - - h
+ h onchange
+ m lock p 1 S
+ m unlock - 0
+ScriptProcessorNode:AudioNode W
+ h onaudioprocess
+ a bufferSize - - i
+ScrollTimeline:AnimationTimeline W
+ a source - - ?o(Element)
+ a axis - - S
+ x new 0 !D
+SecurityPolicyViolationEvent:Event WK
+ e documentURI ""
+ e referrer ""
+ e blockedURI ""
+ e effectiveDirective ""
+ e violatedDirective ""
+ e originalPolicy ""
+ e sourceFile ""
+ e sample ""
+ e disposition "enforce"
+ e statusCode 0
+ e lineNumber 0
+ e columnNumber 0
+ a documentURI - - S
+ a referrer - - S
+ a blockedURI - - S
+ a effectiveDirective - - S
+ a violatedDirective - - S
+ a originalPolicy - - S
+ a sourceFile - - S
+ a sample - - S
+ a disposition - - S
+ a statusCode - - h
+ a lineNumber - - u
+ a columnNumber - - u
+ x new 1 S!D
+Selection: W
+ a anchorNode - - ?o(Node)
+ a anchorOffset - - u
+ a focusNode - - ?o(Node)
+ a focusOffset - - u
+ a isCollapsed - - b
+ a rangeCount - - u
+ a type - - S
+ a direction - - S
+ m toString - 0 
+ m getRangeAt - 1 u
+ m addRange - 1 o(Range)
+ m removeRange - 1 o(Range)
+ m removeAllRanges - 0
+ m empty - 0
+ m getComposedRanges - 0 !D
+ m collapse - 1 ?o(Node)!u
+ m setPosition - 1 ?o(Node)!u
+ m collapseToStart - 0
+ m collapseToEnd - 0
+ m extend - 1 o(Node)!u
+ m setBaseAndExtent - 4 o(Node)uo(Node)u
+ m selectAllChildren - 1 o(Node)
+ m modify - 0 !SSS
+ m deleteFromDocument c 0
+ m containsNode - 1 o(Node)!b
+ServiceWorker:EventTarget WK
+ a scriptURL - - S
+ a state - - S
+ h onstatechange
+ h onerror
+ m postMessage - 1 a!a
+ServiceWorkerContainer:EventTarget WK
+ a controller - - ?o(ServiceWorker)
+ a ready - - a
+ h oncontrollerchange
+ h onmessage
+ h onmessageerror
+ m register p 1 S!D
+ m getRegistration p 0 !S
+ m getRegistrations p 0
+ m startMessages - 0
+ServiceWorkerGlobalScope:WorkerGlobalScope Kg
+ a clients - - o(Clients)
+ a registration - - o(ServiceWorkerRegistration)
+ a serviceWorker - - o(ServiceWorker)
+ h oninstall
+ h onactivate
+ h onfetch
+ h onmessage
+ h onmessageerror
+ a cookieStore - - o(CookieStore)
+ h oncookiechange
+ h onnotificationclick
+ h onnotificationclose
+ m skipWaiting p 0
+ServiceWorkerRegistration:EventTarget WK
+ a installing - - ?o(ServiceWorker)
+ a waiting - - ?o(ServiceWorker)
+ a active - - ?o(ServiceWorker)
+ a navigationPreload - - o(NavigationPreloadManager)
+ a scope - - S
+ a updateViaCache - - S
+ h onupdatefound
+ a cookies - - o(CookieStoreManager)
+ m update p 0
+ m unregister p 0
+ m showNotification p 1 S!D
+ m getNotifications p 0 !D
+ShadowAnimation:Animation W
+ a sourceAnimation - - o(Animation)
+ x new 2 o(Animation)a
+ShadowRoot:DocumentFragment W
+ a mode - - S
+ a delegatesFocus - - b
+ a serializable - - b
+ a slotAssignment - - S
+ a clonable - - b
+ a host - - o(Element)
+ h onslotchange
+ a innerHTML wc - N
+ a customElementRegistry - - ?o(CustomElementRegistry)
+ a styleSheets - - o(StyleSheetList)
+ a adoptedStyleSheets w - a
+ a fullscreenElement - - ?o(Element)
+ a activeElement - - ?o(Element)
+ a pictureInPictureElement - - ?o(Element)
+ a pointerLockElement - - ?o(Element)
+ m setHTML c 1 S!D
+ m appendHTML c 1 S!D
+ m prependHTML c 1 S!D
+ m streamHTML c 0 !D
+ m streamAppendHTML - 0 !D
+ m streamPrependHTML - 0 !D
+ m setHTMLUnsafe c 1 S!D
+ m appendHTMLUnsafe c 1 S!D
+ m prependHTMLUnsafe c 1 S!D
+ m streamHTMLUnsafe c 0 !D
+ m streamAppendHTMLUnsafe - 0 !D
+ m streamPrependHTMLUnsafe - 0 !D
+ m getHTML - 0 !D
+ m getAnimations - 0
+SharedWorker:EventTarget W
+ a port - - o(MessagePort)
+ h onerror
+ x new 1 S!a
+SharedWorkerGlobalScope:WorkerGlobalScope Kg
+ a name r - S
+ h onconnect
+ m close - 0
+SnapEvent:Event W
+ e snapTargetBlock null
+ e snapTargetInline null
+ a snapTargetBlock - - ?o(Node)
+ a snapTargetInline - - ?o(Node)
+ x new 1 S!D
+SourceBufferList:EventTarget WK
+ a length - - u
+ h onaddsourcebuffer
+ h onremovesourcebuffer
+ x index-get 1 u
+StaticRange:NodeRange W
+ x new 1 D
+StereoPannerNode:AudioNode W
+ a pan - - o(AudioParam)
+ x new 1 o(BaseAudioContext)!D
+Storage: W
+ a length - - u
+ m key - 1 u
+ x name-get 1 S
+ m getItem - 1 S
+ x name-set 2 SS
+ m setItem - 2 SS
+ x name-delete 1 S
+ m removeItem - 1 S
+ m clear - 0
+StorageEvent:Event W
+ e key null
+ e oldValue null
+ e newValue null
+ e url ""
+ e storageArea null
+ a key - - ?S
+ a oldValue - - ?S
+ a newValue - - ?S
+ a url - - S
+ a storageArea - - ?o(Storage)
+ x new 1 S!D
+ m initStorageEvent - 1 S!bb?S?S?SS?o(Storage)
+StorageManager: WK
+ m persisted p 0
+ m persist p 0
+ m estimate p 0
+StylePropertyMapReadOnly: WK
+ i p
+ a size - - u
+ m get - 1 S
+ m getAll - 1 S
+ m has - 1 S
+StylePropertyMap:StylePropertyMapReadOnly W
+ m set - 1 S*w(CSSStyleValue)
+ m append - 1 S*w(CSSStyleValue)
+ m delete - 1 S
+ m clear - 0
+StyleSheetList: W
+ a length - - u
+ x index-get 1 u
+ m item - 1 u
+SubmitEvent:Event W
+ e submitter null
+ a submitter - - ?o(HTMLElement)
+ x new 1 S!D
+Subscriber: WK
+ a active - - b
+ a signal - - o(AbortSignal)
+ m next - 1 a
+ m error - 1 a
+ m complete - 0
+ m addTeardown - 1 c
+SubtleCrypto: WK
+ m encrypt p 3 ao(CryptoKey)z
+ m decrypt p 3 ao(CryptoKey)z
+ m sign p 3 ao(CryptoKey)z
+ m verify p 4 ao(CryptoKey)zz
+ m digest p 2 az
+ m generateKey p 3 aba
+ m deriveKey p 5 ao(CryptoKey)aba
+ m deriveBits p 2 ao(CryptoKey)!?u
+ m importKey p 5 Saaba
+ m exportKey p 2 So(CryptoKey)
+ m wrapKey p 4 So(CryptoKey)o(CryptoKey)a
+ m unwrapKey p 7 Szo(CryptoKey)aaba
+TaskAttributionTiming:PerformanceEntry W
+ a startTime - - d
+ a duration - - d
+ a name - - S
+ a entryType - - S
+ a containerType - - S
+ a containerSrc - - S
+ a containerId - - S
+ a containerName - - S
+ m toJSON - 0
+TaskController:AbortController WK
+ x new 0 !D
+ m setPriority - 1 S
+TaskPriorityChangeEvent:Event WK
+ e previousPriority ""
+ a previousPriority - - S
+ x new 2 SD
+TaskSignal:AbortSignal WK
+ a priority - - S
+ h onprioritychange
+ m any s 1 a!D
+TextDecoder: WK
+ a encoding - - S
+ a fatal - - b
+ a ignoreBOM - - b
+ x new 0 !SD
+ m decode - 0 !zD
+TextDecoderStream: WK
+ a encoding - - S
+ a fatal - - b
+ a ignoreBOM - - b
+ a readable - - o(ReadableStream)
+ a writable - - o(WritableStream)
+ x new 0 !SD
+TextEncoder: WK
+ a encoding - - S
+ x new 0
+ m encode - 0 !S
+ m encodeInto - 2 Sz
+TextEncoderStream: WK
+ a encoding - - S
+ a readable - - o(ReadableStream)
+ a writable - - o(WritableStream)
+ x new 0
+TextEvent:UIEvent W
+ e data ""
+ a data - - S
+ m initTextEvent - 1 S!bb?o(Window)S
+TextFormat: W
+ a rangeStart - - u
+ a rangeEnd - - u
+ a underlineStyle - - S
+ a underlineThickness - - S
+ x new 0 !D
+TextFormatUpdateEvent:Event W
+ x new 1 S!D
+ m getTextFormats - 0
+TextMetrics: WK
+ a width - - d
+ a actualBoundingBoxLeft - - d
+ a actualBoundingBoxRight - - d
+ a fontBoundingBoxAscent - - d
+ a fontBoundingBoxDescent - - d
+ a actualBoundingBoxAscent - - d
+ a actualBoundingBoxDescent - - d
+ a emHeightAscent - - d
+ a emHeightDescent - - d
+ a hangingBaseline - - d
+ a alphabeticBaseline - - d
+ a ideographicBaseline - - d
+TextTrack:EventTarget W
+ a kind - - S
+ a label - - S
+ a language - - S
+ a id - - S
+ a inBandMetadataTrackDispatchType - - S
+ a mode w - S
+ a cues - - ?o(TextTrackCueList)
+ a activeCues - - ?o(TextTrackCueList)
+ h oncuechange
+ a sourceBuffer - - ?o(SourceBuffer)
+ m addCue - 1 o(TextTrackCue)
+ m removeCue - 1 o(TextTrackCue)
+TextTrackCue:EventTarget W
+ a track - - ?o(TextTrack)
+ a id w - S
+ a startTime w - d
+ a endTime w - f
+ a pauseOnExit w - b
+ h onenter
+ h onexit
+TextTrackCueList: W
+ a length - - u
+ x index-get 1 u
+ m getCueById - 1 S
+TextTrackList:EventTarget W
+ a length - - u
+ h onchange
+ h onaddtrack
+ h onremovetrack
+ x index-get 1 u
+ m getTrackById - 1 S
+TextUpdateEvent:Event W
+ e updateRangeStart 0
+ e updateRangeEnd 0
+ e text ""
+ e selectionStart 0
+ e selectionEnd 0
+ a updateRangeStart - - u
+ a updateRangeEnd - - u
+ a text - - S
+ a selectionStart - - u
+ a selectionEnd - - u
+ x new 1 S!D
+TimeEvent:Event W
+ e view null
+ e detail 0
+ a view - - a
+ a detail - - i
+ m initTimeEvent - 1 S!?o(Window)i
+TimeRanges: W
+ a length - - u
+ m start - 1 u
+ m end - 1 u
+ToggleEvent:Event W
+ e oldState ""
+ e newState ""
+ e source null
+ a oldState - - S
+ a newState - - S
+ a source - - ?o(Element)
+ x new 1 S!D
+Touch: W
+ a identifier - - i
+ a target - - o(EventTarget)
+ a screenX - - d
+ a screenY - - d
+ a clientX - - d
+ a clientY - - d
+ a pageX - - d
+ a pageY - - d
+ a radiusX - - d
+ a radiusY - - d
+ a rotationAngle - - d
+ a force - - d
+ a altitudeAngle - - d
+ a azimuthAngle - - d
+ a touchType - - S
+ x new 1 D
+TouchEvent:UIEvent W
+ e touches []
+ e targetTouches []
+ e changedTouches []
+ e altKey false
+ e metaKey false
+ e ctrlKey false
+ e shiftKey false
+ a touches - - o(TouchList)
+ a targetTouches - - o(TouchList)
+ a changedTouches - - o(TouchList)
+ a altKey - - b
+ a metaKey - - b
+ a ctrlKey - - b
+ a shiftKey - - b
+ x new 1 S!D
+ x name-get 1 S
+ m getModifierState - 1 S
+TouchList: W
+ a length - - u
+ x index-get 1 u
+ m item - 1 u
+TrackEvent:Event W
+ e track null
+ a track - - a
+ x new 1 S!D
+TransformStream: WK
+ a readable - - o(ReadableStream)
+ a writable - - o(WritableStream)
+ x new 0 !aDD
+TransformStreamDefaultController: WK
+ a desiredSize - - ?f
+ m enqueue - 0 !a
+ m error - 0 !a
+ m terminate - 0
+TransitionEvent:Event W
+ e propertyName ""
+ e elapsedTime 0
+ e pseudoElement ""
+ e animation null
+ a propertyName - - S
+ a elapsedTime - - d
+ a pseudoElement - - S
+ a animation - - ?o(CSSTransition)
+ x new 1 S!D
+TreeWalker: W
+ a root - - o(Node)
+ a whatToShow - - u
+ a filter - - ?C
+ a currentNode w - o(Node)
+ m parentNode - 0
+ m firstChild - 0
+ m lastChild - 0
+ m previousSibling - 0
+ m nextSibling - 0
+ m previousNode - 0
+ m nextNode - 0
+TrustedHTML: WK
+ m toString - 0 
+ m toJSON - 0
+TrustedHTMLParserOptions: W
+TrustedScript: WK
+ m toString - 0 
+ m toJSON - 0
+TrustedScriptURL: WK
+ m toString - 0 
+ m toJSON - 0
+TrustedTypePolicy: WK
+ a name - - S
+ m createHTML - 1 S*a
+ m createScript - 1 S*a
+ m createScriptURL - 1 S*a
+ m createParserOptions - 0 !D*a
+TrustedTypePolicyFactory: WK
+ a emptyHTML - - o(TrustedHTML)
+ a emptyScript - - o(TrustedScript)
+ a defaultPolicy - - ?o(TrustedTypePolicy)
+ m createPolicy - 1 S!D
+ m isHTML - 1 a
+ m isScript - 1 a
+ m isScriptURL - 1 a
+ m getAttributeType - 2 SS!?S?S
+ m getPropertyType - 2 SS!?S
+URL: WK
+ a href w - S
+ t href
+ a origin - - S
+ a protocol w - S
+ a username w - S
+ a password w - S
+ a host w - S
+ a hostname w - S
+ a port w - S
+ a pathname w - S
+ a search w - S
+ a searchParams - - o(URLSearchParams)
+ a hash w - S
+ x new 1 S!S
+ m parse s 1 S!S
+ m canParse s 1 S!S
+ m toJSON - 0
+ m createObjectURL s 1 a
+ m revokeObjectURL s 1 S
+URLSearchParams: WK
+ a size - - u
+ i p
+ m toString - 0 
+ x new 0 !a
+ m append - 2 SS
+ m delete - 1 S!S
+ m get - 1 S
+ m getAll - 1 S
+ m has - 1 S!S
+ m set - 2 SS
+ m sort - 0
+UserActivation: W
+ a hasBeenActive - - b
+ a isActive - - b
+VTTCue:TextTrackCue W
+ a region w - ?o(VTTRegion)
+ a vertical w - S
+ a snapToLines w - b
+ a line w - a
+ a lineAlign w - S
+ a position w - a
+ a positionAlign w - S
+ a size w - d
+ a align w - S
+ a text w - S
+ x new 3 dfS
+ m getCueAsHTML - 0
+VTTRegion: W
+ a id w - S
+ a width w - d
+ a lines w - u
+ a regionAnchorX w - d
+ a regionAnchorY w - d
+ a viewportAnchorX w - d
+ a viewportAnchorY w - d
+ a scroll w - S
+ x new 0
+ValidityState: W
+ a valueMissing - - b
+ a typeMismatch - - b
+ a patternMismatch - - b
+ a tooLong - - b
+ a tooShort - - b
+ a rangeUnderflow - - b
+ a rangeOverflow - - b
+ a stepMismatch - - b
+ a badInput - - b
+ a customError - - b
+ a valid - - b
+VideoTrack: W
+ a id - - S
+ a kind - - S
+ a label - - S
+ a language - - S
+ a selected w - b
+ a sourceBuffer - - ?o(SourceBuffer)
+VideoTrackList:EventTarget W
+ a length - - u
+ a selectedIndex - - i
+ h onchange
+ h onaddtrack
+ h onremovetrack
+ x index-get 1 u
+ m getTrackById - 1 S
+ViewTimeline:ScrollTimeline W
+ a subject - - o(Element)
+ a startOffset - - o(CSSNumericValue)
+ a endOffset - - o(CSSNumericValue)
+ x new 1 D
+ViewTransition: W
+ a updateCallbackDone - - a
+ a ready - - a
+ a finished - - a
+ a types - - o(ViewTransitionTypeSet)
+ a transitionRoot - - o(Element)
+ m skipTransition - 0
+ m waitUntil - 1 a
+ViewTransitionTypeSet: W
+ i s
+VirtualKeyboard:EventTarget W
+ a boundingRect - - o(DOMRect)
+ a overlaysContent w - b
+ h ongeometrychange
+ m show - 0
+ m hide - 0
+VisibilityStateEntry:PerformanceEntry W
+ a name - - S
+ a entryType - - S
+ a startTime - - d
+ a duration - - u
+VisualViewport:EventTarget W
+ a offsetLeft - - d
+ a offsetTop - - d
+ a pageLeft - - d
+ a pageTop - - d
+ a width - - d
+ a height - - d
+ a scale - - d
+ h onresize
+ h onscroll
+ h onscrollend
+WakeLock: W
+ m request p 0 !S
+WakeLockSentinel:EventTarget W
+ a released - - b
+ a type - - S
+ h onrelease
+ m release p 0
+WaveShaperNode:AudioNode W
+ a curve w - ?z
+ a oversample w - S
+ x new 1 o(BaseAudioContext)!D
+WebGL2RenderingContext: WK
+ k DEPTH_BUFFER_BIT 256
+ k STENCIL_BUFFER_BIT 1024
+ k COLOR_BUFFER_BIT 16384
+ k POINTS 0
+ k LINES 1
+ k LINE_LOOP 2
+ k LINE_STRIP 3
+ k TRIANGLES 4
+ k TRIANGLE_STRIP 5
+ k TRIANGLE_FAN 6
+ k ZERO 0
+ k ONE 1
+ k SRC_COLOR 768
+ k ONE_MINUS_SRC_COLOR 769
+ k SRC_ALPHA 770
+ k ONE_MINUS_SRC_ALPHA 771
+ k DST_ALPHA 772
+ k ONE_MINUS_DST_ALPHA 773
+ k DST_COLOR 774
+ k ONE_MINUS_DST_COLOR 775
+ k SRC_ALPHA_SATURATE 776
+ k FUNC_ADD 32774
+ k BLEND_EQUATION 32777
+ k BLEND_EQUATION_RGB 32777
+ k BLEND_EQUATION_ALPHA 34877
+ k FUNC_SUBTRACT 32778
+ k FUNC_REVERSE_SUBTRACT 32779
+ k BLEND_DST_RGB 32968
+ k BLEND_SRC_RGB 32969
+ k BLEND_DST_ALPHA 32970
+ k BLEND_SRC_ALPHA 32971
+ k CONSTANT_COLOR 32769
+ k ONE_MINUS_CONSTANT_COLOR 32770
+ k CONSTANT_ALPHA 32771
+ k ONE_MINUS_CONSTANT_ALPHA 32772
+ k BLEND_COLOR 32773
+ k ARRAY_BUFFER 34962
+ k ELEMENT_ARRAY_BUFFER 34963
+ k ARRAY_BUFFER_BINDING 34964
+ k ELEMENT_ARRAY_BUFFER_BINDING 34965
+ k STREAM_DRAW 35040
+ k STATIC_DRAW 35044
+ k DYNAMIC_DRAW 35048
+ k BUFFER_SIZE 34660
+ k BUFFER_USAGE 34661
+ k CURRENT_VERTEX_ATTRIB 34342
+ k FRONT 1028
+ k BACK 1029
+ k FRONT_AND_BACK 1032
+ k CULL_FACE 2884
+ k BLEND 3042
+ k DITHER 3024
+ k STENCIL_TEST 2960
+ k DEPTH_TEST 2929
+ k SCISSOR_TEST 3089
+ k POLYGON_OFFSET_FILL 32823
+ k SAMPLE_ALPHA_TO_COVERAGE 32926
+ k SAMPLE_COVERAGE 32928
+ k NO_ERROR 0
+ k INVALID_ENUM 1280
+ k INVALID_VALUE 1281
+ k INVALID_OPERATION 1282
+ k OUT_OF_MEMORY 1285
+ k CW 2304
+ k CCW 2305
+ k LINE_WIDTH 2849
+ k ALIASED_POINT_SIZE_RANGE 33901
+ k ALIASED_LINE_WIDTH_RANGE 33902
+ k CULL_FACE_MODE 2885
+ k FRONT_FACE 2886
+ k DEPTH_RANGE 2928
+ k DEPTH_WRITEMASK 2930
+ k DEPTH_CLEAR_VALUE 2931
+ k DEPTH_FUNC 2932
+ k STENCIL_CLEAR_VALUE 2961
+ k STENCIL_FUNC 2962
+ k STENCIL_FAIL 2964
+ k STENCIL_PASS_DEPTH_FAIL 2965
+ k STENCIL_PASS_DEPTH_PASS 2966
+ k STENCIL_REF 2967
+ k STENCIL_VALUE_MASK 2963
+ k STENCIL_WRITEMASK 2968
+ k STENCIL_BACK_FUNC 34816
+ k STENCIL_BACK_FAIL 34817
+ k STENCIL_BACK_PASS_DEPTH_FAIL 34818
+ k STENCIL_BACK_PASS_DEPTH_PASS 34819
+ k STENCIL_BACK_REF 36003
+ k STENCIL_BACK_VALUE_MASK 36004
+ k STENCIL_BACK_WRITEMASK 36005
+ k VIEWPORT 2978
+ k SCISSOR_BOX 3088
+ k COLOR_CLEAR_VALUE 3106
+ k COLOR_WRITEMASK 3107
+ k UNPACK_ALIGNMENT 3317
+ k PACK_ALIGNMENT 3333
+ k MAX_TEXTURE_SIZE 3379
+ k MAX_VIEWPORT_DIMS 3386
+ k SUBPIXEL_BITS 3408
+ k RED_BITS 3410
+ k GREEN_BITS 3411
+ k BLUE_BITS 3412
+ k ALPHA_BITS 3413
+ k DEPTH_BITS 3414
+ k STENCIL_BITS 3415
+ k POLYGON_OFFSET_UNITS 10752
+ k POLYGON_OFFSET_FACTOR 32824
+ k TEXTURE_BINDING_2D 32873
+ k SAMPLE_BUFFERS 32936
+ k SAMPLES 32937
+ k SAMPLE_COVERAGE_VALUE 32938
+ k SAMPLE_COVERAGE_INVERT 32939
+ k COMPRESSED_TEXTURE_FORMATS 34467
+ k DONT_CARE 4352
+ k FASTEST 4353
+ k NICEST 4354
+ k GENERATE_MIPMAP_HINT 33170
+ k BYTE 5120
+ k UNSIGNED_BYTE 5121
+ k SHORT 5122
+ k UNSIGNED_SHORT 5123
+ k INT 5124
+ k UNSIGNED_INT 5125
+ k FLOAT 5126
+ k DEPTH_COMPONENT 6402
+ k ALPHA 6406
+ k RGB 6407
+ k RGBA 6408
+ k LUMINANCE 6409
+ k LUMINANCE_ALPHA 6410
+ k UNSIGNED_SHORT_4_4_4_4 32819
+ k UNSIGNED_SHORT_5_5_5_1 32820
+ k UNSIGNED_SHORT_5_6_5 33635
+ k FRAGMENT_SHADER 35632
+ k VERTEX_SHADER 35633
+ k MAX_VERTEX_ATTRIBS 34921
+ k MAX_VERTEX_UNIFORM_VECTORS 36347
+ k MAX_VARYING_VECTORS 36348
+ k MAX_COMBINED_TEXTURE_IMAGE_UNITS 35661
+ k MAX_VERTEX_TEXTURE_IMAGE_UNITS 35660
+ k MAX_TEXTURE_IMAGE_UNITS 34930
+ k MAX_FRAGMENT_UNIFORM_VECTORS 36349
+ k SHADER_TYPE 35663
+ k DELETE_STATUS 35712
+ k LINK_STATUS 35714
+ k VALIDATE_STATUS 35715
+ k ATTACHED_SHADERS 35717
+ k ACTIVE_UNIFORMS 35718
+ k ACTIVE_ATTRIBUTES 35721
+ k SHADING_LANGUAGE_VERSION 35724
+ k CURRENT_PROGRAM 35725
+ k NEVER 512
+ k LESS 513
+ k EQUAL 514
+ k LEQUAL 515
+ k GREATER 516
+ k NOTEQUAL 517
+ k GEQUAL 518
+ k ALWAYS 519
+ k KEEP 7680
+ k REPLACE 7681
+ k INCR 7682
+ k DECR 7683
+ k INVERT 5386
+ k INCR_WRAP 34055
+ k DECR_WRAP 34056
+ k VENDOR 7936
+ k RENDERER 7937
+ k VERSION 7938
+ k NEAREST 9728
+ k LINEAR 9729
+ k NEAREST_MIPMAP_NEAREST 9984
+ k LINEAR_MIPMAP_NEAREST 9985
+ k NEAREST_MIPMAP_LINEAR 9986
+ k LINEAR_MIPMAP_LINEAR 9987
+ k TEXTURE_MAG_FILTER 10240
+ k TEXTURE_MIN_FILTER 10241
+ k TEXTURE_WRAP_S 10242
+ k TEXTURE_WRAP_T 10243
+ k TEXTURE_2D 3553
+ k TEXTURE 5890
+ k TEXTURE_CUBE_MAP 34067
+ k TEXTURE_BINDING_CUBE_MAP 34068
+ k TEXTURE_CUBE_MAP_POSITIVE_X 34069
+ k TEXTURE_CUBE_MAP_NEGATIVE_X 34070
+ k TEXTURE_CUBE_MAP_POSITIVE_Y 34071
+ k TEXTURE_CUBE_MAP_NEGATIVE_Y 34072
+ k TEXTURE_CUBE_MAP_POSITIVE_Z 34073
+ k TEXTURE_CUBE_MAP_NEGATIVE_Z 34074
+ k MAX_CUBE_MAP_TEXTURE_SIZE 34076
+ k TEXTURE0 33984
+ k TEXTURE1 33985
+ k TEXTURE2 33986
+ k TEXTURE3 33987
+ k TEXTURE4 33988
+ k TEXTURE5 33989
+ k TEXTURE6 33990
+ k TEXTURE7 33991
+ k TEXTURE8 33992
+ k TEXTURE9 33993
+ k TEXTURE10 33994
+ k TEXTURE11 33995
+ k TEXTURE12 33996
+ k TEXTURE13 33997
+ k TEXTURE14 33998
+ k TEXTURE15 33999
+ k TEXTURE16 34000
+ k TEXTURE17 34001
+ k TEXTURE18 34002
+ k TEXTURE19 34003
+ k TEXTURE20 34004
+ k TEXTURE21 34005
+ k TEXTURE22 34006
+ k TEXTURE23 34007
+ k TEXTURE24 34008
+ k TEXTURE25 34009
+ k TEXTURE26 34010
+ k TEXTURE27 34011
+ k TEXTURE28 34012
+ k TEXTURE29 34013
+ k TEXTURE30 34014
+ k TEXTURE31 34015
+ k ACTIVE_TEXTURE 34016
+ k REPEAT 10497
+ k CLAMP_TO_EDGE 33071
+ k MIRRORED_REPEAT 33648
+ k FLOAT_VEC2 35664
+ k FLOAT_VEC3 35665
+ k FLOAT_VEC4 35666
+ k INT_VEC2 35667
+ k INT_VEC3 35668
+ k INT_VEC4 35669
+ k BOOL 35670
+ k BOOL_VEC2 35671
+ k BOOL_VEC3 35672
+ k BOOL_VEC4 35673
+ k FLOAT_MAT2 35674
+ k FLOAT_MAT3 35675
+ k FLOAT_MAT4 35676
+ k SAMPLER_2D 35678
+ k SAMPLER_CUBE 35680
+ k VERTEX_ATTRIB_ARRAY_ENABLED 34338
+ k VERTEX_ATTRIB_ARRAY_SIZE 34339
+ k VERTEX_ATTRIB_ARRAY_STRIDE 34340
+ k VERTEX_ATTRIB_ARRAY_TYPE 34341
+ k VERTEX_ATTRIB_ARRAY_NORMALIZED 34922
+ k VERTEX_ATTRIB_ARRAY_POINTER 34373
+ k VERTEX_ATTRIB_ARRAY_BUFFER_BINDING 34975
+ k IMPLEMENTATION_COLOR_READ_TYPE 35738
+ k IMPLEMENTATION_COLOR_READ_FORMAT 35739
+ k COMPILE_STATUS 35713
+ k LOW_FLOAT 36336
+ k MEDIUM_FLOAT 36337
+ k HIGH_FLOAT 36338
+ k LOW_INT 36339
+ k MEDIUM_INT 36340
+ k HIGH_INT 36341
+ k FRAMEBUFFER 36160
+ k RENDERBUFFER 36161
+ k RGBA4 32854
+ k RGB5_A1 32855
+ k RGBA8 32856
+ k RGB565 36194
+ k DEPTH_COMPONENT16 33189
+ k STENCIL_INDEX8 36168
+ k DEPTH_STENCIL 34041
+ k RENDERBUFFER_WIDTH 36162
+ k RENDERBUFFER_HEIGHT 36163
+ k RENDERBUFFER_INTERNAL_FORMAT 36164
+ k RENDERBUFFER_RED_SIZE 36176
+ k RENDERBUFFER_GREEN_SIZE 36177
+ k RENDERBUFFER_BLUE_SIZE 36178
+ k RENDERBUFFER_ALPHA_SIZE 36179
+ k RENDERBUFFER_DEPTH_SIZE 36180
+ k RENDERBUFFER_STENCIL_SIZE 36181
+ k FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE 36048
+ k FRAMEBUFFER_ATTACHMENT_OBJECT_NAME 36049
+ k FRAMEBUFFER_ATTACHMENT_TEXTURE_LEVEL 36050
+ k FRAMEBUFFER_ATTACHMENT_TEXTURE_CUBE_MAP_FACE 36051
+ k COLOR_ATTACHMENT0 36064
+ k DEPTH_ATTACHMENT 36096
+ k STENCIL_ATTACHMENT 36128
+ k DEPTH_STENCIL_ATTACHMENT 33306
+ k NONE 0
+ k FRAMEBUFFER_COMPLETE 36053
+ k FRAMEBUFFER_INCOMPLETE_ATTACHMENT 36054
+ k FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT 36055
+ k FRAMEBUFFER_INCOMPLETE_DIMENSIONS 36057
+ k FRAMEBUFFER_UNSUPPORTED 36061
+ k FRAMEBUFFER_BINDING 36006
+ k RENDERBUFFER_BINDING 36007
+ k MAX_RENDERBUFFER_SIZE 34024
+ k INVALID_FRAMEBUFFER_OPERATION 1286
+ k UNPACK_FLIP_Y_WEBGL 37440
+ k UNPACK_PREMULTIPLY_ALPHA_WEBGL 37441
+ k CONTEXT_LOST_WEBGL 37442
+ k UNPACK_COLORSPACE_CONVERSION_WEBGL 37443
+ k BROWSER_DEFAULT_WEBGL 37444
+ a canvas - - a
+ a drawingBufferWidth - - i
+ a drawingBufferHeight - - i
+ a drawingBufferFormat - - u
+ a drawingBufferColorSpace w - S
+ a unpackColorSpace w - S
+ k READ_BUFFER 3074
+ k UNPACK_ROW_LENGTH 3314
+ k UNPACK_SKIP_ROWS 3315
+ k UNPACK_SKIP_PIXELS 3316
+ k PACK_ROW_LENGTH 3330
+ k PACK_SKIP_ROWS 3331
+ k PACK_SKIP_PIXELS 3332
+ k COLOR 6144
+ k DEPTH 6145
+ k STENCIL 6146
+ k RED 6403
+ k RGB8 32849
+ k RGB10_A2 32857
+ k TEXTURE_BINDING_3D 32874
+ k UNPACK_SKIP_IMAGES 32877
+ k UNPACK_IMAGE_HEIGHT 32878
+ k TEXTURE_3D 32879
+ k TEXTURE_WRAP_R 32882
+ k MAX_3D_TEXTURE_SIZE 32883
+ k UNSIGNED_INT_2_10_10_10_REV 33640
+ k MAX_ELEMENTS_VERTICES 33000
+ k MAX_ELEMENTS_INDICES 33001
+ k TEXTURE_MIN_LOD 33082
+ k TEXTURE_MAX_LOD 33083
+ k TEXTURE_BASE_LEVEL 33084
+ k TEXTURE_MAX_LEVEL 33085
+ k MIN 32775
+ k MAX 32776
+ k DEPTH_COMPONENT24 33190
+ k MAX_TEXTURE_LOD_BIAS 34045
+ k TEXTURE_COMPARE_MODE 34892
+ k TEXTURE_COMPARE_FUNC 34893
+ k CURRENT_QUERY 34917
+ k QUERY_RESULT 34918
+ k QUERY_RESULT_AVAILABLE 34919
+ k STREAM_READ 35041
+ k STREAM_COPY 35042
+ k STATIC_READ 35045
+ k STATIC_COPY 35046
+ k DYNAMIC_READ 35049
+ k DYNAMIC_COPY 35050
+ k MAX_DRAW_BUFFERS 34852
+ k DRAW_BUFFER0 34853
+ k DRAW_BUFFER1 34854
+ k DRAW_BUFFER2 34855
+ k DRAW_BUFFER3 34856
+ k DRAW_BUFFER4 34857
+ k DRAW_BUFFER5 34858
+ k DRAW_BUFFER6 34859
+ k DRAW_BUFFER7 34860
+ k DRAW_BUFFER8 34861
+ k DRAW_BUFFER9 34862
+ k DRAW_BUFFER10 34863
+ k DRAW_BUFFER11 34864
+ k DRAW_BUFFER12 34865
+ k DRAW_BUFFER13 34866
+ k DRAW_BUFFER14 34867
+ k DRAW_BUFFER15 34868
+ k MAX_FRAGMENT_UNIFORM_COMPONENTS 35657
+ k MAX_VERTEX_UNIFORM_COMPONENTS 35658
+ k SAMPLER_3D 35679
+ k SAMPLER_2D_SHADOW 35682
+ k FRAGMENT_SHADER_DERIVATIVE_HINT 35723
+ k PIXEL_PACK_BUFFER 35051
+ k PIXEL_UNPACK_BUFFER 35052
+ k PIXEL_PACK_BUFFER_BINDING 35053
+ k PIXEL_UNPACK_BUFFER_BINDING 35055
+ k FLOAT_MAT2x3 35685
+ k FLOAT_MAT2x4 35686
+ k FLOAT_MAT3x2 35687
+ k FLOAT_MAT3x4 35688
+ k FLOAT_MAT4x2 35689
+ k FLOAT_MAT4x3 35690
+ k SRGB 35904
+ k SRGB8 35905
+ k SRGB8_ALPHA8 35907
+ k COMPARE_REF_TO_TEXTURE 34894
+ k RGBA32F 34836
+ k RGB32F 34837
+ k RGBA16F 34842
+ k RGB16F 34843
+ k VERTEX_ATTRIB_ARRAY_INTEGER 35069
+ k MAX_ARRAY_TEXTURE_LAYERS 35071
+ k MIN_PROGRAM_TEXEL_OFFSET 35076
+ k MAX_PROGRAM_TEXEL_OFFSET 35077
+ k MAX_VARYING_COMPONENTS 35659
+ k TEXTURE_2D_ARRAY 35866
+ k TEXTURE_BINDING_2D_ARRAY 35869
+ k R11F_G11F_B10F 35898
+ k UNSIGNED_INT_10F_11F_11F_REV 35899
+ k RGB9_E5 35901
+ k UNSIGNED_INT_5_9_9_9_REV 35902
+ k TRANSFORM_FEEDBACK_BUFFER_MODE 35967
+ k MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS 35968
+ k TRANSFORM_FEEDBACK_VARYINGS 35971
+ k TRANSFORM_FEEDBACK_BUFFER_START 35972
+ k TRANSFORM_FEEDBACK_BUFFER_SIZE 35973
+ k TRANSFORM_FEEDBACK_PRIMITIVES_WRITTEN 35976
+ k RASTERIZER_DISCARD 35977
+ k MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS 35978
+ k MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS 35979
+ k INTERLEAVED_ATTRIBS 35980
+ k SEPARATE_ATTRIBS 35981
+ k TRANSFORM_FEEDBACK_BUFFER 35982
+ k TRANSFORM_FEEDBACK_BUFFER_BINDING 35983
+ k RGBA32UI 36208
+ k RGB32UI 36209
+ k RGBA16UI 36214
+ k RGB16UI 36215
+ k RGBA8UI 36220
+ k RGB8UI 36221
+ k RGBA32I 36226
+ k RGB32I 36227
+ k RGBA16I 36232
+ k RGB16I 36233
+ k RGBA8I 36238
+ k RGB8I 36239
+ k RED_INTEGER 36244
+ k RGB_INTEGER 36248
+ k RGBA_INTEGER 36249
+ k SAMPLER_2D_ARRAY 36289
+ k SAMPLER_2D_ARRAY_SHADOW 36292
+ k SAMPLER_CUBE_SHADOW 36293
+ k UNSIGNED_INT_VEC2 36294
+ k UNSIGNED_INT_VEC3 36295
+ k UNSIGNED_INT_VEC4 36296
+ k INT_SAMPLER_2D 36298
+ k INT_SAMPLER_3D 36299
+ k INT_SAMPLER_CUBE 36300
+ k INT_SAMPLER_2D_ARRAY 36303
+ k UNSIGNED_INT_SAMPLER_2D 36306
+ k UNSIGNED_INT_SAMPLER_3D 36307
+ k UNSIGNED_INT_SAMPLER_CUBE 36308
+ k UNSIGNED_INT_SAMPLER_2D_ARRAY 36311
+ k DEPTH_COMPONENT32F 36012
+ k DEPTH32F_STENCIL8 36013
+ k FLOAT_32_UNSIGNED_INT_24_8_REV 36269
+ k FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING 33296
+ k FRAMEBUFFER_ATTACHMENT_COMPONENT_TYPE 33297
+ k FRAMEBUFFER_ATTACHMENT_RED_SIZE 33298
+ k FRAMEBUFFER_ATTACHMENT_GREEN_SIZE 33299
+ k FRAMEBUFFER_ATTACHMENT_BLUE_SIZE 33300
+ k FRAMEBUFFER_ATTACHMENT_ALPHA_SIZE 33301
+ k FRAMEBUFFER_ATTACHMENT_DEPTH_SIZE 33302
+ k FRAMEBUFFER_ATTACHMENT_STENCIL_SIZE 33303
+ k FRAMEBUFFER_DEFAULT 33304
+ k UNSIGNED_INT_24_8 34042
+ k DEPTH24_STENCIL8 35056
+ k UNSIGNED_NORMALIZED 35863
+ k DRAW_FRAMEBUFFER_BINDING 36006
+ k READ_FRAMEBUFFER 36008
+ k DRAW_FRAMEBUFFER 36009
+ k READ_FRAMEBUFFER_BINDING 36010
+ k RENDERBUFFER_SAMPLES 36011
+ k FRAMEBUFFER_ATTACHMENT_TEXTURE_LAYER 36052
+ k MAX_COLOR_ATTACHMENTS 36063
+ k COLOR_ATTACHMENT1 36065
+ k COLOR_ATTACHMENT2 36066
+ k COLOR_ATTACHMENT3 36067
+ k COLOR_ATTACHMENT4 36068
+ k COLOR_ATTACHMENT5 36069
+ k COLOR_ATTACHMENT6 36070
+ k COLOR_ATTACHMENT7 36071
+ k COLOR_ATTACHMENT8 36072
+ k COLOR_ATTACHMENT9 36073
+ k COLOR_ATTACHMENT10 36074
+ k COLOR_ATTACHMENT11 36075
+ k COLOR_ATTACHMENT12 36076
+ k COLOR_ATTACHMENT13 36077
+ k COLOR_ATTACHMENT14 36078
+ k COLOR_ATTACHMENT15 36079
+ k FRAMEBUFFER_INCOMPLETE_MULTISAMPLE 36182
+ k MAX_SAMPLES 36183
+ k HALF_FLOAT 5131
+ k RG 33319
+ k RG_INTEGER 33320
+ k R8 33321
+ k RG8 33323
+ k R16F 33325
+ k R32F 33326
+ k RG16F 33327
+ k RG32F 33328
+ k R8I 33329
+ k R8UI 33330
+ k R16I 33331
+ k R16UI 33332
+ k R32I 33333
+ k R32UI 33334
+ k RG8I 33335
+ k RG8UI 33336
+ k RG16I 33337
+ k RG16UI 33338
+ k RG32I 33339
+ k RG32UI 33340
+ k VERTEX_ARRAY_BINDING 34229
+ k R8_SNORM 36756
+ k RG8_SNORM 36757
+ k RGB8_SNORM 36758
+ k RGBA8_SNORM 36759
+ k SIGNED_NORMALIZED 36764
+ k COPY_READ_BUFFER 36662
+ k COPY_WRITE_BUFFER 36663
+ k COPY_READ_BUFFER_BINDING 36662
+ k COPY_WRITE_BUFFER_BINDING 36663
+ k UNIFORM_BUFFER 35345
+ k UNIFORM_BUFFER_BINDING 35368
+ k UNIFORM_BUFFER_START 35369
+ k UNIFORM_BUFFER_SIZE 35370
+ k MAX_VERTEX_UNIFORM_BLOCKS 35371
+ k MAX_FRAGMENT_UNIFORM_BLOCKS 35373
+ k MAX_COMBINED_UNIFORM_BLOCKS 35374
+ k MAX_UNIFORM_BUFFER_BINDINGS 35375
+ k MAX_UNIFORM_BLOCK_SIZE 35376
+ k MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS 35377
+ k MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS 35379
+ k UNIFORM_BUFFER_OFFSET_ALIGNMENT 35380
+ k ACTIVE_UNIFORM_BLOCKS 35382
+ k UNIFORM_TYPE 35383
+ k UNIFORM_SIZE 35384
+ k UNIFORM_BLOCK_INDEX 35386
+ k UNIFORM_OFFSET 35387
+ k UNIFORM_ARRAY_STRIDE 35388
+ k UNIFORM_MATRIX_STRIDE 35389
+ k UNIFORM_IS_ROW_MAJOR 35390
+ k UNIFORM_BLOCK_BINDING 35391
+ k UNIFORM_BLOCK_DATA_SIZE 35392
+ k UNIFORM_BLOCK_ACTIVE_UNIFORMS 35394
+ k UNIFORM_BLOCK_ACTIVE_UNIFORM_INDICES 35395
+ k UNIFORM_BLOCK_REFERENCED_BY_VERTEX_SHADER 35396
+ k UNIFORM_BLOCK_REFERENCED_BY_FRAGMENT_SHADER 35398
+ k INVALID_INDEX 4294967295
+ k MAX_VERTEX_OUTPUT_COMPONENTS 37154
+ k MAX_FRAGMENT_INPUT_COMPONENTS 37157
+ k MAX_SERVER_WAIT_TIMEOUT 37137
+ k OBJECT_TYPE 37138
+ k SYNC_CONDITION 37139
+ k SYNC_STATUS 37140
+ k SYNC_FLAGS 37141
+ k SYNC_FENCE 37142
+ k SYNC_GPU_COMMANDS_COMPLETE 37143
+ k UNSIGNALED 37144
+ k SIGNALED 37145
+ k ALREADY_SIGNALED 37146
+ k TIMEOUT_EXPIRED 37147
+ k CONDITION_SATISFIED 37148
+ k WAIT_FAILED 37149
+ k SYNC_FLUSH_COMMANDS_BIT 1
+ k VERTEX_ATTRIB_ARRAY_DIVISOR 35070
+ k ANY_SAMPLES_PASSED 35887
+ k ANY_SAMPLES_PASSED_CONSERVATIVE 36202
+ k SAMPLER_BINDING 35097
+ k RGB10_A2UI 36975
+ k INT_2_10_10_10_REV 36255
+ k TRANSFORM_FEEDBACK 36386
+ k TRANSFORM_FEEDBACK_PAUSED 36387
+ k TRANSFORM_FEEDBACK_ACTIVE 36388
+ k TRANSFORM_FEEDBACK_BINDING 36389
+ k TEXTURE_IMMUTABLE_FORMAT 37167
+ k MAX_ELEMENT_INDEX 36203
+ k TEXTURE_IMMUTABLE_LEVELS 33503
+ k TIMEOUT_IGNORED -1
+ k MAX_CLIENT_WAIT_TIMEOUT_WEBGL 37447
+ m getContextAttributes - 0
+ m isContextLost - 0
+ m getSupportedExtensions - 0
+ m getExtension - 1 S
+ m drawingBufferStorage - 3 uuu
+ m activeTexture - 1 u
+ m attachShader - 2 o(WebGLProgram)o(WebGLShader)
+ m bindAttribLocation - 3 o(WebGLProgram)uS
+ m bindBuffer - 2 u?o(WebGLBuffer)
+ m bindFramebuffer - 2 u?o(WebGLFramebuffer)
+ m bindRenderbuffer - 2 u?o(WebGLRenderbuffer)
+ m bindTexture - 2 u?o(WebGLTexture)
+ m blendColor - 4 ffff
+ m blendEquation - 1 u
+ m blendEquationSeparate - 2 uu
+ m blendFunc - 2 uu
+ m blendFuncSeparate - 4 uuuu
+ m checkFramebufferStatus - 1 u
+ m clear - 1 u
+ m clearColor - 4 ffff
+ m clearDepth - 1 f
+ m clearStencil - 1 i
+ m colorMask - 4 bbbb
+ m compileShader - 1 o(WebGLShader)
+ m copyTexImage2D - 8 uiuiiiii
+ m copyTexSubImage2D - 8 uiiiiiii
+ m createBuffer - 0
+ m createFramebuffer - 0
+ m createProgram - 0
+ m createRenderbuffer - 0
+ m createShader - 1 u
+ m createTexture - 0
+ m cullFace - 1 u
+ m deleteBuffer - 1 ?o(WebGLBuffer)
+ m deleteFramebuffer - 1 ?o(WebGLFramebuffer)
+ m deleteProgram - 1 ?o(WebGLProgram)
+ m deleteRenderbuffer - 1 ?o(WebGLRenderbuffer)
+ m deleteShader - 1 ?o(WebGLShader)
+ m deleteTexture - 1 ?o(WebGLTexture)
+ m depthFunc - 1 u
+ m depthMask - 1 b
+ m depthRange - 2 ff
+ m detachShader - 2 o(WebGLProgram)o(WebGLShader)
+ m disable - 1 u
+ m disableVertexAttribArray - 1 u
+ m drawArrays - 3 uii
+ m drawElements - 4 uiul
+ m enable - 1 u
+ m enableVertexAttribArray - 1 u
+ m finish - 0
+ m flush - 0
+ m framebufferRenderbuffer - 4 uuu?o(WebGLRenderbuffer)
+ m framebufferTexture2D - 5 uuu?o(WebGLTexture)i
+ m frontFace - 1 u
+ m generateMipmap - 1 u
+ m getActiveAttrib - 2 o(WebGLProgram)u
+ m getActiveUniform - 2 o(WebGLProgram)u
+ m getAttachedShaders - 1 o(WebGLProgram)
+ m getAttribLocation - 2 o(WebGLProgram)S
+ m getBufferParameter - 2 uu
+ m getParameter - 1 u
+ m getError - 0
+ m getFramebufferAttachmentParameter - 3 uuu
+ m getProgramParameter - 2 o(WebGLProgram)u
+ m getProgramInfoLog - 1 o(WebGLProgram)
+ m getRenderbufferParameter - 2 uu
+ m getShaderParameter - 2 o(WebGLShader)u
+ m getShaderPrecisionFormat - 2 uu
+ m getShaderInfoLog - 1 o(WebGLShader)
+ m getShaderSource - 1 o(WebGLShader)
+ m getTexParameter - 2 uu
+ m getUniform - 2 o(WebGLProgram)o(WebGLUniformLocation)
+ m getUniformLocation - 2 o(WebGLProgram)S
+ m getVertexAttrib - 2 uu
+ m getVertexAttribOffset - 2 uu
+ m hint - 2 uu
+ m isBuffer - 1 ?o(WebGLBuffer)
+ m isEnabled - 1 u
+ m isFramebuffer - 1 ?o(WebGLFramebuffer)
+ m isProgram - 1 ?o(WebGLProgram)
+ m isRenderbuffer - 1 ?o(WebGLRenderbuffer)
+ m isShader - 1 ?o(WebGLShader)
+ m isTexture - 1 ?o(WebGLTexture)
+ m lineWidth - 1 f
+ m linkProgram - 1 o(WebGLProgram)
+ m pixelStorei - 2 ui
+ m polygonOffset - 2 ff
+ m renderbufferStorage - 4 uuii
+ m sampleCoverage - 2 fb
+ m scissor - 4 iiii
+ m shaderSource - 2 o(WebGLShader)S
+ m stencilFunc - 3 uiu
+ m stencilFuncSeparate - 4 uuiu
+ m stencilMask - 1 u
+ m stencilMaskSeparate - 2 uu
+ m stencilOp - 3 uuu
+ m stencilOpSeparate - 4 uuuu
+ m texParameterf - 3 uuf
+ m texParameteri - 3 uui
+ m uniform1f - 2 ?o(WebGLUniformLocation)f
+ m uniform2f - 3 ?o(WebGLUniformLocation)ff
+ m uniform3f - 4 ?o(WebGLUniformLocation)fff
+ m uniform4f - 5 ?o(WebGLUniformLocation)ffff
+ m uniform1i - 2 ?o(WebGLUniformLocation)i
+ m uniform2i - 3 ?o(WebGLUniformLocation)ii
+ m uniform3i - 4 ?o(WebGLUniformLocation)iii
+ m uniform4i - 5 ?o(WebGLUniformLocation)iiii
+ m useProgram - 1 ?o(WebGLProgram)
+ m validateProgram - 1 o(WebGLProgram)
+ m vertexAttrib1f - 2 uf
+ m vertexAttrib2f - 3 uff
+ m vertexAttrib3f - 4 ufff
+ m vertexAttrib4f - 5 uffff
+ m vertexAttrib1fv - 2 ua
+ m vertexAttrib2fv - 2 ua
+ m vertexAttrib3fv - 2 ua
+ m vertexAttrib4fv - 2 ua
+ m vertexAttribPointer - 6 uiubil
+ m viewport - 4 iiii
+ m copyBufferSubData - 5 uulll
+ m getBufferSubData - 3 ulz!lu
+ m blitFramebuffer - 10 iiiiiiiiuu
+ m framebufferTextureLayer - 5 uu?o(WebGLTexture)ii
+ m invalidateFramebuffer - 2 ua
+ m invalidateSubFramebuffer - 6 uaiiii
+ m readBuffer - 1 u
+ m getInternalformatParameter - 3 uuu
+ m renderbufferStorageMultisample - 5 uiuii
+ m texStorage2D - 5 uiuii
+ m texStorage3D - 6 uiuiii
+ m texImage3D - 10 uiiiiiiuua!l
+ m texSubImage3D - 11 uiiiiiiiuua!l
+ m copyTexSubImage3D - 9 uiiiiiiii
+ m compressedTexImage3D - 8 uiuiiiia!lu
+ m compressedTexSubImage3D - 10 uiiiiiiiua!lu
+ m getFragDataLocation - 2 o(WebGLProgram)S
+ m uniform1ui - 2 ?o(WebGLUniformLocation)u
+ m uniform2ui - 3 ?o(WebGLUniformLocation)uu
+ m uniform3ui - 4 ?o(WebGLUniformLocation)uuu
+ m uniform4ui - 5 ?o(WebGLUniformLocation)uuuu
+ m uniform1uiv - 2 ?o(WebGLUniformLocation)a!lu
+ m uniform2uiv - 2 ?o(WebGLUniformLocation)a!lu
+ m uniform3uiv - 2 ?o(WebGLUniformLocation)a!lu
+ m uniform4uiv - 2 ?o(WebGLUniformLocation)a!lu
+ m uniformMatrix3x2fv - 3 ?o(WebGLUniformLocation)ba!lu
+ m uniformMatrix4x2fv - 3 ?o(WebGLUniformLocation)ba!lu
+ m uniformMatrix2x3fv - 3 ?o(WebGLUniformLocation)ba!lu
+ m uniformMatrix4x3fv - 3 ?o(WebGLUniformLocation)ba!lu
+ m uniformMatrix2x4fv - 3 ?o(WebGLUniformLocation)ba!lu
+ m uniformMatrix3x4fv - 3 ?o(WebGLUniformLocation)ba!lu
+ m vertexAttribI4i - 5 uiiii
+ m vertexAttribI4iv - 2 ua
+ m vertexAttribI4ui - 5 uuuuu
+ m vertexAttribI4uiv - 2 ua
+ m vertexAttribIPointer - 5 uiuil
+ m vertexAttribDivisor - 2 uu
+ m drawArraysInstanced - 4 uiii
+ m drawElementsInstanced - 5 uiuli
+ m drawRangeElements - 6 uuuiul
+ m drawBuffers - 1 a
+ m clearBufferfv - 3 uia!l
+ m clearBufferiv - 3 uia!l
+ m clearBufferuiv - 3 uia!l
+ m clearBufferfi - 4 uifi
+ m createQuery - 0
+ m deleteQuery - 1 ?o(WebGLQuery)
+ m isQuery - 1 ?o(WebGLQuery)
+ m beginQuery - 2 uo(WebGLQuery)
+ m endQuery - 1 u
+ m getQuery - 2 uu
+ m getQueryParameter - 2 o(WebGLQuery)u
+ m createSampler - 0
+ m deleteSampler - 1 ?o(WebGLSampler)
+ m isSampler - 1 ?o(WebGLSampler)
+ m bindSampler - 2 u?o(WebGLSampler)
+ m samplerParameteri - 3 o(WebGLSampler)ui
+ m samplerParameterf - 3 o(WebGLSampler)uf
+ m getSamplerParameter - 2 o(WebGLSampler)u
+ m fenceSync - 2 uu
+ m isSync - 1 ?o(WebGLSync)
+ m deleteSync - 1 ?o(WebGLSync)
+ m clientWaitSync - 3 o(WebGLSync)ul
+ m waitSync - 3 o(WebGLSync)ul
+ m getSyncParameter - 2 o(WebGLSync)u
+ m createTransformFeedback - 0
+ m deleteTransformFeedback - 1 ?o(WebGLTransformFeedback)
+ m isTransformFeedback - 1 ?o(WebGLTransformFeedback)
+ m bindTransformFeedback - 2 u?o(WebGLTransformFeedback)
+ m beginTransformFeedback - 1 u
+ m endTransformFeedback - 0
+ m transformFeedbackVaryings - 3 o(WebGLProgram)au
+ m getTransformFeedbackVarying - 2 o(WebGLProgram)u
+ m pauseTransformFeedback - 0
+ m resumeTransformFeedback - 0
+ m bindBufferBase - 3 uu?o(WebGLBuffer)
+ m bindBufferRange - 5 uu?o(WebGLBuffer)ll
+ m getIndexedParameter - 2 uu
+ m getUniformIndices - 2 o(WebGLProgram)a
+ m getActiveUniforms - 3 o(WebGLProgram)au
+ m getUniformBlockIndex - 2 o(WebGLProgram)S
+ m getActiveUniformBlockParameter - 3 o(WebGLProgram)uu
+ m getActiveUniformBlockName - 2 o(WebGLProgram)u
+ m uniformBlockBinding - 3 o(WebGLProgram)uu
+ m createVertexArray - 0
+ m deleteVertexArray - 1 ?o(WebGLVertexArrayObject)
+ m isVertexArray - 1 ?o(WebGLVertexArrayObject)
+ m bindVertexArray - 1 ?o(WebGLVertexArrayObject)
+ m bufferData - 3 uau!lu
+ m bufferSubData - 3 ulz!lu
+ m texImage2D - 6 uiiaaa!uual
+ m texSubImage2D - 7 uiiiaaa!ual
+ m compressedTexImage2D - 7 uiuiiia!lu
+ m compressedTexSubImage2D - 8 uiiiiiua!lu
+ m uniform1fv - 2 ?o(WebGLUniformLocation)a!lu
+ m uniform2fv - 2 ?o(WebGLUniformLocation)a!lu
+ m uniform3fv - 2 ?o(WebGLUniformLocation)a!lu
+ m uniform4fv - 2 ?o(WebGLUniformLocation)a!lu
+ m uniform1iv - 2 ?o(WebGLUniformLocation)a!lu
+ m uniform2iv - 2 ?o(WebGLUniformLocation)a!lu
+ m uniform3iv - 2 ?o(WebGLUniformLocation)a!lu
+ m uniform4iv - 2 ?o(WebGLUniformLocation)a!lu
+ m uniformMatrix2fv - 3 ?o(WebGLUniformLocation)ba!lu
+ m uniformMatrix3fv - 3 ?o(WebGLUniformLocation)ba!lu
+ m uniformMatrix4fv - 3 ?o(WebGLUniformLocation)ba!lu
+ m readPixels - 7 iiiiuua!l
+WebGLActiveInfo: WK
+ a size - - i
+ a type - - u
+ a name - - S
+WebGLObject: WK
+ a label w - S
+WebGLBuffer:WebGLObject WK
+WebGLContextEvent:Event WK
+ e statusMessage ""
+ a statusMessage - - S
+ x new 1 S!D
+WebGLFramebuffer:WebGLObject WK
+WebGLProgram:WebGLObject WK
+WebGLQuery:WebGLObject WK
+WebGLRenderbuffer:WebGLObject WK
+WebGLRenderingContext: WK
+ k DEPTH_BUFFER_BIT 256
+ k STENCIL_BUFFER_BIT 1024
+ k COLOR_BUFFER_BIT 16384
+ k POINTS 0
+ k LINES 1
+ k LINE_LOOP 2
+ k LINE_STRIP 3
+ k TRIANGLES 4
+ k TRIANGLE_STRIP 5
+ k TRIANGLE_FAN 6
+ k ZERO 0
+ k ONE 1
+ k SRC_COLOR 768
+ k ONE_MINUS_SRC_COLOR 769
+ k SRC_ALPHA 770
+ k ONE_MINUS_SRC_ALPHA 771
+ k DST_ALPHA 772
+ k ONE_MINUS_DST_ALPHA 773
+ k DST_COLOR 774
+ k ONE_MINUS_DST_COLOR 775
+ k SRC_ALPHA_SATURATE 776
+ k FUNC_ADD 32774
+ k BLEND_EQUATION 32777
+ k BLEND_EQUATION_RGB 32777
+ k BLEND_EQUATION_ALPHA 34877
+ k FUNC_SUBTRACT 32778
+ k FUNC_REVERSE_SUBTRACT 32779
+ k BLEND_DST_RGB 32968
+ k BLEND_SRC_RGB 32969
+ k BLEND_DST_ALPHA 32970
+ k BLEND_SRC_ALPHA 32971
+ k CONSTANT_COLOR 32769
+ k ONE_MINUS_CONSTANT_COLOR 32770
+ k CONSTANT_ALPHA 32771
+ k ONE_MINUS_CONSTANT_ALPHA 32772
+ k BLEND_COLOR 32773
+ k ARRAY_BUFFER 34962
+ k ELEMENT_ARRAY_BUFFER 34963
+ k ARRAY_BUFFER_BINDING 34964
+ k ELEMENT_ARRAY_BUFFER_BINDING 34965
+ k STREAM_DRAW 35040
+ k STATIC_DRAW 35044
+ k DYNAMIC_DRAW 35048
+ k BUFFER_SIZE 34660
+ k BUFFER_USAGE 34661
+ k CURRENT_VERTEX_ATTRIB 34342
+ k FRONT 1028
+ k BACK 1029
+ k FRONT_AND_BACK 1032
+ k CULL_FACE 2884
+ k BLEND 3042
+ k DITHER 3024
+ k STENCIL_TEST 2960
+ k DEPTH_TEST 2929
+ k SCISSOR_TEST 3089
+ k POLYGON_OFFSET_FILL 32823
+ k SAMPLE_ALPHA_TO_COVERAGE 32926
+ k SAMPLE_COVERAGE 32928
+ k NO_ERROR 0
+ k INVALID_ENUM 1280
+ k INVALID_VALUE 1281
+ k INVALID_OPERATION 1282
+ k OUT_OF_MEMORY 1285
+ k CW 2304
+ k CCW 2305
+ k LINE_WIDTH 2849
+ k ALIASED_POINT_SIZE_RANGE 33901
+ k ALIASED_LINE_WIDTH_RANGE 33902
+ k CULL_FACE_MODE 2885
+ k FRONT_FACE 2886
+ k DEPTH_RANGE 2928
+ k DEPTH_WRITEMASK 2930
+ k DEPTH_CLEAR_VALUE 2931
+ k DEPTH_FUNC 2932
+ k STENCIL_CLEAR_VALUE 2961
+ k STENCIL_FUNC 2962
+ k STENCIL_FAIL 2964
+ k STENCIL_PASS_DEPTH_FAIL 2965
+ k STENCIL_PASS_DEPTH_PASS 2966
+ k STENCIL_REF 2967
+ k STENCIL_VALUE_MASK 2963
+ k STENCIL_WRITEMASK 2968
+ k STENCIL_BACK_FUNC 34816
+ k STENCIL_BACK_FAIL 34817
+ k STENCIL_BACK_PASS_DEPTH_FAIL 34818
+ k STENCIL_BACK_PASS_DEPTH_PASS 34819
+ k STENCIL_BACK_REF 36003
+ k STENCIL_BACK_VALUE_MASK 36004
+ k STENCIL_BACK_WRITEMASK 36005
+ k VIEWPORT 2978
+ k SCISSOR_BOX 3088
+ k COLOR_CLEAR_VALUE 3106
+ k COLOR_WRITEMASK 3107
+ k UNPACK_ALIGNMENT 3317
+ k PACK_ALIGNMENT 3333
+ k MAX_TEXTURE_SIZE 3379
+ k MAX_VIEWPORT_DIMS 3386
+ k SUBPIXEL_BITS 3408
+ k RED_BITS 3410
+ k GREEN_BITS 3411
+ k BLUE_BITS 3412
+ k ALPHA_BITS 3413
+ k DEPTH_BITS 3414
+ k STENCIL_BITS 3415
+ k POLYGON_OFFSET_UNITS 10752
+ k POLYGON_OFFSET_FACTOR 32824
+ k TEXTURE_BINDING_2D 32873
+ k SAMPLE_BUFFERS 32936
+ k SAMPLES 32937
+ k SAMPLE_COVERAGE_VALUE 32938
+ k SAMPLE_COVERAGE_INVERT 32939
+ k COMPRESSED_TEXTURE_FORMATS 34467
+ k DONT_CARE 4352
+ k FASTEST 4353
+ k NICEST 4354
+ k GENERATE_MIPMAP_HINT 33170
+ k BYTE 5120
+ k UNSIGNED_BYTE 5121
+ k SHORT 5122
+ k UNSIGNED_SHORT 5123
+ k INT 5124
+ k UNSIGNED_INT 5125
+ k FLOAT 5126
+ k DEPTH_COMPONENT 6402
+ k ALPHA 6406
+ k RGB 6407
+ k RGBA 6408
+ k LUMINANCE 6409
+ k LUMINANCE_ALPHA 6410
+ k UNSIGNED_SHORT_4_4_4_4 32819
+ k UNSIGNED_SHORT_5_5_5_1 32820
+ k UNSIGNED_SHORT_5_6_5 33635
+ k FRAGMENT_SHADER 35632
+ k VERTEX_SHADER 35633
+ k MAX_VERTEX_ATTRIBS 34921
+ k MAX_VERTEX_UNIFORM_VECTORS 36347
+ k MAX_VARYING_VECTORS 36348
+ k MAX_COMBINED_TEXTURE_IMAGE_UNITS 35661
+ k MAX_VERTEX_TEXTURE_IMAGE_UNITS 35660
+ k MAX_TEXTURE_IMAGE_UNITS 34930
+ k MAX_FRAGMENT_UNIFORM_VECTORS 36349
+ k SHADER_TYPE 35663
+ k DELETE_STATUS 35712
+ k LINK_STATUS 35714
+ k VALIDATE_STATUS 35715
+ k ATTACHED_SHADERS 35717
+ k ACTIVE_UNIFORMS 35718
+ k ACTIVE_ATTRIBUTES 35721
+ k SHADING_LANGUAGE_VERSION 35724
+ k CURRENT_PROGRAM 35725
+ k NEVER 512
+ k LESS 513
+ k EQUAL 514
+ k LEQUAL 515
+ k GREATER 516
+ k NOTEQUAL 517
+ k GEQUAL 518
+ k ALWAYS 519
+ k KEEP 7680
+ k REPLACE 7681
+ k INCR 7682
+ k DECR 7683
+ k INVERT 5386
+ k INCR_WRAP 34055
+ k DECR_WRAP 34056
+ k VENDOR 7936
+ k RENDERER 7937
+ k VERSION 7938
+ k NEAREST 9728
+ k LINEAR 9729
+ k NEAREST_MIPMAP_NEAREST 9984
+ k LINEAR_MIPMAP_NEAREST 9985
+ k NEAREST_MIPMAP_LINEAR 9986
+ k LINEAR_MIPMAP_LINEAR 9987
+ k TEXTURE_MAG_FILTER 10240
+ k TEXTURE_MIN_FILTER 10241
+ k TEXTURE_WRAP_S 10242
+ k TEXTURE_WRAP_T 10243
+ k TEXTURE_2D 3553
+ k TEXTURE 5890
+ k TEXTURE_CUBE_MAP 34067
+ k TEXTURE_BINDING_CUBE_MAP 34068
+ k TEXTURE_CUBE_MAP_POSITIVE_X 34069
+ k TEXTURE_CUBE_MAP_NEGATIVE_X 34070
+ k TEXTURE_CUBE_MAP_POSITIVE_Y 34071
+ k TEXTURE_CUBE_MAP_NEGATIVE_Y 34072
+ k TEXTURE_CUBE_MAP_POSITIVE_Z 34073
+ k TEXTURE_CUBE_MAP_NEGATIVE_Z 34074
+ k MAX_CUBE_MAP_TEXTURE_SIZE 34076
+ k TEXTURE0 33984
+ k TEXTURE1 33985
+ k TEXTURE2 33986
+ k TEXTURE3 33987
+ k TEXTURE4 33988
+ k TEXTURE5 33989
+ k TEXTURE6 33990
+ k TEXTURE7 33991
+ k TEXTURE8 33992
+ k TEXTURE9 33993
+ k TEXTURE10 33994
+ k TEXTURE11 33995
+ k TEXTURE12 33996
+ k TEXTURE13 33997
+ k TEXTURE14 33998
+ k TEXTURE15 33999
+ k TEXTURE16 34000
+ k TEXTURE17 34001
+ k TEXTURE18 34002
+ k TEXTURE19 34003
+ k TEXTURE20 34004
+ k TEXTURE21 34005
+ k TEXTURE22 34006
+ k TEXTURE23 34007
+ k TEXTURE24 34008
+ k TEXTURE25 34009
+ k TEXTURE26 34010
+ k TEXTURE27 34011
+ k TEXTURE28 34012
+ k TEXTURE29 34013
+ k TEXTURE30 34014
+ k TEXTURE31 34015
+ k ACTIVE_TEXTURE 34016
+ k REPEAT 10497
+ k CLAMP_TO_EDGE 33071
+ k MIRRORED_REPEAT 33648
+ k FLOAT_VEC2 35664
+ k FLOAT_VEC3 35665
+ k FLOAT_VEC4 35666
+ k INT_VEC2 35667
+ k INT_VEC3 35668
+ k INT_VEC4 35669
+ k BOOL 35670
+ k BOOL_VEC2 35671
+ k BOOL_VEC3 35672
+ k BOOL_VEC4 35673
+ k FLOAT_MAT2 35674
+ k FLOAT_MAT3 35675
+ k FLOAT_MAT4 35676
+ k SAMPLER_2D 35678
+ k SAMPLER_CUBE 35680
+ k VERTEX_ATTRIB_ARRAY_ENABLED 34338
+ k VERTEX_ATTRIB_ARRAY_SIZE 34339
+ k VERTEX_ATTRIB_ARRAY_STRIDE 34340
+ k VERTEX_ATTRIB_ARRAY_TYPE 34341
+ k VERTEX_ATTRIB_ARRAY_NORMALIZED 34922
+ k VERTEX_ATTRIB_ARRAY_POINTER 34373
+ k VERTEX_ATTRIB_ARRAY_BUFFER_BINDING 34975
+ k IMPLEMENTATION_COLOR_READ_TYPE 35738
+ k IMPLEMENTATION_COLOR_READ_FORMAT 35739
+ k COMPILE_STATUS 35713
+ k LOW_FLOAT 36336
+ k MEDIUM_FLOAT 36337
+ k HIGH_FLOAT 36338
+ k LOW_INT 36339
+ k MEDIUM_INT 36340
+ k HIGH_INT 36341
+ k FRAMEBUFFER 36160
+ k RENDERBUFFER 36161
+ k RGBA4 32854
+ k RGB5_A1 32855
+ k RGBA8 32856
+ k RGB565 36194
+ k DEPTH_COMPONENT16 33189
+ k STENCIL_INDEX8 36168
+ k DEPTH_STENCIL 34041
+ k RENDERBUFFER_WIDTH 36162
+ k RENDERBUFFER_HEIGHT 36163
+ k RENDERBUFFER_INTERNAL_FORMAT 36164
+ k RENDERBUFFER_RED_SIZE 36176
+ k RENDERBUFFER_GREEN_SIZE 36177
+ k RENDERBUFFER_BLUE_SIZE 36178
+ k RENDERBUFFER_ALPHA_SIZE 36179
+ k RENDERBUFFER_DEPTH_SIZE 36180
+ k RENDERBUFFER_STENCIL_SIZE 36181
+ k FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE 36048
+ k FRAMEBUFFER_ATTACHMENT_OBJECT_NAME 36049
+ k FRAMEBUFFER_ATTACHMENT_TEXTURE_LEVEL 36050
+ k FRAMEBUFFER_ATTACHMENT_TEXTURE_CUBE_MAP_FACE 36051
+ k COLOR_ATTACHMENT0 36064
+ k DEPTH_ATTACHMENT 36096
+ k STENCIL_ATTACHMENT 36128
+ k DEPTH_STENCIL_ATTACHMENT 33306
+ k NONE 0
+ k FRAMEBUFFER_COMPLETE 36053
+ k FRAMEBUFFER_INCOMPLETE_ATTACHMENT 36054
+ k FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT 36055
+ k FRAMEBUFFER_INCOMPLETE_DIMENSIONS 36057
+ k FRAMEBUFFER_UNSUPPORTED 36061
+ k FRAMEBUFFER_BINDING 36006
+ k RENDERBUFFER_BINDING 36007
+ k MAX_RENDERBUFFER_SIZE 34024
+ k INVALID_FRAMEBUFFER_OPERATION 1286
+ k UNPACK_FLIP_Y_WEBGL 37440
+ k UNPACK_PREMULTIPLY_ALPHA_WEBGL 37441
+ k CONTEXT_LOST_WEBGL 37442
+ k UNPACK_COLORSPACE_CONVERSION_WEBGL 37443
+ k BROWSER_DEFAULT_WEBGL 37444
+ a canvas - - a
+ a drawingBufferWidth - - i
+ a drawingBufferHeight - - i
+ a drawingBufferFormat - - u
+ a drawingBufferColorSpace w - S
+ a unpackColorSpace w - S
+ m getContextAttributes - 0
+ m isContextLost - 0
+ m getSupportedExtensions - 0
+ m getExtension - 1 S
+ m drawingBufferStorage - 3 uuu
+ m activeTexture - 1 u
+ m attachShader - 2 o(WebGLProgram)o(WebGLShader)
+ m bindAttribLocation - 3 o(WebGLProgram)uS
+ m bindBuffer - 2 u?o(WebGLBuffer)
+ m bindFramebuffer - 2 u?o(WebGLFramebuffer)
+ m bindRenderbuffer - 2 u?o(WebGLRenderbuffer)
+ m bindTexture - 2 u?o(WebGLTexture)
+ m blendColor - 4 ffff
+ m blendEquation - 1 u
+ m blendEquationSeparate - 2 uu
+ m blendFunc - 2 uu
+ m blendFuncSeparate - 4 uuuu
+ m checkFramebufferStatus - 1 u
+ m clear - 1 u
+ m clearColor - 4 ffff
+ m clearDepth - 1 f
+ m clearStencil - 1 i
+ m colorMask - 4 bbbb
+ m compileShader - 1 o(WebGLShader)
+ m copyTexImage2D - 8 uiuiiiii
+ m copyTexSubImage2D - 8 uiiiiiii
+ m createBuffer - 0
+ m createFramebuffer - 0
+ m createProgram - 0
+ m createRenderbuffer - 0
+ m createShader - 1 u
+ m createTexture - 0
+ m cullFace - 1 u
+ m deleteBuffer - 1 ?o(WebGLBuffer)
+ m deleteFramebuffer - 1 ?o(WebGLFramebuffer)
+ m deleteProgram - 1 ?o(WebGLProgram)
+ m deleteRenderbuffer - 1 ?o(WebGLRenderbuffer)
+ m deleteShader - 1 ?o(WebGLShader)
+ m deleteTexture - 1 ?o(WebGLTexture)
+ m depthFunc - 1 u
+ m depthMask - 1 b
+ m depthRange - 2 ff
+ m detachShader - 2 o(WebGLProgram)o(WebGLShader)
+ m disable - 1 u
+ m disableVertexAttribArray - 1 u
+ m drawArrays - 3 uii
+ m drawElements - 4 uiul
+ m enable - 1 u
+ m enableVertexAttribArray - 1 u
+ m finish - 0
+ m flush - 0
+ m framebufferRenderbuffer - 4 uuu?o(WebGLRenderbuffer)
+ m framebufferTexture2D - 5 uuu?o(WebGLTexture)i
+ m frontFace - 1 u
+ m generateMipmap - 1 u
+ m getActiveAttrib - 2 o(WebGLProgram)u
+ m getActiveUniform - 2 o(WebGLProgram)u
+ m getAttachedShaders - 1 o(WebGLProgram)
+ m getAttribLocation - 2 o(WebGLProgram)S
+ m getBufferParameter - 2 uu
+ m getParameter - 1 u
+ m getError - 0
+ m getFramebufferAttachmentParameter - 3 uuu
+ m getProgramParameter - 2 o(WebGLProgram)u
+ m getProgramInfoLog - 1 o(WebGLProgram)
+ m getRenderbufferParameter - 2 uu
+ m getShaderParameter - 2 o(WebGLShader)u
+ m getShaderPrecisionFormat - 2 uu
+ m getShaderInfoLog - 1 o(WebGLShader)
+ m getShaderSource - 1 o(WebGLShader)
+ m getTexParameter - 2 uu
+ m getUniform - 2 o(WebGLProgram)o(WebGLUniformLocation)
+ m getUniformLocation - 2 o(WebGLProgram)S
+ m getVertexAttrib - 2 uu
+ m getVertexAttribOffset - 2 uu
+ m hint - 2 uu
+ m isBuffer - 1 ?o(WebGLBuffer)
+ m isEnabled - 1 u
+ m isFramebuffer - 1 ?o(WebGLFramebuffer)
+ m isProgram - 1 ?o(WebGLProgram)
+ m isRenderbuffer - 1 ?o(WebGLRenderbuffer)
+ m isShader - 1 ?o(WebGLShader)
+ m isTexture - 1 ?o(WebGLTexture)
+ m lineWidth - 1 f
+ m linkProgram - 1 o(WebGLProgram)
+ m pixelStorei - 2 ui
+ m polygonOffset - 2 ff
+ m renderbufferStorage - 4 uuii
+ m sampleCoverage - 2 fb
+ m scissor - 4 iiii
+ m shaderSource - 2 o(WebGLShader)S
+ m stencilFunc - 3 uiu
+ m stencilFuncSeparate - 4 uuiu
+ m stencilMask - 1 u
+ m stencilMaskSeparate - 2 uu
+ m stencilOp - 3 uuu
+ m stencilOpSeparate - 4 uuuu
+ m texParameterf - 3 uuf
+ m texParameteri - 3 uui
+ m uniform1f - 2 ?o(WebGLUniformLocation)f
+ m uniform2f - 3 ?o(WebGLUniformLocation)ff
+ m uniform3f - 4 ?o(WebGLUniformLocation)fff
+ m uniform4f - 5 ?o(WebGLUniformLocation)ffff
+ m uniform1i - 2 ?o(WebGLUniformLocation)i
+ m uniform2i - 3 ?o(WebGLUniformLocation)ii
+ m uniform3i - 4 ?o(WebGLUniformLocation)iii
+ m uniform4i - 5 ?o(WebGLUniformLocation)iiii
+ m useProgram - 1 ?o(WebGLProgram)
+ m validateProgram - 1 o(WebGLProgram)
+ m vertexAttrib1f - 2 uf
+ m vertexAttrib2f - 3 uff
+ m vertexAttrib3f - 4 ufff
+ m vertexAttrib4f - 5 uffff
+ m vertexAttrib1fv - 2 ua
+ m vertexAttrib2fv - 2 ua
+ m vertexAttrib3fv - 2 ua
+ m vertexAttrib4fv - 2 ua
+ m vertexAttribPointer - 6 uiubil
+ m viewport - 4 iiii
+ m bufferData - 3 uau
+ m bufferSubData - 3 ulz
+ m compressedTexImage2D - 7 uiuiiiz
+ m compressedTexSubImage2D - 8 uiiiiiuz
+ m readPixels - 7 iiiiuu?z
+ m texImage2D - 6 uiiaaa!uu?z
+ m texSubImage2D - 7 uiiiaaa!u?z
+ m uniform1fv - 2 ?o(WebGLUniformLocation)a
+ m uniform2fv - 2 ?o(WebGLUniformLocation)a
+ m uniform3fv - 2 ?o(WebGLUniformLocation)a
+ m uniform4fv - 2 ?o(WebGLUniformLocation)a
+ m uniform1iv - 2 ?o(WebGLUniformLocation)a
+ m uniform2iv - 2 ?o(WebGLUniformLocation)a
+ m uniform3iv - 2 ?o(WebGLUniformLocation)a
+ m uniform4iv - 2 ?o(WebGLUniformLocation)a
+ m uniformMatrix2fv - 3 ?o(WebGLUniformLocation)ba
+ m uniformMatrix3fv - 3 ?o(WebGLUniformLocation)ba
+ m uniformMatrix4fv - 3 ?o(WebGLUniformLocation)ba
+WebGLSampler:WebGLObject WK
+WebGLShader:WebGLObject WK
+WebGLShaderPrecisionFormat: WK
+ a rangeMin - - i
+ a rangeMax - - i
+ a precision - - i
+WebGLSync:WebGLObject WK
+WebGLTexture:WebGLObject WK
+WebGLTransformFeedback:WebGLObject WK
+WebGLUniformLocation: WK
+WebGLVertexArrayObject:WebGLObject WK
+WebSocket:EventTarget WK
+ a url - - S
+ k CONNECTING 0
+ k OPEN 1
+ k CLOSING 2
+ k CLOSED 3
+ a readyState - - h
+ a bufferedAmount - - l
+ h onopen
+ h onerror
+ h onclose
+ a extensions - - S
+ a protocol - - S
+ h onmessage
+ a binaryType w - S
+ x new 1 S!a
+ m close - 0 !hS
+ m send - 1 a
+WheelEvent:MouseEvent W
+ e deltaX 0
+ e deltaY 0
+ e deltaZ 0
+ e deltaMode 0
+ e momentum false
+ k DOM_DELTA_PIXEL 0
+ k DOM_DELTA_LINE 1
+ k DOM_DELTA_PAGE 2
+ a deltaX - - d
+ a deltaY - - d
+ a deltaZ - - d
+ a deltaMode - - u
+ a momentum - - b
+ x new 1 S!D
+Window:EventTarget Whg
+ a window u - a
+ a self r - a
+ a document u - o(Document)
+ a name w - S
+ a location wu - a
+ a history - - o(History)
+ a navigation r - o(Navigation)
+ a customElements - - o(CustomElementRegistry)
+ a locationbar r - o(BarProp)
+ a menubar r - o(BarProp)
+ a personalbar r - o(BarProp)
+ a scrollbars r - o(BarProp)
+ a statusbar r - o(BarProp)
+ a toolbar r - o(BarProp)
+ a status w - S
+ a closed - - b
+ a frames r - a
+ a length r - u
+ a top u - a
+ a opener w - a
+ a parent r - a
+ a frameElement - - ?o(Element)
+ a navigator - - o(Navigator)
+ a clientInformation r - o(Navigator)
+ a originAgentCluster - - b
+ a orientation - - j
+ h onorientationchange
+ a cookieStore - - o(CookieStore)
+ a screen r - o(Screen)
+ a visualViewport r - ?o(VisualViewport)
+ a innerWidth r - i
+ a innerHeight r - i
+ a scrollX r - d
+ a pageXOffset r - d
+ a scrollY r - d
+ a pageYOffset r - d
+ a screenX r - i
+ a screenLeft r - i
+ a screenY r - i
+ a screenTop r - i
+ a outerWidth r - i
+ a outerHeight r - i
+ a devicePixelRatio r - d
+ a event r - o(Event)
+ a external r - o(External)
+ h ondeviceorientation
+ h ondeviceorientationabsolute
+ h ondevicemotion
+ h onabort
+ h onauxclick
+ h onbeforeinput
+ h onbeforematch
+ h onbeforetoggle
+ h onblur
+ h oncancel
+ h oncanplay
+ h oncanplaythrough
+ h onchange
+ h onclick
+ h onclose
+ h oncommand
+ h oncontextlost
+ h oncontextmenu
+ h oncontextrestored
+ h oncopy
+ h oncuechange
+ h oncut
+ h ondblclick
+ h ondrag
+ h ondragend
+ h ondragenter
+ h ondragleave
+ h ondragover
+ h ondragstart
+ h ondrop
+ h ondurationchange
+ h onemptied
+ h onended
+ h onerror
+ h onfocus
+ h onformdata
+ h oninput
+ h oninvalid
+ h onkeydown
+ h onkeypress
+ h onkeyup
+ h onload
+ h onloadeddata
+ h onloadedmetadata
+ h onloadstart
+ h onmousedown
+ h onmouseenter
+ h onmouseleave
+ h onmousemove
+ h onmouseout
+ h onmouseover
+ h onmouseup
+ h onpaste
+ h onpause
+ h onplay
+ h onplaying
+ h onprogress
+ h onratechange
+ h onreset
+ h onresize
+ h onscroll
+ h onscrollend
+ h onsecuritypolicyviolation
+ h onseeked
+ h onseeking
+ h onselect
+ h onslotchange
+ h onstalled
+ h onsubmit
+ h onsuspend
+ h ontimeupdate
+ h ontoggle
+ h onvolumechange
+ h onwaiting
+ h onwebkitanimationend
+ h onwebkitanimationiteration
+ h onwebkitanimationstart
+ h onwebkittransitionend
+ h onwheel
+ h onanimationstart
+ h onanimationiteration
+ h onanimationend
+ h onanimationcancel
+ h onsnapchanged
+ h onsnapchanging
+ h ontransitionrun
+ h ontransitionstart
+ h ontransitionend
+ h ontransitioncancel
+ h onpointerover
+ h onpointerenter
+ h onpointerdown
+ h onpointermove
+ h onpointerrawupdate
+ h onpointerup
+ h onpointercancel
+ h onpointerout
+ h onpointerleave
+ h ongotpointercapture
+ h onlostpointercapture
+ h onselectstart
+ h onselectionchange
+ h ontouchstart
+ h ontouchend
+ h ontouchmove
+ h ontouchcancel
+ h onafterprint
+ h onbeforeprint
+ h onbeforeunload
+ h onhashchange
+ h onlanguagechange
+ h onmessage
+ h onmessageerror
+ h onoffline
+ h ononline
+ h onpagehide
+ h onpagereveal
+ h onpageshow
+ h onpageswap
+ h onpopstate
+ h onrejectionhandled
+ h onstorage
+ h onunhandledrejection
+ h onunload
+ h ongamepadconnected
+ h ongamepaddisconnected
+ a origin r - S
+ a isSecureContext - - b
+ a crossOriginIsolated - - b
+ a performance r - o(Performance)
+ a scheduler r - o(Scheduler)
+ a caches - - o(CacheStorage)
+ a trustedTypes - - o(TrustedTypePolicyFactory)
+ a crypto - - o(Crypto)
+ a sessionStorage - - o(Storage)
+ a localStorage - - o(Storage)
+ m close - 0
+ m stop - 0
+ m focus - 0
+ m blur - 0
+ m open - 0 !SSN
+ x name-get 1 S
+ m alert - 0 !S
+ m confirm - 0 !S
+ m prompt - 0 !SS
+ m print - 0
+ m postMessage - 1 a!aa
+ m matchMedia - 1 S
+ m moveTo - 2 ii
+ m moveBy - 2 ii
+ m resizeTo - 2 ii
+ m resizeBy - 2 ii
+ m scroll p 0 !af
+ m scrollTo p 0 !af
+ m scrollBy p 0 !af
+ m getComputedStyle - 1 o(Element)!?S
+ m fetchLater - 1 w(Request)!D
+ m captureEvents - 0
+ m releaseEvents - 0
+ m requestIdleCallback - 1 c!D
+ m cancelIdleCallback - 1 u
+ m getSelection - 0
+ m reportError - 1 a
+ m btoa - 1 S
+ m atob - 1 S
+ m setTimeout - 1 a!i*a
+ m clearTimeout - 0 !i
+ m setInterval - 1 a!i*a
+ m clearInterval - 0 !i
+ m queueMicrotask - 1 c
+ m createImageBitmap p 1 a!aiiiD
+ m structuredClone - 1 a!D
+ m fetch p 1 w(Request)!D
+ m requestAnimationFrame - 1 c
+ m cancelAnimationFrame - 1 u
+WindowClient:Client K
+ a visibilityState - - S
+ a focused - - b
+ a ancestorOrigins - - a
+ m focus p 0
+ m navigate p 1 S
+Worker:EventTarget WK
+ h onerror
+ h onmessage
+ h onmessageerror
+ x new 1 S!D
+ m terminate - 0
+ m postMessage - 1 a!a
+WorkerLocation: K
+ a href - - S
+ t href
+ a origin - - S
+ a protocol - - S
+ a host - - S
+ a hostname - - S
+ a port - - S
+ a pathname - - S
+ a search - - S
+ a hash - - S
+WorkerNavigator: K
+ a mediaCapabilities - - o(MediaCapabilities)
+ a permissions - - o(Permissions)
+ a serviceWorker - - o(ServiceWorkerContainer)
+ a deviceMemory - - d
+ a globalPrivacyControl - - b
+ a appCodeName - - S
+ a appName - - S
+ a appVersion - - S
+ a platform - - S
+ a product - - S
+ a productSub - - S
+ a userAgent - - S
+ a vendor - - S
+ a vendorSub - - S
+ a oscpu - - S
+ a language - - S
+ a languages - - a
+ a onLine - - b
+ a hardwareConcurrency - - l
+ a connection - - o(NetworkInformation)
+ a storage - - o(StorageManager)
+ a userAgentData - - o(NavigatorUAData)
+ a locks - - o(LockManager)
+ m setAppBadge p 0 !l
+ m clearAppBadge p 0
+ m taintEnabled - 0
+WorkletPerformance: 
+ m now - 0
+WritableStream: WK
+ a locked - - b
+ x new 0 !aD
+ m abort p 0 !a
+ m close p 0
+ m getWriter - 0
+WritableStreamDefaultController: WK
+ a signal - - o(AbortSignal)
+ m error - 0 !a
+WritableStreamDefaultWriter: WK
+ a closed - - a
+ a desiredSize - - ?f
+ a ready - - a
+ x new 1 o(WritableStream)
+ m abort p 0 !a
+ m close p 0
+ m releaseLock - 0
+ m write p 0 !a
+XMLDocument:Document W
+XMLHttpRequestEventTarget:EventTarget WK
+ h onloadstart
+ h onprogress
+ h onabort
+ h onerror
+ h onload
+ h ontimeout
+ h onloadend
+XMLHttpRequest:XMLHttpRequestEventTarget WK
+ h onreadystatechange
+ k UNSENT 0
+ k OPENED 1
+ k HEADERS_RECEIVED 2
+ k LOADING 3
+ k DONE 4
+ a readyState - - h
+ a timeout w - u
+ a withCredentials w - b
+ a upload - - o(XMLHttpRequestUpload)
+ a responseURL - - S
+ a status - - h
+ a statusText - - S
+ a responseType w - S
+ a response - - a
+ a responseText - - S
+ a responseXML - - ?o(Document)
+ x new 0
+ m open - 2 SS!b?S?S
+ m setRequestHeader - 2 SS
+ m send - 0 !a
+ m abort - 0
+ m getResponseHeader - 1 S
+ m getAllResponseHeaders - 0
+ m overrideMimeType - 1 S
+XMLHttpRequestUpload:XMLHttpRequestEventTarget WK
+XMLSerializer: W
+ x new 0
+ m serializeToString - 1 o(Node)
+XPathEvaluator: W
+ x new 0
+ m createExpression - 1 S!?C
+ m createNSResolver - 1 o(Node)
+ m evaluate - 2 So(Node)!?Ch?o(XPathResult)
+XPathExpression: W
+ m evaluate - 1 o(Node)!h?o(XPathResult)
+XPathResult: W
+ k ANY_TYPE 0
+ k NUMBER_TYPE 1
+ k STRING_TYPE 2
+ k BOOLEAN_TYPE 3
+ k UNORDERED_NODE_ITERATOR_TYPE 4
+ k ORDERED_NODE_ITERATOR_TYPE 5
+ k UNORDERED_NODE_SNAPSHOT_TYPE 6
+ k ORDERED_NODE_SNAPSHOT_TYPE 7
+ k ANY_UNORDERED_NODE_TYPE 8
+ k FIRST_ORDERED_NODE_TYPE 9
+ a resultType - - h
+ a numberValue - - f
+ a stringValue - - S
+ a booleanValue - - b
+ a singleNodeValue - - ?o(Node)
+ a invalidIteratorState - - b
+ a snapshotLength - - u
+ m iterateNext - 0
+ m snapshotItem - 1 u
+XRAnchor: W
+ a anchorSpace - - a
+ m requestPersistentHandle p 0
+ m delete - 0
+XRAnchorSet: W
+ i s
+XSLTProcessor: W
+ x new 0
+ m importStylesheet - 1 o(Node)
+ m transformToFragment c 2 o(Node)o(Document)
+ m transformToDocument c 1 o(Node)
+ m setParameter - 3 NSa
+ m getParameter - 2 NS
+ m removeParameter - 2 NS
+ m clearParameters - 0
+ m reset - 0
+console: WKN
+ m assert - 0 !b*a
+ m clear - 0
+ m debug - 0 *a
+ m error - 0 *a
+ m info - 0 *a
+ m log - 0 *a
+ m table - 0 !aa
+ m trace - 0 *a
+ m warn - 0 *a
+ m dir - 0 !aa
+ m dirxml - 0 *a
+ m count - 0 !S
+ m countReset - 0 !S
+ m group - 0 *a
+ m groupCollapsed - 0 *a
+ m groupEnd - 0
+ m time - 0 !S
+ m timeLog - 0 !S*a
+ m timeEnd - 0 !S

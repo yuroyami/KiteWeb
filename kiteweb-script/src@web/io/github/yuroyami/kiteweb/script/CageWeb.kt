@@ -99,4 +99,4 @@ internal actual class CageBlock actual constructor(private val size: Int, pages:
 }
 
 /** native/exports.txt. The test of the border compares the two. */
-private const val EXPORT_NAMES = "_initialize kw_io kw_transfer kw_alloc kw_free kw_start kw_table kw_realm kw_realm_end kw_eval kw_module_run kw_module_namespace kw_module_meta kw_call kw_get kw_set kw_text kw_handle kw_drop kw_keep kw_tools kw_proto kw_jobs kw_gc kw_used kw_tree_join kw_tree_split kw_pin kw_has_wrapper"
+private const val EXPORT_NAMES = "_initialize kw_io kw_transfer kw_alloc kw_free kw_start kw_table kw_realm kw_realm_end kw_eval kw_module_run kw_module_namespace kw_module_meta kw_call kw_get kw_set kw_text kw_handle kw_drop kw_keep kw_tools kw_proto kw_jobs kw_gc kw_used kw_tree_join kw_tree_split kw_pin kw_has_wrapper kw_chain kw_global"

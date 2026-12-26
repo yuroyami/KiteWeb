@@ -268,6 +268,18 @@ public class KiteRange internal constructor(private val set: RangeSet, at: TreeP
         if (collapsed) end = TreePoint(parent, offset)
     }
 
+    /** Puts what the range holds into [parent], and [parent] in its place. */
+    public fun surroundContents(parent: KiteNode) {
+        fun outer(n: KiteNode) = if (n is KiteText) n.parent else n
+        if (outer(start.node) !== outer(end.node)) throw KiteDomException("InvalidStateError", "The Range has partially selected a non-Text node.")
+        if (parent is KiteDocument || parent is KiteDoctype || parent is KiteFragment) throw KiteDomException("InvalidNodeTypeError", "The node provided cannot surround anything.")
+        val fragment = extractContents()
+        parent.replaceAll(null)
+        insertNode(parent)
+        parent.appendChild(fragment)
+        selectNode(parent)
+    }
+
     internal companion object {
         fun lengthOf(node: KiteNode): Int = when (node) {
             is KiteDoctype -> 0

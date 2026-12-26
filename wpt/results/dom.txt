@@ -1,0 +1,1427 @@
+# dom of the Web Platform Tests: 55756 of 59626 tests in 763 files pass. 399 files are clean, 38 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+dom/abort/AbortSignal.any.html 2/2
+dom/abort/abort-signal-any.any.html 14/14
+dom/abort/abort-signal-timeout.html 1/1
+dom/abort/event.any.html 16/16
+dom/abort/reason-constructor.html 1/1
+dom/abort/timeout.any.html 3/3
+dom/attributes-are-nodes.html 4/4
+dom/collections/HTMLCollection-as-prototype.html 1/2
+  - HTMLCollection as a prototype and setting own properties: assert_equals: expected (string) "foo" but got (object) Element node <p id="named"></p>
+dom/collections/HTMLCollection-delete.html 4/4
+dom/collections/HTMLCollection-detached-root-gc.html 5/5
+dom/collections/HTMLCollection-empty-name.html 7/7
+dom/collections/HTMLCollection-iterator.html 6/6
+dom/collections/HTMLCollection-live-item-removal.html 2/2
+dom/collections/HTMLCollection-live-mutations.window.html 5/5
+dom/collections/HTMLCollection-own-props.html 8/8
+dom/collections/HTMLCollection-supported-property-indices.html 5/7
+  - Handling of property names that look like integers around 2^31: assert_equals: expected (undefined) undefined but got (object) Element node <foo id="2147483648"></foo>
+  - Handling of property names that look like integers around 2^32: assert_equals: expected (undefined) undefined but got (object) Element node <foo id="4294967293"></foo>
+dom/collections/HTMLCollection-supported-property-names.html 5/6
+  - Object.getOwnPropertyNames on HTMLCollection with expando object: assert_array_equals: expected property 0 to be "0" but got "someProperty" (expected array ["0", "someProperty"] got ["someProperty", "0"])
+dom/collections/domstringmap-supported-property-names.html 5/5
+dom/collections/namednodemap-supported-property-names.html 3/3
+dom/eventPathRemoved.html 1/1
+dom/events/AddEventListenerOptions-once.any.html 4/4
+dom/events/AddEventListenerOptions-passive.any.html 5/5
+dom/events/AddEventListenerOptions-signal.any.html 11/11
+dom/events/Body-FrameSet-Event-Handlers.html 24/48
+  - Reflect HTMLBodyElement.onblur: assert_equals: Convert to function expected "function" but got "object"
+  - Forward HTMLBodyElement.onblur to Window: assert_equals: Convert to function expected "function" but got "object"
+  - Reflect HTMLFrameSetElement.onblur: assert_equals: Convert to function expected "function" but got "object"
+  - and 21 more
+dom/events/CustomEvent.html 3/3
+dom/events/Event-cancelBubble.html 8/8
+dom/events/Event-constants.html 4/4
+dom/events/Event-constructors.any.html 14/14
+dom/events/Event-defaultPrevented-after-dispatch.html 2/2
+dom/events/Event-defaultPrevented.html 8/8
+dom/events/Event-dispatch-bubble-canceled.html 1/1
+dom/events/Event-dispatch-bubbles-false.html 4/5
+  - In window.document.cloneNode(true): cannot read property 'addEventListener' of null
+dom/events/Event-dispatch-bubbles-true.html 4/5
+  - In window.document.cloneNode(true): cannot read property 'addEventListener' of null
+dom/events/Event-dispatch-click.html 29/33 [timeout]
+  - disabling checkbox in onclick listener shouldn't suppress oninput: Test timed out
+  - disabling checkbox in onclick listener shouldn't suppress onchange: Test timed out
+  - disabling radio in onclick listener shouldn't suppress oninput: Test timed out
+  - and 1 more
+dom/events/Event-dispatch-detached-click.html 2/2
+dom/events/Event-dispatch-detached-input-and-change.html 12/12
+dom/events/Event-dispatch-handlers-changed.html 1/1
+dom/events/Event-dispatch-listener-order.window.html 1/1
+dom/events/Event-dispatch-multiple-cancelBubble.html 1/1
+dom/events/Event-dispatch-multiple-stopPropagation.html 1/1
+dom/events/Event-dispatch-omitted-capture.html 1/1
+dom/events/Event-dispatch-on-disabled-elements.html 4/9
+  - CSS Transitions transitionrun, transitionstart, transitionend events fire on disabled form elements: promise_test: Unhandled rejection with value: object "ReferenceError: getComputedStyle is not defined"
+  - CSS Transitions transitioncancel event fires on disabled form elements: promise_test: Unhandled rejection with value: object "ReferenceError: getComputedStyle is not defined"
+  - CSS Animation animationstart, animationiteration, animationend fire on disabled form elements: promise_test: Unhandled rejection with value: object "TypeError: cannot set property 'animation' of undefined"
+  - and 2 more
+dom/events/Event-dispatch-order-at-target.html 5/5
+dom/events/Event-dispatch-order.html 1/1
+dom/events/Event-dispatch-other-document.html 1/1
+dom/events/Event-dispatch-propagation-stopped-non-node.html 9/12
+  - stopPropagation() before dispatchEvent() on OffscreenCanvas should keep its listeners from running: OffscreenCanvas is not defined
+  - stopImmediatePropagation() before dispatchEvent() on OffscreenCanvas should keep its listeners from running: OffscreenCanvas is not defined
+  - cancelBubble = true before dispatchEvent() on OffscreenCanvas should keep its listeners from running: OffscreenCanvas is not defined
+dom/events/Event-dispatch-propagation-stopped.html 1/1
+dom/events/Event-dispatch-redispatch.html 1/3 [error: Unhandled rejection: not a function]
+  - Redispatching mouseup event whose default action dispatches a click event: 
+  - Redispatching event which is being dispatched: Test timed out
+dom/events/Event-dispatch-reenter.html 1/1
+dom/events/Event-dispatch-single-activation-behavior.html 113/132
+  - When clicking child <FORM><INPUT type=submit></INPUT></FORM> of parent <FORM><INPUT type=image></INPUT></FORM>, only child should be activated.: assert_array_equals: lengths differ, expected array [Element node <form onsubmit="activated(this); return false" class="act...] length 1, got [Element node <form onsubmit="activated(this); return fals
+  - When clicking child <FORM><INPUT type=submit></INPUT></FORM> of parent <FORM><BUTTON type=submit></BUTTON></FORM>, only child should be activated.: assert_array_equals: lengths differ, expected array [Element node <form onsubmit="activated(this); return false" class="act...] length 1, got [Element node <form onsubmit="activated(this); return fals
+  - When clicking child <FORM><INPUT type=image></INPUT></FORM> of parent <FORM><INPUT type=submit></INPUT></FORM>, only child should be activated.: assert_array_equals: lengths differ, expected array [Element node <form onsubmit="activated(this); return false" class="act...] length 1, got [Element node <form onsubmit="activated(this); return fals
+  - and 16 more
+dom/events/Event-dispatch-target-moved.html 1/1
+dom/events/Event-dispatch-target-removed.html 1/1
+dom/events/Event-dispatch-throwing-multiple-globals.html 0/2
+  - exception thrown in event listener function should result in error event on listener's global: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
+  - exception thrown in event listener interface object should result in error event on listener's global: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
+dom/events/Event-dispatch-throwing.html 2/2
+dom/events/Event-init-while-dispatching.html 5/5
+dom/events/Event-initEvent.html 12/12
+dom/events/Event-isTrusted.any.html 0/1
+  - Event-isTrusted: assert_not_equals: got disallowed value undefined
+dom/events/Event-propagation.html 7/7
+dom/events/Event-returnValue.html 7/7
+dom/events/Event-stopImmediatePropagation.html 1/1
+dom/events/Event-stopPropagation-cancel-bubbling.html 6/6
+dom/events/Event-subclasses-constructors.html 48/49
+  - UIEvent constructor (view argument with wrong type): assert_throws_js: function "function() {     new UIEvent("x", { view: 7 })   }" did not throw
+dom/events/Event-timestamp-cross-realm-getter.html 0/1
+  - event.timeStamp is initialized using event's relevant global object: private class field '#s' does not exist
+dom/events/Event-timestamp-high-resolution.html 4/4
+dom/events/Event-timestamp-safe-resolution.html 0/1
+  - Event timestamp should not have a resolution better than 5 microseconds: assert_greater_than_equal: expected a number greater than or equal to 5 but got 1
+dom/events/Event-type-empty.html 2/2
+dom/events/Event-type.html 3/3
+dom/events/EventListener-handleEvent-cross-realm.html 0/5
+  - EventListener is cross-realm plain object without 'handleEvent' property: assert_equals: expected "object" but got "undefined"
+  - EventListener is cross-realm plain object with non-callable 'handleEvent' property: assert_equals: expected "object" but got "undefined"
+  - EventListener is cross-realm plain object with revoked Proxy as 'handleEvent' property: assert_equals: expected "object" but got "undefined"
+  - and 2 more
+dom/events/EventListener-handleEvent-not-callable-after-caught-exception.html 2/2
+dom/events/EventListener-handleEvent.html 6/6
+dom/events/EventListener-invoke-legacy.html 0/6
+  - Listener of transitionend: getComputedStyle is not defined
+  - Legacy listener of transitionend: getComputedStyle is not defined
+  - Listener of animationend: cannot set property 'animation' of undefined
+  - and 3 more
+dom/events/EventListenerOptions-capture.html 4/4
+dom/events/EventTarget-add-listener-platform-object.html 1/1
+dom/events/EventTarget-add-remove-listener.any.html 1/1
+dom/events/EventTarget-addEventListener.any.html 1/1
+dom/events/EventTarget-constructible.any.html 3/3
+dom/events/EventTarget-dispatchEvent-returnvalue.html 2/2
+dom/events/EventTarget-dispatchEvent.html 25/25
+dom/events/EventTarget-removeEventListener.any.html 1/1
+dom/events/EventTarget-this-of-listener.html 6/6
+dom/events/EventTarget-window-constructor.html 1/1
+dom/events/KeyEvent-initKeyEvent.html 3/3
+dom/events/click-on-absolute-pseudo.html 0/1
+  - Click on pseudo-element that disappears on mousedown: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/element-click.html 3/3
+dom/events/event-disabled-dynamic.html 1/1
+dom/events/event-global-event-targets.html 5/5
+dom/events/event-global-extra.window.html 1/6
+  - window.event for constructors from another global: EventTarget: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.
+  - window.event for constructors from another global: XMLHttpRequest: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.
+  - window.event and element from another document: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.
+  - and 2 more
+dom/events/event-global-is-still-set-when-coercing-beforeunload-result.html 0/1
+  - window.event is still set when 'beforeunload' result is coerced to string: assert_equals: expected "object" but got "undefined"
+dom/events/event-global-is-still-set-when-reporting-exception-onerror.html 0/1
+  - window.onerror handler restores window.event after it reports an exception: assert_equals: expected object "[object Event]" but got object "[object ErrorEvent]"
+dom/events/event-global-replaceable.html 2/2
+dom/events/event-global-set-before-handleEvent-lookup.window.html 1/1
+dom/events/event-global.html 8/8
+dom/events/event-handler-attribute-replace-preserves-passive.html 2/2
+dom/events/event-listener-not-fully-active-adopted-node.html 1/5
+  - Node created in an iframe's realm and adopted into this document, iframe removed: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
+  - Node created in this realm and adopted into an iframe's document, iframe removed: assert_equals: listeners do not run once the iframe is removed expected 2 but got 4
+  - Adopting the target into a removed iframe's document during dispatch: assert_array_equals: lengths differ, expected array ["first"] length 1, got ["first", "second"] length 2
+  - and 1 more
+dom/events/event-listener-not-fully-active-callback.html 1/4
+  - Function callback from a removed iframe, with a fully active target: assert_equals: the callback does not run once the iframe is removed expected 1 but got 2
+  - handleEvent() callback from a removed iframe, with a fully active target: assert_equals: expected 0 but got 1
+  - Event handler attribute set to a function from a removed iframe: assert_equals: expected 0 but got 1
+dom/events/event-listener-not-fully-active-navigated.html 0/3 [timeout]
+  - Targets in a document that its iframe has navigated away from: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
+  - Targets in a nested iframe whose parent document is no longer fully active: Test timed out
+  - Targets in a nested iframe whose parent iframe was removed: 
+dom/events/event-listener-not-fully-active-target.html 1/16
+  - EventTarget created in a removed iframe: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
+  - EventTarget created in a removed iframe, with an event from that iframe: assert_equals: expected 0 but got 1
+  - EventTarget created in a removed iframe, with a listener added after removal: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
+  - and 12 more
+dom/events/event-src-element-nullable.html 1/1
+dom/events/focus-event-document-move.html 0/1 [timeout]
+  - Moving a node during mousedown should not crash: Test timed out
+dom/events/handler-count.html 0/2 [error: Unhandled rejection: action_sequence() is not implemented by testdriver-vendor.js]
+  - Test addEventListener/removeEventListener on the window.: Test timed out
+  - Test setting onanimationstart handler on the window.: 
+dom/events/label-default-action.html 1/1
+dom/events/legacy-pre-activation-behavior.window.html 1/1
+dom/events/mouse-event-retarget.html 0/1
+  - offsetX is correctly adjusted: assert_equals: expected 42 but got 50
+dom/events/no-focus-events-at-clicking-editable-content-in-link.html 0/2
+  - Click editable element in link: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Click editable link: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/generic-events-stay-cancelable.html 1/1
+dom/events/non-cancelable-when-passive/non-passive-mousewheel-event-listener-on-body.html 0/1
+  - non-passive mousewheel event listener on body: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-mousewheel-event-listener-on-div.html 0/1
+  - non-passive mousewheel event listener on div: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-mousewheel-event-listener-on-document.html 0/1
+  - non-passive mousewheel event listener on document: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-mousewheel-event-listener-on-root.html 0/1
+  - non-passive mousewheel event listener on root: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-mousewheel-event-listener-on-window.html 0/1
+  - non-passive mousewheel event listener on window: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-touchmove-event-listener-on-body.html 0/1
+  - non-passive touchmove event listener on body: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-touchmove-event-listener-on-div.html 0/1
+  - non-passive touchmove event listener on div: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-touchmove-event-listener-on-document.html 0/1
+  - non-passive touchmove event listener on document: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-touchmove-event-listener-on-root.html 0/1
+  - non-passive touchmove event listener on root: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-touchmove-event-listener-on-window.html 0/1
+  - non-passive-touchmove-event-listener-on-window: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-touchstart-event-listener-on-body.html 0/1
+  - non-passive touchstart event listener on body: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-touchstart-event-listener-on-div.html 0/1
+  - non-passive touchstart event listener on div: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-touchstart-event-listener-on-document.html 0/1
+  - non-passive touchstart event listener on document: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-touchstart-event-listener-on-root.html 0/1
+  - non-passive touchstart event listener on root: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-touchstart-event-listener-on-window.html 0/1
+  - non-passive touchstart event listener on window: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-wheel-event-listener-on-body.html 0/1
+  - non-passive wheel event listener on body: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-wheel-event-listener-on-div.html 0/1
+  - non-passive wheel event listener on div: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-wheel-event-listener-on-document.html 0/1
+  - non-passive wheel event listener on document: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-wheel-event-listener-on-root.html 0/1
+  - non-passive wheel event listener on root: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/non-passive-wheel-event-listener-on-window.html 0/1
+  - non-passive wheel event listener on window: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-mousewheel-event-listener-on-body.html 0/1
+  - passive mousewheel event listener on body: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-mousewheel-event-listener-on-div.html 0/1
+  - passive mousewheel event listener on div: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-mousewheel-event-listener-on-document.html 0/1
+  - passive mousewheel event listener on document: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-mousewheel-event-listener-on-root.html 0/1
+  - passive mousewheel event listener on root: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-mousewheel-event-listener-on-window.html 0/1
+  - passive mousewheel event listener on window: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-touchmove-event-listener-on-body.html 0/1
+  - passive touchmove event listener on body: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-touchmove-event-listener-on-div.html 0/1
+  - passive touchmove event listener on div: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-touchmove-event-listener-on-document.html 0/1
+  - passive touchmove event listener on document: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-touchmove-event-listener-on-root.html 0/1
+  - passive touchmove event listener on root: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-touchmove-event-listener-on-window.html 0/1
+  - passive touchmove event listener on window: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-touchstart-event-listener-on-body.html 0/1
+  - passive touchstart event listener on body: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-touchstart-event-listener-on-div.html 0/1
+  - passive touchstart event listener on div: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-touchstart-event-listener-on-document.html 0/1
+  - passive touchstart event listener on document: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-touchstart-event-listener-on-root.html 0/1
+  - passive touchstart event listener on root: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-touchstart-event-listener-on-window.html 0/1
+  - passive touchstart event listener on window: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-wheel-event-listener-on-body.html 0/1
+  - passive wheel event listener on body: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-wheel-event-listener-on-div.html 0/1
+  - passive wheel event listener on div: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-wheel-event-listener-on-document.html 0/1
+  - passive wheel event listener on document: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-wheel-event-listener-on-root.html 0/1
+  - passive wheel event listener on root: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/passive-wheel-event-listener-on-window.html 0/1
+  - passive wheel event listener on window: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/non-cancelable-when-passive/synthetic-events-cancelable.html 12/12
+dom/events/passive-by-default-non-node.html 2/2
+dom/events/passive-by-default.html 100/100
+dom/events/pointer-event-document-move.html 0/1
+  - Moving a node to new document should move the registered event listeners together: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/events/preventDefault-during-activation-behavior.html 1/1
+dom/events/relatedTarget.window.html 3/6
+  - Retarget a shadow-tree relatedTarget: assert_equals: expected Element node <div><p></p></div> but got DocumentFragment node with 1 child
+  - Retarget a shadow-tree relatedTarget, part 2: assert_equals: expected Element node <body><div id="log"></div><script src="/dom/events/relate... but got null
+  - Reset targets on early return: assert_equals: expected null but got DocumentFragment node with 1 child
+dom/events/remove-all-listeners.html 2/2
+dom/events/scrolling/iframe-chains.html 0/1
+  - Wheel scroll in iframe chains to containing element.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/scrolling/input-text-scroll-event-when-using-arrow-keys.html 0/0 [timeout]
+dom/events/scrolling/save-iframe-scroll-offset-when-display-none.html 0/2 [timeout]
+  - Ensure that the scroll position is not lost when the local iframe is set to display:none and shown again.: Test timed out
+  - Ensure that the scroll position is not lost when the remote iframe is set to display:none and shown again.: 
+dom/events/scrolling/scroll-cross-origin-iframes.html 0/1 [timeout]
+  - Verify sibling cross-origin iframes can wheel-scroll.: Test timed out
+dom/events/scrolling/scroll-event-fired-to-element.html 1/4
+  - scrollTop and scrollLeft should fire scroll event.: assert_equals: expected (number) 0 but got (undefined) undefined
+  - scrollTop and scrollLeft being set with the same value.: assert_equals: expected (number) 0 but got (undefined) undefined
+  - scrollTop and scrollLeft when scrolling above maximum offset.: assert_equals: expected (number) 0 but got (undefined) undefined
+dom/events/scrolling/scroll-event-fired-to-iframe.html 0/4
+  - scrollX and scrollY should fire scroll event.: assert_equals: expected (number) 0 but got (undefined) undefined
+  - scrollX and scrollY being set with the same value.: assert_equals: expected (number) 0 but got (undefined) undefined
+  - scrollX and scrollY being set with invalid scroll Scroll.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 1 more
+dom/events/scrolling/scroll-event-not-fired-on-ancestor-style-change.html 0/1 [timeout]
+  - Setting and removing 'overflow' on an ancestor fires no scroll event.: Test timed out
+dom/events/scrolling/scroll-events-fired-once-per-frame-across-display-none.html 0/2
+  - Only one scroll event fires when scrolling, toggling display: none, and scrolling again in the same frame: promise_test: Unhandled rejection with value: object "TypeError: cannot set property 'display' of undefined"
+  - Only one scrollend event fires when scrolling, toggling display: none, and scrolling again in the same frame: promise_test: Unhandled rejection with value: object "TypeError: cannot set property 'display' of undefined"
+dom/events/scrolling/scrollIntoView-in-onscroll-to-sticky.html 0/1
+  - scrollIntoView-in-onscroll-to-sticky: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/events/scrolling/scrollend-event-fired-after-instant-scroll-in-microtask.html 0/1 [timeout]
+  - scrolling state is false at the end of the test: Test timed out
+dom/events/scrolling/scrollend-event-fired-after-layout-clamping.html 0/1
+  - scrollend event fires when layout clamps scroll offset: promise_test: Unhandled rejection with value: object "TypeError: cannot set property 'height' of undefined"
+dom/events/scrolling/scrollend-event-fired-after-snap.html 0/0 [timeout]
+dom/events/scrolling/scrollend-event-fired-for-mandatory-snap-point-after-load.html 0/0 [timeout]
+dom/events/scrolling/scrollend-event-fired-for-programmatic-scroll.html 0/0 [timeout]
+dom/events/scrolling/scrollend-event-fired-for-scroll-attr-change.html 0/0 [timeout]
+dom/events/scrolling/scrollend-event-fired-for-scrollIntoView.html 0/0 [error: Uncaught TypeError: not a function]
+dom/events/scrolling/scrollend-event-fired-once-for-interrupted-smooth-scroll.html 0/2
+  - Element: scrollend fires once, at the final position, when a smooth scroll is interrupted by another smooth scroll: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Document: scrollend fires once, at the final position, when a smooth scroll is interrupted by another smooth scroll: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/events/scrolling/scrollend-event-fired-to-document.html 0/0 [timeout]
+dom/events/scrolling/scrollend-event-fired-to-element-with-overscroll-behavior.html 0/0 [timeout]
+dom/events/scrolling/scrollend-event-fired-to-window.html 0/0 [timeout]
+dom/events/scrolling/scrollend-event-fires-for-repeat-key-ending-after-scroll-container-end-is-reached.html 0/0 [no result]
+dom/events/scrolling/scrollend-event-fires-on-visual-viewport.html 0/0 [error: Unhandled rejection: pinchZoomIn is not defined]
+dom/events/scrolling/scrollend-event-fires-to-iframe-window.html 0/0 [timeout]
+dom/events/scrolling/scrollend-event-for-user-scroll.html 0/0 [timeout]
+dom/events/scrolling/scrollend-event-handler-content-attributes.html 0/0 [timeout]
+dom/events/scrolling/scrollend-event-not-fired-on-no-scroll.html 0/4 [error: Test named 'No scroll via wheel on div shouldn't fire scrollend.' specified 1 'cleanup' function, and 1 failed.]
+  - No scroll via wheel on div shouldn't fire scrollend.: assert_greater_than: expected a number but got a "undefined"
+  - No scroll via keys on div shouldn't fire scrollend.: 
+  - No scroll via wheel on document shouldn't fire scrollend.: 
+  - and 1 more
+dom/events/scrolling/scrollend-fires-to-text-input.html 0/5 [error: Timeout while running cleanup for test named \"scrolled input field should receive scrollend when setting scrollLeft.\".]
+  - scrolled input field should receive scrollend when setting scrollLeft.: assert_equals: text input field is not initially scrolled. expected (number) 0 but got (undefined) undefined
+  - scrolled input field should receive scrollend with scrollBy({ behavior: 'smooth' }).: 
+  - scrolled input field should receive scrollend with scrollBy({ behavior: 'instant' }).: 
+  - and 2 more
+dom/events/scrolling/scrollend-with-snap-on-fractional-offset.html 0/1
+  - snap to fractional offset fires scrollend exactly once.: assert_equals: test precondition: scroller is not scrolled. expected (number) 0 but got (undefined) undefined
+dom/events/scrolling/visibility-hidden-scrolls.html 0/2
+  - Scrolling should chain to a visibility: hidden element.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Scrolling over a visibility: visible child should scroll a visibility: hidden scroller.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/scrolling/wheel-event-composed.html 0/1 [error: Unhandled rejection: action_sequence() is not implemented by testdriver-vendor.js]
+  - wheel event must be composed: Test timed out
+dom/events/scrolling/wheel-event-no-scroll-after-prevent-default.html 0/1
+  - When `preventDefault` is called on a WheelEvent, scrolling should be prevented.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/scrolling/wheel-event-transactions-basic.html 0/0 [timeout]
+dom/events/scrolling/wheel-event-transactions-multiple-action-chains.html 0/1
+  - Two separate webdriver action chains should have different wheel event transactions: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/events/scrolling/wheel-event-transactions-target-display-change.html 0/0 [timeout]
+dom/events/scrolling/wheel-event-transactions-target-elements.html 0/1
+  - Wheel event transactions target elements: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/events/scrolling/wheel-event-transactions-target-move.html 0/1
+  - Move the initial wheel event target.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/events/scrolling/wheel-event-transactions-target-removal.html 0/1
+  - Remove the initial wheel event target.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/events/scrolling/wheel-event-transactions-target-resize.html 0/0 [timeout]
+dom/events/shadow-relatedTarget.html 0/2
+  - relatedTarget should not leak at capturing phase, at window object.: assert_equals: expected Element node <div id="host"></div> but got null
+  - relatedTarget should not leak at target.: assert_equals: expected Element node <div id="host"></div> but got null
+dom/events/webkit-animation-end-event.html 0/0 [error: Uncaught TypeError: cannot read property 'insertRule' of undefined]
+dom/events/webkit-animation-iteration-event.html 0/0 [error: Uncaught TypeError: cannot read property 'insertRule' of undefined]
+dom/events/webkit-animation-start-event.html 0/0 [error: Uncaught TypeError: cannot read property 'insertRule' of undefined]
+dom/events/webkit-transition-end-event.html 0/0 [error: Uncaught TypeError: cannot read property 'insertRule' of undefined]
+dom/events/window-composed-path.html 1/1
+dom/events/window-event-restored-after-throwing-onerror.html 1/1
+dom/historical-mutation-events.html 10/10
+dom/historical.html 80/80
+dom/idlharness.window.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/dom.idl."
+dom/interface-objects.html 23/23
+dom/lists/DOMTokenList-Iterable.html 6/6
+dom/lists/DOMTokenList-coverage-for-attributes.html 173/175
+  - a.relList in http://www.w3.org/2000/svg namespace should be DOMTokenList.: assert_class_string: expected "[object DOMTokenList]" but got "[object Undefined]"
+  - a.relList in http://www.w3.org/1998/Math/MathML namespace should be DOMTokenList.: assert_class_string: expected "[object DOMTokenList]" but got "[object Undefined]"
+dom/lists/DOMTokenList-iteration.html 6/6
+dom/lists/DOMTokenList-stringifier.html 1/1
+dom/lists/DOMTokenList-value.html 1/1
+dom/nodes/Attr-prefix-xhtml.xhtml 0/0 [error: Uncaught TypeError: not a function]
+dom/nodes/Attr-prefix.html 6/6
+dom/nodes/CharacterData-appendChild.html 9/9
+dom/nodes/CharacterData-appendData.html 14/14
+dom/nodes/CharacterData-data.html 16/16
+dom/nodes/CharacterData-deleteData.html 18/18
+dom/nodes/CharacterData-insertData.html 18/18
+dom/nodes/CharacterData-remove.html 12/12
+dom/nodes/CharacterData-replaceData.html 34/34
+dom/nodes/CharacterData-substringData.html 28/28
+dom/nodes/CharacterData-surrogates.html 8/8
+dom/nodes/ChildNode-after.html 45/45
+dom/nodes/ChildNode-before.html 45/45
+dom/nodes/ChildNode-replaceWith.html 33/33
+dom/nodes/Comment-constructor.html 16/16
+dom/nodes/Comment-in-doctype.xhtml 1/1
+dom/nodes/DOMImplementation-createDocument-no-browsing-context.html 5/5
+dom/nodes/DOMImplementation-createDocument.html 434/434
+dom/nodes/DOMImplementation-createDocumentType.html 82/82
+dom/nodes/DOMImplementation-createHTMLDocument-with-saved-implementation.html 1/1
+dom/nodes/DOMImplementation-createHTMLDocument.html 13/13
+dom/nodes/DOMImplementation-hasFeature.html 137/137
+dom/nodes/Document-URL.html 0/1
+  - Document.URL with redirect: assert_equals: expected "http://web-platform.test:8000/common/blank.html" but got "http://web-platform.test:8000/common/redirect.py?location=/common/blank.html"
+dom/nodes/Document-adoptNode-DocumentFragment-with-host.window.html 5/7
+  - adoptNode() template.content: adopts fragment + children, returns it: assert_equals: fragment adopted expected Document node with 2 children but got Document node with 0 children
+  - adoptNode() template.content into browsing-context document: assert_equals: fragment adopted directly into the browsing-context document expected Document node with 2 children but got Document node with 0 children
+dom/nodes/Document-adoptNode.html 5/7
+  - Adopting an Element should adopt its Attr nodes.: assert_equals: existing Attr node must be adopted with its element expected Document node with 1 child but got Document node with 2 children
+  - Inserting an Element into another document should adopt its Attr nodes.: assert_equals: Attr node must be adopted when its element is inserted into another document expected Document node with 1 child but got Document node with 2 children
+dom/nodes/Document-base-url-not-live.window.html 0/2
+  - about:blank base URL is not live: assert_equals: child base URL is a snapshot from creation, not the container's current base URL expected "http://web-platform.test:8000/dom/nodes/Document-base-url-not-live.window.html" but got "http:
+  - about:srcdoc base URL is not live: assert_equals: child base URL is a snapshot from creation, not the container's current base URL expected "http://web-platform.test:8000/dom/nodes/Document-base-url-not-live.window.html" but got "http:
+dom/nodes/Document-characterSet-normalization-1.html 0/315
+  - Name "UTF-8" has label "unicode-1-1-utf-8" (characterSet): assert_equals: expected "UTF-8" but got "windows-1252"
+  - Name "UTF-8" has label "unicode-1-1-utf-8" (inputEncoding): assert_equals: expected "UTF-8" but got "windows-1252"
+  - Name "UTF-8" has label "unicode-1-1-utf-8" (charset): assert_equals: expected "UTF-8" but got "windows-1252"
+  - and 312 more
+dom/nodes/Document-characterSet-normalization-2.html 54/339
+  - Name "KOI8-R" has label "cskoi8r" (characterSet): assert_equals: expected "KOI8-R" but got "windows-1252"
+  - Name "KOI8-R" has label "cskoi8r" (inputEncoding): assert_equals: expected "KOI8-R" but got "windows-1252"
+  - Name "KOI8-R" has label "cskoi8r" (charset): assert_equals: expected "KOI8-R" but got "windows-1252"
+  - and 282 more
+dom/nodes/Document-cloneNode-about-base-url-relative.window.html 0/4
+  - A relative <base> in an about:blank document resolves against the inherited base URL: assert_equals: expected "http://web-platform.test:8000/dom/nodes/sub/" but got "about:blank"
+  - Clone of an about:blank document with a relative <base>: assert_equals: deep expected "http://web-platform.test:8000/dom/nodes/sub/" but got "about:blank"
+  - A relative <base> inserted into a shallow clone of an about:blank document resolves against the inherited base URL: assert_equals: expected "http://web-platform.test:8000/dom/nodes/sub/" but got "about:blank"
+  - and 1 more
+dom/nodes/Document-cloneNode-about-base-url.window.html 4/5
+  - Clone of an about:blank document with a <base>: assert_equals: shallow expected "http://example.com/foo/bar" but got "http://web-platform.test:8000/dom/nodes/Document-cloneNode-about-base-url.window.html"
+dom/nodes/Document-cloneNode-base-url-xml.window.html 2/3
+  - Clone of an XHTML document with a <base>: assert_equals: shallow expected "http://example.com/foo/bar" but got "http://web-platform.test:8000/dom/nodes/Document-cloneNode-base-url-xml.window.html"
+dom/nodes/Document-cloneNode-base-url.window.html 4/11
+  - Shallow clone of a document with a <base>: assert_equals: baseURI expected "http://example.com/foo/bar" but got "http://web-platform.test:8000/dom/nodes/Document-cloneNode-base-url.window.html"
+  - Clone of a createHTMLDocument() document without a <base>: assert_equals: source expected "about:blank" but got "http://web-platform.test:8000/dom/nodes/Document-cloneNode-base-url.window.html"
+  - Clone of a createHTMLDocument() document with a <base>: assert_equals: shallow expected "http://example.com/foo/bar" but got "http://web-platform.test:8000/dom/nodes/Document-cloneNode-base-url.window.html"
+  - and 4 more
+dom/nodes/Document-cloneNode-srcdoc-base-url.window.html 0/4
+  - A relative <base> in an about:srcdoc document resolves against the inherited base URL: assert_equals: expected "http://web-platform.test:8000/dom/nodes/sub/" but got "about:srcdoc"
+  - Clone of an about:srcdoc document with a relative <base>: assert_equals: deep expected "http://web-platform.test:8000/dom/nodes/sub/" but got "about:srcdoc"
+  - A relative <base> inserted into a shallow clone of an about:srcdoc document resolves against the inherited base URL: assert_equals: expected "http://web-platform.test:8000/dom/nodes/sub/" but got "about:srcdoc"
+  - and 1 more
+dom/nodes/Document-constructor-svg.svg 4/4
+dom/nodes/Document-constructor-xml.xml 4/4
+dom/nodes/Document-constructor.html 5/5
+dom/nodes/Document-contentType/contentType/contenttype_bmp.html 0/1
+  - BMP document.contentType === 'image/bmp': assert_equals: expected "image/bmp" but got "text/html"
+dom/nodes/Document-contentType/contentType/contenttype_css.html 0/1
+  - CSS document.contentType === 'text/css': assert_equals: expected "text/css" but got "text/html"
+dom/nodes/Document-contentType/contentType/contenttype_datauri_02.html 0/1 [timeout]
+  - Data URI document.contentType === 'text/html' when data URI MIME type is set: Test timed out
+dom/nodes/Document-contentType/contentType/contenttype_gif.html 0/1
+  - GIF document.contentType === 'image/gif': assert_equals: expected "image/gif" but got "text/html"
+dom/nodes/Document-contentType/contentType/contenttype_html.html 1/1
+dom/nodes/Document-contentType/contentType/contenttype_javascripturi.html 1/1
+dom/nodes/Document-contentType/contentType/contenttype_jpg.html 0/1
+  - JPG document.contentType === 'image/jpeg': assert_equals: expected "image/jpeg" but got "text/html"
+dom/nodes/Document-contentType/contentType/contenttype_mimeheader_01.html 0/1
+  - Custom document.contentType === 'text/xml' when explicitly set to this value: assert_equals: expected "text/xml" but got "text/html"
+dom/nodes/Document-contentType/contentType/contenttype_mimeheader_02.html 1/1
+dom/nodes/Document-contentType/contentType/contenttype_mimeheader_03.html 0/1
+  - document.contentType is lowercase when the Content-Type header is in uppercase: assert_equals: expected "text/xml" but got "text/html"
+dom/nodes/Document-contentType/contentType/contenttype_png.html 0/1
+  - PNG document.contentType === 'image/png': assert_equals: expected "image/png" but got "text/html"
+dom/nodes/Document-contentType/contentType/contenttype_txt.html 0/1
+  - TXT document.contentType === 'text/plain': assert_equals: expected "text/plain" but got "text/html"
+dom/nodes/Document-contentType/contentType/contenttype_xml.html 0/1
+  - XML document.contentType === 'application/xml': assert_equals: expected "application/xml" but got "text/xml"
+dom/nodes/Document-contentType/contentType/createDocument.html 1/1
+dom/nodes/Document-contentType/contentType/createHTMLDocument.html 1/1
+dom/nodes/Document-contentType/contentType/xhr_responseType_document.html 1/1
+dom/nodes/Document-createAttribute.html 36/36
+dom/nodes/Document-createCDATASection-xhtml.xhtml 7/7
+dom/nodes/Document-createCDATASection.html 1/1
+dom/nodes/Document-createComment.html 6/6
+dom/nodes/Document-createElement-namespace.html 40/51 [timeout]
+  - Created element's namespace in empty.html: Test timed out
+  - Created element's namespace in empty.xml: assert_equals: Wrong MIME type returned from doc.contentType expected "application/xml" but got "text/xml"
+  - Created element's namespace in minimal_html.xml: assert_equals: Wrong MIME type returned from doc.contentType expected "application/xml" but got "text/xml"
+  - and 8 more
+dom/nodes/Document-createElement.html 113/147
+  - createElement(":") in XML document: ':' is not a valid name.
+  - createElement(":") in XHTML document: ':' is not a valid name.
+  - createElement(":foo") in XML document: ':foo' is not a valid name.
+  - and 31 more
+dom/nodes/Document-createElementNS.html 596/596
+dom/nodes/Document-createEvent-touchevent.window.html 3/3
+dom/nodes/Document-createProcessingInstruction-xhtml.xhtml 46/49
+  - Should throw an INVALID_CHARACTER_ERR for target "U+d800" and data "x".: assert_throws_dom: function "function() {         document.createProcessingInstruction(invalid[i][0], invalid[i][1])       }" did not throw
+  - Should throw an INVALID_CHARACTER_ERR for target "󰀀" and data "x".: assert_throws_dom: function "function() {         document.createProcessingInstruction(invalid[i][0], invalid[i][1])       }" did not throw
+  - Should throw an INVALID_CHARACTER_ERR for target "􏿿" and data "x".: assert_throws_dom: function "function() {         document.createProcessingInstruction(invalid[i][0], invalid[i][1])       }" did not throw
+dom/nodes/Document-createProcessingInstruction.html 46/49
+  - Should throw an INVALID_CHARACTER_ERR for target "U+d800" and data "x".: assert_throws_dom: function "function() {         document.createProcessingInstruction(invalid[i][0], invalid[i][1])       }" did not throw
+  - Should throw an INVALID_CHARACTER_ERR for target "󰀀" and data "x".: assert_throws_dom: function "function() {         document.createProcessingInstruction(invalid[i][0], invalid[i][1])       }" did not throw
+  - Should throw an INVALID_CHARACTER_ERR for target "􏿿" and data "x".: assert_throws_dom: function "function() {         document.createProcessingInstruction(invalid[i][0], invalid[i][1])       }" did not throw
+dom/nodes/Document-createTextNode.html 6/6
+dom/nodes/Document-createTreeWalker.html 5/5
+dom/nodes/Document-doctype.html 2/2
+dom/nodes/Document-getElementById.html 18/18
+dom/nodes/Document-getElementsByClassName.html 1/1
+dom/nodes/Document-getElementsByTagName-xhtml.xhtml 10/10
+dom/nodes/Document-getElementsByTagName.html 18/18
+dom/nodes/Document-getElementsByTagNameNS.html 14/14
+dom/nodes/Document-implementation.html 2/2
+dom/nodes/Document-importNode.html 7/7
+dom/nodes/DocumentFragment-constructor.html 2/2
+dom/nodes/DocumentFragment-getElementById.html 6/6
+dom/nodes/DocumentFragment-querySelectorAll-after-modification.html 1/1
+dom/nodes/DocumentType-literal-xhtml.xhtml 1/1
+dom/nodes/DocumentType-literal.html 1/1
+dom/nodes/DocumentType-remove.html 4/4
+dom/nodes/Element-childElement-null-svg.svg 1/1
+dom/nodes/Element-childElement-null-xhtml.xhtml 1/1
+dom/nodes/Element-childElement-null.html 1/1
+dom/nodes/Element-childElementCount-dynamic-add-svg.svg 1/1
+dom/nodes/Element-childElementCount-dynamic-add-xhtml.xhtml 1/1
+dom/nodes/Element-childElementCount-dynamic-add.html 1/1
+dom/nodes/Element-childElementCount-dynamic-remove-svg.svg 1/1
+dom/nodes/Element-childElementCount-dynamic-remove-xhtml.xhtml 1/1
+dom/nodes/Element-childElementCount-dynamic-remove.html 1/1
+dom/nodes/Element-childElementCount-nochild-svg.svg 1/1
+dom/nodes/Element-childElementCount-nochild-xhtml.xhtml 1/1
+dom/nodes/Element-childElementCount-nochild.html 1/1
+dom/nodes/Element-childElementCount-svg.svg 1/1
+dom/nodes/Element-childElementCount-xhtml.xhtml 1/1
+dom/nodes/Element-childElementCount.html 1/1
+dom/nodes/Element-children.html 2/2
+dom/nodes/Element-classlist.html 1420/1420
+dom/nodes/Element-closest-null-selectors.html 2/2
+dom/nodes/Element-closest.html 28/29
+  - Element.closest with context node 'test11' and selector ':invalid': assert_equals: :invalid expected "test2" but got ""
+dom/nodes/Element-firstElementChild-entity-xhtml.xhtml 1/1
+dom/nodes/Element-firstElementChild-entity.svg 1/1
+dom/nodes/Element-firstElementChild-namespace-svg.svg 1/1
+dom/nodes/Element-firstElementChild-namespace-xhtml.xhtml 1/1
+dom/nodes/Element-firstElementChild-namespace.html 1/1
+dom/nodes/Element-firstElementChild-svg.svg 1/1
+dom/nodes/Element-firstElementChild-xhtml.xhtml 1/1
+dom/nodes/Element-firstElementChild.html 1/1
+dom/nodes/Element-getElementsByClassName.html 3/3
+dom/nodes/Element-getElementsByTagName-change-document-HTMLNess.html 0/1
+  - Element-getElementsByTagName-change-document-HTMLNess: Uncaught Error: assert_array_equals: After changing document, should still be lowercasing for HTML expected property 0 to be Element node <a>xhtml:a</a> but got Element node <A>xhtml:A</A> (expected a
+dom/nodes/Element-getElementsByTagName.html 19/19
+dom/nodes/Element-getElementsByTagNameNS.html 16/16
+dom/nodes/Element-hasAttribute.html 2/2
+dom/nodes/Element-hasAttributes.html 2/2
+dom/nodes/Element-insertAdjacentElement.html 5/6
+  - Adding more than one child to document should cause a HierarchyRequestError exception: cannot set property 'visibility' of undefined
+dom/nodes/Element-insertAdjacentText.html 5/6
+  - Adding more than one child to document should cause a HierarchyRequestError exception: cannot set property 'visibility' of undefined
+dom/nodes/Element-lastElementChild-svg.svg 1/1
+dom/nodes/Element-lastElementChild-xhtml.xhtml 1/1
+dom/nodes/Element-lastElementChild.html 1/1
+dom/nodes/Element-matches-active-pseudo-class.html 4/4
+dom/nodes/Element-matches-complex-nth-last-of-type.html 1/1
+dom/nodes/Element-matches-disabled-pseudo-class.html 11/11
+dom/nodes/Element-matches-namespaced-elements.html 6/6
+dom/nodes/Element-matches.html 668/669
+  - In-document Element.matches: :target pseudo-class selector, matching the element referenced by the URL fragment identifier (with no refNodes): :target: assert_true: The element #target should match the selector. expected true got false
+dom/nodes/Element-nextElementSibling-svg.svg 1/1
+dom/nodes/Element-nextElementSibling-xhtml.xhtml 1/1
+dom/nodes/Element-nextElementSibling.html 1/1
+dom/nodes/Element-previousElementSibling-svg.svg 1/1
+dom/nodes/Element-previousElementSibling-xhtml.xhtml 1/1
+dom/nodes/Element-previousElementSibling.html 1/1
+dom/nodes/Element-querySelectorAll-context-element.html 3/3
+dom/nodes/Element-remove.html 4/4
+dom/nodes/Element-removeAttribute.html 2/2
+dom/nodes/Element-removeAttributeNS.html 1/1
+dom/nodes/Element-setAttribute-crbug-1138487.html 1/1
+dom/nodes/Element-setAttribute.html 2/2
+dom/nodes/Element-setAttributeNodeNS.html 0/3
+  - Replacing an attribute prefix preserves name lookup order with namespacedFirst=false: assert_equals: expected (object) null but got (string) "replacement"
+  - Replacing an attribute prefix preserves name lookup order with namespacedFirst=true: assert_equals: expected (object) null but got (string) "replacement"
+  - Replacing an attribute prefix preserves other attributes with the old qualified name: The namespace of 'p:id' does not fit its prefix.
+dom/nodes/Element-siblingElement-null-svg.svg 1/1
+dom/nodes/Element-siblingElement-null-xhtml.xhtml 1/1
+dom/nodes/Element-siblingElement-null.html 1/1
+dom/nodes/Element-tagName-adopt.html 1/1
+dom/nodes/Element-tagName.html 6/6
+dom/nodes/Element-webkitMatchesSelector.html 668/669
+  - In-document Element.webkitMatchesSelector: :target pseudo-class selector, matching the element referenced by the URL fragment identifier (with no refN: assert_true: The element #target should match the selector. expected true got false
+dom/nodes/MutationObserver-attributes.html 42/42
+dom/nodes/MutationObserver-callback-arguments.html 1/1
+dom/nodes/MutationObserver-callback-order.window.html 3/3
+dom/nodes/MutationObserver-callback-tricky.html 2/2
+dom/nodes/MutationObserver-characterData.html 23/23
+dom/nodes/MutationObserver-childList.html 36/40
+  - childList Node.replaceChild: replacement mutation: assert_equals: mutation records must match expected 1 but got 2
+  - childList Node.replaceChild: internal replacement mutation: assert_equals: mutation records must match expected 2 but got 3
+  - childList ParentNode.replaceChildren: move an existing child: assert_equals: mutation records must match expected 1 but got 2
+  - and 1 more
+dom/nodes/MutationObserver-cross-realm-callback-report-exception.html 0/1
+  - MutationObserver reports the exception from its callback in the callback's global object: assert_array_equals: expected property 0 to be "frame1" but got "frame0" (expected array ["frame1"] got ["frame0"])
+dom/nodes/MutationObserver-disconnect.html 2/2
+dom/nodes/MutationObserver-document.html 1/4
+  - parser insertion mutations: assert_equals: mutation records must match expected 3 but got 1
+  - parser script insertion mutation: assert_equals: mutation records must match expected 2 but got 1
+  - removal of parent during parsing: assert_equals: mutation records must match expected 2 but got 1
+dom/nodes/MutationObserver-inner-outer.html 2/3
+  - outerHTML mutation: assert_equals: mutation records must match expected 1 but got 2
+dom/nodes/MutationObserver-overlapping-registrations.html 3/3
+dom/nodes/MutationObserver-sanity.html 16/16
+dom/nodes/MutationObserver-takeRecords.html 3/3
+dom/nodes/MutationObserver-textContent.html 4/4
+dom/nodes/MutationObserver-transient-registered-observers.window.html 15/17
+  - observe() stops observing a removed subtree through the target, but not through other targets: assert_array_equals: lengths differ, expected array ["childList child -grandchild", "childList grandchild +added"] length 2, got ["childList child -grandchild", "childList grandchild +added", "attribu
+  - observe() stops observing subtrees removed from a removed subtree: assert_array_equals: lengths differ, expected array ["childList parent -child", "childList child -grandchild"] length 2, got ["childList parent -child", "childList child -grandchild", "childList child
+dom/nodes/MutationObserver-xml-parser.xhtml 0/1
+  - XML parser queues a mutation record for each inserted node: assert_equals: mutation records must match expected 6 but got 0
+dom/nodes/Node-appendChild-cereactions-vs-script.window.html 1/1
+dom/nodes/Node-appendChild.html 11/11
+dom/nodes/Node-baseURI.html 9/9
+dom/nodes/Node-childNodes-cache-2.html 1/1
+dom/nodes/Node-childNodes-cache.html 1/1
+dom/nodes/Node-childNodes.html 6/6
+dom/nodes/Node-cloneNode-XMLDocument.html 1/1
+dom/nodes/Node-cloneNode-document-allow-declarative-shadow-roots.window.html 0/1
+  - cloneNode() and document's allow declarative shadow roots: assert_true: expected true got false
+dom/nodes/Node-cloneNode-document-with-doctype.html 3/3
+dom/nodes/Node-cloneNode-parser-created-names.html 2/2
+dom/nodes/Node-cloneNode-svg.html 4/4
+dom/nodes/Node-cloneNode.html 135/135
+dom/nodes/Node-compareDocumentPosition.html 202/1444
+  - paras[0].compareDocumentPosition(foreignPara1): assert_equals: expected 37 but got 35
+  - paras[0].compareDocumentPosition(foreignPara1.firstChild): assert_equals: expected 37 but got 35
+  - paras[0].compareDocumentPosition(detachedPara1): assert_equals: expected 37 but got 35
+  - and 1239 more
+dom/nodes/Node-constants.html 8/8
+dom/nodes/Node-contains-xml.xml 0/0 [error: Uncaught TypeError: not a function]
+dom/nodes/Node-contains.html 1482/1482
+dom/nodes/Node-insertBefore.html 40/40
+dom/nodes/Node-isConnected-shadow-dom.html 2/2
+dom/nodes/Node-isConnected.html 2/2
+dom/nodes/Node-isEqualNode-xhtml.xhtml 0/0 [no result, Uncaught ReferenceError: iframeLoaded is not defined]
+dom/nodes/Node-isEqualNode.html 9/9
+dom/nodes/Node-isSameNode.html 9/9
+dom/nodes/Node-lookupNamespaceURI.html 75/75
+dom/nodes/Node-lookupPrefix.xhtml 11/11
+dom/nodes/Node-mutation-adoptNode.html 1/2
+  - Adopting an element into a different document update's the element's owner doc as well as the owner docs of it's attributes: assert_equals: expected Document node with 2 children but got Document node with 2 children
+dom/nodes/Node-nodeName-xhtml.xhtml 7/7
+dom/nodes/Node-nodeName.html 6/6
+dom/nodes/Node-nodeValue.html 7/7
+dom/nodes/Node-normalize-2.html 2/2
+dom/nodes/Node-normalize.html 5/8
+  - normalize() removes a trailing empty text node without changing the preceding text node: assert_equals: mutation records must match expected 1 but got 2
+  - normalize() appends each nonempty text sibling's data immediately before removing it: assert_equals: mutation records must match expected 5 but got 4
+  - normalize() merges text inside an element before merging its following text siblings: assert_equals: target node must match expected Text node "ab" but got Element node <span>ab</span>
+dom/nodes/Node-parentElement.html 12/12
+dom/nodes/Node-parentNode.html 5/5
+dom/nodes/Node-properties.html 726/726
+dom/nodes/Node-removeChild.html 28/28
+dom/nodes/Node-replaceChild.html 29/29
+dom/nodes/Node-textContent.html 81/81
+dom/nodes/NodeList-Iterable.html 8/8
+dom/nodes/NodeList-live-mutations.window.html 4/4
+dom/nodes/NodeList-static-length-getter-tampered-1.html 0/0 [no result, A script ran too long and was stopped.]
+dom/nodes/NodeList-static-length-getter-tampered-2.html 0/0 [no result, A script ran too long and was stopped.]
+dom/nodes/NodeList-static-length-getter-tampered-3.html 0/0 [no result, A script ran too long and was stopped.]
+dom/nodes/NodeList-static-length-getter-tampered-indexOf-1.html 0/0 [no result, A script ran too long and was stopped.]
+dom/nodes/NodeList-static-length-getter-tampered-indexOf-2.html 0/0 [no result, A script ran too long and was stopped.]
+dom/nodes/NodeList-static-length-getter-tampered-indexOf-3.html 0/0 [no result, A script ran too long and was stopped.]
+dom/nodes/NonDocumentTypeChildNode-sibling-element.html 6/6
+dom/nodes/ParentNode-append.html 25/25
+dom/nodes/ParentNode-children.html 1/1
+dom/nodes/ParentNode-prepend.html 22/22
+dom/nodes/ParentNode-properties.html 12/12
+dom/nodes/ParentNode-querySelector-All-comma-selector.html 2/2
+dom/nodes/ParentNode-querySelector-All-multiple-not.html 1/1
+dom/nodes/ParentNode-querySelector-All-scope.html 8/8
+dom/nodes/ParentNode-querySelector-All-xht.xht 1963/1975
+  - Document.querySelectorAll: Attribute presence selector, not matching title attribute, case sensitivity: #attr-presence [*|TiTlE]: assert_equals: The method should return the expected number of matches. expected 0 but got 3
+  - Document.querySelector: Attribute presence selector, not matching title attribute, case sensitivity: #attr-presence [*|TiTlE]: assert_equals: The method should not match anything. expected null but got Element node <a id="attr-presence-a1" title=""></a>
+  - Document.querySelectorAll: :target pseudo-class selector, matching the element referenced by the URL fragment identifier: :target: assert_equals: The method should return the expected number of matches. expected 1 but got 0
+  - and 9 more
+dom/nodes/ParentNode-querySelector-All.html 1971/1975
+  - Document.querySelectorAll: :target pseudo-class selector, matching the element referenced by the URL fragment identifier: :target: assert_equals: The method should return the expected number of matches. expected 1 but got 0
+  - Document.querySelector: :target pseudo-class selector, matching the element referenced by the URL fragment identifier: :target: assert_not_equals: The method should return a match. got disallowed value null
+  - In-document Element.querySelectorAll: :target pseudo-class selector, matching the element referenced by the URL fragment identifier: :target: assert_equals: The method should return the expected number of matches. expected 1 but got 0
+  - and 1 more
+dom/nodes/ParentNode-querySelector-argument-stringification.html 3/3
+dom/nodes/ParentNode-querySelector-attribute-change.html 7/7
+dom/nodes/ParentNode-querySelector-basic-has.html 1/1
+dom/nodes/ParentNode-querySelector-case-insensitive.html 2/2
+dom/nodes/ParentNode-querySelector-class-change.html 6/6
+dom/nodes/ParentNode-querySelector-dupe-id.html 2/2
+dom/nodes/ParentNode-querySelector-empty-attribute-value.html 2/2
+dom/nodes/ParentNode-querySelector-escapes.html 66/68
+  - "eof\\" should never match with "#eof\\": '#eof\' is not a valid selector.
+  - "eof�" should match with "#eof\\": '#eof\' is not a valid selector.
+dom/nodes/ParentNode-querySelector-external-siblings.html 4/4
+dom/nodes/ParentNode-querySelector-host-pseudo-class.html 0/1
+  - Using :host pseudo-class selector in shadow DOM: assert_equals: querySelector with :host pseudo-class should find the element expected Element node <article></article> but got null
+dom/nodes/ParentNode-querySelector-hyphen-prefix.html 4/4
+dom/nodes/ParentNode-querySelector-innerHTML.html 1/1
+dom/nodes/ParentNode-querySelector-invalid-comment-like.html 3/3
+dom/nodes/ParentNode-querySelector-is-nested-pseudo-class.html 2/2
+dom/nodes/ParentNode-querySelector-is-not.html 1/1
+dom/nodes/ParentNode-querySelector-last-child-combinator.html 1/1
+dom/nodes/ParentNode-querySelector-matches.html 4/4
+dom/nodes/ParentNode-querySelector-multiple-attributes-xml.xhtml 1/1
+dom/nodes/ParentNode-querySelector-namespace-tagname-attribute.html 8/8
+dom/nodes/ParentNode-querySelector-nested-nth-child.html 1/1
+dom/nodes/ParentNode-querySelector-nested.html 1/1
+dom/nodes/ParentNode-querySelector-nth-of-type-complex.html 1/1
+dom/nodes/ParentNode-querySelector-orphan-scope.html 2/2
+dom/nodes/ParentNode-querySelector-parent-context.html 1/1
+dom/nodes/ParentNode-querySelector-scope-in-not.html 1/1
+dom/nodes/ParentNode-querySelector-scope-numeric-id.xhtml 1/1
+dom/nodes/ParentNode-querySelector-scope.html 4/4
+dom/nodes/ParentNode-querySelector-shadowroot-nth-child.html 1/1
+dom/nodes/ParentNode-querySelector-svg-not-root.html 1/1
+dom/nodes/ParentNode-querySelector-tag-case.html 6/6
+dom/nodes/ParentNode-querySelector-underscore-local-name.xhtml 1/1
+dom/nodes/ParentNode-querySelector-xml-capitalization.window.html 3/3
+dom/nodes/ParentNode-querySelectorAll-case-insensitive-attribute-flag.html 2/2
+dom/nodes/ParentNode-querySelectorAll-namespace.html 1/1
+dom/nodes/ParentNode-querySelectorAll-nested-not-has.html 1/1
+dom/nodes/ParentNode-querySelectorAll-not-descendant.html 1/1
+dom/nodes/ParentNode-querySelectorAll-removed-elements.html 1/1
+dom/nodes/ParentNode-querySelectorAll-scope-change.html 1/1
+dom/nodes/ParentNode-querySelectorAll-scope-colon-id-class.html 2/2
+dom/nodes/ParentNode-querySelectorAll-svg-append.html 2/2
+dom/nodes/ParentNode-querySelectorAll-svg-class.html 1/1
+dom/nodes/ParentNode-querySelectors-exclusive.html 1/1
+dom/nodes/ParentNode-querySelectors-namespaces.html 1/1
+dom/nodes/ParentNode-querySelectors-space-and-dash-attribute-value.html 2/2
+dom/nodes/ParentNode-replaceChildren.html 27/31 [error: Uncaught Error: assert_equals: mutations.length expected 3 but got 4]
+  - Element.replaceChildren() should move nodes in the right order: assert_equals: mutations.length expected 1 but got 2
+  - DocumentFragment.replaceChildren() should move nodes in the right order: assert_equals: mutations.length expected 1 but got 2
+  - There should be a MutationRecord for the node removed from another parent node.: Test timed out
+  - and 1 more
+dom/nodes/ProcessingInstruction-escapes-1.xhtml 0/1
+  - ProcessingInstruction numeric escapes: cannot read property 'href' of undefined
+dom/nodes/ProcessingInstruction-in-doctype.xhtml 1/1
+dom/nodes/ProcessingInstruction-literal-1.xhtml 1/1
+dom/nodes/ProcessingInstruction-literal-2.xhtml 1/1
+dom/nodes/SameObject-collections.window.html 7/7
+dom/nodes/Text-constructor.html 16/16
+dom/nodes/Text-splitText.html 6/6
+dom/nodes/Text-wholeText.html 1/1
+dom/nodes/adoption.window.html 4/6
+  - adoptNode() and DocumentFragment with host: assert_equals: expected Document node with 2 children but got Document node with 0 children
+  - appendChild() and ShadowRoot: Nodes of type '#document-fragment' may not be inserted here.
+dom/nodes/append-on-Document.html 5/5
+dom/nodes/attach-shadow-realm-after-adoption.html 5/5
+dom/nodes/attr-identity-preserved-across-gc.html 3/3
+dom/nodes/attr-realm-preserved-across-adoption-cases.html 3/12
+  - NamedNodeMap item(): assert_true: expected true got false
+  - NamedNodeMap removeNamedItem(): assert_true: expected true got false
+  - Changing the value after adoption keeps the attribute: assert_true: expected true got false
+  - and 6 more
+dom/nodes/attr-realm-preserved-across-adoption.html 0/1
+  - Attribute takes the realm of the element's node document when it is added: assert_true: added before adoption expected true got false
+dom/nodes/attributes-namednodemap-cross-document.window.html 0/2
+  - Moving an attribute between documents: assert_equals: expected Document node with 0 children but got Document node with 2 children
+  - Replacing an attribute across documents: assert_equals: expected Document node with 0 children but got Document node with 2 children
+dom/nodes/attributes-namednodemap.html 8/8
+dom/nodes/attributes.html 65/67
+  - Toggling element with inline style should make inline style disappear: assert_equals: expected false but got true
+  - Own property names should only include all-lowercase qualified names for an HTML element in an HTML document: assert_array_equals: lengths differ, expected array ["0", "1", "2", "3", "4", "5", "g:h", "j"] length 8, got ["0", "1", "2", "3", "4", "5", "A:B", "c:D", "e:F", "g:h", "I", "j"] length 12
+dom/nodes/case.html 285/285
+dom/nodes/create-element-realm-after-adoption.html 5/5
+dom/nodes/getElementById-namespaced-id.html 0/4
+  - append a namespaced ID preserves ID lookup and form association: assert_array_equals: expected property 0 to be Element node <input name="field" required="" form="owner"></input> but got undefined (expected array [Element node <input name="field" required="" form="
+  - change a namespaced ID preserves ID lookup and form association: assert_array_equals: expected property 0 to be Element node <input name="field" required="" form="owner"></input> but got undefined (expected array [Element node <input name="field" required="" form="
+  - remove a namespaced ID preserves ID lookup and form association: assert_array_equals: expected property 0 to be Element node <input name="field" required="" form="owner"></input> but got undefined (expected array [Element node <input name="field" required="" form="
+  - and 1 more
+dom/nodes/getElementsByClassName-01.htm 1/1
+dom/nodes/getElementsByClassName-02.htm 1/1
+dom/nodes/getElementsByClassName-03.htm 1/1
+dom/nodes/getElementsByClassName-04.htm 1/1
+dom/nodes/getElementsByClassName-05.htm 1/1
+dom/nodes/getElementsByClassName-06.htm 1/1
+dom/nodes/getElementsByClassName-07.htm 1/1
+dom/nodes/getElementsByClassName-08.htm 1/1
+dom/nodes/getElementsByClassName-09.htm 1/1
+dom/nodes/getElementsByClassName-10.xml 1/1
+dom/nodes/getElementsByClassName-11.xml 1/1
+dom/nodes/getElementsByClassName-12.htm 1/1
+dom/nodes/getElementsByClassName-13.htm 1/1
+dom/nodes/getElementsByClassName-14.htm 2/2
+dom/nodes/getElementsByClassName-15.htm 1/1
+dom/nodes/getElementsByClassName-16.htm 1/1
+dom/nodes/getElementsByClassName-17.htm 1/1
+dom/nodes/getElementsByClassName-18.htm 1/1
+dom/nodes/getElementsByClassName-19.htm 1/1
+dom/nodes/getElementsByClassName-20.htm 1/1
+dom/nodes/getElementsByClassName-21.htm 1/1
+dom/nodes/getElementsByClassName-22.htm 1/1
+dom/nodes/getElementsByClassName-23.htm 1/1
+dom/nodes/getElementsByClassName-24.htm 1/1
+dom/nodes/getElementsByClassName-25.htm 1/1
+dom/nodes/getElementsByClassName-26.htm 1/1
+dom/nodes/getElementsByClassName-27.htm 1/1
+dom/nodes/getElementsByClassName-28.htm 1/1
+dom/nodes/getElementsByClassName-29.htm 1/1
+dom/nodes/getElementsByClassName-30.htm 1/1
+dom/nodes/getElementsByClassName-31.htm 1/1
+dom/nodes/getElementsByClassName-32.html 4/4
+dom/nodes/getElementsByClassName-empty-set.html 3/3
+dom/nodes/getElementsByClassName-whitespace-class-names.html 26/26
+dom/nodes/insert-adjacent.html 14/14
+dom/nodes/insertion-removing-steps/Node-append-form-and-script-from-fragment.html 1/1
+dom/nodes/insertion-removing-steps/Node-append-meta-referrer-and-script-from-fragment.html 0/1
+  - <meta name=referrer> gets processed and applied in the post-insertion steps: assert_equals: preMetaReferrer is the full URL; by the time the first script runs in its post-insertion steps, the later-inserted meta tag has not run its post-insertion steps, which is where meta tag
+dom/nodes/insertion-removing-steps/Node-appendChild-script-and-button-from-div.html 1/1
+dom/nodes/insertion-removing-steps/Node-appendChild-script-and-custom-from-fragment.html 1/1
+dom/nodes/insertion-removing-steps/Node-appendChild-script-and-default-style-meta-from-fragment.html 0/1
+  - Inserting <meta> that uses alternate stylesheets, applies the style during DOM post-insertion steps: getComputedStyle is not defined
+dom/nodes/insertion-removing-steps/Node-appendChild-script-and-div-from-fragment.html 1/1
+dom/nodes/insertion-removing-steps/Node-appendChild-script-and-iframe.html 4/4
+dom/nodes/insertion-removing-steps/Node-appendChild-script-and-source-from-fragment.html 0/1
+  - Empty <source> immediately sets media.networkState during DOM insertion, so that an earlier-running script can observe networkState: assert_array_equals: expected property 0 to be 3 but got undefined (expected array [3] got [undefined])
+dom/nodes/insertion-removing-steps/Node-appendChild-script-and-style.html 0/5
+  - An earlier-inserted <script> synchronously observes a later-inserted <style> (via a div) being applied: assert_array_equals: expected property 0 to be "sheet" but got null (expected array ["sheet", 2] got [null, undefined])
+  - An earlier-inserted <script> synchronously observes a later-inserted <style> (via a DocumentFragment) being applied: assert_array_equals: expected property 0 to be "sheet" but got null (expected array ["sheet", 2] got [null, undefined])
+  - Earlier-inserted <script> (via a DocumentFragment) observes a later-inserted <link rel=stylesheet> before its CSSStyleSheet is created: assert_array_equals: expected property 1 to be null but got undefined (expected array [true, null] got [true, undefined])
+  - and 2 more
+dom/nodes/insertion-removing-steps/Node-appendChild-script-in-script.html 0/1
+  - An outer script whose preparation/execution gets triggered by the insertion of a 'nested'/'inner' script, executes *before* the inner script executes: assert_array_equals: lengths differ, expected array ["s1", "s2", "s2ran"] length 3, got ["s2", "s1", "s1ran", "s2ran"] length 4
+dom/nodes/insertion-removing-steps/Node-appendChild-script-with-mutation-observer-takeRecords.html 0/1
+  - An inserted script should be able to observe its own mutation record with takeRecords: assert_equals: expected 1 but got 0
+dom/nodes/insertion-removing-steps/Node-appendChild-text-and-script-in-style.html 0/1 [error: Uncaught TypeError: cannot read property 'cssRules' of undefined]
+  - All style rules appended to a <style> element are inserted and script-observable to scripts inserted in the `<style>` element, by the time scripts exe: assert_array_equals: lengths differ, expected array [2] length 1, got [] length 0
+dom/nodes/insertion-removing-steps/Node-appendChild-text-in-script.html 1/1
+dom/nodes/insertion-removing-steps/Node-appendChild-three-scripts-from-fragment.html 1/1
+dom/nodes/insertion-removing-steps/Node-appendChild-three-scripts.html 1/1
+dom/nodes/insertion-removing-steps/blur-event.window.html 2/2
+dom/nodes/insertion-removing-steps/change-event.window.html 0/3
+  - <input> element does not fire change event upon DOM removal: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - <textarea> element does not fire change event upon DOM removal: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - <input type="date"> element does not fire change event upon DOM removal: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/nodes/insertion-removing-steps/frame-post-connection-steps.html 3/4
+  - Both frames and iframes create a child window when connected inside a shadow tree: assert_not_equals: Connected frames run post-connection steps in shadow trees got disallowed value null
+dom/nodes/insertion-removing-steps/insertion-removing-steps-iframe.window.html 1/4
+  - Removing steps (innerHTML): script does not run synchronously during iframe destruction: assert_false: iframe1 pagehide did not fire expected false got true
+  - Removing steps (replaceChildren): script does not run synchronously during iframe destruction: assert_false: iframe1 pagehide did not fire expected false got true
+  - Removing steps (remove): script does not run synchronously during iframe destruction: assert_false: iframe1 pagehide did not fire expected false got true
+dom/nodes/insertion-removing-steps/insertion-removing-steps-script.window.html 1/1
+dom/nodes/insertion-removing-steps/later-script-removed-by-earlier-script.html 2/2
+dom/nodes/insertion-removing-steps/script-does-not-run-on-child-removal.window.html 0/1
+  - Script execution is never triggered on child removals: assert_false: Removing child from valid script that has not already run, does not trigger execution expected false got true
+dom/nodes/live-collections-batched-mutations.window.html 2/2
+dom/nodes/moveBefore/Node-moveBefore.html 29/32
+  - moveBefore() returns undefined: assert_equals: moveBefore() returns undefined expected (undefined) undefined but got (object) Element node <div></div>
+  - Moving a node from a disconnected container to a disconnected new parent without a shared ancestor throws a HIERARCHY_REQUEST_ERR: assert_throws_dom: function "() => {     disconnectedDestination.moveBefore(p, null);   }" did not throw
+  - No custom element callbacks are run during disconnected moveBefore(): assert_array_equals: lengths differ, expected array [] length 0, got ["disconnected"] length 1
+dom/nodes/moveBefore/active-style-update.html 0/1 [error: Test named 'Releasing the pointer after moving the pressed element clears :active everywhere' specified 1 'cleanup' function, and 1 failed.]
+  - Releasing the pointer after moving the pressed element clears :active everywhere: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/nodes/moveBefore/child-style-preserve.html 0/1
+  - child-style-preserve: not a function
+dom/nodes/moveBefore/continue-css-animation-left.html 0/1 [timeout]
+  - Node.moveBefore should preserve CSS animation state (left): Test timed out
+dom/nodes/moveBefore/continue-css-animation-transform.html 0/0 [no result]
+dom/nodes/moveBefore/continue-css-transition-left-pseudo.html 0/1
+  - Node.moveBefore should preserve CSS transition state on pseudo-elements (left): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/nodes/moveBefore/continue-css-transition-left.html 0/1
+  - Node.moveBefore should preserve CSS transition state (left): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/nodes/moveBefore/continue-css-transition-transform-pseudo.html 0/1
+  - Node.moveBefore should preserve CSS transition state on pseudo-elements (transform): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/nodes/moveBefore/continue-css-transition-transform.html 0/1
+  - Node.moveBefore should preserve CSS transition state (transform): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/nodes/moveBefore/css-animation-commit-styles.html 0/1 [timeout]
+  - Calling commitStyles after Node.moveBefore should commit mid-transition value: Test timed out
+dom/nodes/moveBefore/css-transition-cross-document.html 0/1
+  - Moving a transition across documents should reset its state: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/nodes/moveBefore/css-transition-cross-shadow.html 0/1
+  - Moving an element with a transition across shadow boundaries preserves the transition: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/nodes/moveBefore/css-transition-to-disconnected-document.html 0/1
+  - Moving an element with a transition to a disconnected document should reset the transitionm state: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/nodes/moveBefore/css-transition-trigger.html 0/1
+  - Node.moveBefore should trigger CSS transition state (left) if needed: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/nodes/moveBefore/custom-element-move-reactions.html 3/7
+  - the element should stay connected during the callbacks: assert_array_equals: expected property 0 to be true but got false (expected array [true, true] got [false, true])
+  - When connectedMoveCallback is defined, it is called instead of disconnectedCallback/connectedCallback: assert_array_equals: lengths differ, expected array ["connectedMove"] length 1, got ["disconnected", "connected"] length 2
+  - Reactions to atomic move are called in order of element, not in order of operation: assert_array_equals: expected property 1 to be "outer connected" but got "inner disconnected" (expected array ["outer disconnected", "outer connected", "inner disconnected", "inner connected"] got ["o
+  - and 1 more
+dom/nodes/moveBefore/dialog-moveBefore-shadow-root.html 0/7 [error: Test named 'moveBefore of an open non-modal dialog into a ShadowRoot updates :focus-within' specified 1 'cleanup' function, and 1 failed.]
+  - moveBefore of an open non-modal dialog into a ShadowRoot updates :focus-within: not a function
+  - moveBefore of an element containing an open non-modal dialog into a ShadowRoot updates :focus-within: 
+  - moveBefore of an open non-modal dialog out of a ShadowRoot updates :focus-within: 
+  - and 4 more
+dom/nodes/moveBefore/fieldset-child-blur-event.html 1/1
+dom/nodes/moveBefore/fieldset-child-date-input-blur-event.html 1/1
+dom/nodes/moveBefore/fire-focusin-focusout.html 1/5
+  - Don't fire focusin/out when reparenting an element that has focus within: assert_array_equals: lengths differ, expected array ["button.onfocusin"] length 1, got [] length 0
+  - Don't fire focusin/out when moving to the same parent: assert_array_equals: lengths differ, expected array ["button.onfocusin"] length 1, got [] length 0
+  - Don't fire focusin and then correct when moving to an inert subtree: assert_array_equals: lengths differ, expected array ["button.onfocusin"] length 1, got [] length 0
+  - and 1 more
+dom/nodes/moveBefore/focus-preserve.html 1/5
+  - moveBefore() preserves focus and a backward selection in a text input: assert_equals: selectionDirection was set expected "backward" but got "none"
+  - Focus is fixed up after moveBefore() moves the focused element into an inert subtree: assert_equals: Focus is fixed up after a rendering update expected Element node <body> <script> "use strict";  function createTestNodes(t... but got Element node <button>Button</button>
+  - Focus is fixed up after moveBefore() moves the focused element into a hidden parent: assert_equals: Focus is fixed up after a rendering update expected Element node <body> <script> "use strict";  function createTestNodes(t... but got Element node <button>Button</button>
+  - and 1 more
+dom/nodes/moveBefore/focus-within.html 0/5
+  - focus-within should be updated when reparenting focused element directly: assert_array_equals: lengths differ, expected array ["HTML", "BODY", "old_parent", "button"] length 4, got [] length 0
+  - focus-within should be updated when reparenting an element that has focus within: assert_array_equals: lengths differ, expected array ["HTML", "BODY", "new_parent", "old_parent", "button"] length 5, got [] length 0
+  - focus-within should remain the same when moving to the same parent: assert_array_equals: lengths differ, expected array ["HTML", "BODY", "old_parent", "button"] length 4, got [] length 0
+  - and 2 more
+dom/nodes/moveBefore/form-associated-custom-element-reset.html 0/4
+  - Moving a non-form ID match updates custom control form owners in a document: not a function
+  - Moving a non-form ID match updates custom control form owners in a shadow tree: not a function
+  - Moving an ancestor of an ID match across a shadow boundary updates custom control form owners in both trees: not a function
+  - and 1 more
+dom/nodes/moveBefore/form-owner-after-move.html 4/28
+  - Moving a table containing both a parser-associated input and its form keeps the association: assert_equals: the input is associated with the form by the parser expected Element node <form id="table-moved-form"></form> but got null
+  - Moving a table containing both a parser-associated input and its form into another form keeps the association: assert_equals: the input is associated with the form by the parser expected Element node <form id="table-into-form-form"></form> but got null
+  - Moving a table containing both a parser-associated input and its form into a shadow root keeps the association: assert_equals: the input is associated with the form by the parser expected Element node <form id="table-into-shadow-form"></form> but got null
+  - and 21 more
+dom/nodes/moveBefore/fullscreen-preserve-ancestor.html 0/1
+  - moveBefore(): fullscreen is preserved when an ancestor of the fullscreen element moves: promise_test: Unhandled rejection with value: object "ReferenceError: trusted_request is not defined"
+dom/nodes/moveBefore/fullscreen-preserve-cross-origin-iframe-ancestor.html 0/1
+  - moveBefore(): fullscreen is preserved when a cross-origin iframe ancestor of the fullscreen element moves: promise_test: Unhandled rejection with value: object "TypeError: Failed to construct 'URL': Invalid URL"
+dom/nodes/moveBefore/fullscreen-preserve-into-display-none.html 0/1
+  - moveBefore(): fullscreen is preserved when the fullscreen element moves into a display: none parent and back: promise_test: Unhandled rejection with value: object "ReferenceError: trusted_request is not defined"
+dom/nodes/moveBefore/fullscreen-preserve-nested-iframe-ancestor.html 0/2 [timeout]
+  - moveBefore(): a nested fullscreen chain is preserved when the outer iframe moves: Test timed out
+  - moveBefore(): a nested fullscreen chain is preserved when the inner iframe moves within a document that is itself fullscreen: 
+dom/nodes/moveBefore/fullscreen-preserve-pending-request.html 0/1
+  - moveBefore(): a fullscreen request still pending when the element moves resolves on the moved element: promise_test: Unhandled rejection with value: object "ReferenceError: trusted_click is not defined"
+dom/nodes/moveBefore/fullscreen-preserve.html 0/1
+  - Document#fullscreenElement: promise_test: Unhandled rejection with value: object "ReferenceError: trusted_click is not defined"
+dom/nodes/moveBefore/hover-style-update.html 0/2
+  - Element loses hover when moved to different position: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Hover works immediately after moved: promise_test: Unhandled rejection with value: object "ReferenceError: getComputedStyle is not defined"
+dom/nodes/moveBefore/iframe-document-preserve.window.html 1/7
+  - moveBefore(): about:blank iframe's document is preserved: assert_equals: Document is preserved expected Document node with 1 child but got Document node with 1 child
+  - moveBefore(): simple same-origin document is preserved: assert_equals: Document is preserved expected Document node with 2 children but got Document node with 1 child
+  - moveBefore(): cross-origin iframe is preserved: remove new parent: promise_test: Unhandled rejection with value: object "TypeError: Failed to construct 'URL': Invalid URL"
+  - and 3 more
+dom/nodes/moveBefore/listed-form-element-reset.html 2/6
+  - Moving a non-form ID match updates form owners in a shadow tree: assert_equals: The form becomes the first ID match expected Element node <form id="moving-owner"></form> but got null
+  - Moving an ancestor of an ID match across a shadow boundary updates form owners in both trees: assert_equals: expected Element node <form id="moving-owner"></form> but got null
+  - Moving an input without an ID across a shadow boundary resets its form owner: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
+  - and 1 more
+dom/nodes/moveBefore/live-range-updates.html 3/3
+dom/nodes/moveBefore/modal-dialog.html 0/1
+  - when reparenting a modal dialog, the dialog should stay modal: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/nodes/moveBefore/moveBefore-child-list-selector-invalidation.html 0/9
+  - :has(> .marked) on the old and new parents: getComputedStyle is not defined
+  - :empty on the old and new parents when moving an element: getComputedStyle is not defined
+  - :empty on the old and new parents when moving a Text node: getComputedStyle is not defined
+  - and 6 more
+dom/nodes/moveBefore/moveBefore-custom-element-registry.html 0/4
+  - An element with the global registry keeps it when moved into a shadow root with a scoped registry: Illegal constructor
+  - An element with a scoped registry keeps it when moved out of its shadow root: Illegal constructor
+  - An element with a scoped registry keeps it when moved into a shadow root with a different scoped registry: Illegal constructor
+  - and 1 more
+dom/nodes/moveBefore/moveBefore-dir-auto-shadow-host.html 0/2
+  - moveBefore() inside a dir=auto shadow host keeps slot assignment consistent: not a function
+  - moveBefore() from a dir=auto parent into a different shadow host updates slot assignment: cannot set property 'width' of undefined
+dom/nodes/moveBefore/moveBefore-dir.html 1/1
+dom/nodes/moveBefore/moveBefore-disconnected-id-map.html 4/4
+dom/nodes/moveBefore/moveBefore-display-contents-detach.html 0/1
+  - moveBefore() of display:contents element updates layout to match new parent: not a function
+dom/nodes/moveBefore/moveBefore-display-lock-preserve.html 0/1
+  - moveBefore() of content-visibility elements preserves display lock state cleanly: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/nodes/moveBefore/moveBefore-first-letter-detach.html 0/3
+  - moveBefore() of element with ::first-letter into display:none updates cleanly: not a function
+  - moveBefore() of element with ::first-letter into visible container reattaches cleanly: not a function
+  - moveBefore() of child text span out of ::first-letter container updates ::first-letter: not a function
+dom/nodes/moveBefore/moveBefore-from-light-to-shadow.html 0/1
+  - moveBefore-from-light-to-shadow: not a function
+dom/nodes/moveBefore/moveBefore-id-map.html 1/4
+  - moveBefore() correctly updates id map when moving into shadow root: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
+  - moveBefore() correctly updates window map when moving id-mapped element into shadow root: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
+  - moveBefore() correctly updates id map when moving between shadow roots: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
+dom/nodes/moveBefore/moveBefore-image-map.html 0/3
+  - An image stops using a map that is moved into a shadow root: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - An image moved into a shadow root uses a map in the shadow root: promise_test: Unhandled rejection with value: object "HierarchyRequestError: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy."
+  - An area whose image was moved into a shadow root is no longer focusable: promise_test: Unhandled rejection with value: object "HierarchyRequestError: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy."
+dom/nodes/moveBefore/moveBefore-img-fallback-shadow-detach.html 0/1
+  - moveBefore() of <img> triggering fallback shadow root detaches light-DOM children: not a function
+dom/nodes/moveBefore/moveBefore-into-display-none.html 0/1
+  - moveBefore() into a display: none parent stops rendering the moved node: not a function
+dom/nodes/moveBefore/moveBefore-lang.html 1/1
+dom/nodes/moveBefore/moveBefore-legend-into-content-visibility-hidden.html 0/1
+  - moveBefore() of <legend> into content-visibility: hidden keeps old <fieldset> style updates working: not a function
+dom/nodes/moveBefore/moveBefore-name-map.html 1/3
+  - moveBefore() correctly updates name map when moving into shadow root: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
+  - moveBefore() correctly updates window map: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
+dom/nodes/moveBefore/moveBefore-nodeiterator.html 1/1
+dom/nodes/moveBefore/moveBefore-old-parent-removed-recalc.html 0/1
+  - Removing old parent immediately after moveBefore() preserves style recalc invariants: not a function
+dom/nodes/moveBefore/moveBefore-optgroup.html 0/3
+  - Moving an optgroup between selects moves its options with it: cannot read property 'textContent' of undefined
+  - An optgroup moved out of a select can be inserted into another select: cannot read property 'textContent' of undefined
+  - An optgroup moved out of a select renders like one inserted outside a select: cannot set property 'display' of undefined
+dom/nodes/moveBefore/moveBefore-option-recalc-style.html 1/1
+dom/nodes/moveBefore/moveBefore-parent-slot-changed-detach.html 0/3
+  - ParentSlotChanged() eagerly detaches display:contents children: cannot set property 'display' of undefined
+  - ParentSlotChanged() of <legend> into content-visibility:hidden keeps old fieldset clean: not a function
+  - ParentSlotChanged() preserves scroll offset on eager kAtomicMove detach: cannot set property 'cssText' of undefined
+dom/nodes/moveBefore/moveBefore-radio-groups.html 1/9
+  - A radio moved into a shadow root leaves the document's radio button group: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
+  - A radio moved into a shadow root joins the shadow root's radio button group: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
+  - A radio moved out of a shadow root joins the document's radio button group: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
+  - and 5 more
+dom/nodes/moveBefore/moveBefore-scroll-marker.html 0/1
+  - moveBefore() on element with ::scroll-marker inside contain:strict updates scroller cleanly: not a function
+dom/nodes/moveBefore/moveBefore-scroll-offset-preserve.html 2/2
+dom/nodes/moveBefore/moveBefore-selector-matching.html 0/1
+  - moveBefore() should invalidate target when descendant selector changes: getComputedStyle is not defined
+dom/nodes/moveBefore/moveBefore-shadow-boundary-id-change.html 0/2
+  - Changing the id of an element moved into a shadow root only updates the shadow root's id map: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
+  - Changing the id of an element moved out of a shadow root updates the document's id and name maps: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
+dom/nodes/moveBefore/moveBefore-shadow-host-id-map.html 4/4
+dom/nodes/moveBefore/moveBefore-shadow-inside.html 0/1
+  - moveBefore-shadow-inside: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/nodes/moveBefore/moveBefore-shadow-root.html 1/5
+  - moveBefore() into ShadowRoot, shadow host, and <slot> invalidates style and detaches unslotted elements: cannot read property 'querySelector' of null
+  - moveBefore() preserves active fallback state and invalidates style across same-task slot roundtrips: cannot read property 'querySelector' of null
+  - moveBefore() of a subtree across trees detaches assigned nodes only for slots in the source TreeScope: cannot read property 'querySelector' of null
+  - and 1 more
+dom/nodes/moveBefore/moveBefore-size-query.html 0/1
+  - moveBefore() between different size containers invalidates target: getComputedStyle is not defined
+dom/nodes/moveBefore/moveBefore-source-in-picture.html 0/1 [timeout]
+  - moveBefore() of <source> and <img> with <picture> defers source selection until post-move: Test timed out
+dom/nodes/moveBefore/moveBefore-style-roots.html 0/4
+  - moveBefore() of StyleInvalidationRoot clears old parent invalidation bits: getComputedStyle is not defined
+  - moveBefore() of StyleRecalcRoot into visible container updates recalc root: getComputedStyle is not defined
+  - moveBefore() of StyleRecalcRoot into display:none container clears recalc root: getComputedStyle is not defined
+  - and 1 more
+dom/nodes/moveBefore/mutation-observer-moved-subtree.window.html 1/1
+dom/nodes/moveBefore/mutation-observer.html 2/2
+dom/nodes/moveBefore/nonce.html 0/1
+  - Element nonce content attribute is not cleared after move: assert_equals: expected "" but got "8IBTHwOdqNKAWeKl7plt8g=="
+dom/nodes/moveBefore/object-crash-regression.html 1/1
+dom/nodes/moveBefore/pointer-events.html 0/1
+  - Pointer capture should not be released when moving: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/nodes/moveBefore/popover-preserve.html 0/1
+  - when reparenting an open popover, it shouldn't be closed automatically: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/nodes/moveBefore/preserve-render-blocking-script.html 0/1
+  - A moved script should keep its render-blocking state: assert_array_equals: expected property 0 to be "script" but got "render" (expected array ["script", "render"] got ["render", "script"])
+dom/nodes/moveBefore/preserve-render-blocking-style.html 0/1 [error: Uncaught ReferenceError: getComputedStyle is not defined]
+  - A moved script should keep its render-blocking state: promise_test: Unhandled rejection with value: object "ReferenceError: backgroundColorAtFirstRender is not defined"
+dom/nodes/moveBefore/relevant-mutations.html 0/0 [no result]
+dom/nodes/moveBefore/role-updates-after-move.html 0/1
+  - header elements role should become sectionheader when moved into a section: promise_test: Unhandled rejection with value: object "Error: get_computed_role is a testdriver.js function which cannot be run in this context."
+dom/nodes/moveBefore/script-move-before.html 1/2
+  - Synchronous script execution in HTMLScriptElement during moveBefore should be blocked: assert_false: <html:script> does not define moving steps which allow script execution. expected false got true
+dom/nodes/moveBefore/select-option-optgroup.html 1/2
+  - Option selectedness is updated on option and optgroup DOM moves: assert_true: A STILL selected after it is moved out expected true got false
+dom/nodes/moveBefore/selection-preserve.html 0/6
+  - moveBefore should not reset selection with preceding text: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - moveBefore resets selection that enters a subtree, when the whole selection is moved: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - moveBefore anchor node moved up to expand selection and absorb nodes: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - and 3 more
+dom/nodes/moveBefore/slotchange-events.html 1/4
+  - Moving default content into a slot fires 'slotchange' event: promise_test: Unhandled rejection with value: "Timeout; slotchange was not fired"
+  - Moving default content out of a slot fires 'slotchange' event: promise_test: Unhandled rejection with value: "Timeout; slotchange was not fired"
+  - Moving a slot runs the assign slottables algorithm: promise_test: Unhandled rejection with value: object "HierarchyRequestError: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy."
+dom/nodes/moveBefore/style-applies.html 0/1
+  - Moving a style inside the document should not affect whether it's applied: promise_test: Unhandled rejection with value: object "ReferenceError: getComputedStyle is not defined"
+dom/nodes/moveBefore/stylesheet-cascade-order.html 0/1 [timeout]
+  - Moving loaded link stylesheets updates their cascade order: Test timed out
+dom/nodes/moveBefore/stylesheet-no-refetch.html 0/1 [timeout]
+  - Moving a loaded link stylesheet preserves its resource: Test timed out
+dom/nodes/moveBefore/throws-exception.html 1/1
+dom/nodes/name-validation.html 4/5
+  - Valid and invalid characters in setAttribute, toggleAttribute, and createAttribute.: assert_throws_dom: element.toggleAttribute with false should throw an error for: code points: [115,112,97,99,101,32], string: "space " function "() => element.toggleAttribute(invalidAttributeName, fal
+dom/nodes/namespaced-attribute-mutations.html 15/24
+  - append a namespaced style attribute preserves HTML inline style: cannot read property 'color' of undefined
+  - change a namespaced style attribute preserves HTML inline style: cannot read property 'color' of undefined
+  - remove a namespaced style attribute preserves HTML inline style: cannot read property 'color' of undefined
+  - and 6 more
+dom/nodes/node-creation-realm.html 12/13
+  - Document.createAttribute() creates a node in the target document's realm: assert_true: is a top-level-realm Attr expected true got false
+dom/nodes/node-realm-adoption-after-frame-removal.html 0/3
+  - Never-wrapped node keeps its creation realm: subtree detached, iframe removed, then adopted: assert_true: keeps its creation realm expected true got false
+  - Never-wrapped node keeps its creation realm: iframe removed before adoption (subtree not pre-detached): assert_true: keeps its creation realm expected true got false
+  - Node reached through the adopting document still reports its creation realm (frame removed before adoption): assert_true: keeps its creation realm regardless of access path expected true got false
+dom/nodes/node-realm-mixed-across-adoption.html 1/4
+  - Element parsed into an adopted container takes the node-document realm, not the container's creation realm: assert_true: realm is the top-level document it was parsed into expected true got false
+  - Text parsed into an adopted container takes the node-document realm, not the container's creation realm: assert_true: realm is the top-level document it was parsed into expected true got false
+  - Never-wrapped node keeps its creation realm across multiple adoptions: assert_true: keeps its creation realm A across multiple adoptions expected true got false
+dom/nodes/node-realm-preserved-across-adoption.html 4/5
+  - Never-wrapped descendant keeps its creation realm after adoption: assert_true: is an inner-realm HTMLElement expected true got false
+dom/nodes/node-realm-preserved-across-frameless-adoption.html 0/4
+  - Built-in element from a frameless document keeps its creation realm after adoption: assert_true: is an inner-realm HTMLParagraphElement expected true got false
+  - Text node from a frameless document keeps its creation realm after adoption: assert_true: is an inner-realm Text expected true got false
+  - Comment node from a frameless document keeps its creation realm after adoption: assert_true: is an inner-realm Comment expected true got false
+  - and 1 more
+dom/nodes/node-realm-preserved-across-gc.html 2/2
+dom/nodes/post-connection-steps-shadow-tree.html 0/1
+  - Script post-connection steps run in a newly-connected shadow tree: assert_equals: script runs when its shadow-including tree becomes connected expected 1 but got 0
+dom/nodes/prepend-on-Document.html 5/5
+dom/nodes/processing-instruction-attributes-clone-and-range.html 0/136
+  - cloneNode() preserves processing instruction attributes (source: html-dom): not a function
+  - Cloned processing instruction has an independent attribute list (source: html-dom): not a function
+  - cloneNode() reflects attributes modified before cloning (source: html-dom): not a function
+  - and 133 more
+dom/nodes/processing-instruction-attributes-greater-than.html 0/21
+  - "name=\"p\" ><lol" yields no attributes (source: html-dom): not a function
+  - "name=\"p\" ><lol></oops>" yields no attributes (source: html-dom): not a function
+  - "name=\"p\" ><lol=\"lol\" other=\"q\"" yields no attributes (source: html-dom): not a function
+  - and 18 more
+dom/nodes/processing-instruction-attributes.html 0/754
+  - Processing instruction in main parser: not a function
+  - Processing instruction attribute parsing rejects unquoted attributes from html-dom: not a function
+  - Malformed pseudo-attributes "name=\"p\" name=\"q\"" yield no attributes (source: html-dom): not a function
+  - and 751 more
+dom/nodes/processing-instruction-toggleAttribute.html 0/16
+  - toggleAttribute(name) adds absent attribute (html): not a function
+  - toggleAttribute(name) removes present attribute (html): not a function
+  - toggleAttribute(name, true) adds absent attribute (html): not a function
+  - and 13 more
+dom/nodes/query-target-in-load-event.html 0/1
+  - document.querySelector(":target") must work when called in the window.load event: assert_equals: expected "PASS" but got "FAIL"
+dom/nodes/querySelector-empty-id.html 1/1
+dom/nodes/querySelector-id-nth-child.html 2/2
+dom/nodes/querySelector-mixed-case.html 1/1
+dom/nodes/remove-and-adopt-thcrash.html 0/1
+  - Check that removing a node and then adopting its parent into a different window/document doesn't crash.: cannot read property 'document' of null
+dom/nodes/remove-next-sibling-during-replace-with.html 1/1
+dom/nodes/remove-unscopable.html 0/6
+  - before() should be unscopable: cannot read property 'before' of undefined
+  - after() should be unscopable: cannot read property 'after' of undefined
+  - replaceWith() should be unscopable: cannot read property 'replaceWith' of undefined
+  - and 3 more
+dom/nodes/rootNode.html 5/5
+dom/nodes/svg-template-querySelector.html 3/3
+dom/observable/tentative/idlharness.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/observable.tentative.idl."
+dom/observable/tentative/observable-catch.any.html 0/9
+  - catch(): Returns an Observable that is a pass-through for next()/complete(): Observable is not defined
+  - catch(): Handle errors from source and flatten to a new Observable: Observable is not defined
+  - catch(): Errors thrown in the catch() callback are sent to the consumer's error handler: Observable is not defined
+  - and 6 more
+dom/observable/tentative/observable-constructor.any.html 0/44
+  - Observable constructor: assert_implements: The Observable interface is not implemented undefined
+  - subscribe() can be called with no arguments: Observable is not defined
+  - Subscriber interface is not constructible: assert_implements: The Subscriber interface is not implemented undefined
+  - and 41 more
+dom/observable/tentative/observable-constructor.window.html 0/4
+  - No observer handlers can be invoked in detached document: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - Subscriber.error() does not "report the exception" even when an `error()` handler is not present, when it is invoked in a detached document: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - Cannot subscribe to an Observable in a detached document: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - and 1 more
+dom/observable/tentative/observable-drop.any.html 0/7
+  - drop(): Observable should skip the first n values from the source observable, then pass through the rest of the values and completion: Observable is not defined
+  - drop(): Observable passes through errors from source Observable: Observable is not defined
+  - drop(): Observable passes through errors from source observable even before drop count is met: Observable is not defined
+  - and 4 more
+dom/observable/tentative/observable-event-target-incumbent.html 0/0 [no result]
+dom/observable/tentative/observable-event-target-window-realm.window.html 0/4
+  - EventTarget.prototype.when.call creates Observable in the receiver Window's realm: assert_implements: EventTarget.prototype.when is supported undefined
+  - EventTarget.prototype.when on a detached iframe Window preserves the receiver realm: assert_implements: EventTarget.prototype.when is supported undefined
+  - EventTarget.prototype.when preserves receiver realm when receiver iframe is detached in options getter: assert_implements: EventTarget.prototype.when is supported undefined
+  - and 1 more
+dom/observable/tentative/observable-event-target.any.html 0/3
+  - EventTarget.when() returns an Observable: assert_implements: The EventTarget interface has an `when` method undefined
+  - Aborting the subscription should stop the emission of events: not a function
+  - EventTarget Observables can multicast subscriptions for event handling: not a function
+dom/observable/tentative/observable-event-target.window.html 0/3
+  - EventTarget Observables can listen for events in the capturing or bubbling phase: not a function
+  - EventTarget Observables can be 'passive': not a function
+  - EventTarget.when() keeps the callbacks of an active subscription alive: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/observable/tentative/observable-every.any.html 0/10
+  - every(): Promise resolves to true if all values pass the predicate: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - every(): Promise resolves to false if any value fails the predicate: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - every(): Abort the subscription to the source if the predicate does not pass: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - and 7 more
+dom/observable/tentative/observable-filter.any.html 0/6
+  - filter(): Returned Observable filters out results based on predicate: Observable is not defined
+  - filter(): Errors thrown in filter predicate are emitted to Observer error() handler: Observable is not defined
+  - filter(): Passes complete() through from source Observable: Observable is not defined
+  - and 3 more
+dom/observable/tentative/observable-finally.any.html 0/10
+  - finally(): Mirrors all values and completions from source: Observable is not defined
+  - finally(): Mirrors all values and errors from the source: Observable is not defined
+  - finally(): Callback handler fires BEFORE the source observable completes: Observable is not defined
+  - and 7 more
+dom/observable/tentative/observable-find.any.html 0/6
+  - find(): Promise resolves with the first value that passes the predicate: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - find(): Promise resolves with undefined if no value passes the predicate: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - find(): Promise rejects with the error emitted from the source Observable: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - and 3 more
+dom/observable/tentative/observable-first.any.html 0/5
+  - first(): Promise resolves with the first value from the source Observable: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - first(): Promise rejects with the error emitted from the source Observable: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - first(): Promise rejects with RangeError when source Observable completes without emitting any values: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - and 2 more
+dom/observable/tentative/observable-flatMap.any.html 0/7
+  - flatMap(): Flattens simple source Observable properly: Observable is not defined
+  - flatMap(): Returned Observable passes through source Observable errors: Observable is not defined
+  - flatMap(): Outer Subscription synchronously becomes inactive when an 'inner' Observable emits an error: Observable is not defined
+  - and 4 more
+dom/observable/tentative/observable-forEach.any.html 0/6
+  - forEach(): Visitor callback called synchronously for each value: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - Errors thrown by Observable reject the returned promise: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - Errors pushed by Observable reject the returned promise: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - and 3 more
+dom/observable/tentative/observable-forEach.window.html 0/2
+  - forEach()'s internal observer's next steps do not crash in a detached document: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - forEach()'s internal observer's next steps do not crash when visitor callback detaches the document: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+dom/observable/tentative/observable-from-iterable-abort-incumbent.html 0/5 [timeout]
+  - Cross-origin navigation cancel preserves Observable.from(asyncIterable) subscription incumbent: Test timed out
+  - Same-origin multi-realm Observable.from(asyncIterable) abort preserves subscribing incumbent: 
+  - Same-origin multi-realm Observable.from(syncIterable) abort preserves subscribing incumbent: 
+  - and 2 more
+dom/observable/tentative/observable-from.any.html 0/48
+  - from(): Observable.from() is a function: Observable is not defined
+  - from(): Failed conversions: assert_throws_js: Number cannot convert to an Observable function "() => Observable.from(10)" threw object "ReferenceError: Observable is not defined" ("ReferenceError") expected instance of function 
+  - from(): Given an observable, it returns that exact observable: not a function
+  - and 45 more
+dom/observable/tentative/observable-from.window.html 0/2
+  - from(): Sync iterable: exception thrown by return() during an abort triggered from another realm is reported to the subscriber's global, not thrown in: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - from(): Sync iterable: exception thrown by return() after it detaches the document is not reported and does not escape abort(): promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+dom/observable/tentative/observable-inspect.any.html 0/13
+  - inspect(): Provides a pre-subscription subscribe callback: Observable is not defined
+  - inspect(): Provides a way to tap into the values and completions of the source observable using an observer: Observable is not defined
+  - inspect(): Error handler does not stop error from being reported to the global, when subscriber does not pass error handler: Observable is not defined
+  - and 10 more
+dom/observable/tentative/observable-last.any.html 0/5
+  - last(): Promise resolves to last value: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - last(): Promise rejects with emitted error: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - last(): Promise rejects with RangeError when source Observable completes without emitting any values: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - and 2 more
+dom/observable/tentative/observable-map.any.html 0/6
+  - map(): Maps values correctly: Observable is not defined
+  - map(): Mapper errors are emitted to Observer error() handler: Observable is not defined
+  - map(): Passes complete() through from source Observable: Observable is not defined
+  - and 3 more
+dom/observable/tentative/observable-map.window.html 0/1
+  - map()'s internal observer's next steps do not crash in a detached document: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+dom/observable/tentative/observable-reduce.any.html 0/8
+  - reduce(): Reduces the values of the Observable, starting with the initial seed value: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - reduce(): Rejects if the source observable emits an error: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - reduce(): Seeds with the first value of the source, if no initial value is provided: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - and 5 more
+dom/observable/tentative/observable-some.any.html 0/7
+  - some(): subscriber is inactive after the first value that passes the predicate, because the source was unsubscribed from: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - observable-some: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - observable-some 1: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - and 4 more
+dom/observable/tentative/observable-switchMap.any.html 0/6
+  - switchMap(): result subscribes to one inner observable at a time, unsubscribing from the previous active one when a new one replaces it: Observable is not defined
+  - switchMap(): result does not complete when the source observable completes, if the inner observable is still active: Observable is not defined
+  - switchMap(): result emits an error if Mapper callback throws an error: Observable is not defined
+  - and 3 more
+dom/observable/tentative/observable-take.any.html 0/6
+  - take(): Takes the first N values from the source observable, then completes: Observable is not defined
+  - take(): Forwards complete()s that happen before the take count is met, and unsubscribes from source Observable: Observable is not defined
+  - take(): Should forward errors from the source observable: Observable is not defined
+  - and 3 more
+dom/observable/tentative/observable-takeUntil.any.html 0/12
+  - takeUntil subscribes to source Observable and mirrors it uninterrupted: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - takeUntil subscribes to notifier: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - takeUntil: notifier next() unsubscribes from notifier: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - and 9 more
+dom/observable/tentative/observable-takeUntil.window.html 0/2
+  - takeUntil(): notifier Observable detaches document before source Observable would be subscribed to: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - takeUntil(): Source and notifier internal observers do not crash in a detached document: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+dom/observable/tentative/observable-toArray.any.html 0/6
+  - toArray(): basic next/complete: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - toArray(): first error() rejects promise; subsequent error()s report the exceptions: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - toArray(): complete() resolves promise; subsequent error()s report the exceptions: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
+  - and 3 more
+dom/ranges/Range-adopt-test.html 2/4
+  - Parentless range container moved to another document with appendChild: Removing the only element in the range must collapse the range: assert_equals: expected 0 but got 1
+  - Range container's parentless container moved to another document with appendChild: Removing the only element in the range must collapse the range: assert_equals: expected 0 but got 1
+dom/ranges/Range-attribute-nodes.html 1/26
+  - setStart() to an Attr node at offset 0 is allowed: Nodes of type 'Attr' may not be inserted inside nodes of this type.
+  - setEnd() to an Attr node at offset 0 is allowed: Nodes of type 'Attr' may not be inserted inside nodes of this type.
+  - setStart() to an Attr node past its length (0) throws IndexSizeError: assert_throws_dom: function "() => range.setStart(attr, 1)" threw object "HierarchyRequestError: Nodes of type 'Attr' may not be inserted inside nodes of this type." that is not a DOMException IndexSi
+  - and 22 more
+dom/ranges/Range-attributes.html 1/1
+dom/ranges/Range-cloneContents-around-shadow.html 25/25
+dom/ranges/Range-cloneContents-in-ShadowRoot.html 4/4
+dom/ranges/Range-cloneContents.html 0/0 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-cloneRange.html 62/62 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-collapse.html 186/186 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-commonAncestorContainer-2.html 6/6
+dom/ranges/Range-commonAncestorContainer.html 63/63 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-compareBoundaryPoints.html 9313/9313 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-comparePoint-2.html 3/3
+dom/ranges/Range-comparePoint.html 5580/5580 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-constructor.html 1/1
+dom/ranges/Range-deleteContents-around-shadow.html 27/27
+dom/ranges/Range-deleteContents-in-ShadowRoot.html 4/4
+dom/ranges/Range-deleteContents.html 0/0 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-detach.html 1/1
+dom/ranges/Range-extractContents-around-shadow.html 44/44
+dom/ranges/Range-extractContents-dynamic-end.html 1/1
+dom/ranges/Range-extractContents-in-ShadowRoot.html 4/4
+dom/ranges/Range-extractContents.html 0/0 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-in-shadow-after-the-shadow-removed.html 0/2
+  - Range in shadow should stay in the shadow after the host is removed: Failed to execute 'attachShadow' on 'Element': The provided value 'null' is not a valid enum value of type ShadowRootMode.
+  - Range in shadow should stay in the shadow after the host parent is removed: Failed to execute 'attachShadow' on 'Element': The provided value 'null' is not a valid enum value of type ShadowRootMode.
+dom/ranges/Range-insertNode.html 0/0 [no result, Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-intersectsNode-2.html 1/1
+dom/ranges/Range-intersectsNode-binding.html 1/1
+dom/ranges/Range-intersectsNode-shadow.html 1/1
+dom/ranges/Range-intersectsNode.html 2356/2356 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-isPointInRange.html 5733/5733 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-mutations-appendChild.html 70/70 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-mutations-appendData.html 384/384 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-mutations-dataChange.html 2808/2808 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-mutations-deleteData.html 564/564 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-mutations-insertBefore.html 76/76 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-mutations-insertData.html 382/382 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-mutations-normalize.html 2/6
+  - Live range updates properly when its boundaries span multiple merged text nodes: assert_equals: expected 10 but got 19
+  - Live range updates properly when collapsed into single merged text node in range of multiple: assert_equals: expected 5 but got 14
+  - Live range updates properly when its boundaries are initially indices to merged nodes: assert_equals: expected 3 but got 12
+  - and 1 more
+dom/ranges/Range-mutations-removeChild.html 20/20 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-mutations-replaceChild.html 60/60 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-mutations-replaceData.html 1146/1146 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-mutations-splitText.html 116/116 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-selectNode.html 292/292 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-set.html 10920/10920 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/Range-stringifier.html 5/5
+dom/ranges/Range-surroundContents.html 0/0 [no result, Uncaught TypeError: cannot set property 'display' of undefined]
+dom/ranges/StaticRange-constructor.html 0/17
+  - Construct static range with Element container: StaticRange is not defined
+  - Construct static range with Text container: StaticRange is not defined
+  - Construct static range with Element startContainer and Text endContainer: StaticRange is not defined
+  - and 14 more
+dom/ranges/tentative/OpaqueRange-auto-disconnect.html 0/17
+  - OpaqueRange disconnected on element removal (textarea): not a function
+  - All OpaqueRanges disconnected on element removal (textarea): not a function
+  - Element accepts new OpaqueRanges after re-insertion (textarea): not a function
+  - and 14 more
+dom/ranges/tentative/OpaqueRange-basic.html 0/3
+  - Tests createValueRange returns OpaqueRange that extends AbstractRange.: not a function
+  - OpaqueRange handles createValueRange correctly.: not a function
+  - OpaqueRange handles empty value correctly.: not a function
+dom/ranges/tentative/OpaqueRange-disconnect.html 0/5
+  - disconnect() resets range state and geometry.: not a function
+  - disconnect() is idempotent.: not a function
+  - disconnect() stops live offset updates.: not a function
+  - and 2 more
+dom/ranges/tentative/OpaqueRange-display-none.html 0/18
+  - createValueRange works on display:none element (input): cannot set property 'display' of undefined
+  - OpaqueRange offsets survive repeated display:none cycles (input): not a function
+  - element.value replacement updates range during display:none (input): not a function
+  - and 15 more
+dom/ranges/tentative/OpaqueRange-geometry-basic.html 0/14
+  - Collapsed caret geometry (input): cannot set property 'fontFamily' of undefined
+  - Simple selection geometry (input): cannot set property 'fontFamily' of undefined
+  - Geometry empty after control removal (input): cannot set property 'fontFamily' of undefined
+  - and 11 more
+dom/ranges/tentative/OpaqueRange-geometry-complexity-and-visibility.html 0/6
+  - Bidirectional mixed text full selection geometry (input): cannot set property 'fontFamily' of undefined
+  - Surrogate pair width normalization invariants (input): cannot set property 'fontFamily' of undefined
+  - visibility:hidden caret geometry (input): not a function
+  - and 3 more
+dom/ranges/tentative/OpaqueRange-geometry-multiline.html 0/13
+  - OpaqueRange on first line of multiline textarea: cannot set property 'fontFamily' of undefined
+  - OpaqueRange on second line of textarea: cannot set property 'fontFamily' of undefined
+  - OpaqueRange on third line of textarea: cannot set property 'fontFamily' of undefined
+  - and 10 more
+dom/ranges/tentative/OpaqueRange-geometry-mutations.html 0/12
+  - Input live insertion/deletion adjustments: cannot set property 'fontFamily' of undefined
+  - Textarea interior deletion & insertion adjustments: cannot set property 'fontFamily' of undefined
+  - Insertion inside expands width (input): cannot set property 'fontFamily' of undefined
+  - and 9 more
+dom/ranges/tentative/OpaqueRange-highlight.html 0/8
+  - OpaqueRange can be added to and deleted from a Highlight (input): CSS is not defined
+  - OpaqueRange mixed with DOM Range in same Highlight (input): CSS is not defined
+  - Disconnected OpaqueRange remains in Highlight but is collapsed (input): CSS is not defined
+  - and 5 more
+dom/ranges/tentative/OpaqueRange-highlightsFromPoint.html 0/11
+  - highlightsFromPoint returns OpaqueRange highlight (input): CSS is not defined
+  - highlightsFromPoint returns empty outside control (input): CSS is not defined
+  - highlightsFromPoint returns empty for disconnected OpaqueRange (input): CSS is not defined
+  - and 8 more
+dom/ranges/tentative/OpaqueRange-interactive-basic.html 0/16
+  - Insertion: at start boundary keeps start; end extends (multi-char) (input).: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Insertion: inside range extends end by length (input).: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Insertion: at end boundary leaves offsets unchanged (multi-char) (input).: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 13 more
+dom/ranges/tentative/OpaqueRange-interactive-overlap-and-selection.html 0/10
+  - Overlap: partial overlap at start (delete selection) (input).: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Overlap: partial overlap at end (delete selection) (input).: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Selection deletion: delete selection exactly equal to range (collapse) (input).: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 7 more
+dom/ranges/tentative/OpaqueRange-offset.html 0/11
+  - createValueRange with single character in textarea.: not a function
+  - createValueRange with empty control in textarea.: not a function
+  - createValueRange boundary positions in textarea.: not a function
+  - and 8 more
+dom/ranges/tentative/OpaqueRange-programmatic-updates.html 0/28
+  - Full replace collapses to start (shorter & longer) (input): not a function
+  - Full replace from whole-old range collapses to 0 (input): not a function
+  - Full replace (equal length) collapses to 0 (input): not a function
+  - and 25 more
+dom/ranges/tentative/OpaqueRange-range-updates.html 0/4
+  - createValueRange creates independent ranges on same element.: not a function
+  - createValueRange works on different form controls.: not a function
+  - createValueRange works with disconnected form controls.: not a function
+  - and 1 more
+dom/ranges/tentative/OpaqueRange-supported-elements.html 0/6
+  - createValueRange should work on textarea.: not a function
+  - createValueRange should work on input[type=text].: not a function
+  - createValueRange should work on input[type=search].: not a function
+  - and 3 more
+dom/ranges/tentative/OpaqueRange-unsupported-elements.html 0/1
+  - createValueRange throws NotSupportedError for unsupported input types.: HTML5_INPUT_TYPES is not defined
+dom/ranges/tentative/OpaqueRange-update-event-order.html 0/4
+  - Event order: OpaqueRange updates between beforeinput and input (input).: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Canceled beforeinput leaves OpaqueRange unchanged (input).: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Event order: OpaqueRange updates between beforeinput and input (textarea).: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 1 more
+dom/ranges/tentative/OpaqueRange-validation.html 0/2
+  - createValueRange throws IndexSizeError for out-of-bounds offsets.: assert_throws_dom: function "() => textarea.createValueRange(10, 15)" threw object "TypeError: not a function" that is not a DOMException IndexSizeError: property "code" is equal to undefined, expecte
+  - createValueRange handles all range types correctly: forward, backwards, and out-of-bounds.: not a function
+dom/svg-insert-crash.html 1/1
+dom/traversal/NodeFilter-constants.html 1/2
+  - Constants for whatToShow on NodeFilter interface object.: assert_equals: Object [object NodeFilter] value for SHOW_ALL is wrong expected 4294967295 but got 2147483647
+dom/traversal/NodeIterator-removal-during-filtering.html 2/4
+  - Removing the accepted node during its own filtering retargets the reference and returns the filtered node: assert_equals: referenceNode retargeted to a expected Element node <a-el></a-el> but got Element node <b-el></b-el>
+  - Removing an ancestor of the in-flight position during filtering, pointer before it, with no following node within root: assert_equals: reference retargeted to a1, not detached b1 expected Element node <a1-el></a1-el> but got Element node <b1-el></b1-el>
+dom/traversal/NodeIterator-removal.html 23/23 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/traversal/NodeIterator.html 766/766 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/traversal/TreeWalker-acceptNode-filter-cross-realm-null-browsing-context.html 0/1
+  - TreeWalker: NodeFilter from detached iframe doesn't get called: assert_true: expected true got false
+dom/traversal/TreeWalker-acceptNode-filter-cross-realm.html 0/5
+  - NodeFilter is cross-realm plain object without 'acceptNode' property: assert_throws_js: function "() => { walker.firstChild(); }" threw object "TypeError: The filter has no acceptNode function." ("TypeError") expected instance of function "function TypeError() {     [na
+  - NodeFilter is cross-realm plain object with non-callable 'acceptNode' property: assert_throws_js: function "() => { walker.firstChild(); }" threw object "TypeError: The filter has no acceptNode function." ("TypeError") expected instance of function "function TypeError() {     [na
+  - NodeFilter is cross-realm plain object with revoked Proxy as 'acceptNode' property: assert_throws_js: function "() => { walker.firstChild(); }" threw object "TypeError: revoked proxy" ("TypeError") expected instance of function "function TypeError() {     [native code] }" ("TypeError
+  - and 2 more
+dom/traversal/TreeWalker-acceptNode-filter.html 14/14
+dom/traversal/TreeWalker-basic.html 6/6
+dom/traversal/TreeWalker-currentNode.html 4/4
+dom/traversal/TreeWalker-nextNode-detached-currentNode.window.html 3/3
+dom/traversal/TreeWalker-previousNodeLastChildReject.html 1/1
+dom/traversal/TreeWalker-previousSiblingLastChildSkip.html 1/1
+dom/traversal/TreeWalker-realm.html 2/2
+dom/traversal/TreeWalker-traversal-reject.html 6/6
+dom/traversal/TreeWalker-traversal-skip-most.html 2/2
+dom/traversal/TreeWalker-traversal-skip.html 6/6
+dom/traversal/TreeWalker-walking-outside-a-tree.html 1/1
+dom/traversal/TreeWalker.html 761/761 [error: Uncaught TypeError: cannot set property 'display' of undefined]
+dom/window-extends-event-target.html 3/3
+dom/xpath-evaluation-detached-nodes.html 0/19
+  - ORDERED_NODE_SNAPSHOT_TYPE with union of connected element and detached attribute: XPathResult is not defined
+  - ORDERED_NODE_ITERATOR_TYPE with union of connected element and detached attribute: XPathResult is not defined
+  - FIRST_ORDERED_NODE_TYPE with union of connected element and detached attribute: XPathResult is not defined
+  - and 16 more
+dom/xpath-result-single-node-value-nullable.html 0/1
+  - singleNodeValue should be nullable: XPathResult is not defined

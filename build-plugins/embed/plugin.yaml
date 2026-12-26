@@ -1,0 +1,10 @@
+tasks:
+  write:
+    action: !io.github.yuroyami.buildplugins.embed.writeEmbedded
+      sourceDir: ${module.rootDir}/embed
+      packageName: ${pluginSettings.packageName}
+      outputDir: ${taskOutputDir}
+
+generated:
+  sources:
+    - directory: ${tasks.write.action.outputDir}

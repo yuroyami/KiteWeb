@@ -1,0 +1,738 @@
+public abstract interface class io/github/yuroyami/kiteweb/protocol/Answer : io/github/yuroyami/kiteweb/protocol/Message {
+	public static final field Companion Lio/github/yuroyami/kiteweb/protocol/Answer$Companion;
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/Answer$Companion {
+	public final fun decode ([B)Lio/github/yuroyami/kiteweb/protocol/Answer;
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/Answer$DefaultImpls {
+	public static fun toBytes (Lio/github/yuroyami/kiteweb/protocol/Answer;)[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/Answer$Response : io/github/yuroyami/kiteweb/protocol/Answer {
+	public fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/util/List;[BLjava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getBody ()[B
+	public final fun getError ()Ljava/lang/String;
+	public final fun getHeaders ()Ljava/util/List;
+	public final fun getStatus ()I
+	public final fun getStatusText ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/Answer$Text : io/github/yuroyami/kiteweb/protocol/Answer {
+	public fun <init> (Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getText ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/BytePipe : io/github/yuroyami/kiteweb/protocol/PageHost {
+	public fun <init> (Lio/github/yuroyami/kiteweb/protocol/PageHost;)V
+	public fun ask (Lio/github/yuroyami/kiteweb/protocol/Question;)Lio/github/yuroyami/kiteweb/protocol/Answer;
+	public final fun getBytes ()J
+	public final fun pass (Lio/github/yuroyami/kiteweb/protocol/ToPage;)Lio/github/yuroyami/kiteweb/protocol/ToPage;
+	public fun send (Lio/github/yuroyami/kiteweb/protocol/FromPage;)V
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ByteReader {
+	public fun <init> ([B)V
+	public final fun byte ()I
+	public final fun bytes ()[B
+	public final fun count (I)I
+	public static synthetic fun count$default (Lio/github/yuroyami/kiteweb/protocol/ByteReader;IILjava/lang/Object;)I
+	public final fun double ()D
+	public final fun flag ()Z
+	public final fun float ()F
+	public final fun floats ()[F
+	public final fun int ()I
+	public final fun ints ()[I
+	public final fun isAtEnd ()Z
+	public final fun list (Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public final fun long ()J
+	public final fun pairs ()Ljava/util/List;
+	public final fun text ()Ljava/lang/String;
+	public final fun textOrNull ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ByteWriter {
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun byte (I)V
+	public final fun bytes ([B)V
+	public final fun double (D)V
+	public final fun flag (Z)V
+	public final fun float (F)V
+	public final fun floats ([F)V
+	public final fun getSize ()I
+	public final fun int (I)V
+	public final fun ints ([I)V
+	public final fun list (Ljava/util/Collection;Lkotlin/jvm/functions/Function2;)V
+	public final fun long (J)V
+	public final fun pairs (Ljava/util/List;)V
+	public final fun text (Ljava/lang/String;)V
+	public final fun textOrNull (Ljava/lang/String;)V
+	public final fun toByteArray ()[B
+}
+
+public abstract interface class io/github/yuroyami/kiteweb/protocol/FromPage : io/github/yuroyami/kiteweb/protocol/Message {
+	public static final field Companion Lio/github/yuroyami/kiteweb/protocol/FromPage$Companion;
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Address : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;IIZ)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getIndex ()I
+	public final fun getLength ()I
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun isNew ()Z
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Call : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getId ()I
+	public final fun getJson ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Cancel : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (I)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getId ()I
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Clipboard : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getHtml ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$CloseWindow : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> ()V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Companion {
+	public final fun decode ([B)Lio/github/yuroyami/kiteweb/protocol/FromPage;
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Console : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getLevel ()Ljava/lang/String;
+	public final fun getLine ()I
+	public final fun getText ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$ContentSize : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (FF)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getHeight ()F
+	public final fun getWidth ()F
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$CookieWrite : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getText ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Cursor : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getName ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$DefaultImpls {
+	public static fun toBytes (Lio/github/yuroyami/kiteweb/protocol/FromPage;)[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Download : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;[B)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getBytes ()[B
+	public final fun getName ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Evaluated : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getError ()Ljava/lang/String;
+	public final fun getId ()I
+	public final fun getJson ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Feature : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getName ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Fullscreen : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Z)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun isOn ()Z
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Icon : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getUrl ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Input : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (ZLjava/lang/String;Ljava/lang/String;FFFFLjava/lang/String;II)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getEnd ()I
+	public final fun getHeight ()F
+	public final fun getHint ()Ljava/lang/String;
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getStart ()I
+	public final fun getText ()Ljava/lang/String;
+	public final fun getWidth ()F
+	public final fun getX ()F
+	public final fun getY ()F
+	public final fun isActive ()Z
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Loading : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (I)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getState ()I
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Navigate : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[BLjava/lang/String;ZZLjava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getBody ()[B
+	public final fun getByPerson ()Z
+	public final fun getContentType ()Ljava/lang/String;
+	public final fun getMethod ()Ljava/lang/String;
+	public final fun getReferrer ()Ljava/lang/String;
+	public final fun getTarget ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun isReplacing ()Z
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$OpenWindow : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getFeatures ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Paint : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> ([B)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getList ()[B
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Picker : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getAccept ()Ljava/lang/String;
+	public final fun getId ()I
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getOptions ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public final fun isMultiple ()Z
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Post : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getJson ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Request : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/util/List;[BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getBody ()[B
+	public final fun getCache ()Ljava/lang/String;
+	public final fun getCredentials ()Ljava/lang/String;
+	public final fun getDestination ()Ljava/lang/String;
+	public final fun getHeaders ()Ljava/util/List;
+	public final fun getId ()I
+	public final fun getMethod ()Ljava/lang/String;
+	public final fun getMode ()Ljava/lang/String;
+	public final fun getOrigin ()Ljava/lang/String;
+	public final fun getRedirect ()Ljava/lang/String;
+	public final fun getReferrer ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$ScriptsEnded : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getReason ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Slots : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getJson ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Snapshot : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (I[BFF)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getHeight ()F
+	public final fun getId ()I
+	public final fun getList ()[B
+	public final fun getWidth ()F
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$SocketClose : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (IILjava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getCode ()I
+	public final fun getId ()I
+	public final fun getReason ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$SocketConnect : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getId ()I
+	public final fun getOrigin ()Ljava/lang/String;
+	public final fun getProtocols ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$SocketSend : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (ILjava/lang/String;[B)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getBytes ()[B
+	public final fun getId ()I
+	public final fun getText ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$StorageWrite : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getArea ()I
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getOrigin ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Title : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getText ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Traverse : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (I)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getDelta ()I
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Uncaught : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getLine ()I
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getStack ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Wake : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (D)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getTime ()D
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$WantFrame : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> ()V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public fun toBytes ()[B
+}
+
+public abstract interface class io/github/yuroyami/kiteweb/protocol/Message {
+	public abstract fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/Message$DefaultImpls {
+	public static fun toBytes (Lio/github/yuroyami/kiteweb/protocol/Message;)[B
+}
+
+public abstract interface class io/github/yuroyami/kiteweb/protocol/PageHost {
+	public abstract fun ask (Lio/github/yuroyami/kiteweb/protocol/Question;)Lio/github/yuroyami/kiteweb/protocol/Answer;
+	public abstract fun send (Lio/github/yuroyami/kiteweb/protocol/FromPage;)V
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ProtocolException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public abstract interface class io/github/yuroyami/kiteweb/protocol/Question : io/github/yuroyami/kiteweb/protocol/Message {
+	public static final field Companion Lio/github/yuroyami/kiteweb/protocol/Question$Companion;
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/Question$Companion {
+	public final fun decode ([B)Lio/github/yuroyami/kiteweb/protocol/Question;
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/Question$Cookie : io/github/yuroyami/kiteweb/protocol/Question {
+	public fun <init> (Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getUrl ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/Question$DefaultImpls {
+	public static fun toBytes (Lio/github/yuroyami/kiteweb/protocol/Question;)[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/Question$Dialog : io/github/yuroyami/kiteweb/protocol/Question {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/Question$Fetch : io/github/yuroyami/kiteweb/protocol/Question {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;[BLjava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getBody ()[B
+	public final fun getHeaders ()Ljava/util/List;
+	public final fun getMethod ()Ljava/lang/String;
+	public final fun getOrigin ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public abstract interface class io/github/yuroyami/kiteweb/protocol/ToPage : io/github/yuroyami/kiteweb/protocol/Message {
+	public static final field Companion Lio/github/yuroyami/kiteweb/protocol/ToPage$Companion;
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Bytes : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;[B)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getBytes ()[B
+	public final fun getId ()I
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Close : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> ()V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Companion {
+	public final fun decode ([B)Lio/github/yuroyami/kiteweb/protocol/ToPage;
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Cookies : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getText ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$DefaultImpls {
+	public static fun toBytes (Lio/github/yuroyami/kiteweb/protocol/ToPage;)[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Edit : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getCommand ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Ended : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (I)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getId ()I
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Evaluate : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getAddress ()Ljava/lang/String;
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getId ()I
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Expose : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getName ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$ExposedResult : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getError ()Ljava/lang/String;
+	public final fun getId ()I
+	public final fun getJson ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Focus : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (Z)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun isFocused ()Z
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Frame : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (D)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getTime ()D
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Key : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (ZLjava/lang/String;Ljava/lang/String;IIZLjava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getKeyCode ()I
+	public final fun getModifiers ()I
+	public final fun getText ()Ljava/lang/String;
+	public final fun isDown ()Z
+	public final fun isRepeat ()Z
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Open : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getHtml ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getOptions ()Ljava/lang/String;
+	public final fun getReferrer ()Ljava/lang/String;
+	public final fun getScripts ()Z
+	public final fun getUrl ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Pointer : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (Ljava/lang/String;ILjava/lang/String;FFIIFII)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getButton ()I
+	public final fun getButtons ()I
+	public final fun getClicks ()I
+	public final fun getDevice ()Ljava/lang/String;
+	public final fun getId ()I
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getModifiers ()I
+	public final fun getPressure ()F
+	public final fun getX ()F
+	public final fun getY ()F
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Post : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getJson ()Ljava/lang/String;
+	public final fun getOrigin ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$ResponseData : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (I[B)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getBytes ()[B
+	public final fun getId ()I
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$ResponseEnd : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (ILjava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getError ()Ljava/lang/String;
+	public final fun getId ()I
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$ResponseStart : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (ILjava/lang/String;ILjava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getHeaders ()Ljava/util/List;
+	public final fun getId ()I
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getStatus ()I
+	public final fun getStatusText ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Scroll : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (IFF)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getNode ()I
+	public final fun getX ()F
+	public final fun getY ()F
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Slot : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (IFF)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getHeight ()F
+	public final fun getId ()I
+	public final fun getWidth ()F
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Snapshot : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (IFF)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getHeight ()F
+	public final fun getId ()I
+	public final fun getWidth ()F
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$SocketClosed : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (IILjava/lang/String;Z)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getCode ()I
+	public final fun getId ()I
+	public final fun getReason ()Ljava/lang/String;
+	public final fun getWasClean ()Z
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$SocketMessage : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (ILjava/lang/String;[B)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getBytes ()[B
+	public final fun getId ()I
+	public final fun getText ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$SocketOpen : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getExtensions ()Ljava/lang/String;
+	public final fun getId ()I
+	public final fun getProtocol ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Storage : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (ILjava/lang/String;Ljava/util/List;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getArea ()I
+	public final fun getEntries ()Ljava/util/List;
+	public final fun getOrigin ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$StorageChanged : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getOrigin ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Text : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (Ljava/lang/String;ZII)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getEnd ()I
+	public final fun getStart ()I
+	public final fun getText ()Ljava/lang/String;
+	public final fun isComposing ()Z
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Traverse : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (I)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getState ()I
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Viewport : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (FFFFFLjava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getDensity ()F
+	public final fun getHeight ()F
+	public final fun getScreenHeight ()F
+	public final fun getScreenWidth ()F
+	public final fun getSettings ()Ljava/lang/String;
+	public final fun getWidth ()F
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Visible : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (Z)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun isVisible ()Z
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Wheel : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (FFFFI)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getDeltaX ()F
+	public final fun getDeltaY ()F
+	public final fun getModifiers ()I
+	public final fun getX ()F
+	public final fun getY ()F
+	public fun toBytes ()[B
+}
+

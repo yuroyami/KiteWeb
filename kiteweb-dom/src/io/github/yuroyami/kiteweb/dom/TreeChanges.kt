@@ -62,6 +62,9 @@ internal object TreeChanges {
     /** Adds a node that nobody knows yet as the last child. The tree of [parent] is not connected. */
     fun appendFresh(node: KiteNode, parent: KiteNode) = link(node, parent, null)
 
+    /** Connects a whole document that was built with [appendFresh]. */
+    fun connectParsed(document: KiteDocument) { for (child in document.children) connect(child, true) }
+
     /** Moves a node from the scratch page of a fragment parser. */
     fun moveParsed(node: KiteNode, to: KiteFragment) {
         val from = node.parent!!

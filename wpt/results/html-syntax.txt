@@ -1,0 +1,229 @@
+# html/syntax of the Web Platform Tests: 2727 of 2924 tests in 107 files pass. 44 files are clean, 7 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+html/syntax/charset/inheritance-bogus-meta-utf-8.html 0/3
+  - Child with bogus <meta charset>: assert_equals: expected "\ufffd\n" but got "¢\n"
+  - Child with bogus Content-Type charset: assert_equals: expected "\ufffd\n" but got "def main(request, response):\n  response.headers.set(b\"Content-Type\", b\"text/html;charset=this-is-not-a-charset\")\n  # ¢\n  response.content = b\"\\xA2\
+  - Child with bogus Content-Type charset, but valid <meta charset>: assert_equals: expected "ў\n" but got "def main(request, response):\n  response.headers.set(b\"Content-Type\", b\"text/html;charset=this-is-not-a-charset\")\n  # Вў\n  response.content = b\"\\xA2\\n\"
+html/syntax/charset/inheritance-bogus-meta.html 0/4 [timeout]
+  - Child with bogus <meta charset>: assert_equals: expected "Ά\n" but got "¢\n"
+  - Child with bogus Content-Type charset: assert_equals: expected "Ά\n" but got "def main(request, response):\n  response.headers.set(b\"Content-Type\", b\"text/html;charset=this-is-not-a-charset\")\n  # ¢\n  response.content = b\"\\xA2\\n\"\
+  - Child with bogus Content-Type charset, but valid <meta charset>: assert_equals: expected "ў\n" but got "def main(request, response):\n  response.headers.set(b\"Content-Type\", b\"text/html;charset=this-is-not-a-charset\")\n  # Вў\n  response.content = b\"\\xA2\\n\"
+  - and 1 more
+html/syntax/charset/meta-charset-double-quotes.html 1/1
+html/syntax/charset/meta-charset-no-quotes.html 1/1
+html/syntax/charset/meta-charset-single-quotes.html 1/1
+html/syntax/charset/meta-commented-out.html 1/1
+html/syntax/charset/meta-http-equiv-attribute-order.html 1/1
+html/syntax/charset/meta-http-equiv-double-quotes.html 1/1
+html/syntax/charset/meta-http-equiv-no-quotes.html 1/1
+html/syntax/charset/meta-http-equiv-single-quotes.html 1/1
+html/syntax/charset/with-inheritance.html 7/22
+  - Check http://web-platform.test:8000/html/syntax/charset/after-1kb.html: assert_equals: Check characterSet expected "windows-1251" but got "windows-1252"
+  - Check http://web-platform.test:8000/html/syntax/charset/after-bogus-after-1kb.html: assert_equals: Check characterSet expected "windows-1253" but got "windows-1252"
+  - Check http://web-platform.test:8000/html/syntax/charset/after-head-after-1kb-crlf.html: assert_equals: Check characterSet expected "windows-1253" but got "windows-1252"
+  - and 12 more
+html/syntax/charset/xhr.html 11/22
+  - Check after-1kb.html: assert_equals: Check characterSet expected "windows-1251" but got "UTF-8"
+  - Check after-bogus.html: assert_equals: Check characterSet expected "windows-1251" but got "UTF-8"
+  - Check after-head-in-1kb-crlf.html: assert_equals: Check characterSet expected "windows-1251" but got "UTF-8"
+  - and 8 more
+html/syntax/parsing-html-fragments/fragment-parse-form-in-template-001.html 1/1
+html/syntax/parsing-html-fragments/fragment-parse-form-in-template-002.html 1/1
+html/syntax/parsing-html-fragments/fragment-parse-form-owner-001.html 2/4
+  - parser-assigned form owner in a document parse: assert_equals: the parser associates the <input> with the <form> (navigable's document) expected Element node <form></form> but got null
+  - parser-assigned form owner in a DOMParser document: assert_equals: the parser associates the <input> with the <form> (DOMParser document) expected Element node <form></form> but got null
+html/syntax/parsing-html-fragments/innerHTML-setter-default-namespace.xhtml 2/2
+html/syntax/parsing-html-fragments/the-input-byte-stream-001.html 0/1
+  - The character encoding of a page can be set using the HTTP header charset declaration.: assert_equals: expected (number) 100 but got (undefined) undefined
+html/syntax/parsing-html-fragments/the-input-byte-stream-007.html 0/1
+  - The character encoding of the page can be set by a meta element with http-equiv and content attributes.: assert_equals: expected (number) 100 but got (undefined) undefined
+html/syntax/parsing-html-fragments/the-input-byte-stream-009.html 0/1
+  - The character encoding of the page can be set by a meta element with charset attribute.: assert_equals: expected (number) 100 but got (undefined) undefined
+html/syntax/parsing-html-fragments/the-input-byte-stream-016.html 0/1
+  - The HTTP header has a higher precedence than an encoding declaration in a meta content attribute.: assert_equals: expected (number) 100 but got (undefined) undefined
+html/syntax/parsing-html-fragments/the-input-byte-stream-018.html 0/1
+  - The HTTP header has a higher precedence than an encoding declaration in a meta charset attribute.: assert_equals: expected (number) 100 but got (undefined) undefined
+html/syntax/parsing-html-fragments/the-input-byte-stream-030.html 0/1
+  - An encoding declaration in a meta charset attribute has a higher precedence than a following encoding declaration in a meta charset attribute.: assert_equals: expected (number) 100 but got (undefined) undefined
+html/syntax/parsing-html-fragments/the-input-byte-stream-034.html 0/1
+  - A character encoding set in the HTTP header has lower precedence than the UTF-8 signature.: assert_equals: expected (number) 100 but got (undefined) undefined
+html/syntax/parsing-html-fragments/the-input-byte-stream-037.html 0/1
+  - A page with a UTF-8 BOM will be recognized as UTF-8 even if the meta content attribute declares a different encoding.: assert_equals: expected (number) 100 but got (undefined) undefined
+html/syntax/parsing-html-fragments/the-input-byte-stream-038.html 0/1
+  - A page with a UTF-8 BOM will be recognized as UTF-8 even if the meta charset attribute declares a different encoding.: assert_equals: expected (number) 100 but got (undefined) undefined
+html/syntax/parsing-html-fragments/tokenizer-modes-001.html 10/10
+html/syntax/parsing-xml-fragments/innerHTML-already-started.html 2/5
+  - XML fragment parsing via innerHTML, svg script, append importNode result: assert_equals: expected 0 but got 1
+  - XML fragment parsing via innerHTML, xhtml root, append importNode result: assert_equals: expected 0 but got 1
+  - XML fragment parsing via innerHTML, xhtml script, append importNode result: assert_equals: expected 0 but got 1
+html/syntax/parsing/DOMContentLoaded-defer.html 0/1
+  - The end: DOMContentLoaded and defer scripts: assert_false: DOMContentLoaded should not have fired before executing a task queued from a defer script expected false got true
+html/syntax/parsing/Document.getElementsByTagName-foreign-01.html 37/37
+html/syntax/parsing/Document.getElementsByTagName-foreign-02.html 2/2
+html/syntax/parsing/Element.getElementsByTagName-foreign-01.html 2/2
+html/syntax/parsing/Element.getElementsByTagName-foreign-02.html 2/2
+html/syntax/parsing/Object-prototype-names.html 2/2
+html/syntax/parsing/adoption-agency-remove-steps.html 2/7
+  - Adoption agency reparenting updates live Range: Failed to execute 'selectNodeContents' on 'Range': parameter 1 is not of type 'Node'.
+  - Adoption agency cycle removal updates live Range: cannot read property 'append' of null
+  - Adoption agency removal updates NodeIterator: cannot read property 'append' of null
+  - and 2 more
+html/syntax/parsing/adoption-agency-reparenting-cycle.html 0/1
+  - Adoption agency move that would create a cycle (furthest block contains common ancestor): promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'isConnected' of undefined"
+html/syntax/parsing/adoption-agency-reparenting-document-target.html 0/1
+  - Adoption agency foster target is a Document that already has an element child: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'isConnected' of undefined"
+html/syntax/parsing/adoption-agency-reparenting-inner-loop-cycle.html 0/1
+  - Adoption agency cycle reached after an inner-loop iteration: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'isConnected' of undefined"
+html/syntax/parsing/adoption-agency-reparenting-shadow-cycle.html 0/1
+  - Adoption agency move that would create a host-including (shadow-crossing) cycle: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'contains' of undefined"
+html/syntax/parsing/adoption-agency-reparenting-template-cycle.html 0/1
+  - Adoption agency move that would create a host-including cycle via template contents: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'contains' of undefined"
+html/syntax/parsing/adoption-agency-reparenting.html 5/5
+html/syntax/parsing/adoption_agency_check_the_end_tag_name.html 1/1
+html/syntax/parsing/ambiguous-ampersand.html 0/0 [timeout]
+html/syntax/parsing/cdata-in-integration-point-fragment.html 15/15
+html/syntax/parsing/consecutive-newline-whitespace-in-head.html 2/2
+html/syntax/parsing/custom-element-reparenting-shadow-cycle.html 0/1
+  - Custom element constructor moves the intended parent into its own shadow root: assert_equals: the html element no longer has a body child expected null but got Element node <body><x-a><p>x</p></x-a></body>
+html/syntax/parsing/custom-element-reparenting-template-cycle.html 0/1
+  - Custom element constructor moves the intended parent into a template element's contents: assert_equals: the custom element was dropped on the floor expected null but got Element node <body><x-a><p>x</p></x-a></body>
+html/syntax/parsing/custom-element-reparenting.html 4/4
+html/syntax/parsing/doctype-system-identifier-distinction.html 4/6
+  - DOCTYPE with "-//W3C//DTD HTML 4.01 Frameset//" and empty system ID triggers quirks mode: assert_equals: compatMode should be BackCompat expected "BackCompat" but got "CSS1Compat"
+  - DOCTYPE with "-//W3C//DTD HTML 4.01 Transitional//" and empty system ID triggers quirks mode: assert_equals: compatMode should be BackCompat expected "BackCompat" but got "CSS1Compat"
+html/syntax/parsing/empty-doctype-ids.html 1/1
+html/syntax/parsing/foreign_content_dom_properties.html 4/4
+html/syntax/parsing/form-element-pointer-in-template.html 2/3
+  - form element pointer outside a template: assert_equals: the parser associates the <input> with the <form> expected Element node <form></form> but got null
+html/syntax/parsing/foster-parenting-into-document-with-element-child.html 1/1
+html/syntax/parsing/foster-parenting-into-template-element.html 0/1
+  - Foster parenting redirects into the template contents when the table's parent is a template element: assert_equals: the foster-parented element goes into the template's contents (tmpl.content=, tmpl=<b#fostered>["x"]"FOSTERTEXT"<table>[<tbody>[<tr>[<script>]]]) expected "template-contents" but got "t
+html/syntax/parsing/foster-parenting-moved-table.window.html 5/6
+  - Table moved to a template element: the second foster-parented element follows it: assert_equals: the second foster-parented element follows the table expected "template contents" but got "destination"
+html/syntax/parsing/html-integration-point.html 5/5
+html/syntax/parsing/html5lib_url.html 0/1
+  - html5lib-runner setup: assert_unreached: bad config: file=null, runType=url Reached unreachable code
+html/syntax/parsing/html5lib_write.html 0/1
+  - html5lib-runner setup: assert_unreached: bad config: file=null, runType=write Reached unreachable code
+html/syntax/parsing/html5lib_write_single.html 0/1
+  - html5lib-runner setup: assert_unreached: bad config: file=null, runType=write_single Reached unreachable code
+html/syntax/parsing/html_content_in_foreign_context.html 1/1
+html/syntax/parsing/inhead-noscript-head.html 0/1
+  - When the scripting flag is disabled, a head start tag in "in head noscript" mode should be ignored: assert_equals: expected "[object HTMLStyleElement]" but got "[object Text]"
+html/syntax/parsing/insert-into-nonempty-document.html 2/4
+  - A DOCTYPE token is dropped when the Document already has a doctype child: Only one doctype on document allowed.
+  - A DOCTYPE token is dropped when the Document already has an element child: Cannot insert a doctype after an element.
+html/syntax/parsing/math-parse01.html 9/9
+html/syntax/parsing/math-parse03.html 19/19
+html/syntax/parsing/meta-inhead-insertion-mode.html 1/1
+html/syntax/parsing/misnested-form-in-template.html 1/1
+html/syntax/parsing/named-character-references.html 2231/2231
+html/syntax/parsing/newline-normalization-cr-then-lf.html 6/6
+html/syntax/parsing/no-doctype-name.html 1/1
+html/syntax/parsing/noscript-template-querySelector.html 2/3
+  - noscript contents are escaped when serialized in a template: assert_equals: expected "&lt;div&gt;&lt;/div&gt;" but got "<div></div>"
+html/syntax/parsing/parser-text-node-coalescing-and-mutations.html 0/0 [no result]
+html/syntax/parsing/processing-instruction-parsing.html 2/5
+  - tokenizer states: assert_equals: "<?foo a\u0000b?>" expected "pi:foo:a\ufffdb" but got "pi:foo:a\0b"
+  - carriage returns: cannot read property 'firstChild' of null
+  - chunked document.write: cannot read property 'firstChild' of null
+html/syntax/parsing/quotes-in-meta.html 1/1
+html/syntax/parsing/template/additions-to-foster-parenting/template-is-a-foster-parent-element.html 0/2
+  - Template is a foster parent element. Test <table> immediately below <template>: newHTMLDocument is not defined
+  - Template is a foster parent element. Test <template> element without <table>: newHTMLDocument is not defined
+html/syntax/parsing/template/additions-to-foster-parenting/template-is-not-a-foster-parent-element.html 0/2
+  - Template is not a foster parent element. Test the case when <template> is higher in stack of open elements: newHTMLDocument is not defined
+  - Template is not a foster parent element. Test the case when <template> is lower in stack of open elements: newHTMLDocument is not defined
+html/syntax/parsing/template/additions-to-the-in-body-insertion-mode/generating-of-implied-end-tags.html 0/4 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - Generating of implied end tags. Test table elements: newHTMLDocument is not defined
+  - Generating of implied end tags. Test div element: newHTMLDocument is not defined
+  - Generating of implied end tags. Test some text and DIV element: newHTMLDocument is not defined
+  - and 1 more
+html/syntax/parsing/template/additions-to-the-in-body-insertion-mode/ignore-body-token.html 0/5 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - Ignore BODY token. Test empty BODY element assigned to template innerHTML: newHTMLDocument is not defined
+  - Ignore BODY token. Test not empty BODY element assigned to template innerHTML: newHTMLDocument is not defined
+  - Ignore BODY token. Test BODY element and some valid element after BODY tag assigned to template innerHTML: newHTMLDocument is not defined
+  - and 2 more
+html/syntax/parsing/template/additions-to-the-in-body-insertion-mode/ignore-frameset-token.html 0/4 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - Ignore frameset token. Test FRAMESET element assigned to template innerHTML: newHTMLDocument is not defined
+  - Ignore frameset token. Test FRAMESET element and some valid element before it, assigned to the template's innerHTML: newHTMLDocument is not defined
+  - Ignore frameset token. Test FRAMESET element and some valid element after it, assigned to the template's innerHTML: newHTMLDocument is not defined
+  - and 1 more
+html/syntax/parsing/template/additions-to-the-in-body-insertion-mode/ignore-head-token.html 0/5 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - Ignore HEAD token. Test empty HEAD element assigned to template innerHTML: newHTMLDocument is not defined
+  - Ignore HEAD token. Test not empty HEAD element assigned to template innerHTML: newHTMLDocument is not defined
+  - Ignore HEAD token. Test HEAD element and some valid element before it, assigned to template innerHTML: newHTMLDocument is not defined
+  - and 2 more
+html/syntax/parsing/template/additions-to-the-in-body-insertion-mode/ignore-html-token.html 0/7 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - Ignore HTML token. Test HTML element assigned to template innerHTML: newHTMLDocument is not defined
+  - Ignore HTML token.Test HTML element and some valid element before it, assigned to template innerHTML: newHTMLDocument is not defined
+  - Ignore HTML token. Test HEAD element and some valid element after it, assigned to template innerHTML: newHTMLDocument is not defined
+  - and 4 more
+html/syntax/parsing/template/additions-to-the-in-body-insertion-mode/start-tag-body.html 0/4
+  - In body insertion mode: Template contains a start tag whose tag name is body.Test <body> tag only: newHTMLDocument is not defined
+  - In body insertion mode: Template contains a start tag whose tag name is body. Test <body> tag containing some text: newHTMLDocument is not defined
+  - In body insertion mode: Template contains a start tag whose tag name is body. Test <body> tag containing some other elements: newHTMLDocument is not defined
+  - and 1 more
+html/syntax/parsing/template/additions-to-the-in-body-insertion-mode/start-tag-html.html 0/0 [error: Uncaught ReferenceError: testInIFrame is not defined]
+html/syntax/parsing/template/additions-to-the-in-body-insertion-mode/template-end-tag-without-start-one.html 0/5 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - </template> tag in HTML body without start one should be ignored: newHTMLDocument is not defined
+  - </template> tag in HTML body without start one should be ignored. Test valid <template> element and </template> tag after it: newHTMLDocument is not defined
+  - </template> tag in HTML body without start one should be ignored. Test valid <template> element and </template> tag before it: newHTMLDocument is not defined
+  - and 2 more
+html/syntax/parsing/template/additions-to-the-in-frameset-insertion-mode/end-tag-frameset.html 0/0 [error: Uncaught ReferenceError: testInIFrame is not defined]
+html/syntax/parsing/template/additions-to-the-in-head-insertion-mode/generating-of-implied-end-tags.html 0/4 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - Generating of implied end tags. Test table elements: newHTMLDocument is not defined
+  - Generating of implied end tags. Test DIV element: newHTMLDocument is not defined
+  - Generating of implied end tags. Test some text and DIV element: newHTMLDocument is not defined
+  - and 1 more
+html/syntax/parsing/template/additions-to-the-in-head-insertion-mode/template-end-tag-without-start-one.html 0/5 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - </template> tag in HTML head without start one should be ignored: newHTMLDocument is not defined
+  - </template> tag in HTML head without start one should be ignored. Test valid <template> element and </template> tag after it: newHTMLDocument is not defined
+  - </template> tag in HTML head without start one should be ignored. Test valid <template> element and </template> tag before it: newHTMLDocument is not defined
+  - and 2 more
+html/syntax/parsing/template/additions-to-the-in-table-insertion-mode/end-tag-table.html 0/1
+  - In table insertion mode. Ignore </table> token: newHTMLDocument is not defined
+html/syntax/parsing/template/appending-to-a-template/template-child-nodes.html 0/2 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - Template child nodes must be appended to template content node: newHTMLDocument is not defined
+  - Template child nodes must be appended to template content. Test nested template: newHTMLDocument is not defined
+html/syntax/parsing/template/clearing-the-stack-back-to-a-given-context/clearing-stack-back-to-a-table-body-context.html 0/0 [error: Uncaught ReferenceError: newHTMLDocument is not defined]
+html/syntax/parsing/template/clearing-the-stack-back-to-a-given-context/clearing-stack-back-to-a-table-context.html 0/0 [error: Uncaught ReferenceError: newHTMLDocument is not defined]
+html/syntax/parsing/template/clearing-the-stack-back-to-a-given-context/clearing-stack-back-to-a-table-row-context.html 0/0 [error: Uncaught ReferenceError: newHTMLDocument is not defined]
+html/syntax/parsing/template/creating-an-element-for-the-token/template-owner-document.html 0/4 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - Test ownerDocument property of the element in a template. Current DOCUMENT has no browsing context. Test template element inside the div: newHTMLDocument is not defined
+  - Test ownerDocument property of the element in a template. Current DOCUMENT has no browsing context. Test template element in the root of the body: newHTMLDocument is not defined
+  - Test ownerDocument property of the element in a template. Current DOCUMENT has no browsing context. Test template element in the root of the head: newHTMLDocument is not defined
+  - and 1 more
+html/syntax/parsing/the-end.html 2/4
+  - load: assert_equals: target should be document expected Document node with 2 children but got object "[object global]"
+  - pageshow: assert_true: bubbles should be true expected true got false
+html/syntax/parsing/truncated-markup-declaration-at-eof.html 3/3
+html/syntax/parsing/unclosed-svg-script.html 5/5
+html/syntax/parsing/zero.html 14/14
+html/syntax/serializing-html-fragments/escaping.html 3/9
+  - DOMParser.parseFromString: assert_equals: Content should be unescaped expected "& <>" but got "&amp;&nbsp;&lt;&gt;"
+  - template.innerHTML: assert_equals: Content should be unescaped expected "& <>" but got "&amp;&nbsp;&lt;&gt;"
+  - document.implementation.createHTMLDocument and innerHTML: assert_equals: Content should be unescaped expected "& <>" but got "&amp;&nbsp;&lt;&gt;"
+  - and 3 more
+html/syntax/serializing-html-fragments/initial-linefeed-pre.html 8/8
+html/syntax/serializing-html-fragments/outerHTML.html 0/1
+  - HTML Test: element.outerHTML to verify HTML fragment serialization algorithm: HTML5_ELEMENTS is not defined
+html/syntax/serializing-html-fragments/processing-instructions.html 3/3
+html/syntax/serializing-html-fragments/serializing-cdata-in-html-document.html 1/1
+html/syntax/serializing-html-fragments/serializing-lt-gt.html 2/2
+html/syntax/serializing-html-fragments/serializing.html 238/238
+html/syntax/serializing-html-fragments/template.html 2/2
+html/syntax/serializing-xml-fragments/outerHTML.html 0/1
+  - HTML Test: element.outerHTML to verify XML fragment serialization algorithm: HTML5_ELEMENTS is not defined
+html/syntax/xmldecl/xmldecl-1.html 0/40
+  - Check encoding windows-1251, baseline.htm: assert_equals: Check expected "windows-1251" but got "windows-1252"
+  - Check encoding windows-1251, cp1251.htm: assert_equals: Check expected "windows-1251" but got "windows-1252"
+  - Check encoding windows-1251, kilobyte-after.htm: assert_equals: Check expected "windows-1251" but got "windows-1252"
+  - and 37 more
+html/syntax/xmldecl/xmldecl-2.html 30/47
+  - Check encoding windows-1251, kilobyte-plus-one-after.htm: assert_equals: Check expected "windows-1251" but got "windows-1252"
+  - Check encoding windows-1251, kilobyte-plus-one-before.htm: assert_equals: Check expected "windows-1251" but got "windows-1252"
+  - Check encoding windows-1251, kilobyte-plus-one-after-trail.htm: assert_equals: Check expected "windows-1251" but got "windows-1252"
+  - and 14 more
+html/syntax/xmldecl/xmldecl-3.html 0/1
+  - Check encoding windows-1251, trickle.py: assert_equals: Check expected "windows-1251" but got "windows-1252"

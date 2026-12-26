@@ -24,6 +24,22 @@ A Kotlin/Native build starts one compiler process for each target, and each proc
 once if the variable `ZIG` does not name one. The first build takes a few minutes. zig writes the libraries for every
 platform on any computer, but the bindings of Kotlin/Native for Apple need a Mac.
 
+## The web interfaces
+
+`kiteweb-engine/embed/interfaces.txt` holds the interfaces of the web as data. `tools/generate_interfaces.mjs` writes it
+from the standards. A person writes only what a member does, in Kotlin (`*Bindings.kt`) or in the two scripts beside the
+data. A member without behaviour does not exist for a page, so a page can detect that it is missing.
+
+`tools/generate_messages.py` writes the messages of `kiteweb-protocol` from `messages.txt`.
+
+## Web Platform Tests
+
+The tests need a checkout of [wpt](https://github.com/web-platform-tests/wpt). The run writes `wpt/results`:
+
+```sh
+KITEWEB_WPT=/path/to/wpt KITEWEB_WPT_FOLDERS="dom html/syntax" ./kotlin test -p jvm -m kiteweb-engine --include-classes='*WptTest'
+```
+
 ## Public API
 
 Every module uses the explicit API mode of Kotlin, so each public declaration states its visibility and its type.

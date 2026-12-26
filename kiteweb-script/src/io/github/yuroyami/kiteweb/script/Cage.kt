@@ -75,5 +75,7 @@ internal object Export {
     const val TREE_SPLIT = 26
     const val PIN = 27
     const val HAS_WRAPPER = 28
-    const val COUNT = 29
+    const val CHAIN = 29
+    const val GLOBAL = 30
+    const val COUNT = 31
 }

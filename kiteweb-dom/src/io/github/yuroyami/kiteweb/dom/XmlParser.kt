@@ -75,6 +75,7 @@ internal class XmlParser(source: String) {
         if (looking("<?xml") && isAsciiSpace(peek(5))) until("?>", "XML declaration").let { if ("version" !in it) fail("The XML declaration names no version") }
         content(document, document)
         if (document.documentElement == null) fail("The page has no element")
+        TreeChanges.connectParsed(document)
         return document
     }
 

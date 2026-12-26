@@ -41,9 +41,23 @@ public class KiteDocument internal constructor(
     /** The encoding that the page was read with, by its name in the Encoding Standard. */
     public var encoding: String = "UTF-8"
 
+    /** Something that no node holds has changed, such as the value of a field. What was read from the page has to be read again. */
+    @InternalKiteWebApi
+    public fun changed() { version++ }
+
+    /** The type of the page, such as `text/html`. */
+    @InternalKiteWebApi
+    public var contentType: String = if (isHtml) "text/html" else "application/xml"
+
+    /** When the page changed last, as its server said it. */
+    @InternalKiteWebApi
+    public var lastModified: String = ""
+
     /** Who watches this tree. */
     @InternalKiteWebApi
     public var listeners: List<TreeListener> = emptyList()
+        set(value) { field = value; if (hasTemplateDocument && !isTemplateDocument) templateDocument.listeners = value }
+    private var hasTemplateDocument = false
 
     /** Answers for `:hover` and what else only the engine knows. */
     @InternalKiteWebApi
@@ -89,7 +103,7 @@ public class KiteDocument internal constructor(
 
     /** The document that owns what `<template>` elements hold. Its nodes load nothing and run nothing. */
     internal val templateDocument: KiteDocument by lazy {
-        if (isTemplateDocument) this else KiteDocument(isHtml).also { it.isTemplateDocument = true; it.account = account }
+        if (isTemplateDocument) this else KiteDocument(isHtml).also { it.isTemplateDocument = true; it.account = account; it.listeners = listeners; hasTemplateDocument = true }
     }
     private var isTemplateDocument = false
 
@@ -161,7 +175,7 @@ public class KiteDocument internal constructor(
     }
 
     override fun shallowCopy(document: KiteDocument): KiteNode = KiteDocument(isHtml).also {
-        it.quirksMode = quirksMode; it.url = url; it.encoding = encoding
+        it.quirksMode = quirksMode; it.url = url; it.encoding = encoding; it.contentType = contentType
     }
 
     /** The markup of the page. */

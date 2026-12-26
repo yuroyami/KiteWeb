@@ -1,0 +1,73 @@
+== ToPage What the host half tells a page.
+Open(url: String, html: String?, referrer: String, name: String, scripts: Boolean, options: String) # Shows an address, or the given text under that address. The options are JSON.
+Close() # The page ends, without asking it.
+ResponseStart(id: Int, url: String, status: Int, statusText: String, headers: Headers, kind: String) # The head of an answer. The kind is basic, cors, opaque and so on, as in the Fetch Standard.
+ResponseData(id: Int, bytes: ByteArray) # The next bytes of an answer.
+ResponseEnd(id: Int, error: String?) # The answer has ended, with an error or without.
+Viewport(width: Float, height: Float, density: Float, screenWidth: Float, screenHeight: Float, settings: String) # The size of the view in CSS pixels, and in JSON what else media queries ask.
+Frame(time: Double) # A picture is due. The time is in milliseconds since the page began.
+Pointer(kind: String, id: Int, device: String, x: Float, y: Float, button: Int, buttons: Int, pressure: Float, modifiers: Int, clicks: Int) # A finger, mouse or pen did something.
+Wheel(x: Float, y: Float, deltaX: Float, deltaY: Float, modifiers: Int) # A wheel or a trackpad.
+Key(isDown: Boolean, key: String, code: String, keyCode: Int, modifiers: Int, isRepeat: Boolean, text: String) # A key went down or up. The text is what it types, or empty.
+Text(text: String, isComposing: Boolean, start: Int, end: Int) # Text from an input method. While composing it replaces what was composed before.
+Edit(command: String, text: String) # Copy, cut, paste, undo and the like. The text is the clipboard.
+Scroll(node: Int, x: Float, y: Float) # The host has scrolled a box. The page takes the position over.
+Focus(isFocused: Boolean) # The view got or lost the focus.
+Visible(isVisible: Boolean) # The view is on the screen or not.
+Evaluate(id: Int, code: String, address: String) # Runs code in the page and answers with Evaluated. The address limits it to a page of that site.
+Expose(name: String) # Gives the page the function window.kite.name, which calls the app.
+ExposedResult(id: Int, json: String?, error: String?) # The answer of the app.
+Post(json: String, origin: String) # A message from the app for window.onmessage.
+Storage(area: Int, origin: String, entries: Headers) # The whole content of localStorage (0) or sessionStorage (1) of an origin.
+StorageChanged(origin: String, key: String?, value: String?, url: String) # Another page of the origin changed localStorage.
+Cookies(url: String, text: String) # What document.cookie of the page says now.
+SocketOpen(id: Int, protocol: String, extensions: String) # A WebSocket is open.
+SocketMessage(id: Int, text: String?, bytes: Bytes?) # A message of a WebSocket.
+SocketClosed(id: Int, code: Int, reason: String, wasClean: Boolean) # A WebSocket has closed.
+Traverse(state: Int) # Goes to an entry of the history of this document.
+Slot(id: Int, width: Float, height: Float) # The size of a composable that stands in the page, or -1 when it has none.
+Snapshot(id: Int, width: Float, height: Float) # Asks for a display list of the whole page.
+Bytes(id: Int, name: String, kind: String, bytes: ByteArray) # A file that a person chose, or other data the page asked for.
+Ended(id: Int) # All files that belong to the request are there.
+== FromPage What a page tells the host half.
+Request(id: Int, method: String, url: String, headers: Headers, body: Bytes?, destination: String, mode: String, credentials: String, cache: String, redirect: String, referrer: String, origin: String) # Asks for an address.
+Cancel(id: Int) # The page does not want the answer any more.
+Paint(list: ByteArray) # A new picture as a display list.
+WantFrame() # The page wants to draw, and asks for a Frame.
+Wake(time: Double) # The page has something to do at that time, in milliseconds since it began.
+Title(text: String) # The title changed.
+Icon(url: String) # The address of the icon changed.
+Address(url: String, index: Int, length: Int, isNew: Boolean) # The page changed its own address, by a fragment or by history.pushState.
+Loading(state: Int) # 0 the page began to load, 1 the tree is complete, 2 everything has loaded.
+ContentSize(width: Float, height: Float) # The size of the whole page.
+Navigate(url: String, target: String, method: String, body: Bytes?, contentType: String, isReplacing: Boolean, byPerson: Boolean, referrer: String) # The page wants to go to another address.
+Traverse(delta: Int) # history.back and its relatives, beyond the entries of this document.
+OpenWindow(url: String, name: String, features: String) # window.open, or a link for a new tab.
+CloseWindow() # window.close.
+Console(level: String, text: String, url: String, line: Int) # A line for the console.
+Uncaught(message: String, url: String, line: Int, stack: String) # An error that no script caught.
+Evaluated(id: Int, json: String?, error: String?) # The answer to Evaluate.
+Call(id: Int, name: String, json: String) # A script called a function that the app exposes.
+Post(json: String) # kite.postMessage.
+StorageWrite(area: Int, origin: String, key: String?, value: String?) # A change of localStorage or sessionStorage. No key clears everything, no value removes the key.
+CookieWrite(url: String, text: String) # document.cookie = text.
+SocketConnect(id: Int, url: String, protocols: String, origin: String) # Opens a WebSocket.
+SocketSend(id: Int, text: String?, bytes: Bytes?) # Sends on a WebSocket.
+SocketClose(id: Int, code: Int, reason: String) # Closes a WebSocket.
+Cursor(name: String) # The pointer should look like this.
+Input(isActive: Boolean, kind: String, hint: String, x: Float, y: Float, width: Float, height: Float, text: String, start: Int, end: Int) # A field has the focus or not: its keyboard, its place, its text and selection.
+Clipboard(text: String, html: String) # The page put something on the clipboard.
+Slots(json: String) # The places of the composables in the page.
+Picker(id: Int, kind: String, accept: String, value: String, options: String, isMultiple: Boolean) # Asks a person for a file, a date, a color or an entry of a list.
+Download(url: String, name: String, bytes: Bytes?) # A person wants to keep a file.
+Fullscreen(isOn: Boolean) # The page wants the whole screen or gives it back.
+Snapshot(id: Int, list: ByteArray, width: Float, height: Float) # The answer to Snapshot.
+ScriptsEnded(reason: String) # The script engine ended, and the page stands still.
+Feature(name: String) # The page asked for something that KiteWeb does not have.
+== Question What a page asks while it waits.
+Dialog(kind: String, text: String, value: String) # alert, confirm, prompt and beforeunload.
+Fetch(method: String, url: String, headers: Headers, body: Bytes?, origin: String) # An XMLHttpRequest that is not asynchronous.
+Cookie(url: String) # Reads document.cookie.
+== Answer The answers to questions.
+Text(text: String?) # What the person entered, or null for no.
+Response(url: String, status: Int, statusText: String, headers: Headers, body: ByteArray, error: String?) # The answer to Fetch.

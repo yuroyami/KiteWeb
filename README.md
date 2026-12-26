@@ -10,7 +10,7 @@ direction and review of its author.</sub>
 
 ## State
 
-KiteWeb is being built, and nothing is published to Maven Central. It cannot show a page yet. The composable that shows
+KiteWeb is being built, and nothing is published to Maven Central. It runs pages with their scripts, and it cannot draw them yet. The composable that shows
 a page will be named `KiteWebView`.
 
 | Module | What works |
@@ -18,12 +18,16 @@ a page will be named `KiteWebView`.
 | `kiteweb-base` | URLs, encodings, MIME types, host names, origins, public suffixes |
 | `kiteweb-dom` | the page tree, the HTML and XML parsers, selectors, ranges |
 | `kiteweb-script` | QuickJS in a cage: one block of memory that scripts cannot leave |
+| `kiteweb-protocol` | the messages between a page and the app around it |
+| `kiteweb-engine` | a page without a view: scripts, events, timers, fetch, forms, custom elements, frames |
 
 The tree works alone, without a view and without scripts:
 
 ```kotlin
 KiteDocument.parse(html).querySelector("h1")?.textContent
 ```
+
+[wpt/results](wpt/results) lists what passes of the Web Platform Tests.
 
 [Issue 1](https://github.com/yuroyami/KiteWeb/issues/1) holds the plan: what KiteWeb promises, how it works inside, and
 the order of work.

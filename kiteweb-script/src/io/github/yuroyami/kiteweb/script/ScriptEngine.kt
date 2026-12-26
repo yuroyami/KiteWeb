@@ -328,11 +328,17 @@ public class ScriptEngine(
 
     /** The functions that only the engine's own scripts may have. */
     public fun tools(realm: Int): ScriptHandle = ScriptHandle(enter(Export.TOOLS, realm), false)
+    /** Puts a host object into the chain of prototypes, right above the interface [iface]. */
+    public fun chain(realm: Int, iface: Int, above: HostObject) {
+        put(io, above)
+        enter(Export.CHAIN, realm, iface)
+    }
+    public fun global(realm: Int): ScriptHandle = ScriptHandle(enter(Export.GLOBAL, realm), false)
     public fun prototype(realm: Int, iface: Int): ScriptHandle = ScriptHandle(enter(Export.PROTO, realm, iface), false)
 
     // Which script objects keep each other alive.
 
-    /** The tree [child] now hangs in the tree [parent]. */
+    /** The tree [child] now hangs in the tree [parent]. A number below zero names a tree by an object in it, here and in [HostObject.tree]. */
     public fun joinTrees(child: Int, parent: Int) { enter(Export.TREE_JOIN, child, parent) }
 
     /** The objects [ids] now form the new tree [tree]. */

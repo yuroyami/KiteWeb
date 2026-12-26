@@ -50,8 +50,11 @@ public final class io/github/yuroyami/kiteweb/script/InterfaceTable {
 	public static final field HIDDEN_NAMES I
 	public static final field LENIENT I
 	public static final field NAMESPACE I
+	public static final field NEW_TARGET I
 	public static final field NO_OBJECT I
 	public static final field OVERRIDES I
+	public static final field PROMISE I
+	public static final field REPLACEABLE I
 	public static final field SYMBOL I
 	public static final field UNFORGEABLE I
 	public fun <init> ()V
@@ -108,6 +111,7 @@ public final class io/github/yuroyami/kiteweb/script/ScriptEngine {
 	public fun <init> ([BLio/github/yuroyami/kiteweb/script/ScriptHost;II)V
 	public synthetic fun <init> ([BLio/github/yuroyami/kiteweb/script/ScriptHost;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun call (ILio/github/yuroyami/kiteweb/script/ScriptHandle;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+	public final fun chain (IILio/github/yuroyami/kiteweb/script/HostObject;)V
 	public final fun close ()V
 	public final fun collect ()V
 	public final fun compileModule (ILjava/lang/String;Ljava/lang/String;I)Lio/github/yuroyami/kiteweb/script/CompiledModule;
@@ -122,6 +126,7 @@ public final class io/github/yuroyami/kiteweb/script/ScriptEngine {
 	public final fun getEnded ()Ljava/lang/String;
 	public final fun getFailure ()Ljava/lang/Throwable;
 	public final fun getMemoryUsed ()I
+	public final fun global (I)Lio/github/yuroyami/kiteweb/script/ScriptHandle;
 	public final fun handle (ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/script/ScriptHandle;
 	public final fun hasObject (I)Z
 	public final fun joinTrees (II)V

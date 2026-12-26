@@ -37,6 +37,14 @@ Data and algorithms from others
    The build links it with the C library of WASI (MIT and Apache 2.0 with the
    LLVM exception), which zig brings along.
 
+7. Interface files of the web standards (webref)
+   Used in: kiteweb-engine/embed/interfaces.txt, made by
+   tools/generate_interfaces.mjs from the npm package @webref/idl 3.88.3.
+   Copyright W3C, licensed MIT.
+
+8. React 18.3.1 and ReactDOM 18.3.1, only in test resources
+   Copyright Facebook, Inc. and its affiliates, licensed MIT.
+
 The code for URLs, encodings, MIME types, host names and the bidirectional
 algorithm in kiteweb-base comes from KitePDF (https://github.com/yuroyami/KitePDF),
 Apache License 2.0.

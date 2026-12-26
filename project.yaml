@@ -2,11 +2,15 @@ modules:
   - build-plugins/abi-check
   - build-plugins/cage
   - build-plugins/dokka
+  - build-plugins/embed
   - kiteweb-base
   - kiteweb-dom
   - kiteweb-script
+  - kiteweb-protocol
+  - kiteweb-engine
 
 plugins:
   - //build-plugins/abi-check
   - //build-plugins/cage
   - //build-plugins/dokka
+  - //build-plugins/embed

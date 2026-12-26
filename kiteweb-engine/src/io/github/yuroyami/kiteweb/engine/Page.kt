@@ -1,0 +1,385 @@
+package io.github.yuroyami.kiteweb.engine
+
+import io.github.yuroyami.kiteweb.base.*
+import io.github.yuroyami.kiteweb.dom.*
+import io.github.yuroyami.kiteweb.protocol.*
+import io.github.yuroyami.kiteweb.script.*
+
+/** What an app decides for a page. */
+@InternalKiteWebApi
+public class PageOptions(
+    /** The size of the script engine's block in bytes, a power of two. */
+    public val scriptMemory: Int = 256 shl 20,
+    /** How much of the thread's stack the script engine may use. */
+    public val scriptStack: Int = 6 shl 20,
+    /** How many bytes the trees, styles and lists of the page may take. */
+    public val memory: Long = 512L shl 20,
+    /** How long one script may run, in milliseconds. */
+    public val scriptTime: Double = 10_000.0,
+    public val userAgent: String = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) KiteWeb/0.1 Mobile Safari/537.36",
+    public val languages: List<String> = listOf("en-US", "en"),
+)
+
+/**
+ * One page: its document, its scripts and all that belongs to it. One thread uses a page. The host sends it messages with
+ * [receive] and gives it time with [run], and the page answers through [host].
+ *
+ * [clock] tells milliseconds that only go up.
+ */
+@InternalKiteWebApi
+public class Page(internal val host: PageHost, private val clock: () -> Double, public val options: PageOptions = PageOptions()) : ScriptHost {
+    internal val bindings = Bindings.shared
+    internal val start = clock()
+    internal val account = MemoryAccount(options.memory)
+    internal var scriptsAllowed = true
+    internal val loop = EventLoop(this)
+    internal val elements = Elements(this)
+    internal val scripts = Scripts(this)
+    internal val loads = Loads(this)
+    internal val frames = Frames(this)
+
+    /** The window whose script runs at the bottom of the stack. */
+    internal var entry: Window? = null
+
+    /** The engine starts with the first script. */
+    internal var engine: ScriptEngine? = null
+        private set
+    internal val windows = ArrayList<Window>()
+
+    /** The window of the page itself. */
+    internal var top: Window? = null
+
+    public val document: KiteDocument? get() = top?.document
+    internal var viewport: ToPage.Viewport = ToPage.Viewport(1280f, 720f, 1f, 1280f, 720f, "{}")
+
+    /** Shared by the windows of the page: who reports errors for which window. */
+    internal var sharedMap: ScriptHandle? = null
+    internal val decoders = ArrayList<WebDecoder>()
+    internal var sockets = 0
+    internal var calls = 0
+
+    /** What `URL.createObjectURL` holds: the type and the bytes. */
+    internal val blobs = HashMap<String, Pair<String, ByteArray>>()
+
+    internal fun now(): Double = clock() - start
+
+    // ---- Objects ----
+
+    private val objects = ArrayList<Any?>().apply { add(null) }
+    private val free = ArrayList<Int>()
+    private val freed = ArrayList<Int>()
+    private var freeTrees = ArrayList<Int>()
+    private val freedTrees = ArrayList<Int>()
+    private var trees = 1
+
+    /** How many objects the scripts can reach now. */
+    public val objectCount: Int get() = objects.size - 1 - free.size - freed.size
+
+    private fun number(o: Any): Int {
+        val n = if (free.isEmpty()) { objects.add(null); objects.size - 1 } else free.removeAt(free.size - 1)
+        objects[n] = o
+        return n
+    }
+
+    internal fun number(o: WebObject): Int { if (o.number == 0) o.number = number(o as Any); return o.number }
+    internal fun objectAt(number: Int): Any? = objects.getOrNull(number)
+
+    /** The number of a new tree. */
+    private fun newTree(): Int = if (freeTrees.isEmpty()) trees++ else freeTrees.removeAt(freeTrees.size - 1)
+
+    override fun finalized(id: Int) {
+        when (val o = objects.getOrNull(id)) {
+            is KiteNode -> { o.scriptHandle = 0; if (o !is KiteElement) elements.forget(o) }
+            is WebObject -> { o.number = 0; o.released(this) }
+            else -> return
+        }
+        objects[id] = null
+        freed.add(id)
+    }
+
+    override fun treeGone(tree: Int) { if (tree != 0) freedTrees.add(tree) }
+
+    /** Numbers that went away can serve again when no script runs. */
+    internal fun recycle() {
+        free.addAll(freed); freed.clear()
+        freeTrees.addAll(freedTrees); freedTrees.clear()
+    }
+
+    /** The top of the tree that decides how long the script object of [node] lives. */
+    private fun topOf(node: KiteNode): KiteNode {
+        if (node.isConnected) return node.ownerDocument
+        var at = node
+        while (true) {
+            at = at.parent ?: (at as? KiteShadowRoot)?.host ?: (at as? KiteFragment)?.templateHost ?: return at
+            if (at.scriptHandle != 0) return at
+        }
+    }
+
+    private fun windowOf(node: KiteNode): Window = windows.firstOrNull { it.document === node.ownerDocument } ?: top!!
+
+    /** The object for scripts. In a tree where one node has a script object, the top has one too. */
+    internal fun wrap(node: KiteNode): HostObject {
+        val known = node.scriptHandle
+        if (known != 0) return HostObject(known, 0)
+        val top = topOf(node)
+        val realm = windowOf(node).realm
+        val iface = bindings.numbers.getValue(elements.interfaceOf(node))
+        val tree = if (top === node) newTree() else { if (top.scriptHandle == 0) materialize(top); -top.scriptHandle }
+        val n = number(node as Any)
+        node.scriptHandle = n
+        return HostObject(n, iface, realm, tree)
+    }
+
+    /** Makes the script object of a node now. */
+    private fun materialize(node: KiteNode) {
+        val e = engine!!
+        val h = wrap(node)
+        e.drop(e.handle(h.realm, h))
+    }
+
+    internal fun wrap(o: WebObject): HostObject {
+        if (o.number != 0) return HostObject(o.number, 0)
+        val owner = o.owner
+        if (owner != null && owner.scriptHandle == 0) materialize(owner)
+        return HostObject(number(o), bindings.numbers.getValue(o.iface), if (owner != null) windowOf(owner).realm else -1, if (owner != null) -owner.scriptHandle else 0)
+    }
+
+    /** Any value of the page as the engine takes it. */
+    internal fun value(v: Any?, realm: Int): Any? = when (v) {
+        is KiteNode -> wrap(v)
+        is WebObject -> wrap(v).let { if (it.realm == -1) HostObject(it.id, it.iface, realm, it.tree) else it }
+        is List<*> -> v.map { value(it, realm) }
+        else -> v
+    }
+
+    /** Keeps the lives of script objects in step with the trees. */
+    internal val watcher = object : TreeListener {
+        override fun childrenChanged(parent: KiteNode, added: List<KiteNode>, removed: List<KiteNode>, previous: KiteNode?, next: KiteNode?) {
+            val e = engine ?: return
+            if (e.ended != null) return
+            for (node in removed) if (node.parent == null) split(e, node)
+            for (node in added) if (node.scriptHandle != 0) {
+                val top = topOf(parent)
+                if (top.scriptHandle == 0) materialize(top)
+                e.joinTrees(-node.scriptHandle, -top.scriptHandle)
+            }
+        }
+
+        private fun split(e: ScriptEngine, node: KiteNode) {
+            val ids = ArrayList<Int>()
+            forEachInclusive(node) { if (it.scriptHandle != 0) ids.add(it.scriptHandle); elements.objectsOf(it) { o -> if (o.number != 0) ids.add(o.number) } }
+            if (ids.isEmpty()) return
+            e.splitTree(newTree(), ids.toIntArray())
+            if (node.scriptHandle == 0) {
+                val h = HostObject(number(node as Any), bindings.numbers.getValue(elements.interfaceOf(node)), windowOf(node).realm, -ids[0])
+                node.scriptHandle = h.id
+                e.drop(e.handle(h.realm, h))
+            }
+        }
+    }
+
+    // ---- The engine ----
+
+    internal fun requireEngine(): ScriptEngine = engine ?: ScriptEngine(bindings.bytes, this, options.scriptMemory, options.scriptStack).also { engine = it }
+
+    /** Bytes that the scripts use, or 0 before the first one. */
+    public val scriptMemoryUsed: Int get() = engine?.takeIf { it.ended == null }?.memoryUsed ?: 0
+
+    /** Why the scripts of the page have ended, or null. */
+    public val scriptsEnded: String? get() = engine?.ended
+
+    /** Frees what no script can reach. */
+    public fun collect() { engine?.takeIf { it.ended == null }?.collect(); recycle() }
+
+    override fun member(number: Int, call: CallFrame) {
+        val run = bindings.behaviours[number] ?: error("member $number has no behaviour")
+        val window = windows.firstOrNull { it.realm == call.realm } ?: top!!
+        val self = if (call.self == 0) null else objects.getOrNull(call.self) ?: error("no object ${call.self}")
+        try {
+            val r = window.run(self, call)
+            when {
+                r is KiteNode -> if (r.scriptHandle != 0) call.returnHost(r.scriptHandle, 0, 0, 0) else wrap(r).let { call.returnHost(it.id, it.iface, it.realm, it.tree) }
+                r is WebObject || r is List<*> -> call.result = value(r, call.realm)
+                r === DONE -> Unit
+                else -> call.result = r
+            }
+        } catch (e: KiteDomException) {
+            throw ScriptError(e.name, e.message.orEmpty())
+        } catch (e: KiteMemoryLimitException) {
+            throw ScriptError("RangeError", "Out of memory")
+        } finally {
+            if (bindings.reacts[number]) elements.runReactions()
+        }
+    }
+
+    private var scriptEnd = Double.MAX_VALUE
+
+    /** Runs something of a script with its limit of time. Errors go to `window.onerror`. */
+    internal fun <T> script(window: Window, run: (ScriptEngine) -> T): T? {
+        val e = engine ?: return null
+        if (e.ended != null || window.realm < 0) return null
+        val outer = scriptEnd
+        if (outer == Double.MAX_VALUE) scriptEnd = clock() + options.scriptTime
+        if (loop.depth == 0) entry = window
+        loop.depth++
+        try {
+            return run(e)
+        } catch (t: ScriptThrow) {
+            if (t.isStop) console(window, "error", "A script ran too long and was stopped.") else window.report(t.value)
+            e.drop(t.value)
+        } catch (t: CageEnded) {
+            engineEnded(t.reason)
+        } finally {
+            loop.depth--
+            if (loop.depth == 0) try { checkpoint() } catch (t: CageEnded) { engineEnded(t.reason) }
+            scriptEnd = outer
+        }
+        return null
+    }
+
+    private var isInCheckpoint = false
+
+    /** Runs the jobs of promises, and what they start, until none is left. */
+    internal fun checkpoint() {
+        val e = engine ?: return
+        if (isInCheckpoint || e.ended != null) return
+        isInCheckpoint = true
+        try {
+            e.runJobs { error -> top?.report(error); e.drop(error) }
+            scripts.reportRejections()
+        } finally {
+            isInCheckpoint = false
+        }
+    }
+
+    /** After a listener of an event that the engine fired. The stack of scripts is empty but for the prelude. */
+    internal fun checkpointInside() { if (loop.depth <= 1) checkpoint() }
+
+    private var toldEnd = false
+    private fun engineEnded(reason: String) {
+        if (toldEnd) return
+        toldEnd = true
+        host.send(FromPage.ScriptsEnded(reason))
+    }
+
+    /** What went wrong at the border of the engine, for tests. */
+    public val scriptFailure: Throwable? get() = engine?.failure
+
+    override fun interrupted(): Boolean = clock() > scriptEnd
+    override fun rejection(realm: Int, promise: ScriptHandle, reason: ScriptHandle, handled: Boolean): Unit = scripts.rejection(realm, promise, reason, handled)
+    override fun dynamicImport(realm: Int, token: Int, base: String, specifier: String, attributes: ScriptHandle): Unit = scripts.dynamicImport(realm, token, base, specifier, attributes)
+    override fun resolveModule(realm: Int, base: String, specifier: String): String = scripts.resolveModule(realm, base, specifier)
+    override fun timeZoneOffset(epochSeconds: Long): Int = 0
+
+    // ---- Documents ----
+
+    internal fun adoptDocument(d: KiteDocument) {
+        if (watcher !in d.listeners) d.listeners = listOf(watcher, elements) + d.listeners
+        d.account = account
+    }
+
+    internal fun resolve(document: KiteDocument, address: String): String? = KiteUrl.parse(address, baseOf(document))?.href()
+
+    /** The address that relative ones start from. */
+    internal fun baseOf(document: KiteDocument): String {
+        val base = document.querySelectorAllFast("base").firstOrNull { it.attribute("href") != null } ?: return document.url.let { u -> if (u.startsWith("about:")) windows.firstOrNull { it.document === document }?.parent?.let { baseOf(it.document) } ?: top?.document?.url?.takeIf { it != u } ?: u else u }
+        return KiteUrl.parse(base.attribute("href")!!, document.url)?.href() ?: document.url
+    }
+
+    internal fun console(window: Window?, level: String, text: String, line: Int = 0) { host.send(FromPage.Console(level, if (text.length > 10_000) text.take(10_000) + "…" else text, window?.document?.url.orEmpty(), line)) }
+
+    // ---- Messages ----
+
+    /** Takes a message of the host. What it starts runs in [run]. */
+    public fun receive(message: ToPage) {
+        when (message) {
+            is ToPage.Open -> open(message)
+            is ToPage.Close -> close()
+            is ToPage.ResponseStart, is ToPage.ResponseData, is ToPage.ResponseEnd -> loads.receive(message)
+            is ToPage.Viewport -> { viewport = message; loop.post { windows.forEach { it.fire(it, "resize", "UIEvent") } } }
+            is ToPage.Frame -> loop.frame(message.time)
+            is ToPage.Evaluate -> loop.post { evaluate(message) }
+            is ToPage.Expose -> top?.expose(message.name)
+            is ToPage.ExposedResult -> loop.post { top?.let { w -> w.call("exposedResult", message.id, message.json, message.error) } }
+            is ToPage.Post -> loop.post { top?.let { w -> w.call("appMessage", message.json, message.origin) } }
+            is ToPage.Storage -> storage(message.area, message.origin).load(message.entries)
+            is ToPage.StorageChanged -> loop.post { top?.storageChanged(message) }
+            is ToPage.Cookies -> Unit
+            is ToPage.SocketOpen -> loop.post { top?.call("socketOpen", message.id, message.protocol, message.extensions) }
+            is ToPage.SocketMessage -> loop.post { top?.call("socketMessage", message.id, message.text ?: ScriptBytes(message.bytes ?: ByteArray(0))) }
+            is ToPage.SocketClosed -> loop.post { top?.call("socketClosed", message.id, message.code, message.reason, message.wasClean) }
+            is ToPage.Traverse -> loop.post { top?.traverse(message.state) }
+            is ToPage.Focus -> loop.post { top?.let { it.isFocused = message.isFocused; it.fire(it, if (message.isFocused) "focus" else "blur", "FocusEvent") } }
+            is ToPage.Visible -> loop.post { top?.let { it.isVisible = message.isVisible; it.fire(it.document, "visibilitychange", "Event", bubbles = true) } }
+            else -> Unit
+        }
+    }
+
+    private val storages = HashMap<Pair<Int, String>, StorageArea>()
+    internal fun storage(area: Int, origin: String): StorageArea = storages.getOrPut(area to origin) { StorageArea(this, area, origin) }
+
+    private fun open(m: ToPage.Open) {
+        check(top == null) { "a page opens one address" }
+        scriptsAllowed = m.scripts
+        val window = Window(this, KiteDocument.empty().also { it.url = m.url }, m.name, m.referrer)
+        top = window
+        windows.add(window)
+        window.start()
+        window.load(m.url, m.html)
+    }
+
+    private fun evaluate(m: ToPage.Evaluate) {
+        val window = top
+        if (window == null || !scriptsAllowed) { host.send(FromPage.Evaluated(m.id, null, "This page runs no scripts.")); return }
+        if (m.address.isNotEmpty() && KiteUrl.parse(m.address)?.let { KiteOrigin.of(it) } != window.origin) { host.send(FromPage.Evaluated(m.id, null, "The page is not at ${m.address}.")); return }
+        script(window) { window.call("evaluate", m.id, m.code) }
+        engine?.ended?.let { host.send(FromPage.Evaluated(m.id, null, it)) }
+    }
+
+    /** Runs what is due, for about [budget] milliseconds, and tells the host when to come back. True when more is due at once. */
+    public fun run(budget: Double = 8.0): Boolean = loop.run(budget)
+
+    /** Ends the page and gives its memory back. */
+    public fun close() {
+        loop.clear()
+        engine?.close()
+        account.close()
+    }
+
+    internal companion object {
+        /** The behaviour has set the result itself. */
+        val DONE = Any()
+    }
+}
+
+/** Calls [action] for [node] and for everything below it, shadow trees and the contents of templates included. */
+@OptIn(InternalKiteWebApi::class)
+internal inline fun forEachInclusive(node: KiteNode, action: (KiteNode) -> Unit) {
+    val roots = ArrayList<KiteNode>()
+    roots.add(node)
+    while (roots.isNotEmpty()) {
+        val root = roots.removeAt(roots.size - 1)
+        var at: KiteNode? = root
+        while (at != null) {
+            action(at)
+            if (at is KiteElement) { at.shadowRoot?.let { roots.add(it) }; at.templateContents?.let { roots.add(it) } }
+            at = at.next(root)
+        }
+    }
+}
+
+/** The HTML elements with one name, in the order of the page. */
+@OptIn(InternalKiteWebApi::class)
+internal fun KiteNode.querySelectorAllFast(name: String): Sequence<KiteElement> = sequence {
+    var node = next(this@querySelectorAllFast)
+    while (node != null) { if (node is KiteElement && node.isHtml(name)) yield(node); node = node.next(this@querySelectorAllFast) }
+}
+
+/** Runs something of the parser. A page that is out of memory stops loading and stays as it is. */
+@OptIn(InternalKiteWebApi::class)
+internal inline fun Page.guard(window: Window, run: () -> Unit) {
+    try { run() } catch (e: KiteMemoryLimitException) {
+        window.parser?.abort()
+        console(window, "error", "The page is too large: ${e.message}")
+    }
+}

@@ -1,0 +1,15 @@
+product: jvm/amper-plugin
+
+description: >-
+  Writes the text files in embed/ of a module into Kotlin code, so that every platform has them without resources.
+
+pluginInfo:
+  settingsClass: io.github.yuroyami.buildplugins.embed.EmbedSettings
+
+settings:
+  jvm:
+    jdk:
+      version: 25
+    release: 25
+  kotlin:
+    version: 2.5.0

@@ -37,7 +37,7 @@ typedef struct { int32_t tag, aux; union { double d; struct { uint32_t p, n; }; 
 
 typedef struct { uint8_t kind; char *name; uint8_t flags, required; const uint8_t *types; uint8_t types_len; uint16_t iface; int32_t setter; const char *constant_or_alias; double constant; JSAtom atom; } Member;
 enum { M_ATTRIBUTE = 1, M_METHOD, M_CONSTANT, M_STATIC_METHOD, M_STATIC_ATTRIBUTE, M_ALIAS, M_SETTER, M_STRINGIFIER, M_HANDLER };
-enum { MF_UNFORGEABLE = 1, MF_SYMBOL = 2, MF_LENIENT = 4, MF_HIDDEN = 8 };
+enum { MF_UNFORGEABLE = 1, MF_SYMBOL = 2, MF_LENIENT = 4, MF_HIDDEN = 8, MF_PROMISE = 16, MF_REPLACEABLE = 32 };
 
 typedef struct {
     char *name;
@@ -47,7 +47,7 @@ typedef struct {
     /* The members that answer for obj[0], obj.length, obj.name and so on, or -1. */
     int32_t length, index_get, index_set, name_get, name_set, name_delete, name_list;
 } Interface;
-enum { F_NO_OBJECT = 1, F_ITERABLE = 2, F_GLOBAL = 4, F_NAMESPACE = 8, F_OVERRIDES = 16, F_CALLABLE = 32, F_HIDDEN_NAMES = 64, F_NAMED_WINDOW = 128 };
+enum { F_NO_OBJECT = 1, F_ITERABLE = 2, F_GLOBAL = 4, F_NAMESPACE = 8, F_OVERRIDES = 16, F_CALLABLE = 32, F_HIDDEN_NAMES = 64, F_NEW_TARGET = 128, F_OWN_MEMBERS = 256 };
 
 typedef struct {
     JSContext *ctx;
@@ -56,6 +56,7 @@ typedef struct {
     JSValue *protos, *constructors;
     JSValue thrower; /* makes a DOMException from a name and a message */
     JSValue handler; /* reads and writes the on... attributes */
+    JSValue extra; /* what the prelude keeps for the global object */
 } Realm;
 
 /* A script object that stands for an object in Kotlin. */
@@ -73,7 +74,7 @@ static Interface *ifaces;
 static uint32_t ifaces_n;
 static Member *members;
 static uint32_t members_n;
-static JSClassID wrap_class, exotic_class, tree_class;
+static JSClassID wrap_class, exotic_class, callable_class, tree_class;
 static JSObject **wraps; /* by number. A weak link. */
 static uint32_t wraps_cap;
 static JSObject **trees;
@@ -90,6 +91,7 @@ KW_EXPORT(kw_transfer) void *kw_transfer(void) { return transfer; }
 KW_EXPORT(kw_alloc) void *kw_alloc(uint32_t n) { return malloc(n ? n : 1); }
 KW_EXPORT(kw_free) void kw_free(void *p) { free(p); }
 
+static JSContext *any_realm(void) { for (uint32_t i = 0; i < realms_n; i++) if (realms[i].ctx) return realms[i].ctx; return NULL; }
 static Realm *realm_of(JSContext *ctx) { return JS_GetContextOpaque(ctx); }
 
 /* ---- Handles: numbers for script values that Kotlin holds. ---- */
@@ -134,7 +136,7 @@ static void handle_end(int32_t h) {
 
 /* ---- Wrappers and trees. ---- */
 
-static inline Wrap *wrap_of_obj(JSObject *p) { return p->class_id == wrap_class || p->class_id == exotic_class ? p->u.opaque : NULL; }
+static inline Wrap *wrap_of_obj(JSObject *p) { return p->class_id == wrap_class || p->class_id == exotic_class || p->class_id == callable_class ? p->u.opaque : NULL; }
 static inline Tree *tree_of_obj(JSObject *p) { return p->u.opaque; }
 
 /* An empty tree below another one leaves it, so pages that add and remove much do not collect empty trees. */
@@ -187,6 +189,7 @@ static int tree_add(JSObject *to, JSObject *wo) {
 }
 
 static JSObject *tree_get(JSContext *ctx, uint32_t number) {
+    if (!ctx || number > 1u << 24) return NULL;
     if (number < trees_cap && trees[number]) return trees[number];
     if (number >= trees_cap) {
         uint32_t cap = trees_cap ? trees_cap : 64;
@@ -257,11 +260,13 @@ static void wrap_mark(JSRuntime *r, JSValueConst v, JS_MarkFunc *mark) {
 }
 
 static JSValue iface_proto(JSContext *ctx, int32_t i);
+static void own_members(JSContext *ctx, JSValueConst v, int32_t iface);
 
 /* The wrapper of an object of Kotlin: the one it has, or a new one. */
+static uint32_t tree_named(int32_t tree);
 static JSValue wrap_get(JSContext *ctx, uint32_t id, uint32_t iface, uint32_t realm, uint32_t tree, JSValueConst proto) {
     if (id < wraps_cap && wraps[id]) return js_dup(JS_MKPTR(JS_TAG_OBJECT, wraps[id]));
-    if (iface >= ifaces_n) return JS_ThrowInternalError(ctx, "bad interface");
+    if (iface >= ifaces_n || !id || id > 1u << 24) return JS_ThrowInternalError(ctx, "bad host object");
     for (uint32_t i = 0; i < realms_n; i++) if (realms[i].ctx && realms[i].window == id) return js_dup(realms[i].ctx->global_obj);
     if (realm >= realms_n || !realms[realm].ctx) realm = 0;
     JSContext *home = realms[realm].ctx ? realms[realm].ctx : ctx;
@@ -279,7 +284,8 @@ static JSValue wrap_get(JSContext *ctx, uint32_t id, uint32_t iface, uint32_t re
     Wrap *w = calloc(1, sizeof(Wrap));
     if (!w) return JS_ThrowOutOfMemory(ctx);
     JSValue p = JS_IsObject(proto) ? js_dup(proto) : iface_proto(home, iface);
-    JSValue v = JS_NewObjectProtoClass(home, p, exotic ? exotic_class : wrap_class);
+    JSValue v = JS_NewObjectProtoClass(home, p, exotic ? f->flags & F_CALLABLE ? callable_class : exotic_class : wrap_class);
+    if (f->flags & F_CALLABLE) JS_SetIsHTMLDDA(home, v);
     JS_FreeValue(ctx, p);
     if (JS_IsException(v)) { free(w); return v; }
     w->id = id;
@@ -289,18 +295,38 @@ static JSValue wrap_get(JSContext *ctx, uint32_t id, uint32_t iface, uint32_t re
     w->self = JS_VALUE_GET_OBJ(v);
     w->self->u.opaque = w;
     wraps[id] = w->self;
+    tree = tree_named((int32_t)tree);
     if (tree) {
         int is_new = tree >= trees_cap || !trees[tree];
         JSObject *t = tree_get(ctx, tree);
         if (!t || tree_add(t, w->self)) { JS_FreeValue(ctx, v); return JS_ThrowOutOfMemory(ctx); }
         if (is_new) JS_FreeValue(ctx, JS_MKPTR(JS_TAG_OBJECT, t));
     }
+    if (f->flags & F_OWN_MEMBERS) own_members(home, v, iface);
     return v;
 }
 
+/* A number below zero names the tree by an object in it. */
+static uint32_t tree_named(int32_t tree) {
+    if (tree >= 0) return tree;
+    uint32_t id = -(uint32_t)tree;
+    if (id >= wraps_cap || !wraps[id]) return 0;
+    JSObject *t = ((Wrap *)wraps[id]->u.opaque)->tree;
+    return t ? tree_of_obj(t)->number : 0;
+}
+
 /* The tree `child` now hangs in the tree `parent`. */
-KW_EXPORT(kw_tree_join) void kw_tree_join(uint32_t child, uint32_t parent) {
-    if (child >= trees_cap || parent >= trees_cap || !trees[child] || !trees[parent] || child == parent) return;
+KW_EXPORT(kw_tree_join) void kw_tree_join(int32_t child_name, int32_t parent_name) {
+    uint32_t child = tree_named(child_name), parent = tree_named(parent_name);
+    if (child >= trees_cap || !trees[child] || !parent || child == parent) return;
+    if (parent >= trees_cap || !trees[parent]) {
+        /* Nothing of the parent has an object yet, and the child alone keeps the tree. */
+        JSObject *made = tree_get(any_realm(), parent);
+        if (!made) return;
+        kw_tree_join(child, parent);
+        JS_FreeValueRT(rt, JS_MKPTR(JS_TAG_OBJECT, made));
+        return;
+    }
     Tree *c = tree_of_obj(trees[child]), *p = tree_of_obj(trees[parent]);
     if (c->parent) return;
     for (Tree *up = p; up; up = up->parent ? tree_of_obj(up->parent) : NULL) if (up == c) return;
@@ -327,7 +353,7 @@ KW_EXPORT(kw_tree_split) void kw_tree_split(uint32_t number, uint32_t *ids, uint
         JSObject *wo = wraps[ids[i]];
         Wrap *w = wo->u.opaque;
         JSObject *old = w->tree;
-        if (!to) { to = tree_get(realms[0].ctx, number); if (!to) return; }
+        if (!to) { to = tree_get(any_realm(), number); if (!to) return; }
         js_dup(JS_MKPTR(JS_TAG_OBJECT, wo));
         if (old) {
             tree_remove(rt, w);
@@ -611,7 +637,27 @@ static int this_id(JSContext *ctx, JSValueConst this_val, Member *m, uint32_t *i
 static JSValue web_method(JSContext *ctx, JSValueConst this_val, int argc, JSValueConst *argv, int magic) {
     uint32_t id = 0;
     int e = this_id(ctx, this_val, &members[magic], &id);
-    return e ? (e < 0 ? JS_EXCEPTION : JS_UNDEFINED) : invoke(ctx, magic, id, argc, argv);
+    JSValue r = e ? (e < 0 ? JS_EXCEPTION : JS_UNDEFINED) : invoke(ctx, magic, id, argc, argv);
+    if (JS_IsException(r) && members[magic].flags & MF_PROMISE && !JS_IsUncatchableError(ctx->rt->current_exception)) {
+        /* A method that gives a promise never throws. */
+        JSValue functions[2], error = JS_GetException(ctx), promise = JS_NewPromiseCapability(ctx, functions);
+        if (!JS_IsException(promise)) {
+            JS_FreeValue(ctx, JS_Call(ctx, functions[1], JS_UNDEFINED, 1, vc(&error)));
+            JS_FreeValue(ctx, functions[0]);
+            JS_FreeValue(ctx, functions[1]);
+        }
+        JS_FreeValue(ctx, error);
+        return promise;
+    }
+    return r;
+}
+/* An attribute that a script may cover with a value of its own. */
+static JSValue web_replace(JSContext *ctx, JSValueConst this_val, JSValueConst v, int magic) {
+    uint32_t id;
+    int e = this_id(ctx, this_val, &members[magic], &id);
+    if (e) return e < 0 ? JS_EXCEPTION : JS_UNDEFINED;
+    JSValueConst on = JS_IsObject(this_val) ? this_val : (JSValueConst)ctx->global_obj;
+    return JS_DefinePropertyValueStr(ctx, on, members[magic].name, js_dup(v), JS_PROP_C_W_E) < 0 ? JS_EXCEPTION : JS_UNDEFINED;
 }
 static JSValue web_static(JSContext *ctx, JSValueConst this_val, int argc, JSValueConst *argv, int magic) { return invoke(ctx, magic, 0, argc, argv); }
 static JSValue web_getter(JSContext *ctx, JSValueConst this_val, int magic) { return web_method(ctx, this_val, 0, NULL, magic); }
@@ -642,7 +688,8 @@ static JSValue web_constructor(JSContext *ctx, JSValueConst new_target, int argc
     Interface *f = &ifaces[magic];
     if (JS_IsUndefined(new_target)) return JS_ThrowTypeError(ctx, "Failed to construct '%s': Please use the 'new' operator, this DOM object constructor cannot be called as a function.", f->name);
     if (f->constructor < 0) return JS_ThrowTypeError(ctx, "Illegal constructor");
-    JSValue r = invoke(ctx, f->constructor, 0, argc, argv);
+    /* The constructor of a custom element is found by the class that was called. */
+    JSValue r = f->flags & F_NEW_TARGET ? invoke(ctx, f->constructor, 0, 1, &new_target) : invoke(ctx, f->constructor, 0, argc, argv);
     if (JS_IsException(r) || !JS_IsObject(r)) return r;
     JSValue proto = JS_GetProperty(ctx, new_target, JS_ATOM_prototype);
     if (JS_IsObject(proto)) JS_SetPrototype(ctx, r, proto);
@@ -652,11 +699,14 @@ static JSValue web_constructor(JSContext *ctx, JSValueConst new_target, int argc
 
 /* ---- Objects that answer for obj[0] and obj.name. ---- */
 
+/* While this is set, the named and indexed properties step aside. */
+static int plain;
+
 static JSValue ask(JSContext *ctx, int32_t member, uint32_t id, int argc, JSValueConst *argv) { return invoke(ctx, member, id, argc, argv); }
 
 static int exotic_get_own(JSContext *ctx, JSPropertyDescriptor *desc, JSValueConst obj, JSAtom prop) {
     Wrap *w = wrap_of(ctx, obj);
-    if (!w) return 0;
+    if (!w || plain) return 0;
     Interface *f = &ifaces[w->iface];
     JSValue key, r;
     int flags = JS_PROP_ENUMERABLE | JS_PROP_CONFIGURABLE;
@@ -734,7 +784,7 @@ static int exotic_delete(JSContext *ctx, JSValueConst obj, JSAtom prop) {
 
 static int exotic_define(JSContext *ctx, JSValueConst obj, JSAtom prop, JSValueConst val, JSValueConst getter, JSValueConst setter, int flags) {
     Wrap *w = wrap_of(ctx, obj);
-    if (w && !is_symbol(ctx, prop)) {
+    if (w && !plain && !is_symbol(ctx, prop)) {
         Interface *f = &ifaces[w->iface];
         int32_t member = -1;
         int index = __JS_AtomIsTaggedInt(prop) && f->index_get >= 0;
@@ -808,7 +858,9 @@ KW_EXPORT(kw_table) int32_t kw_table(const uint8_t *p) {
             m->types = types;
             if (m->kind == M_CONSTANT) { memcpy(&m->constant, p, 8); p += 8; }
             if (m->kind == M_ALIAS) m->constant_or_alias = rd_text(&p);
+            if (m->flags & MF_UNFORGEABLE && !(f->flags & F_GLOBAL)) f->flags |= F_OWN_MEMBERS;
         }
+        if (f->parent >= 0) f->flags |= ifaces[f->parent].flags & F_OWN_MEMBERS;
     }
     return 0;
 }
@@ -850,10 +902,10 @@ static void define_members(JSContext *ctx, JSValueConst target, JSValueConst con
             ft.getter_magic = m->kind == M_HANDLER ? web_handler_get : is_static ? web_static_getter : web_getter;
             snprintf(name, sizeof name, "get %s", m->name);
             g = JS_NewCFunction2(ctx, ft.generic, name, 0, JS_CFUNC_getter_magic, i);
-            if (m->setter >= 0 || m->kind == M_HANDLER) {
-                ft.setter_magic = m->kind == M_HANDLER ? web_handler_set : is_static ? web_static_setter : web_setter;
+            if (m->setter >= 0 || m->kind == M_HANDLER || m->flags & MF_REPLACEABLE) {
+                ft.setter_magic = m->flags & MF_REPLACEABLE ? web_replace : m->kind == M_HANDLER ? web_handler_set : is_static ? web_static_setter : web_setter;
                 snprintf(name, sizeof name, "set %s", m->name);
-                s = JS_NewCFunction2(ctx, ft.generic, name, 1, JS_CFUNC_setter_magic, m->kind == M_HANDLER ? i : m->setter);
+                s = JS_NewCFunction2(ctx, ft.generic, name, 1, JS_CFUNC_setter_magic, m->setter >= 0 ? m->setter : i);
             }
             JS_DefinePropertyGetSet(ctx, on, atom, g, s, JS_PROP_ENUMERABLE | configurable);
             break;
@@ -868,6 +920,13 @@ static void define_members(JSContext *ctx, JSValueConst target, JSValueConst con
         }
         JS_FreeAtom(ctx, atom);
     }
+}
+
+static void own_members(JSContext *ctx, JSValueConst v, int32_t iface) {
+    int before = plain;
+    plain = 1;
+    for (int32_t i = iface; i >= 0; i = ifaces[i].parent) define_members(ctx, v, JS_UNDEFINED, &ifaces[i], 1);
+    plain = before;
 }
 
 static JSValue iface_constructor(JSContext *ctx, int32_t i);
@@ -893,7 +952,7 @@ static JSValue iface_proto(JSContext *ctx, int32_t i) {
         r->constructors[i] = c;
     }
     JS_DefinePropertyValue(ctx, proto, JS_ATOM_Symbol_toStringTag, JS_NewString(ctx, f->name), JS_PROP_CONFIGURABLE);
-    define_members(ctx, proto, c, f, 0);
+    if (!(f->flags & F_GLOBAL)) define_members(ctx, proto, c, f, 0);
     return proto;
 }
 
@@ -905,12 +964,17 @@ static JSValue iface_constructor(JSContext *ctx, int32_t i) {
 
 /* A property of the window that becomes the interface at its first use. */
 static JSValue lazy_get(JSContext *ctx, JSValueConst this_val, int argc, JSValueConst *argv, int magic, JSValueConst *data) {
+    /* These functions run in the realm of the caller, so they carry the number of their own. */
+    ctx = realms[JS_VALUE_GET_INT(data[0])].ctx;
+    if (!ctx) return JS_UNDEFINED;
     JSValue v = iface_constructor(ctx, magic);
     if (ifaces[magic].flags & F_NAMESPACE) { JS_FreeValue(ctx, v); v = iface_proto(ctx, magic); }
     JS_DefinePropertyValueStr(ctx, ctx->global_obj, ifaces[magic].name, js_dup(v), JS_PROP_WRITABLE | JS_PROP_CONFIGURABLE);
     return v;
 }
 static JSValue lazy_set(JSContext *ctx, JSValueConst this_val, int argc, JSValueConst *argv, int magic, JSValueConst *data) {
+    ctx = realms[JS_VALUE_GET_INT(data[0])].ctx;
+    if (!ctx) return JS_UNDEFINED;
     JS_DefinePropertyValueStr(ctx, ctx->global_obj, ifaces[magic].name, js_dup(argv[0]), JS_PROP_C_W_E);
     return JS_UNDEFINED;
 }
@@ -920,9 +984,12 @@ static JSValue lazy_set(JSContext *ctx, JSValueConst this_val, int argc, JSValue
 /* The private object of a wrapper. Listeners live there. */
 static JSValue tool_extra(JSContext *ctx, JSValueConst this_val, int argc, JSValueConst *argv) {
     Wrap *w = wrap_of(ctx, argv[0]);
-    if (!w) return JS_UNDEFINED;
-    if (JS_IsUndefined(w->extra) && argc > 1 && JS_ToBool(ctx, argv[1])) w->extra = JS_NewObjectProto(ctx, JS_NULL);
-    return js_dup(w->extra);
+    JSValue *at = w ? &w->extra : NULL;
+    if (!w && JS_IsObject(argv[0]))
+        for (uint32_t i = 0; i < realms_n; i++) if (realms[i].ctx && JS_VALUE_GET_PTR(realms[i].ctx->global_obj) == JS_VALUE_GET_PTR(argv[0])) at = &realms[i].extra;
+    if (!at) return JS_UNDEFINED;
+    if (JS_IsUndefined(*at) && argc > 1 && JS_ToBool(ctx, argv[1])) *at = JS_NewObjectProto(ctx, JS_NULL);
+    return js_dup(*at);
 }
 static JSValue tool_id(JSContext *ctx, JSValueConst this_val, int argc, JSValueConst *argv) {
     uint32_t id; int32_t iface;
@@ -1004,7 +1071,8 @@ static JSModuleDef *module_load(JSContext *ctx, const char *name, void *o, JSVal
 }
 
 static JSClassDef wrap_def = { "HostObject", .finalizer = wrap_finalizer, .gc_mark = wrap_mark };
-static JSClassDef exotic_def = { "HostObject", .finalizer = wrap_finalizer, .gc_mark = wrap_mark, .exotic = &exotic_methods, .call = wrap_call };
+static JSClassDef exotic_def = { "HostObject", .finalizer = wrap_finalizer, .gc_mark = wrap_mark, .exotic = &exotic_methods };
+static JSClassDef callable_def = { "HostObject", .finalizer = wrap_finalizer, .gc_mark = wrap_mark, .exotic = &exotic_methods, .call = wrap_call };
 static JSClassDef tree_def = { "Tree", .finalizer = tree_finalizer, .gc_mark = tree_mark };
 
 KW_EXPORT(kw_start) int32_t kw_start(uint32_t memory_limit, uint32_t stack_size) {
@@ -1020,8 +1088,9 @@ KW_EXPORT(kw_start) int32_t kw_start(uint32_t memory_limit, uint32_t stack_size)
     JS_SetDynamicImportFunc(rt, dynamic_import, NULL);
     JS_NewClassID(rt, &wrap_class);
     JS_NewClassID(rt, &exotic_class);
+    JS_NewClassID(rt, &callable_class);
     JS_NewClassID(rt, &tree_class);
-    if (JS_NewClass(rt, wrap_class, &wrap_def) || JS_NewClass(rt, exotic_class, &exotic_def) || JS_NewClass(rt, tree_class, &tree_def)) return -1;
+    if (JS_NewClass(rt, wrap_class, &wrap_def) || JS_NewClass(rt, exotic_class, &exotic_def) || JS_NewClass(rt, callable_class, &callable_def) || JS_NewClass(rt, tree_class, &tree_def)) return -1;
     return 0;
 }
 
@@ -1037,7 +1106,7 @@ KW_EXPORT(kw_realm) int32_t kw_realm(uint32_t window, int32_t iface) {
     }
     Realm *r = &realms[n];
     memset(r, 0, sizeof *r);
-    r->thrower = r->handler = JS_UNDEFINED;
+    r->thrower = r->handler = r->extra = JS_UNDEFINED;
     r->window = window;
     r->global_iface = iface;
     r->protos = malloc(ifaces_n * sizeof(JSValue));
@@ -1048,11 +1117,11 @@ KW_EXPORT(kw_realm) int32_t kw_realm(uint32_t window, int32_t iface) {
     if (!ctx) return -1;
     JS_SetContextOpaque(ctx, r);
     r->ctx = ctx;
-    JSValueConst global = ctx->global_obj;
+    JSValueConst global = ctx->global_obj, number = JS_MKVAL(JS_TAG_INT, n);
     for (uint32_t i = 0; i < ifaces_n; i++) {
         if (ifaces[i].flags & F_NO_OBJECT) continue;
         JSAtom a = JS_NewAtom(ctx, ifaces[i].name);
-        JS_DefinePropertyGetSet(ctx, global, a, JS_NewCFunctionData(ctx, lazy_get, 0, i, 0, NULL), JS_NewCFunctionData(ctx, lazy_set, 1, i, 0, NULL), JS_PROP_CONFIGURABLE);
+        JS_DefinePropertyGetSet(ctx, global, a, JS_NewCFunctionData(ctx, lazy_get, 0, i, 1, &number), JS_NewCFunctionData(ctx, lazy_set, 1, i, 1, &number), JS_PROP_CONFIGURABLE);
         JS_FreeAtom(ctx, a);
     }
     if (iface >= 0) {
@@ -1072,7 +1141,8 @@ KW_EXPORT(kw_realm_end) void kw_realm_end(int32_t n) {
     for (uint32_t i = 0; i < ifaces_n; i++) { JS_FreeValue(ctx, r->protos[i]); JS_FreeValue(ctx, r->constructors[i]); }
     JS_FreeValue(ctx, r->thrower);
     JS_FreeValue(ctx, r->handler);
-    r->thrower = r->handler = JS_UNDEFINED;
+    JS_FreeValue(ctx, r->extra);
+    r->thrower = r->handler = r->extra = JS_UNDEFINED;
     free(r->protos);
     free(r->constructors);
     r->protos = r->constructors = NULL;
@@ -1240,6 +1310,19 @@ KW_EXPORT(kw_jobs) int32_t kw_jobs(int32_t max) {
     }
     return max;
 }
+
+/* Puts the object in io[0] between the prototype of an interface and the prototype above it. */
+KW_EXPORT(kw_chain) void kw_chain(int32_t realm, int32_t iface) {
+    JSContext *ctx = REALM(realm);
+    if (!ctx || iface < 0 || iface >= (int32_t)ifaces_n) return;
+    JSValue proto = iface_proto(ctx, iface), v = get(ctx, &io[0]);
+    if (JS_IsObject(v)) JS_SetPrototype(ctx, proto, v);
+    JS_FreeValue(ctx, v);
+    JS_FreeValue(ctx, proto);
+}
+
+/* The handle of the global object. */
+KW_EXPORT(kw_global) int32_t kw_global(int32_t realm) { JSContext *ctx = REALM(realm); return ctx ? handle_new(js_dup(ctx->global_obj), 1) : 0; }
 
 KW_EXPORT(kw_gc) void kw_gc(void) { JS_RunGC(rt); }
 KW_EXPORT(kw_used) uint32_t kw_used(void) { return rt->malloc_state.malloc_size; }

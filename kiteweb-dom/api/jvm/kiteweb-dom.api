@@ -106,6 +106,7 @@ public final class io/github/yuroyami/kiteweb/dom/KiteDoctype : io/github/yuroya
 public final class io/github/yuroyami/kiteweb/dom/KiteDocument : io/github/yuroyami/kiteweb/dom/KiteNode {
 	public static final field Companion Lio/github/yuroyami/kiteweb/dom/KiteDocument$Companion;
 	public final fun adopt (Lio/github/yuroyami/kiteweb/dom/KiteNode;)Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun changed ()V
 	public final fun createCData (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteCData;
 	public final fun createComment (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteComment;
 	public final fun createDoctype (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteDoctype;
@@ -117,11 +118,13 @@ public final class io/github/yuroyami/kiteweb/dom/KiteDocument : io/github/yuroy
 	public final fun createText (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteText;
 	public final fun getAccount ()Lio/github/yuroyami/kiteweb/base/MemoryAccount;
 	public final fun getBody ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun getContentType ()Ljava/lang/String;
 	public final fun getDoctype ()Lio/github/yuroyami/kiteweb/dom/KiteDoctype;
 	public final fun getDocumentElement ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
 	public final fun getElementById (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/dom/KiteElement;
 	public final fun getEncoding ()Ljava/lang/String;
 	public final fun getHead ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun getLastModified ()Ljava/lang/String;
 	public final fun getListeners ()Ljava/util/List;
 	public fun getNodeName ()Ljava/lang/String;
 	public fun getNodeType ()I
@@ -133,7 +136,9 @@ public final class io/github/yuroyami/kiteweb/dom/KiteDocument : io/github/yuroy
 	public final fun getVersion ()I
 	public final fun isHtml ()Z
 	public final fun setAccount (Lio/github/yuroyami/kiteweb/base/MemoryAccount;)V
+	public final fun setContentType (Ljava/lang/String;)V
 	public final fun setEncoding (Ljava/lang/String;)V
+	public final fun setLastModified (Ljava/lang/String;)V
 	public final fun setListeners (Ljava/util/List;)V
 	public final fun setStates (Lio/github/yuroyami/kiteweb/dom/ElementStates;)V
 	public fun setTextContent (Ljava/lang/String;)V
@@ -271,6 +276,7 @@ public final class io/github/yuroyami/kiteweb/dom/KiteRange {
 	public final fun selectNodeContents (Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
 	public final fun setEnd (Lio/github/yuroyami/kiteweb/dom/KiteNode;I)V
 	public final fun setStart (Lio/github/yuroyami/kiteweb/dom/KiteNode;I)V
+	public final fun surroundContents (Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
 }
 
 public final class io/github/yuroyami/kiteweb/dom/KiteShadowRoot : io/github/yuroyami/kiteweb/dom/KiteFragment {
@@ -516,5 +522,10 @@ public final class io/github/yuroyami/kiteweb/dom/TreePoint {
 	public final fun getNode ()Lio/github/yuroyami/kiteweb/dom/KiteNode;
 	public final fun getOffset ()I
 	public fun hashCode ()I
+}
+
+public final class io/github/yuroyami/kiteweb/dom/XmlSerializer {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/dom/XmlSerializer;
+	public final fun write (Lio/github/yuroyami/kiteweb/dom/KiteNode;)Ljava/lang/String;
 }
 

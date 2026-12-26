@@ -116,11 +116,16 @@ public class InterfaceTable {
         public const val CALLABLE: Int = 32
         public const val HIDDEN_NAMES: Int = 64
 
+        /** The constructor gets the class that was called and nothing else. */
+        public const val NEW_TARGET: Int = 128
+
         // Flags of a member.
         public const val UNFORGEABLE: Int = 1
         public const val SYMBOL: Int = 2
         public const val LENIENT: Int = 4
         internal const val HIDDEN: Int = 8
+        public const val PROMISE: Int = 16
+        public const val REPLACEABLE: Int = 32
 
         /** The type of an argument that is a host object of the interface [number]. */
         public fun hostType(number: Int, orText: Boolean = false): ByteArray = byteArrayOf((if (orText) 'w' else 'o').code.toByte(), number.toByte(), (number shr 8).toByte())
