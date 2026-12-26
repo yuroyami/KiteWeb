@@ -1,2 +1,30 @@
 KiteWeb
 Copyright the KiteWeb authors. Licensed under the Apache License, Version 2.0.
+
+--------------------------------------------------------------------------------
+Data and algorithms from others
+--------------------------------------------------------------------------------
+
+1. Indexes of the WHATWG Encoding Standard
+   Used in: kiteweb-base .../base/EncodingData.kt
+   Copyright WHATWG (Apple, Google, Mozilla, Microsoft), licensed BSD-3-Clause.
+
+2. Unicode Character Database 17
+   Used in: kiteweb-base .../base/IdnaData.kt and Bidi.kt
+   Copyright 1991-2025 Unicode, Inc., under the Unicode License v3
+   (https://www.unicode.org/license.txt).
+
+3. Public Suffix List
+   Used in: kiteweb-base .../base/PublicSuffixData.kt
+   From https://publicsuffix.org/list/, under the Mozilla Public License 2.0
+   (https://mozilla.org/MPL/2.0/). The file is a mechanical re-wrapping by
+   tools/generate_public_suffixes.py.
+
+4. Web Platform Tests and html5lib-tests, only in test resources
+   Copyright the web-platform-tests contributors, licensed BSD-3-Clause.
+   Copyright 2006-2013 James Graham, Geoffrey Sneddon and other contributors,
+   licensed MIT.
+
+The code for URLs, encodings, MIME types, host names and the bidirectional
+algorithm in kiteweb-base comes from KitePDF (https://github.com/yuroyami/KitePDF),
+Apache License 2.0.

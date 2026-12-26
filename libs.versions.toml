@@ -1,4 +1,6 @@
 [versions]
 # The Kotlin version is in library.module-template.yaml.
+kotlinxSerialization = "1.13.0"
 
 [libraries]
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
