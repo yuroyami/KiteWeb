@@ -2,6 +2,7 @@ package io.github.yuroyami.kiteweb.engine
 
 import io.github.yuroyami.kiteweb.base.*
 import io.github.yuroyami.kiteweb.dom.*
+import io.github.yuroyami.kiteweb.layout.FontSource
 import io.github.yuroyami.kiteweb.protocol.*
 import io.github.yuroyami.kiteweb.script.*
 
@@ -17,6 +18,8 @@ public class PageOptions(
     /** How long one script may run, in milliseconds. */
     public val scriptTime: Double = 10_000.0,
     public val userAgent: String = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) KiteWeb/0.1 Mobile Safari/537.36",
+    /** The fonts of the device. */
+    public val fonts: FontSource = FontSource.None,
     public val languages: List<String> = listOf("en-US", "en"),
 )
 
@@ -34,6 +37,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     internal var scriptsAllowed = true
     internal val loop = EventLoop(this)
     internal val elements = Elements(this)
+    internal val images = Images(this)
     internal val scripts = Scripts(this)
     internal val loads = Loads(this)
     internal val frames = Frames(this)
@@ -244,11 +248,18 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     private var isInCheckpoint = false
 
     /** Runs the jobs of promises, and what they start, until none is left. */
+    private val soon = ArrayList<() -> Unit>()
+
+    /** Runs [task] when the script that runs now is at its end. */
+    internal fun soon(task: () -> Unit) { soon.add(task); if (soon.size == 1) loop.post { runSoon() } }
+    private fun runSoon() { while (soon.isNotEmpty()) { val all = soon.toList(); soon.clear(); for (t in all) t() } }
+
     internal fun checkpoint() {
         val e = engine ?: return
         if (isInCheckpoint || e.ended != null) return
         isInCheckpoint = true
         try {
+            runSoon()
             e.runJobs { error -> top?.report(error); e.drop(error) }
             scripts.reportRejections()
         } finally {
@@ -300,7 +311,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
             is ToPage.Open -> open(message)
             is ToPage.Close -> close()
             is ToPage.ResponseStart, is ToPage.ResponseData, is ToPage.ResponseEnd -> loads.receive(message)
-            is ToPage.Viewport -> { viewport = message; isDark = "\"dark\":true" in message.settings; isTouch = "\"touch\":true" in message.settings; reducesMotion = "\"calm\":true" in message.settings; windows.forEach { it.styles.viewportChanged() }; loop.post { windows.forEach { it.fire(it, "resize", "UIEvent") } } }
+            is ToPage.Viewport -> { val density = viewport.density; viewport = message; if (density != message.density) images.densityChanged(); isDark = "\"dark\":true" in message.settings; isTouch = "\"touch\":true" in message.settings; reducesMotion = "\"calm\":true" in message.settings; windows.forEach { it.styles.viewportChanged() }; loop.wantFrame() }
             is ToPage.Frame -> loop.frame(message.time)
             is ToPage.Evaluate -> loop.post { evaluate(message) }
             is ToPage.Expose -> top?.expose(message.name)

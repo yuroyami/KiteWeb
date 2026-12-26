@@ -1,0 +1,612 @@
+# css/css-sizing of the Web Platform Tests: 2949 of 6441 tests in 221 files pass. 93 files are clean, 1 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+css/css-sizing/abspos-intrinsic-height-inset-percentage-child.html 6/6
+css/css-sizing/animation/aspect-ratio-interpolation-degenerate.html 0/12
+  - aspect-ratio animates discretely from [0 / 1] to [2 / 1]: not a function
+  - aspect-ratio animates discretely from [1 / 0] to [2 / 1]: not a function
+  - aspect-ratio animates discretely from [0 / 0] to [2 / 1]: not a function
+  - and 9 more
+css/css-sizing/animation/aspect-ratio-interpolation-sideways-lr.html 6/40
+  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (-0.5) should be [0.25 / 1]: assert_equals: expected "0.25 / 1 " but got "2 / 1 "
+  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0) should be [0.5 / 1]: assert_equals: expected "0.5 / 1 " but got "2 / 1 "
+  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0.5) should be [1 / 1]: assert_equals: expected "1 / 1 " but got "2 / 1 "
+  - and 31 more
+css/css-sizing/animation/aspect-ratio-interpolation-sideways-rl.html 6/40
+  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (-0.5) should be [0.25 / 1]: assert_equals: expected "0.25 / 1 " but got "2 / 1 "
+  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0) should be [0.5 / 1]: assert_equals: expected "0.5 / 1 " but got "2 / 1 "
+  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0.5) should be [1 / 1]: assert_equals: expected "1 / 1 " but got "2 / 1 "
+  - and 31 more
+css/css-sizing/animation/aspect-ratio-interpolation-vertical-lr.html 6/40
+  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (-0.5) should be [0.25 / 1]: assert_equals: expected "0.25 / 1 " but got "2 / 1 "
+  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0) should be [0.5 / 1]: assert_equals: expected "0.5 / 1 " but got "2 / 1 "
+  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0.5) should be [1 / 1]: assert_equals: expected "1 / 1 " but got "2 / 1 "
+  - and 31 more
+css/css-sizing/animation/aspect-ratio-interpolation-vertical-rl.html 6/40
+  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (-0.5) should be [0.25 / 1]: assert_equals: expected "0.25 / 1 " but got "2 / 1 "
+  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0) should be [0.5 / 1]: assert_equals: expected "0.5 / 1 " but got "2 / 1 "
+  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0.5) should be [1 / 1]: assert_equals: expected "1 / 1 " but got "2 / 1 "
+  - and 31 more
+css/css-sizing/animation/aspect-ratio-interpolation.html 101/249
+  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (-0.5) should be [0.25 / 1]: assert_equals: expected "0.25 / 1 " but got "2 / 1 "
+  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0) should be [0.5 / 1]: assert_equals: expected "0.5 / 1 " but got "2 / 1 "
+  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0.5) should be [1 / 1]: assert_equals: expected "1 / 1 " but got "2 / 1 "
+  - and 145 more
+css/css-sizing/animation/box-sizing-no-interpolation.html 25/42
+  - CSS Transitions with transition-behavior:allow-discrete: property <box-sizing> from [initial] to [border-box] at (-0.3) should be [initial]: assert_equals: expected "content - box " but got "border - box "
+  - CSS Transitions with transition-behavior:allow-discrete: property <box-sizing> from [initial] to [border-box] at (0) should be [initial]: assert_equals: expected "content - box " but got "border - box "
+  - CSS Transitions with transition-behavior:allow-discrete: property <box-sizing> from [initial] to [border-box] at (0.3) should be [initial]: assert_equals: expected "content - box " but got "border - box "
+  - and 14 more
+css/css-sizing/animation/height-composition.html 10/60
+  - Compositing CSS Animations: property <height> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <height> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <height> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 47 more
+css/css-sizing/animation/height-interpolation.html 223/438
+  - CSS Transitions: property <height> from neutral to [20px] at (-0.3) should be [7px]: assert_equals: expected "7px " but got "20px "
+  - CSS Transitions: property <height> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
+  - CSS Transitions: property <height> from neutral to [20px] at (0.3) should be [13px]: assert_equals: expected "13px " but got "20px "
+  - and 212 more
+css/css-sizing/animation/height-no-interpolation.html 35/42
+  - Web Animations: property <height> from [0px] to [auto] at (-0.3) should be [0px]: assert_true: Web Animations should be supported expected true got false
+  - Web Animations: property <height> from [0px] to [auto] at (0) should be [0px]: assert_true: Web Animations should be supported expected true got false
+  - Web Animations: property <height> from [0px] to [auto] at (0.3) should be [0px]: assert_true: Web Animations should be supported expected true got false
+  - and 4 more
+css/css-sizing/animation/max-height-composition.html 0/60
+  - Compositing CSS Animations: property <max-height> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <max-height> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <max-height> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 57 more
+css/css-sizing/animation/max-height-interpolation.html 161/366
+  - CSS Transitions: property <max-height> from neutral to [20px] at (-0.5) should be [5px]: assert_equals: expected "5px " but got "20px "
+  - CSS Transitions: property <max-height> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
+  - CSS Transitions: property <max-height> from neutral to [20px] at (0.3) should be [13px]: assert_equals: expected "13px " but got "20px "
+  - and 202 more
+css/css-sizing/animation/max-width-composition.html 0/60
+  - Compositing CSS Animations: property <max-width> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <max-width> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <max-width> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 57 more
+css/css-sizing/animation/max-width-interpolation.html 161/366
+  - CSS Transitions: property <max-width> from neutral to [20px] at (-0.5) should be [5px]: assert_equals: expected "5px " but got "20px "
+  - CSS Transitions: property <max-width> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
+  - CSS Transitions: property <max-width> from neutral to [20px] at (0.3) should be [13px]: assert_equals: expected "13px " but got "20px "
+  - and 202 more
+css/css-sizing/animation/min-height-composition.html 0/60
+  - Compositing CSS Animations: property <min-height> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <min-height> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <min-height> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 57 more
+css/css-sizing/animation/min-height-interpolation.html 167/366
+  - CSS Transitions: property <min-height> from neutral to [20px] at (-0.5) should be [5px]: assert_equals: expected "5px " but got "20px "
+  - CSS Transitions: property <min-height> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
+  - CSS Transitions: property <min-height> from neutral to [20px] at (0.3) should be [13px]: assert_equals: expected "13px " but got "20px "
+  - and 196 more
+css/css-sizing/animation/min-width-composition.html 0/60
+  - Compositing CSS Animations: property <min-width> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <min-width> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <min-width> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 57 more
+css/css-sizing/animation/min-width-interpolation.html 161/366
+  - CSS Transitions: property <min-width> from neutral to [20px] at (-0.5) should be [5px]: assert_equals: expected "5px " but got "20px "
+  - CSS Transitions: property <min-width> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
+  - CSS Transitions: property <min-width> from neutral to [20px] at (0.3) should be [13px]: assert_equals: expected "13px " but got "20px "
+  - and 202 more
+css/css-sizing/animation/stretch-function-interpolation.html 0/120
+  - CSS Transitions: property <max-width> from [stretch(100px)] to [stretch(200px)] at (-0.5) should be [stretch(50px)]: assert_true: 'from' value should be supported expected true got false
+  - CSS Transitions: property <max-width> from [stretch(100px)] to [stretch(200px)] at (0) should be [stretch(100px)]: assert_true: 'from' value should be supported expected true got false
+  - CSS Transitions: property <max-width> from [stretch(100px)] to [stretch(200px)] at (0.3) should be [stretch(130px)]: assert_true: 'from' value should be supported expected true got false
+  - and 117 more
+css/css-sizing/animation/width-composition.html 0/60
+  - Compositing CSS Animations: property <width> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <width> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <width> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 57 more
+css/css-sizing/animation/width-interpolation.html 201/456
+  - CSS Transitions: property <width> from neutral to [40px] at (-0.3) should be [1px]: assert_equals: expected "1px " but got "40px "
+  - CSS Transitions: property <width> from neutral to [40px] at (0) should be [10px]: assert_equals: expected "10px " but got "40px "
+  - CSS Transitions: property <width> from neutral to [40px] at (0.3) should be [19px]: assert_equals: expected "19px " but got "40px "
+  - and 252 more
+css/css-sizing/aspect-ratio-affects-container-width-when-height-changes.html 1/2
+  - #container 1: assert_equals:  <div id="container" style="height: 100px;">   <div style="height:100%;" data-expected-height="100">     <div style="float:left; height:100%; background:red;" data-expected-width="100" 
+css/css-sizing/aspect-ratio/abspos-aspect-ratio-border.html 6/6
+css/css-sizing/aspect-ratio/abspos-intrinsic-block-size.html 11/32
+  - height: min-content; width: 160px; aspect-ratio: 16 / 9 — the block size comes from the ratio: assert_equals: height expected 90 but got 20
+  - height: max-content; width: 160px; aspect-ratio: 16 / 9 — the block size comes from the ratio: assert_equals: height expected 90 but got 20
+  - height: fit-content; width: 160px; aspect-ratio: 16 / 9 — the block size comes from the ratio: assert_equals: height expected 90 but got 20
+  - and 18 more
+css/css-sizing/aspect-ratio/aspect-ratio-automatic-minimum.html 1/2
+  - min-width:0 disables automatic minimum: assert_equals: content-box width should be 0 (aspect-ratio transfers height:0) expected 0 but got 12
+css/css-sizing/aspect-ratio/aspect-ratio-minimum-size-overflow-clip.html 4/4
+css/css-sizing/aspect-ratio/aspect-ratio-minimum-size-single-axis-scroll-container.html 2/4
+  - .target 2: assert_equals:  <div class="target inline y-scroller" data-expected-width="200" data-expected-height="100">   <div class="content"></div> </div> width expected 200 but got 100
+  - .target 4: assert_equals:  <div class="target block x-scroller" data-expected-width="100" data-expected-height="200">   <div class="content"></div> </div> height expected 200 but got 100
+css/css-sizing/aspect-ratio/box-sizing-aspect-ratio-positioned.html 1/1
+css/css-sizing/aspect-ratio/box-sizing-dimensions.html 8/8
+css/css-sizing/aspect-ratio/box-sizing-squashed.html 14/16
+  - .item 12: assert_equals:  <div class="non-replaced item horizontal" style="width: auto; max-height: 20px" width="20" height="50" data-expected-width="80" data-expected-height="40"></div> width expected 80 but g
+  - .item 15: assert_equals:  <div class="non-replaced item vertical" style="max-height: 50px; width: auto" width="20" height="50" data-expected-width="40" data-expected-height="50"></div> width expected 40 but got
+css/css-sizing/aspect-ratio/button-display-table-cell.html 1/1
+css/css-sizing/aspect-ratio/flex-aspect-ratio-border-box-transferred-size.html 2/2
+css/css-sizing/aspect-ratio/flex-aspect-ratio-orthogonal-percentage-child.html 4/4
+css/css-sizing/aspect-ratio/flex-aspect-ratio-row-percentage-height-child.html 1/1
+css/css-sizing/aspect-ratio/flex-aspect-ratio-shrink-to-fit-ancestor-relayout.html 8/8
+css/css-sizing/aspect-ratio/fractional-aspect-ratio.html 2/2
+css/css-sizing/aspect-ratio/inheritance.html 2/2
+css/css-sizing/aspect-ratio/intrinsic-contribution-transferred-min-width-001.html 1/3
+  - .container 2: assert_equals:  <div class="container" data-expected-width="200"><div class="box" style="max-width: max-content"><div class="content"></div></div></div> width expected 200 but got 50
+  - .container 3: assert_equals:  <div class="container" data-expected-width="200"><div class="box" style="max-width: min-content"><div class="content"></div></div></div> width expected 200 but got 50
+css/css-sizing/aspect-ratio/parsing/aspect-ratio-computed.html 13/13
+css/css-sizing/aspect-ratio/parsing/aspect-ratio-invalid.html 11/11
+css/css-sizing/aspect-ratio/parsing/aspect-ratio-valid.html 14/14
+css/css-sizing/aspect-ratio/parsing/aspect-ratio.html 11/11
+css/css-sizing/aspect-ratio/quirks-mode-001.html 1/1
+css/css-sizing/aspect-ratio/quirks-mode-002.html 1/1
+css/css-sizing/aspect-ratio/quirks-mode-003.html 0/1
+  - body height should match documentElement due to min-height: auto: assert_equals: expected 116 but got 600
+css/css-sizing/aspect-ratio/quirks-mode-stretch-block-size.html 3/3
+css/css-sizing/aspect-ratio/replaced-element-028.html 1/1
+css/css-sizing/aspect-ratio/replaced-element-036.html 2/2
+css/css-sizing/aspect-ratio/replaced-element-042.html 4/4
+css/css-sizing/aspect-ratio/replaced-element-043.html 119/180
+  - canvas 13: assert_equals:  <canvas width="15" height="15" style="min-width: 0px" data-expected-width="15" data-expected-height="8"></canvas> width expected 15 but got 30
+  - canvas 14: assert_equals:  <canvas width="15" height="15" style="min-width: 10px" data-expected-width="15" data-expected-height="8"></canvas> width expected 15 but got 30
+  - canvas 15: assert_equals:  <canvas width="15" height="15" style="min-width: 20px" data-expected-width="20" data-expected-height="10"></canvas> width expected 20 but got 30
+  - and 58 more
+css/css-sizing/aspect-ratio/replaced-element-044.html 3/4
+  - canvas 1: assert_equals:  <canvas width="50" height="25" style="width: auto" data-expected-width="50" data-expected-height="50"></canvas> width expected 50 but got 25
+css/css-sizing/aspect-ratio/replaced-element-intrinsic-contribution-transferred-min-width-001.html 1/3
+  - .container 2: assert_equals:  <div class="container" data-expected-width="200"><canvas width="100" height="100" style="max-width: min-content"></canvas></div> width expected 200 but got 100
+  - .container 3: assert_equals:  <div class="container" data-expected-width="200"><canvas width="100" height="100" style="max-width: max-content"></canvas></div> width expected 200 but got 100
+css/css-sizing/aspect-ratio/sign-function-aspect-ratio.html 1/1
+css/css-sizing/aspect-ratio/table-element-002.html 1/5
+  - table 1: assert_equals:  <table style="width: 200px; aspect-ratio: 2" data-expected-width="200" data-expected-height="100"><tbody><tr><td><div class="content"></div></td></tr></tbody></table> height expected 1
+  - table 2: assert_equals:  <table style="width: 200px; aspect-ratio: 1" data-expected-width="200" data-expected-height="200"><tbody><tr><td><div class="content"></div></td></tr></tbody></table> height expected 2
+  - table 3: assert_equals:  <table style="aspect-ratio: 1; min-height: 200px" data-expected-width="200" data-expected-height="200"><tbody><tr><td><div class="content"></div></td></tr></tbody></table> width expect
+  - and 1 more
+css/css-sizing/aspect-ratio/table-element-intrinsic-contribution-001.html 0/1
+  - .container 1: assert_equals:  <div class="container" data-expected-width="200">     <table><tbody><tr><td><div style="width: 10px; height: 10px"></div></td></tr></tbody></table> </div> width expected 200 but got 10
+css/css-sizing/available-height-for-replaced-content-001.html 0/1
+  - img 1: assert_equals:  <img src="" data-expected-height="20"> height expected 20 but got 0
+css/css-sizing/button-min-width.html 0/1
+  - min-width should force all buttons to be 200px wide: assert_equals: expected 200 but got 400
+css/css-sizing/contain-intrinsic-size/animation/contain-intrinsic-size-interpolation.html 0/432
+  - CSS Transitions: property <contain-intrinsic-size> from neutral to [20px 10px] at (-0.3) should be [59px 75px]: assert_true: 'to' value should be supported expected true got false
+  - CSS Transitions: property <contain-intrinsic-size> from neutral to [20px 10px] at (0) should be [50px 60px]: assert_true: 'to' value should be supported expected true got false
+  - CSS Transitions: property <contain-intrinsic-size> from neutral to [20px 10px] at (0.3) should be [41px 45px]: assert_true: 'to' value should be supported expected true got false
+  - and 429 more
+css/css-sizing/contain-intrinsic-size/auto-001.html 1/1
+css/css-sizing/contain-intrinsic-size/auto-002.html 1/1
+css/css-sizing/contain-intrinsic-size/auto-003.html 0/1
+  - contain-intrinsic-size: auto: assert_equals: expected 1 but got 0
+css/css-sizing/contain-intrinsic-size/auto-004.html 0/1
+  - contain-intrinsic-size: auto: assert_equals: expected 1 but got 0
+css/css-sizing/contain-intrinsic-size/auto-005.html 0/1
+  - contain-intrinsic-size: auto: assert_equals: expected 50 but got 0
+css/css-sizing/contain-intrinsic-size/auto-006.html 2/19
+  - Basic usage: assert_equals: Size containment with no last remembered size - clientWidth expected 1 but got 0
+  - Last remembered size can be set to 0 after losing display:none: assert_equals: No box - clientWidth expected 0 but got 100
+  - Last remembered size is logical: assert_equals: Using last remembered size - clientWidth expected 100 but got 0
+  - and 14 more
+css/css-sizing/contain-intrinsic-size/auto-007.html 18/42
+  - .test 1: assert_equals:  <div class="test auto-width" data-expected-client-width="320" data-expected-client-height="0"></div> clientWidth expected 320 but got 0
+  - .test 2: assert_equals:  <div class="test auto-height" data-expected-client-width="0" data-expected-client-height="240"></div> clientHeight expected 240 but got 0
+  - .test 3: assert_equals:  <div class="test auto-both" data-expected-client-width="320" data-expected-client-height="240"></div> clientWidth expected 320 but got 0
+  - and 21 more
+css/css-sizing/contain-intrinsic-size/auto-008.html 0/3
+  - requestAnimationFrame: assert_equals: No last remembered size - clientWidth expected 40 but got 0
+  - Early ResizeObserver: assert_equals: Using last remembered size - clientWidth expected 100 but got 0
+  - Late ResizeObserver: assert_equals: Using last remembered size - clientWidth expected 100 but got 0
+css/css-sizing/contain-intrinsic-size/auto-009.html 0/2
+  - Only recording last remembered inline size: assert_equals: Sizing normally - clientWidth expected 100 but got 0
+  - Only recording last remembered block size: assert_equals: Sizing normally - clientWidth expected 100 but got 0
+css/css-sizing/contain-intrinsic-size/auto-010.html 0/2
+  - Last remembered size supports multiple fragments: assert_equals: Sizing normally - fragments expected 2 but got 1
+  - Last remembered size is updated when 2nd fragment changes size: assert_equals: Sizing normally - fragments expected 2 but got 1
+css/css-sizing/contain-intrinsic-size/auto-011.html 0/2
+  - contain:size does not prevent recording last remembered size: assert_equals: Sizing normally - clientWidth expected 100 but got 0
+  - contain:inline-size does not prevent recording last remembered inline size: assert_equals: Sizing normally - clientWidth expected 100 but got 0
+css/css-sizing/contain-intrinsic-size/auto-012.html 1/7
+  - Sizing with c-i-s fallback: assert_equals: clientWidth expected 100 but got 0
+  - Still sizing with c-i-s fallback: assert_equals: clientWidth expected 100 but got 0
+  - Sizing with last remembered size: assert_equals: clientWidth expected 100 but got 0
+  - and 3 more
+css/css-sizing/contain-intrinsic-size/auto-013.html 0/1
+  - content-visibility: auto forces contain-intrinsic-size to gain an auto value: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'includes' of undefined"
+css/css-sizing/contain-intrinsic-size/auto-014.html 0/2
+  - Basic usage: assert_equals: Using last remembered size - clientWidth expected 100 but got 0
+  - Multicol test: assert_equals: initial multicolumn clientWidth expected 50 but got 0
+css/css-sizing/contain-intrinsic-size/auto-015.html 0/1
+  - Basic usage: assert_equals: Using last remembered width - clientWidth expected 50 but got 0
+css/css-sizing/contain-intrinsic-size/auto-016.html 0/1
+  - Basic usage: assert_equals: Using last remembered heigth - clientHeight expected 100 but got 0
+css/css-sizing/contain-intrinsic-size/auto-017.html 0/1
+  - Basic usage: assert_equals: Size containment with no last remembered width - clientWidth expected 2 but got 0
+css/css-sizing/contain-intrinsic-size/auto-018.html 0/1
+  - Basic usage: assert_equals: Size containment with no last remembered heigth - clientHeight expected 2 but got 0
+css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-009.html 0/7
+  - .test 1: assert_equals:  <select multiple="" class="test cis-both" data-expected-client-width="55" data-expected-client-height="66"></select> clientWidth expected 55 but got 0
+  - .test 2: assert_equals:  <select multiple="" class="test cis-width" data-expected-client-width="55" data-expected-client-height="60"></select> clientWidth expected 55 but got 0
+  - .test 3: assert_equals:  <select multiple="" class="test cis-height" data-expected-client-height="66" data-expected-client-width="0"></select> clientHeight expected 66 but got 0
+  - and 4 more
+css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-028.html 4/48
+  - .test 3: assert_equals:  <div class="test cis-width" data-expected-client-width="100" data-expected-client-height="20"></div> clientWidth expected 100 but got 0
+  - .test 4: assert_equals:  <div class="test cis-both" data-expected-client-width="100" data-expected-client-height="20"></div> clientWidth expected 100 but got 0
+  - .test 6: assert_equals:  <div class="test cis-height vertical" data-expected-client-width="40" data-expected-client-height="50"></div> clientHeight expected 50 but got 0
+  - and 41 more
+css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-029.html 2/8
+  - .test 2: assert_equals:  <button class="test cis-height" data-expected-client-width="0" data-expected-client-height="50"></button> clientHeight expected 50 but got 0
+  - .test 3: assert_equals:  <button class="test cis-width" data-expected-client-width="100" data-expected-client-height="0"></button> clientWidth expected 100 but got 0
+  - .test 4: assert_equals:  <button class="test cis-both" data-expected-client-width="100" data-expected-client-height="50"></button> clientWidth expected 100 but got 0
+  - and 3 more
+css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-030.html 6/24
+  - .test 2: assert_equals:  <div class="test small-contents overflow-auto cis-height" data-expected-client-width="0" data-expected-client-height="50" data-expected-scroll-width="40" data-expected-scroll-height="5
+  - .test 3: assert_equals:  <div class="test small-contents overflow-auto cis-width" data-expected-client-width="100" data-expected-client-height="0" data-expected-scroll-width="100" data-expected-scroll-height="
+  - .test 4: assert_equals:  <div class="test small-contents overflow-auto cis-both" data-expected-client-width="100" data-expected-client-height="50" data-expected-scroll-width="100" data-expected-scroll-height="
+  - and 15 more
+css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-031.html 0/12
+  - .test 1: assert_equals:  <div class="test columns-60px-1 cis-none" data-expected-client-width="60" data-expected-client-height="0"></div> clientWidth expected 60 but got 0
+  - .test 2: assert_equals:  <div class="test columns-60px-1 cis-height" data-expected-client-width="60" data-expected-client-height="50"></div> clientWidth expected 60 but got 0
+  - .test 3: assert_equals:  <div class="test columns-60px-1 cis-width" data-expected-client-width="100" data-expected-client-height="0"></div> clientWidth expected 100 but got 0
+  - and 9 more
+css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-032.html 4/9
+  - .test 3: assert_equals:  <select class="test ciw-none cih-100" data-expected-client-width="0" data-expected-client-height="100"></select> clientHeight expected 100 but got 0
+  - .test 6: assert_equals:  <select class="test ciw-0 cih-100" data-expected-client-width="0" data-expected-client-height="100"></select> clientHeight expected 100 but got 0
+  - .test 7: assert_equals:  <select class="test ciw-100 cih-none" data-expected-client-width="100" data-expected-client-height="0"></select> clientWidth expected 100 but got 0
+  - and 2 more
+css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-033.html 41/42
+  - .test 17: assert_equals:  <fieldset class="test ci-height" data-expected-client-width="24" data-expected-client-height="16"></fieldset> clientHeight expected 16 but got 15
+css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-logical-003.html 12/48
+  - .test 2: assert_equals:  <div class="test cis-block" data-expected-client-width="0" data-expected-client-height="50"></div> clientHeight expected 50 but got 0
+  - .test 3: assert_equals:  <div class="test cis-inline" data-expected-client-width="100" data-expected-client-height="0"></div> clientWidth expected 100 but got 0
+  - .test 4: assert_equals:  <div class="test cis-both" data-expected-client-width="100" data-expected-client-height="50"></div> clientWidth expected 100 but got 0
+  - and 33 more
+css/css-sizing/contain-intrinsic-size/forget-on-disconnect-in-iframe.html 0/1
+  - Forget remembered size inside iframe: assert_equals: Using last remembered size - clientWidth expected 100 but got 0
+css/css-sizing/contain-intrinsic-size/parsing/contain-intrinsic-size-computed.html 0/21
+  - Property contain-intrinsic-size value 'none': assert_true: contain-intrinsic-size doesn't seem to be supported in the computed style expected true got false
+  - Property contain-intrinsic-size value '1px': assert_true: contain-intrinsic-size doesn't seem to be supported in the computed style expected true got false
+  - Property contain-intrinsic-size value 'auto 1px': assert_true: contain-intrinsic-size doesn't seem to be supported in the computed style expected true got false
+  - and 18 more
+css/css-sizing/contain-intrinsic-size/parsing/contain-intrinsic-size-invalid.html 40/40
+css/css-sizing/contain-intrinsic-size/parsing/contain-intrinsic-size-valid.html 0/27
+  - e.style['contain-intrinsic-size'] = "none" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['contain-intrinsic-size'] = "1px" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['contain-intrinsic-size'] = "2em 3px" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 24 more
+css/css-sizing/fieldset-intrinsic-size-percent.html 0/12
+  - horizontal-tb, min-content: percentage block padding is excluded from the image percentage basis: promise_test: Unhandled rejection with value: object "EncodingError: The source image cannot be decoded."
+  - horizontal-tb, min-content: intrinsic size tracks changes to the parent block size: promise_test: Unhandled rejection with value: object "EncodingError: The source image cannot be decoded."
+  - horizontal-tb, max-content: percentage block padding is excluded from the image percentage basis: promise_test: Unhandled rejection with value: object "EncodingError: The source image cannot be decoded."
+  - and 9 more
+css/css-sizing/fit-content-length-percentage-table-cell-min-width.html 1/5
+  - td 1: assert_equals:  <td style="min-width: fit-content(120px)" data-expected-width="120"><span></span> <span></span> <span></span></td> width expected 120 but got 50
+  - td 2: assert_equals:  <td style="min-width: fit-content(120px); max-width: max-content" data-expected-width="120"><span></span> <span></span> <span></span></td> width expected 120 but got 50
+  - td 3: assert_equals:  <td style="min-width: fit-content(120px); max-width: min-content" data-expected-width="120"><span></span> <span></span> <span></span></td> width expected 120 but got 50
+  - and 1 more
+css/css-sizing/fit-content-percentage-padding.html 3/3
+css/css-sizing/form-control-in-inline-content-intrinsic-size-001.html 0/9
+  - The container of a form control is as wide as the control and the text next to it (selectWithAddedOption): assert_approx_equals: expected 55.34375 +/- 0.01 but got 34.5625
+  - The container of a form control is as wide as the control and the text next to it (selectWithRemovedOption): assert_approx_equals: expected 55.34375 +/- 0.01 but got 34.5625
+  - The container of a form control is as wide as the control and the text next to it (selectWithChangedOptionText): cannot set property 'textContent' of undefined
+  - and 6 more
+css/css-sizing/image-min-max-content-intrinsic-size-change-009.html 0/8
+  - width: 40px; height: 30px; min-height: min-content: assert_equals: height after load expected 40 but got 30
+  - width: 40px; height: 30px; min-height: max-content: assert_equals: height after load expected 40 but got 30
+  - width: 70px; height: 80px; max-height: min-content: assert_equals: height after load expected 70 but got 80
+  - and 5 more
+css/css-sizing/inheritance-001.html 10/10
+css/css-sizing/inheritance-002.html 4/4
+css/css-sizing/intrinsic-percent-non-replaced-006.html 5/5
+css/css-sizing/intrinsic-percent-replaced-028.html 4/8
+  - .wrapper 5: assert_equals:  <div class="wrapper" data-expected-client-width="0">     <canvas style="width: 100px; max-width: 0%"></canvas>   </div> clientWidth expected 0 but got 100
+  - .wrapper 6: assert_equals:  <div class="wrapper" data-expected-client-width="0">     <canvas style="width: 100px; max-width: 50%"></canvas>   </div> clientWidth expected 0 but got 100
+  - .wrapper 7: assert_equals:  <div class="wrapper" data-expected-client-width="0">     <canvas style="width: 100px; max-width: 100%"></canvas>   </div> clientWidth expected 0 but got 100
+  - and 1 more
+css/css-sizing/intrinsic-percent-replaced-033.html 0/9
+  - .cb > canvas 1: assert_equals:  <canvas width="10" height="10" style="width: max-content" data-expected-width="100"></canvas> width expected 100 but got 10
+  - .cb > canvas 2: assert_equals:  <canvas width="10" height="10" style="width: min-content" data-expected-width="100"></canvas> width expected 100 but got 10
+  - .cb > canvas 3: assert_equals:  <canvas width="10" height="10" style="width: fit-content" data-expected-width="100"></canvas> width expected 100 but got 10
+  - and 6 more
+css/css-sizing/intrinsic-size-fallback-replaced.html 2/8
+  - .test 1: assert_equals:  <iframe class="test" data-expected-width="300" data-expected-height="150"></iframe> width expected 300 but got 0
+  - .test 2: assert_equals:  <video class="test" data-expected-width="300" data-expected-height="150"></video> width expected 300 but got 0
+  - .test 3: assert_equals:  <svg class="test" data-expected-bounding-client-rect-width="300" data-expected-bounding-client-rect-height="150"></svg> getBoundingClientRect().width expected 300 but got 0
+  - and 3 more
+css/css-sizing/intrinsic-size-fallback-video.html 0/4
+  - .wrapper 1: assert_equals:  <div class="wrapper" data-expected-client-width="300">   <video></video> </div> clientWidth expected 300 but got 0
+  - .wrapper 2: assert_equals:  <div class="wrapper" data-expected-client-width="300">   <video style="height: 100px"></video> </div> clientWidth expected 300 but got 0
+  - .wrapper 3: assert_equals:  <div class="wrapper" data-expected-client-width="300">   <video style="max-height: 50px"></video> </div> clientWidth expected 300 but got 0
+  - and 1 more
+css/css-sizing/keyword-min-max-width-with-fixed-width-contribution.html 3/3
+css/css-sizing/keyword-sizes-for-intrinsic-contributions-002.html 0/8
+  - .test 1: assert_equals:  <div class="test" data-expected-width="60" data-expected-height="60">   <canvas width="50" height="50" style="height: 0px; min-height: max-content"></canvas> </div> width expected 60 b
+  - .test 2: assert_equals:  <div class="test" data-expected-width="60" data-expected-height="60">   <canvas width="50" height="50" style="height: 100px; max-height: max-content"></canvas> </div> width expected 60
+  - .test 3: assert_equals:  <div class="test flex-row" data-expected-width="60" data-expected-height="60">   <canvas width="50" height="50" style="height: 0px; min-height: max-content"></canvas> </div> width expe
+  - and 5 more
+css/css-sizing/keyword-sizes-for-intrinsic-contributions.html 30/36
+  - .test 14: assert_equals:  <div class="test min-width" data-expected-width="70"><div style="min-width: fit-content">XXX XXX</div></div> width expected 70 but got 10
+  - .test 18: assert_equals:  <div class="test min-width" data-expected-width="90"><div style="min-width: fit-content">XXX XXX</div></div> width expected 90 but got 10
+  - .test 22: assert_equals:  <div class="test min-width" data-expected-width="150"><div style="min-width: fit-content">XXX XXX</div></div> width expected 150 but got 10
+  - and 3 more
+css/css-sizing/keyword-sizes-on-abspos.html 54/60
+  - .test 37: assert_equals:  <div class="test min-height" style="min-height: min-content" data-expected-height="50">XX XX</div> height expected 50 but got 10
+  - .test 38: assert_equals:  <div class="test min-height" style="min-height: fit-content" data-expected-height="50">XX XX</div> height expected 50 but got 10
+  - .test 39: assert_equals:  <div class="test min-height" style="min-height: max-content" data-expected-height="50">XX XX</div> height expected 50 but got 10
+  - and 3 more
+css/css-sizing/keyword-sizes-on-flex-item-001.html 65/74
+  - .test 57: assert_equals:  <div class="test height stretch" data-expected-height="90">X X</div> height expected 90 but got 30
+  - .test 58: assert_equals:  <div class="test height stretch" data-expected-height="90">XXX XXX</div> height expected 90 but got 30
+  - .test 59: assert_equals:  <div class="test height stretch" data-expected-height="90">XXXXX XXXXX</div> height expected 90 but got 30
+  - and 6 more
+css/css-sizing/keyword-sizes-on-flex-item-002.html 74/74
+css/css-sizing/keyword-sizes-on-floated-element.html 74/74
+css/css-sizing/keyword-sizes-on-inline-block.html 74/74
+css/css-sizing/keyword-sizes-on-replaced-element.html 63/84
+  - .test 5: assert_equals:  <canvas width="100" height="100" class="test width height" style="width: min-content; height: 50px" data-expected-width="60" data-expected-height="60"></canvas> width expected 60 but g
+  - .test 9: assert_equals:  <canvas width="100" height="100" class="test width height" style="width: fit-content; height: 50px" data-expected-width="60" data-expected-height="60"></canvas> width expected 60 but g
+  - .test 13: assert_equals:  <canvas width="100" height="100" class="test width height" style="width: max-content; height: 50px" data-expected-width="60" data-expected-height="60"></canvas> width expected 60 but g
+  - and 18 more
+css/css-sizing/min-max-content-orthogonal-flow-crash-001.html 1/1
+css/css-sizing/min-max-width-contribution-box-sizing.html 4/4
+css/css-sizing/min-width-max-width-precedence.html 1/1
+css/css-sizing/min-width-min-content-contribution.html 6/6
+css/css-sizing/parsing/box-sizing-computed.html 2/2
+css/css-sizing/parsing/box-sizing-invalid.html 7/7
+css/css-sizing/parsing/box-sizing-valid.html 2/2
+css/css-sizing/parsing/height-invalid.html 4/4
+css/css-sizing/parsing/height-valid.html 10/10
+css/css-sizing/parsing/max-height-computed.html 12/12
+css/css-sizing/parsing/max-height-invalid.html 4/4
+css/css-sizing/parsing/max-height-valid.html 10/10
+css/css-sizing/parsing/max-size-invalid.html 10/10
+css/css-sizing/parsing/max-size-shorthand.html 0/15
+  - e.style['max-size'] = "100px" should set max-height: assert_equals: max-height should be canonical expected "100px" but got ""
+  - e.style['max-size'] = "100px" should set max-width: assert_equals: max-width should be canonical expected "100px" but got ""
+  - e.style['max-size'] = "100px" should not set unrelated longhands: assert_true: expected true got false
+  - and 12 more
+css/css-sizing/parsing/max-size-valid.html 0/14
+  - e.style['max-size'] = "initial" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['max-size'] = "inherit" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['max-size'] = "revert" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 11 more
+css/css-sizing/parsing/max-width-computed.html 12/12
+css/css-sizing/parsing/max-width-invalid.html 4/4
+css/css-sizing/parsing/max-width-valid.html 10/10
+css/css-sizing/parsing/min-height-computed.html 11/11
+css/css-sizing/parsing/min-height-invalid.html 11/11
+css/css-sizing/parsing/min-height-valid.html 10/10
+css/css-sizing/parsing/min-size-invalid.html 10/10
+css/css-sizing/parsing/min-size-shorthand.html 0/15
+  - e.style['min-size'] = "100px" should set min-height: assert_equals: min-height should be canonical expected "100px" but got ""
+  - e.style['min-size'] = "100px" should set min-width: assert_equals: min-width should be canonical expected "100px" but got ""
+  - e.style['min-size'] = "100px" should not set unrelated longhands: assert_true: expected true got false
+  - and 12 more
+css/css-sizing/parsing/min-size-valid.html 0/14
+  - e.style['min-size'] = "initial" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['min-size'] = "inherit" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['min-size'] = "revert" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 11 more
+css/css-sizing/parsing/min-width-computed.html 11/11
+css/css-sizing/parsing/min-width-invalid.html 11/11
+css/css-sizing/parsing/min-width-valid.html 10/10
+css/css-sizing/parsing/size-invalid.html 6/6
+css/css-sizing/parsing/size-shorthand.html 0/12
+  - e.style['size'] = "100px" should set height: assert_equals: height should be canonical expected "100px" but got ""
+  - e.style['size'] = "100px" should set width: assert_equals: width should be canonical expected "100px" but got ""
+  - e.style['size'] = "100px" should not set unrelated longhands: assert_true: expected true got false
+  - and 9 more
+css/css-sizing/parsing/size-valid.html 0/10
+  - e.style['size'] = "initial" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['size'] = "inherit" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['size'] = "revert" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 7 more
+css/css-sizing/parsing/stretch-function.html 48/100
+  - e.style['width'] = "stretch(10px)" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['width'] = "stretch(10%)" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['width'] = "stretch(calc(10% - 0.5em))" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 49 more
+css/css-sizing/parsing/width-invalid.html 4/4
+css/css-sizing/parsing/width-valid.html 10/10
+css/css-sizing/percentage-height-in-flexbox.html 0/2
+  - #target offsetSize matches #container offsetSize: assert_equals: expected 1 but got 50
+  - #target offsetSize matches #container offsetSize after resize: assert_equals: expected 1 but got 100
+css/css-sizing/percentage-height-inside-grid-item.html 10/11
+  - aspect-ratio: 1; width: 100px; height: fit-content: assert_equals: Child can resolve 50% expected 50 but got 100
+css/css-sizing/percentage-height-replaced-content-in-auto-cb.html 1/1
+css/css-sizing/percentage-min-width.html 1/1
+css/css-sizing/replaced-element-max-content-contribution-transferred-size.html 0/5
+  - Shrink-to-fit width of a definite-height box whose ratio-only image fills it is the transferred height: assert_approx_equals: shrink-to-fit width of the 20px-tall box expected 20 +/- 0.5 but got 300
+  - width:max-content of a definite-height box whose ratio-only image fills it is the transferred height: assert_approx_equals: width:max-content of the 20px-tall box expected 20 +/- 0.5 but got 300
+  - min-width:max-content of a definite-height box whose ratio-only image fills it is the transferred height: assert_approx_equals: min-width:max-content of the 20px-tall box expected 20 +/- 0.5 but got 300
+  - and 2 more
+css/css-sizing/replaced-element-transferred-size-flex.html 0/3
+  - Replaced element in flex: min-height transfers to preferred width via aspect ratio: assert_equals: Image height should honor min-height expected 30 but got 150
+  - Replaced element in grid: min-height transfers to preferred width via aspect ratio: assert_equals: Image height should honor min-height expected 30 but got 150
+  - Replaced element in flex: min-height with 3:1 ratio: assert_equals: Image height should honor min-height expected 50 but got 100
+css/css-sizing/replaced-fractional-height-from-aspect-ratio-2.html 1/1
+css/css-sizing/replaced-fractional-height-from-aspect-ratio.html 1/1
+css/css-sizing/replaced-keyword-max-width-contribution.html 3/3
+css/css-sizing/replaced-min-width-greater-than-max-width.html 0/1
+  - #container 1: assert_equals:  <div id="container" data-expected-width="200">   <img id="replaced" width="50" height="30" data-expected-width="200" data-expected-height="30"> </div> width expected 200 but got 0
+css/css-sizing/responsive-iframe/parsing/frame-sizing-computed.html 0/5
+  - Property frame-sizing value 'auto': assert_true: frame-sizing doesn't seem to be supported in the computed style expected true got false
+  - Property frame-sizing value 'content-width': assert_true: frame-sizing doesn't seem to be supported in the computed style expected true got false
+  - Property frame-sizing value 'content-height': assert_true: frame-sizing doesn't seem to be supported in the computed style expected true got false
+  - and 2 more
+css/css-sizing/responsive-iframe/parsing/frame-sizing-valid.html 0/5
+  - e.style['frame-sizing'] = "auto" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['frame-sizing'] = "content-width" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['frame-sizing'] = "content-height" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 2 more
+css/css-sizing/responsive-iframe/responsive-iframe-allow-origins.html 0/1
+  - Allow origins check: container=parent, origin=same, allow=other: assert_equals: iframe height should be 150px for container=parent, origin=same, allow=other expected 150 but got 0
+css/css-sizing/responsive-iframe/responsive-iframe-dom-content-loaded.html 0/1 [error: Unhandled rejection: assert_equals: expected 400 but got 0]
+  - `DOMContentLoaded` triggers resizing: Test timed out
+css/css-sizing/responsive-iframe/responsive-iframe-icb.html 0/1
+  - IFRAME content should use the initial ICB to measure the natural size: assert_equals: expected 302 but got 2
+css/css-sizing/responsive-iframe/responsive-iframe-navigation-unsized.html 0/1 [timeout]
+  - Responsive iframe clears size during navigation to non-responsive page: Test timed out
+css/css-sizing/responsive-iframe/responsive-iframe-navigation.html 0/1 [timeout]
+  - Responsive iframe preserves size during navigation: Test timed out
+css/css-sizing/responsive-iframe/responsive-iframe-request-resize-error.html 0/2
+  - `window.requestResize()` from the parent frame throws DOM NotAllowedError: assert_throws_dom: function "() => window.requestResize()" threw object "TypeError: not a function" that is not a DOMException NotAllowedError: property "code" is equal to undefined, expected 0
+  - `window.requestResize()` from iframe without `responsive-embedded-sizing` meta tag throws DOM NotAllowedError: assert_equals: expected "NotAllowedError" but got "TypeError"
+css/css-sizing/responsive-iframe/responsive-iframe-value.html 0/0 [error: Uncaught TypeError: cannot read property 'split' of null]
+css/css-sizing/responsive-iframe/responsive-iframe-zoom.html 0/1
+  - Responsive iframe preserves natural height and locked ICB across CSS zoom changes: assert_equals: initial height at zoom 1 expected 200 but got 0
+css/css-sizing/stretch/abspos-inline-containing-block.html 2/2
+css/css-sizing/stretch/aspect-ratio-1.html 4/4
+css/css-sizing/stretch/aspect-ratio-2.html 8/18
+  - canvas 2: assert_equals:  <div class="container">     <canvas width="30" height="60" style="width: 1px; min-width: fit-content" data-expected-width="10" data-expected-height="20"></canvas>   </div> width expect
+  - canvas 3: assert_equals:  <div class="container">     <canvas width="30" height="60" style="width: 100px; max-width: fit-content" data-expected-width="10" data-expected-height="20"></canvas>   </div> width expe
+  - canvas 8: assert_equals:  <div class="container">     <canvas width="30" height="60" class="withBorder" style="width: 1px; min-width: fit-content" data-expected-width="15" data-expected-height="20"></canvas>   
+  - and 7 more
+css/css-sizing/stretch/auto-margins-1.html 2/2
+css/css-sizing/stretch/auto-margins-2.html 5/6
+  - .outer>div 6: assert_equals:  <div style="top: 25px; bottom: 25px; left: 0px; right: 0px; height: stretch;" data-expected-height="150" data-offset-y="25"></div> height expected 150 but got 200
+css/css-sizing/stretch/block-height-001.html 18/18
+css/css-sizing/stretch/block-height-002.html 3/4
+  - main > div > div 2: assert_equals:  <div style="height: stretch; margin: 10px;" data-expected-height="200"></div> height expected 200 but got 180
+css/css-sizing/stretch/block-height-004.html 1/8
+  - .inner 1: assert_equals:  <div class="inner" style="border: solid magenta;" data-expected-height="100" data-offset-y="0">   </div> height expected 100 but got 80
+  - .inner 2: assert_equals:  <div class="inner" style="border: solid cyan;" data-expected-height="100" data-offset-y="10">   </div> height expected 100 but got 80
+  - .inner 3: assert_equals:  <div class="inner" style="border: solid blue;" data-expected-height="100" data-offset-y="0">   </div> height expected 100 but got 80
+  - and 4 more
+css/css-sizing/stretch/block-height-005.html 0/4
+  - .float + div 1: assert_equals:  <div style="height: stretch; width: 30px; margin-top: 50px; display: flow-root; border: solid magenta;" data-expected-height="100" data-offset-y="0">   </div> height expected 100 but g
+  - .float + div 2: assert_equals:  <div style="height: stretch; width: 90px; margin-top: 50px; display: flow-root; border: solid cyan;" data-expected-height="100" data-offset-y="30">   </div> height expected 100 but got
+  - .float + div 3: assert_equals:  <div style="height: stretch; width: 90px; margin-top: 50px; border: solid green;" data-expected-height="100" data-offset-y="0">   </div> height expected 100 but got 50
+  - and 1 more
+css/css-sizing/stretch/block-height-007.html 10/20
+  - .child 1: assert_equals:  <div class="container" style="border-top: 5px solid;">   <div class="child" data-expected-width="20" data-expected-height="49" data-offset-y="1" style="width: 20px; height: stretch;">1
+  - .child 3: assert_equals:  <div class="container" style="border-right: 5px solid;">   <div class="child" data-expected-width="20" data-expected-height="50" data-offset-y="0" style="width: 20px; height: stretch;"
+  - .child 5: assert_equals:  <div class="container" style="border-top: 5px solid;">   <div class="child" data-expected-width="20" data-expected-height="49" data-offset-y="1" style="writing-mode: vertical-rl; width
+  - and 7 more
+css/css-sizing/stretch/block-height-008.html 80/160
+  - .child 2: assert_equals:  <div class="container" style="border-top: 5px solid;">         <div class="child" data-expected-width="50" data-expected-height="20" style="writing-mode: horizontal-tb; width: stretch;
+  - .child 4: assert_equals:  <div class="container" style="border-right: 5px solid;">         <div class="child" data-expected-width="47" data-expected-height="20" style="writing-mode: horizontal-tb; width: stretc
+  - .child 6: assert_equals:  <div class="container" style="border-top: 5px solid;">         <div class="child" data-expected-width="50" data-expected-height="20" style="writing-mode: vertical-rl; width: stretch; h
+  - and 77 more
+css/css-sizing/stretch/block-height-011.html 3/8
+  - .test 3: assert_equals:  <div class="test" data-expected-height="50"></div> height expected 50 but got 0
+  - .test 5: assert_equals:  <div class="test" data-expected-height="100"></div> height expected 100 but got 50
+  - .test 6: assert_equals:  <div class="test" data-expected-height="100"></div> height expected 100 but got 50
+  - and 2 more
+css/css-sizing/stretch/content-contribution-001.html 5/5
+css/css-sizing/stretch/flex-basis-1.html 5/5
+css/css-sizing/stretch/flex-item-height-001.html 2/2
+css/css-sizing/stretch/flex-item-height-002.html 1/1
+css/css-sizing/stretch/flex-item-height-003.html 1/1
+css/css-sizing/stretch/flex-line-001.html 4/4
+css/css-sizing/stretch/flex-line-002.html 3/4
+  - .stretch 3: assert_equals:  <div class="container">   <div class="stretch" style="width: 75px; border-color: cyan" data-expected-height="156">a</div>   <div style="border-color: orange; height: 150px"></div>   <d
+css/css-sizing/stretch/flex-line-003.html 3/4
+  - .stretch 3: assert_equals:  <div class="container">   <div class="stretch" style="height: 75px; border-color: cyan" data-expected-width="156">a</div>   <div style="border-color: orange; width: 150px"></div>   <di
+css/css-sizing/stretch/flex-line-004.html 3/4
+  - .stretch 3: assert_equals:  <div class="container">   <div class="stretch" style="height: 75px; border-color: cyan" data-expected-width="156">c</div>   <div style="border-color: orange; width: 150px"></div>   <di
+css/css-sizing/stretch/flex-line-005.html 0/1
+  - .stretch 1: assert_equals:  <div class="container">   <div class="stretch" style="width: 75px; border-color: cyan" data-expected-height="156"></div>   <div style="border-color: orange; height: 150px"></div> </div
+css/css-sizing/stretch/flex-stretch-min-max-cross-001.html 1/1
+css/css-sizing/stretch/grid-item-height-001.html 2/2
+css/css-sizing/stretch/indefinite-1.html 2/2
+css/css-sizing/stretch/indefinite-2.html 1/1
+css/css-sizing/stretch/indefinite-3.html 1/1
+css/css-sizing/stretch/indefinite-4.html 1/1
+css/css-sizing/stretch/indefinite-5.html 2/2
+css/css-sizing/stretch/indefinite-6.html 2/2
+css/css-sizing/stretch/parsing.html 17/17
+css/css-sizing/stretch/replaced-stretch-height-001.html 1/1
+css/css-sizing/stretch/stretch-block-size-001.html 26/46
+  - [data-expected-height] 8: assert_equals:  <div class="test" style="position: absolute" data-expected-height="50"></div> height expected 50 but got 55
+  - [data-expected-height] 9: assert_equals:  <div class="test" style="position: absolute; inset-block-start: 10px" data-expected-height="45"></div> height expected 45 but got 55
+  - [data-expected-height] 10: assert_equals:  <div class="test" style="position: absolute; inset-block-end: 10px" data-expected-height="45"></div> height expected 45 but got 55
+  - and 17 more
+css/css-sizing/stretch/stretch-block-size-002.html 36/36
+css/css-sizing/stretch/stretch-block-size-003.html 36/36
+css/css-sizing/stretch/stretch-inline-size-001.html 42/46
+  - [data-expected-width] 14: assert_equals:  <div class="test" style="position: absolute" data-expected-width="55"></div> width expected 55 but got 50
+  - [data-expected-width] 21: assert_equals:  <div class="test" data-expected-width="55"></div> width expected 55 but got 45
+  - [data-expected-width] 37: assert_equals:  <div class="test" style="position: absolute; box-sizing: border-box;" data-expected-width="55"></div> width expected 55 but got 50
+  - and 1 more
+css/css-sizing/stretch/stretch-inline-size-002.html 36/36
+css/css-sizing/stretch/stretch-inline-size-003.html 36/36
+css/css-sizing/stretch/stretch-max-block-size-001.html 25/45
+  - [data-expected-height] 8: assert_equals:  <div class="test" style="position: absolute" data-expected-height="50"></div> height expected 50 but got 55
+  - [data-expected-height] 9: assert_equals:  <div class="test" style="position: absolute; inset-block-start: 10px" data-expected-height="45"></div> height expected 45 but got 55
+  - [data-expected-height] 10: assert_equals:  <div class="test" style="position: absolute; inset-block-end: 10px" data-expected-height="45"></div> height expected 45 but got 55
+  - and 17 more
+css/css-sizing/stretch/stretch-max-inline-size-001.html 41/45
+  - [data-expected-width] 14: assert_equals:  <div class="test" style="position: absolute" data-expected-width="55"></div> width expected 55 but got 50
+  - [data-expected-width] 21: assert_equals:  <div class="test" data-expected-width="55"></div> width expected 55 but got 45
+  - [data-expected-width]:not([skip-second-pass]) 37: assert_equals:  <div class="test" style="position: absolute; box-sizing: border-box;" data-expected-width="55"></div> width expected 55 but got 50
+  - and 1 more
+css/css-sizing/stretch/stretch-min-block-size-001.html 26/46
+  - [data-expected-height] 8: assert_equals:  <div class="test" style="position: absolute" data-expected-height="50"></div> height expected 50 but got 55
+  - [data-expected-height] 9: assert_equals:  <div class="test" style="position: absolute; inset-block-start: 10px" data-expected-height="45"></div> height expected 45 but got 55
+  - [data-expected-height] 10: assert_equals:  <div class="test" style="position: absolute; inset-block-end: 10px" data-expected-height="45"></div> height expected 45 but got 55
+  - and 17 more
+css/css-sizing/stretch/stretch-min-inline-size-001.html 42/46
+  - [data-expected-width] 14: assert_equals:  <div class="test" style="position: absolute" data-expected-width="55"></div> width expected 55 but got 50
+  - [data-expected-width] 21: assert_equals:  <div class="test" data-expected-width="55"></div> width expected 55 but got 45
+  - [data-expected-width] 37: assert_equals:  <div class="test" style="position: absolute; box-sizing: border-box;" data-expected-width="55"></div> width expected 55 but got 50
+  - and 1 more
+css/css-sizing/stretch/stretch-table-001.html 6/7
+  - .stretch 2: assert_equals:  <table class="stretch" data-expected-width="40" data-expected-height="30">       <tbody>         <tr>           <td><div class="spacer"></div></td>           <td><div class="spacer"></
+css/css-sizing/stretch/stretch-with-huge-padding-avoiding-float.html 1/1
+css/css-sizing/svg-intrinsic-size-001.html 1/5
+  - svg 1: assert_equals:  <svg data-expected-client-width="300" data-expected-client-height="150"></svg> clientWidth expected 300 but got 0
+  - svg 2: assert_equals:  <svg height="40" viewBox="0 0 4 1" data-expected-client-width="160" data-expected-client-height="40"></svg> clientWidth expected 160 but got 0
+  - svg 3: assert_equals:  <svg width="40" viewBox="0 0 4 1" data-expected-client-width="40" data-expected-client-height="10"></svg> clientHeight expected 10 but got 0
+  - and 1 more
+css/css-sizing/svg-intrinsic-size-002.html 1/5
+  - svg 1: assert_equals:  <svg data-expected-client-width="300" data-expected-client-height="150"></svg> clientWidth expected 300 but got 0
+  - svg 2: assert_equals:  <svg height="40" viewBox="0 0 4 1" data-expected-client-width="160" data-expected-client-height="40"></svg> clientWidth expected 160 but got 0
+  - svg 3: assert_equals:  <svg width="40" viewBox="0 0 4 1" data-expected-client-width="40" data-expected-client-height="10"></svg> clientHeight expected 10 but got 0
+  - and 1 more
+css/css-sizing/svg-intrinsic-size-003.html 0/5
+  - svg 1: assert_equals:  <svg data-expected-client-width="300" data-expected-client-height="150"></svg> clientWidth expected 300 but got 0
+  - svg 2: assert_equals:  <svg height="40" viewBox="0 0 4 1" data-expected-client-width="160" data-expected-client-height="40"></svg> clientWidth expected 160 but got 0
+  - svg 3: assert_equals:  <svg width="40" viewBox="0 0 4 1" data-expected-client-width="40" data-expected-client-height="10"></svg> clientWidth expected 40 but got 0
+  - and 2 more
+css/css-sizing/svg-intrinsic-size-004.html 2/5
+  - svg 1: assert_equals:  <svg data-expected-client-width="300" data-expected-client-height="150"></svg> clientWidth expected 300 but got 0
+  - svg 2: assert_equals:  <svg height="40" viewBox="0 0 4 1" data-expected-client-width="160" data-expected-client-height="40"></svg> clientWidth expected 160 but got 0
+  - svg 3: assert_equals:  <svg width="40" viewBox="0 0 4 1" data-expected-client-width="40" data-expected-client-height="10"></svg> clientHeight expected 10 but got 0
+css/css-sizing/svg-intrinsic-size-008.html 0/5
+  - svg 1: assert_equals:  <svg data-expected-client-width="300" data-expected-client-height="150"></svg> clientWidth expected 300 but got 0
+  - svg 2: assert_equals:  <svg width="40" viewBox="0 0 4 1" data-expected-client-width="40" data-expected-client-height="10"></svg> clientHeight expected 10 but got 0
+  - svg 3: assert_equals:  <svg height="40" viewBox="0 0 4 1" data-expected-client-width="160" data-expected-client-height="40"></svg> clientWidth expected 160 but got 0
+  - and 2 more
+css/css-sizing/svg-intrinsic-size-009.html 2/12
+  - .block, svg 1: assert_equals:  <div class="block" data-expected-client-width="300">     <svg data-expected-client-width="300" data-expected-client-height="150"></svg>   </div> clientWidth expected 300 but got 0
+  - .block, svg 2: assert_equals:  <svg data-expected-client-width="300" data-expected-client-height="150"></svg> clientWidth expected 300 but got 0
+  - .block, svg 3: assert_equals:  <div class="block" data-expected-client-width="100">     <svg height="100" viewBox="0 0 100 100" data-expected-client-width="100" data-expected-client-height="100"></svg>   </div> clie
+  - and 7 more
+css/css-sizing/svg-intrinsic-size-010.html 2/12
+  - .block, svg 1: assert_equals:  <div class="block" data-expected-client-width="300">     <svg data-expected-client-width="300" data-expected-client-height="150"></svg>   </div> clientWidth expected 300 but got 0
+  - .block, svg 2: assert_equals:  <svg data-expected-client-width="300" data-expected-client-height="150"></svg> clientWidth expected 300 but got 0
+  - .block, svg 3: assert_equals:  <div class="block" data-expected-client-width="100">     <svg height="100" viewBox="0 0 100 100" data-expected-client-width="100" data-expected-client-height="100"></svg>   </div> clie
+  - and 7 more
+css/css-sizing/svg-intrinsic-size-011.html 0/4
+  - svg 1: assert_equals:  <svg style="width: max-content; height: 45px" data-expected-client-width="300" data-expected-client-height="45"></svg> clientWidth expected 300 but got 0
+  - svg 2: assert_equals:  <svg style="width: min-content; height: 45px" data-expected-client-width="300" data-expected-client-height="45"></svg> clientWidth expected 300 but got 0
+  - svg 3: assert_equals:  <svg style="width: fit-content; height: 45px" data-expected-client-width="300" data-expected-client-height="45"></svg> clientWidth expected 300 but got 0
+  - and 1 more
+css/css-sizing/svg-intrinsic-size-012.html 6/120
+  - "96" is a valid natural size: assert_equals: width expected 96 but got 0
+  - "96px" is a valid natural size: assert_equals: width expected 96 but got 0
+  - "2.54cm" is a valid natural size: assert_equals: width expected 96 but got 0
+  - and 111 more
+css/css-sizing/svg-intrinsic-size-zero-img-and-object.html 0/14 [timeout]
+  - <img> of svg-width-100-height-0-viewBox-1-1.svg: assert_array_equals: expected property 1 to be 100 but got 0 (expected array [100, 100] got [100, 0])
+  - <object> of svg-width-100-height-0-viewBox-1-1.svg: Test timed out
+  - <img> of svg-width-100-height-0.svg: 
+  - and 11 more
+css/css-sizing/table-cell-definite-height-transferred-size.html 0/5
+  - Percentage width and height on an intrinsically-sized image in a definite-height table cell transfer the cell height: assert_approx_equals: pct-width-sized width expected 200 +/- 0.5 but got 40
+  - Percentage width and height on a ratio-only image in a definite-height table cell transfer the cell height: assert_approx_equals: pct-width-ratio-only width expected 200 +/- 0.5 but got 300
+  - A 50% height in a definite-height table cell transfers half the cell height: assert_approx_equals: half-height width expected 100 +/- 0.5 but got 300
+  - and 2 more
+css/css-sizing/table-percentage-max-width-beside-float.html 1/1
+css/css-sizing/table-percentage-min-width-below-float.html 1/1
+css/css-sizing/table-percentage-min-width-beside-float.html 1/1

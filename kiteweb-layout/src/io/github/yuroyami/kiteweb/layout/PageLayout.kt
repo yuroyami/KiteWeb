@@ -261,6 +261,71 @@ public class PageLayout(
         return out
     }
 
+    public fun hasBox(e: KiteElement): Boolean = builder.boxOf(e)?.pieces?.isNotEmpty() == true
+    /** The content box of [e] with its size, from the left and the top of the border box, or null when it has none. */
+    public fun contentBox(e: KiteElement): Box? {
+        val b = builder.boxOf(e) ?: return null
+        val f = b.pieces.firstOrNull()?.fragment as? BoxFragment ?: return null
+        if (b.kind == BoxKind.INLINE) return null
+        return Box((f.border.left + f.padding.left).px, (f.border.top + f.padding.top).px, (f.paddingWidth - f.padding.left - f.padding.right).atLeastZero().px, (f.paddingHeight - f.padding.top - f.padding.bottom).atLeastZero().px)
+    }
+    /** The content box of [e] in the window. */
+    public fun contentPlace(e: KiteElement): Box? {
+        val p = builder.boxOf(e)?.pieces?.firstOrNull() ?: return null
+        val f = p.fragment as? BoxFragment ?: return null
+        return toWindow(p, f.border.left + f.padding.left, f.border.top + f.padding.top, (f.paddingWidth - f.padding.left - f.padding.right).atLeastZero(), (f.paddingHeight - f.padding.top - f.padding.bottom).atLeastZero())
+    }
+    /** Whether the box of [root] holds that of [e], by the blocks that contain them. */
+    public fun isInside(e: KiteElement, root: KiteElement): Boolean {
+        val r = builder.boxOf(root) ?: return false
+        var p = builder.boxOf(e)?.pieces?.firstOrNull()?.parent
+        while (p != null) { if (p.box === r) return true; p = p.parent }
+        return false
+    }
+    /** What is left of [box], which belongs to [e] and stands in the window, after the boxes between it and [root] cut it. Null for nothing. */
+    public fun clipped(e: KiteElement, box: Box, root: KiteElement?): Box? {
+        val r = root?.let { builder.boxOf(it) }
+        var p = builder.boxOf(e)?.pieces?.firstOrNull()?.parent
+        var out = box
+        while (p != null && p !== topPiece && p.box !== r) {
+            val f = p.fragment
+            val s = p.box.style
+            if (f is BoxFragment && p.box.kind != BoxKind.INLINE && (s.clipsX || s.clipsY)) {
+                val c = toWindow(p, f.border.left, f.border.top, f.paddingWidth, f.paddingHeight)
+                val x = if (s.clipsX) maxOf(out.x, c.x) else out.x; val y = if (s.clipsY) maxOf(out.y, c.y) else out.y
+                val right = if (s.clipsX) minOf(out.right, c.right) else out.right; val bottom = if (s.clipsY) minOf(out.bottom, c.bottom) else out.bottom
+                if (right < x || bottom < y) return null
+                out = Box(x, y, right - x, bottom - y)
+            }
+            p = p.parent
+        }
+        return out
+    }
+    /** The boxes around [e] that scroll, from the inside out, without the window. */
+    public fun scrollers(e: KiteElement): List<KiteElement> {
+        val out = ArrayList<KiteElement>()
+        var q = builder.boxOf(e)?.pieces?.firstOrNull()
+        while (q != null) { if (isFixedToWindow(q)) break; q = q.parent; if (q != null && q !== topPiece && isScroller(q)) q.box.element?.let { out.add(it) } }
+        return out
+    }
+    /** A picture of a style arrived: list markers, `content` and shapes ask for its size again. */
+    public fun pictureArrived() {
+        if (!waitsForPictures) return
+        waitsForPictures = false
+        val stack = ArrayList<LayoutBox>(); builder.root?.let { stack.add(it) }
+        while (stack.isNotEmpty()) {
+            val b = stack.removeAt(stack.size - 1)
+            if (b.css[P.LIST_STYLE_IMAGE] != Keyword.NONE || b.css[P.SHAPE_OUTSIDE] is UrlValue) b.element?.let { builder.kindChanged(it) }
+            if (b.css[P.CONTENT] is UrlValue) { var e = b.element; var p = b.parent; while (e == null && p != null) { e = p.element; p = p.parent }; if (e != null) builder.kindChanged(e) }
+            stack.addAll(b.children)
+        }
+        dirtyAll()
+    }
+    private var waitsForPictures = false
+    /** Tells that the size of a picture was asked for before it was there. */
+    public fun waitForPicture() { waitsForPictures = true }
+    private fun dirtyAll() { isDirty = false; dirty() }
+
     /** The width and the height of the border box as `offsetWidth` tells them. */
     public fun offsetSize(e: KiteElement): Pair<Int, Int> {
         val b = builder.boxOf(e) ?: return 0 to 0
@@ -320,7 +385,8 @@ public class PageLayout(
         if (b == null) { f = top ?: return Rect(0, 0, 0, 0); w = width; h = height; d = f.box.direction } else { f = b.firstFragment ?: return Rect(0, 0, 0, 0); w = f.paddingWidth; h = f.paddingHeight; d = b.direction }
         val o = f.overflow ?: return Rect(0, 0, 0, 0)
         val l = o.x - f.border.left; val t = o.y - f.border.top; val r = o.right - f.border.left; val bt = o.bottom - f.border.top
-        val toLeft = d.inlineStart == RIGHT || d.blockStart == RIGHT; val toTop = d.inlineStart == BOTTOM || d.blockStart == BOTTOM
+        val starts = f.box.startSides()
+        val toLeft = RIGHT in starts; val toTop = BOTTOM in starts
         return if (toLeft) Rect(minOf(l, 0), if (toTop) minOf(t, 0) else 0, maxOf(0, -minOf(l, 0)), if (toTop) maxOf(0, -minOf(t, 0)) else maxOf(0, bt - h)) else Rect(0, if (toTop) minOf(t, 0) else 0, maxOf(0, r - w), if (toTop) maxOf(0, -minOf(t, 0)) else maxOf(0, bt - h))
     }
     /** `scrollWidth` and `scrollHeight`. */
@@ -364,7 +430,7 @@ public class PageLayout(
         val margins = usedMargins(b, p, up, base)
         val inset = if (!s.isPositioned) null else insets(b, p, up, base, baseH)
         val tracks = f.extra as? Tracks
-        return ResolvedBox(w.px, h.px, f.width.px, f.height.px, margins, listOf(pad.top.px, pad.right.px, pad.bottom.px, pad.left.px), inset, tracks?.columns, tracks?.rows, b.kind == BoxKind.INLINE)
+        return ResolvedBox(w.px, h.px, f.width.px, f.height.px, margins, listOf(pad.top.px, pad.right.px, pad.bottom.px, pad.left.px), inset, tracks?.columns, tracks?.rows, b.kind == BoxKind.INLINE, b.parent?.style?.inner.let { it == Inner.FLEX || it == Inner.GRID || it == Inner.OLD_BOX })
     }
     private fun usedMargins(b: LayoutBox, p: Piece, up: BoxFragment?, base: Int): List<Double> {
         val s = b.style

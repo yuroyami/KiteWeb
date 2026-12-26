@@ -305,14 +305,14 @@ internal val STYLE_PROPERTIES: List<Pair<String, String>> by lazy { (Properties.
 private fun Window.computed(o: ComputedObject): ComputedStyle? {
     val w = page.windows.firstOrNull { it.document === o.element.ownerDocument } ?: return null
     val tree = w.styles.ready()
-    w.layoutForStyle(o.element)
+    if (tree.hasContainers) w.geometry.ready()
     return when (o.pseudo) { null -> tree.style(o.element); "" -> null; else -> tree.pseudo(o.element, o.pseudo) ?: tree.style(o.element)?.let { s -> if (o.pseudo in REAL_PSEUDOS) s.anonymous("inline") else null } }
 }
 private val REAL_PSEUDOS = setOf("before", "after", "marker", "backdrop", "first-line", "first-letter", "selection", "placeholder", "file-selector-button", "details-content")
 
 private fun Window.read(o: Any?, name: String): String = when (o) {
     is StyleObject -> o.block.getValue(name)
-    is ComputedObject -> computed(o)?.let { Resolved.value(it, name, resolvedBox(o.element, o.pseudo)) } ?: ""
+    is ComputedObject -> computed(o)?.let { Resolved.value(it, name, if (Resolved.needsBox(name)) page.windows.firstOrNull { w -> w.document === o.element.ownerDocument }?.resolvedBox(o.element, o.pseudo) else null) } ?: ""
     is FontFaceStyle -> o.rule.descriptor(name.lowercase()) ?: ""
     else -> ""
 }

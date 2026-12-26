@@ -275,7 +275,7 @@ function dispatch(target, event, override) {
   const s = stateOf(event);
   s.dispatch = true;
   const isNode = is(target, 'Node'), related = s.related;
-  const path = isNode ? H.path(target, s.composed, related, s.type === 'load') : [target, target, related, 0];
+  const path = isNode ? H.path(target, s.composed, related, s.type === 'load') : [target, target, related, target === G ? 4 : 0];
   let activation = null, before = 0;
   if (path !== null) {
     s.path = path;

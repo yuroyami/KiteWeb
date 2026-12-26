@@ -57,8 +57,10 @@ internal class EventLoop(private val page: Page) {
         if (frameIsDue) {
             frameIsDue = false
             wantsFrame = false
-            for (w in page.windows.toList()) page.script(w) { w.call("frame", frameTime) }
-            page.windows.toList().forEach { it.render() }
+            val all = page.windows.toList()
+            for (w in all) if (!w.isClosed) w.geometry.beforeFrame()
+            for (w in all) if (!w.isClosed) page.script(w) { w.call("frame", frameTime) }
+            for (w in all) if (!w.isClosed) w.render()
             return true
         }
         val timer = timers.values.filter { it.due <= now }.minWithOrNull(compareBy({ it.due }, { it.order }))

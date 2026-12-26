@@ -32,6 +32,23 @@ internal open class Frame(val e: Engine, val box: LayoutBox, val s: Space) {
         if (f.lastBaseline != INDEFINITE) lastBaseline = block + f.lastBaseline
     }
 
+    /** Where an item has its baseline: how far from its margin edge on the physical side [side]. */
+    class Spot(val side: Int, val at: Int)
+    /**
+     * The baseline of the item [f] (CSS Box Alignment 3, 9). [onBlock] says that the items move along the block axis of this box, as in a row;
+     * otherwise they move along the lines, and their baselines are those of vertical text.
+     */
+    fun spot(f: BoxFragment, margins: Edges, onBlock: Boolean, last: Boolean): Spot {
+        val o = f.box.direction
+        val isParallel = !o.isAcross(d)
+        val m = if (onBlock) (if (isParallel) o else d) else if (isParallel) Direction.of(if (d.isVertical) WritingMode.HORIZONTAL else WritingMode.VERTICAL_LR, false) else o
+        val own = if (m.isVertical != o.isVertical || f.box.style.containsLayout) INDEFINITE else if (last) f.lastBaseline else f.firstBaseline
+        val size = if (m.isVertical) f.width else f.height
+        val b = if (own != INDEFINITE) (if (f.box.style.scrolls) own.coerceIn(0, size) else own) else if (d.mode == WritingMode.VERTICAL_LR || d.mode == WritingMode.VERTICAL_RL) size / 2 else if (m.mode.isFlippedLines) 0 else size
+        val side = if (last) m.blockEnd else m.blockStart
+        return Spot(side, margins.physical(d, side) + if (last) size - b else b)
+    }
+
     /** Moves everything down by [by], for content that does not stand at the start. */
     fun shift(by: Int) { if (by == 0) return; for (p in placed) p.block += by; for (f in found) f.block += by; if (firstBaseline != INDEFINITE) firstBaseline += by; if (lastBaseline != INDEFINITE) lastBaseline += by }
 
@@ -42,6 +59,8 @@ internal open class Frame(val e: Engine, val box: LayoutBox, val s: Space) {
         val seekers = ArrayList<Seeker>(0)
         var cover: Rect? = null
         fun covers(r: Rect) { cover = cover?.covering(r) ?: r }
+        /** The boxes in the flow, whose far padding belongs to the area that scrolls. */
+        var inside: Rect? = null
         val clips = box.style.let { it.scrolls || it.overflowX == Overflow.CLIP }
         for (p in placed) {
             val f = p.fragment
@@ -49,7 +68,12 @@ internal open class Frame(val e: Engine, val box: LayoutBox, val s: Space) {
             if (p.moves != null && p.moves.style.position == Position.RELATIVE) { val m = relative(p.moves, contentInline, if (block > 0) (block - bp.block).atLeastZero() else 0); x += m.first; y += m.second }
             out.add(Fragment.Child(f, x, y))
             for (k in f.seekers) seekers.add(k.moved(x, y))
-            if (f is LineFragment) { if (f.width > 0 || f.height > 0) covers(Rect(x, y, f.width, f.height)) } else if (f.width > 0 || f.height > 0) covers(Rect(x, y, f.width, f.height))
+            if (f.width > 0 || f.height > 0) covers(Rect(x, y, f.width, f.height))
+            if (clips) {
+                var r = Rect(x, y, f.width, f.height)
+                if (padsAround && p.moves != null) { val m = p.moves.style.margins(d, contentInline); val t = m.physical(d, TOP); val l = m.physical(d, LEFT); r = Rect(r.x - l, r.y - t, r.width + l + m.physical(d, RIGHT), r.height + t + m.physical(d, BOTTOM)) }
+                inside = inside?.covering(r) ?: r
+            }
             val o = overflowOf(f)
             if (o != null) covers(o.moved(x, y))
         }
@@ -60,12 +84,13 @@ internal open class Frame(val e: Engine, val box: LayoutBox, val s: Space) {
         }
         // The space for content that scrolls goes to the end of the padding.
         if (clips && cover != null && padInFlow) {
-            val c = cover!!
+            val c = inside!!
             val inlineEnd = if (box.hasInlineChildren || true) padding.inlineEnd else 0
             var l = c.x; var t = c.y; var r = c.right; var b = c.bottom
             fun grow(side: Int, by: Int) { when (side) { LEFT -> l -= by; RIGHT -> r += by; TOP -> t -= by; else -> b += by } }
             grow(d.blockEnd, padding.blockEnd); grow(d.inlineEnd, if (st.scrolls) inlineEnd else 0)
-            cover = Rect(l, t, r - l, b - t)
+            if (padsAround) { grow(d.blockStart, padding.blockStart); grow(d.inlineStart, padding.inlineStart) }
+            covers(Rect(l, t, r - l, b - t))
         }
         val left = ArrayList<Seeker>(0)
         if (seekers.isNotEmpty()) {
@@ -94,6 +119,8 @@ internal open class Frame(val e: Engine, val box: LayoutBox, val s: Space) {
         return BoxFragment(width, height, box, out, Sides.of(border, d), Sides.of(padding, d), firstBaseline, lastBaseline, left, cover, hasStart, hasEnd, extra)
     }
     /** The area that holds an absolute child: the padding box, or the cells of a grid. */
+    /** Whether the space around the content that scrolls counts on all sides, with the margins of the items: in a flex box and a grid. */
+    protected open val padsAround get() = false
     open suspend fun areaOf(child: LayoutBox, padding: Rect): Rect = padding
 
     /** What [f] covers outside of its box, as its parent sees it. */

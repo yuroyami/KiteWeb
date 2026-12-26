@@ -1,0 +1,130 @@
+# css/css-box of the Web Platform Tests: 311 of 982 tests in 53 files pass. 29 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+css/css-box/animation/margin-bottom-composition.html 0/50
+  - Compositing CSS Animations: property <margin-bottom> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <margin-bottom> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <margin-bottom> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 47 more
+css/css-box/animation/margin-interpolation.html 15/144
+  - CSS Transitions: property <margin> from neutral to [20px] at (-0.3) should be [33px]: assert_equals: expected "33px " but got "20px "
+  - CSS Transitions: property <margin> from neutral to [20px] at (0) should be [30px]: assert_equals: expected "30px " but got "20px "
+  - CSS Transitions: property <margin> from neutral to [20px] at (0.3) should be [27px]: assert_equals: expected "27px " but got "20px "
+  - and 126 more
+css/css-box/animation/margin-left-composition.html 0/50
+  - Compositing CSS Animations: property <margin-left> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <margin-left> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <margin-left> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 47 more
+css/css-box/animation/margin-right-composition.html 0/50
+  - Compositing CSS Animations: property <margin-right> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <margin-right> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <margin-right> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 47 more
+css/css-box/animation/margin-top-composition.html 0/50
+  - Compositing CSS Animations: property <margin-top> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <margin-top> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <margin-top> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 47 more
+css/css-box/animation/padding-bottom-composition.html 0/40
+  - Compositing CSS Animations: property <padding-bottom> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <padding-bottom> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <padding-bottom> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 37 more
+css/css-box/animation/padding-interpolation.html 14/144
+  - CSS Transitions: property <padding> from neutral to [20px] at (-0.3) should be [7px]: assert_equals: expected "7px " but got "20px "
+  - CSS Transitions: property <padding> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
+  - CSS Transitions: property <padding> from neutral to [20px] at (0.3) should be [13px]: assert_equals: expected "13px " but got "20px "
+  - and 127 more
+css/css-box/animation/padding-left-composition.html 0/40
+  - Compositing CSS Animations: property <padding-left> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <padding-left> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <padding-left> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 37 more
+css/css-box/animation/padding-right-composition.html 0/40
+  - Compositing CSS Animations: property <padding-right> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <padding-right> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <padding-right> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 37 more
+css/css-box/animation/padding-top-composition.html 0/40
+  - Compositing CSS Animations: property <padding-top> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <padding-top> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <padding-top> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 37 more
+css/css-box/box-chrome-crash-001.html 1/1
+css/css-box/inheritance.html 22/24
+  - Property margin-trim has initial value none: assert_true: margin-trim doesn't seem to be supported in the computed style expected true got false
+  - Property margin-trim does not inherit: assert_true: expected true got false
+css/css-box/margin-trim/block-container-block-end-last-child-with-border.html 1/2
+  - .collapsed 2: assert_equals:  <item data-offset-y="59" class="collapsed" style="margin-block: 5px 8px;"></item> offsetTop expected 59 but got 79
+css/css-box/margin-trim/block-container-block-end-nested-last-child-with-border.html 1/3
+  - .collapsed 2: assert_equals:  <item data-offset-y="68" class="collapsed"></item> offsetTop expected 68 but got 93
+  - .collapsed 3: assert_equals:  <item data-offset-y="68" class="collapsed"></item> offsetTop expected 68 but got 368
+css/css-box/margin-trim/block-container-block-end-propagation-boundaries.html 0/10
+  - Block-end trimming through a auto wrapper: assert_equals: The direct child's margin is trimmed expected "0px" but got "20px"
+  - Block-end trimming through a border wrapper: assert_equals: The direct child's margin is trimmed expected "0px" but got "20px"
+  - Block-end trimming through a padding wrapper: assert_equals: The direct child's margin is trimmed expected "0px" but got "20px"
+  - and 7 more
+css/css-box/margin-trim/block-container-block-end-self-collapsing-children-nested-at-bottom.html 0/7
+  - .collapsed 1: assert_equals:  <item data-offset-y="58" class="collapsed" style="margin-block: 10px 20px;">                     <item data-offset-y="58" class="collapsed" style="margin-block: -40px 50px;"></item>   
+  - .collapsed 2: assert_equals:  <item data-offset-y="58" class="collapsed" style="margin-block: -40px 50px;"></item> offsetTop expected 58 but got 318
+  - .collapsed 3: assert_equals:  <item data-offset-y="58" class="collapsed" style="margin-block: 35px 5px;">                         <item data-offset-y="58" class="collapsed" style="margin-block: 300px 100px"></item>
+  - and 4 more
+css/css-box/margin-trim/block-container-block-end-self-collapsing-children-nested-margin-trim.html 0/1
+  - .collapsed 1: assert_equals:  <item data-offset-y="58" class="collapsed"></item> offsetTop expected 58 but got 108
+css/css-box/margin-trim/block-container-block-end-self-collapsing-children-offsets-nested-multiple-times.html 0/1
+  - .collapsed 1: assert_equals:  <item data-offset-y="58" class="collapsed"></item> offsetTop expected 58 but got 108
+css/css-box/margin-trim/block-container-block-end-self-collapsing-children-offsets-nested-once.html 1/3
+  - container > item 2: assert_equals:  <item data-offset-y="58" class="collapsed"></item> offsetTop expected 58 but got 108
+  - container > item 3: assert_equals:  <item data-offset-y="58" class="collapsed"></item> offsetTop expected 58 but got 108
+css/css-box/margin-trim/block-container-block-end-self-collapsing-children-offsets-vert-lr.html 1/3
+  - container > item 2: assert_equals:  <item data-offset-x="58" class="collapsed"></item> offsetLeft expected 58 but got 108
+  - container > item 3: assert_equals:  <item data-offset-x="58" class="collapsed"></item> offsetLeft expected 58 but got 108
+css/css-box/margin-trim/block-container-block-end-self-collapsing-children-offsets.html 1/3
+  - container > item 2: assert_equals:  <item data-offset-y="58" class="collapsed"></item> offsetTop expected 58 but got 108
+  - container > item 3: assert_equals:  <item data-offset-y="58" class="collapsed"></item> offsetTop expected 58 but got 108
+css/css-box/margin-trim/computed-margin-values/block-container-style-change-triggers-layout-block.html 2/4
+  - Adding margin-trim: block trims the adjoining margins: assert_array_equals: expected property 0 to be "0px" but got "10px" (expected array ["0px", "10px"] got ["10px", "10px"])
+  - Narrowing margin-trim to block-end restores the block-start margin: assert_array_equals: expected property 1 to be "0px" but got "10px" (expected array ["10px", "0px"] got ["10px", "10px"])
+css/css-box/margin-trim/margin-trim-computed-value.html 1/9
+  - block-start margin of a trimmed first child is still the used value: assert_equals: margin is trimmed for layout expected 1 but got 21
+  - block-end margin of a trimmed last child is still the used value: assert_equals: margin is trimmed for layout expected 52 but got 72
+  - percentage block-start margin of a trimmed first child resolves against the containing block: assert_equals: margin is trimmed for layout expected 1 but got 21
+  - and 5 more
+css/css-box/negative-margin.html 8/8
+css/css-box/parsing/clear-computed.html 6/6
+css/css-box/parsing/clear-invalid.html 2/2
+css/css-box/parsing/clear-valid.html 6/6
+css/css-box/parsing/float-computed.html 5/5
+css/css-box/parsing/float-invalid.html 3/3
+css/css-box/parsing/float-valid.html 5/5
+css/css-box/parsing/height-invalid.html 10/10
+css/css-box/parsing/height-valid.html 7/7
+css/css-box/parsing/margin-computed.html 8/8
+css/css-box/parsing/margin-invalid.html 7/7
+css/css-box/parsing/margin-shorthand.html 20/20
+css/css-box/parsing/margin-trim-computed.html 0/6
+  - Property margin-trim value 'none': assert_true: margin-trim doesn't seem to be supported in the computed style expected true got false
+  - Property margin-trim value 'block': assert_true: margin-trim doesn't seem to be supported in the computed style expected true got false
+  - Property margin-trim value 'block-start': assert_true: margin-trim doesn't seem to be supported in the computed style expected true got false
+  - and 3 more
+css/css-box/parsing/margin-trim.html 15/21
+  - e.style['margin-trim'] = "none" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['margin-trim'] = "block" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['margin-trim'] = "block-start" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 3 more
+css/css-box/parsing/margin-valid.html 15/15
+css/css-box/parsing/max-height-invalid.html 12/12
+css/css-box/parsing/max-height-valid.html 7/7
+css/css-box/parsing/max-width-invalid.html 12/12
+css/css-box/parsing/max-width-valid.html 7/7
+css/css-box/parsing/overflow-invalid.html 6/6
+css/css-box/parsing/overflow-valid.html 8/8
+css/css-box/parsing/padding-computed.html 13/13
+css/css-box/parsing/padding-invalid.html 10/10
+css/css-box/parsing/padding-shorthand.html 20/20
+css/css-box/parsing/padding-valid.html 11/11
+css/css-box/parsing/visibility-computed.html 3/3
+css/css-box/parsing/visibility-invalid.html 2/2
+css/css-box/parsing/visibility-valid.html 3/3
+css/css-box/parsing/width-invalid.html 13/13
+css/css-box/parsing/width-valid.html 7/7

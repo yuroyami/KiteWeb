@@ -54,7 +54,7 @@ internal class BoxBuilder(private val styles: StyleTree, private val source: Con
         val text = textStyle(new)
         m.texts?.values?.forEach { it.changeStyle(text) }
     }
-    private fun pseudos(e: KiteElement): List<ComputedStyle?> = PSEUDOS.map { styles.pseudo(e, it) }
+    private fun pseudos(e: KiteElement): List<ComputedStyle?> = PSEUDOS.map { styles.shownPseudo(e, it) }
     /** Whether another box has to be made, and not only a layout. */
     private fun isOtherKind(a: ComputedStyle, b: ComputedStyle): Boolean {
         for (id in KIND) if (a[id] != b[id]) return true
@@ -67,7 +67,7 @@ internal class BoxBuilder(private val styles: StyleTree, private val source: Con
         if (!isTop && !(e.isHtml("body") && e.parent === styles.document.documentElement)) return css
         if (css.word(P.OVERFLOW_X) == "visible" && css.word(P.OVERFLOW_Y) == "visible") { if (isTop) windowStyle = null; return css }
         if (isTop) windowStyle = css
-        else { val top = styles.style(e.parent as KiteElement) ?: return css; if (!e.parent!!.let { (it as KiteElement).isHtml("html") } || top.word(P.OVERFLOW_X) != "visible" || top[P.CONTAIN] != Keyword.NONE || css[P.CONTAIN] != Keyword.NONE) return css; bodyStyle = css }
+        else { val top = styles.shown(e.parent as KiteElement) ?: return css; if (!e.parent!!.let { (it as KiteElement).isHtml("html") } || top.word(P.OVERFLOW_X) != "visible" || top[P.CONTAIN] != Keyword.NONE || css[P.CONTAIN] != Keyword.NONE) return css; bodyStyle = css }
         return css.with(mapOf(P.OVERFLOW_X to VISIBLE, P.OVERFLOW_Y to VISIBLE))
     }
     /** The style whose `overflow` the window takes, or null. */
@@ -116,7 +116,7 @@ internal class BoxBuilder(private val styles: StyleTree, private val source: Con
             val b = m.box
             if (b == null) {
                 // `display: contents` has no box, so the children belong to the box around it.
-                if (styles.style(e)?.word(P.DISPLAY) == "contents") styles.flatParent(e)?.let { childrenChanged(it) }
+                if (styles.shown(e)?.word(P.DISPLAY) == "contents") styles.flatParent(e)?.let { childrenChanged(it) }
                 continue
             }
             m.childrenChanged = false
@@ -128,7 +128,7 @@ internal class BoxBuilder(private val styles: StyleTree, private val source: Con
 
     private suspend fun TreeLoop.build(e: KiteElement): LayoutBox? {
         val m = memory(e)
-        val css = shown(e, styles.style(e) ?: return null)
+        val css = shown(e, styles.shown(e) ?: return null)
         val style = LayoutStyle.of(css)
         m.isStale = false
         if (style.isNone || style.isContents) { m.box = null; return null }
@@ -173,15 +173,15 @@ internal class BoxBuilder(private val styles: StyleTree, private val source: Con
             gather(e, out)
             pseudo(e, "after", out)
         }
-        b.firstLine = if (b.kind == BoxKind.BOX) styles.pseudo(e, "first-line") else null
+        b.firstLine = if (b.kind == BoxKind.BOX) styles.shownPseudo(e, "first-line") else null
         adopt(b, out)
-        if (b.kind == BoxKind.BOX && !b.style.inner.let { it == Inner.FLEX || it == Inner.GRID || it == Inner.TABLE || it == Inner.OLD_BOX }) styles.pseudo(e, "first-letter")?.let { firstLetter(b, it) }
+        if (b.kind == BoxKind.BOX && !b.style.inner.let { it == Inner.FLEX || it == Inner.GRID || it == Inner.TABLE || it == Inner.OLD_BOX }) styles.shownPseudo(e, "first-letter")?.let { firstLetter(b, it) }
     }
 
     /** The boxes of the children in the flat tree, through `display: contents`. */
     private suspend fun TreeLoop.gather(e: KiteElement, out: ArrayList<LayoutBox>) {
         val m = memory(e)
-        val css = styles.style(e) ?: return
+        val css = styles.shown(e) ?: return
         val texts = HashMap<KiteNode, LayoutBox>()
         val children = if (e.isHtml("details") && e.attribute("open") == null) styles.flatChildren(e).filter { it is KiteElement && it.isHtml("summary") }.take(1) else styles.flatChildren(e)
         for (n in children) {
@@ -195,7 +195,7 @@ internal class BoxBuilder(private val styles: StyleTree, private val source: Con
                 val cm = memory(n)
                 val known = cm.box
                 if (known != null && !cm.isStale) { out.add(known); continue }
-                val s = styles.style(n) ?: continue
+                val s = styles.shown(n) ?: continue
                 if (s.word(P.DISPLAY) == "contents") {
                     cm.isStale = false; cm.childrenChanged = false; cm.box = null
                     pseudo(n, "before", out)
@@ -208,7 +208,7 @@ internal class BoxBuilder(private val styles: StyleTree, private val source: Con
     }
 
     private fun pseudo(e: KiteElement, name: String, out: ArrayList<LayoutBox>) {
-        val css = styles.pseudo(e, name) ?: return
+        val css = styles.shownPseudo(e, name) ?: return
         val content = css[P.CONTENT]
         if (content == Keyword.NORMAL || content == Keyword.NONE) return
         val style = LayoutStyle.of(css)
@@ -244,7 +244,7 @@ internal class BoxBuilder(private val styles: StyleTree, private val source: Con
     }
 
     private fun marker(e: KiteElement, item: LayoutBox): LayoutBox? {
-        val css = styles.pseudo(e, "marker") ?: item.css.anonymous("inline")
+        val css = styles.shownPseudo(e, "marker") ?: item.css.anonymous("inline")
         val content = css[P.CONTENT]
         if (content == Keyword.NONE) return null
         val isInside = item.css.word(P.LIST_STYLE_POSITION) == "inside" || item.kind == BoxKind.INLINE

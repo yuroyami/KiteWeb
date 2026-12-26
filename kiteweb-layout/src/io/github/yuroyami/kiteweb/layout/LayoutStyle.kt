@@ -65,7 +65,7 @@ internal class Alignment(val word: String, val isSafe: Boolean, val isLegacy: Bo
         val NORMAL = Alignment("normal", false)
         fun of(v: CssValue): Alignment {
             var safe = false; var last = false; var legacy = false; var word = ""
-            for (x in v.spaceItems) when (val n = (x as? Keyword)?.name) { null -> Unit; "safe" -> safe = true; "unsafe", "first" -> Unit; "last" -> last = true; "legacy" -> legacy = true; else -> word = n }
+            for (x in v.spaceItems) when (val n = (x as? Keyword)?.name) { null -> Unit; "safe" -> safe = true; "unsafe", "first" -> Unit; "last" -> last = true; "legacy" -> legacy = true; "flow-start" -> word = "flex-start"; "flow-end" -> word = "flex-end"; else -> word = n }
             return Alignment(word.ifEmpty { "normal" }, safe, legacy, last)
         }
     }
@@ -186,6 +186,9 @@ internal class LayoutStyle(val css: ComputedStyle) {
     private fun overflow(id: Int) = when (css.word(id)) { "hidden" -> Overflow.HIDDEN; "clip" -> Overflow.CLIP; "scroll" -> Overflow.SCROLL; "auto", "overlay" -> Overflow.AUTO; else -> Overflow.VISIBLE }
     /** Whether the box is a scroll container. `clip` cuts but does not scroll. */
     val scrolls = overflowX != Overflow.VISIBLE && overflowX != Overflow.CLIP || overflowY != Overflow.VISIBLE && overflowY != Overflow.CLIP
+
+    val clipsX = overflowX != Overflow.VISIBLE
+    val clipsY = overflowY != Overflow.VISIBLE
 
     private val contain: Set<String> = css[P.CONTAIN].spaceItems.mapNotNull { (it as? Keyword)?.name }.toSet()
     private val containerType: Set<String> = css[P.CONTAINER_TYPE].spaceItems.mapNotNull { (it as? Keyword)?.name }.toSet()

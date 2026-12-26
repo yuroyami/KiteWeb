@@ -1,0 +1,292 @@
+# intersection-observer of the Web Platform Tests: 231 of 371 tests in 159 files pass. 72 files are clean, 5 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+intersection-observer/animating.html 0/1
+  - IntersectionObserver generates notifications when a transform animation changes intersection state: promise_test: Unhandled rejection with value: "Did not get a not-intersecting notification within 3 seconds."
+intersection-observer/bounding-box.html 5/5
+intersection-observer/callback-cross-realm-report-exception.html 0/1
+  - IntersectionObserver reports the exception from its callback in the callback's global object: assert_array_equals: expected property 0 to be "frame1" but got "frame0" (expected array ["frame1"] got ["frame0"])
+intersection-observer/client-rect.html 2/2
+intersection-observer/clip-path-animation.html 0/1
+  - clip-path-animation: assert_approx_equals: entries[1].intersectionRect.left expected 0 +/- 0 but got 28
+intersection-observer/clip-path.html 0/1
+  - clip-path: assert_equals: entries.length expected 2 but got 1
+intersection-observer/containing-block.html 5/5
+intersection-observer/cross-document-root.html 1/2
+  - First rAF.: assert_approx_equals: entries[0].boundingClientRect.left expected 0 +/- 0 but got 8
+intersection-observer/disconnect.html 3/3
+intersection-observer/display-contents.html 1/1
+intersection-observer/display-none.html 0/1
+  - display-none: assert_approx_equals: entries[1].rootBounds.right expected 0 +/- 0 but got 800
+intersection-observer/document-scrolling-element-root.html 2/2
+intersection-observer/edge-inclusive-intersection.html 5/5
+intersection-observer/empty-root-margin.html 1/1
+intersection-observer/explicit-root-different-document.html 1/1
+intersection-observer/fixed-position-child-scroll.html 3/3
+intersection-observer/fixed-position-iframe-scroll.html 3/3
+intersection-observer/fixed-position-scroll.html 3/3
+intersection-observer/grow-height-and-scrolled.html 3/3
+intersection-observer/idlharness.window.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/intersection-observer.idl."
+intersection-observer/iframe-no-root-with-wrapping-scroller.html 5/5
+intersection-observer/iframe-no-root.html 5/5
+intersection-observer/iframe-root-with-overflow-propagation.html 3/3
+intersection-observer/img-lazy-loading-not-blocked-by-img-outside-viewport.html 1/1
+intersection-observer/initial-observation-with-threshold.html 3/3
+intersection-observer/inline-client-rect.html 3/3
+intersection-observer/inline-with-block-child-client-rect.html 2/2
+intersection-observer/intersection-ratio-ib-split.html 1/2
+  - IntersectionObserver on an IB split gets the right intersection ratio - INLINE: assert_true: INLINE: Should be intersecting expected true got false
+intersection-observer/intersection-ratio-with-fractional-bounds-2.html 1/1
+intersection-observer/intersection-ratio-with-fractional-bounds-in-iframe.html 0/1 [timeout]
+  - intersectionRatio in iframe should be 1 for totally visible target with fractional bounds: 
+intersection-observer/intersection-ratio-with-fractional-bounds.html 1/1
+intersection-observer/isIntersecting-change-events.html 5/5
+intersection-observer/isIntersecting-threshold.html 2/3
+  - Scrolled to target element completely off screen: assert_equals: expected 2 but got 3
+intersection-observer/multicol-2.html 0/1
+  - IntersectionObserver with a fragmented intersection root.: assert_true: Should be intersecting the root expected true got false
+intersection-observer/multicol.html 0/1
+  - IntersectionObserver with a fragmented intersection root.: assert_true: Should be intersecting the root expected true got false
+intersection-observer/multiple-targets.html 5/5
+intersection-observer/multiple-thresholds.html 10/10
+intersection-observer/not-in-containing-block-chain.html 1/1
+intersection-observer/observe-after-unobserve.html 1/1
+intersection-observer/observer-attributes.html 9/9
+intersection-observer/observer-callback-arguments.html 1/1
+intersection-observer/observer-exceptions.html 9/9
+intersection-observer/observer-without-js-reference.html 3/3
+intersection-observer/offset-iframe-cross-origin.html 0/1 [timeout]
+  - Fully-visible target in an offset iframe is intersecting: Test timed out
+intersection-observer/offset-iframe-same-origin.html 1/1
+intersection-observer/padding-clip.html 1/1
+intersection-observer/reinsert-element.html 1/1
+intersection-observer/remove-element.html 5/6
+  - root.removeChild(target).: cannot read property 'left' of null
+intersection-observer/root-is-table-with-overflow-scroll.html 1/3
+  - First rAF.: assert_approx_equals: entries[0].rootBounds.left expected 8 +/- 0 but got 58
+  - Moving the target to the right bottom corner of the table.: assert_approx_equals: entries[1].intersectionRect.right expected 114 +/- 0 but got 64
+intersection-observer/root-margin-in-same-origin-iframe.html 0/1
+  - Intersection Observer: root margin is applied when observer is in a same-origin iframe: assert_true: expected true got null
+intersection-observer/root-margin-root-element.html 7/7
+intersection-observer/root-margin-rounding.html 1/1
+intersection-observer/root-margin-scroll-margin-units.html 2/14
+  - observer.rootMargin using 'cm': Failed to construct 'IntersectionObserver': rootMargin must be specified in pixels or percent.
+  - observer.scrollMargin using 'cm': Failed to construct 'IntersectionObserver': scrollMargin must be specified in pixels or percent.
+  - observer.rootMargin using 'mm': Failed to construct 'IntersectionObserver': rootMargin must be specified in pixels or percent.
+  - and 9 more
+intersection-observer/root-margin.html 5/5
+intersection-observer/root-vertical-rl.html 3/3
+intersection-observer/rtl-clipped-root.html 2/2
+intersection-observer/same-document-no-root.html 4/4
+intersection-observer/same-document-root.html 7/7
+intersection-observer/same-document-with-document-root.html 3/3
+intersection-observer/same-document-zero-size-target.html 4/4
+intersection-observer/scroll-and-root-margin.html 0/0 [no result]
+intersection-observer/scroll-margin-4-val.html 0/1
+  - Test scroll margin intersection: assert_approx_equals: intersectionRatio expected 0.2 +/- 0.001 but got 0
+intersection-observer/scroll-margin-clip-path.html 0/1
+  - Test scroll margin intersection: assert_approx_equals: intersectionRatio expected 0.2 +/- 0.001 but got 0
+intersection-observer/scroll-margin-dynamic.html 1/2
+  - Test scroll margin intersection after scrolling: assert_approx_equals: intersectionRatio expected 0.2 +/- 0.001 but got 0
+intersection-observer/scroll-margin-explicit-root-nested-scroller.html 0/1
+  - Test scroll margin of a scroller between the target and an explicit root: assert_approx_equals: intersectionRatio expected 0.2 +/- 0.001 but got 0
+intersection-observer/scroll-margin-horizontal.html 0/1
+  - Test scroll margin intersection: assert_approx_equals: intersectionRatio expected 0.2 +/- 0.001 but got 0
+intersection-observer/scroll-margin-iframe.html 1/2
+  - Test scroll margin intersection: assert_true: isIntersecting expected true got false
+intersection-observer/scroll-margin-nested-2.html 0/1
+  - Test scroll margin intersection: assert_approx_equals: intersectionRatio expected 0.4 +/- 0.001 but got 0.2
+intersection-observer/scroll-margin-nested-3.html 0/1
+  - Test scroll margin intersection: assert_approx_equals: intersectionRatio expected 0.2 +/- 0.001 but got 0
+intersection-observer/scroll-margin-nested.html 0/1
+  - Test scroll margin intersection: assert_approx_equals: intersectionRatio expected 0.2 +/- 0.001 but got 0
+intersection-observer/scroll-margin-no-intersect.html 1/1
+intersection-observer/scroll-margin-non-scrolling-root.html 1/1
+intersection-observer/scroll-margin-not-contained.html 1/1
+intersection-observer/scroll-margin-percent.html 0/1
+  - Test scroll margin intersection: assert_approx_equals: intersectionRatio expected 0.2 +/- 0.001 but got 0
+intersection-observer/scroll-margin-propagation.html 0/0 [no result]
+intersection-observer/scroll-margin-with-border-outline.html 0/1
+  - Test scroll margin intersection: assert_approx_equals: intersectionRatio expected 0.2 +/- 0.001 but got 0
+intersection-observer/scroll-margin-zero.html 1/1
+intersection-observer/scroll-margin.html 0/1
+  - Test scroll margin intersection: assert_approx_equals: intersectionRatio expected 0.2 +/- 0.001 but got 0
+intersection-observer/shadow-content.html 2/2
+intersection-observer/slotted-target.html 1/1
+intersection-observer/svg-clipped-rect-target.html 1/4
+  - First rAF.: assert_approx_equals: entries[0].boundingClientRect.left expected 108 +/- 0 but got 0
+  - document.scrollingElement.scrollTop = 300: assert_equals: entries.length expected 2 but got 1
+  - document.scrollingElement.scrollTop = 100: assert_equals: entries.length expected 3 but got 1
+intersection-observer/svg-container-element.html 1/3
+  - First rAF.: assert_approx_equals: entries[0].boundingClientRect.left expected 8 +/- 1 but got 0
+  - Change inner svg element: assert_equals: entries.length expected 2 but got 1
+intersection-observer/svg-group-target.html 1/4
+  - First rAF.: assert_approx_equals: entries[0].boundingClientRect.left expected 108 +/- 0 but got 0
+  - descendant rect translated down by 150 units (out of SVG viewport): assert_equals: entries.length expected 2 but got 1
+  - descendant rect translated down by 100 units: assert_equals: entries.length expected 3 but got 1
+intersection-observer/svg-image.html 1/3
+  - First rAF.: assert_approx_equals: entries[0].boundingClientRect.left expected 8 +/- 0 but got 0
+  - change image location: assert_equals: entries.length expected 2 but got 1
+intersection-observer/svg-intersection-with-fractional-bounds-2.html 1/6
+  - Initial Observation: assert_approx_equals: entries[0].boundingClientRect.right expected 0.004 +/- 0.0001 but got 0
+  - Changing target y position to -2 (-0.002 in root coordinates): assert_equals: entries.length expected 2 but got 1
+  - Changing target y position to -1 (-0.001 in root coordinates): assert_equals: entries.length expected 3 but got 1
+  - and 2 more
+intersection-observer/svg-intersection-with-fractional-bounds.html 1/4
+  - Initial Observation: assert_approx_equals: entries[0].boundingClientRect.left expected 9 +/- 0.0001 but got 0
+  - Intersection observation after scrolling 300: assert_equals: entries.length expected 2 but got 1
+  - Intersection observation after scrolling 100: assert_equals: entries.length expected 3 but got 1
+intersection-observer/svg-rect-target.html 1/4
+  - First rAF.: assert_approx_equals: entries[0].boundingClientRect.left expected 108 +/- 0 but got 0
+  - document.scrollingElement.scrollTop = 300: assert_equals: entries.length expected 2 but got 1
+  - document.scrollingElement.scrollTop = 100: assert_equals: entries.length expected 3 but got 1
+intersection-observer/svg-stroke-change.html 1/3
+  - First rAF.: assert_approx_equals: entries[0].boundingClientRect.left expected 8 +/- 0 but got 0
+  - change stroke: assert_equals: entries.length expected 2 but got 1
+intersection-observer/svg-target-changes-position.html 1/3
+  - First rAF.: assert_approx_equals: entries[0].boundingClientRect.left expected 8 +/- 0 but got 0
+  - Move SVG element up: assert_equals: entries.length expected 2 but got 1
+intersection-observer/svg-transformed-rect-target.html 1/4
+  - First rAF.: assert_approx_equals: entries[0].boundingClientRect.left expected 108 +/- 0 but got 0
+  - translated down by 150 units (out of SVG viewport): assert_equals: entries.length expected 2 but got 1
+  - translated down by 50 units: assert_equals: entries.length expected 3 but got 1
+intersection-observer/svg-viewbox.html 1/3
+  - First rAF.: assert_equals: entries[0].isIntersecting expected true but got false
+  - change target's y property to -64): assert_equals: entries.length expected 2 but got 1
+intersection-observer/target-in-detached-document.html 1/2
+  - First rAF.: assert_equals: No initial notification while in detached document. expected 0 but got 1
+intersection-observer/target-in-different-window.html 0/1 [error: Test named 'IntersectionObserver with target in a different window.' specified 1 'cleanup' function, and 1 failed.]
+  - IntersectionObserver with target in a different window.: cannot read property 'document' of null
+intersection-observer/target-is-root.html 1/1
+intersection-observer/text-target.html 4/4
+intersection-observer/thresholds-frozen-array.html 1/1
+intersection-observer/timestamp.html 2/3
+  - Generate notifications.: cannot read property 'time' of undefined
+intersection-observer/transform-animation.html 0/1
+  - An element that already intersects with the viewport does not trigger the observer callback when animating its transform.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+intersection-observer/transformed-iframe-001-cross-origin.html 0/3
+  - Target is initially visible: assert_true: expected true got null
+  - Scroll such that target is just out of view, target is not visible: assert_false: expected false got null
+  - Scroll to end of page, target is not visible: assert_false: expected false got null
+intersection-observer/transformed-iframe-001-same-origin.html 0/3
+  - Target is initially visible: assert_true: expected true got null
+  - Scroll such that target is just out of view, target is not visible: assert_false: expected false got true
+  - Scroll to end of page, target is not visible: assert_false: expected false got true
+intersection-observer/transformed-iframe-002-cross-origin.html 0/2
+  - Target is initially visible: assert_true: expected true got null
+  - Scroll such that target is just out of view, target is not visible: assert_false: expected false got null
+intersection-observer/transformed-iframe-002-same-origin.html 1/2
+  - Scroll such that target is just out of view, target is not visible: assert_false: expected false got true
+intersection-observer/transformed-iframe-003-cross-origin.html 0/2
+  - Target is not visible as it's rotated perpendicularly to viewport: assert_false: expected false got null
+  - Scroll down a bit, target is still not visible: assert_false: expected false got null
+intersection-observer/transformed-iframe-003-same-origin.html 0/2
+  - Target is not visible as it's rotated perpendicularly to viewport: assert_false: expected false got null
+  - Scroll down a bit, target is still not visible: assert_false: expected false got true
+intersection-observer/transformed-iframe-004-cross-origin.html 0/2
+  - Target is not visible as it's rotated perpendicularly to viewport: assert_false: expected false got null
+  - Scroll down a bit, target is still not visible: assert_false: expected false got null
+intersection-observer/transformed-iframe-004-same-origin.html 0/2
+  - Target is not visible as it's rotated perpendicularly to viewport: assert_false: expected false got null
+  - Scroll down a bit, target is still not visible: assert_false: expected false got true
+intersection-observer/unclipped-root.html 3/3
+intersection-observer/v2/3d-transform-flattened-preserve-3d-occlusion.html 1/1
+intersection-observer/v2/3d-transform-occlusion-2.html 1/1
+intersection-observer/v2/3d-transform-occlusion.html 0/1 [error: Uncaught Error: assert_true: expected true got false]
+  - Intersection observer V2 test with occlusion by an element with a 3D transform.: Test timed out
+intersection-observer/v2/3d-transform-overflow-control-occlusion.html 1/1
+intersection-observer/v2/3d-transform-z-order-occlusion.html 1/1
+intersection-observer/v2/animated-occlusion.html 0/0 [no result]
+intersection-observer/v2/animated-opacity.html 0/1 [error: Unhandled rejection: assert_true: expected true got false]
+  - IntersectionObserver generates notifications when an opacity animation changes occlusion state.: Test timed out
+intersection-observer/v2/blur-filter.html 0/0 [no result]
+intersection-observer/v2/border-radius-shadow-occlusion-replaced.html 1/1
+intersection-observer/v2/border-radius-shadow-occlusion.html 1/1
+intersection-observer/v2/border-shape-dynamic-relevant-side-occlusion.html 0/1
+  - Dynamic border-shape relevant-side failover invalidates visual overflow for IOv2 occlusion: assert_true: Target should initially be visible when border-top-style is hidden expected true got false
+intersection-observer/v2/border-shape-occlusion.html 1/1
+intersection-observer/v2/border-shape-overflow-occlusion.html 1/1
+intersection-observer/v2/box-reflect.html 1/2
+  - First rAF.: assert_equals: Occluded if -webkit-box-reflect is supported. expected true but got false
+intersection-observer/v2/box-shadow.html 2/4
+  - occluder.style.boxShadow = "none": assert_equals: Notification after removing box shadow. expected 2 but got 1
+  - occluder.style.boxShadow = "": assert_equals: Notification after re-adding box shadow. expected 3 but got 1
+intersection-observer/v2/content-visibility-changes.html 0/1 [timeout]
+  - IntersectionObserver observes visibility changes from content-visibility: Test timed out
+intersection-observer/v2/delay-test.html 0/1
+  - 'delay' parameter throttles frequency of notifications.: assert_true: expected true got false
+intersection-observer/v2/delay-without-track-visibility.html 0/1
+  - 'delay' throttles the frequency of notifications without trackVisibility: assert_equals: No notifications before the delay expected 1 but got 2
+intersection-observer/v2/drop-shadow-filter-vertical-rl.html 2/3
+  - occluder.style.opacity = 0: assert_equals: entries.length expected 2 but got 1
+intersection-observer/v2/first-line-occlusion.html 2/3
+  - Switch to typographic ::first-line without background.: assert_equals: Notification after removing ::first-line background. expected 2 but got 1
+intersection-observer/v2/fragmented-occluder.html 1/3
+  - First rAF.: assert_true: target_vrl_unoccluded should be visible. expected true got false
+  - Remove box-shadow from occluders.: assert_equals: Notifications after removing box-shadow. expected 7 but got 8
+intersection-observer/v2/gap-decorations-dynamic-occlusion.html 0/4
+  - Visibility updates after changing and resetting column-rule-width: assert_true: The initial rule does not cover the target expected true got false
+  - Visibility updates after changing and resetting row-rule-width: assert_true: The initial rule does not cover the target expected true got false
+  - Visibility updates after changing and resetting column-rule-inset-cap-start: assert_true: The initial rule does not cover the target expected true got false
+  - and 1 more
+intersection-observer/v2/gap-decorations-interior-cap-inset-occlusion.html 0/4
+  - A negative percentage row-rule-inset-cap-start at an interior endpoint occludes a target: assert_equals: isVisible with row-rule-inset-cap-start: 0 expected true but got false
+  - A negative percentage row-rule-inset-cap-end at an interior endpoint occludes a target: assert_equals: isVisible with row-rule-inset-cap-end: 0 expected true but got false
+  - A negative percentage column-rule-inset-cap-start at an interior endpoint occludes a target: assert_equals: isVisible with column-rule-inset-cap-start: 0 expected true but got false
+  - and 1 more
+intersection-observer/v2/gap-decorations-negative-margin-occlusion.html 1/1
+intersection-observer/v2/gap-decorations-overflow-occlusion.html 1/1
+intersection-observer/v2/gap-decorations-overlap-inset-occlusion.html 1/1
+intersection-observer/v2/iframe-target.html 2/2
+intersection-observer/v2/inline-occlusion.html 1/4
+  - First rAF.: assert_true: expected true got false
+  - occluder.style.marginTop = '-10px': assert_equals: expected 2 but got 1
+  - occluder.style.opacity = 0: assert_equals: expected 3 but got 1
+intersection-observer/v2/position-absolute-overflow-visible-and-not-visible.html 1/1
+intersection-observer/v2/position-relative.html 1/2
+  - First rAF.: assert_true: Target is visible. expected true got false
+intersection-observer/v2/scaled-target.html 0/1
+  - IntersectionObserver V2 test with scale applied to target.: assert_equals: expected "[true]" but got "[false]"
+intersection-observer/v2/shared-reference-filter-occlusion.html 0/1
+  - An occluder's filter bounds do not depend on another element sharing its reference filter: assert_true: Initially unoccluded expected true got false
+intersection-observer/v2/simple-effects.html 2/5
+  - effects.style.opacity = 0.99: assert_equals: entries.length expected 2 but got 1
+  - effects.style.opacity = 1: assert_equals: entries.length expected 3 but got 1
+  - effects.style.filter = grayscale(50%): assert_equals: entries.length expected 4 but got 1
+intersection-observer/v2/simple-occlusion-svg-foreign-object.html 0/0 [no result]
+intersection-observer/v2/simple-occlusion.html 2/4
+  - occluder.style.marginTop = '-10px': assert_equals: entries.length expected 2 but got 1
+  - occluder.style.opacity = 0: assert_equals: entries.length expected 3 but got 1
+intersection-observer/v2/svg-drop-shadow-occlusion.html 1/1
+intersection-observer/v2/svg-foreign-object-filter-occlusion.html 0/1
+  - IntersectionObserver observes visibility changes from SVG foreignObject filter changes: assert_true: Initially visible expected true got false
+intersection-observer/v2/svg-foreign-object-reference-filter-occlusion.html 1/1
+intersection-observer/v2/svg-group-filter-occlusion.html 0/1
+  - IntersectionObserver observes visibility changes from SVG group filter changes: assert_true: Initially visible expected true got false
+intersection-observer/v2/svg-image-filter-occlusion.html 0/1
+  - IntersectionObserver observes visibility changes from SVG image filter changes: assert_true: Initially visible expected true got false
+intersection-observer/v2/svg-reference-filter-occlusion.html 0/1
+  - IntersectionObserver observes visibility changes from SVG reference filter changes: assert_true: Initially visible expected true got false
+intersection-observer/v2/svg-root-filter-occlusion.html 0/2
+  - IntersectionObserver observes visibility changes from SVG grandchild filter changes: assert_true: Initially visible expected true got false
+  - IntersectionObserver observes visibility changes from SVG root filter changes: assert_true: Initially visible expected true got false
+intersection-observer/v2/svg-shape-filter-occlusion.html 0/1
+  - IntersectionObserver observes visibility changes from SVG filter changes: assert_true: Initially visible expected true got false
+intersection-observer/v2/svg-text-filter-occlusion.html 0/2
+  - IntersectionObserver observes visibility changes from SVG text filter changes: assert_true: Initially visible expected true got false
+  - IntersectionObserver observes visibility changes from SVG tspan filter changes: assert_true: Initially visible expected true got false
+intersection-observer/v2/text-editor-occlusion.html 1/4
+  - First rAF.: assert_true: expected true got false
+  - occluder.style.marginTop = '-10px': assert_equals: expected 2 but got 1
+  - occluder.style.opacity = 0: assert_equals: expected 3 but got 1
+intersection-observer/v2/text-shadow.html 2/4
+  - occluder.style.textShadow = "none": assert_equals: Notification after removing text shadow. expected 2 but got 1
+  - occluder.style.textShadow = "": assert_equals: Notification after re-adding text shadow. expected 3 but got 1
+intersection-observer/v2/video-poster-overflow-occlusion.html 0/1
+  - IntersectionObserver v2 detects occlusion when a lazy-deferred video poster is re-applied.: not a function
+intersection-observer/v2/z-index-changes.html 0/1
+  - IntersectionObserver observes visibility changes from z-index: assert_equals: Initial observation should be visible expected true but got false
+intersection-observer/visibility-hidden.html 3/3
+intersection-observer/zero-area-element-hidden.html 2/2
+intersection-observer/zero-area-element-visible.html 2/2
+intersection-observer/zoom-scaled-target.html 2/2

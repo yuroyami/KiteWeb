@@ -22,7 +22,7 @@ a page will be named `KiteWebView`.
 | `kiteweb-protocol` | the messages between a page and the app around it |
 | `kiteweb-layout` | boxes, lines, flex, grid, tables, columns and fonts: styled elements become boxes with a size and a place |
 | `kiteweb-testkit` | what the tests share, such as the fonts of the system; JVM only so far |
-| `kiteweb-engine` | a page without a view: scripts, style sheets, events, timers, fetch, forms, custom elements, frames |
+| `kiteweb-engine` | a page without a view: scripts, style sheets, events, timers, fetch, forms, custom elements, frames, pictures, network fonts, and the sizes that scripts read |
 
 The tree works alone, without a view and without scripts:
 

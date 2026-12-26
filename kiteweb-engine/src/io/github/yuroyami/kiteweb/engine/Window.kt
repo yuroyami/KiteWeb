@@ -86,6 +86,10 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
     lateinit var styles: Styles
         private set
 
+    /** The boxes of the present document. */
+    lateinit var geometry: Geometry
+        private set
+
     /** The size of the window in CSS pixels. */
     var size: Pair<Double, Double> = 300.0 to 150.0
         get() = if (parent == null) page.viewport.width.toDouble() to page.viewport.height.toDouble() else field
@@ -96,6 +100,7 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
         d.listeners += observers
         document = d
         styles = Styles(this)
+        geometry = Geometry(this, styles)
         styles.added(d)
     }
 
@@ -278,20 +283,21 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
             fire(this, "load")
             fire(this, "pageshow", "PageTransitionEvent", "{\"persisted\":false}")
             tell(FromPage.Loading(2))
+            page.loop.wantFrame()
             frame?.let { f -> parent?.takeIf { !isClosed }?.fire(f, "load") }
             release()
         }
     }
 
-    fun render() { styles.tellQueries(); observers.beforeRender() }
+    fun render() { observers.beforeRender(); geometry.afterFrame() }
 
     /** The element that the fragment of the address names. */
     fun target(): KiteElement? {
         val f = url.fragment?.takeIf { it.isNotEmpty() } ?: return null
         return document.getElementById(f) ?: document.getElementById(KiteUrl.utf8Decode(KiteUrl.percentDecode(f)))
     }
-    fun layoutForStyle(@Suppress("UNUSED_PARAMETER") e: KiteElement) {}
-    fun resolvedBox(@Suppress("UNUSED_PARAMETER") e: KiteElement, @Suppress("UNUSED_PARAMETER") pseudo: String?): io.github.yuroyami.kiteweb.css.ResolvedBox? = null
+    /** The box of [e] for a computed style. */
+    fun resolvedBox(e: KiteElement, pseudo: String?): io.github.yuroyami.kiteweb.css.ResolvedBox? = geometry.ready().resolved(e, pseudo)
 
     // ---- Address and history ----
 

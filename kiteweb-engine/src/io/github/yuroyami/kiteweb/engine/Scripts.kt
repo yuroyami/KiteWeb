@@ -360,6 +360,8 @@ internal class Scripts(private val page: Page) {
 internal class Policy {
     private val scripts = ArrayList<List<String>>()
     private val styles = ArrayList<List<String>>()
+    private val images = ArrayList<List<String>>()
+    private val fonts = ArrayList<List<String>>()
 
     /** Adds the policy of a header or a `<meta>`. */
     fun add(text: String) {
@@ -367,6 +369,38 @@ internal class Policy {
             val directives = policy.split(';').map { it.trim().split(Regex("\\s+")) }.filter { it[0].isNotEmpty() }.associate { it[0].lowercase() to it.drop(1) }
             (directives["script-src"] ?: directives["default-src"])?.let { scripts.add(it) }
             (directives["style-src"] ?: directives["default-src"])?.let { styles.add(it) }
+            (directives["img-src"] ?: directives["default-src"])?.let { images.add(it) }
+            (directives["font-src"] ?: directives["default-src"])?.let { fonts.add(it) }
+        }
+    }
+
+    fun allowsImage(window: Window, url: String): Boolean = images.all { from(window, it, url) }
+    fun allowsFont(window: Window, url: String): Boolean = fonts.all { from(window, it, url) }
+
+    /** Whether one of the sources in [list] covers [url]. */
+    private fun from(window: Window, list: List<String>, url: String): Boolean {
+        val u = KiteUrl.parse(url) ?: return false
+        val own = KiteUrl.parse(window.document.url)
+        fun scheme(a: String?, b: String) = a == null || a == b || a == "http" && b == "https"
+        return list.any { s ->
+            val t = s.lowercase()
+            when {
+                t == "'none'" -> false
+                t == "'self'" -> KiteOrigin.of(u).toString() == window.origin.toString()
+                t == "*" -> u.scheme in setOf("http", "https", "ws", "wss") || u.scheme == own?.scheme
+                t.startsWith("'") -> false
+                t.endsWith(":") -> scheme(t.dropLast(1), u.scheme)
+                else -> {
+                    val name = t.substringBefore("://", "").ifEmpty { null }
+                    val rest = t.substringAfter("://")
+                    val place = rest.substringBefore('/'); val path = rest.substring(place.length)
+                    val host = place.substringBefore(':'); val port = place.substringAfter(':', "")
+                    val at = u.hostname.lowercase()
+                    scheme(name ?: own?.scheme, u.scheme) && (if (host.startsWith("*.")) at.endsWith(host.substring(1)) else at == host) &&
+                        (port == "*" || port == u.portString || port.isEmpty() && u.portString.isEmpty()) &&
+                        (path.isEmpty() || path == "/" || if (path.endsWith("/")) u.pathname.startsWith(path) else u.pathname == path)
+                }
+            }
         }
     }
 

@@ -1,0 +1,120 @@
+# css/css-display of the Web Platform Tests: 298 of 505 tests in 46 files pass. 19 files are clean, 2 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+css/css-display/accessibility/display-contents-role-and-label.html 0/0 [error: Uncaught ReferenceError: AriaUtils is not defined]
+css/css-display/accessibility/display-contents-widget-container-roles.html 0/0 [error: Uncaught TypeError: not a function]
+css/css-display/animations/display-interpolation-none.html 8/25
+  - CSS Transitions: property <display> from [flex] to [none] at (-1) should be [flex]: assert_equals: expected "flex " but got "none "
+  - CSS Transitions: property <display> from [flex] to [none] at (0) should be [flex]: assert_equals: expected "flex " but got "none "
+  - CSS Transitions: property <display> from [flex] to [none] at (0.3) should be [flex]: assert_equals: expected "flex " but got "none "
+  - and 14 more
+css/css-display/animations/display-interpolation.html 22/42
+  - CSS Transitions with transition-behavior:allow-discrete: property <display> from [grid] to [flex] at (-0.3) should be [grid]: assert_equals: expected "grid " but got "flex "
+  - CSS Transitions with transition-behavior:allow-discrete: property <display> from [grid] to [flex] at (0) should be [grid]: assert_equals: expected "grid " but got "flex "
+  - CSS Transitions with transition-behavior:allow-discrete: property <display> from [grid] to [flex] at (0.3) should be [grid]: assert_equals: expected "grid " but got "flex "
+  - and 17 more
+css/css-display/display-contents-blockify-dynamic.html 0/3
+  - Dynamic changes to `display` causing blockification of children are handled correctly: assert_equals: Grid grand-child with display: contents parent should get blockified expected "block" but got "inline"
+  - Dynamic changes to `display` from `grid` to `block` should cause children to get de-blockified despite being children of `display: contents` elements: assert_equals: Item should have been blockified expected "block" but got "inline-block"
+  - Dynamic changes to `display` from `block` to `grid` should cause children to get blockified despite being children of `display: contents` elements: assert_equals: Item should get blockified expected "block" but got "inline-block"
+css/css-display/display-contents-computed-style.html 5/5
+css/css-display/display-contents-focusable-001.html 1/1
+css/css-display/display-contents-parsing-001.html 1/1
+css/css-display/display-contents-pseudo-click-target.html 0/1
+  - Clicking a display: contents pseudo-element targets that element: promise_test: Unhandled rejection with value: object "Error: document.elementsFromPoint unsupported"
+css/css-display/display-contents-slot-reassignment.html 0/2
+  - Re-slotting display:contents between block, flex, and grid updates child blockification: assert_equals: expected "block" but got "inline"
+  - Re-slotting display:contents and display:inline between block and ruby updates child inlinification: assert_equals: expected "inline-block" but got "block"
+css/css-display/display-contents-svg-anchor-child.html 1/1
+css/css-display/display-contents-svg-switch-child.html 1/1
+css/css-display/display-contents-svg-tspan-child-character-positions.html 0/1
+  - Querying character positions across a display:contents tspan in SVG text should terminate: not a function
+css/css-display/display-contents-svg-tspan-child-display-changed.html 0/1
+  - Toggling display between inline and contents on a tspan in SVG text should not crash: not a function
+css/css-display/display-contents-svg-tspan-child-removed.html 0/1
+  - Removing a display:contents tspan from SVG text should not crash: not a function
+css/css-display/display-contents-svg-tspan-child-text-inserted.html 0/1
+  - Inserting text into a display:contents tspan in SVG text should not crash: not a function
+css/css-display/display-contents-text-line-height-quirks.html 3/3
+css/css-display/display-first-letter-001.html 0/1
+  - display of first-letter: assert_equals: expected "block" but got "flex"
+css/css-display/display-first-line-001.html 0/1
+  - display of first-line: assert_equals: expected "inline" but got "flex"
+css/css-display/display-initial.html 6/6
+css/css-display/display-list-item-height-after-dom-change.html 1/1
+css/css-display/display-math-on-non-mathml-elements.html 0/10
+  - computed display on <div style="display: math;">: assert_equals: expected "inline" but got "math"
+  - computed display on <div style="display: inline math;">: assert_equals: expected "inline" but got "math"
+  - computed display on <div style="display: math inline;">: assert_equals: expected "inline" but got "math"
+  - and 7 more
+css/css-display/display-math-on-pseudo-elements-001.html 0/6
+  - computed display on ::before and ::after for <div class="block">: assert_equals: expected "block" but got "block math"
+  - computed display on ::before and ::after for <math class="block">: assert_equals: expected "block" but got "block math"
+  - computed display on ::before and ::after for <mrow class="block">: assert_equals: expected "block" but got "block math"
+  - and 3 more
+css/css-display/display-visibility/tentative/display-visibility-computed.html 0/2
+  - Property display-visibility value 'normal': assert_true: display-visibility doesn't seem to be supported in the computed style expected true got false
+  - Property display-visibility value 'none': assert_true: display-visibility doesn't seem to be supported in the computed style expected true got false
+css/css-display/display-visibility/tentative/display-visibility-inheritance.html 0/2
+  - Property display-visibility has initial value normal: assert_true: display-visibility doesn't seem to be supported in the computed style expected true got false
+  - Property display-visibility does not inherit: assert_true: expected true got false
+css/css-display/display-visibility/tentative/display-visibility-invalid.html 9/9
+css/css-display/display-visibility/tentative/display-visibility-none-computation.html 2/24
+  - display-visibility: normal does not affect display: assert_equals: expected (string) "normal" but got (undefined) undefined
+  - display-visibility: none computes display: inline to none: assert_equals: expected "none" but got "inline"
+  - display-visibility: none computes display: block to none: assert_equals: expected "none" but got "block"
+  - and 19 more
+css/css-display/display-visibility/tentative/display-visibility-valid.html 0/8
+  - e.style['display-visibility'] = "normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['display-visibility'] = "none" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['display-visibility'] = "NORMAL" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 5 more
+css/css-display/display-with-float-dynamic.html 1/1
+css/css-display/display-with-float.html 1/1
+css/css-display/empty-text-baseline-001.html 3/3
+css/css-display/empty-text-baseline-002.html 2/2
+css/css-display/focus/display-contents-focus.html 5/5
+css/css-display/inheritance.html 2/2
+css/css-display/parsing/display-computed.html 77/112
+  - Property display value 'run-in': assert_true: 'run-in' is a supported value for display. expected true got false
+  - Property display value 'flow list-item block': assert_true: 'flow list-item block' is a supported value for display. expected true got false
+  - Property display value 'block list-item flow': assert_true: 'block list-item flow' is a supported value for display. expected true got false
+  - and 32 more
+css/css-display/parsing/display-invalid.html 55/55
+css/css-display/parsing/display-valid.html 73/108
+  - e.style['display'] = "run-in" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['display'] = "flow list-item block" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['display'] = "block list-item flow" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 32 more
+css/css-display/parsing/tentative/display-computed.html 0/10
+  - Property display value 'grid-lanes': assert_true: 'grid-lanes' is a supported value for display. expected true got false
+  - Property display value 'block grid-lanes': assert_true: 'block grid-lanes' is a supported value for display. expected true got false
+  - Property display value 'grid-lanes block': assert_true: 'grid-lanes block' is a supported value for display. expected true got false
+  - and 7 more
+css/css-display/parsing/tentative/display-valid.html 0/6
+  - e.style['display'] = "grid-lanes" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['display'] = "block grid-lanes" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['display'] = "grid-lanes block" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 3 more
+css/css-display/reading-flow/reading-flow-computed.html 0/7
+  - Property reading-flow value 'normal': assert_true: reading-flow doesn't seem to be supported in the computed style expected true got false
+  - Property reading-flow value 'flex-visual': assert_true: reading-flow doesn't seem to be supported in the computed style expected true got false
+  - Property reading-flow value 'flex-flow': assert_true: reading-flow doesn't seem to be supported in the computed style expected true got false
+  - and 4 more
+css/css-display/reading-flow/reading-flow-invalid.html 9/9
+css/css-display/reading-flow/reading-flow-valid.html 0/7
+  - e.style['reading-flow'] = "normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['reading-flow'] = "flex-visual" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['reading-flow'] = "flex-flow" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 4 more
+css/css-display/reading-flow/reading-order-computed.html 0/4
+  - Property reading-order value '-1': assert_true: reading-order doesn't seem to be supported in the computed style expected true got false
+  - Property reading-order value '0': assert_true: reading-order doesn't seem to be supported in the computed style expected true got false
+  - Property reading-order value '34': assert_true: reading-order doesn't seem to be supported in the computed style expected true got false
+  - and 1 more
+css/css-display/reading-flow/reading-order-invalid.html 9/9
+css/css-display/reading-flow/reading-order-valid.html 0/4
+  - e.style['reading-order'] = "0" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['reading-order'] = "123" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['reading-order'] = "-45" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 1 more
+css/css-display/textarea-display.html 1/1

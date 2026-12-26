@@ -121,13 +121,18 @@ public final class io/github/yuroyami/kiteweb/layout/PageLayout : io/github/yuro
 	public final fun begin ()Lio/github/yuroyami/kiteweb/base/TreeLoop$Task;
 	public fun childrenChanged (Lio/github/yuroyami/kiteweb/dom/KiteNode;Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
 	public final fun client (Lio/github/yuroyami/kiteweb/dom/KiteElement;)[I
+	public final fun clipped (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/layout/Box;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/layout/Box;
+	public final fun contentBox (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/layout/Box;
 	public final fun contentChanged (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public final fun contentPlace (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/layout/Box;
 	public fun elementCloned (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
 	public final fun getBoxesLaidOut ()I
 	public final fun getFonts ()Lio/github/yuroyami/kiteweb/layout/FontBook;
 	public final fun getOnDirty ()Lkotlin/jvm/functions/Function0;
 	public final fun getVersion ()I
+	public final fun hasBox (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public final fun isDirty ()Z
+	public final fun isInside (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public final fun isWindow (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public final fun kindChanged (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
 	public final fun layout ()V
@@ -135,6 +140,7 @@ public final class io/github/yuroyami/kiteweb/layout/PageLayout : io/github/yuro
 	public final fun offsetPlace (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lkotlin/Pair;
 	public final fun offsetSize (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lkotlin/Pair;
 	public fun parserFinished (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public final fun pictureArrived ()V
 	public final fun rects (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Ljava/util/List;
 	public final fun rects (Lio/github/yuroyami/kiteweb/dom/KiteText;II)Ljava/util/List;
 	public static synthetic fun rects$default (Lio/github/yuroyami/kiteweb/layout/PageLayout;Lio/github/yuroyami/kiteweb/dom/KiteText;IIILjava/lang/Object;)Ljava/util/List;
@@ -144,11 +150,13 @@ public final class io/github/yuroyami/kiteweb/layout/PageLayout : io/github/yuro
 	public final fun scrollSize (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lkotlin/Pair;
 	public final fun scrollTo (Lio/github/yuroyami/kiteweb/dom/KiteElement;DD)Z
 	public final fun scrolled (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lkotlin/Pair;
+	public final fun scrollers (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Ljava/util/List;
 	public final fun setOnDirty (Lkotlin/jvm/functions/Function0;)V
 	public fun shadowAttached (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
 	public fun textChanged (Lio/github/yuroyami/kiteweb/dom/KiteCharacterData;Ljava/lang/String;III)V
 	public fun textSplit (Lio/github/yuroyami/kiteweb/dom/KiteText;Lio/github/yuroyami/kiteweb/dom/KiteText;I)V
 	public fun textsJoining (Lio/github/yuroyami/kiteweb/dom/KiteText;Lio/github/yuroyami/kiteweb/dom/KiteText;I)V
+	public final fun waitForPicture ()V
 }
 
 public final class io/github/yuroyami/kiteweb/layout/Shape {

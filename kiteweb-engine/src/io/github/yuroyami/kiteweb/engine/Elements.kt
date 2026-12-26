@@ -25,8 +25,6 @@ internal class ElementState {
     var indeterminate = false
     var customError = ""
     var isEdited = false
-    var scrollX = 0.0
-    var scrollY = 0.0
     var selectionStart = 0
     var selectionEnd = 0
     var files: ScriptHandle? = null
@@ -35,6 +33,11 @@ internal class ElementState {
     /** The sheet of a `<style>` or a `<link>`, and whether a script turned it on. */
     var sheet: io.github.yuroyami.kiteweb.css.StyleSheet? = null
     var sheetChosen = false
+    /** The choice of a picture, whether it is on its way, and whether the `load` event of the window waits for it. */
+    var image: Any? = null
+    var imageIsBusy = false
+    var imageHolds = false
+    var imageIsQueued = false
     var isPopoverOpen = false
     var isModal = false
 
@@ -215,6 +218,8 @@ internal class Elements(private val page: Page) : TreeListener {
             }
         }
         for (node in removed) page.frames.removed(node)
+        for (node in added) page.images.inserted(node)
+        if (parent is KiteElement && parent.isHtml("picture")) page.images.sourcesChanged(parent)
         if (parent.isConnected) for (node in added) page.scripts.inserted(node)
         if (parent is KiteElement && parent.isHtml("script")) page.scripts.childrenChanged(parent)
         // A reaction that no member of an interface waits for, as from the parser, runs now.
@@ -227,6 +232,7 @@ internal class Elements(private val page: Page) : TreeListener {
         if (s != null && s.custom == 2) enqueue(element, ATTRIBUTE, attribute.localName, old, new, attribute.namespace)
         if (attribute.namespace == null && element.isFrame) page.frames.attributeChanged(element, attribute.localName, new)
         if (attribute.namespace == null && attribute.localName == "style") io.github.yuroyami.kiteweb.css.StyleTree.styleAttributeChanged(element, new)
+        if (attribute.namespace == null && page.images.concerns(element, attribute.localName)) page.images.changed(element)
         if (attribute.namespace == null) page.scripts.attributeChanged(element, attribute.localName, old, new)
     }
 

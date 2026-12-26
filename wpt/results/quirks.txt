@@ -1,0 +1,52 @@
+# quirks of the Web Platform Tests: 6905 of 6998 tests in 20 files pass. 9 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+quirks/blocks-ignore-line-height.html 0/4
+  - The blocks ignore line-height quirk, #ref { display:block }<div id=test><font size=1>x</font></div><font id=ref size=1>x</font><div id=s_ref>x</div>: assert_equals: almost standards mode expected "11px" but got "18px"
+  - The blocks ignore line-height quirk, #ref { display:block }<div id=test><font size=1>x</font><br><font size=1>x</font></div><font id=ref size=1>x<br>x: assert_equals: quirks mode expected "22px" but got "29px"
+  - The blocks ignore line-height quirk, #ref { display:block }<div id=test><font size=1>foo</font><br><font size=1>foo</font><div>x</div></div><font id=r: assert_equals: quirks mode expected "40px" but got "47px"
+  - and 1 more
+quirks/class-and-id-matching-after-adoption.html 5/13 [error: Test named 'SVG className.baseVal set to a mixed-case value in a quirks document, then moved into a no-quirks document' specified 1 'cleanup' function, and 1 failed.]
+  - SVG className.baseVal set to a mixed-case value in a quirks document, then moved into a no-quirks document: assert_true: .Foo expected true got false
+  - SVG class attribute set, then className.baseVal set to a mixed-case value in a quirks document, then moved into a no-quirks document: 
+  - SVG className.baseVal set to a mixed-case value in a no-quirks document, then moved into a quirks document: 
+  - and 5 more
+quirks/classname-query-after-sibling-adoption.html 1/1
+quirks/hashless-hex-color/limited-quirks.html 684/684
+quirks/hashless-hex-color/no-quirks.html 684/684
+quirks/hashless-hex-color/quirks.html 681/692
+  - 1ab: assert_equals: background-color expected "rgb(0, 1, 171)" but got "rgb(17, 170, 187)"
+  - 1AB: assert_equals: background-color expected "rgb(0, 1, 171)" but got "rgb(17, 170, 187)"
+  - 12\33 : assert_equals: background-color expected "rgb(0, 1, 35)" but got "rgb(17, 34, 51)"
+  - and 8 more
+quirks/line-height-calculation.html 12/23
+  - The line height calculation quirk, <div id=test><img src="{png}"></div><img id=ref src="{png}"><div id=s_ref>x</div>: assert_equals: almost standards mode expected "0px" but got "18px"
+  - The line height calculation quirk, <table><tr><td id=test><img src="{png}"><tr><td><img id=ref src="{png}"><tr><td id=s_ref>x</table>: assert_equals: almost standards mode expected "0px" but got "18px"
+  - The line height calculation quirk, <pre id=test><img src="{png}"></pre><img id=ref src="{png}"><pre id=s_ref>x</pre>: assert_equals: almost standards mode expected "0px" but got "15px"
+  - and 8 more
+quirks/percentage-height-calculation.html 21/53
+  - The percentage height calculation quirk, #test { height:100% }<div id=test></div>: assert_equals: quirks mode expected "184px" but got "200px"
+  - The percentage height calculation quirk, #test { height:50% }<div id=test></div>: assert_equals: quirks mode expected "92px" but got "100px"
+  - The percentage height calculation quirk, #test { height:25% }<div id=test></div>: assert_equals: quirks mode expected "46px" but got "50px"
+  - and 29 more
+quirks/supports.html 4/6
+  - @supports quirky color: assert_equals: expected "rgb(0, 255, 0)" but got "rgba(0, 0, 0, 0)"
+  - @supports quirky length: assert_equals: expected "1px 1px" but got "0% 0%"
+quirks/table-cell-nowrap-minimum-width-calculation.html 0/1
+  - The table cell nowrap minimum width calculation quirk, basic: assert_equals: quirks mode expected "10px" but got "2px"
+quirks/table-cell-width-calculation-applies-to.html 1/1
+quirks/table-cell-width-calculation.html 15/15
+quirks/table-replaced-descendant-percentage-height-crash.html 1/1
+quirks/tables-inherit-color-from-body-quirk-first-body-removed.html 0/1
+  - Removing the first body updates an existing table to the remaining body color: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"
+quirks/unitless-length/excluded-properties-001.html 54/55
+  - Property inset does not support quirky length: assert_equals: expected "567px" but got "1234px"
+quirks/unitless-length/excluded-properties-002.html 11/11
+quirks/unitless-length/excluded-properties-003.html 0/1
+  - inset does not support quirky length values: assert_equals: inset rejects quirky length "1" expected "5px 6px 7px 8px" but got "1px"
+quirks/unitless-length/limited-quirks.html 1581/1581
+quirks/unitless-length/no-quirks.html 1581/1581
+quirks/unitless-length/quirks.html 1569/1590
+  - background-position: 1: assert_equals: background-position expected "1px 50%" but got "0% 0%"
+  - clip: 1: assert_equals: clip expected "rect(auto, auto, auto, 1px)" but got "auto"
+  - background-position: +1: assert_equals: background-position expected "1px 50%" but got "0% 0%"
+  - and 18 more

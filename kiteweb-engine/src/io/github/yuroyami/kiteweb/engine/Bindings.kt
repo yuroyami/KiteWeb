@@ -298,6 +298,20 @@ KiteInternals: n
  m exposed - 2 SS
  m feature - 1 S
  m languages - 0
+ m watch - 2 ib
+ m sizes - 1 o(Element)
+ m flatDepth - 1 o(Element)
+ m view - 3 o(Element)?o(Node)S
+ m fonts - 0
+ m fontMake - 2 Sz
+ m fontPut - 2 ib
+ m fontLoad - 1 i
+ m fontState - 1 i
+ m fontRead - 2 iS
+ m fontWrite - 3 iSS
+ m fontMatch - 2 SS
+ m imageState - 1 o(Element)
+ m cssFont - 2 SS
  m source - 0
  m task - 0
  m resolveModule - 2 SS

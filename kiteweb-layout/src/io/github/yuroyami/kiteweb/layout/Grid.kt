@@ -24,9 +24,10 @@ internal class Grid(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
         fun fillsBlock() = (align.word == "stretch" || align.word == "normal" && !keepsSize) && blockLength.isAuto && !st.margin(d.blockStart).isAuto && !st.margin(d.blockEnd).isAuto
         /** The grid inside, when it takes tracks from this one. */
         var sub: Grid? = null
-        var baselineShim = 0
-        var isBaseline = false
+        /** What pushes the item away from the start and the end of its area so that baselines meet, on each axis. */
+        val shim = Array(2) { IntArray(2) }
     }
+    override val padsAround get() = true
     private val columns = GridAxis(true)
     private val rows = GridAxis(false)
     private val shared = s.table as? SharedTracks
@@ -282,12 +283,17 @@ internal class Grid(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
     private var Leaf.isEmpty: Boolean get() = empties.contains(this); set(v) { if (v) empties.add(this) else empties.remove(this) }
     private val empties = HashSet<Leaf>()
 
-    private suspend fun inlineContributions(): List<Contribution> = leaves(true).map { l ->
+    private suspend fun inlineContributions(): List<Contribution> {
+        val all = leaves(true)
+        if (all.any { it.item.justify.word == "baseline" }) baselines(all, all.map { l -> if (l.isEmpty || l.item.justify.word != "baseline") null else e.layout(l.item.box, l.grid.itemSpace(l.item, INDEFINITE, INDEFINITE)).fragment }, true)
+        return all.map { inlineContribution(it) }
+    }
+    private suspend fun inlineContribution(l: Leaf): Contribution {
         val extra = l.before + l.after
-        if (l.isEmpty) return@map Contribution(l.from, l.to, extra, extra, extra)
+        if (l.isEmpty) return Contribution(l.from, l.to, extra, extra, extra)
         val i = l.item
-        val m = e.outerSizes(i.box, d)
-        Contribution(l.from, l.to, m.min + extra, m.max + extra, leastOf(i, columns, l, m.min, i.inlineLength, i.st.minInline(d), true) + extra)
+        val m = e.outerSizes(i.box, d) + i.shim[0].sum()
+        return Contribution(l.from, l.to, m.min + extra, m.max + extra, leastOf(i, columns, l, m.min, i.inlineLength, i.st.minInline(d), true) + extra)
     }
     /** The minimum contribution of an item: its smallest size, unless it scrolls or a limited track cuts it. */
     private fun leastOf(i: Item, axis: GridAxis, l: Leaf, min: Int, length: Length, least: Length, inline: Boolean): Int {
@@ -345,16 +351,13 @@ internal class Grid(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
         // Inner grids that share rows have their own columns or shared ones: these are known now.
         for (l in all) if (l.isEmpty) prepareColumns(l)
         val sizes = all.map { l -> if (l.isEmpty) null else measureBlock(l.grid, l.item).fragment }
-        // Items on one baseline push each other down.
-        val tops = HashMap<Int, Int>()
-        for ((k, l) in all.withIndex()) { val f = sizes[k] ?: continue; val i = l.item; i.isBaseline = i.align.word == "baseline" && !i.align.isLast && !i.st.margin(d.blockStart).isAuto && !i.st.margin(d.blockEnd).isAuto; if (i.isBaseline) { val a = ascent(i, f) + l.before; tops[l.from] = maxOf(tops[l.from] ?: -MAX_UNITS, a) } }
+        baselines(all, sizes, false)
         return all.mapIndexed { k, l ->
             val f = sizes[k]
             val extra = l.before + l.after
             if (f == null) return@mapIndexed Contribution(l.from, l.to, extra, extra, extra)
             val i = l.item
-            i.baselineShim = if (i.isBaseline) tops.getValue(l.from) - ascent(i, f) - l.before else 0
-            val v = d.block(f.width, f.height) + i.st.margins(d, l.grid.areaInline(i)).block + i.baselineShim
+            val v = d.block(f.width, f.height) + i.st.margins(d, l.grid.areaInline(i)).block + i.shim[1].sum()
             Contribution(l.from, l.to, v + extra, v + extra, leastOf(i, rows, l, v, i.blockLength, i.st.minBlock(d), false) + extra)
         }
     }
@@ -366,9 +369,23 @@ internal class Grid(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
         val shared = (sp.table as? SharedTracks)?.columns
         if (sub.columns.isSubgrid && shared != null) sub.take(sub.columns, shared, true) else sub.sizeColumns()
     }
-    private fun ascent(i: Item, f: BoxFragment): Int {
-        val b = if (i.st.direction.isAcross(d) || i.st.containsLayout) INDEFINITE else f.firstBaseline
-        return i.st.margins(d, 0).blockStart + if (b == INDEFINITE) d.block(f.width, f.height) else b
+    /** Items on one baseline push each other away from the edge where they start, or from the one where they end. */
+    private fun baselines(all: List<Leaf>, sizes: List<BoxFragment?>, inline: Boolean) {
+        val axis = if (inline) 0 else 1
+        val start = if (inline) d.inlineStart else d.blockStart; val end = if (inline) d.inlineEnd else d.blockEnd
+        val most = HashMap<Int, Int>()
+        val spots = arrayOfNulls<Spot>(all.size)
+        for ((k, l) in all.withIndex()) {
+            val f = sizes[k] ?: continue; val i = l.item
+            val a = if (inline) i.justify else i.align
+            i.shim[axis].fill(0)
+            if (a.word != "baseline" || i.st.margin(start).isAuto || i.st.margin(end).isAuto) continue
+            val s = spot(f, i.st.margins(d, if (inline) 0 else l.grid.areaInline(i)), !inline, a.isLast)
+            spots[k] = s
+            val key = if (s.side == start) l.from else -1 - l.to
+            most[key] = maxOf(most[key] ?: 0, s.at + if (s.side == start) l.before else l.after)
+        }
+        for ((k, l) in all.withIndex()) { val s = spots[k] ?: continue; val isStart = s.side == start; l.item.shim[axis][if (isStart) 0 else 1] = most.getValue(if (isStart) l.from else -1 - l.to) - s.at - if (isStart) l.before else l.after }
     }
     /** Takes tracks as they are, from the grid around this one. */
     private fun take(axis: GridAxis, from: List<Pair<Int, Int>>, @Suppress("UNUSED_PARAMETER") inline: Boolean) {
@@ -449,8 +466,8 @@ internal class Grid(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
             val w = d.inline(f.width, f.height); val h = d.block(f.width, f.height)
             val m = i.st.margins(d, aw)
             val auto = IntArray(4)
-            val x = side(i.st, aw - w - m.inline, d.inlineStart, d.inlineEnd, i.justify, true, auto)
-            val y = side(i.st, ah - h - m.block, d.blockStart, d.blockEnd, i.align, false, auto) + if (i.isBaseline) i.baselineShim else 0
+            val x = side(i.st, aw - w - m.inline, d.inlineStart, d.inlineEnd, i.justify, true, auto) + shimOf(i, 0, aw - w - m.inline)
+            val y = side(i.st, ah - h - m.block, d.blockStart, d.blockEnd, i.align, false, auto) + shimOf(i, 1, ah - h - m.block)
             if (auto.any { it != 0 }) f.autoMargins = auto
             placed.add(Placed(f, columns.tracks[i.column].place + m.inlineStart + x, rows.tracks[i.row].place + m.blockStart + y, moves = i.box))
         }
@@ -471,6 +488,18 @@ internal class Grid(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
         return Result(f, if (s.floats != null) s.flowBlock + s.margin.sum else 0, contentBlock = rowTotal + bp.block)
     }
 
+    private fun shimOf(i: Item, axis: Int, free: Int): Int {
+        val a = if (axis == 0) i.justify else i.align
+        val start = if (axis == 0) d.inlineStart else d.blockStart; val end = if (axis == 0) d.inlineEnd else d.blockEnd
+        if (a.word != "baseline" || i.st.margin(start).isAuto || i.st.margin(end).isAuto) return 0
+        val v = i.shim[axis]
+        // An item that no other one pushes still stands at the side that its text gives.
+        val o = i.st.direction
+        val m = if (axis == 1) (if (o.isAcross(d)) d else o) else if (o.isAcross(d)) o else null
+        val side = if (m == null) LEFT.let { if (d.isVertical) TOP else it }.let { if (a.isLast) (it + 2) % 4 else it } else if (a.isLast) m.blockEnd else m.blockStart
+        return if (side == start) v[0] else free - v[1]
+    }
+
     /** How far an item moves in its area on one axis. */
     private fun side(i: LayoutStyle, free: Int, start: Int, end: Int, a: Alignment, inline: Boolean, auto: IntArray): Int {
         val x = i.margin(start).isAuto; val y = i.margin(end).isAuto
@@ -482,7 +511,6 @@ internal class Grid(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
             "left" -> if (inline && start == RIGHT) free else 0
             "self-end" -> if ((if (inline != i.direction.isAcross(d)) i.direction.inlineStart else i.direction.blockStart) == start) free else 0
             "self-start" -> if ((if (inline != i.direction.isAcross(d)) i.direction.inlineStart else i.direction.blockStart) == start) 0 else free
-            "baseline" -> if (a.isLast) free else 0
             else -> 0
         }
         return if (v < 0 && a.isSafe) 0 else v
@@ -503,7 +531,7 @@ internal class Grid(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
     // ---- Boxes out of the flow ----
 
     private fun static(c: LayoutBox, size: Int) {
-        fun edge(a: Alignment, inline: Boolean) = when (a.word) { "center" -> Seeker.Edge.CENTER; "end", "flex-end", "self-end" -> Seeker.Edge.END; "right" -> if (inline && !d.isRtl) Seeker.Edge.END else Seeker.Edge.START; "left" -> if (inline && d.isRtl) Seeker.Edge.END else Seeker.Edge.START; else -> Seeker.Edge.START }
+        fun edge(a: Alignment, inline: Boolean) = when (a.word) { "center" -> Seeker.Edge.CENTER; "end", "flex-end", "self-end" -> Seeker.Edge.END; "baseline" -> if (a.isLast) Seeker.Edge.END else Seeker.Edge.START; "right" -> if (inline && !d.isRtl) Seeker.Edge.END else Seeker.Edge.START; "left" -> if (inline && d.isRtl) Seeker.Edge.END else Seeker.Edge.START; else -> Seeker.Edge.START }
         val j = edge(c.style.justifySelf.let { if (it.word == "auto") st.justifyItems else it }, true); val a = edge(c.style.alignSelf.let { if (it.word == "auto") st.alignItems else it }, false)
         fun at(e: Seeker.Edge, n: Int) = when (e) { Seeker.Edge.START -> 0; Seeker.Edge.CENTER -> n / 2; Seeker.Edge.END -> n }
         found.add(Found(c, bp.inlineStart + at(j, contentInline), bp.blockStart + at(a, (size - bp.block).atLeastZero()), j, a))

@@ -952,13 +952,14 @@ public final class io/github/yuroyami/kiteweb/css/RelativeColor : io/github/yuro
 public final class io/github/yuroyami/kiteweb/css/Resolved {
 	public static final field INSTANCE Lio/github/yuroyami/kiteweb/css/Resolved;
 	public final fun getNames ()Ljava/util/List;
+	public final fun needsBox (Ljava/lang/String;)Z
 	public final fun value (Lio/github/yuroyami/kiteweb/css/ComputedStyle;Ljava/lang/String;Lio/github/yuroyami/kiteweb/css/ResolvedBox;)Ljava/lang/String;
 	public static synthetic fun value$default (Lio/github/yuroyami/kiteweb/css/Resolved;Lio/github/yuroyami/kiteweb/css/ComputedStyle;Ljava/lang/String;Lio/github/yuroyami/kiteweb/css/ResolvedBox;ILjava/lang/Object;)Ljava/lang/String;
 }
 
 public final class io/github/yuroyami/kiteweb/css/ResolvedBox {
-	public fun <init> (DDDDLjava/util/List;Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/css/CssValue;Lio/github/yuroyami/kiteweb/css/CssValue;Z)V
-	public synthetic fun <init> (DDDDLjava/util/List;Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/css/CssValue;Lio/github/yuroyami/kiteweb/css/CssValue;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (DDDDLjava/util/List;Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/css/CssValue;Lio/github/yuroyami/kiteweb/css/CssValue;ZZ)V
+	public synthetic fun <init> (DDDDLjava/util/List;Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/css/CssValue;Lio/github/yuroyami/kiteweb/css/CssValue;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getBorderHeight ()D
 	public final fun getBorderWidth ()D
 	public final fun getColumns ()Lio/github/yuroyami/kiteweb/css/CssValue;
@@ -969,6 +970,7 @@ public final class io/github/yuroyami/kiteweb/css/ResolvedBox {
 	public final fun getRows ()Lio/github/yuroyami/kiteweb/css/CssValue;
 	public final fun getWidth ()D
 	public final fun isInline ()Z
+	public final fun isItem ()Z
 }
 
 public abstract interface class io/github/yuroyami/kiteweb/css/RuleHolder {
@@ -1083,6 +1085,7 @@ public final class io/github/yuroyami/kiteweb/css/StyleTree : io/github/yuroyami
 	public final fun getDocument ()Lio/github/yuroyami/kiteweb/dom/KiteDocument;
 	public final fun getEnvironment ()Lio/github/yuroyami/kiteweb/css/MediaEnvironment;
 	public final fun getFonts ()Lio/github/yuroyami/kiteweb/css/FontMeasures;
+	public final fun getHasContainers ()Z
 	public final fun getManualSlot ()Lkotlin/jvm/functions/Function1;
 	public final fun getOnDirty ()Lkotlin/jvm/functions/Function0;
 	public final fun getOnRestyle ()Lkotlin/jvm/functions/Function4;
@@ -1092,6 +1095,7 @@ public final class io/github/yuroyami/kiteweb/css/StyleTree : io/github/yuroyami
 	public final fun isQuirks ()Z
 	public final fun keyframes (Lio/github/yuroyami/kiteweb/dom/KiteElement;Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/KeyframesRule;
 	public final fun layerNames (Lio/github/yuroyami/kiteweb/dom/KiteNode;)Ljava/util/List;
+	public final fun length (Ljava/lang/String;)Ljava/lang/Double;
 	public final fun pageRules ()Ljava/util/List;
 	public fun parserFinished (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
 	public final fun pseudo (Lio/github/yuroyami/kiteweb/dom/KiteElement;Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/ComputedStyle;
@@ -1110,6 +1114,8 @@ public final class io/github/yuroyami/kiteweb/css/StyleTree : io/github/yuroyami
 	public final fun setUserSheets (Ljava/util/List;)V
 	public fun shadowAttached (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
 	public final fun sheetsChanged (Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
+	public final fun shown (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/css/ComputedStyle;
+	public final fun shownPseudo (Lio/github/yuroyami/kiteweb/dom/KiteElement;Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/ComputedStyle;
 	public final fun slotOf (Lio/github/yuroyami/kiteweb/dom/KiteNode;)Lio/github/yuroyami/kiteweb/dom/KiteElement;
 	public final fun startingStyle (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/css/ComputedStyle;
 	public final fun stateChanged (Lio/github/yuroyami/kiteweb/dom/KiteElement;Ljava/lang/String;)V

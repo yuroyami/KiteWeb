@@ -1,0 +1,594 @@
+# css/css-flexbox of the Web Platform Tests: 3913 of 4823 tests in 388 files pass. 302 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+css/css-flexbox/abspos/abspos-descendent-001.html 1/1
+css/css-flexbox/abspos/flex-abspos-staticpos-align-content-001.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-align-self-001.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-align-self-002.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-align-self-003.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-align-self-004.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-align-self-005.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-align-self-006.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-align-self-007.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-align-self-008.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-align-self-rtl-001.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-align-self-rtl-002.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-align-self-rtl-003.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-align-self-rtl-004.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-align-self-vertWM-001.html 28/28
+css/css-flexbox/abspos/flex-abspos-staticpos-align-self-vertWM-002.html 28/28
+css/css-flexbox/abspos/flex-abspos-staticpos-align-self-vertWM-003.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-align-self-vertWM-004.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-justify-content-001.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-justify-content-002.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-justify-content-003.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-justify-content-004.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-justify-content-005.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-justify-content-006.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-justify-content-007.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-justify-content-008.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-justify-content-rtl-001.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-justify-content-rtl-002.html 24/24
+css/css-flexbox/abspos/flex-abspos-staticpos-justify-content-vertWM-001.html 22/24
+  - .container > div 12: assert_equals:  <div class="container" style="justify-content: right"><div data-offset-x="10" data-offset-y="5"></div></div> offsetTop expected 5 but got 1
+  - .container > div 24: assert_equals:  <div class="container" style="justify-content: right"><div data-offset-x="-2" data-offset-y="-3"></div></div> offsetTop expected -3 but got 1
+css/css-flexbox/abspos/flex-abspos-staticpos-justify-content-vertWM-002.html 22/24
+  - .container > div 11: assert_equals:  <div class="container" style="justify-content: left"><div data-offset-x="2" data-offset-y="1"></div></div> offsetLeft expected 2 but got 10
+  - .container > div 23: assert_equals:  <div class="container" style="justify-content: left"><div data-offset-x="2" data-offset-y="1"></div></div> offsetLeft expected 2 but got -2
+css/css-flexbox/abspos/position-absolute-001.html 120/120
+css/css-flexbox/abspos/position-absolute-002.html 18/18
+css/css-flexbox/abspos/position-absolute-003.html 16/16
+css/css-flexbox/abspos/position-absolute-004.html 1/1
+css/css-flexbox/abspos/position-absolute-012.html 96/96
+css/css-flexbox/abspos/position-absolute-013.html 432/432
+css/css-flexbox/abspos/position-absolute-014.html 1/1
+css/css-flexbox/abspos/position-absolute-015.html 1/1
+css/css-flexbox/align-content-horiz-001a.html 72/72
+css/css-flexbox/align-content-horiz-001b.html 72/72
+css/css-flexbox/align-content-horiz-002.html 72/72
+css/css-flexbox/align-content-rounding.html 0/1
+  - The last item should match the end edge.: assert_equals: 40.1px expected 48.09375 but got 48
+css/css-flexbox/align-content-stretch-rounding.html 1/1
+css/css-flexbox/align-content-vert-001a.html 72/72
+css/css-flexbox/align-content-vert-001b.html 72/72
+css/css-flexbox/align-content-vert-002.html 72/72
+css/css-flexbox/align-content-wmvert-001.html 72/72
+css/css-flexbox/align-content-wrap-001.html 13/13
+css/css-flexbox/align-content-wrap-002.html 6/6
+css/css-flexbox/align-content-wrap-003.html 44/44
+css/css-flexbox/align-content-wrap-005.html 8/8
+css/css-flexbox/align-items-baseline-column-horz.html 5/5
+css/css-flexbox/align-items-baseline-column-vert-lr-flexbox-item.html 2/2
+css/css-flexbox/align-items-baseline-column-vert-lr-grid-item.html 2/2
+css/css-flexbox/align-items-baseline-column-vert-lr-items.html 2/2
+css/css-flexbox/align-items-baseline-column-vert-lr-table-item.html 2/2
+css/css-flexbox/align-items-baseline-column-vert-rl-flexbox-item.html 2/2
+css/css-flexbox/align-items-baseline-column-vert-rl-grid-item.html 2/2
+css/css-flexbox/align-items-baseline-column-vert-rl-items.html 2/2
+css/css-flexbox/align-items-baseline-column-vert-rl-table-item.html 2/2
+css/css-flexbox/align-items-baseline-column-vert.html 1/3
+  - #target > div 2: assert_equals:  <div data-offset-y="24">line1<br>line2</div> offsetTop expected 24 but got 25
+  - #target > div 3: assert_equals:  <div data-offset-y="20"></div> offsetTop expected 20 but got 22
+css/css-flexbox/align-items-baseline-row-horz.html 3/3
+css/css-flexbox/align-items-baseline-row-vert.html 5/5
+css/css-flexbox/align-items-baseline-vert-lr-column-horz-flexbox-item.html 2/2
+css/css-flexbox/align-items-baseline-vert-lr-column-horz-grid-item.html 2/2
+css/css-flexbox/align-items-baseline-vert-lr-column-horz-items.html 2/2
+css/css-flexbox/align-items-baseline-vert-lr-column-horz-table-item.html 1/1
+css/css-flexbox/align-items-baseline-vert-rl-column-horz-flexbox-item.html 2/2
+css/css-flexbox/align-items-baseline-vert-rl-column-horz-grid-item.html 2/2
+css/css-flexbox/align-items-baseline-vert-rl-column-horz-items.html 2/2
+css/css-flexbox/align-items-baseline-vert-rl-column-horz-table-item.html 1/1
+css/css-flexbox/align-self-014.html 1/1
+css/css-flexbox/align-self-baseline-with-flex-wrap.html 12/16
+  - .box > span 13: assert_equals:  <span class="small" data-offset-x="15" data-offset-y="0"></span> offsetLeft expected 15 but got 2
+  - .box > span 14: assert_equals:  <span class="big" data-offset-x="15" data-offset-y="10"></span> offsetLeft expected 15 but got 2
+  - .box > span 15: assert_equals:  <span class="small" data-offset-x="2" data-offset-y="0"></span> offsetLeft expected 2 but got 15
+  - and 1 more
+css/css-flexbox/alignment/flex-align-baseline-001.html 4/6
+  - #target > div 2: assert_equals:  <div data-offset-x="105">line1<br>line2</div> offsetLeft expected 105 but got 106
+  - #target > div 3: assert_equals:  <div data-offset-x="126">line1<br>line2</div> offsetLeft expected 126 but got 127
+css/css-flexbox/alignment/flex-align-baseline-002.html 4/6
+  - #target > div 2: assert_equals:  <div data-offset-x="105">line1<br>line2</div> offsetLeft expected 105 but got 106
+  - #target > div 3: assert_equals:  <div data-offset-x="126">line1<br>line2</div> offsetLeft expected 126 but got 127
+css/css-flexbox/alignment/flex-align-baseline-003.html 4/6
+  - #target > div 2: assert_equals:  <div data-offset-x="105">line1<br>line2</div> offsetLeft expected 105 but got 106
+  - #target > div 3: assert_equals:  <div data-offset-x="126">line1<br>line2</div> offsetLeft expected 126 but got 127
+css/css-flexbox/alignment/flex-align-baseline-004.html 5/6
+  - #target > div 4: assert_equals:  <div data-offset-x="125">line1<br>line2</div> offsetLeft expected 125 but got 126
+css/css-flexbox/alignment/flex-align-baseline-005.html 3/3
+css/css-flexbox/alignment/flex-align-baseline-006.html 3/3
+css/css-flexbox/alignment/flex-align-baseline-007.html 3/3
+css/css-flexbox/alignment/flex-align-baseline-fieldset-001.html 2/4
+  - .target > * 1: assert_equals:  <div data-offset-y="20"><span></span></div> offsetTop expected 20 but got 10
+  - .target > * 3: assert_equals:  <div data-offset-y="40"><span></span></div> offsetTop expected 40 but got 50
+css/css-flexbox/alignment/flex-align-baseline-fieldset-002.html 3/4
+  - .target > * 1: assert_equals:  <div data-offset-x="35"><span></span></div> offsetLeft expected 35 but got 55
+css/css-flexbox/alignment/flex-align-baseline-fieldset-003.html 2/4
+  - .target > * 1: assert_equals:  <div data-offset-x="25"><span></span></div> offsetLeft expected 25 but got 15
+  - .target > * 3: assert_equals:  <div data-offset-x="45"><span></span></div> offsetLeft expected 45 but got 55
+css/css-flexbox/alignment/flex-align-baseline-flex-001.html 36/48
+  - .target > * 3: assert_equals:  <div data-offset-y="35"><span></span></div> offsetTop expected 35 but got 15
+  - .target > * 5: assert_equals:  <div data-offset-y="35"><span></span></div> offsetTop expected 35 but got 15
+  - .target > * 13: assert_equals:  <div data-offset-y="35"><span></span></div> offsetTop expected 35 but got 45
+  - and 9 more
+css/css-flexbox/alignment/flex-align-baseline-flex-002.html 36/48
+  - .target > * 3: assert_equals:  <div data-offset-x="30"><span></span></div> offsetLeft expected 30 but got 40
+  - .target > * 5: assert_equals:  <div data-offset-x="30"><span></span></div> offsetLeft expected 30 but got 40
+  - .target > * 13: assert_equals:  <div data-offset-x="40"><span></span></div> offsetLeft expected 40 but got 20
+  - and 9 more
+css/css-flexbox/alignment/flex-align-baseline-flex-003.html 12/16
+  - .target > * 3: assert_equals:  <div data-offset-y="45"><span></span></div> offsetTop expected 45 but got 15
+  - .target > * 7: assert_equals:  <div data-offset-y="55"><span></span></div> offsetTop expected 55 but got 65
+  - .target > * 9: assert_equals:  <div data-offset-y="115"><span></span></div> offsetTop expected 115 but got 125
+  - and 1 more
+css/css-flexbox/alignment/flex-align-baseline-flex-004.html 14/16
+  - .target > * 3: assert_equals:  <div data-offset-x="110"><span></span></div> offsetLeft expected 110 but got 130
+  - .target > * 13: assert_equals:  <div data-offset-x="40"><span></span></div> offsetLeft expected 40 but got 60
+css/css-flexbox/alignment/flex-align-baseline-grid-001.html 12/12
+css/css-flexbox/alignment/flex-align-baseline-grid-002.html 12/12
+css/css-flexbox/alignment/flex-align-baseline-grid-003.html 12/12
+css/css-flexbox/alignment/flex-align-baseline-multicol-001.html 10/12
+  - .target > * 3: assert_equals:  <div data-offset-y="100"><span></span></div> offsetTop expected 100 but got 40
+  - .target > * 7: assert_equals:  <div data-offset-y="140"><span></span></div> offsetTop expected 140 but got 80
+css/css-flexbox/alignment/flex-align-baseline-multicol-002.html 10/12
+  - .target > * 3: assert_equals:  <div data-offset-x="35"><span></span></div> offsetLeft expected 35 but got 85
+  - .target > * 7: assert_equals:  <div data-offset-x="35"><span></span></div> offsetLeft expected 35 but got 85
+css/css-flexbox/alignment/flex-align-baseline-multicol-003.html 10/12
+  - .target > * 3: assert_equals:  <div data-offset-x="95"><span></span></div> offsetLeft expected 95 but got 45
+  - .target > * 7: assert_equals:  <div data-offset-x="135"><span></span></div> offsetLeft expected 135 but got 85
+css/css-flexbox/alignment/flex-align-baseline-overflow-001.html 12/12
+css/css-flexbox/alignment/flex-align-baseline-overflow-002.html 12/12
+css/css-flexbox/alignment/flex-align-baseline-overflow-003.html 12/12
+css/css-flexbox/alignment/flex-align-baseline-table-001.html 6/8
+  - .target > * 5: assert_equals:  <div data-offset-y="20"><span></span></div> offsetTop expected 20 but got 35
+  - .target > * 7: assert_equals:  <div data-offset-y="70"><span></span></div> offsetTop expected 70 but got 90
+css/css-flexbox/alignment/flex-align-baseline-table-002.html 4/4
+css/css-flexbox/alignment/flex-align-baseline-table-003.html 4/4
+css/css-flexbox/alignment/flex-content-alignment-with-abspos-001.html 1/1
+css/css-flexbox/alignment/multiline-align-self.html 28/48
+  - .flexbox 7: assert_equals:  <div class="flexbox horizontal-tb rtl column wrap" style="height: 70px" data-expected-width="600" data-expected-height="70">     <div style="flex: 1 10px;width: 10px;align-self: flex-s
+  - .flexbox 8: assert_equals:  <div class="flexbox horizontal-tb rtl column wrap-reverse" style="height: 70px" data-expected-width="600" data-expected-height="70">     <div style="flex: 1 10px;width: 10px;align-self
+  - .flexbox 15: assert_equals:  <div class="flexbox horizontal-tb rtl column-reverse wrap" style="height: 70px" data-expected-width="600" data-expected-height="70">     <div style="flex: 1 10px;width: 10px;align-self
+  - and 17 more
+css/css-flexbox/animation/discrete-no-interpolation.html 50/84
+  - CSS Transitions with transition-behavior:allow-discrete: property <flex-direction> from [initial] to [column] at (-0.3) should be [initial]: assert_equals: expected "row " but got "column "
+  - CSS Transitions with transition-behavior:allow-discrete: property <flex-direction> from [initial] to [column] at (0) should be [initial]: assert_equals: expected "row " but got "column "
+  - CSS Transitions with transition-behavior:allow-discrete: property <flex-direction> from [initial] to [column] at (0.3) should be [initial]: assert_equals: expected "row " but got "column "
+  - and 31 more
+css/css-flexbox/animation/flex-basis-composition.html 0/50
+  - Compositing CSS Animations: property <flex-basis> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <flex-basis> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <flex-basis> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 47 more
+css/css-flexbox/animation/flex-basis-interpolation.html 53/180
+  - CSS Transitions: property <flex-basis> from neutral to [2%] at (-0.3) should be [0.7%]: assert_equals: expected "0.7 % " but got "2 % "
+  - CSS Transitions: property <flex-basis> from neutral to [2%] at (0) should be [1%]: assert_equals: expected "1 % " but got "2 % "
+  - CSS Transitions: property <flex-basis> from neutral to [2%] at (0.3) should be [1.3%]: assert_equals: expected "1.3 % " but got "2 % "
+  - and 124 more
+css/css-flexbox/animation/flex-grow-interpolation.html 15/152
+  - CSS Transitions: property <flex-grow> from neutral to [2] at (-0.3) should be [0.7]: assert_equals: expected "0.7 " but got "2 "
+  - CSS Transitions: property <flex-grow> from neutral to [2] at (0) should be [1]: assert_equals: expected "1 " but got "2 "
+  - CSS Transitions: property <flex-grow> from neutral to [2] at (0.3) should be [1.3]: assert_equals: expected "1.3 " but got "2 "
+  - and 134 more
+css/css-flexbox/animation/flex-shrink-interpolation.html 15/152
+  - CSS Transitions: property <flex-shrink> from neutral to [2] at (-0.3) should be [1.35]: assert_equals: expected "1.35 " but got "2 "
+  - CSS Transitions: property <flex-shrink> from neutral to [2] at (0) should be [1.5]: assert_equals: expected "1.5 " but got "2 "
+  - CSS Transitions: property <flex-shrink> from neutral to [2] at (0.3) should be [1.65]: assert_equals: expected "1.65 " but got "2 "
+  - and 134 more
+css/css-flexbox/animation/order-interpolation.html 14/168
+  - CSS Transitions: property <order> from neutral to [20] at (-3) should be [-20]: assert_equals: expected "- 20 " but got "20 "
+  - CSS Transitions: property <order> from neutral to [20] at (-0.5) should be [5]: assert_equals: expected "5 " but got "20 "
+  - CSS Transitions: property <order> from neutral to [20] at (0) should be [10]: assert_equals: expected "10 " but got "20 "
+  - and 151 more
+css/css-flexbox/balance/balance-negative-margin-002.html 1/4
+  - #flex > div 2: assert_equals:  <div data-expected-width="10" style="width: 0px; max-width: 10px; margin-left: -50px; margin-right: -50px;"></div> width expected 10 but got 5
+  - #flex > div 3: assert_equals:  <div data-expected-width="120" style="width: 0px;"></div> width expected 120 but got 5
+  - #flex > div 4: assert_equals:  <div data-expected-width="50" style="max-width: 50px;"></div> width expected 50 but got 5
+css/css-flexbox/balance/flex-flow-invalid.html 6/6
+css/css-flexbox/balance/flex-flow-shorthand.html 0/9
+  - e.style['flex-flow'] = "balance" should set flex-direction: assert_equals: flex-direction should be canonical expected "row" but got ""
+  - e.style['flex-flow'] = "balance" should set flex-wrap: assert_equals: flex-wrap should be canonical expected "balance" but got ""
+  - e.style['flex-flow'] = "balance" should not set unrelated longhands: assert_true: expected true got false
+  - and 6 more
+css/css-flexbox/balance/flex-flow-valid.html 0/9
+  - e.style['flex-flow'] = "balance" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['flex-flow'] = "row balance" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['flex-flow'] = "row wrap balance" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 6 more
+css/css-flexbox/balance/flex-line-count-computed.html 0/4
+  - Property flex-line-count value '1': assert_true: flex-line-count doesn't seem to be supported in the computed style expected true got false
+  - Property flex-line-count value '2': assert_true: flex-line-count doesn't seem to be supported in the computed style expected true got false
+  - Property flex-line-count value 'round(up, calc(7/2))': assert_true: flex-line-count doesn't seem to be supported in the computed style expected true got false
+  - and 1 more
+css/css-flexbox/balance/flex-line-count-invalid.html 5/5
+css/css-flexbox/balance/flex-line-count-valid.html 0/2
+  - e.style['flex-line-count'] = "1" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['flex-line-count'] = "2" should set the property value: assert_not_equals: property should be set got disallowed value ""
+css/css-flexbox/balance/flex-wrap-computed.html 3/8
+  - Property flex-wrap value 'balance': assert_true: 'balance' is a supported value for flex-wrap. expected true got false
+  - Property flex-wrap value 'wrap balance': assert_true: 'wrap balance' is a supported value for flex-wrap. expected true got false
+  - Property flex-wrap value 'wrap-reverse balance': assert_true: 'wrap-reverse balance' is a supported value for flex-wrap. expected true got false
+  - and 2 more
+css/css-flexbox/balance/flex-wrap-invalid.html 13/13
+css/css-flexbox/balance/flex-wrap-valid.html 3/8
+  - e.style['flex-wrap'] = "balance" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['flex-wrap'] = "wrap balance" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['flex-wrap'] = "wrap-reverse balance" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 2 more
+css/css-flexbox/box-sizing-001.html 10/10
+css/css-flexbox/box-sizing-min-max-sizes-001.html 2/2
+css/css-flexbox/box-sizing-oversized-padding-border.html 5/5
+css/css-flexbox/canvas-dynamic-change-001.html 0/1
+  - .flexbox 1: assert_equals:  <div class="flexbox column">     <!-- The height=400 attribute makes the aspect ratio be 300x400. 300 from          the fallback width of replaced elements. 400 from the attribute. 	 A
+css/css-flexbox/change-column-flex-width.html 1/1
+css/css-flexbox/checkbox-percentage-width-in-flex.html 4/4
+css/css-flexbox/column-flex-child-with-overflow-scroll.html 2/2
+css/css-flexbox/column-reverse-gap.html 1/1
+css/css-flexbox/column-reverse-wrap-auto-margins-001.html 3/3
+css/css-flexbox/columns-height-set-via-top-bottom.html 2/2
+css/css-flexbox/dynamic-grid-flex-abspos.html 8/8
+css/css-flexbox/flex-aspect-ratio-img-column-011.html 8/10
+  - .flexbox 2: assert_equals:  <div class="flexbox" style="width: 10px;" data-expected-width="10">     <!-- should use min(specified, content width) = 10px as minimum width,          which the image will shrink to d
+  - .flexbox 4: assert_equals:  <div class="flexbox" style="width: 10px;" data-expected-width="10">     <!-- should use content width, clamped by converted min-height, as minimum width. -->     <img src="support/100x
+css/css-flexbox/flex-aspect-ratio-img-column-017.html 0/1
+  - img 1: assert_equals:  <img src="data:image/svg+xml,&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; /&gt;" style="height: 200px; background: green;" data-expected-height="150"> height expected 150 but g
+css/css-flexbox/flex-aspect-ratio-img-row-005.html 4/4
+css/css-flexbox/flex-aspect-ratio-img-row-013.html 5/5
+css/css-flexbox/flex-base-size-ignores-min-max-width-001.html 4/4
+css/css-flexbox/flex-base-size-ignores-min-max-width-002.html 0/4
+  - .flex > * 1: assert_equals:  <canvas width="300" height="10" style="max-width: 100px" data-expected-width="100"></canvas> width expected 100 but got 75
+  - .flex > * 2: assert_equals:  <div data-expected-width="200"><div class="content"></div></div> width expected 200 but got 225
+  - .flex > * 3: assert_equals:  <canvas width="300" height="10" style="max-width: 100px" data-expected-width="100"></canvas> width expected 100 but got 75
+  - and 1 more
+css/css-flexbox/flex-base-size-ignores-min-max-width-003.html 4/4
+css/css-flexbox/flex-baseline-overflow-hidden.html 3/6
+  - inline-flex with overflow:hidden produces same line box height as inline-block: assert_equals: should match inline-block with overflow:hidden expected 41 but got 71
+  - inline-flex with overflow:scroll synthesizes baseline from container edges: assert_equals: should match inline-block with overflow:hidden expected 41 but got 71
+  - inline-flex with overflow:auto synthesizes baseline from container edges: assert_equals: should match inline-block with overflow:hidden expected 41 but got 71
+css/css-flexbox/flex-basis-009.html 1/1
+css/css-flexbox/flex-basis-013.html 10/20
+  - .container 11: assert_equals:  <div class="container column"><div data-expected-height="50" data-expected-width="50" class="item" style="flex-basis: auto;"><canvas></canvas></div></div> height expected 50 but got 25
+  - .container 12: assert_equals:  <div class="container column"><div data-expected-height="50" data-expected-width="50" class="item" style="flex-basis: content;"><canvas></canvas></div></div> height expected 50 but got
+  - .container 13: assert_equals:  <div class="container column"><div data-expected-height="50" data-expected-width="50" class="item" style="flex-basis: min-content;"><canvas></canvas></div></div> height expected 50 but
+  - and 7 more
+css/css-flexbox/flex-basis-014.html 6/9
+  - .item 1: assert_equals:  <div class="item" style="display: flex; flex-direction: column" data-expected-width="100">     <div class="ar"></div>   </div> width expected 100 but got 0
+  - .item 2: assert_equals:  <div class="item" style="display: flex; flex-direction: row" data-expected-width="100">     <div class="ar"></div>   </div> width expected 100 but got 0
+  - .item 3: assert_equals:  <div class="item" style="display: block" data-expected-width="100">     <div class="ar"></div>   </div> width expected 100 but got 0
+css/css-flexbox/flex-basis-content-percentage-height.html 3/4
+  - flex-basis: auto preserves specified height as definite for percentage children: assert_equals: height: 100% should resolve against height: 100px when flex-basis is auto expected 100 but got 0
+css/css-flexbox/flex-basis-intrinsics-001.html 11/12
+  - .flex-item 8: assert_equals:  <div class="flex-item ortho-item" style="flex-basis: max-content; width: 300px;" data-expected-width="100">     <div class="inline-block"></div><div class="inline-block"></div>   </div
+css/css-flexbox/flex-basis-min-content-dynamic-001.html 1/1
+css/css-flexbox/flex-column-relayout-assert.html 1/1
+css/css-flexbox/flex-direction-column-overlap-001.html 1/1
+css/css-flexbox/flex-factor-less-than-one.html 22/22
+css/css-flexbox/flex-flow-013.html 12/12
+css/css-flexbox/flex-item-compressible-001.html 4/15
+  - .flexbox 3: assert_equals:  <div class="flexbox">       <div class="spacer"></div>       <input type="button" value="XXXXXXX" class="test1" data-expected-width="140">     </div> width expected 140 but got 100
+  - .flexbox 4: assert_equals:  <div class="flexbox">       <div class="spacer"></div>       <input type="submit" value="XXXXXXX" class="test1" data-expected-width="140">     </div> width expected 140 but got 100
+  - .flexbox 5: assert_equals:  <div class="flexbox">       <div class="spacer"></div>       <input type="reset" value="XXXXXXX" class="test1" data-expected-width="140">     </div> width expected 140 but got 100
+  - and 8 more
+css/css-flexbox/flex-item-compressible-002.html 4/15
+  - .flexbox 3: assert_equals:  <div class="flexbox">       <div class="spacer"></div>       <input type="button" value="XXXXXXX" class="test1" data-expected-height="140">     </div> height expected 140 but got 100
+  - .flexbox 4: assert_equals:  <div class="flexbox">       <div class="spacer"></div>       <input type="submit" value="XXXXXXX" class="test1" data-expected-height="140">     </div> height expected 140 but got 100
+  - .flexbox 5: assert_equals:  <div class="flexbox">       <div class="spacer"></div>       <input type="reset" value="XXXXXXX" class="test1" data-expected-height="140">     </div> height expected 140 but got 100
+  - and 8 more
+css/css-flexbox/flex-item-contains-strict.html 6/8
+  - .inline-flex 1: assert_equals:  <div class="inline-flex" style="display: inline-flex; flex-direction: column;" data-expected-width="0" data-expected-height="0">   <div style="contain: strict;" data-expected-width="0"
+  - .inline-flex 5: assert_equals:  <div class="inline-flex" style="flex-direction: column; align-items: flex-start;" data-expected-width="0" data-expected-height="0">   <div style="contain: strict;" data-expected-width=
+css/css-flexbox/flex-item-min-max-width-intrinsic-contribution-001.html 2/2
+css/css-flexbox/flex-item-percentage-height-img-001.html 0/2
+  - .flex-item 1: assert_equals:  <div class="flex-item" style="flex-basis: 0" data-expected-width="200" data-expected-height="200">             <canvas width="400" height="400" data-expected-width="190" data-expected-
+  - .flex-item 2: assert_equals:  <div class="flex-item" style="flex-basis: auto" data-expected-width="200" data-expected-height="200">             <canvas width="400" height="400" data-expected-width="190" data-expect
+css/css-flexbox/flex-minimum-height-flex-items-009.html 2/2
+css/css-flexbox/flex-minimum-height-flex-items-010.html 2/2
+css/css-flexbox/flex-minimum-height-flex-items-012.html 0/1
+  - .flexbox 1: assert_equals:  <div class="flexbox column" style="height: 100px; width: 100px; background: green">     <div style="height: 10px; flex: 0.1;" data-expected-height="10"></div>     <div style="height: 1
+css/css-flexbox/flex-minimum-height-flex-items-025.html 1/4
+  - .outer-column-flexbox > div 1: assert_equals:  <div style="flex-basis: 100px; height: 200px;" data-expected-height="100">     <div style="height: 100%; background: green;" data-expected-height="100"></div>   </div> height expected 
+  - .outer-column-flexbox > div 3: assert_equals:  <div style="flex-basis: 100px; height: 200px;" data-expected-height="100">     <div style="display: grid; height: 100%; background: green" data-expected-height="100"></div>   </div> he
+  - .outer-column-flexbox > div 4: assert_equals:  <div style="flex-basis: 100px; height: 200px;" data-expected-height="100">     <table data-expected-height="100" style="height: 100%; width: 100%; background: green">       <tbody><tr>
+css/css-flexbox/flex-minimum-height-flex-items-031.html 72/72
+css/css-flexbox/flex-minimum-size-001.html 6/6
+css/css-flexbox/flex-minimum-size-002.html 1/1
+css/css-flexbox/flex-minimum-size-003.html 2/2
+css/css-flexbox/flex-minimum-size-single-axis-scroll-container.html 2/4
+  - .item 2: assert_equals:  <div class="item y-scroller" data-expected-width="100" data-expected-height="100">     <div class="content"></div>   </div> width expected 100 but got 0
+  - .item 4: assert_equals:  <div class="item x-scroller" data-expected-width="100" data-expected-height="100">     <div class="content"></div>   </div> height expected 100 but got 0
+css/css-flexbox/flex-minimum-width-flex-items-014.html 6/6
+css/css-flexbox/flex-one-sets-flex-basis-to-zero-px.html 18/18
+css/css-flexbox/flex-outer-flexbox-column-recalculate-height-on-resize-001.html 1/1
+css/css-flexbox/flex-rounding.html 1/1
+css/css-flexbox/flex-shorthand-calc.html 0/4
+  - e.style['flex'] = "sign(1em - 1px) sibling-index()" should set flex-basis: assert_equals: flex-basis should be canonical expected "0%" but got ""
+  - e.style['flex'] = "sign(1em - 1px) sibling-index()" should set flex-grow: assert_equals: flex-grow should be canonical expected "sign(1em - 1px)" but got ""
+  - e.style['flex'] = "sign(1em - 1px) sibling-index()" should set flex-shrink: assert_equals: flex-shrink should be canonical expected "sibling-index()" but got ""
+  - and 1 more
+css/css-flexbox/flex-shorthand-flex-basis-middle.html 2/2
+css/css-flexbox/flex-wrap-column-grow.html 3/3
+css/css-flexbox/flexbox-baseline-and-last-baseline-groups-line-size.html 2/2
+css/css-flexbox/flexbox-baseline-wrap-reverse-unequal-lines.html 1/1
+css/css-flexbox/flexbox-ignores-first-letter.html 12/12
+css/css-flexbox/flexbox-justify-content-wmvert-002.html 2/4
+  - .flexitem 1: assert_equals:  <div class="flexitem" data-offset-x="0"></div> offsetLeft expected 0 but got 50
+  - .flexitem 4: assert_equals:  <div class="flexitem" data-offset-x="50"></div> offsetLeft expected 50 but got 0
+css/css-flexbox/flexbox-justify-content-wmvert-003.html 2/4
+  - .flexitem 3: assert_equals:  <div class="flexitem" data-offset-y="50"></div> offsetTop expected 50 but got 0
+  - .flexitem 4: assert_equals:  <div class="flexitem" data-offset-y="50"></div> offsetTop expected 50 but got 0
+css/css-flexbox/flexbox-lines-must-be-stretched-by-default.html 1/1
+css/css-flexbox/flexbox-min-height-auto-003.html 4/4
+css/css-flexbox/flexbox-min-height-auto-004.html 4/4
+css/css-flexbox/flexbox_first-letter.html 0/1
+  - flexbox | first-letter: assert_not_equals: got disallowed value "2"
+css/css-flexbox/flexbox_justifycontent-center-overflow.html 3/3
+css/css-flexbox/flexbox_justifycontent-rtl-001.html 12/12
+css/css-flexbox/flexbox_justifycontent-rtl-002.html 12/12
+css/css-flexbox/flexbox_width-change-and-relayout-children.html 1/1
+css/css-flexbox/flexbox_width-wrapping-column.html 1/1
+css/css-flexbox/flexitem-no-margin-collapsing.html 1/1
+css/css-flexbox/flexitem-stretch-image.html 1/1
+css/css-flexbox/gap-017.html 1/1
+css/css-flexbox/gap-018.html 1/1
+css/css-flexbox/gap-022.html 5/5
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_align-content-center.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_align-content-flex-end.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_align-content-flex-start.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_align-content-space-around.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_align-content-space-between.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_align-items-baseline.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_align-items-center.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_align-items-flex-end.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_align-items-flex-start.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_align-items-invalid.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_align-items-stretch.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_align-self-baseline.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_align-self-center.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_align-self-flex-end.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_align-self-flex-start.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_align-self-invalid.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_align-self-stretch.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_display-inline.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_display.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-basis-0.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-basis-0percent.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-basis-auto.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-basis-percent.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-direction-column-reverse.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-direction-column.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-direction-invalid.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-direction-row-reverse.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-direction-row.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-flow-column-nowrap.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-flow-column-reverse-nowrap.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-flow-column-reverse-wrap.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-flow-column-reverse.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-flow-column-wrap-reverse.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-flow-column-wrap.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-flow-column.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-flow-nowrap.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-flow-row-nowrap.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-flow-row-reverse-nowrap.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-flow-row-reverse-wrap-reverse.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-flow-row-reverse-wrap.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-flow-row-reverse.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-flow-row-wrap-reverse.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-flow-row-wrap.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-flow-row.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-flow-wrap.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-grow-0.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-grow-invalid.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-grow-number.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-shorthand-0-auto.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-shorthand-auto.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-shorthand-initial.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-shorthand-invalid.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-shorthand-none.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-shorthand-number.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-shorthand.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-shrink-0.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-shrink-invalid.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-shrink-number.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-wrap-invalid.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-wrap-nowrap.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-wrap-wrap-reverse.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_flex-wrap-wrap.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_justify-content-center.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_justify-content-flex-end.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_justify-content-flex-start.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_justify-content-space-around.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_justify-content-space-between.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_min-auto-size-animated.html 0/3
+  - Animated position: absolute child of flex container is not a flex item: assert_equals: expected "0px" but got "auto"
+  - Animated display: contents child of flex container is not a flex item: assert_equals: expected "0px" but got "auto"
+  - Animated display: none child of flex container is not a flex item: assert_equals: expected "0px" but got "auto"
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_min-auto-size.html 4/4
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_min-height-auto.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_min-width-auto.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_order-inherit.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_order-integer.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_order-invalid.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_order-negative.html 1/1
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_order.html 1/1
+css/css-flexbox/height-percentage-with-dynamic-container-size.html 3/3
+css/css-flexbox/hittest-anonymous-box.html 0/1
+  - Hit-testing within an anonymous flex-item should return the flexbox as the hittest result.: not a function
+css/css-flexbox/hittest-before-pseudo.html 0/1
+  - Hit-testing text within a pseudo-element flex-item should return the flexbox as the hittest result.: not a function
+css/css-flexbox/hittest-overlapping-margin.html 0/1
+  - Flexboxes should perform hit testing in reverse paint order for overlapping elements: negative margin case (crbug.com/844505): not a function
+css/css-flexbox/hittest-overlapping-order.html 0/1
+  - Flexboxes should perform hit testing in reverse paint order for overlapping elements: flex order case (crbug.com/844505): not a function
+css/css-flexbox/hittest-overlapping-relative.html 0/1
+  - Flexboxes should perform hit testing in reverse paint order for overlapping elements: relative case (crbug.com/844505): not a function
+css/css-flexbox/image-as-flexitem-size-001.html 18/18
+css/css-flexbox/image-as-flexitem-size-001v.html 18/18
+css/css-flexbox/image-as-flexitem-size-002.html 18/18
+css/css-flexbox/image-as-flexitem-size-002v.html 18/18
+css/css-flexbox/image-as-flexitem-size-003.html 18/18
+css/css-flexbox/image-as-flexitem-size-003v.html 18/18
+css/css-flexbox/image-as-flexitem-size-004.html 18/18
+css/css-flexbox/image-as-flexitem-size-004v.html 18/18
+css/css-flexbox/image-as-flexitem-size-005.html 18/18
+css/css-flexbox/image-as-flexitem-size-005v.html 18/18
+css/css-flexbox/image-as-flexitem-size-006.html 18/18
+css/css-flexbox/image-as-flexitem-size-006v.html 18/18
+css/css-flexbox/image-as-flexitem-size-007.html 18/18
+css/css-flexbox/image-as-flexitem-size-007v.html 18/18
+css/css-flexbox/inheritance.html 20/20
+css/css-flexbox/inline-flex.html 1/1
+css/css-flexbox/inline-flexbox-wrap-vertically-width-calculation.html 8/16
+  - .inline-flexbox 2: assert_equals:  <div class="inline-flexbox column align-content-flex-start wrap" style="height: 35px" data-expected-width="130" data-expected-height="35">   <div style="width: 10px; height: 20px" data
+  - .inline-flexbox 4: assert_equals:  <div class="inline-flexbox column align-content-flex-start wrap writing-mode-vertical" style="width: 200px" data-expected-width="200" data-expected-height="100">   <div style="width: 5
+  - .inline-flexbox 6: assert_equals:  <div class="inline-flexbox column align-content-flex-start wrap-reverse" style="height: 35px" data-expected-width="130" data-expected-height="35">   <div style="width: 10px; height: 20
+  - and 5 more
+css/css-flexbox/intrinsic-size/col-wrap-004.html 1/1
+css/css-flexbox/intrinsic-size/col-wrap-005.html 0/1
+  - body > div 1: assert_equals:  <div style="display: flex; flex-flow: column wrap; width: max-content; height: 100px; background: green; position: relative;" data-expected-width="250">   <div class="item" style="widt
+css/css-flexbox/intrinsic-size/col-wrap-010.html 1/1
+css/css-flexbox/intrinsic-size/col-wrap-018.html 1/1
+css/css-flexbox/intrinsic-size/col-wrap-019.html 0/1
+  - body > div 1: assert_equals:  <div style="display: flex; flex-flow: column wrap; width: max-content; height: 100px; outline: 1px solid; position: relative;" data-expected-width="100">   <!-- flex base size during l
+css/css-flexbox/intrinsic-size/col-wrap-baseline-001.html 0/4
+  - .flex 1: assert_equals:  <div class="flex" style="align-items: baseline" data-expected-width="60">   <div style="flex: 0 0 40px; margin-left: 20px" data-offset-x="20"></div>   <div style="flex: 0 0 40px; margi
+  - .flex 2: assert_equals:  <div class="flex" style="align-items: last baseline" data-expected-width="60">   <div style="flex: 0 0 40px; margin-left: 20px" data-offset-x="20"></div>   <div style="flex: 0 0 40px; 
+  - .flex 3: assert_equals:  <div class="flex" data-expected-width="40">   <div style="flex: 0 0 40px; margin-left: 20px" data-offset-x="20"></div>   <div style="flex: 0 0 40px; margin-right: 20px" data-offset-x="
+  - and 1 more
+css/css-flexbox/intrinsic-size/col-wrap-calc-size-001.html 0/2
+  - .flex 1: assert_equals:  <div class="flex" style="width: calc-size(auto, size)" data-expected-width="100">   <div style="width: 10%; aspect-ratio: 1/5; flex: 0 0 auto" data-offset-x="0">     <div class="grandc
+  - .flex 2: assert_equals:  <div class="flex" style="width: max-content" data-expected-width="100">   <div style="width: 10%; aspect-ratio: 1/5; flex: 0 0 auto" data-offset-x="0">     <div class="grandchild"></di
+css/css-flexbox/intrinsic-size/col-wrap-dynamic-002.html 0/2
+  - .target 1: assert_equals:  <div class="target" data-expected-width="100" style="height: 200px;">   <div class="flex" style="height: 50%"><div></div><div></div></div> </div> width expected 100 but got 50
+  - .target 2: assert_equals:  <div class="target" data-expected-width="100" style="height: 200px;">   <div class="flex" style="height: 100px; min-height: 50%"><div></div><div></div></div> </div> width expected 100 
+css/css-flexbox/intrinsic-size/col-wrap-grid-item-001.html 1/1
+css/css-flexbox/intrinsic-size/col-wrap-percentage-001.html 0/1
+  - .flex 1: assert_equals:  <div class="flex" id="percentage-margin" style="align-items: baseline; height: 100px;" data-expected-width="40">   <div style="flex: 0 0 40px; margin-left: 50%" data-offset-x="20"></di
+css/css-flexbox/intrinsic-size/percentage-gap-001.html 1/2
+  - .flex 2: assert_equals:  <div class="flex" style="flex-flow: column wrap; height: 100px" data-expected-width="30">   <div style="flex: 0 0 100px; width: 10px;" data-offset-x="0"></div>   <div style="flex: 0 0 
+css/css-flexbox/intrinsic-size/row-005.html 1/9
+  - .floating-flexbox 1: assert_equals:  <div class="floating-flexbox" data-expected-width="200">       <!-- min contribution: 100 -->       <!-- desired fraction: -0.5 -->       <!-- chosen fraction <=0 and desired fraction 
+  - .floating-flexbox 2: assert_equals:  <div class="floating-flexbox" data-expected-width="200">       <!-- min contribution: 100 -->       <!-- min contribution - flex basis: -100 -->       <!-- desired fraction: -0.5 -->  
+  - .floating-flexbox 3: assert_equals:  <div class="floating-flexbox" data-expected-width="200">       <div style="flex: 1 1 200px; width:50px; min-width: 0px;">         <div></div>       </div>       <div style="flex: 1 2 4
+  - and 5 more
+css/css-flexbox/intrinsic-size/row-008.html 0/11
+  - .min-width-flexbox 1: assert_equals:  <div class="min-width-flexbox" data-expected-width="300"><div style="flex: 0 1 200px; width: 500px;" data-expected-width="200"><div></div></div><div style="flex: 0 0 100px; width: 200p
+  - .min-width-flexbox 2: assert_equals:  <div class="min-width-flexbox" data-expected-width="310"><div style="flex: 0 1 200px; width: 500px;" data-expected-width="200"><div></div></div><div style="flex: 0.1 0 100px; width: 20
+  - .min-width-flexbox 3: assert_equals:  <div class="min-width-flexbox" data-expected-width="330"><div style="flex: 0.1 1 200px; width: 500px;" data-expected-width="203"><div></div></div><div style="flex: 0.1 0 100px; width: 
+  - and 8 more
+css/css-flexbox/intrinsic-size/row-compat-001.html 2/3
+  - #gmail-tables .flex 3: assert_equals:  <div class="flex" style="display: flex; height: 100px; background: green;" data-expected-width="100">           <table style="width: 100%; table-layout: fixed;"></table>         </div>
+css/css-flexbox/intrinsic-size/row-use-cases-001.html 0/6
+  - left < right: assert_less_than_equal: expected a number less than or equal to 213.28125 but got 239.28125
+  - no overflow: assert_less_than_equal: expected a number less than or equal to 178.28125 but got 233
+  - same widths: assert_equals: expected 278 but got 52
+  - and 3 more
+css/css-flexbox/intrinsic-size/row-wrap-001.html 1/5
+  - .floating-flexbox 1: assert_equals:  <div class="floating-flexbox" data-expected-width="100">       <!-- contribution: 100 -->       <div style="flex: 1 1 200px; width:50px;">         <div></div>       </div>       <!-- c
+  - .floating-flexbox 2: assert_equals:  <div class="floating-flexbox" data-expected-width="100">       <!-- contribution: 100px       starts as max(specified=200, min-content=100) = 200       clamped down to 50 because doesn
+  - .floating-flexbox 4: assert_equals:  <div class="floating-flexbox" data-expected-width="450">       <div style="flex: 1 0 50px; width: 200px;">         <div></div>       </div>       <div style="flex: 2 0 150px; width: 50
+  - and 1 more
+css/css-flexbox/intrinsic-width-orthogonal-writing-mode.html 3/3
+css/css-flexbox/justify-content-006.html 1/1
+css/css-flexbox/justify-content-007.html 1/1
+css/css-flexbox/justify-content-rounding.html 0/1
+  - The last item should match the end edge.: assert_equals: 40.1px expected 48.09375 but got 48
+css/css-flexbox/justify-content_space-between-002.html 1/1
+css/css-flexbox/layout-with-inline-svg-001.html 1/1
+css/css-flexbox/main-axis-margin-rounding.html 0/1
+  - The last item should match the end edge.: assert_equals: 40.1px expected 48.09375 but got 48
+css/css-flexbox/max-width-violation.html 2/2
+css/css-flexbox/multiline-min-max.html 14/14
+css/css-flexbox/multiline-min-preferred-width.html 1/1
+css/css-flexbox/negative-overflow-002.html 72/72
+css/css-flexbox/negative-overflow-003.html 48/48
+css/css-flexbox/negative-overflow-004-no-padding.html 96/96
+css/css-flexbox/negative-overflow.html 11/11
+css/css-flexbox/order_value.html 1/1
+css/css-flexbox/orthogonal-writing-modes-and-intrinsic-sizing.html 2/2
+css/css-flexbox/overflow-auto-002.html 1/1
+css/css-flexbox/overflow-auto-003.html 1/1
+css/css-flexbox/overflow-auto-004.html 1/1
+css/css-flexbox/overflow-auto-006.html 10/10
+css/css-flexbox/overflow-auto-008.html 1/1
+css/css-flexbox/parsing/flex-basis-computed.html 11/12
+  - Property flex-basis value 'calc(10% + 0px)': assert_equals: expected "10%" but got "calc(10% + 0px)"
+css/css-flexbox/parsing/flex-basis-fit-content-function.html 17/17
+css/css-flexbox/parsing/flex-basis-invalid.html 7/7
+css/css-flexbox/parsing/flex-basis-stretch-function.html 3/17
+  - e.style['flex-basis'] = "stretch(10px)" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['flex-basis'] = "stretch(10%)" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['flex-basis'] = "stretch(calc(10% - 0.5em))" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 11 more
+css/css-flexbox/parsing/flex-basis-valid.html 8/8
+css/css-flexbox/parsing/flex-computed.html 39/41
+  - Property flex value 'calc(10 + (sign(20cqw - 10px) * 5)) calc(10 + (sign(20cqw - 10px) * 5)) 1px': assert_equals: expected "5 5 1px" but got "15 15 1px"
+  - Property flex value '1 1 calc(10px + (sign(20cqw - 10px) * 5px))': assert_equals: expected "1 1 5px" but got "1 1 15px"
+css/css-flexbox/parsing/flex-direction-computed.html 4/4
+css/css-flexbox/parsing/flex-direction-invalid.html 2/2
+css/css-flexbox/parsing/flex-direction-valid.html 4/4
+css/css-flexbox/parsing/flex-flow-computed.html 2/2
+css/css-flexbox/parsing/flex-flow-invalid.html 2/2
+css/css-flexbox/parsing/flex-flow-shorthand.html 6/6
+css/css-flexbox/parsing/flex-flow-valid.html 7/7
+css/css-flexbox/parsing/flex-grow-computed.html 4/4
+css/css-flexbox/parsing/flex-grow-invalid.html 4/4
+css/css-flexbox/parsing/flex-grow-valid.html 4/4
+css/css-flexbox/parsing/flex-invalid.html 30/30
+css/css-flexbox/parsing/flex-serialization-from-longhands.html 8/8
+css/css-flexbox/parsing/flex-shorthand.html 68/68
+css/css-flexbox/parsing/flex-shrink-computed.html 4/4
+css/css-flexbox/parsing/flex-shrink-invalid.html 4/4
+css/css-flexbox/parsing/flex-shrink-valid.html 4/4
+css/css-flexbox/parsing/flex-valid.html 43/43
+css/css-flexbox/parsing/flex-wrap-computed.html 3/3
+css/css-flexbox/parsing/flex-wrap-invalid.html 2/2
+css/css-flexbox/parsing/flex-wrap-valid.html 3/3
+css/css-flexbox/parsing/order-computed.html 7/7
+css/css-flexbox/parsing/order-invalid.html 3/3
+css/css-flexbox/parsing/order-valid.html 3/3
+css/css-flexbox/parsing/webkit-aliases.html 12/12
+css/css-flexbox/percent-height-flex-items-cross-sizes-with-mutations.html 21/21
+css/css-flexbox/percentage-heights-000.html 6/6
+css/css-flexbox/percentage-heights-001.html 13/13
+css/css-flexbox/percentage-heights-003.html 7/7
+css/css-flexbox/percentage-heights-011.html 1/1
+css/css-flexbox/percentage-heights-012.html 9/10
+  - .flexbox 10: assert_equals:  <div class="flexbox vertical">   <div data-expected-width="25" class="flex-one" style="max-width: 50%">     <div data-expected-width="13" style="width: 50%; background-color: lime"></d
+css/css-flexbox/percentage-heights-013.html 3/4
+  - .flexbox 3: assert_equals:  <div class="flexbox" style="width: 100px; height: 150px; outline: 5px solid black;">   <div style="background: red;">     <object style="height: 100%; width: 100%;" data="support/100x1
+css/css-flexbox/percentage-margins-001.html 3/3
+css/css-flexbox/percentage-max-width-cross-axis.html 2/2
+css/css-flexbox/percentage-padding-001.html 1/1
+css/css-flexbox/percentage-size-quirks-002.html 2/2
+css/css-flexbox/percentage-size-quirks-004.html 4/4
+css/css-flexbox/percentage-size-quirks-005.html 1/1
+css/css-flexbox/percentage-size-quirks.html 8/8
+css/css-flexbox/percentage-size.html 8/8
+css/css-flexbox/position-relative-percentage-top-001.html 1/1
+css/css-flexbox/position-relative-percentage-top-004.html 8/9
+  - Column flex, auto height container, top: 50%: assert_equals: expected 0 but got 10
+css/css-flexbox/position-relative-percentage-top-005.html 8/8
+css/css-flexbox/position-relative-stretch-height-001.html 4/4
+css/css-flexbox/quirks-auto-block-size-with-percentage-item.html 0/1
+  - #container 1: assert_equals:  <div id="container" style="width:200px; height:456px;">   <div style="display:flex; background:blue;" data-expected-height="100">     <img style="width:100px; height: 50%;" src="suppor
+css/css-flexbox/radiobutton-min-size.html 1/1
+css/css-flexbox/relayout-align-items.html 2/2
+css/css-flexbox/relayout-image-load.html 1/1
+css/css-flexbox/relayout-input.html 2/2
+css/css-flexbox/scrollbars-auto-min-content-sizing.html 1/1
+css/css-flexbox/select-as-flex-item-child-with-overflow.html 0/1
+  - select content (option) should not trigger scrollable overflow.: assert_less_than_equal: expected a number less than or equal to 100 but got 404
+css/css-flexbox/select-as-flex-item-with-overflow.html 0/1
+  - select content (option) should not trigger scrollable overflow.: assert_less_than_equal: expected a number less than or equal to 100 but got 201
+css/css-flexbox/shrinking-column-flexbox.html 1/1
+css/css-flexbox/stretch-after-sibling-size-change.html 1/1
+css/css-flexbox/stretched-child-shrink-on-relayout.html 6/6
+css/css-flexbox/svg-root-as-flex-item-006.html 0/1
+  - svg 1: assert_equals:  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" data-expected-bounding-client-rect-width="600" data-expected-bounding-client-rect-height="300">     <rect x="0" y="0" widt
+css/css-flexbox/svg-root-as-flex-item-007.html 0/2
+  - svg 1: assert_equals:  <svg xmlns="http://www.w3.org/2000/svg" id="no-constraint" data-expected-bounding-client-rect-width="300" data-expected-bounding-client-rect-height="150"></svg> getBoundingClientRect()
+  - svg 2: assert_equals:  <svg xmlns="http://www.w3.org/2000/svg" id="max-height" style="max-height: 45px" data-expected-bounding-client-rect-width="300" data-expected-bounding-client-rect-height="45"></svg> ge
+css/css-flexbox/table-as-item-cross-size.html 1/1
+css/css-flexbox/table-with-percent-intrinsic-width.html 2/2
+css/css-flexbox/text-as-flexitem-size-001.html 18/18
+css/css-flexbox/total-min-max-violation-zero.html 2/2

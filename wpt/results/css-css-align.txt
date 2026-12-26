@@ -1,0 +1,719 @@
+# css/css-align of the Web Platform Tests: 4061 of 5479 tests in 265 files pass. 124 files are clean, 2 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+css/css-align/abspos/align-self-default-overflow-htb-ltr-htb.html 8/14
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="top: 20px; bottom: 10px;" data-offset-y="5">     <div class="inner" style="height: 95px;"></div>   </div> </div> offsetTop expected 5
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="top: 20px; bottom: 10px;" data-offset-y="0">     <div class="inner" style="height: 120px;"></div>   </div> </div> offsetTop expected 
+  - .item 7: assert_equals:  <div class="container">   <div class="item" style="top: -20px; bottom: -10px;" data-offset-y="-20">     <div class="inner" style="height: 160px;"></div>   </div> </div> offsetTop expec
+  - and 3 more
+css/css-align/abspos/align-self-default-overflow-htb-ltr-vrl.html 2/14
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="top: 20px; bottom: 10px;" data-offset-y="45">     <div class="inner"></div>   </div> </div> offsetTop expected 45 but got 20
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="top: 20px; bottom: 10px;" data-offset-y="15">     <div class="inner" style="height: 80px;"></div>   </div> </div> offsetTop expected 
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="top: 20px; bottom: 10px;" data-offset-y="5">     <div class="inner" style="height: 95px;"></div>   </div> </div> offsetTop expected 5
+  - and 9 more
+css/css-align/abspos/align-self-default-overflow-htb-rtl-htb.html 8/14
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="top: 20px; bottom: 10px;" data-offset-y="5">     <div class="inner" style="height: 95px;"></div>   </div> </div> offsetTop expected 5
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="top: 20px; bottom: 10px;" data-offset-y="0">     <div class="inner" style="height: 120px;"></div>   </div> </div> offsetTop expected 
+  - .item 7: assert_equals:  <div class="container">   <div class="item" style="top: -20px; bottom: -10px;" data-offset-y="-20">     <div class="inner" style="height: 160px;"></div>   </div> </div> offsetTop expec
+  - and 3 more
+css/css-align/abspos/align-self-default-overflow-htb-rtl-vrl.html 2/14
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="top: 20px; bottom: 10px;" data-offset-y="45">     <div class="inner"></div>   </div> </div> offsetTop expected 45 but got 20
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="top: 20px; bottom: 10px;" data-offset-y="15">     <div class="inner" style="height: 80px;"></div>   </div> </div> offsetTop expected 
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="top: 20px; bottom: 10px;" data-offset-y="5">     <div class="inner" style="height: 95px;"></div>   </div> </div> offsetTop expected 5
+  - and 9 more
+css/css-align/abspos/align-self-default-overflow-vrl-ltr-htb.html 0/14
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="left: 10px; right: 20px;" data-offset-x="35">     <div class="inner"></div>   </div> </div> offsetLeft expected 35 but got 10
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="left: 10px; right: 20px;" data-offset-x="5">     <div class="inner" style="width: 80px;"></div>   </div> </div> offsetLeft expected 5
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="left: 10px; right: 20px;" data-offset-x="0">     <div class="inner" style="width: 95px;"></div>   </div> </div> offsetLeft expected 0
+  - and 11 more
+css/css-align/abspos/align-self-default-overflow-vrl-ltr-vrl.html 8/14
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="left: 10px; right: 20px;" data-offset-x="0">     <div class="inner" style="width: 95px;"></div>   </div> </div> offsetLeft expected 0
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="left: 10px; right: 20px;" data-offset-x="-20">     <div class="inner" style="width: 120px;"></div>   </div> </div> offsetLeft expecte
+  - .item 7: assert_equals:  <div class="container">   <div class="item" style="left: -10px; right: -20px;" data-offset-x="-40">     <div class="inner" style="width: 160px;"></div>   </div> </div> offsetLeft expec
+  - and 3 more
+css/css-align/abspos/align-self-default-overflow-vrl-rtl-htb.html 0/14
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="left: 10px; right: 20px;" data-offset-x="35">     <div class="inner"></div>   </div> </div> offsetLeft expected 35 but got 10
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="left: 10px; right: 20px;" data-offset-x="5">     <div class="inner" style="width: 80px;"></div>   </div> </div> offsetLeft expected 5
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="left: 10px; right: 20px;" data-offset-x="0">     <div class="inner" style="width: 95px;"></div>   </div> </div> offsetLeft expected 0
+  - and 11 more
+css/css-align/abspos/align-self-default-overflow-vrl-rtl-vrl.html 8/14
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="left: 10px; right: 20px;" data-offset-x="0">     <div class="inner" style="width: 95px;"></div>   </div> </div> offsetLeft expected 0
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="left: 10px; right: 20px;" data-offset-x="-20">     <div class="inner" style="width: 120px;"></div>   </div> </div> offsetLeft expecte
+  - .item 7: assert_equals:  <div class="container">   <div class="item" style="left: -10px; right: -20px;" data-offset-x="-40">     <div class="inner" style="width: 160px;"></div>   </div> </div> offsetLeft expec
+  - and 3 more
+css/css-align/abspos/align-self-htb-ltr-htb.html 14/16
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="align-self: last baseline;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - .item 13: assert_equals:  <div class="container">   <div class="item rtl" style="align-self: last baseline;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+css/css-align/abspos/align-self-htb-ltr-vlr.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="align-self: start;" data-expected-height="20" data-offset-y="0"></div> </div> height expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="align-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> height expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="align-self: end;" data-expected-height="20" data-offset-y="20"></div> </div> height expected 20 but got 40
+  - and 11 more
+css/css-align/abspos/align-self-htb-ltr-vrl.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="align-self: start;" data-expected-height="20" data-offset-y="0"></div> </div> height expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="align-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> height expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="align-self: end;" data-expected-height="20" data-offset-y="20"></div> </div> height expected 20 but got 40
+  - and 11 more
+css/css-align/abspos/align-self-htb-rtl-htb.html 14/16
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="align-self: last baseline;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - .item 13: assert_equals:  <div class="container">   <div class="item rtl" style="align-self: last baseline;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+css/css-align/abspos/align-self-htb-rtl-vlr.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="align-self: start;" data-expected-height="20" data-offset-y="0"></div> </div> height expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="align-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> height expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="align-self: end;" data-expected-height="20" data-offset-y="20"></div> </div> height expected 20 but got 40
+  - and 11 more
+css/css-align/abspos/align-self-htb-rtl-vrl.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="align-self: start;" data-expected-height="20" data-offset-y="0"></div> </div> height expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="align-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> height expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="align-self: end;" data-expected-height="20" data-offset-y="20"></div> </div> height expected 20 but got 40
+  - and 11 more
+css/css-align/abspos/align-self-vlr-ltr-htb.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="align-self: start;" data-expected-width="20" data-offset-x="0"></div> </div> width expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="align-self: center;" data-expected-width="20" data-offset-x="10"></div> </div> width expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="align-self: end;" data-expected-width="20" data-offset-x="20"></div> </div> width expected 20 but got 40
+  - and 11 more
+css/css-align/abspos/align-self-vlr-ltr-vlr.html 14/16
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="align-self: last baseline;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+  - .item 13: assert_equals:  <div class="container">   <div class="item rtl" style="align-self: last baseline;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+css/css-align/abspos/align-self-vlr-ltr-vrl.html 10/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="align-self: start;" data-expected-width="20" data-offset-x="0"></div> </div> offsetLeft expected 0 but got 20
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="align-self: end;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="align-self: baseline;" data-expected-width="20" data-offset-x="0"></div> </div> offsetLeft expected 0 but got 20
+  - and 3 more
+css/css-align/abspos/align-self-vlr-rtl-htb.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="align-self: start;" data-expected-width="20" data-offset-x="0"></div> </div> width expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="align-self: center;" data-expected-width="20" data-offset-x="10"></div> </div> width expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="align-self: end;" data-expected-width="20" data-offset-x="20"></div> </div> width expected 20 but got 40
+  - and 11 more
+css/css-align/abspos/align-self-vlr-rtl-vlr.html 14/16
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="align-self: last baseline;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+  - .item 13: assert_equals:  <div class="container">   <div class="item rtl" style="align-self: last baseline;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+css/css-align/abspos/align-self-vlr-rtl-vrl.html 10/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="align-self: start;" data-expected-width="20" data-offset-x="0"></div> </div> offsetLeft expected 0 but got 20
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="align-self: end;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="align-self: baseline;" data-expected-width="20" data-offset-x="0"></div> </div> offsetLeft expected 0 but got 20
+  - and 3 more
+css/css-align/abspos/align-self-vrl-ltr-htb.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="align-self: start;" data-expected-width="20" data-offset-x="20"></div> </div> width expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="align-self: center;" data-expected-width="20" data-offset-x="10"></div> </div> width expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="align-self: end;" data-expected-width="20" data-offset-x="0"></div> </div> width expected 20 but got 40
+  - and 11 more
+css/css-align/abspos/align-self-vrl-ltr-vlr.html 10/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="align-self: start;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="align-self: end;" data-expected-width="20" data-offset-x="0"></div> </div> offsetLeft expected 0 but got 20
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="align-self: baseline;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+  - and 3 more
+css/css-align/abspos/align-self-vrl-ltr-vrl.html 14/16
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="align-self: last baseline;" data-expected-width="20" data-offset-x="0"></div> </div> offsetLeft expected 0 but got 20
+  - .item 13: assert_equals:  <div class="container">   <div class="item rtl" style="align-self: last baseline;" data-expected-width="20" data-offset-x="0"></div> </div> offsetLeft expected 0 but got 20
+css/css-align/abspos/align-self-vrl-rtl-htb.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="align-self: start;" data-expected-width="20" data-offset-x="20"></div> </div> width expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="align-self: center;" data-expected-width="20" data-offset-x="10"></div> </div> width expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="align-self: end;" data-expected-width="20" data-offset-x="0"></div> </div> width expected 20 but got 40
+  - and 11 more
+css/css-align/abspos/align-self-vrl-rtl-vlr.html 10/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="align-self: start;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="align-self: end;" data-expected-width="20" data-offset-x="0"></div> </div> offsetLeft expected 0 but got 20
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="align-self: baseline;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+  - and 3 more
+css/css-align/abspos/align-self-vrl-rtl-vrl.html 14/16
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="align-self: last baseline;" data-expected-width="20" data-offset-x="0"></div> </div> offsetLeft expected 0 but got 20
+  - .item 13: assert_equals:  <div class="container">   <div class="item rtl" style="align-self: last baseline;" data-expected-width="20" data-offset-x="0"></div> </div> offsetLeft expected 0 but got 20
+css/css-align/abspos/default-overflow-with-scroll.html 2/6
+  - .container 2: assert_equals:  <div class="container" data-expected-scroll-width="150" data-expected-scroll-height="150">   <div class="abspos" style="place-self: center;"></div> </div> scrollWidth expected 150 but 
+  - .container 3: assert_equals:  <div class="container" data-expected-scroll-width="150" data-expected-scroll-height="150">   <div class="abspos" style="place-self: end;"></div> </div> scrollWidth expected 150 but got
+  - .container 5: assert_equals:  <div class="container vrl" data-expected-scroll-width="150" data-expected-scroll-height="150">   <div class="abspos" style="place-self: center;"></div> </div> scrollWidth expected 150 
+  - and 1 more
+css/css-align/abspos/justify-self-default-overflow-htb-ltr-htb.html 8/14
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="left: 20px; right: 10px;" data-offset-x="5">     <div class="inner" style="width: 95px;"></div>   </div> </div> offsetLeft expected 5
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="left: 20px; right: 10px;" data-offset-x="0">     <div class="inner" style="width: 120px;"></div>   </div> </div> offsetLeft expected 
+  - .item 7: assert_equals:  <div class="container">   <div class="item" style="left: -20px; right: -10px;" data-offset-x="-20">     <div class="inner" style="width: 160px;"></div>   </div> </div> offsetLeft expec
+  - and 3 more
+css/css-align/abspos/justify-self-default-overflow-htb-ltr-vrl.html 2/14
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="left: 20px; right: 10px;" data-offset-x="45">     <div class="inner"></div>   </div> </div> offsetLeft expected 45 but got 20
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="left: 20px; right: 10px;" data-offset-x="15">     <div class="inner" style="width: 80px;"></div>   </div> </div> offsetLeft expected 
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="left: 20px; right: 10px;" data-offset-x="5">     <div class="inner" style="width: 95px;"></div>   </div> </div> offsetLeft expected 5
+  - and 9 more
+css/css-align/abspos/justify-self-default-overflow-htb-rtl-htb.html 8/14
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="left: 10px; right: 20px;" data-offset-x="0">     <div class="inner" style="width: 95px;"></div>   </div> </div> offsetLeft expected 0
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="left: 10px; right: 20px;" data-offset-x="-20">     <div class="inner" style="width: 120px;"></div>   </div> </div> offsetLeft expecte
+  - .item 7: assert_equals:  <div class="container">   <div class="item" style="left: -10px; right: -20px;" data-offset-x="-40">     <div class="inner" style="width: 160px;"></div>   </div> </div> offsetLeft expec
+  - and 3 more
+css/css-align/abspos/justify-self-default-overflow-htb-rtl-vrl.html 0/14
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="left: 10px; right: 20px;" data-offset-x="35">     <div class="inner"></div>   </div> </div> offsetLeft expected 35 but got 10
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="left: 10px; right: 20px;" data-offset-x="5">     <div class="inner" style="width: 80px;"></div>   </div> </div> offsetLeft expected 5
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="left: 10px; right: 20px;" data-offset-x="0">     <div class="inner" style="width: 95px;"></div>   </div> </div> offsetLeft expected 0
+  - and 11 more
+css/css-align/abspos/justify-self-default-overflow-vrl-ltr-htb.html 2/14
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="top: 20px; bottom: 10px;" data-offset-y="45">     <div class="inner"></div>   </div> </div> offsetTop expected 45 but got 20
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="top: 20px; bottom: 10px;" data-offset-y="15">     <div class="inner" style="height: 80px;"></div>   </div> </div> offsetTop expected 
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="top: 20px; bottom: 10px;" data-offset-y="5">     <div class="inner" style="height: 95px;"></div>   </div> </div> offsetTop expected 5
+  - and 9 more
+css/css-align/abspos/justify-self-default-overflow-vrl-ltr-vrl.html 8/14
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="top: 20px; bottom: 10px;" data-offset-y="5">     <div class="inner" style="height: 95px;"></div>   </div> </div> offsetTop expected 5
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="top: 20px; bottom: 10px;" data-offset-y="0">     <div class="inner" style="height: 120px;"></div>   </div> </div> offsetTop expected 
+  - .item 7: assert_equals:  <div class="container">   <div class="item" style="top: -20px; bottom: -10px;" data-offset-y="-20">     <div class="inner" style="height: 160px;"></div>   </div> </div> offsetTop expec
+  - and 3 more
+css/css-align/abspos/justify-self-default-overflow-vrl-rtl-htb.html 0/14
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="top: 10px; bottom: 20px;" data-offset-y="35">     <div class="inner"></div>   </div> </div> offsetTop expected 35 but got 10
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="top: 10px; bottom: 20px;" data-offset-y="5">     <div class="inner" style="height: 80px;"></div>   </div> </div> offsetTop expected 5
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="top: 10px; bottom: 20px;" data-offset-y="0">     <div class="inner" style="height: 95px;"></div>   </div> </div> offsetTop expected 0
+  - and 11 more
+css/css-align/abspos/justify-self-default-overflow-vrl-rtl-vrl.html 8/14
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="top: 10px; bottom: 20px;" data-offset-y="0">     <div class="inner" style="height: 95px;"></div>   </div> </div> offsetTop expected 0
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="top: 10px; bottom: 20px;" data-offset-y="-20">     <div class="inner" style="height: 120px;"></div>   </div> </div> offsetTop expecte
+  - .item 7: assert_equals:  <div class="container">   <div class="item" style="top: -10px; bottom: -20px;" data-offset-y="-40">     <div class="inner" style="height: 160px;"></div>   </div> </div> offsetTop expec
+  - and 3 more
+css/css-align/abspos/justify-self-htb-ltr-htb.html 16/20
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="justify-self: last baseline;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+  - .item 11: assert_equals:  <div class="container">   <div class="item rtl" style="justify-self: start;" data-expected-width="20" data-offset-x="0"></div> </div> offsetLeft expected 0 but got 20
+  - .item 13: assert_equals:  <div class="container">   <div class="item rtl" style="justify-self: end;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+  - and 1 more
+css/css-align/abspos/justify-self-htb-ltr-vlr.html 2/20
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-width="20" data-offset-x="0"></div> </div> width expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-width="20" data-offset-x="10"></div> </div> width expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-width="20" data-offset-x="20"></div> </div> width expected 20 but got 40
+  - and 15 more
+css/css-align/abspos/justify-self-htb-ltr-vrl.html 2/20
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-width="20" data-offset-x="0"></div> </div> width expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-width="20" data-offset-x="10"></div> </div> width expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-width="20" data-offset-x="20"></div> </div> width expected 20 but got 40
+  - and 15 more
+css/css-align/abspos/justify-self-htb-rtl-htb.html 16/20
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-width="20" data-offset-x="0"></div> </div> offsetLeft expected 0 but got 20
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="justify-self: baseline;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+  - and 1 more
+css/css-align/abspos/justify-self-htb-rtl-vlr.html 2/20
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-width="20" data-offset-x="20"></div> </div> width expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-width="20" data-offset-x="10"></div> </div> width expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-width="20" data-offset-x="0"></div> </div> width expected 20 but got 40
+  - and 15 more
+css/css-align/abspos/justify-self-htb-rtl-vrl.html 2/20
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-width="20" data-offset-x="20"></div> </div> width expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-width="20" data-offset-x="10"></div> </div> width expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-width="20" data-offset-x="0"></div> </div> width expected 20 but got 40
+  - and 15 more
+css/css-align/abspos/justify-self-static-position-htb-ltr-htb.html 6/14
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-width="20" data-offset-x="10"></div> </div> offsetLeft expected 10 but got 0
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="justify-self: self-end;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+  - and 5 more
+css/css-align/abspos/justify-self-static-position-htb-rtl-htb.html 6/14
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-width="20" data-offset-x="10"></div> </div> offsetLeft expected 10 but got 20
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-width="20" data-offset-x="0"></div> </div> offsetLeft expected 0 but got 20
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="justify-self: self-start;" data-expected-width="20" data-offset-x="0"></div> </div> offsetLeft expected 0 but got 20
+  - and 5 more
+css/css-align/abspos/justify-self-static-position-vlr-ltr-vlr.html 6/14
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> offsetTop expected 10 but got 0
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="justify-self: self-end;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - and 5 more
+css/css-align/abspos/justify-self-static-position-vrl-ltr-vrl.html 6/14
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> offsetTop expected 10 but got 0
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="justify-self: self-end;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - and 5 more
+css/css-align/abspos/justify-self-vlr-ltr-htb.html 2/20
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-height="20" data-offset-y="0"></div> </div> height expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> height expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="20"></div> </div> height expected 20 but got 40
+  - and 15 more
+css/css-align/abspos/justify-self-vlr-ltr-vlr.html 14/20
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="justify-self: last baseline;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - .item 11: assert_equals:  <div class="container">   <div class="item rtl" style="justify-self: start;" data-expected-height="20" data-offset-y="0"></div> </div> offsetTop expected 0 but got 20
+  - .item 13: assert_equals:  <div class="container">   <div class="item rtl" style="justify-self: end;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - and 3 more
+css/css-align/abspos/justify-self-vlr-ltr-vrl.html 14/20
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="justify-self: last baseline;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - .item 11: assert_equals:  <div class="container">   <div class="item rtl" style="justify-self: start;" data-expected-height="20" data-offset-y="0"></div> </div> offsetTop expected 0 but got 20
+  - .item 13: assert_equals:  <div class="container">   <div class="item rtl" style="justify-self: end;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - and 3 more
+css/css-align/abspos/justify-self-vlr-rtl-htb.html 2/20
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-height="20" data-offset-y="20"></div> </div> height expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> height expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="0"></div> </div> height expected 20 but got 40
+  - and 15 more
+css/css-align/abspos/justify-self-vlr-rtl-vlr.html 14/20
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="0"></div> </div> offsetTop expected 0 but got 20
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="justify-self: baseline;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - and 3 more
+css/css-align/abspos/justify-self-vlr-rtl-vrl.html 14/20
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="0"></div> </div> offsetTop expected 0 but got 20
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="justify-self: baseline;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - and 3 more
+css/css-align/abspos/justify-self-vrl-ltr-htb.html 2/20
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-height="20" data-offset-y="0"></div> </div> height expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> height expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="20"></div> </div> height expected 20 but got 40
+  - and 15 more
+css/css-align/abspos/justify-self-vrl-ltr-vlr.html 14/20
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="justify-self: last baseline;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - .item 11: assert_equals:  <div class="container">   <div class="item rtl" style="justify-self: start;" data-expected-height="20" data-offset-y="0"></div> </div> offsetTop expected 0 but got 20
+  - .item 13: assert_equals:  <div class="container">   <div class="item rtl" style="justify-self: end;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - and 3 more
+css/css-align/abspos/justify-self-vrl-ltr-vrl.html 14/20
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="justify-self: last baseline;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - .item 11: assert_equals:  <div class="container">   <div class="item rtl" style="justify-self: start;" data-expected-height="20" data-offset-y="0"></div> </div> offsetTop expected 0 but got 20
+  - .item 13: assert_equals:  <div class="container">   <div class="item rtl" style="justify-self: end;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - and 3 more
+css/css-align/abspos/justify-self-vrl-rtl-htb.html 2/20
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-height="20" data-offset-y="20"></div> </div> height expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> height expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="0"></div> </div> height expected 20 but got 40
+  - and 15 more
+css/css-align/abspos/justify-self-vrl-rtl-vlr.html 14/20
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="0"></div> </div> offsetTop expected 0 but got 20
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="justify-self: baseline;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - and 3 more
+css/css-align/abspos/justify-self-vrl-rtl-vrl.html 14/20
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="0"></div> </div> offsetTop expected 0 but got 20
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="justify-self: baseline;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - and 3 more
+css/css-align/abspos/safe-align-self-htb.html 6/24
+  - .item 1: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: horizontal-tb; direction: ltr;" data-offset-y="10"></div> </div> offsetTop expected 10 but got -5
+  - .item 2: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: horizontal-tb; direction: rtl;" data-offset-y="10"></div> </div> offsetTop expected 10 but got -5
+  - .item 3: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: veritcal-rl; direction: ltr;" data-offset-y="10"></div> </div> offsetTop expected 10 but got -5
+  - and 15 more
+css/css-align/abspos/safe-align-self-vlr.html 6/24
+  - .item 1: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: horizontal-tb; direction: ltr;" data-offset-x="10"></div> </div> offsetLeft expected 10 but got 15
+  - .item 2: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: horizontal-tb; direction: rtl;" data-offset-x="10"></div> </div> offsetLeft expected 10 but got 15
+  - .item 3: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: veritcal-rl; direction: ltr;" data-offset-x="10"></div> </div> offsetLeft expected 10 but got -5
+  - and 15 more
+css/css-align/abspos/safe-align-self-vrl.html 4/24
+  - .item 1: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: horizontal-tb; direction: ltr;" data-offset-x="0"></div> </div> offsetLeft expected 0 but got -5
+  - .item 2: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: horizontal-tb; direction: rtl;" data-offset-x="0"></div> </div> offsetLeft expected 0 but got -5
+  - .item 3: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: veritcal-rl; direction: ltr;" data-offset-x="0"></div> </div> offsetLeft expected 0 but got 15
+  - and 17 more
+css/css-align/abspos/safe-justify-self-htb.html 3/24
+  - .item 1: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: horizontal-tb; direction: ltr;" data-offset-x="10"></div> </div> offsetLeft expected 10 but got -5
+  - .item 2: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: horizontal-tb; direction: rtl;" data-offset-x="10"></div> </div> offsetLeft expected 10 but got 15
+  - .item 3: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: veritcal-rl; direction: ltr;" data-offset-x="10"></div> </div> offsetLeft expected 10 but got -5
+  - and 18 more
+css/css-align/abspos/safe-justify-self-vlr.html 4/24
+  - .item 1: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: horizontal-tb; direction: ltr;" data-offset-y="10"></div> </div> offsetTop expected 10 but got 15
+  - .item 2: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: horizontal-tb; direction: rtl;" data-offset-y="10"></div> </div> offsetTop expected 10 but got 15
+  - .item 3: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: veritcal-rl; direction: ltr;" data-offset-y="10"></div> </div> offsetTop expected 10 but got -5
+  - and 17 more
+css/css-align/abspos/safe-justify-self-vrl.html 4/24
+  - .item 1: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: horizontal-tb; direction: ltr;" data-offset-y="10"></div> </div> offsetTop expected 10 but got 15
+  - .item 2: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: horizontal-tb; direction: rtl;" data-offset-y="10"></div> </div> offsetTop expected 10 but got 15
+  - .item 3: assert_equals:  <div class="container">   <div class="item safe" style="writing-mode: veritcal-rl; direction: ltr;" data-offset-y="10"></div> </div> offsetTop expected 10 but got -5
+  - and 17 more
+css/css-align/abspos/stretch-intrinsic-size-htb-htb.html 7/12
+  - .item 3: assert_equals:  <div class="container">   <div class="item child" style="justify-self: start; align-self: stretch;" data-expected-width="50" data-expected-height="50"></div> </div> width expected 50 b
+  - .item 8: assert_equals:  <div class="container">   <div class="item ar" style="justify-self: stretch; align-self: stretch;" data-expected-width="40" data-expected-height="50"></div> </div> width expected 40 bu
+  - .item 10: assert_equals:  <div class="container">   <canvas width="10" height="10" class="item" style="justify-self: stretch; align-self: start;" data-expected-width="40" data-expected-height="40"></canvas> </d
+  - and 2 more
+css/css-align/abspos/stretch-intrinsic-size-htb-vrl.html 4/12
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: stretch; align-self: start;" data-expected-width="40" data-expected-height="40"></div> </div> width expected 40 but got
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: start; align-self: stretch;" data-expected-width="50" data-expected-height="50"></div> </div> width expected 50 but got
+  - .item 6: assert_equals:  <div class="container">   <div class="item ar" style="justify-self: stretch; align-self: start;" data-expected-width="40" data-expected-height="40"></div> </div> width expected 40 but 
+  - and 5 more
+css/css-align/abspos/stretch-intrinsic-size-vrl-htb.html 4/12
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: stretch; align-self: start;" data-expected-width="50" data-expected-height="50"></div> </div> width expected 50 but got
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: start; align-self: stretch;" data-expected-width="40" data-expected-height="40"></div> </div> width expected 40 but got
+  - .item 6: assert_equals:  <div class="container">   <div class="item ar" style="justify-self: stretch; align-self: start;" data-expected-width="50" data-expected-height="50"></div> </div> width expected 50 but 
+  - and 5 more
+css/css-align/abspos/stretch-intrinsic-size-vrl-vrl.html 7/12
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: start; align-self: stretch;" data-expected-width="40" data-expected-height="40"></div> </div> height expected 40 but go
+  - .item 8: assert_equals:  <div class="container">   <div class="item ar" style="justify-self: stretch; align-self: stretch;" data-expected-width="40" data-expected-height="50"></div> </div> height expected 50 b
+  - .item 10: assert_equals:  <div class="container">   <canvas width="10" height="10" class="item" style="justify-self: stretch; align-self: start;" data-expected-width="50" data-expected-height="50"></canvas> </d
+  - and 2 more
+css/css-align/abspos/table-align-self-stretch.html 4/8
+  - .item 1: assert_equals:  <div class="container">   <div class="item" data-expected-width="10" data-expected-height="30"></div> </div> height expected 30 but got 20
+  - .item 3: assert_equals:  <div class="container">   <div class="item vrl" data-expected-width="10" data-expected-height="30"></div> </div> height expected 30 but got 20
+  - .item 5: assert_equals:  <div class="item" data-expected-width="30" data-expected-height="20"></div> width expected 30 but got 10
+  - and 1 more
+css/css-align/abspos/table-justify-self-stretch.html 4/8
+  - .item 1: assert_equals:  <div class="container">   <div class="item" data-expected-width="30" data-expected-height="20"></div> </div> width expected 30 but got 10
+  - .item 3: assert_equals:  <div class="container">   <div class="item vrl" data-expected-width="30" data-expected-height="20"></div> </div> width expected 30 but got 10
+  - .item 5: assert_equals:  <div class="item" data-expected-width="10" data-expected-height="30"></div> height expected 30 but got 20
+  - and 1 more
+css/css-align/animation/align-no-interpolation.html 75/126
+  - CSS Transitions with transition-behavior:allow-discrete: property <align-content> from [initial] to [center] at (-0.3) should be [initial]: assert_equals: expected "normal " but got "center "
+  - CSS Transitions with transition-behavior:allow-discrete: property <align-content> from [initial] to [center] at (0) should be [initial]: assert_equals: expected "normal " but got "center "
+  - CSS Transitions with transition-behavior:allow-discrete: property <align-content> from [initial] to [center] at (0.3) should be [initial]: assert_equals: expected "normal " but got "center "
+  - and 48 more
+css/css-align/animation/column-gap-composition.html 0/40
+  - Compositing CSS Animations: property <column-gap> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <column-gap> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <column-gap> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 37 more
+css/css-align/animation/column-gap-interpolation.html 73/198
+  - CSS Transitions: property <column-gap> from neutral to [40px] at (-0.3) should be [1px]: assert_equals: expected "1px " but got "40px "
+  - CSS Transitions: property <column-gap> from neutral to [40px] at (0) should be [10px]: assert_equals: expected "10px " but got "40px "
+  - CSS Transitions: property <column-gap> from neutral to [40px] at (0.3) should be [19px]: assert_equals: expected "19px " but got "40px "
+  - and 122 more
+css/css-align/animation/justify-no-interpolation.html 50/84
+  - CSS Transitions with transition-behavior:allow-discrete: property <justify-items> from [initial] to [baseline] at (-0.3) should be [initial]: assert_equals: expected "normal " but got "baseline "
+  - CSS Transitions with transition-behavior:allow-discrete: property <justify-items> from [initial] to [baseline] at (0) should be [initial]: assert_equals: expected "normal " but got "baseline "
+  - CSS Transitions with transition-behavior:allow-discrete: property <justify-items> from [initial] to [baseline] at (0.3) should be [initial]: assert_equals: expected "normal " but got "baseline "
+  - and 31 more
+css/css-align/animation/row-gap-composition.html 0/40
+  - Compositing CSS Animations: property <row-gap> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <row-gap> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <row-gap> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 37 more
+css/css-align/animation/row-gap-interpolation.html 73/198
+  - CSS Transitions: property <row-gap> from neutral to [40px] at (-0.3) should be [1px]: assert_equals: expected "1px " but got "40px "
+  - CSS Transitions: property <row-gap> from neutral to [40px] at (0) should be [10px]: assert_equals: expected "10px " but got "40px "
+  - CSS Transitions: property <row-gap> from neutral to [40px] at (0.3) should be [19px]: assert_equals: expected "19px " but got "40px "
+  - and 122 more
+css/css-align/baseline-of-overflow-clip.html 4/4
+css/css-align/baseline-of-scrollable-004.html 1/3
+  - .test 2: assert_equals:  <div class="test" style="display: flex" data-offset-y="22">X</div> offsetTop expected 22 but got 0
+  - .test 3: assert_equals:  <div class="test" style="display: grid" data-offset-y="22">X</div> offsetTop expected 22 but got 0
+css/css-align/baseline-of-single-axis-scroll-container.html 0/2
+  - horizontal writing mode: assert_approx_equals: The horizontal inline-axis scroller uses its content baseline. expected 84 +/- 1 but got 0
+  - vertical writing mode: assert_approx_equals: The vertical inline-axis scroller uses its content baseline. expected 70 +/- 1 but got 5
+css/css-align/baseline-rules/first-baseline-block-in-inline-001.html 3/3
+css/css-align/baseline-rules/synthesized-baseline-flexbox-001.html 7/7
+css/css-align/baseline-rules/synthesized-baseline-grid-001.html 7/7
+css/css-align/baseline-rules/synthesized-baseline-inline-block-001.html 3/3
+css/css-align/blocks/align-content-block-002.html 15/15
+css/css-align/blocks/align-content-block-003.html 12/15
+  - .test 2: center: assert_equals:  <div class="test" style="align-content: center" title="center">     <div class="in-flow" data-offset-y="35"></div>     <div class="in-flow">       <span class="label">CENTER</span>    
+  - .test 3: end: assert_equals:  <div class="test" style="align-content: end" title="end">     <div class="in-flow" data-offset-y="35"></div>     <div class="in-flow">       <span class="label">END</span>       <span 
+  - .test 5: flex-end: assert_equals:  <div class="test" style="align-content: flex-end" title="flex-end">     <div class="in-flow" data-offset-y="35"></div>     <div class="in-flow">       <span class="label">FLEX-END</spa
+css/css-align/blocks/align-content-block-004.html 15/15
+css/css-align/blocks/align-content-block-005.html 12/15
+  - .test 2: center: assert_equals:  <div class="test" style="align-content: center" title="center">     <div class="float" data-offset-y="35">FLT</div>     <div class="in-flow" data-offset-y="45"></div>     <div class="i
+  - .test 3: end: assert_equals:  <div class="test" style="align-content: end" title="end">     <div class="float" data-offset-y="35">FLT</div>     <div class="in-flow" data-offset-y="45"></div>     <div class="in-flow
+  - .test 5: flex-end: assert_equals:  <div class="test" style="align-content: flex-end" title="flex-end">     <div class="float" data-offset-y="35">FLT</div>     <div class="in-flow" data-offset-y="45"></div>     <div clas
+css/css-align/blocks/align-content-block-006.html 15/15
+css/css-align/blocks/align-content-block-007.html 12/15
+  - .test 2: center: assert_equals:  <div class="test" style="align-content: center" title="center">     <div class="float" data-offset-y="35">FLT</div>     <div class="in-flow" data-offset-y="45"></div>     <div class="i
+  - .test 3: end: assert_equals:  <div class="test" style="align-content: end" title="end">     <div class="float" data-offset-y="35">FLT</div>     <div class="in-flow" data-offset-y="45"></div>     <div class="in-flow
+  - .test 5: flex-end: assert_equals:  <div class="test" style="align-content: flex-end" title="flex-end">     <div class="float" data-offset-y="35">FLT</div>     <div class="in-flow" data-offset-y="45"></div>     <div clas
+css/css-align/blocks/align-content-block-008.html 15/15
+css/css-align/blocks/align-content-block-009.html 12/15
+  - .test 2: center: assert_equals:  <div class="test" style="align-content: center" title="center">     <div class="float" data-offset-y="35">FLT</div>     <div class="in-flow" data-offset-y="45"></div>     <div class="i
+  - .test 3: end: assert_equals:  <div class="test" style="align-content: end" title="end">     <div class="float" data-offset-y="35">FLT</div>     <div class="in-flow" data-offset-y="45"></div>     <div class="in-flow
+  - .test 5: flex-end: assert_equals:  <div class="test" style="align-content: flex-end" title="flex-end">     <div class="float" data-offset-y="35">FLT</div>     <div class="in-flow" data-offset-y="45"></div>     <div clas
+css/css-align/blocks/align-content-block-010.html 15/15
+css/css-align/blocks/align-content-block-011.html 12/15
+  - .test 2: center: assert_equals:  <div class="test" style="align-content: center" title="center">     <div class="float" data-offset-y="35">FLT</div>     <div class="in-flow" data-offset-y="45"></div>     <div class="i
+  - .test 3: end: assert_equals:  <div class="test" style="align-content: end" title="end">     <div class="float" data-offset-y="35">FLT</div>     <div class="in-flow" data-offset-y="45"></div>     <div class="in-flow
+  - .test 5: flex-end: assert_equals:  <div class="test" style="align-content: flex-end" title="flex-end">     <div class="float" data-offset-y="35">FLT</div>     <div class="in-flow" data-offset-y="45"></div>     <div clas
+css/css-align/blocks/align-content-block-display-coverage.html 7/8
+  - display:ruby-text should not support align-content: assert_not_equals: got disallowed value 20
+css/css-align/blocks/align-content-block-dynamic-change.html 3/3
+css/css-align/blocks/align-content-block-float-001.html 4/4
+css/css-align/blocks/align-content-block-simple-height-change.html 1/1
+css/css-align/blocks/align-content-table-cell.html 4/7
+  - vertical-align:top and align-content:start are equivalent: assert_equals: The first cell content top expected 0 but got 15
+  - vertical-align:bottom and `align-content:unsafe end` are equivalent: assert_equals: The first cell content top expected 30 but got 15
+  - vertical-align:bottom and `align-content:safe end` are equivalent if the container is tall: assert_equals: The first cell content top expected 30 but got 15
+css/css-align/blocks/justify-self-block-in-inline.html 1/2
+  - .block-in-inline 1: assert_equals:  <div style="background: orange; height: 50px;" class="block-in-inline" data-expected-width="200">     block-in-inline   </div> width expected 200 but got 782
+css/css-align/blocks/justify-self-htb-ltr-htb.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-width="20" data-offset-x="0"></div> </div> width expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-width="20" data-offset-x="10"></div> </div> width expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-width="20" data-offset-x="20"></div> </div> width expected 20 but got 40
+  - and 11 more
+css/css-align/blocks/justify-self-htb-ltr-vlr.html 14/16
+  - .item 8: assert_equals:  <div class="container">   <div class="item" style="justify-self: stretch;" data-expected-width="40" data-offset-x="0"></div> </div> width expected 40 but got 20
+  - .item 16: assert_equals:  <div class="container">   <div class="item rtl" style="justify-self: stretch;" data-expected-width="40" data-offset-x="0"></div> </div> width expected 40 but got 20
+css/css-align/blocks/justify-self-htb-ltr-vrl.html 10/16
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="justify-self: self-start;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="justify-self: self-end;" data-expected-width="20" data-offset-x="0"></div> </div> offsetLeft expected 0 but got 20
+  - .item 8: assert_equals:  <div class="container">   <div class="item" style="justify-self: stretch;" data-expected-width="40" data-offset-x="0"></div> </div> width expected 40 but got 20
+  - and 3 more
+css/css-align/blocks/justify-self-htb-rtl-htb.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-width="20" data-offset-x="20"></div> </div> width expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-width="20" data-offset-x="10"></div> </div> width expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-width="20" data-offset-x="0"></div> </div> width expected 20 but got 40
+  - and 11 more
+css/css-align/blocks/justify-self-htb-rtl-vlr.html 10/16
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="justify-self: self-start;" data-expected-width="20" data-offset-x="0"></div> </div> offsetLeft expected 0 but got 20
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="justify-self: self-end;" data-expected-width="20" data-offset-x="20"></div> </div> offsetLeft expected 20 but got 0
+  - .item 8: assert_equals:  <div class="container">   <div class="item" style="justify-self: stretch;" data-expected-width="40" data-offset-x="0"></div> </div> width expected 40 but got 20
+  - and 3 more
+css/css-align/blocks/justify-self-htb-rtl-vrl.html 14/16
+  - .item 8: assert_equals:  <div class="container">   <div class="item" style="justify-self: stretch;" data-expected-width="40" data-offset-x="0"></div> </div> width expected 40 but got 20
+  - .item 16: assert_equals:  <div class="container">   <div class="item rtl" style="justify-self: stretch;" data-expected-width="40" data-offset-x="0"></div> </div> width expected 40 but got 20
+css/css-align/blocks/justify-self-text-align-2.html 2/3
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: normal;" data-offset-x="100">     normal   </div>   <div class="item" style="justify-self: auto;" data-offset-x="50">  
+css/css-align/blocks/justify-self-vlr-ltr-htb.html 14/16
+  - .item 8: assert_equals:  <div class="container">   <div class="item" style="justify-self: stretch;" data-expected-height="40" data-offset-y="0"></div> </div> height expected 40 but got 20
+  - .item 16: assert_equals:  <div class="container">   <div class="item rtl" style="justify-self: stretch;" data-expected-height="40" data-offset-y="0"></div> </div> height expected 40 but got 20
+css/css-align/blocks/justify-self-vlr-ltr-vlr.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-height="20" data-offset-y="0"></div> </div> height expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> height expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="20"></div> </div> height expected 20 but got 40
+  - and 11 more
+css/css-align/blocks/justify-self-vlr-ltr-vrl.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-height="20" data-offset-y="0"></div> </div> height expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> height expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="20"></div> </div> height expected 20 but got 40
+  - and 11 more
+css/css-align/blocks/justify-self-vlr-rtl-htb.html 10/16
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="justify-self: self-start;" data-expected-height="20" data-offset-y="0"></div> </div> offsetTop expected 0 but got 20
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="justify-self: self-end;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - .item 8: assert_equals:  <div class="container">   <div class="item" style="justify-self: stretch;" data-expected-height="40" data-offset-y="0"></div> </div> height expected 40 but got 20
+  - and 3 more
+css/css-align/blocks/justify-self-vlr-rtl-vlr.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-height="20" data-offset-y="20"></div> </div> height expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> height expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="0"></div> </div> height expected 20 but got 40
+  - and 11 more
+css/css-align/blocks/justify-self-vlr-rtl-vrl.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-height="20" data-offset-y="20"></div> </div> height expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> height expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="0"></div> </div> height expected 20 but got 40
+  - and 11 more
+css/css-align/blocks/justify-self-vrl-ltr-htb.html 14/16
+  - .item 8: assert_equals:  <div class="container">   <div class="item" style="justify-self: stretch;" data-expected-height="40" data-offset-y="0"></div> </div> height expected 40 but got 20
+  - .item 16: assert_equals:  <div class="container">   <div class="item rtl" style="justify-self: stretch;" data-expected-height="40" data-offset-y="0"></div> </div> height expected 40 but got 20
+css/css-align/blocks/justify-self-vrl-ltr-vlr.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-height="20" data-offset-y="0"></div> </div> height expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> height expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="20"></div> </div> height expected 20 but got 40
+  - and 11 more
+css/css-align/blocks/justify-self-vrl-ltr-vrl.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-height="20" data-offset-y="0"></div> </div> height expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> height expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="20"></div> </div> height expected 20 but got 40
+  - and 11 more
+css/css-align/blocks/justify-self-vrl-rtl-htb.html 10/16
+  - .item 4: assert_equals:  <div class="container">   <div class="item" style="justify-self: self-start;" data-expected-height="20" data-offset-y="0"></div> </div> offsetTop expected 0 but got 20
+  - .item 5: assert_equals:  <div class="container">   <div class="item" style="justify-self: self-end;" data-expected-height="20" data-offset-y="20"></div> </div> offsetTop expected 20 but got 0
+  - .item 8: assert_equals:  <div class="container">   <div class="item" style="justify-self: stretch;" data-expected-height="40" data-offset-y="0"></div> </div> height expected 40 but got 20
+  - and 3 more
+css/css-align/blocks/justify-self-vrl-rtl-vlr.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-height="20" data-offset-y="20"></div> </div> height expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> height expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="0"></div> </div> height expected 20 but got 40
+  - and 11 more
+css/css-align/blocks/justify-self-vrl-rtl-vrl.html 2/16
+  - .item 1: assert_equals:  <div class="container">   <div class="item" style="justify-self: start;" data-expected-height="20" data-offset-y="20"></div> </div> height expected 20 but got 40
+  - .item 2: assert_equals:  <div class="container">   <div class="item" style="justify-self: center;" data-expected-height="20" data-offset-y="10"></div> </div> height expected 20 but got 40
+  - .item 3: assert_equals:  <div class="container">   <div class="item" style="justify-self: end;" data-expected-height="20" data-offset-y="0"></div> </div> height expected 20 but got 40
+  - and 11 more
+css/css-align/blocks/safe-justify-self-htb.html 12/24
+  - .item 7: assert_equals:  <div class="container">   <div class="item unsafe" style="writing-mode: horizontal-tb; direction: ltr;" data-offset-x="-10"></div> </div> offsetLeft expected -10 but got 0
+  - .item 8: assert_equals:  <div class="container">   <div class="item unsafe" style="writing-mode: horizontal-tb; direction: rtl;" data-offset-x="-10"></div> </div> offsetLeft expected -10 but got 0
+  - .item 9: assert_equals:  <div class="container">   <div class="item unsafe" style="writing-mode: veritcal-rl; direction: ltr;" data-offset-x="-10"></div> </div> offsetLeft expected -10 but got 0
+  - and 9 more
+css/css-align/blocks/safe-justify-self-vlr.html 12/24
+  - .item 7: assert_equals:  <div class="container">   <div class="item unsafe" style="writing-mode: horizontal-tb; direction: ltr;" data-offset-y="-10"></div> </div> offsetTop expected -10 but got 0
+  - .item 8: assert_equals:  <div class="container">   <div class="item unsafe" style="writing-mode: horizontal-tb; direction: rtl;" data-offset-y="-10"></div> </div> offsetTop expected -10 but got 0
+  - .item 9: assert_equals:  <div class="container">   <div class="item unsafe" style="writing-mode: veritcal-rl; direction: ltr;" data-offset-y="-10"></div> </div> offsetTop expected -10 but got 0
+  - and 9 more
+css/css-align/blocks/safe-justify-self-vrl.html 12/24
+  - .item 7: assert_equals:  <div class="container">   <div class="item unsafe" style="writing-mode: horizontal-tb; direction: ltr;" data-offset-y="-10"></div> </div> offsetTop expected -10 but got 0
+  - .item 8: assert_equals:  <div class="container">   <div class="item unsafe" style="writing-mode: horizontal-tb; direction: rtl;" data-offset-y="-10"></div> </div> offsetTop expected -10 but got 0
+  - .item 9: assert_equals:  <div class="container">   <div class="item unsafe" style="writing-mode: veritcal-rl; direction: ltr;" data-offset-y="-10"></div> </div> offsetTop expected -10 but got 0
+  - and 9 more
+css/css-align/content-distribution/baseline/align-content-block-002.html 0/0 [timeout]
+css/css-align/content-distribution/baseline/align-content-block-003.html 0/0 [timeout]
+css/css-align/content-distribution/baseline/align-content-block-004.html 1/2
+  - .test 2: last baseline: assert_equals:  <div class="test" style="align-content: last baseline" title="last baseline">     <div class="float" data-offset-y="25">FLT</div>     <div class="in-flow" data-offset-y="35"></div>    
+css/css-align/content-distribution/baseline/align-content-block-005.html 2/2
+css/css-align/content-distribution/baseline/align-content-block-006.html 1/2
+  - .test 2: last baseline: assert_equals:  <div class="test" style="align-content: last baseline" title="last baseline">     <div class="float" data-offset-y="25">FLT</div>     <div class="in-flow" data-offset-y="35"></div>    
+css/css-align/content-distribution/baseline/align-content-block-007.html 2/2
+css/css-align/content-distribution/baseline/align-content-block-008.html 1/2
+  - .test 2: last baseline: assert_equals:  <div class="test" style="align-content: last baseline" title="last baseline">     <div class="float" data-offset-y="25">FLT</div>     <div class="in-flow" data-offset-y="35"></div>    
+css/css-align/content-distribution/baseline/align-content-block-009.html 2/2
+css/css-align/content-distribution/baseline/align-content-block-010.html 1/2
+  - .test 2: last baseline: assert_equals:  <div class="test" style="align-content: last baseline" title="last baseline">     <div class="float" data-offset-y="25">FLT</div>     <div class="in-flow" data-offset-y="35"></div>    
+css/css-align/content-distribution/baseline/align-content-block-011.html 2/2
+css/css-align/content-distribution/baseline/align-content-computed.html 2/2
+css/css-align/content-distribution/baseline/align-content-table-cell.html 0/1
+  - vertical-align:baseline and align-content:baseline are equivalent: assert_equals: The first cell content top expected 8 but got 15
+css/css-align/content-distribution/baseline/align-content-valid.html 3/3
+css/css-align/content-distribution/baseline/parse-align-content-001.html 3/3
+css/css-align/content-distribution/baseline/parse-align-content-003.html 3/3
+css/css-align/content-distribution/baseline/place-content-computed.html 9/9
+css/css-align/content-distribution/baseline/place-content-shorthand-002.html 36/36
+css/css-align/content-distribution/baseline/place-content-shorthand-006.html 36/36
+css/css-align/content-distribution/baseline/place-content-shorthand.html 6/6
+css/css-align/content-distribution/baseline/place-content-valid.html 9/9
+css/css-align/content-distribution/default-overflow-alignment-single-axis-scroll-container.html 4/4
+css/css-align/content-distribution/parse-align-content-001.html 15/15
+css/css-align/content-distribution/parse-align-content-002.html 7/7
+css/css-align/content-distribution/parse-align-content-003.html 15/15
+css/css-align/content-distribution/parse-align-content-004.html 40/40
+css/css-align/content-distribution/parse-align-content-005.html 3/3
+css/css-align/content-distribution/parse-justify-content-001.html 17/17
+css/css-align/content-distribution/parse-justify-content-002.html 7/7
+css/css-align/content-distribution/parse-justify-content-003.html 17/17
+css/css-align/content-distribution/parse-justify-content-004.html 41/41
+css/css-align/content-distribution/parse-justify-content-005.html 3/3
+css/css-align/content-distribution/place-content-shorthand-001.html 15/15
+css/css-align/content-distribution/place-content-shorthand-002.html 180/180
+css/css-align/content-distribution/place-content-shorthand-003.html 2/2
+css/css-align/content-distribution/place-content-shorthand-004.html 7/7
+css/css-align/content-distribution/place-content-shorthand-005.html 2/2
+css/css-align/content-distribution/place-content-shorthand-006.html 120/120
+css/css-align/default-alignment/justify-items-legacy-001.html 0/1
+  - legacy value for justify-items: assert_equals: default justify-items resolves to the parent justify-items value if legacy expected "legacy center" but got "normal"
+css/css-align/default-alignment/parse-align-items-001.html 17/17
+css/css-align/default-alignment/parse-align-items-002.html 7/7
+css/css-align/default-alignment/parse-align-items-003.html 17/17
+css/css-align/default-alignment/parse-align-items-004.html 29/29
+css/css-align/default-alignment/parse-align-items-005.html 3/3
+css/css-align/default-alignment/parse-justify-items-001.html 22/22
+css/css-align/default-alignment/parse-justify-items-002.html 7/7
+css/css-align/default-alignment/parse-justify-items-003.html 22/22
+css/css-align/default-alignment/parse-justify-items-004.html 32/32
+css/css-align/default-alignment/parse-justify-items-005.html 3/3
+css/css-align/default-alignment/parse-justify-items-006.html 0/3
+  - Test the value justify-items: legacy left: assert_equals: justify-items computed style is not what is should. expected "legacy left" but got "normal"
+  - Test the value justify-items: legacy center: assert_equals: justify-items computed style is not what is should. expected "legacy center" but got "normal"
+  - Test the value justify-items: legacy right: assert_equals: justify-items computed style is not what is should. expected "legacy right" but got "normal"
+css/css-align/default-alignment/place-items-shorthand-001.html 17/17
+css/css-align/default-alignment/place-items-shorthand-002.html 374/374
+css/css-align/default-alignment/place-items-shorthand-003.html 2/2
+css/css-align/default-alignment/place-items-shorthand-004.html 4/4
+css/css-align/default-alignment/place-items-shorthand-005.html 2/2
+css/css-align/default-alignment/place-items-shorthand-006.html 168/168
+css/css-align/default-alignment/shorthand-serialization-001.html 17/17
+css/css-align/flow-start-and-end-serialization.html 9/9
+css/css-align/gaps/column-gap-animation-001.html 0/1
+  - column-gap is interpolable: assert_equals: expected "50px" but got "normal"
+css/css-align/gaps/column-gap-animation-002.html 0/1
+  - column-gap: normal is not interpolable: assert_equals: expected "100px" but got "normal"
+css/css-align/gaps/column-gap-animation-003.html 0/1
+  - Default column-gap is not interpolable: assert_equals: expected "100px" but got "normal"
+css/css-align/gaps/column-gap-parsing-001.html 18/18
+css/css-align/gaps/gap-animation-001.html 0/1
+  - gap is interpolable: assert_equals: expected "50px" but got "normal"
+css/css-align/gaps/gap-animation-002.html 0/1
+  - gap: normal is not interpolable: assert_equals: expected "100px" but got "normal"
+css/css-align/gaps/gap-animation-003.html 0/1
+  - Default gap is not interpolable: assert_equals: expected "100px" but got "normal"
+css/css-align/gaps/gap-animation-004.html 0/1
+  - gap is interpolable: assert_equals: expected "150px 300px" but got "normal"
+css/css-align/gaps/gap-normal-computed-001.html 6/6
+css/css-align/gaps/gap-parsing-001.html 26/26
+css/css-align/gaps/gap-parsing-002.html 16/16
+css/css-align/gaps/gap-serialization-cssom.html 3/3
+css/css-align/gaps/grid-column-gap-parsing-001.html 18/18
+css/css-align/gaps/grid-gap-parsing-001.html 26/26
+css/css-align/gaps/grid-row-gap-parsing-001.html 18/18
+css/css-align/gaps/legacy-gap-aliases-001.html 3/3
+css/css-align/gaps/row-gap-animation-001.html 0/1
+  - row-gap is interpolable: assert_equals: expected "50px" but got "normal"
+css/css-align/gaps/row-gap-animation-002.html 0/1
+  - row-gap: normal is not interpolable: assert_equals: expected "100px" but got "normal"
+css/css-align/gaps/row-gap-animation-003.html 0/1
+  - Default row-gap is not interpolable: assert_equals: expected "100px" but got "normal"
+css/css-align/gaps/row-gap-parsing-001.html 18/18
+css/css-align/inheritance.html 16/16
+css/css-align/multicol/align-content-multicol.html 14/32
+  - align-content: center: assert_equals: expected 30 but got 0
+  - align-content: center; contain: size: assert_equals: expected 30 but got 0
+  - align-content: unsafe center: assert_equals: expected 30 but got 0
+  - and 15 more
+css/css-align/parsing/align-content-computed.html 16/16
+css/css-align/parsing/align-content-invalid.html 37/37
+css/css-align/parsing/align-content-valid.html 16/16
+css/css-align/parsing/align-items-computed.html 17/19
+  - Property align-items value 'unsafe normal': assert_true: 'unsafe normal' is a supported value for align-items. expected true got false
+  - Property align-items value 'safe normal': assert_true: 'safe normal' is a supported value for align-items. expected true got false
+css/css-align/parsing/align-items-invalid.html 30/30
+css/css-align/parsing/align-items-valid.html 18/20
+  - e.style['align-items'] = "unsafe normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['align-items'] = "safe normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+css/css-align/parsing/align-self-computed.html 18/20
+  - Property align-self value 'unsafe normal': assert_true: 'unsafe normal' is a supported value for align-self. expected true got false
+  - Property align-self value 'safe normal': assert_true: 'safe normal' is a supported value for align-self. expected true got false
+css/css-align/parsing/align-self-invalid.html 28/28
+css/css-align/parsing/align-self-valid.html 19/21
+  - e.style['align-self'] = "unsafe normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['align-self'] = "safe normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+css/css-align/parsing/column-gap-computed.html 5/5
+css/css-align/parsing/column-gap-invalid.html 5/5
+css/css-align/parsing/column-gap-valid.html 6/6
+css/css-align/parsing/gap-computed.html 11/11
+css/css-align/parsing/gap-invalid.html 4/4
+css/css-align/parsing/gap-shorthand.html 12/12
+css/css-align/parsing/gap-valid.html 9/9
+css/css-align/parsing/grid-column-gap-computed.html 5/5
+css/css-align/parsing/grid-column-gap-invalid.html 5/5
+css/css-align/parsing/grid-column-gap-valid.html 6/6
+css/css-align/parsing/grid-gap-computed.html 11/11
+css/css-align/parsing/grid-gap-invalid.html 4/4
+css/css-align/parsing/grid-gap-shorthand.html 12/12
+css/css-align/parsing/grid-gap-valid.html 9/9
+css/css-align/parsing/grid-row-gap-computed.html 6/6
+css/css-align/parsing/grid-row-gap-invalid.html 4/4
+css/css-align/parsing/grid-row-gap-valid.html 5/5
+css/css-align/parsing/justify-content-computed.html 18/18
+css/css-align/parsing/justify-content-invalid.html 36/36
+css/css-align/parsing/justify-content-valid.html 18/18
+css/css-align/parsing/justify-items-computed.html 24/26
+  - Property justify-items value 'unsafe normal': assert_true: 'unsafe normal' is a supported value for justify-items. expected true got false
+  - Property justify-items value 'safe normal': assert_true: 'safe normal' is a supported value for justify-items. expected true got false
+css/css-align/parsing/justify-items-invalid.html 24/24
+css/css-align/parsing/justify-items-valid.html 24/26
+  - e.style['justify-items'] = "unsafe normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['justify-items'] = "safe normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+css/css-align/parsing/justify-self-computed.html 20/22
+  - Property justify-self value 'unsafe normal': assert_true: 'unsafe normal' is a supported value for justify-self. expected true got false
+  - Property justify-self value 'safe normal': assert_true: 'safe normal' is a supported value for justify-self. expected true got false
+css/css-align/parsing/justify-self-invalid.html 23/23
+css/css-align/parsing/justify-self-valid.html 21/23
+  - e.style['justify-self'] = "unsafe normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['justify-self'] = "safe normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+css/css-align/parsing/place-content-computed.html 16/16
+css/css-align/parsing/place-content-invalid.html 10/10
+css/css-align/parsing/place-content-shorthand.html 9/9
+css/css-align/parsing/place-content-valid.html 17/17
+css/css-align/parsing/place-items-computed.html 21/25
+  - Property place-items value 'safe normal safe normal': assert_true: 'safe normal safe normal' is a supported value for place-items. expected true got false
+  - Property place-items value 'unsafe normal unsafe normal': assert_true: 'unsafe normal unsafe normal' is a supported value for place-items. expected true got false
+  - Property place-items value 'safe normal unsafe normal': assert_true: 'safe normal unsafe normal' is a supported value for place-items. expected true got false
+  - and 1 more
+css/css-align/parsing/place-items-invalid.html 17/17
+css/css-align/parsing/place-items-shorthand.html 12/18
+  - e.style['place-items'] = "safe normal" should set align-items: assert_equals: align-items should be canonical expected "safe normal" but got ""
+  - e.style['place-items'] = "safe normal" should set justify-items: assert_equals: justify-items should be canonical expected "safe normal" but got ""
+  - e.style['place-items'] = "safe normal" should not set unrelated longhands: assert_true: expected true got false
+  - and 3 more
+css/css-align/parsing/place-items-valid.html 20/24
+  - e.style['place-items'] = "safe normal safe normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['place-items'] = "unsafe normal unsafe normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['place-items'] = "safe normal unsafe normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 1 more
+css/css-align/parsing/place-self-computed.html 18/23
+  - Property place-self value 'safe normal safe normal': assert_true: 'safe normal safe normal' is a supported value for place-self. expected true got false
+  - Property place-self value 'unsafe normal unsafe normal': assert_true: 'unsafe normal unsafe normal' is a supported value for place-self. expected true got false
+  - Property place-self value 'safe normal unsafe normal': assert_true: 'safe normal unsafe normal' is a supported value for place-self. expected true got false
+  - and 2 more
+css/css-align/parsing/place-self-invalid.html 11/11
+css/css-align/parsing/place-self-shorthand.html 12/18
+  - e.style['place-self'] = "safe normal" should set align-self: assert_equals: align-self should be canonical expected "safe normal" but got ""
+  - e.style['place-self'] = "safe normal" should set justify-self: assert_equals: justify-self should be canonical expected "safe normal" but got ""
+  - e.style['place-self'] = "safe normal" should not set unrelated longhands: assert_true: expected true got false
+  - and 3 more
+css/css-align/parsing/place-self-valid.html 18/23
+  - e.style['place-self'] = "safe normal safe normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['place-self'] = "unsafe normal unsafe normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['place-self'] = "safe normal unsafe normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 2 more
+css/css-align/parsing/row-gap-computed.html 6/6
+css/css-align/parsing/row-gap-invalid.html 4/4
+css/css-align/parsing/row-gap-valid.html 5/5
+css/css-align/self-alignment/parse-align-self-001.html 18/18
+css/css-align/self-alignment/parse-align-self-002.html 7/7
+css/css-align/self-alignment/parse-align-self-003.html 18/18
+css/css-align/self-alignment/parse-align-self-004.html 28/28
+css/css-align/self-alignment/parse-align-self-005.html 3/3
+css/css-align/self-alignment/parse-justify-self-001.html 20/20
+css/css-align/self-alignment/parse-justify-self-002.html 7/7
+css/css-align/self-alignment/parse-justify-self-003.html 20/20
+css/css-align/self-alignment/parse-justify-self-004.html 26/26
+css/css-align/self-alignment/parse-justify-self-005.html 3/3
+css/css-align/self-alignment/place-self-shorthand-001.html 18/18
+css/css-align/self-alignment/place-self-shorthand-002.html 360/360
+css/css-align/self-alignment/place-self-shorthand-003.html 2/2
+css/css-align/self-alignment/place-self-shorthand-004.html 4/4
+css/css-align/self-alignment/place-self-shorthand-005.html 2/2
+css/css-align/self-alignment/place-self-shorthand-006.html 195/195

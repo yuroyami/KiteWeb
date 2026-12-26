@@ -2,6 +2,7 @@ package io.github.yuroyami.kiteweb.layout
 
 import io.github.yuroyami.kiteweb.css.ComputedStyle
 import io.github.yuroyami.kiteweb.css.CssValue
+import io.github.yuroyami.kiteweb.css.P
 import io.github.yuroyami.kiteweb.dom.KiteElement
 import io.github.yuroyami.kiteweb.dom.KiteNode
 
@@ -100,3 +101,12 @@ internal class Control(val type: String, /** The width in letters, or 0. */ val 
 
 /** Counts the layouts of a page. */
 internal class Clock { var now = 0 }
+
+/** The sides where the content starts, which nobody can scroll past. A flex box can turn its axes around. */
+internal fun LayoutBox.startSides(): List<Int> {
+    val d = direction
+    if (style.inner != Inner.FLEX || kind == BoxKind.TEXT) return listOf(d.inlineStart, d.blockStart)
+    val main = css.word(P.FLEX_DIRECTION); val turned = main.endsWith("reverse"); val crossTurned = css.word(P.FLEX_WRAP) == "wrap-reverse"
+    val isRow = main.startsWith("row")
+    return listOf(if (if (isRow) turned else crossTurned) d.inlineEnd else d.inlineStart, if (if (isRow) crossTurned else turned) d.blockEnd else d.blockStart)
+}

@@ -17,6 +17,7 @@ internal class Flex(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
     private val crossStart = if (isRow) (if (isCrossReversed) d.blockEnd else d.blockStart) else if (isCrossReversed) d.inlineEnd else d.inlineStart
     private val crossEnd = (crossStart + 2) % 4
 
+    override val padsAround get() = true
     private var childBlock = INDEFINITE
     /** The space inside of the box on each axis, where it is known. */
     private var mainSpace = INDEFINITE
@@ -48,6 +49,7 @@ internal class Flex(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
         var main = 0; var cross = 0
         var isFrozen = false; var violation = 0
         var result: Result? = null
+        var spot: Spot? = null
         var mainPlace = 0; var crossPlace = 0
         var autoMain = 0
         /** The width divided by the height, turned to main divided by cross, or 0. */
@@ -131,7 +133,7 @@ internal class Flex(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
         return if (own.word == "normal") Alignment("stretch", own.isSafe) else own
     }
 
-    private class Line(val items: List<Item>) { var cross = 0; var place = 0; var ascent = 0; var descent = 0; var endAscent = 0; var endDescent = 0 }
+    private class Line(val items: List<Item>) { var cross = 0; var place = 0; /** The longest way from the start and from the end of the line to a baseline. */ var fromStart = 0; var fromEnd = 0; /** The rest behind the baselines. */ var restStart = 0; var restEnd = 0 }
 
     private fun items(): List<LayoutBox> = box.children.filter { !it.style.isOutOfFlow }.let { l -> if (l.any { it.style.order != 0 } && !isOld) l.sortedBy { it.style.order } else if (isOld && l.any { it.css.number(P.WEBKIT_BOX_ORDINAL_GROUP, 1.0) != 1.0 }) l.sortedBy { it.css.number(P.WEBKIT_BOX_ORDINAL_GROUP, 1.0) } else l }
 
@@ -176,16 +178,17 @@ internal class Flex(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
             i.cross = i.result!!.fragment.let { if (isRow) d.block(it.width, it.height) else d.inline(it.width, it.height) }
         }
         for (l in lines) {
-            var up = -MAX_UNITS; var down = 0; var plain = 0
-            var endUp = -MAX_UNITS; var endDown = 0
+            var plain = 0
+            var a = 0; var b = 0; var c = 0; var g = 0
             for (i in l.items) {
-                if (i.align.word == "baseline" && !i.hasAutoCross && isRow) {
-                    val a = ascent(i, i.align.isLast); val t = i.cross + i.marginCross
-                    if (i.align.isLast) { endUp = maxOf(endUp, a); endDown = maxOf(endDown, t - a) } else { up = maxOf(up, a); down = maxOf(down, t - a) }
+                if (i.align.word == "baseline" && !i.hasAutoCross) {
+                    val at = spot(i.result!!.fragment, i.margins, isRow, i.align.isLast).also { i.spot = it }
+                    val rest = i.cross + i.marginCross - at.at
+                    if (at.side == crossStart) { a = maxOf(a, at.at); b = maxOf(b, rest) } else { c = maxOf(c, at.at); g = maxOf(g, rest) }
                 } else plain = maxOf(plain, i.cross + i.marginCross)
             }
-            l.ascent = up; l.endAscent = endUp; l.endDescent = endDown
-            l.cross = maxOf(plain, if (up == -MAX_UNITS) 0 else up + down, if (endUp == -MAX_UNITS) 0 else endUp + endDown)
+            l.fromStart = a; l.fromEnd = c; l.restStart = b; l.restEnd = g
+            l.cross = maxOf(plain, a + b, c + g)
         }
         if (!wraps && crossSpace != INDEFINITE && lines.isNotEmpty()) lines[0].cross = crossSpace
         else if (!wraps && isRow && lines.isNotEmpty()) lines[0].cross = (e.clampBlock(box, s, bp, lines[0].cross + bp.block, lines[0].cross + bp.block) - bp.block).atLeastZero()
@@ -322,14 +325,6 @@ internal class Flex(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
         for (l in lines) { l.place = y; y += l.cross + gap + between }
     }
 
-    /** From the margin edge of an item down to its baseline. */
-    private fun ascent(i: Item, last: Boolean = false): Int {
-        val f = i.result!!.fragment
-        val across = i.st.direction.isAcross(d)
-        val b = if (across || i.st.containsLayout) INDEFINITE else if (last) f.lastBaseline else f.firstBaseline
-        val start = marginOf(i, d.blockStart)
-        return start + if (b == INDEFINITE) d.block(f.width, f.height) else b
-    }
     private fun placeCross(l: Line, i: Item) {
         val ms = marginOf(i, crossStart); val me = marginOf(i, crossEnd)
         val free = l.cross - i.cross - i.marginCross
@@ -343,7 +338,9 @@ internal class Flex(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
             at += when (word) {
                 "center" -> if (free < 0 && i.align.isSafe) 0 else free / 2
                 "flex-end" -> if (free < 0 && i.align.isSafe) 0 else free
-                "baseline" -> if (!isRow) (if (i.align.isLast) free else 0) else if (i.align.isLast) (if (isCrossReversed) 0 else free - (l.endDescent - (i.cross + i.marginCross - ascent(i, true)))) else if (isCrossReversed) free - (l.ascent - ascent(i)) else l.ascent - ascent(i)
+                "baseline" -> i.spot!!.let { val rest = i.cross + i.marginCross - it.at
+                    // With `wrap-reverse` the group stands at the other side of the line.
+                    if (it.side == crossStart) (if (isCrossReversed) free - (l.restStart - rest) else l.fromStart - it.at) else if (isCrossReversed) l.restEnd - rest else free - (l.fromEnd - it.at) }
                 else -> 0
             }
         }
@@ -374,7 +371,14 @@ internal class Flex(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
     private fun static(c: LayoutBox, main: Int, cross: Int) {
         val j = if (isOld) "flex-start" else justifyWord(st.justifyContent)
         val mainEdge = when (j) { "center", "space-around", "space-evenly" -> Seeker.Edge.CENTER; "flex-end" -> Seeker.Edge.END; else -> Seeker.Edge.START }
-        val a = alignment(st, c.style).word
+        val how = alignment(st, c.style)
+        // Without other items there is no common baseline, and each stands at the side where its own line starts or ends.
+        var a = if (how.word == "baseline") (if (how.isLast) "end" else "start") else how.word
+        if (a == "self-start" || a == "self-end") {
+            val o = c.style.direction; val along = crossStart == LEFT || crossStart == RIGHT
+            val own = if (along == o.isVertical) o.blockStart else o.inlineStart
+            a = if ((own == crossStart) == (a == "self-start")) "flex-start" else "flex-end"
+        }
         val crossEdge = when (a) { "center" -> Seeker.Edge.CENTER; "flex-end" -> Seeker.Edge.END; "end", "self-end" -> if (isCrossReversed) Seeker.Edge.START else Seeker.Edge.END; "start", "self-start" -> if (isCrossReversed) Seeker.Edge.END else Seeker.Edge.START; else -> Seeker.Edge.START }
         fun flip(e: Seeker.Edge, turned: Boolean) = if (!turned || e == Seeker.Edge.CENTER) e else if (e == Seeker.Edge.START) Seeker.Edge.END else Seeker.Edge.START
         fun at(e: Seeker.Edge, size: Int) = when (e) { Seeker.Edge.START -> 0; Seeker.Edge.CENTER -> size / 2; Seeker.Edge.END -> size }

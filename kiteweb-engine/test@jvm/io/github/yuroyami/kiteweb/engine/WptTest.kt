@@ -41,8 +41,9 @@ class WptTest {
     }
 
     private fun run(path: String): Result {
-        val p = TestPage(options = PageOptions(scriptMemory = 256 shl 20, scriptTime = 20_000.0), find = ::find)
+        val p = TestPage(options = PageOptions(scriptMemory = 256 shl 20, scriptTime = 20_000.0, fonts = io.github.yuroyami.kiteweb.testkit.SystemFonts), find = ::find)
         try {
+            p.send(ToPage.Viewport(800f, 600f, 1f, 800f, 600f, "{}"))
             p.send(ToPage.Open(HOST + "/" + path, null, "", "", true, "{}"))
             p.settle(12_000.0) { p.messages.lastOrNull() is FromPage.Post }
             val m = p.messages.firstOrNull { it is FromPage.Post } as? FromPage.Post

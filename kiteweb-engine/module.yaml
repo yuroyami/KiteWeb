@@ -22,8 +22,13 @@ dependencies:
   - //kiteweb-base: exported
   - //kiteweb-dom: exported
   - //kiteweb-css: exported
+  - //kiteweb-layout: exported
   - //kiteweb-protocol: exported
   - //kiteweb-script
+  - $libs.imagekodec
+
+test-dependencies@jvm:
+  - //kiteweb-testkit
 
 settings:
   android:

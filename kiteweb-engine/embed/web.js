@@ -992,3 +992,201 @@ assign(out, {
     if (ok && name === 'unhandledrejection') { const [url, line] = place(reason); H.uncaught(describe(reason).replace('Uncaught ', 'Uncaught (in promise) '), url, line, isObject(reason) && typeof reason.stack === 'string' ? reason.stack : ''); }
   },
 });
+
+// ---- Sizes and views ----
+
+const rect = (x, y, w, h) => new DOMRectReadOnly(x, y, w, h);
+const rectFrom = C => ({ fromRect(o) { o = dictionary(o, `fromRect' on '${C.name}`); const n = v => v === undefined ? 0 : +v; return new C(n(o.x), n(o.y), n(o.width), n(o.height)); } });
+for (const C of [DOMRectReadOnly, DOMRect]) mix(C, rectFrom(C));
+
+const isElement = e => is(e, 'Element');
+class ResizeObserverSize { #a; #b; constructor(key, a, b) { if (key !== H) throw type('Illegal constructor'); this.#a = a; this.#b = b; } get inlineSize() { return this.#a; } get blockSize() { return this.#b; } }
+class ResizeObserverEntry {
+  #e; #r; #b; #c; #d;
+  constructor(key, e, s) {
+    if (key !== H) throw type('Illegal constructor');
+    const [w, h, bw, bh, left, top, vertical] = s, size = (a, b) => Object.freeze([vertical ? new ResizeObserverSize(H, b, a) : new ResizeObserverSize(H, a, b)]), dpr = G.devicePixelRatio;
+    this.#e = e; this.#r = rect(left, top, w, h); this.#b = size(bw, bh); this.#c = size(w, h); this.#d = size(Math.round(w * dpr), Math.round(h * dpr));
+  }
+  get target() { return this.#e; } get contentRect() { return this.#r; } get borderBoxSize() { return this.#b; } get contentBoxSize() { return this.#c; } get devicePixelContentBoxSize() { return this.#d; }
+}
+const sizeWatchers = new Set();
+let sizeQueue, sizeNotify;
+class ResizeObserver {
+  #f; #all = new Map(); #active = [];
+  constructor(f) { need(1, arguments, 'ResizeObserver'); if (typeof f !== 'function') throw type("Failed to construct 'ResizeObserver': parameter 1 is not of type 'Function'."); this.#f = f; }
+  observe(e, options) {
+    need(1, arguments, "observe' on 'ResizeObserver"); if (!isElement(e)) throw type("Failed to execute 'observe' on 'ResizeObserver': parameter 1 is not of type 'Element'.");
+    const box = str(dictionary(options, "observe' on 'ResizeObserver").box ?? 'content-box');
+    if (!['content-box', 'border-box', 'device-pixel-content-box'].includes(box)) throw type(`The provided value '${box}' is not a valid enum value of type ResizeObserverBoxOptions.`);
+    this.#all.delete(e); this.#all.set(e, { box, a: 0, b: 0 }); sizeWatchers.add(this); H.watch(0, true);
+  }
+  unobserve(e) { need(1, arguments, "unobserve' on 'ResizeObserver"); if (!isElement(e)) throw type("Failed to execute 'unobserve' on 'ResizeObserver': parameter 1 is not of type 'Element'."); this.#all.delete(e); this.#rest(); }
+  disconnect() { this.#all.clear(); this.#active = []; this.#rest(); }
+  #rest() { if (!this.#all.size) sizeWatchers.delete(this); if (!sizeWatchers.size) H.watch(0, false); }
+  static {
+    // Looks for new sizes deeper than `depth`. Gives the smallest depth found, and whether some were left out.
+    sizeQueue = (o, depth) => {
+      let least = Infinity, skipped = false; o.#active = [];
+      for (const [e, w] of o.#all) {
+        const s = H.sizes(e), v = s[6]; let a, b;
+        if (w.box === 'border-box') { a = s[2]; b = s[3]; } else { a = s[0]; b = s[1]; if (w.box[0] === 'd') { a = Math.round(a * G.devicePixelRatio); b = Math.round(b * G.devicePixelRatio); } }
+        if (v) [a, b] = [b, a];
+        if (a === w.a && b === w.b) continue;
+        const d = H.flatDepth(e);
+        if (d > depth) { least = Math.min(least, d); o.#active.push([e, w, s, a, b]); } else skipped = true;
+      }
+      return [least, skipped];
+    };
+    sizeNotify = o => {
+      if (!o.#active.length) return;
+      const list = o.#active.map(([e, w, s, a, b]) => { w.a = a; w.b = b; return new ResizeObserverEntry(H, e, s); }); o.#active = [];
+      try { o.#f.call(o, list, o); } catch (x) { report(x); }
+    };
+  }
+}
+for (const C of [ResizeObserverSize, ResizeObserverEntry, ResizeObserver]) expose(C);
+
+const viewWatchers = new Set();
+let lookAtViews;
+class IntersectionObserverEntry {
+  #v;
+  constructor(v) { const o = dictionary(v, 'IntersectionObserverEntry'); this.#v = o; }
+  get time() { return this.#v.time; } get rootBounds() { return this.#v.rootBounds; } get boundingClientRect() { return this.#v.boundingClientRect; } get intersectionRect() { return this.#v.intersectionRect; }
+  get isIntersecting() { return this.#v.isIntersecting; } get isVisible() { return false; } get intersectionRatio() { return this.#v.intersectionRatio; } get target() { return this.#v.target; }
+}
+const margins = (text, what) => {
+  const p = str(text).trim().split(/\s+/).filter(Boolean).map(t => { const m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(px|%)?$/i.exec(t); if (!m || !m[2] && +m[1] !== 0) throw err('SyntaxError', `Failed to construct 'IntersectionObserver': ${what} must be specified in pixels or percent.`); return `${+m[1]}${m[2]?.toLowerCase() ?? 'px'}`; });
+  if (p.length > 4) throw err('SyntaxError', `Failed to construct 'IntersectionObserver': Extra text found at the end of ${what}.`);
+  const [a = '0px', b = a, c = a, d = b] = p; return `${a} ${b} ${c} ${d}`;
+};
+class IntersectionObserver {
+  #f; #root = null; #margin; #scroll; #at; #delay; #all = new Map(); #records = []; #due = 0;
+  constructor(f, options) {
+    need(1, arguments, 'IntersectionObserver'); if (typeof f !== 'function') throw type("Failed to construct 'IntersectionObserver': parameter 1 is not of type 'Function'.");
+    const o = dictionary(options, 'IntersectionObserver'); this.#f = f;
+    if (o.root != null) { if (!isElement(o.root) && !is(o.root, 'Document')) throw type("Failed to construct 'IntersectionObserver': member root is not of type 'Element'."); this.#root = o.root; }
+    this.#margin = margins(o.rootMargin ?? '0px', 'rootMargin'); this.#scroll = margins(o.scrollMargin ?? '0px', 'scrollMargin');
+    const t = o.threshold === undefined ? [0] : isObject(o.threshold) ? [...o.threshold].map(Number) : [+o.threshold];
+    if (t.some(x => !Number.isFinite(x))) throw type("Failed to construct 'IntersectionObserver': The provided double value is non-finite.");
+    if (t.some(x => x < 0 || x > 1)) throw new RangeError("Failed to construct 'IntersectionObserver': Threshold values must be numbers between 0 and 1");
+    this.#at = Object.freeze((t.length ? t : [0]).sort((a, b) => a - b)); this.#delay = Math.max(0, o.delay | 0);
+  }
+  get root() { return this.#root; } get rootMargin() { return this.#margin; } get scrollMargin() { return this.#scroll; } get thresholds() { return this.#at; } get delay() { return this.#delay; } get trackVisibility() { return false; }
+  observe(e) { need(1, arguments, "observe' on 'IntersectionObserver"); if (!isElement(e)) throw type("Failed to execute 'observe' on 'IntersectionObserver': parameter 1 is not of type 'Element'."); if (this.#all.has(e)) return; this.#all.set(e, { i: -1, seen: false }); viewWatchers.add(this); H.watch(1, true); }
+  unobserve(e) { need(1, arguments, "unobserve' on 'IntersectionObserver"); if (!isElement(e)) throw type("Failed to execute 'unobserve' on 'IntersectionObserver': parameter 1 is not of type 'Element'."); this.#all.delete(e); this.#rest(); }
+  disconnect() { this.#all.clear(); this.#rest(); }
+  takeRecords() { const r = this.#records; this.#records = []; return r; }
+  #rest() { if (!this.#all.size) viewWatchers.delete(this); if (!viewWatchers.size) H.watch(1, false); }
+  static {
+    lookAtViews = (o, time) => {
+      for (const [e, w] of o.#all) {
+        const [box, bounds, seen, isIn] = H.view(e, o.#root, o.#margin) ?? [null, null, null, false];
+        const b = box ?? [0, 0, 0, 0], s = seen ?? [0, 0, 0, 0], area = b[2] * b[3], ratio = area ? Math.min(1, s[2] * s[3] / area) : isIn ? 1 : 0;
+        let i = isIn ? o.#at.findIndex(t => t > ratio) : 0; if (i < 0) i = o.#at.length;
+        if (i === w.i && isIn === w.seen) continue;
+        w.i = i; w.seen = isIn;
+        const v = { time, rootBounds: bounds && rect(...bounds), boundingClientRect: rect(...b), intersectionRect: rect(...s), isIntersecting: isIn && ratio >= o.#at[0], intersectionRatio: ratio, target: e };
+        if (!o.#records.length) setTimeout(() => { const list = o.takeRecords(); if (list.length) try { o.#f.call(o, list, o); } catch (x) { report(x); } });
+        o.#records.push(new IntersectionObserverEntry(v));
+      }
+    };
+  }
+}
+expose(IntersectionObserverEntry); expose(IntersectionObserver);
+
+// ---- Fonts ----
+
+const fontObjects = new Map();
+let fontObject, fontNumber, fontDone;
+const fontNames = { style: 'font-style', weight: 'font-weight', stretch: 'font-stretch', width: 'font-stretch', unicodeRange: 'unicode-range', featureSettings: 'font-feature-settings', variationSettings: 'font-variation-settings', display: 'font-display', ascentOverride: 'ascent-override', descentOverride: 'descent-override', lineGapOverride: 'line-gap-override', sizeAdjust: 'size-adjust' };
+const fontDefaults = { style: 'normal', weight: 'normal', stretch: 'normal', width: 'normal', unicodeRange: 'U+0-10FFFF', featureSettings: 'normal', variationSettings: 'normal', display: 'auto', ascentOverride: 'normal', descentOverride: 'normal', lineGapOverride: 'normal', sizeAdjust: '100%' };
+const fontValue = (name, v) => { const r = H.cssFont(name, str(v)); if (r == null) throw err('SyntaxError', `Failed to set the '${name}' property on 'FontFace': The value provided ('${v}') could not be parsed.`); return r; };
+class FontFace {
+  #n = 0; #state = 'unloaded'; #promise; #ok; #no; #early;
+  constructor(family, source, d) {
+    if (family === H) { this.#n = source; this.#state = H.fontState(source)[0]; }
+    else {
+      need(2, arguments, 'FontFace'); const list = [];
+      const o = dictionary(d, 'FontFace');
+      const buffer = source instanceof ArrayBuffer || ArrayBuffer.isView(source);
+      let bad = null;
+      try {
+        list.push('font-family', str(family));
+        if (!buffer) list.push('src', fontValue('src', source));
+        for (const k in fontNames) if (o[k] !== undefined) list.push(fontNames[k], fontValue(fontNames[k], o[k]));
+      } catch (e) { if (!(e instanceof DOMException)) throw e; bad = e; }
+      this.#n = H.fontMake(list.join('\0'), buffer ? (ArrayBuffer.isView(source) ? new Uint8Array(source.buffer, source.byteOffset, source.byteLength).slice() : new Uint8Array(source).slice()) : null);
+      fontObjects.set(this.#n, this);
+      if (bad) { this.#state = 'error'; this.#early = bad; } else if (buffer) this.#start();
+    }
+  }
+  #start() { if (this.#state !== 'unloaded') return; this.#state = 'loading'; H.fontLoad(this.#n); }
+  static {
+    fontNumber = f => f.#n;
+    fontObject = n => { let f = fontObjects.get(n); if (!f) { f = new FontFace(H, n); fontObjects.set(n, f); } return f; };
+    fontDone = (n, state) => { const f = fontObjects.get(n); if (!f) return; f.#state = state; if (f.#promise) f.#settle(); };
+    for (const k in fontNames) defineProperty(FontFace.prototype, k, { configurable: true, enumerable: true, get() { return H.fontRead(this.#n, fontNames[k]) ?? fontDefaults[k]; }, set(v) { H.fontWrite(this.#n, fontNames[k], fontValue(fontNames[k], v)); } });
+  }
+  #settle() { if (this.#state === 'loaded') this.#ok(this); else if (this.#state === 'error') this.#no(this.#early ?? err(H.fontState(this.#n)[1] ?? 'NetworkError', 'A network error occurred.')); }
+  get family() { return H.fontRead(this.#n, 'font-family') ?? ''; } set family(v) { H.fontWrite(this.#n, 'font-family', str(v)); }
+  get status() { return this.#state; }
+  get loaded() { if (!this.#promise) { this.#promise = new Promise((a, b) => { this.#ok = a; this.#no = b; }); this.#promise.catch(() => {}); this.#settle(); } return this.#promise; }
+  load() { const p = this.loaded; this.#start(); return p; }
+}
+expose(FontFace);
+class FontFaceSetLoadEvent extends Event { #f; constructor(name, o) { super(name, o); this.#f = Object.freeze([...dictionary(o, 'FontFaceSetLoadEvent').fontfaces ?? []]); } get fontfaces() { return this.#f; } }
+expose(FontFaceSetLoadEvent);
+let fontSet, tellFonts, startFonts;
+class FontFaceSet extends G.EventTarget {
+  #ready; #ok; #status = 'loaded'; #done = []; #failed = [];
+  constructor(key) { if (key !== H) throw type('Illegal constructor'); super(); this.#ready = new Promise(r => this.#ok = r); }
+  static {
+    startFonts = s => { if (s.#status === 'loading') return; s.#status = 'loading'; if (!s.#ok) s.#ready = new Promise(r => s.#ok = r); fireAt(s, new FontFaceSetLoadEvent('loading')); };
+    tellFonts = (s, n, state, left) => {
+      if (n) { fontDone(n, state); if (H.fonts().includes(n)) (state === 'loaded' ? s.#done : s.#failed).push(fontObject(n)); }
+      if (left || s.#status === 'loaded' && !s.#ok) return;
+      const was = s.#status === 'loading'; s.#status = 'loaded';
+      const done = s.#done, bad = s.#failed; s.#done = []; s.#failed = [];
+      if (was) { fireAt(s, new FontFaceSetLoadEvent('loadingdone', { fontfaces: done })); if (bad.length) fireAt(s, new FontFaceSetLoadEvent('loadingerror', { fontfaces: bad })); }
+      s.#ok?.(s); s.#ok = null;
+    };
+  }
+  get ready() { return this.#ready; } get status() { return this.#status; }
+  get size() { return H.fonts().length; }
+  #check(f) { if (!(f instanceof FontFace)) throw type("parameter 1 is not of type 'FontFace'."); return fontNumber(f); }
+  add(f) { const n = this.#check(f), s = H.fontState(n); if (s[2]) throw err('InvalidModificationError', "Failed to execute 'add' on 'FontFaceSet': Cannot add a CSS-connected FontFace."); H.fontPut(n, true); if (f.status === 'loading') startFonts(this); return this; }
+  delete(f) { const n = this.#check(f); if (H.fontState(n)[2] || !H.fonts().includes(n)) return false; H.fontPut(n, false); return true; }
+  clear() { for (const n of H.fonts()) if (!H.fontState(n)[2]) H.fontPut(n, false); }
+  has(f) { return H.fonts().includes(this.#check(f)); }
+  load(font, text = ' ') { return new Promise((a, b) => { const l = H.fontMatch(str(font), str(text)); if (l === null) throw err('SyntaxError', `Could not resolve '${font}' as a font.`); Promise.all(l.map(n => fontObject(n).load())).then(a, b); }); }
+  check(font, text = ' ') { const l = H.fontMatch(str(font), str(text)); if (l === null) throw err('SyntaxError', `Failed to execute 'check' on 'FontFaceSet': Could not resolve '${font}' as a font.`); return l.every(n => fontObject(n).status === 'loaded'); }
+  forEach(f, self) { for (const x of [...this]) f.call(self, x, x, this); }
+  *values() { for (const n of H.fonts()) yield fontObject(n); }
+  *entries() { for (const n of H.fonts()) yield [fontObject(n), fontObject(n)]; }
+  keys() { return this.values(); }
+  [iterator]() { return this.values(); }
+}
+onProperties(FontFaceSet, ['loading', 'loadingdone', 'loadingerror']);
+expose(FontFaceSet);
+fontSet = new FontFaceSet(H);
+mix(proto('Document'), { get fonts() { return fontSet; } });
+mix(proto('HTMLImageElement'), { decode() { return new Promise((ok, no) => { const look = () => { const s = H.imageState(this); if (s === 0) setTimeout(look, 10); else if (s === 1) ok(); else no(err('EncodingError', 'The source image cannot be decoded.')); }; look(); }); } });
+
+assign(out, {
+  tellSizes() {
+    let depth = 0, left = false;
+    for (;;) {
+      let least = Infinity; left = false;
+      const all = [...sizeWatchers];
+      for (const o of all) { const [d, s] = sizeQueue(o, depth); if (d < least) least = d; if (s) left = true; }
+      if (least === Infinity) break;
+      depth = least; for (const o of all) sizeNotify(o);
+    }
+    if (left) { fireAt(G, new ErrorEvent('error', { message: 'ResizeObserver loop completed with undelivered notifications.', cancelable: true })); H.wantFrame(); }
+  },
+  tellViews(time) { for (const o of [...viewWatchers]) lookAtViews(o, time); },
+  fontsLoading() { startFonts(fontSet); },
+  fontSettled(n, state, left) { tellFonts(fontSet, n, state, left); },
+  fontsReady() { tellFonts(fontSet, 0, '', 0); },
+});

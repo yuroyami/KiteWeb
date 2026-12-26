@@ -1,0 +1,218 @@
+# css/css-multicol of the Web Platform Tests: 557 of 1621 tests in 98 files pass. 47 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+css/css-multicol/abspos-in-inline-containing-block-after-spanner.html 0/2
+  - Absolutely positioned image without insets in an inline box containing block after a column spanner: not a function
+  - Absolutely positioned image with insets in an inline box containing block after a column spanner: not a function
+css/css-multicol/abspos-in-inline-containing-block-fragmentation.html 0/2
+  - Lines of an absolutely positioned box with insets in an inline box containing block break at the column boundary: assert_object_equals: property "top" expected 65 got 63
+  - Lines of an absolutely positioned box with auto insets in an inline box containing block break at the column boundary: assert_object_equals: property "column" expected 2 got 1
+css/css-multicol/abspos-in-multicol-with-spanner-crash.html 1/1
+css/css-multicol/abspos-size-contained-in-inline-containing-block-balanced.html 2/2
+css/css-multicol/animation/column-count-interpolation.html 76/198
+  - CSS Transitions: property <column-count> from neutral to [20] at (-0.5) should be [5]: assert_equals: expected "5 " but got "20 "
+  - CSS Transitions: property <column-count> from neutral to [20] at (0) should be [10]: assert_equals: expected "10 " but got "20 "
+  - CSS Transitions: property <column-count> from neutral to [20] at (0.3) should be [13]: assert_equals: expected "13 " but got "20 "
+  - and 119 more
+css/css-multicol/animation/column-rule-color-interpolation.html 18/152
+  - CSS Transitions: property <column-rule-color> from neutral to [rgb(70, 170, 70)] at (-0.5) should be [rgb(220, 20, 70)]: assert_equals: expected "rgb ( 220 , 20 , 70 ) " but got "rgb ( 70 , 170 , 70 ) "
+  - CSS Transitions: property <column-rule-color> from neutral to [rgb(70, 170, 70)] at (0) should be [rgb(170, 70, 70)]: assert_equals: expected "rgb ( 170 , 70 , 70 ) " but got "rgb ( 70 , 170 , 70 ) "
+  - CSS Transitions: property <column-rule-color> from neutral to [rgb(70, 170, 70)] at (0.3) should be [rgb(140, 100, 70)]: assert_equals: expected "rgb ( 140 , 100 , 70 ) " but got "rgb ( 70 , 170 , 70 ) "
+  - and 131 more
+css/css-multicol/animation/column-rule-width-interpolation.html 14/148
+  - CSS Transitions: property <column-rule-width> from neutral to [20px] at (-0.3) should be [7px]: assert_equals: expected "7px " but got "20px "
+  - CSS Transitions: property <column-rule-width> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
+  - CSS Transitions: property <column-rule-width> from neutral to [20px] at (0.3) should be [13px]: assert_equals: expected "13px " but got "20px "
+  - and 131 more
+css/css-multicol/animation/column-width-interpolation.html 73/222
+  - CSS Transitions: property <column-width> from neutral to [20px] at (-20) should be [1em]: assert_equals: expected "0px " but got "20px "
+  - CSS Transitions: property <column-width> from neutral to [20px] at (-1) should be [1em]: assert_equals: expected "0px " but got "20px "
+  - CSS Transitions: property <column-width> from neutral to [20px] at (-0.3) should be [7px]: assert_equals: expected "7px " but got "20px "
+  - and 146 more
+css/css-multicol/animation/column-wrap-reset-interpolation.html 0/1
+  - Animate and reset column-wrap: assert_equals: expected (string) "nowrap" but got (undefined) undefined
+css/css-multicol/animation/columns-interpolation.html 89/384
+  - CSS Transitions: property <columns> from [200px 10] to [100px 20] at (-1) should be [300px 1]: assert_equals: expected "300px 1 " but got "100px 20 "
+  - CSS Transitions: property <columns> from [200px 10] to [100px 20] at (-0.5) should be [250px 5]: assert_equals: expected "250px 5 " but got "100px 20 "
+  - CSS Transitions: property <columns> from [200px 10] to [100px 20] at (0) should be [200px 10]: assert_equals: expected "200px 10 " but got "100px 20 "
+  - and 292 more
+css/css-multicol/animation/discrete-no-interpolation.html 75/168
+  - CSS Transitions with transition-behavior:allow-discrete: property <column-fill> from [initial] to [auto] at (-0.3) should be [initial]: assert_equals: expected "balance " but got "auto "
+  - CSS Transitions with transition-behavior:allow-discrete: property <column-fill> from [initial] to [auto] at (0) should be [initial]: assert_equals: expected "balance " but got "auto "
+  - CSS Transitions with transition-behavior:allow-discrete: property <column-fill> from [initial] to [auto] at (0.3) should be [initial]: assert_equals: expected "balance " but got "auto "
+  - and 90 more
+css/css-multicol/balance-grid-001.html 1/1
+css/css-multicol/block-in-inline-after-column-break-001.html 1/1
+css/css-multicol/columns-shorthand-reset-wrap.html 0/3
+  - multicol1: assert_equals: expected (string) "auto" but got (undefined) undefined
+  - multicol2: assert_equals: expected (string) "auto" but got (undefined) undefined
+  - multicol3: assert_equals: expected (string) "nowrap" but got (undefined) undefined
+css/css-multicol/extremely-tall-multicol-with-extremely-tall-child-crash.html 1/1
+css/css-multicol/filter-with-abspos.html 0/1
+  - Making a container filtered, and then removing an abspos child: assert_equals: expected 50 but got 100
+css/css-multicol/getclientrects-000.html 6/6
+css/css-multicol/getclientrects-001.html 10/10
+css/css-multicol/getclientrects-002.html 3/9
+  - Rectangle count: assert_equals: expected 2 but got 1
+  - #0 height: assert_equals: expected 90 but got 120
+  - #1 left: cannot read property 'left' of undefined
+  - and 3 more
+css/css-multicol/getclientrects-003.html 1/13
+  - Rectangle count: assert_equals: expected 3 but got 1
+  - #0 left: assert_equals: expected 150 but got 0
+  - #0 top: assert_equals: expected 60 but got 210
+  - and 9 more
+css/css-multicol/getclientrects-004.html 1/13
+  - Rectangle count: assert_equals: expected 3 but got 1
+  - #0 left: assert_equals: expected 0 but got -280
+  - #0 top: assert_equals: expected 150 but got 0
+  - and 9 more
+css/css-multicol/getclientrects-005.html 0/5
+  - #col1: assert_equals: expected 3 but got 1
+  - #col2: assert_equals: expected 3 but got 1
+  - #col3: assert_equals: expected 3 but got 1
+  - and 2 more
+css/css-multicol/getclientrects-006.html 0/5
+  - #col1: assert_equals: expected 3 but got 1
+  - #col2: assert_equals: expected 3 but got 1
+  - #col3: assert_equals: expected 3 but got 1
+  - and 2 more
+css/css-multicol/getclientrects-007.html 0/5
+  - #col1: assert_equals: expected 3 but got 1
+  - #col2: assert_equals: expected 3 but got 1
+  - #col3: assert_equals: expected 3 but got 1
+  - and 2 more
+css/css-multicol/getclientrects-008.html 0/4
+  - #monolith1: assert_equals: expected 1 but got 3
+  - #monolith2: assert_equals: expected 118 but got 228
+  - #monolith3: assert_equals: expected 1 but got 3
+  - and 1 more
+css/css-multicol/going-out-of-flow-after-spanner.html 0/1
+  - Going out of flow and still fragmented: assert_equals: expected 100 but got 0
+css/css-multicol/hit-test-child-under-perspective.html 0/1
+  - test: not a function
+css/css-multicol/hit-test-fragmented-overflow.html 0/4
+  - Hit-testing block-end overflow in second fragment in vertical-rl: not a function
+  - Hit-testing block-end overflow in second fragment in sideways-rl: not a function
+  - Hit-testing block-start overflow in second fragment in vertical-lr: not a function
+  - and 1 more
+css/css-multicol/hit-test-in-vertical-rl.html 0/1
+  - Hit-testing in vertical-rl writing-mode: not a function
+css/css-multicol/hit-test-transformed-child.html 0/2
+  - inside: not a function
+  - outside: not a function
+css/css-multicol/inheritance.html 14/14
+css/css-multicol/multicol-fill-balance-007.html 1/1
+css/css-multicol/multicol-fill-balance-008.html 0/1
+  - #container 1: assert_equals:  <div id="container" data-expected-height="100">   <div style="padding:25px 0;">     <div style="contain:size; height:50px;"></div>   </div> </div> height expected 100 but got 50
+css/css-multicol/multicol-fill-balance-009.html 0/1
+  - #container 1: assert_equals:  <div id="container" data-expected-height="100">   <div style="margin-top:50px;">     <div style="contain:size; height:50px;"></div>     <div style="contain:size; height:25px;"></div>  
+css/css-multicol/multicol-fill-balance-010.html 0/1
+  - #container 1: assert_equals:  <div id="container" data-expected-height="100">   <div style="padding-top:50px; border-top:50px solid green;"></div> </div> height expected 100 but got 50
+css/css-multicol/multicol-fill-balance-011.html 1/1
+css/css-multicol/multicol-fill-balance-012.html 1/1
+css/css-multicol/multicol-fill-balance-013.html 1/1
+css/css-multicol/multicol-fill-balance-014.html 0/1
+  - multicol-fill-balance-014: assert_equals: expected 100 but got 70
+css/css-multicol/multicol-fill-balance-015.html 1/1
+css/css-multicol/multicol-fill-balance-016.html 1/1
+css/css-multicol/multicol-fill-balance-019.html 1/1
+css/css-multicol/multicol-fill-balance-020.html 0/1
+  - Nested balanced multicol with very tall content: assert_equals: expected 100 but got 158
+css/css-multicol/multicol-fill-balance-021.html 0/1
+  - Ruby text should affect column height: assert_equals: expected 100 but got 52
+css/css-multicol/multicol-fill-balance-022.html 1/2
+  - Nested balancing outer height: assert_equals: expected 100 but got 50
+css/css-multicol/multicol-fill-balance-023.html 1/1
+css/css-multicol/multicol-fill-balance-025.html 0/1
+  - Clearance after float with forced break inside: assert_equals: expected 100 but got 73
+css/css-multicol/multicol-fill-balance-027.html 1/1
+css/css-multicol/multicol-fill-balance-028.html 0/1
+  - Make room for the float in the first column: assert_equals: expected 100 but got 95
+css/css-multicol/multicol-gap-animation-001.html 0/1
+  - column-gap property is animatable: not a function
+css/css-multicol/multicol-gap-animation-002.html 0/1
+  - column-gap: normal is not interpolable: assert_equals: expected "100px" but got "normal"
+css/css-multicol/multicol-gap-animation-003.html 0/1
+  - Default column-gap is not interpolable: assert_equals: expected "100px" but got "normal"
+css/css-multicol/multicol-gap-percentage-001.html 7/12
+  - .multicol 2: assert_equals:  <div class="multicol fixed200" data-expected-width="200" data-expected-height="40">   <div data-offset-x="0" data-offset-y="0" data-expected-width="75" data-expected-height="40">XX X X
+  - .multicol 4: assert_equals:  <div class="multicol inlineBlock" data-expected-width="40" data-expected-height="20">   <div data-offset-x="0" data-offset-y="0" data-expected-width="15" data-expected-height="20">X</d
+  - .multicol 5: assert_equals:  <div class="multicol inlineBlock" data-expected-width="240" data-expected-height="40">   <div data-offset-x="0" data-offset-y="0" data-expected-width="90" data-expected-height="40">XX 
+  - and 2 more
+css/css-multicol/multicol-nested-006.html 1/1
+css/css-multicol/multicol-nested-012.html 0/1
+  - .outer 1: assert_equals:  <div class="mc outer">   <div data-offset-x="0" data-offset-y="0">W</div>   <div class="mc">     <div data-offset-x="32" data-offset-y="0">       <span data-offset-x="32" data-offset-y
+css/css-multicol/multicol-overflow-positioned-transform-001.html 0/3
+  - Check scrollWidth before and after transform chage: assert_equals: expected 250 but got 100
+  - Check scrollHeight before and after transform chage: assert_equals: expected 350 but got 100
+  - Check scrollWidth and scrollHeight before and after transform chage: assert_equals: expected 250 but got 100
+css/css-multicol/multicol-overflow-transform-001.html 0/3
+  - Check scrollWidth before and after transform chage: assert_equals: expected 250 but got 100
+  - Check scrollHeight before and after transform chage: assert_equals: expected 350 but got 100
+  - Check scrollWidth and scrollHeight before and after transform chage: assert_equals: expected 100 but got 0
+css/css-multicol/multicol-percent-height-in-flex-item-001.html 1/1
+css/css-multicol/multicol-span-all-016.html 0/1
+  - #container 1: assert_equals:  <div id="container" style="height:100px; width:0px;" data-expected-bounding-client-rect-height="50">     <div style="column-span:all;"></div>   </div> getBoundingClientRect().height ex
+css/css-multicol/nested-non-auto-inline-size-offset-top.html 0/1
+  - offsetTop on element in second outer column: assert_equals: expected 0 but got 90
+css/css-multicol/offsetProps-001.html 4/4
+css/css-multicol/offsetProps-002.html 1/1
+css/css-multicol/parsing/column-count-computed.html 4/4
+css/css-multicol/parsing/column-count-invalid.html 6/6
+css/css-multicol/parsing/column-count-valid.html 3/3
+css/css-multicol/parsing/column-fill-computed.html 2/3
+  - Property column-fill value 'balance-all': assert_true: 'balance-all' is a supported value for column-fill. expected true got false
+css/css-multicol/parsing/column-fill-invalid.html 2/2
+css/css-multicol/parsing/column-fill-valid.html 2/3
+  - e.style['column-fill'] = "balance-all" should set the property value: assert_not_equals: property should be set got disallowed value ""
+css/css-multicol/parsing/column-pseudo-computed.html 0/4
+  - ::column font-size applied: assert_equals: expected "40px" but got ""
+  - ::column scroll-snap-align: assert_equals: expected "start" but got ""
+  - ::column scroll-snap-stop: assert_equals: expected "always" but got ""
+  - and 1 more
+css/css-multicol/parsing/column-pseudo-invalid.html 6/6
+css/css-multicol/parsing/column-pseudo-valid.html 0/4
+  - "::column" should be a valid selector: '::column' is not a valid selector.
+  - "::column::scroll-marker" should be a valid selector: '::column::scroll-marker' is not a valid selector.
+  - "::before::column" should be a valid selector: '::before::column' is not a valid selector.
+  - and 1 more
+css/css-multicol/parsing/column-rule-color-computed.html 2/2
+css/css-multicol/parsing/column-rule-color-invalid.html 2/2
+css/css-multicol/parsing/column-rule-color-valid.html 2/2
+css/css-multicol/parsing/column-rule-computed.html 6/6
+css/css-multicol/parsing/column-rule-invalid.html 3/3
+css/css-multicol/parsing/column-rule-shorthand.html 12/12
+css/css-multicol/parsing/column-rule-style-computed.html 9/9
+css/css-multicol/parsing/column-rule-style-invalid.html 1/1
+css/css-multicol/parsing/column-rule-style-valid.html 9/9
+css/css-multicol/parsing/column-rule-valid.html 5/5
+css/css-multicol/parsing/column-rule-width-computed.html 3/3
+css/css-multicol/parsing/column-rule-width-invalid.html 4/4
+css/css-multicol/parsing/column-rule-width-valid.html 5/5
+css/css-multicol/parsing/column-span-computed.html 2/2
+css/css-multicol/parsing/column-span-invalid.html 1/1
+css/css-multicol/parsing/column-span-valid.html 2/3
+  - e.style['column-span'] = "auto" should set the property value: assert_not_equals: property should be set got disallowed value ""
+css/css-multicol/parsing/column-width-computed.html 3/3
+css/css-multicol/parsing/column-width-invalid.html 5/5
+css/css-multicol/parsing/column-width-valid.html 3/3
+css/css-multicol/parsing/columns-computed.html 8/27
+  - Property columns value 'auto 0.25em': assert_true: 'auto 0.25em' is a supported value for columns. expected true got false
+  - Property columns value 'auto / 2.5em': assert_true: 'auto / 2.5em' is a supported value for columns. expected true got false
+  - Property columns value '0.25em / 2.5em': assert_true: '0.25em / 2.5em' is a supported value for columns. expected true got false
+  - and 16 more
+css/css-multicol/parsing/columns-invalid.html 17/17
+css/css-multicol/parsing/columns-valid.html 14/24
+  - e.style['columns'] = "auto 10em" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['columns'] = "10px 2 / 100px" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['columns'] = "2 10px / 100px" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 7 more
+css/css-multicol/resize-multicol-with-fixed-size-children-003.html 1/1
+css/css-multicol/subpixel-column-progression.html 2/4
+  - Fractional column gaps and widths: assert_equals: expected 500 but got 499.984375
+  - No space for columns, only gaps: assert_equals: expected 101 but got 1
+css/css-multicol/table/balance-table-with-border-spacing.html 0/1
+  - Balanced multicol with table with border spacing: assert_equals: expected 61 but got 102
+css/css-multicol/table/balance-table-with-fractional-height-row.html 0/1
+  - If we have room for the line, we have room for all we need: assert_equals: expected 100 but got 104.984375
+css/css-multicol/zero-column-width-computed-style.html 1/1

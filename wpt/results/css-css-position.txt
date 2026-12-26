@@ -1,0 +1,236 @@
+# css/css-position of the Web Platform Tests: 733 of 1606 tests in 125 files pass. 81 files are clean, 3 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+css/css-position/animations/bottom-composition.html 0/50
+  - Compositing CSS Animations: property <bottom> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <bottom> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <bottom> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 47 more
+css/css-position/animations/bottom-interpolation.html 52/144
+  - CSS Transitions: property <bottom> from neutral to [20px] at (-0.3) should be [7px]: assert_equals: expected "7px " but got "20px "
+  - CSS Transitions: property <bottom> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
+  - CSS Transitions: property <bottom> from neutral to [20px] at (0.5) should be [15px]: assert_equals: expected "15px " but got "20px "
+  - and 89 more
+css/css-position/animations/left-composition.html 0/60
+  - Compositing CSS Animations: property <left> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <left> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <left> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 57 more
+css/css-position/animations/left-interpolation.html 52/144
+  - CSS Transitions: property <left> from neutral to [20px] at (-0.3) should be [7px]: assert_equals: expected "7px " but got "20px "
+  - CSS Transitions: property <left> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
+  - CSS Transitions: property <left> from neutral to [20px] at (0.5) should be [15px]: assert_equals: expected "15px " but got "20px "
+  - and 89 more
+css/css-position/animations/position-interpolation.html 44/97
+  - CSS Transitions with transition-behavior:allow-discrete: property <position> from [absolute] to [static] at (-0.3) should be [absolute]: assert_equals: expected "absolute " but got "static "
+  - CSS Transitions with transition-behavior:allow-discrete: property <position> from [absolute] to [static] at (0) should be [absolute]: assert_equals: expected "absolute " but got "static "
+  - CSS Transitions with transition-behavior:allow-discrete: property <position> from [absolute] to [static] at (0.3) should be [absolute]: assert_equals: expected "absolute " but got "static "
+  - and 50 more
+css/css-position/animations/right-composition.html 0/50
+  - Compositing CSS Animations: property <right> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <right> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <right> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 47 more
+css/css-position/animations/right-interpolation.html 52/144
+  - CSS Transitions: property <right> from neutral to [20px] at (-0.3) should be [7px]: assert_equals: expected "7px " but got "20px "
+  - CSS Transitions: property <right> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
+  - CSS Transitions: property <right> from neutral to [20px] at (0.5) should be [15px]: assert_equals: expected "15px " but got "20px "
+  - and 89 more
+css/css-position/animations/top-composition.html 0/50
+  - Compositing CSS Animations: property <top> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
+  - Compositing CSS Animations: property <top> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
+  - Compositing CSS Animations: property <top> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
+  - and 47 more
+css/css-position/animations/top-interpolation.html 52/144
+  - CSS Transitions: property <top> from neutral to [20px] at (-0.3) should be [7px]: assert_equals: expected "7px " but got "20px "
+  - CSS Transitions: property <top> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
+  - CSS Transitions: property <top> from neutral to [20px] at (0.5) should be [15px]: assert_equals: expected "15px " but got "20px "
+  - and 89 more
+css/css-position/backdrop-inherit-computed.html 0/0 [error: TypeError: not a function]
+css/css-position/backdrop-tree-abiding-slotted.html 0/0 [error: Uncaught TypeError: not a function]
+css/css-position/backdrop-ua-style.html 1/1
+css/css-position/box-insets-top-right-bottom-left.html 8/8
+css/css-position/inheritance.html 12/12
+css/css-position/out-of-flow-in-inline-content-intrinsic-size-001.html 17/17
+css/css-position/overlay/animation/overlay-interpolation.html 0/88
+  - CSS Transitions: property <overlay> from [auto] to [none] at (-1) should be [auto]: assert_true: 'from' value should be supported expected true got false
+  - CSS Transitions: property <overlay> from [auto] to [none] at (0) should be [auto]: assert_true: 'from' value should be supported expected true got false
+  - CSS Transitions: property <overlay> from [auto] to [none] at (0.1) should be [auto]: assert_true: 'from' value should be supported expected true got false
+  - and 85 more
+css/css-position/overlay/overlay-computed.html 0/6
+  - Property overlay value 'none': assert_true: overlay doesn't seem to be supported in the computed style expected true got false
+  - Property overlay value 'auto': assert_true: overlay doesn't seem to be supported in the computed style expected true got false
+  - Property overlay value 'inherit': assert_true: overlay doesn't seem to be supported in the computed style expected true got false
+  - and 3 more
+css/css-position/overlay/overlay-invalid.html 6/6
+css/css-position/overlay/overlay-transition-property.html 4/4
+css/css-position/overlay/overlay-transition.html 0/2
+  - Open the popover to be closed and verify computed overlay for both popovers: not a function
+  - Transition overlays: assert_true: expected true got false
+css/css-position/overlay/overlay-user-agent-rules.html 0/4
+  - HTML elements should have overlay:none !important from the user-agent.: assert_equals: expected (string) "none" but got (undefined) undefined
+  - SVG elements should have overlay:none !important from the user-agent.: assert_equals: expected (string) "none" but got (undefined) undefined
+  - Null namespace elements should have overlay:none !important from the user-agent.: assert_equals: expected (string) "none" but got (undefined) undefined
+  - and 1 more
+css/css-position/overlay/overlay-valid.html 0/6
+  - e.style['overlay'] = "none" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['overlay'] = "auto" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['overlay'] = "inherit" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 3 more
+css/css-position/parsing/bottom-computed.html 5/5
+css/css-position/parsing/bottom-invalid.html 3/3
+css/css-position/parsing/bottom-valid.html 4/4
+css/css-position/parsing/inset-computed.html 20/20
+css/css-position/parsing/inset-invalid.html 22/22
+css/css-position/parsing/inset-valid.html 50/50
+css/css-position/parsing/left-computed.html 5/5
+css/css-position/parsing/left-invalid.html 3/3
+css/css-position/parsing/left-valid.html 4/4
+css/css-position/parsing/position-computed.html 5/5
+css/css-position/parsing/position-invalid.html 2/2
+css/css-position/parsing/position-valid.html 5/5
+css/css-position/parsing/right-computed.html 5/5
+css/css-position/parsing/right-invalid.html 3/3
+css/css-position/parsing/right-valid.html 4/4
+css/css-position/parsing/top-computed.html 5/5
+css/css-position/parsing/top-invalid.html 3/3
+css/css-position/parsing/top-valid.html 4/4
+css/css-position/parsing/z-index-computed.html 3/3
+css/css-position/parsing/z-index-invalid.html 4/4
+css/css-position/parsing/z-index-positioned-computed.html 3/3
+css/css-position/parsing/z-index-valid.html 4/4
+css/css-position/position-absolute-abspos-table-dynamic.html 1/1
+css/css-position/position-absolute-chrome-bug-001.html 1/1
+css/css-position/position-absolute-chrome-bug-002.html 1/1
+css/css-position/position-absolute-container-dynamic-002.html 1/1
+css/css-position/position-absolute-container-dynamic.html 1/1
+css/css-position/position-absolute-crash-chrome-001.html 1/1
+css/css-position/position-absolute-crash-chrome-002.html 1/1
+css/css-position/position-absolute-crash-chrome-003.html 1/1
+css/css-position/position-absolute-crash-chrome-004.html 1/1
+css/css-position/position-absolute-crash-chrome-005.html 0/0 [no result]
+css/css-position/position-absolute-crash-chrome-006.html 1/1
+css/css-position/position-absolute-crash-chrome-007.html 1/1
+css/css-position/position-absolute-crash-chrome-008.html 1/1
+css/css-position/position-absolute-crash-chrome-009.html 1/1
+css/css-position/position-absolute-crash-chrome-010.html 1/1
+css/css-position/position-absolute-crash-chrome-011.html 2/2
+css/css-position/position-absolute-crash-chrome-012.html 1/1
+css/css-position/position-absolute-crash-chrome-013.html 1/1
+css/css-position/position-absolute-dynamic-containing-block.html 8/8
+css/css-position/position-absolute-dynamic-formatting-context.html 12/12
+css/css-position/position-absolute-dynamic-margin-auto-001.html 2/2
+css/css-position/position-absolute-fit-content-auto-margin.html 17/45
+  - #tests .abspos 1: assert_equals:  <div class="container">     <div class="abspos" style="align-self: start;" data-offset-y="10" data-expected-height="20"><div class="content"></div></div>     <div class="abspos" style=
+  - #tests .abspos 2: assert_equals:  <div class="container">     <div class="abspos" style="align-self: start;" data-offset-y="10" data-expected-height="20"><div class="content"></div></div>     <div class="abspos" style=
+  - #tests .abspos 7: assert_equals:  <div class="container">     <div class="abspos" style="margin-bottom: 0; align-self: start;" data-offset-y="20" data-expected-height="20"><div class="content"></div></div>     <div cla
+  - and 25 more
+css/css-position/position-absolute-in-inline-001.html 1/1
+css/css-position/position-absolute-in-inline-002.html 0/1
+  - absolute inside inline container location should be correct.: assert_equals: expected 3 but got 2
+css/css-position/position-absolute-in-inline-crash.html 1/1
+css/css-position/position-absolute-in-inline-dynamic.html 9/9
+css/css-position/position-absolute-in-inline-vertical-lr.html 13/16
+  - inline box 'border: 10px solid; border-inline-start-width: 30px; padding: 5px; padding-inline-end: 7px'; two lines; absolutely positioned box 'bottom:: assert_approx_equals: bottom edge expected 3973.4375 +/- 0.5 but got 4025.5625
+  - inline box 'border: 10px solid; border-inline-start-width: 30px; padding: 5px; padding-inline-end: 7px'; two lines; absolutely positioned box 'inset: : assert_approx_equals: bottom edge expected 4273.4375 +/- 0.5 but got 4325.5625
+  - inline box 'border: 10px solid; border-inline-start-width: 30px; padding: 5px; padding-inline-end: 7px'; two lines; absolutely positioned box 'inset: : assert_approx_equals: bottom edge expected 4573.4375 +/- 0.5 but got 4625.5625
+css/css-position/position-absolute-in-inline-vertical-writing-modes.html 18/24
+  - writing-mode: vertical-rl; inline box 'border: 10px solid; border-inline-start-width: 30px; padding: 5px; padding-inline-end: 7px'; two lines; absolut: assert_approx_equals: bottom edge expected 1573.4375 +/- 0.5 but got 1625.5625
+  - writing-mode: vertical-rl; inline box 'border: 10px solid; border-inline-start-width: 30px; padding: 5px; padding-inline-end: 7px'; two lines; absolut: assert_approx_equals: bottom edge expected 1873.4375 +/- 0.5 but got 1925.5625
+  - writing-mode: vertical-rl; inline box 'border: 10px solid; border-inline-start-width: 30px; padding: 5px; padding-inline-end: 7px'; two lines; absolut: assert_approx_equals: bottom edge expected 2173.4375 +/- 0.5 but got 2225.5625
+  - and 3 more
+css/css-position/position-absolute-margin-auto-001.html 0/1
+  - .target 1: assert_equals:  <div class="target" data-expected-margin-top="-50" data-expected-margin-bottom="-50" data-expected-margin-left="0" data-expected-margin-right="-100"></div> margin-top expected "-50" bu
+css/css-position/position-absolute-padding-percentage.html 2/2
+css/css-position/position-absolute-percentage-height.html 0/2
+  - #target height matches containing block height, and target parent width matches #target width: assert_equals: expected 144 but got 0
+  - #target height matches containing block height, and target parent width matches #target width after resize: assert_equals: expected 216 but got 0
+css/css-position/position-absolute-replaced-minmax.html 2/43
+  - minmax replaced IFRAME 1: assert_equals: incorrect offsetWidth expected "338" but got "38"
+  - minmax replaced IFRAME 2: assert_equals: incorrect offsetWidth expected "138" but got "38"
+  - minmax replaced IFRAME 3: assert_equals: incorrect offsetHeight expected "182" but got "32"
+  - and 38 more
+css/css-position/position-absolute-scrollable-overflow-001.html 14/14
+css/css-position/position-absolute-table-001.html 6/6
+css/css-position/position-absolute-with-negative-sized-imcb.html 8/30
+  - .abspos 3: assert_equals:  <div class="container">   <div class="abspos case1" style="inset: 12px" data-expected-width="18" data-expected-height="18" data-offset-x="12" data-offset-y="3"></div> </div> offsetTop 
+  - .abspos 4: assert_equals:  <div class="container">   <div class="abspos case1" style="inset: 18px" data-expected-width="18" data-expected-height="18" data-offset-x="18" data-offset-y="9"></div> </div> offsetTop 
+  - .abspos 7: assert_equals:  <div class="abspos case1" style="inset: 12px" data-expected-width="18" data-expected-height="18" data-offset-x="-10" data-offset-y="3"></div> offsetTop expected 3 but got 1
+  - and 19 more
+css/css-position/position-fixed-at-bottom-right-on-viewport.html 1/1
+css/css-position/position-fixed-dynamic-containing-block.html 4/4
+css/css-position/position-relative-015.html 20/20
+css/css-position/position-relative-016.html 18/18
+css/css-position/position-relative-aspect-ratio-001.html 1/4
+  - Explicit width + aspect-ratio 2/1, top: 50%: assert_equals: expected 50 but got 0
+  - Explicit width + aspect-ratio 2/1, bottom: 25%: assert_equals: expected -25 but got 0
+  - Auto width block + aspect-ratio 2/1, top: 50%: assert_equals: expected 100 but got 0
+css/css-position/position-relative-aspect-ratio-002.html 1/3
+  - Quirks: explicit width + aspect-ratio 2/1, top: 50%: assert_equals: expected 50 but got 0
+  - Quirks: auto width block + aspect-ratio 2/1, top: 50%: assert_equals: expected 100 but got 0
+css/css-position/position-relative-dynamic-percentage-inset-auto-height.html 1/1
+css/css-position/position-relative-float-clearance-dynamic.html 1/1
+css/css-position/position-sticky-dynamic-ancestor-001.html 1/1
+css/css-position/static-position/inline-containing-block-with-border.html 22/22
+css/css-position/static-position/static-position-through-absolute-in-inline-containing-block.html 6/6
+css/css-position/sticky-dialog.html 0/1
+  - Once in the top-layer position:sticky computes to position:absolute: not a function
+css/css-position/sticky/position-sticky-block-in-sticky-inline.html 0/1
+  - a sticky block in an inline does not duplicate its sticky inline ancestor's offset: assert_equals: initial outer position expected 100 but got -8
+css/css-position/sticky/position-sticky-bottom.html 3/3
+css/css-position/sticky/position-sticky-float-clearance-dynamic.html 1/4
+  - Float that is shifted by scrolling: assert_equals: the float sticks to the scrollport expected 200 but got 80
+  - Float that is cleared by a <br>: assert_equals: initial position expected 20 but got 10
+  - Float followed by a block formatting context that doesn't fit beside it: assert_equals: the float sticks to the scrollport expected 200 but got 80
+css/css-position/sticky/position-sticky-get-bounding-client-rect.html 0/3
+  - sticky positioned element should be observable by getBoundingClientRect.: assert_equals: expected 50 but got 0
+  - getBoundingClientRect should be correct for sticky after script insertion: assert_equals: expected 250 but got 200
+  - getBoundingClientRect should be correct for sticky after script-caused layout: assert_equals: expected 450 but got 400
+css/css-position/sticky/position-sticky-horizontal-rtl-overconstrained.html 2/4
+  - right before the in-flow position of the sticky box: assert_equals: expected 80 but got 180
+  - right after the in-flow position the sticky box: assert_equals: expected 120 but got 220
+css/css-position/sticky/position-sticky-inflow-position.html 1/1
+css/css-position/sticky/position-sticky-inline-block-in-sticky-inline.html 0/2
+  - a sticky inline-block accounts for its sticky inline parent's offset: assert_equals: inner top relative to the scrollport expected 20 but got -3
+  - a sticky inline-block accounts for its sticky inline ancestor's offset when separated by a static inline: assert_equals: inner top relative to the scrollport expected 20 but got -3
+css/css-position/sticky/position-sticky-input-box-gets-focused-after-scroll.html 0/1
+  - Focusing on visible sticky input box should reset the scroll to unshifted sticky position.: assert_equals: expected 0 but got 100
+css/css-position/sticky/position-sticky-left-and-right-overconstrained.html 2/4
+  - right after the in-flow position the sticky box: assert_equals: expected 240 but got 200
+  - end of scroll container: assert_equals: expected 400 but got 200
+css/css-position/sticky/position-sticky-left.html 3/3
+css/css-position/sticky/position-sticky-margins.html 3/3
+css/css-position/sticky/position-sticky-nested-bottom.html 5/5
+css/css-position/sticky/position-sticky-nested-left.html 5/5
+css/css-position/sticky/position-sticky-nested-right.html 5/5
+css/css-position/sticky/position-sticky-nested-top.html 5/5
+css/css-position/sticky/position-sticky-offset-overflow.html 1/1
+css/css-position/sticky/position-sticky-offset-top-left.html 0/2
+  - offsetTop/offsetLeft should be correct for sticky after script insertion: assert_equals: expected 150 but got 100
+  - offsetTop/offsetLeft should be correct for sticky after script-caused layout: assert_equals: expected 150 but got 100
+css/css-position/sticky/position-sticky-overflow-hidden.html 2/2
+css/css-position/sticky/position-sticky-overflow-padding.html 2/3
+  - Ancestor overflow padding does not allow a sticky element to escape its container: assert_equals: expected 320 but got 300
+css/css-position/sticky/position-sticky-parsing.html 1/1
+css/css-position/sticky/position-sticky-right.html 3/3
+css/css-position/sticky/position-sticky-root-scroller.html 1/1
+css/css-position/sticky/position-sticky-scrollIntoView.html 0/1
+  - scrolling a sticky element into view should use its unshifted position: assert_approx_equals: expected 1122 +/- 1 but got 561
+css/css-position/sticky/position-sticky-scrolled-remove-sibling.html 2/2
+css/css-position/sticky/position-sticky-single-axis-basic.html 0/2
+  - Constraints apply independently across nested single-axis scrollers: assert_equals: Top constraint applies to outer scroller expected 10 but got -50
+  - Constraints correctly skip axes that are overflow: clip: assert_equals: Top constraint skips clip and applies to outer expected 10 but got -50
+css/css-position/sticky/position-sticky-single-axis-dynamic.html 0/1
+  - Sequential scrolling and dynamic constraint updates merge and remove correctly: assert_equals: Sticky top is applied after Y scroll expected 10 but got -50
+css/css-position/sticky/position-sticky-single-axis-nested.html 0/1
+  - Nested sticky elements accumulate offsets correctly on independent axes: assert_equals: Outer sticky top expected 10 but got -50
+css/css-position/sticky/position-sticky-single-axis-used-values.html 0/1
+  - The used values from getComputedStyle() resolve against the correct scroller.: assert_equals: expected "75px" but got "50%"
+css/css-position/sticky/position-sticky-top-and-bottom-overconstrained.html 2/4
+  - right after the in-flow position the sticky box: assert_equals: expected 240 but got 200
+  - end of scroll container: assert_equals: expected 400 but got 200
+css/css-position/sticky/position-sticky-top-and-bottom.html 2/2
+css/css-position/sticky/position-sticky-top.html 3/3
+css/css-position/sticky/position-sticky-transforms-translate.html 3/3
+css/css-position/sticky/position-sticky-transforms.html 3/3
+css/css-position/sticky/sticky-after-input.html 0/1
+  - Sticky positioned element should reset the scroll position to unshifted position: document.elementsFromPoint unsupported

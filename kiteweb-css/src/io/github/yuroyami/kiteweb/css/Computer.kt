@@ -157,7 +157,8 @@ internal class Computer(
             on("object-position", "perspective-origin", "transform-origin", "mask-position", "offset-anchor", "offset-position") { c, v -> val x = c.walk(v); if (x is ListValue && x.separator == ',') ListValue(x.items.map { point(it) }, ',') else point(x) }
             on("background-position-x", "background-position-y") { c, v -> val x = c.walk(v); if (x is ListValue && x.separator == ',') ListValue(x.items.map { axis(it) }, ',') else axis(x) }
             on("font-synthesis-weight") { _, v -> v }
-            on("justify-items") { c, v -> if (v.isKeyword("legacy")) (if (c.parent.groups.isNotEmpty() && c.parent[P.JUSTIFY_ITEMS].let { it is ListValue && it.items[0].isKeyword("legacy") }) c.parent[P.JUSTIFY_ITEMS] else Keyword.NORMAL) else v }
+            on("justify-items") { c, v0 -> val v = flow(v0); if (v.isKeyword("legacy")) (if (c.parent.groups.isNotEmpty() && c.parent[P.JUSTIFY_ITEMS].let { it is ListValue && it.items[0].isKeyword("legacy") }) c.parent[P.JUSTIFY_ITEMS] else Keyword.NORMAL) else v }
+            on("align-items", "align-self", "align-content", "justify-self", "justify-content") { _, v -> flow(v) }
             on("tab-size") { c, v -> c.walk(v) }
             on("scale") { c, v -> c.walk(v).let { x -> if (x is Percentage) NumberValue(x.value / 100) else if (x is ListValue) ListValue(x.items.map { if (it is Percentage) NumberValue(it.value / 100) else it }, ' ') else x } }
             on("quotes", "content", "font-family", "animation-name", "counter-reset", "counter-set", "counter-increment", "grid-template-areas", "container-name") { c, v -> if (v is Keyword) v else c.walk(v) }
@@ -168,6 +169,9 @@ internal class Computer(
             on("aspect-ratio") { c, v -> c.walk(v) }
             on("text-emphasis-style") { _, v -> if (v is Keyword && (v.name == "filled" || v.name == "open")) ListValue(listOf(v, Keyword.of("circle")), ' ').let { if (v.name == "filled") it.items[1] else it } else v }
         }
+
+        /** `flex-start` is the old name of `flow-start`. */
+        private fun flow(v: CssValue): CssValue = if (v is Keyword) (if (v.name == "flex-start") Keyword.of("flow-start") else if (v.name == "flex-end") Keyword.of("flow-end") else v) else if (v is ListValue) ListValue(v.items.map { flow(it) }, v.separator) else v
 
         /** Words of a place as percentages: `right 10px` is `calc(100% - 10px)`. */
         fun axis(v: CssValue): CssValue {

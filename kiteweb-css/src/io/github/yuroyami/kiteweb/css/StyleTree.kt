@@ -165,6 +165,10 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
         return parent
     }
 
+    /** The style of [e] by the last whole [update], without a look at its parents. Only for elements that are shown. */
+    public fun shown(e: KiteElement): ComputedStyle? = data(e).style ?: style(e)
+    public fun shownPseudo(e: KiteElement, name: String): ComputedStyle? = shown(e)?.let { pseudoOf(e, name, it) }
+
     /** The style of a pseudo-element such as `before` or `highlight(name)`, or null when nothing makes it. */
     public fun pseudo(e: KiteElement, name: String): ComputedStyle? {
         val own = style(e) ?: return null
@@ -270,6 +274,7 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
     }
     /** The size of the container that units such as `cqw` ask about. */
     internal fun containerSize(e: KiteElement, vertical: Boolean): Double? {
+        usesContainerUnits = true
         val c = container(e, null) { s -> val t = s[P.CONTAINER_TYPE].spaceItems; t.any { it.isKeyword("size") } || vertical == s.isVertical && t.any { it.isKeyword("inline-size") } } ?: return null
         return containerSizes?.invoke(c)?.let { if (vertical) it.second else it.first }
     }
@@ -379,6 +384,22 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
         override fun environment(name: String) = environmentValue(name)
         override fun attribute(name: String) = e.getAttribute(name)
     }
+    /** The length [text] in CSS pixels, seen from outside of all elements as in media queries, or null when it is none. */
+    public fun length(text: String): Double? {
+        val t = CssTokenizer.tokenize(text).filter { it.type != CssTokenType.SPACE }.singleOrNull() ?: return null
+        val s = ComputedStyle.initial
+        val computer = Computer(s, null, environment, fonts, pageUrl, null, null).also { it.fontSize = s.fontSize; it.own = s }
+        return when (t.type) {
+            CssTokenType.NUMBER -> if (t.number == 0.0) 0.0 else null
+            CssTokenType.DIMENSION -> computer.px(t.number, t.text.lowercase())
+            CssTokenType.FUNCTION -> (Calc.parse(t, null)?.let { computer.walk(CalcValue(it.first, it.second)) } as? Dimension)?.value
+            else -> null
+        }
+    }
+
+    /** Whether some style asks for the size of a container, so that it is only right after a layout. */
+    public val hasContainers: Boolean get() = usesContainerUnits || indexes.values.any { it.usesContainers } || browserIndex?.usesContainers == true
+    internal var usesContainerUnits = false
     /** The layout calls this after the content box of a container got another size. */
     public fun containerChanged(e: KiteElement) { below(e) { d -> if (index(rootOf(d))?.usesContainers == true || (data(d).base?.dependence ?: 0) and ComputedStyle.USES_CONTAINER != 0) dirty(d) } }
     /** The measures of fonts changed because a font arrived. */

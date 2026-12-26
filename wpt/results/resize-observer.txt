@@ -1,0 +1,57 @@
+# resize-observer of the Web Platform Tests: 41 of 60 tests in 36 files pass. 23 files are clean, 1 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+resize-observer/calculate-depth-for-node.html 1/1
+resize-observer/callback-cross-realm-report-exception.html 0/1
+  - ResizeObserver reports the exception from its callback in the callback's global object: assert_array_equals: expected property 0 to be "frame1" but got "frame0" (expected array ["frame1"] got ["frame0"])
+resize-observer/change-layout-in-error.html 1/1
+resize-observer/entry-size-arrays-cached.html 1/1
+resize-observer/eventloop.html 5/5
+resize-observer/fragments.html 1/5
+  - Adding 2nd fragment: assert_unreached: Missing ResizeObserver notification Reached unreachable code
+  - Resizing 2nd fragment: assert_unreached: Missing ResizeObserver notification Reached unreachable code
+  - Resizing all fragments: assert_equals: number of fragments expected 2 but got 1
+  - and 1 more
+resize-observer/idlharness.window.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/resize-observer.idl."
+resize-observer/notify.html 7/9 [timeout]
+  - guard: 
+  - test6: inline element notifies once with 0x0.: assert_unreached: Timed out waiting for notification. (1000ms) Reached unreachable code
+resize-observer/observe-001.html 1/1
+resize-observer/observe-002.html 1/1
+resize-observer/observe-003.html 1/1
+resize-observer/observe-004.html 1/1
+resize-observer/observe-005.html 1/1
+resize-observer/observe-006.html 0/0 [no result]
+resize-observer/observe-007.html 1/1
+resize-observer/observe-008.html 1/1
+resize-observer/observe-009.html 1/1
+resize-observer/observe-010.html 1/1
+resize-observer/observe-011.html 1/1
+resize-observer/observe-012.html 1/1
+resize-observer/observe-013.html 1/1
+resize-observer/observe-014.html 1/1
+resize-observer/observe-015.html 1/1
+resize-observer/observe-016.html 1/1
+resize-observer/observe-017.html 0/1
+  - observations fire once with 0x0 size for non-replaced inline elements: assert_unreached: Timed out waiting for notification. (1000ms) Reached unreachable code
+resize-observer/observe-018.html 1/1
+resize-observer/observe-019.html 1/1
+resize-observer/observe-020.html 0/1
+  - an observation is fired when device-pixel-content-box is being observed and zoom change: assert_equals: target width expected 50 but got 150
+resize-observer/ordering.html 1/1
+resize-observer/scrollbars-2.html 1/1
+resize-observer/scrollbars.html 0/1
+  - ResizeObserver content-box size and scrollbars: assert_equals: ResizeObserver should subtract scrollbar sizes from content-box rect expected 2 but got 1
+resize-observer/svg-with-css-box-001.html 1/3 [timeout]
+  - guard: 
+  - test0: observe `foreignObject` SVG in HTML document: assert_unreached: Timed out waiting for notification. (1000ms) Reached unreachable code
+resize-observer/svg-with-css-box-002.svg 3/4
+  - test1: `foreignObject` SVG resize observed: assert_unreached: Timed out waiting for notification. (1000ms) Reached unreachable code
+resize-observer/svg.html 1/3 [timeout]
+  - guard: 
+  - test0: observe svg:circle: assert_unreached: Timed out waiting for notification. (1000ms) Reached unreachable code
+resize-observer/zoom-fractional.html 1/3
+  - contentRect, contentBoxSize and borderBoxSize are not rounded: assert_approx_equals: zoom: 3 contentRect.left expected 2 +/- 0.001 but got 6
+  - A change smaller than 1/64px is observed: assert_approx_equals: initial size expected 96.33333333333333 +/- 0.001 but got 289
+resize-observer/zoom.html 0/1
+  - ResizeObserver sizes account for zoom: assert_equals: content-rect top should be scaled by zoom expected 5 but got 10

@@ -216,8 +216,6 @@ internal fun Behaviours.windows() {
     get<Window>("Window.isSecureContext") { it.origin.isTrustworthy }
     get<Window>("Window.crossOriginIsolated") { false }
     get<Window>("Window.originAgentCluster") { false }
-    get<Window>("Window.innerWidth") { page.viewport.width.toInt() }
-    get<Window>("Window.innerHeight") { page.viewport.height.toInt() }
     get<Window>("Window.outerWidth") { page.viewport.width.toInt() }
     get<Window>("Window.outerHeight") { page.viewport.height.toInt() }
     get<Window>("Window.devicePixelRatio") { page.viewport.density.toDouble() }

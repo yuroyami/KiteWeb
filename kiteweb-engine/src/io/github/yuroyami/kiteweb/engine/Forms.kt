@@ -96,7 +96,11 @@ internal fun setValue(e: KiteElement, v: String) {
     s.selectionStart = s.value!!.length
     s.selectionEnd = s.selectionStart
     e.ownerDocument.changed()
+    showAgain(e)
 }
+
+/** The text that a control shows is another one now. */
+internal fun showAgain(e: KiteElement) { for (l in e.ownerDocument.listeners) (l as? io.github.yuroyami.kiteweb.layout.PageLayout)?.kindChanged(e) }
 
 internal fun optionsOf(select: KiteElement): List<KiteElement> = select.children.filterIsInstance<KiteElement>().flatMap { c -> if (c.isHtml("option")) listOf(c) else if (c.isHtml("optgroup")) c.children.filterIsInstance<KiteElement>().filter { it.isHtml("option") }.toList() else emptyList() }.toList()
 internal fun optionText(o: KiteElement): String = o.textContent.orEmpty().split(' ', '\n', '\t', '\r', '\u000C').filter { it.isNotEmpty() }.joinToString(" ")
@@ -408,4 +412,3 @@ private fun dayOf(date: String): Long? {
 
 // The parts that need styles and boxes come with their step.
 internal fun Behaviours.network() {}
-internal fun Behaviours.layout() {}

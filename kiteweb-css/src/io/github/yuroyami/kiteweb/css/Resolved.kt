@@ -16,6 +16,8 @@ public class ResolvedBox(
     /** The sizes of the tracks of a grid, in pixels. */
     public val columns: CssValue? = null, public val rows: CssValue? = null,
     public val isInline: Boolean = false,
+    /** Whether the box is an item of a flex box or a grid, whose smallest size can come from its content. */
+    public val isItem: Boolean = false,
 )
 
 /** What `getComputedStyle()` answers. */
@@ -23,6 +25,15 @@ public class ResolvedBox(
 public object Resolved {
     /** The names of a computed style in the order of the specification: normal ones by the alphabet, then those with a prefix. */
     public val names: List<String> by lazy { (0 until Properties.longhandCount).map { Properties[it].name }.sortedWith(compareBy({ it.startsWith("-") }, { it })) }
+
+    /** Whether the value of the property [name] can depend on the box. */
+    public fun needsBox(name: String): Boolean {
+        val p = Properties[name.lowercase()] ?: return false
+        return if (p.isShorthand) p.kind != "all" && p.longhands.any { it in BOXED } else p.id in BOXED || LOGICAL.any { it in p.name }
+    }
+    private val BOXED = setOf(P.WIDTH, P.HEIGHT, P.MARGIN_TOP, P.MARGIN_RIGHT, P.MARGIN_BOTTOM, P.MARGIN_LEFT, P.PADDING_TOP, P.PADDING_RIGHT, P.PADDING_BOTTOM, P.PADDING_LEFT, P.TOP, P.RIGHT, P.BOTTOM, P.LEFT,
+        P.TRANSFORM_ORIGIN, P.PERSPECTIVE_ORIGIN, P.GRID_TEMPLATE_COLUMNS, P.GRID_TEMPLATE_ROWS, P.TRANSFORM, P.MIN_WIDTH, P.MIN_HEIGHT)
+    private val LOGICAL = listOf("inline", "block")
 
     public fun value(s: ComputedStyle, name: String, box: ResolvedBox? = null): String {
         if (name.startsWith("--")) return s.custom[name]?.text?.trim() ?: ""
@@ -53,7 +64,7 @@ public object Resolved {
             id in COLORS -> if (v.isKeyword("auto") && id != P.CARET_COLOR) v else if (v.isKeyword("none")) v else s.color(v)
             id == P.CARET_COLOR -> s.color(v)
             id == P.BORDER_SPACING -> { val i = v.spaceItems; unzoom(if (i.size == 2 && i[0] == i[1]) i[0] else v, s.zoom) }
-            id == P.MIN_WIDTH || id == P.MIN_HEIGHT -> if (v == Keyword.AUTO && !s.word(P.POSITION).let { it == "flexitem" } && box != null) Dimension.ZERO else unzoom(v, s.zoom)
+            id == P.MIN_WIDTH || id == P.MIN_HEIGHT -> if (v == Keyword.AUTO && box?.isItem != true) Dimension.ZERO else unzoom(v, s.zoom)
             id == P.OFFSET_ROTATE && v == Keyword.AUTO -> ListValue(listOf(v, Dimension(0.0, "deg")), ' ')
             else -> unzoom(colors(v, s), s.zoom)
         }
