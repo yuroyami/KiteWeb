@@ -1,0 +1,13 @@
+product: jvm/amper-plugin
+
+description: >-
+  Builds the caged script engine of kiteweb-script. zig compiles QuickJS to WebAssembly, WasmToC.kt translates the
+  result to C that cannot leave its block of memory, and zig compiles that for each platform.
+
+settings:
+  jvm:
+    jdk:
+      version: 25
+    release: 25
+  kotlin:
+    version: 2.5.0

@@ -1,0 +1,184 @@
+public final class io/github/yuroyami/kiteweb/script/CageEnded : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getReason ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/script/CallFrame {
+	public final fun any (I)Ljava/lang/Object;
+	public final fun bytes (I)[B
+	public final fun flag (I)Z
+	public final fun getRealm ()I
+	public final fun getResult ()Ljava/lang/Object;
+	public final fun getSelf ()I
+	public final fun getSize ()I
+	public final fun handle (I)Lio/github/yuroyami/kiteweb/script/ScriptHandle;
+	public final fun has (I)Z
+	public final fun host (I)I
+	public final fun int (I)I
+	public final fun isNull (I)Z
+	public final fun isText (I)Z
+	public final fun number (I)D
+	public final fun returnHost (IIII)V
+	public final fun returnSelf ()V
+	public final fun setResult (Ljava/lang/Object;)V
+	public final fun text (I)Ljava/lang/String;
+	public final fun textOrNull (I)Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/script/CompiledModule {
+	public fun <init> (Lio/github/yuroyami/kiteweb/script/ScriptHandle;Ljava/util/List;)V
+	public final fun getHandle ()Lio/github/yuroyami/kiteweb/script/ScriptHandle;
+	public final fun getImports ()Ljava/util/List;
+}
+
+public final class io/github/yuroyami/kiteweb/script/HostObject {
+	public fun <init> (IIII)V
+	public synthetic fun <init> (IIIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()I
+	public final fun getIface ()I
+	public final fun getRealm ()I
+	public final fun getTree ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/script/InterfaceTable {
+	public static final field CALLABLE I
+	public static final field Companion Lio/github/yuroyami/kiteweb/script/InterfaceTable$Companion;
+	public static final field GLOBAL I
+	public static final field HIDDEN_NAMES I
+	public static final field LENIENT I
+	public static final field NAMESPACE I
+	public static final field NO_OBJECT I
+	public static final field OVERRIDES I
+	public static final field SYMBOL I
+	public static final field UNFORGEABLE I
+	public fun <init> ()V
+	public final fun add (Ljava/lang/String;II)Lio/github/yuroyami/kiteweb/script/InterfaceTable$Interface;
+	public static synthetic fun add$default (Lio/github/yuroyami/kiteweb/script/InterfaceTable;Ljava/lang/String;IIILjava/lang/Object;)Lio/github/yuroyami/kiteweb/script/InterfaceTable$Interface;
+	public final fun encode ()[B
+	public final fun get (I)Lio/github/yuroyami/kiteweb/script/InterfaceTable$Interface;
+	public final fun getMemberCount ()I
+	public final fun getSize ()I
+}
+
+public final class io/github/yuroyami/kiteweb/script/InterfaceTable$Companion {
+	public final fun hostType (IZ)[B
+	public static synthetic fun hostType$default (Lio/github/yuroyami/kiteweb/script/InterfaceTable$Companion;IZILjava/lang/Object;)[B
+}
+
+public final class io/github/yuroyami/kiteweb/script/InterfaceTable$Interface {
+	public final fun alias (Ljava/lang/String;Ljava/lang/String;I)V
+	public static synthetic fun alias$default (Lio/github/yuroyami/kiteweb/script/InterfaceTable$Interface;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)V
+	public final fun attribute (Ljava/lang/String;[BIZ)I
+	public static synthetic fun attribute$default (Lio/github/yuroyami/kiteweb/script/InterfaceTable$Interface;Ljava/lang/String;[BIZILjava/lang/Object;)I
+	public final fun constant (Ljava/lang/String;D)V
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNumber ()I
+	public final fun handler (Ljava/lang/String;)V
+	public final fun hidden (Ljava/lang/String;[BI)I
+	public final fun method (Ljava/lang/String;[BIIZ)I
+	public static synthetic fun method$default (Lio/github/yuroyami/kiteweb/script/InterfaceTable$Interface;Ljava/lang/String;[BIIZILjava/lang/Object;)I
+	public final fun special (II)V
+}
+
+public final class io/github/yuroyami/kiteweb/script/InterfaceTable$Member {
+	public final fun getName ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/script/InterfaceTable$Special {
+	public static final field CONSTRUCTOR I
+	public static final field INDEX_GET I
+	public static final field INDEX_SET I
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/script/InterfaceTable$Special;
+	public static final field LENGTH I
+	public static final field NAME_DELETE I
+	public static final field NAME_GET I
+	public static final field NAME_LIST I
+	public static final field NAME_SET I
+}
+
+public final class io/github/yuroyami/kiteweb/script/ScriptBytes {
+	public fun <init> ([B)V
+	public final fun getBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/script/ScriptEngine {
+	public fun <init> ([BLio/github/yuroyami/kiteweb/script/ScriptHost;II)V
+	public synthetic fun <init> ([BLio/github/yuroyami/kiteweb/script/ScriptHost;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun call (ILio/github/yuroyami/kiteweb/script/ScriptHandle;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+	public final fun close ()V
+	public final fun collect ()V
+	public final fun compileModule (ILjava/lang/String;Ljava/lang/String;I)Lio/github/yuroyami/kiteweb/script/CompiledModule;
+	public static synthetic fun compileModule$default (Lio/github/yuroyami/kiteweb/script/ScriptEngine;ILjava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Lio/github/yuroyami/kiteweb/script/CompiledModule;
+	public final fun drop (Ljava/lang/Object;)V
+	public final fun endRealm (I)V
+	public final fun evaluate (ILjava/lang/String;Ljava/lang/String;I)Ljava/lang/Object;
+	public static synthetic fun evaluate$default (Lio/github/yuroyami/kiteweb/script/ScriptEngine;ILjava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Ljava/lang/Object;
+	public final fun finishImport (IILjava/lang/Object;Z)V
+	public final fun get (ILio/github/yuroyami/kiteweb/script/ScriptHandle;I)Ljava/lang/Object;
+	public final fun get (ILio/github/yuroyami/kiteweb/script/ScriptHandle;Ljava/lang/String;)Ljava/lang/Object;
+	public final fun getEnded ()Ljava/lang/String;
+	public final fun getFailure ()Ljava/lang/Throwable;
+	public final fun getMemoryUsed ()I
+	public final fun handle (ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/script/ScriptHandle;
+	public final fun hasObject (I)Z
+	public final fun joinTrees (II)V
+	public final fun json (ILio/github/yuroyami/kiteweb/script/ScriptHandle;)Ljava/lang/String;
+	public final fun keep (Lio/github/yuroyami/kiteweb/script/ScriptHandle;)Lio/github/yuroyami/kiteweb/script/ScriptHandle;
+	public final fun moduleMeta (ILio/github/yuroyami/kiteweb/script/ScriptHandle;)Ljava/lang/Object;
+	public final fun moduleNamespace (ILio/github/yuroyami/kiteweb/script/ScriptHandle;)Ljava/lang/Object;
+	public final fun newRealm (II)I
+	public final fun pin (IZ)V
+	public final fun prototype (II)Lio/github/yuroyami/kiteweb/script/ScriptHandle;
+	public final fun runJobs (Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun runJobs$default (Lio/github/yuroyami/kiteweb/script/ScriptEngine;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public final fun runModule (ILio/github/yuroyami/kiteweb/script/ScriptHandle;)Ljava/lang/Object;
+	public final fun set (ILio/github/yuroyami/kiteweb/script/ScriptHandle;Ljava/lang/String;Ljava/lang/Object;)V
+	public final fun splitTree (I[I)V
+	public final fun stop ()V
+	public final fun string (ILjava/lang/Object;)Ljava/lang/String;
+	public final fun tools (I)Lio/github/yuroyami/kiteweb/script/ScriptHandle;
+}
+
+public final class io/github/yuroyami/kiteweb/script/ScriptError : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun getName ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/script/ScriptHandle {
+	public fun <init> (IZ)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNumber ()I
+	public fun hashCode ()I
+	public final fun isFunction ()Z
+}
+
+public abstract interface class io/github/yuroyami/kiteweb/script/ScriptHost {
+	public abstract fun dynamicImport (IILjava/lang/String;Ljava/lang/String;Lio/github/yuroyami/kiteweb/script/ScriptHandle;)V
+	public abstract fun finalized (I)V
+	public abstract fun interrupted ()Z
+	public abstract fun member (ILio/github/yuroyami/kiteweb/script/CallFrame;)V
+	public abstract fun rejection (ILio/github/yuroyami/kiteweb/script/ScriptHandle;Lio/github/yuroyami/kiteweb/script/ScriptHandle;Z)V
+	public abstract fun resolveModule (ILjava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public abstract fun timeZoneOffset (J)I
+	public abstract fun treeGone (I)V
+}
+
+public final class io/github/yuroyami/kiteweb/script/ScriptJson {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getText ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/script/ScriptThrow : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/Object;Z)V
+	public final fun getValue ()Ljava/lang/Object;
+	public final fun isStop ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/script/Undefined {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/script/Undefined;
+	public fun toString ()Ljava/lang/String;
+}
+

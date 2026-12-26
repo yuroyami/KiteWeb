@@ -18,6 +18,12 @@ A Kotlin/Native build starts one compiler process for each target, and each proc
 ./kotlin task :<module>:compileMacosArm64Release
 ```
 
+## The script engine
+
+`build-plugins/cage` builds the C code in `kiteweb-script/native` with [zig](https://ziglang.org), and downloads zig
+once if the variable `ZIG` does not name one. The first build takes a few minutes. zig writes the libraries for every
+platform on any computer, but the bindings of Kotlin/Native for Apple need a Mac.
+
 ## Public API
 
 Every module uses the explicit API mode of Kotlin, so each public declaration states its visibility and its type.

@@ -1,0 +1,119 @@
+# Every task reads native/ of the module that enables this plugin. A task runs only when the build needs what it makes.
+
+tasks:
+  # QuickJS as WebAssembly, and the same module translated to C.
+  engine:
+    action: !io.github.yuroyami.buildplugins.cage.buildEngine
+      nativeDir: ${module.rootDir}/native
+      outputDir: ${taskOutputDir}
+
+  # One JNI library for each desktop system. The jar has them all.
+  desktop:
+    action: !io.github.yuroyami.buildplugins.cage.buildDesktopLibraries
+      nativeDir: ${module.rootDir}/native
+      engineDir: ${tasks.engine.action.outputDir}
+      outputDir: ${taskOutputDir}
+
+  # One JNI library for each processor of Android, where the packager of an app looks for them.
+  android:
+    action: !io.github.yuroyami.buildplugins.cage.buildAndroidLibraries
+      nativeDir: ${module.rootDir}/native
+      engineDir: ${tasks.engine.action.outputDir}
+      outputDir: ${taskOutputDir}
+
+  # In a browser the module itself is the cage. It travels as text in the Kotlin code.
+  web:
+    action: !io.github.yuroyami.buildplugins.cage.writeWebSource
+      engineDir: ${tasks.engine.action.outputDir}
+      outputDir: ${taskOutputDir}
+
+  nativeIosArm64:
+    action: !io.github.yuroyami.buildplugins.cage.buildNativeLibrary
+      target: aarch64-ios
+      nativeDir: ${module.rootDir}/native
+      engineDir: ${tasks.engine.action.outputDir}
+      outputDir: ${taskOutputDir}/lib
+      definition: ${taskOutputDir}/kiteweb_cage.def
+
+  nativeIosSimulatorArm64:
+    action: !io.github.yuroyami.buildplugins.cage.buildNativeLibrary
+      target: aarch64-ios-simulator
+      nativeDir: ${module.rootDir}/native
+      engineDir: ${tasks.engine.action.outputDir}
+      outputDir: ${taskOutputDir}/lib
+      definition: ${taskOutputDir}/kiteweb_cage.def
+
+  nativeIosX64:
+    action: !io.github.yuroyami.buildplugins.cage.buildNativeLibrary
+      target: x86_64-ios-simulator
+      nativeDir: ${module.rootDir}/native
+      engineDir: ${tasks.engine.action.outputDir}
+      outputDir: ${taskOutputDir}/lib
+      definition: ${taskOutputDir}/kiteweb_cage.def
+
+  nativeMacosArm64:
+    action: !io.github.yuroyami.buildplugins.cage.buildNativeLibrary
+      target: aarch64-macos
+      nativeDir: ${module.rootDir}/native
+      engineDir: ${tasks.engine.action.outputDir}
+      outputDir: ${taskOutputDir}/lib
+      definition: ${taskOutputDir}/kiteweb_cage.def
+
+  nativeLinuxX64:
+    action: !io.github.yuroyami.buildplugins.cage.buildNativeLibrary
+      target: x86_64-linux-gnu.2.17
+      nativeDir: ${module.rootDir}/native
+      engineDir: ${tasks.engine.action.outputDir}
+      outputDir: ${taskOutputDir}/lib
+      definition: ${taskOutputDir}/kiteweb_cage.def
+
+  nativeLinuxArm64:
+    action: !io.github.yuroyami.buildplugins.cage.buildNativeLibrary
+      target: aarch64-linux-gnu.2.17
+      nativeDir: ${module.rootDir}/native
+      engineDir: ${tasks.engine.action.outputDir}
+      outputDir: ${taskOutputDir}/lib
+      definition: ${taskOutputDir}/kiteweb_cage.def
+
+  nativeMingwX64:
+    action: !io.github.yuroyami.buildplugins.cage.buildNativeLibrary
+      target: x86_64-windows-gnu
+      nativeDir: ${module.rootDir}/native
+      engineDir: ${tasks.engine.action.outputDir}
+      outputDir: ${taskOutputDir}/lib
+      definition: ${taskOutputDir}/kiteweb_cage.def
+
+generated:
+  resources:
+    - directory: ${tasks.desktop.action.outputDir}
+      fragment:
+        modifier: "@jvm"
+    - directory: ${tasks.android.action.outputDir}
+      fragment:
+        modifier: "@android"
+  sources:
+    - directory: ${tasks.web.action.outputDir}
+      fragment:
+        modifier: "@web"
+  cinteropDefinitions:
+    - defFile: ${tasks.nativeIosArm64.action.definition}
+      fragment:
+        modifier: "@iosArm64"
+    - defFile: ${tasks.nativeIosSimulatorArm64.action.definition}
+      fragment:
+        modifier: "@iosSimulatorArm64"
+    - defFile: ${tasks.nativeIosX64.action.definition}
+      fragment:
+        modifier: "@iosX64"
+    - defFile: ${tasks.nativeMacosArm64.action.definition}
+      fragment:
+        modifier: "@macosArm64"
+    - defFile: ${tasks.nativeLinuxX64.action.definition}
+      fragment:
+        modifier: "@linuxX64"
+    - defFile: ${tasks.nativeLinuxArm64.action.definition}
+      fragment:
+        modifier: "@linuxArm64"
+    - defFile: ${tasks.nativeMingwX64.action.definition}
+      fragment:
+        modifier: "@mingwX64"

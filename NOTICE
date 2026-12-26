@@ -29,6 +29,14 @@ Data and algorithms from others
    Used in: kiteweb-dom .../dom/HtmlEntityData.kt
    Copyright WHATWG (Apple, Google, Mozilla, Microsoft), licensed BSD-3-Clause.
 
+6. QuickJS-ng 0.19.0
+   Used in: kiteweb-script/native/quickjs, with two lines changed that are
+   marked "KiteWeb". The engine is part of the libraries of kiteweb-script.
+   Copyright 2017-2026 Fabrice Bellard, Charlie Gordon and the QuickJS-ng
+   contributors, licensed MIT (kiteweb-script/native/quickjs/LICENSE).
+   The build links it with the C library of WASI (MIT and Apache 2.0 with the
+   LLVM exception), which zig brings along.
+
 The code for URLs, encodings, MIME types, host names and the bidirectional
 algorithm in kiteweb-base comes from KitePDF (https://github.com/yuroyami/KitePDF),
 Apache License 2.0.
