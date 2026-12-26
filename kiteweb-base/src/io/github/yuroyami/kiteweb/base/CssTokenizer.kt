@@ -94,6 +94,9 @@ public class CssToken(
         }
 
         /** Writes [name] so that it reads back as an identifier. */
+        /** A name as it has to stand in a style sheet, for `CSS.escape()`. */
+        public fun escape(name: String): String = StringBuilder().also { writeIdent(it, name) }.toString()
+
         public fun writeIdent(out: StringBuilder, name: String) {
             for (i in name.indices) {
                 val c = name[i]
@@ -202,6 +205,8 @@ public class CssTokenizer(private val source: String) {
                 else -> null
             }
             when {
+                // What reads the blocks goes down by recursion, so a page cannot nest them without end.
+                opens != null && stack.size >= MAX_NESTING -> items.add(CssToken(CssTokenType.BAD_STRING, start = start, end = pos))
                 opens != null -> { stack.add(Frame(token.type, token.text, start, opens, items)); items = ArrayList() }
                 token.type == CssTokenType.CLOSE -> if (stack.isNotEmpty() && stack.last().close == token.text[0]) close(pos) else items.add(token)
                 else -> items.add(token)
@@ -413,6 +418,7 @@ public class CssTokenizer(private val source: String) {
     }
 
     public companion object {
+        private const val MAX_NESTING = 256
         public fun tokenize(source: String): List<CssToken> = CssTokenizer(source).readAll()
     }
 }

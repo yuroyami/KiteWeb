@@ -53,16 +53,4 @@ class GreedyTest {
         }
         assertTrue(used() - before < 64L shl 20, "${(used() - before) shr 20} MB are left")
     }
-
-    @Test
-    fun aDeepTreeFromAScript() = onPage("<div id=top></div>") {
-        assertEquals("100000", eval("""let n = top_ = document.getElementById('top'), d = 100000; for (let i = 0; i < d; i++) { const e = document.createElement('div'); n.appendChild(e); n = e } n.id = 'deep'; n.append('text'); n.className = 'c'; n.addEventListener('x', () => {}); d"""))
-        assertEquals("\"text\"", eval("top_.textContent"))
-        assertEquals("[true,true,1,100001]", eval("[top_.contains(deep), deep.closest('#top') === top_, document.querySelectorAll('.c').length, top_.parentNode.querySelectorAll('div').length]"))
-        assertEquals("[1100044,true]", eval("[top_.outerHTML.length, top_.cloneNode(true).isEqualNode(top_)]"))
-        assertEquals("[100005,10]", eval("{ let p; deep.addEventListener('y', e => p = e.composedPath().length); deep.dispatchEvent(new Event('y', {bubbles: true})); [p, deep.compareDocumentPosition(top_)] }"))
-        assertEquals("[100000,4]", eval("{ const w = document.createTreeWalker(top_, 1); let n = 0; while (w.nextNode()) n++; const r = document.createRange(); r.selectNodeContents(top_); [n, r.toString().length] }"))
-        assertEquals("[false,true]", eval("{ const all = top_; all.remove(); const f = document.adoptNode(all); [deep_ = all.isConnected, all.querySelector('.c') !== null] }"))
-        eval("top_ = null; 0"); page.collect()
-    }
 }

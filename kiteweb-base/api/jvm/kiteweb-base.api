@@ -55,6 +55,7 @@ public final class io/github/yuroyami/kiteweb/base/CssToken {
 
 public final class io/github/yuroyami/kiteweb/base/CssToken$Companion {
 	public final fun equalsAscii (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun escape (Ljava/lang/String;)Ljava/lang/String;
 	public final fun formatNumber (D)Ljava/lang/String;
 	public final fun text (Ljava/util/List;)Ljava/lang/String;
 	public final fun writeAll (Ljava/lang/StringBuilder;Ljava/util/List;)V

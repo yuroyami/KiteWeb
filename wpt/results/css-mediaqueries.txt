@@ -1,0 +1,55 @@
+# css/mediaqueries of the Web Platform Tests: 292 of 351 tests in 28 files pass. 19 files are clean, 1 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+css/mediaqueries/aspect-ratio-calc-negative.html 8/18
+  - @media (min-aspect-ratio: calc(1)/2): assert_equals: expected true but got false
+  - @media (min-aspect-ratio: calc(-1)/2): assert_equals: expected true but got false
+  - @media not (max-aspect-ratio: calc(-1)/2): assert_equals: expected true but got false
+  - and 7 more
+css/mediaqueries/aspect-ratio-serialization.html 1/1
+css/mediaqueries/at-custom-media-cssom.html 0/10
+  - CSSCustomMediaRule true: assert_equals: expected 1 but got 0
+  - CSSCustomMediaRule false: assert_equals: expected 1 but got 0
+  - CSSCustomMediaRule empty: assert_equals: expected 1 but got 0
+  - and 7 more
+css/mediaqueries/at-custom-media-parsing.html 7/14
+  - @custom-media --query (max-width: 30em) is valid: assert_equals: expected 1 but got 0
+  - @custom-media --query (color), (hover) is valid: assert_equals: expected 1 but got 0
+  - @custom-media --query not all and (hover: hover) is valid: assert_equals: expected 1 but got 0
+  - and 4 more
+css/mediaqueries/display-mode.html 17/18
+  - Should be known: '(display-mode: application)': assert_true: expected true got false
+css/mediaqueries/dynamic-range.html 23/23
+css/mediaqueries/forced-colors.html 16/16
+css/mediaqueries/inverted-colors.html 15/15
+css/mediaqueries/match-media-parsing.html 34/34
+css/mediaqueries/media-query-matches-in-iframe.html 0/22
+  - matchMedia('(max-width: 150px)').matches should update immediately: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - matchMedia('(width: 100px)').matches should update immediately: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - matchMedia('(orientation: portrait)').matches should update immediately: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 19 more
+css/mediaqueries/mq-dynamic-empty-children.html 0/1
+  - Dynamic evaluation of media queries works fine in presence of empty media rule: assert_equals: Should start red expected "rgb(255, 0, 0)" but got "rgb(0, 255, 0)"
+css/mediaqueries/mq-escaped-serialization.html 1/1
+css/mediaqueries/mq-invalid-media-type-005.html 1/1
+css/mediaqueries/mq-invalid-media-type-layer-002.html 1/1
+css/mediaqueries/mq-unknown-feature-custom-property.html 1/1
+css/mediaqueries/nested-media-queries.html 1/1
+css/mediaqueries/overflow-media-features.html 28/28
+css/mediaqueries/prefers-bold-text.html 17/22
+  - Should be known: '(prefers-bold-text)': assert_true: expected true got false
+  - Should be known: '(prefers-bold-text: no-preference)': assert_true: expected true got false
+  - Should be known: '(prefers-bold-text: bold)': assert_true: expected true got false
+  - and 2 more
+css/mediaqueries/prefers-color-scheme.html 18/18
+css/mediaqueries/prefers-contrast.html 26/26
+css/mediaqueries/prefers-reduced-data.html 17/17
+css/mediaqueries/prefers-reduced-motion.html 16/16
+css/mediaqueries/prefers-reduced-transparency.html 17/17
+css/mediaqueries/relative-units-005.html 0/3
+  - ex unit in media queries should match initial font: assert_true: expected true got false
+  - ch unit in media queries should match initial font: assert_true: expected true got false
+  - ic unit in media queries should match initial font: assert_true: expected true got false
+css/mediaqueries/scripting.html 12/12
+css/mediaqueries/style-media-attribute-change-in-iframe.html 1/1
+css/mediaqueries/test_media_queries.html 0/0 [timeout]
+css/mediaqueries/update-media-feature.html 14/14

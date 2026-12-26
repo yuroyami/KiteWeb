@@ -139,7 +139,9 @@ internal fun Window.focus(e: KiteElement?) {
     if (e != null && !isFocusable(e)) return
     val old = focused?.takeIf { it.isConnected }
     if (old === e) return
+    val before = focused
     focused = e
+    styles.states.focusChanged(before, e)
     document.changed()
     if (old != null) { fire(old, "blur", "FocusEvent", "{\"composed\":true}"); fire(old, "focusout", "FocusEvent", "{\"bubbles\":true,\"composed\":true}") }
     if (focused !== e || e == null) return

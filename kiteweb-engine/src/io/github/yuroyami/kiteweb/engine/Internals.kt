@@ -215,6 +215,19 @@ internal fun Behaviours.internals() {
     h("shared") { c -> val e = page.engine!!; page.sharedMap ?: (e.evaluate(c.realm, "new Map()", "kiteweb:shared") as ScriptHandle).also { page.sharedMap = it } }
     h("startTimer") { c -> page.loop.startTimer(this, c.int(0), c.flag(1)) }
     h("stopTimer") { c -> page.loop.stopTimer(c.int(0)); Undefined }
+    h("adopt") { c ->
+        val n = page.objectAt(c.host(0)) as KiteNode
+        val e = page.engine!!
+        val list = c.handle(1)!!
+        val sheets = (0 until (e.get(c.realm, list, "length") as Number).toInt()).map { i ->
+            val s = (e.get(c.realm, list, "$i") as? HostObject)?.let { page.objectAt(it.id) } as? SheetObject ?: throw ScriptError("TypeError", "Failed to convert value to 'CSSStyleSheet'.")
+            if (!s.sheet.isConstructed) throw ScriptError("NotAllowedError", "Can't adopt non-constructed stylesheets.")
+            if (s.sheet.owner !== n.ownerDocument) throw ScriptError("NotAllowedError", "Sharing constructed stylesheets in multiple documents is not allowed.")
+            s.sheet
+        }
+        page.windows.firstOrNull { it.document === n.ownerDocument }?.styles?.adopt(n, sheets)
+        Undefined
+    }
     h("wantFrame") { page.loop.wantFrame(); Undefined }
     h("wantIdle") { c -> page.loop.wantIdle(this, c.int(0), c.number(1)); Undefined }
     h("nodeList") { c -> val l = List(c.size) { page.objectAt(c.host(it)) as KiteNode }; NodeListObject(null) { l } }

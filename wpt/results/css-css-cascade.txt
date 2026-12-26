@@ -1,0 +1,211 @@
+# css/css-cascade of the Web Platform Tests: 467 of 658 tests in 99 files pass. 45 files are clean, 3 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+css/css-cascade/all-prop-initial-xml.html 3/3
+css/css-cascade/all-prop-revert-layer-noop.html 0/0 [error: Uncaught ReferenceError: HTML5_ELEMENTS is not defined]
+css/css-cascade/all-prop-revert-layer.html 0/0 [error: Uncaught TypeError: cannot read property 'startsWith' of undefined]
+css/css-cascade/all-prop-revert-noop.html 0/0 [error: Uncaught ReferenceError: HTML5_ELEMENTS is not defined]
+css/css-cascade/at-scope-parsing.html 30/43
+  - @scope (.a) to (&) is valid: assert_equals: expected "@scope (.a) to (&) {\n}" but got "@scope (.a) to (:scope) {\n}"
+  - @scope (.a) to (& > &) is valid: assert_equals: expected "@scope (.a) to (& > &) {\n}" but got "@scope (.a) to (:scope > :scope) {\n}"
+  - @scope () is not valid: assert_equals: expected 0 but got 1
+  - and 10 more
+css/css-cascade/at-scope-relative-syntax.html 8/8
+css/css-cascade/declaration-context.html 8/28
+  - @position-try declarations parsed in stylesheet: CSSPositionTryRule is not defined
+  - @position-try declarations inserted with stylesheet: Failed to parse the rule '@position-try --fallback { left: 0px; width: 105px; height: var(--allowed-height); place-self: center; border-collapse: collapse; display: grid; position: static; all: var(--
+  - @position-try declarations inserted into stylesheet: Failed to parse the rule '@position-try --fallback { left: 0px; width: 105px; height: var(--allowed-height); place-self: center; border-collapse: collapse; display: grid; position: static; all: var(--
+  - and 17 more
+css/css-cascade/duplicate-stylesheets.html 16/17
+  - Identical implicitly scoped sheets keep their own scope roots: assert_not_equals: implicitly scoped duplicate does not apply outside either subtree got disallowed value "rgb(255, 0, 0)"
+css/css-cascade/idlharness.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/css-cascade.idl."
+css/css-cascade/import-conditions.html 11/29
+  - supports(display:block) is a valid import condition: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+  - supports((display:flex)) is a valid import condition: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+  - supports((display:block) and (display:flex)) is a valid import condition: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+  - and 15 more
+css/css-cascade/import-inline-after-data-document.html 2/2
+css/css-cascade/import-mime-type-quirks.html 6/7
+  - Cross-origin @import with text/css: assert_true: styles should apply expected true got false
+css/css-cascade/important-vs-inline-001.html 4/4
+css/css-cascade/important-vs-inline-002.html 4/4
+css/css-cascade/important-vs-inline-003.html 1/1
+css/css-cascade/inherit-initial.html 4/4
+css/css-cascade/inline-style-background.html 1/1
+css/css-cascade/layer-basic.html 34/34
+css/css-cascade/layer-counter-style-override.html 4/4
+css/css-cascade/layer-cssom-insert-after-style.html 12/12
+css/css-cascade/layer-cssom-order-reverse-at-property.html 0/2
+  - Insert layer invalidates @property: assert_equals: expected "rgb(0, 128, 0)" but got "red"
+  - Delete layer invalidates @property: assert_equals: expected "rgb(0, 128, 0)" but got "green"
+css/css-cascade/layer-cssom-order-reverse.html 2/4
+  - Insert layer invalidates @font-face: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'load' of undefined"
+  - Delete layer invalidates @font-face: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'load' of undefined"
+css/css-cascade/layer-font-face-override.html 0/4
+  - @font-face unlayered overrides layered: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'load' of undefined"
+  - @font-face override between layers: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'load' of undefined"
+  - @font-face override update with appended sheet 1: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'load' of undefined"
+  - and 1 more
+css/css-cascade/layer-import.html 24/24
+css/css-cascade/layer-important.html 9/9
+css/css-cascade/layer-keyframes-override.html 0/4
+  - @keyframes unlayered overrides layered: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
+  - @keyframes override between layers: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
+  - @keyframes override update with appended sheet 1: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
+  - and 1 more
+css/css-cascade/layer-media-query.html 0/8
+  - A1 Basic: assert_equals: A1 Basic expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+  - A2 Basic: assert_equals: A2 Basic expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+  - B1 Basic import: assert_equals: B1 Basic import expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+  - and 5 more
+css/css-cascade/layer-order-invalidation-shadow-dom.html 0/3
+  - :host styles update after a layer order change: cannot read property 'append' of null
+  - ::slotted() styles update after a layer order change: cannot read property 'append' of null
+  - ::part() styles update after a layer order change: cannot read property 'firstElementChild' of null
+css/css-cascade/layer-property-override.html 1/4
+  - @property unlayered overrides layered: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+  - @property override between layers: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+  - @property override update with appended sheet 1: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+css/css-cascade/layer-replaceSync-clears-stale.html 1/1
+css/css-cascade/layer-rule-invalid-name.html 4/4
+css/css-cascade/layer-rules-cssom.html 9/9
+css/css-cascade/layer-statement-before-import.html 7/7
+css/css-cascade/layer-stylesheet-multi-adoption.html 1/1
+css/css-cascade/layer-vs-inline-style.html 4/4
+css/css-cascade/layers-basic.html 1/1
+css/css-cascade/parsing/all-invalid.html 7/7
+css/css-cascade/parsing/all-valid.html 3/3
+css/css-cascade/parsing/layer-import-parsing.html 13/13
+css/css-cascade/parsing/layer.html 11/11
+css/css-cascade/parsing/supports-import-parsing.html 24/24
+css/css-cascade/presentational-hints-cascade.html 3/3
+css/css-cascade/presentational-hints-rollback.html 0/16
+  - #tests > * 1: assert_equals:  <img class="revert-1" src="/css/support/60x60-green.png" width="44" data-expected-client-width="60" height="33" data-expected-client-height="60"> clientWidth expected (number) 60 but g
+  - #tests > * 2: assert_equals:  <img class="revert-2" src="/css/support/60x60-green.png" width="44" data-expected-client-width="60" height="33" data-expected-client-height="60"> clientWidth expected (number) 60 but g
+  - #tests > * 3: assert_equals:  <img class="revert-3" src="/css/support/60x60-green.png" width="44" data-expected-client-width="60" height="33" data-expected-client-height="60"> clientWidth expected (number) 60 but g
+  - and 13 more
+css/css-cascade/revert-layer-008.html 0/1
+  - 'revert-layer' should revert font-size to 20px and trigger a smooth transition: assert_equals: expected "15px" but got "20px"
+css/css-cascade/revert-rule-basic.html 4/4
+css/css-cascade/revert-rule-custom-property.html 1/1
+css/css-cascade/revert-rule-important.html 3/3
+css/css-cascade/revert-rule-layer.html 2/2
+css/css-cascade/revert-rule-revert-layer.html 5/5
+css/css-cascade/revert-rule-shadow.html 12/12
+css/css-cascade/revert-val-003.html 0/1
+  - revert works with transitions: assert_not_equals: Margin mid transition got disallowed value "0px"
+css/css-cascade/revert-val-004.html 1/1
+css/css-cascade/revert-val-005.html 1/2
+  - The revert keyword works with physical properties: assert_equals: expected "21.44px" but got "0px"
+css/css-cascade/revert-val-006.html 0/1
+  - The revert keyword works with @keyframes: assert_equals: expected "21.44px" but got "0px"
+css/css-cascade/revert-val-007.html 0/1
+  - A @keyframe animation with revert works when applied to multiple identical elements: assert_equals: expected "21.44px" but got "0px"
+css/css-cascade/revert-val-008.html 0/1
+  - The revert keyword works in the final frame of a web animation: not a function
+css/css-cascade/revert-val-009.html 0/1
+  - The revert keyword works in implicit keyframes: not a function
+css/css-cascade/revert-val-010.html 0/1
+  - The revert works when appearing in setKeyframes: not a function
+css/css-cascade/revert-val-011.html 3/3
+css/css-cascade/scope-container.html 0/1
+  - Style rules within @container are scoped: assert_equals: expected "1" but got "auto"
+css/css-cascade/scope-cssom.html 13/13
+css/css-cascade/scope-declarations.html 4/5
+  - Scoped declarations apply to implicit scoping root: assert_equals: expected "1" but got "auto"
+css/css-cascade/scope-deep.html 1/1
+css/css-cascade/scope-evaluation.html 22/26
+  - Scope can not match its own root without :scope: assert_equals: expected "rgb(0, 0, 0)" but got "rgb(0, 128, 0)"
+  - The scoping limit is not in scope: assert_equals: expected "rgb(0, 0, 0)" but got "rgb(0, 128, 0)"
+  - Simulated inclusive scoping limit: assert_equals: expected "rgb(0, 0, 0)" but got "rgb(0, 128, 0)"
+  - and 1 more
+css/css-cascade/scope-focus.html 0/4
+  - :focus via :scope in subject: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - :focus via :scope in non-subject: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - :focus in limit, :scope in subject: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 1 more
+css/css-cascade/scope-hover.html 0/4
+  - :hover via :scope in subject: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - :hover via :scope in non-subject: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - :hover in limit, :scope in subject: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - and 1 more
+css/css-cascade/scope-implicit-constructed-document.html 11/14
+  - :scope in implicit @scope in a constructed stylesheet adopted by a document does not match any element: assert_equals: expected "auto" but got "1"
+  - Scoped declarations in implicit @scope in a constructed stylesheet adopted by a document do not match any element: assert_equals: expected "auto" but got "1"
+  - Child combinator in implicit @scope in a constructed stylesheet adopted by a document matches only the root element: assert_equals: expected "auto" but got "1"
+css/css-cascade/scope-implicit-external.html 0/2
+  - @scope with external stylesheet through link element: assert_equals: expected "1" but got "auto"
+  - @scope with external stylesheet through @import: assert_equals: expected "1" but got "auto"
+css/css-cascade/scope-implicit-remove-sheet.html 2/2
+css/css-cascade/scope-implicit-sibling-mutations.html 0/1
+  - Sibling implicit scopes update independently when sheets move or disappear: assert_equals: Separate scopes: fixture background expected "rgba(0, 0, 0, 0)" but got "rgb(0, 0, 255)"
+css/css-cascade/scope-implicit.html 3/11
+  - @scope without prelude implicitly scopes to parent of owner node: assert_equals: expected "auto" but got "1"
+  - :scope can style implicit root: assert_equals: expected "1" but got "auto"
+  - @scope works with two identical stylesheets: assert_equals: expected "auto" but got "1"
+  - and 5 more
+css/css-cascade/scope-import-implicit.html 1/2
+  - Scope-imported rule applies within implicit scope: assert_equals: expected "1" but got ""
+css/css-cascade/scope-import-inner-scope.html 1/2
+  - @scope within scope-imported stylesheet matches: assert_equals: expected "1" but got ""
+css/css-cascade/scope-import-multiple.html 1/2
+  - A stylesheet may be imported multiple times, and scoped differently: assert_equals: expected "1" but got ""
+css/css-cascade/scope-import-parent-pseudo.html 0/2
+  - The & selector matches the scoping root: assert_equals: expected "1" but got ""
+  - The & selector behaves like :scope: assert_equals: expected "1" but got ""
+css/css-cascade/scope-import-scope-end.html 1/2
+  - Scope-imported rule applies within scope, above limit: assert_equals: expected "1" but got ""
+css/css-cascade/scope-import-scope-pseudo.html 0/1
+  - The :scope pseudo-class works in imported stylesheets: assert_equals: expected "1" but got ""
+css/css-cascade/scope-import-scope-start.html 1/2
+  - Scope-imported rule applies within scope: assert_equals: expected "1" but got ""
+css/css-cascade/scope-insert-rule.html 4/5
+  - Inserted implicit @scope rule can use :scope and be removed: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
+css/css-cascade/scope-invalidation.html 14/31
+  - Element becoming scope root: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
+  - Element becoming scope root (selector list): assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
+  - Parent element becoming scope limit: assert_equals: expected "rgb(0, 0, 0)" but got "rgb(0, 128, 0)"
+  - and 14 more
+css/css-cascade/scope-layer.html 1/1
+css/css-cascade/scope-media.html 1/1
+css/css-cascade/scope-name-defining-rules.html 2/4
+  - @keyframes is unaffected by @scope: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
+  - @keyframes is unaffected by non-matching @scope: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
+css/css-cascade/scope-nesting.html 16/24
+  - Nesting-selector in <scope-end>: assert_equals: expected "1" but got "42"
+  - Implicit :scope in <scope-end>: assert_equals: expected "1" but got "42"
+  - Parent pseudo class within body of nested @scope: assert_equals: non-matching: DIVb c expected "auto" but got "1"
+  - and 5 more
+css/css-cascade/scope-overlapping-has.html 0/1
+  - :has() with inner :scope works when scopes overlap: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+css/css-cascade/scope-proximity.html 5/5
+css/css-cascade/scope-pseudo-element-matching.html 2/4
+  - Failed ::before match in inner @scope activation does not match ::marker: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 128, 0)"
+  - Failed @scope activation does not generate ::before: assert_equals: expected "none" but got "normal"
+css/css-cascade/scope-rule-attr-with-colons.html 1/1
+css/css-cascade/scope-shadow-host-outer-and-inner-scope.html 1/2
+  - Shadow root @scope rule applies to a host that no document @scope rule is scoped to: assert_equals: expected "1" but got "auto"
+css/css-cascade/scope-shadow.html 0/9
+  - @scope can match :host: assert_equals: expected "1" but got "auto"
+  - @scope can match :host(...): assert_equals: expected "1" but got "auto"
+  - :scope matches host via the scoping root: assert_equals: expected "1" but got "auto"
+  - and 6 more
+css/css-cascade/scope-sheet-invalidation.html 3/3
+css/css-cascade/scope-specificity.html 9/11
+  - @scope (#main) { & .b {  } } and :where(#main) .b: assert_equals: unscoped + scoped expected "2" but got "1"
+  - @scope { & .b {  } } and :where(:scope) .b: assert_equals: unscoped + scoped expected "2" but got "1"
+css/css-cascade/scope-start-mixed-case-type-selector.html 2/2
+css/css-cascade/scope-starting-style.html 0/1
+  - Style rules within @starting-style are scoped: assert_equals: expected "150px" but got "200px"
+css/css-cascade/scope-style-sharing-001.html 11/13
+  - @scope with sibling style sharing, first sibling has implicit scope: assert_equals: expected "1" but got "auto"
+  - @scope with sibling style sharing, second sibling has implicit scope: assert_equals: expected "1" but got "auto"
+css/css-cascade/scope-style-sharing-002.html 13/17
+  - @scope with cousin style sharing, second sibling parent does not have implicit scope: assert_equals: expected "auto" but got "1"
+  - @scope with cousin style sharing, first sibling parent does not have implicit scope: assert_equals: expected "auto" but got "1"
+  - @scope with cousin style sharing, second sibling does not have implicit scope: assert_equals: expected "1" but got "auto"
+  - and 1 more
+css/css-cascade/scope-supports.html 1/1
+css/css-cascade/scope-visited-cssom.html 15/16
+  - :not(:link) as scoping root: assert_equals: visited expected "rgb(255, 255, 255)" but got "rgb(0, 128, 0)"
+css/css-cascade/unset-value-storage.html 1/1

@@ -63,7 +63,7 @@ class WptTest {
         if (root == null) return
         val folders = (System.getenv("KITEWEB_WPT_FOLDERS") ?: "dom html/syntax").split(' ')
         val only = System.getenv("KITEWEB_WPT_ONLY")?.let { Regex(it) }
-        val out = File(System.getenv("KITEWEB_WPT_OUT") ?: "wpt/results").also { it.mkdirs() }
+        val out = File(System.getenv("KITEWEB_WPT_OUT") ?: "../wpt/results").also { it.mkdirs() }
         for (folder in folders) {
             val files = File(root, folder).walkTopDown().filter { it.isFile }.map { it.relativeTo(root).path }.sorted().mapNotNull { path ->
                 val name = path.substringAfterLast('/')

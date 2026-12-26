@@ -17,9 +17,10 @@ a page will be named `KiteWebView`.
 |---|---|
 | `kiteweb-base` | URLs, encodings, MIME types, host names, origins, public suffixes |
 | `kiteweb-dom` | the page tree, the HTML and XML parsers, selectors, ranges |
+| `kiteweb-css` | the CSS parser, the cascade and computed styles; no animations yet |
 | `kiteweb-script` | QuickJS in a cage: one block of memory that scripts cannot leave |
 | `kiteweb-protocol` | the messages between a page and the app around it |
-| `kiteweb-engine` | a page without a view: scripts, events, timers, fetch, forms, custom elements, frames |
+| `kiteweb-engine` | a page without a view: scripts, style sheets, events, timers, fetch, forms, custom elements, frames |
 
 The tree works alone, without a view and without scripts:
 

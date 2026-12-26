@@ -11,6 +11,45 @@ const pairList = (init, what) => {
 };
 const well = s => str(s).toWellFormed();
 
+// ---- Adopted style sheets ----
+
+const adoptedLists = new WeakMap();
+const adoptedOf = node => {
+  let a = adoptedLists.get(node);
+  if (!a) {
+    const tell = () => H.adopt(node, target.filter(() => true));
+    const target = [];
+    const proxy = new Proxy(target, {
+      set(t, k, v) {
+        const old = t[k], isIndex = typeof k === 'string' && /^\d+$/.test(k);
+        t[k] = v;
+        try { if (isIndex || k === 'length') tell(); } catch (e) { if (old === undefined && isIndex) t.length = +k; else t[k] = old; throw e; }
+        return true;
+      },
+      deleteProperty(t, k) { if (+k === t.length - 1) { t.length--; tell(); return true; } return false; },
+    });
+    adoptedLists.set(node, a = { target, proxy, tell });
+  }
+  return a;
+};
+for (const C of [G.Document, G.ShadowRoot]) defineProperty(C.prototype, 'adoptedStyleSheets', {
+  get: { get adoptedStyleSheets() { return adoptedOf(this).proxy; } }.__lookupGetter__('adoptedStyleSheets'),
+  set: { set adoptedStyleSheets(v) { const list = listOf(v), a = adoptedOf(this); H.adopt(this, list); a.target.length = 0; a.target.push(...list); } }.__lookupSetter__('adoptedStyleSheets'),
+  enumerable: true, configurable: true,
+});
+
+// ---- CSS ----
+
+{
+  const CSS = {
+    escape(ident) { need(1, arguments, "escape' on 'CSS"); return H.cssEscape(str(ident)); },
+    registerProperty(definition) { need(1, arguments, "registerProperty' on 'CSS"); if (!isObject(definition)) throw type("Failed to execute 'registerProperty' on 'CSS': parameter 1 is not of type 'PropertyDefinition'."); H.cssRegister(definition); },
+    supports(property, value) { need(1, arguments, "supports' on 'CSS"); return arguments.length > 1 ? H.cssSupports(str(property), str(value)) : H.cssSupports(str(property)); },
+  };
+  defineProperty(CSS, Symbol.toStringTag, { value: 'CSS', configurable: true });
+  defineProperty(G, 'CSS', { value: CSS, writable: true, configurable: true });
+}
+
 // ---- URL ----
 
 let paramsOf, setParams;

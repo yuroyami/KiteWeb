@@ -1,0 +1,83 @@
+# css/css-syntax of the Web Platform Tests: 386 of 527 tests in 46 files pass. 33 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+css/css-syntax/anb-parsing.html 65/67
+  - "1" becomes "1": assert_equals: expected "1" but got ""
+  - "+1" becomes "1": assert_equals: expected "1" but got ""
+css/css-syntax/anb-serialization.html 17/20
+  - "1" becomes "1": assert_equals: expected "1" but got ""
+  - "+1" becomes "1": assert_equals: expected "1" but got ""
+  - "0n + 1" becomes "1": assert_equals: expected "1" but got ""
+css/css-syntax/at-rule-in-declaration-list.html 2/6
+  - Allow @-rule with block inside style rule: assert_equals: expected "green" but got ""
+  - Allow @-rule with semi-colon inside style rule: assert_equals: expected "green" but got ""
+  - Allow @-rule with block inside page rule: assert_equals: expected "20px" but got ""
+  - and 1 more
+css/css-syntax/cdc-vs-ident-tokens.html 1/1
+css/css-syntax/charset-is-not-a-rule.html 1/1
+css/css-syntax/charset/page-windows-1251-charset-attribute-bogus.html 1/1
+css/css-syntax/charset/page-windows-1251-charset-attribute-empty.html 1/1
+css/css-syntax/charset/page-windows-1251-css-at-charset-1250-charset-attribute-windows-1253.html 1/1
+css/css-syntax/charset/page-windows-1251-css-at-charset-bogus-charset-attribute-windows-1250.html 1/1
+css/css-syntax/charset/page-windows-1251-css-at-charset-bogus.html 1/1
+css/css-syntax/charset/page-windows-1251-css-at-charset-utf16-ascii-only.html 1/1
+css/css-syntax/charset/page-windows-1251-css-at-charset-utf16.html 1/1
+css/css-syntax/charset/page-windows-1251-css-at-charset-utf16be.html 1/1
+css/css-syntax/charset/page-windows-1251-css-at-charset-windows-1250-in-utf16.html 1/1
+css/css-syntax/charset/page-windows-1251-css-at-charset-windows-1250-in-utf16be.html 1/1
+css/css-syntax/charset/page-windows-1251-css-http-bogus-at-charset-windows-1250.html 1/1
+css/css-syntax/charset/page-windows-1251-css-http-bogus.html 1/1
+css/css-syntax/charset/page-windows-1251-css-http-windows-1250-at-charset-windows-1253.html 0/1
+  - CSS charset: page windows-1251, CSS HTTP windows-1250, @charset windows-1253: assert_equals: expected "hidden" but got "visible"
+css/css-syntax/charset/page-windows-1251-css-no-decl.html 1/1
+css/css-syntax/charset/page-windows-1251-css-utf8-bom.html 1/1
+css/css-syntax/charset/page-windows-1252-http-windows-1251-css-utf8-bom.html 1/1
+css/css-syntax/charset/xml-stylesheet-page-windows-1251-charset-attribute-windows-1250.xhtml 0/1
+  - CSS charset: page windows-1251, charset attribute bogus: assert_equals: expected "hidden" but got "visible"
+css/css-syntax/custom-property-rule-ambiguity.html 1/4
+  - Rule that looks like a custom property declaration is ignored: assert_equals: expected 2 but got 3
+  - Rule that looks like an invalid custom property declaration is ignored: assert_equals: expected 2 but got 3
+  - Nested rule that looks like a custom property declaration: assert_equals: expected "hover { }\n    .b { }" but got "hover { } .b { }"
+css/css-syntax/decimal-point-before-exponent.html 36/36
+css/css-syntax/decimal-points-in-numbers.html 6/6
+css/css-syntax/declarations-trim-whitespace.html 9/9
+css/css-syntax/escaped-eof.html 1/5
+  - Escaped EOF turns into a U+FFFD in a hash token, makes it 'ID' type.: '#foo\' is not a valid selector.
+  - Escaped EOF turns into a U+FFFD in an ident token.: assert_equals: expected "foo\\" but got "foo\ufffd"
+  - Escaped EOF turns into a U+FFFD in a dimension token.: assert_equals: expected "1foo\\" but got "1foo\ufffd"
+  - and 1 more
+css/css-syntax/ident-three-code-points.html 8/8
+css/css-syntax/inclusive-ranges.html 37/38
+  - "foo: 0
+css/css-syntax/input-preprocessing.html 5/12
+  - "fooU+d800" becomes "foo�": assert_equals: expected "foo\ufffd" but got "fooU+d800"
+  - "fU+d800oo" becomes "f�oo": assert_equals: expected "f\ufffdoo" but got "fU+d800oo"
+  - "U+d800foo" becomes "�foo": assert_equals: expected "\ufffdfoo" but got "U+d800foo"
+  - and 4 more
+css/css-syntax/invalid-margin-trim-block-balancing.html 1/1
+css/css-syntax/invalid-nested-rules.html 1/1
+css/css-syntax/invalid-shape-block-balancing.html 1/1
+css/css-syntax/non-ascii-codepoints.html 15/15 [error: Uncaught TypeError: cannot read property '0' of undefined]
+css/css-syntax/parse-invalid-input.html 8/8
+css/css-syntax/serialize-consecutive-tokens.html 57/72
+  - Serialization of consecutive foo and url(bar) tokens.: assert_equals: Result must end with url(bar) expected "url(bar)" but got "l(\"bar\")"
+  - Serialization of consecutive foo and --> tokens.: assert_not_equals: Result must have a comment between foo and --> got disallowed value "foo-->"
+  - Serialization of consecutive @foo and url(bar) tokens.: assert_equals: Result must end with url(bar) expected "url(bar)" but got "l(\"bar\")"
+  - and 12 more
+css/css-syntax/serialize-escape-identifiers.html 1/1
+css/css-syntax/trailing-braces.html 1/1
+css/css-syntax/unclosed-constructs.html 4/4
+css/css-syntax/unclosed-url-at-eof.html 2/2
+css/css-syntax/unicode-range-selector.html 1/1
+css/css-syntax/urange-parsing.html 1/95
+  - "u/**/+/**/a/**/?" => "U+A0-AF": assert_equals: expected "U+A0-AF" but got ""
+  - "u+abc" => "U+ABC": assert_equals: expected "U+ABC" but got ""
+  - "U+abc" => "U+ABC": assert_equals: expected "U+ABC" but got ""
+  - and 91 more
+css/css-syntax/url-whitespace-consumption.html 1/1
+css/css-syntax/var-with-blocks.html 8/14
+  - Whole-value block with var(): assert_equals: expected "{var(--x)}" but got "rgb(2, 2, 2)"
+  - Whole-value block with var() (spaces): assert_equals: expected "{ var(--x) }" but got "rgb(2, 2, 2)"
+  - Trailing block, leading var(): assert_equals: expected "rgb(1, 1, 1)" but got ""
+  - and 3 more
+css/css-syntax/vertical-tab-is-not-whitespace.html 49/49
+css/css-syntax/whitespace.html 31/31

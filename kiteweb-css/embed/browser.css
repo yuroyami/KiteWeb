@@ -1,0 +1,160 @@
+/* The rules every page starts with, after the rendering section of the HTML standard. */
+@namespace "http://www.w3.org/1999/xhtml";
+@namespace svg "http://www.w3.org/2000/svg";
+@namespace math "http://www.w3.org/1998/Math/MathML";
+
+area, base, basefont, datalist, head, link, meta, noembed, noframes, param, script, style, template, title { display: none }
+[hidden]:not([hidden=until-found i]):not(embed) { display: none }
+[hidden=until-found i] { content-visibility: hidden }
+input[type=hidden i] { display: none !important }
+
+html, body, address, blockquote, center, dialog, div, figure, figcaption, footer, form, header, hr, legend, listing, main, p, plaintext, pre, search, xmp, article, aside, h1, h2, h3, h4, h5, h6, hgroup, nav, section, dir, dd, dl, dt, menu, ol, ul, details, summary, optgroup, option, fieldset, frameset, frame { display: block }
+slot { display: contents }
+body { margin: 8px }
+address { font-style: italic }
+blockquote, figure { margin: 1em 40px }
+center { text-align: -webkit-center }
+hr { overflow: hidden; color: gray; border: 1px inset; margin: 0.5em auto; unicode-bidi: isolate }
+p, dl { margin-block: 1em }
+listing, plaintext, pre, xmp { font-family: monospace; white-space: pre; margin-block: 1em }
+
+h1 { font-size: 2em; margin-block: 0.67em; font-weight: bold }
+h2 { font-size: 1.5em; margin-block: 0.83em; font-weight: bold }
+h3 { font-size: 1.17em; margin-block: 1em; font-weight: bold }
+h4 { margin-block: 1.33em; font-weight: bold }
+h5 { font-size: 0.83em; margin-block: 1.67em; font-weight: bold }
+h6 { font-size: 0.67em; margin-block: 2.33em; font-weight: bold }
+
+dir, menu, ol, ul { margin-block: 1em; padding-inline-start: 40px }
+dir, menu, ul { list-style-type: disc }
+ol { list-style-type: decimal }
+dir, menu, ol, ul { counter-reset: list-item }
+dd { margin-inline-start: 40px }
+li { display: list-item; text-align: match-parent }
+:is(dir, dl, menu, ol, ul) :is(dir, dl, menu, ol, ul) { margin-block: 0 }
+:is(dir, menu, ol, ul) :is(dir, menu, ul) { list-style-type: circle }
+:is(dir, menu, ol, ul) :is(dir, menu, ol, ul) :is(dir, menu, ul) { list-style-type: square }
+
+cite, dfn, em, i, var { font-style: italic }
+b, strong { font-weight: bolder }
+code, kbd, samp, tt { font-family: monospace }
+big { font-size: larger }
+small { font-size: smaller }
+sub { vertical-align: sub; font-size: smaller }
+sup { vertical-align: super; font-size: smaller }
+ruby { display: ruby; text-indent: 0 }
+rt { display: ruby-text; text-indent: 0; font-size: 50%; text-align: start; line-height: normal; white-space: nowrap }
+rp { display: none }
+ins, u { text-decoration: underline }
+del, s, strike { text-decoration: line-through }
+abbr[title], acronym[title] { text-decoration: underline dotted }
+mark { background: yellow; color: black }
+q::before { content: open-quote }
+q::after { content: close-quote }
+br { display: inline }
+nobr { white-space: nowrap }
+wbr { display: inline }
+nobr wbr { white-space: normal }
+bdi, bdo, output, [dir=auto i] { unicode-bidi: isolate }
+bdo, bdo[dir] { unicode-bidi: isolate-override }
+address, blockquote, center, dialog, div, figure, figcaption, footer, form, header, hr, legend, listing, main, p, plaintext, pre, search, xmp, article, aside, h1, h2, h3, h4, h5, h6, hgroup, nav, section, table, caption, colgroup, col, thead, tbody, tfoot, tr, td, th, dir, dd, dl, dt, menu, ol, ul, li, details, summary, fieldset { unicode-bidi: isolate }
+input[dir=auto i]:is([type=search i], [type=tel i], [type=url i], [type=email i]), textarea[dir=auto i], pre[dir=auto i] { unicode-bidi: plaintext }
+[dir=ltr i], bdi:dir(ltr), input[type=tel i]:dir(ltr), [dir=auto i]:dir(ltr) { direction: ltr }
+[dir=rtl i], bdi:dir(rtl), [dir=auto i]:dir(rtl) { direction: rtl }
+
+:any-link { color: -webkit-link; text-decoration: underline; cursor: pointer }
+:any-link:active { color: -webkit-activelink }
+:focus-visible { outline: auto 1px -webkit-focus-ring-color }
+
+table { display: table; box-sizing: border-box; border-spacing: 2px; border-collapse: separate; text-indent: initial; border-color: gray }
+caption { display: table-caption; text-align: -webkit-center }
+colgroup { display: table-column-group }
+col { display: table-column }
+thead { display: table-header-group; vertical-align: middle; border-color: inherit }
+tbody { display: table-row-group; vertical-align: middle; border-color: inherit }
+tfoot { display: table-footer-group; vertical-align: middle; border-color: inherit }
+table > tr { vertical-align: middle }
+tr { display: table-row; vertical-align: inherit; border-color: inherit }
+td, th { display: table-cell; vertical-align: inherit; padding: 1px }
+th { font-weight: bold; text-align: -internal-center }
+table > form, thead > form, tbody > form, tfoot > form, tr > form { display: none !important }
+
+input, select, button, textarea { display: inline-block; letter-spacing: initial; word-spacing: initial; line-height: initial; text-transform: initial; text-indent: initial; text-shadow: initial; text-align: start; margin: 0; font: 13.3333px Arial; color: fieldtext; cursor: text }
+input, textarea { padding: 1px 2px; background-color: field; border: 2px inset light-dark(#767676, #858585) }
+input:not([type=image i], [type=range i], [type=checkbox i], [type=radio i]) { overflow: clip }
+input[type=image i] { cursor: pointer; padding: 0; border: none; background: none }
+input:is([type=checkbox i], [type=radio i]) { margin: 3px 3px 3px 4px; padding: 0; border: none; background: none; box-sizing: border-box; width: 13px; height: 13px; cursor: default }
+input[type=radio i] { margin: 3px 3px 0 5px }
+input[type=range i] { margin: 2px; padding: 0; border: none; background: none; width: 129px; height: 16px; cursor: default }
+input[type=color i] { width: 50px; height: 27px; padding: 1px 2px; border: 1px solid buttonborder; background-color: buttonface; box-sizing: border-box; cursor: default }
+input[type=file i] { border: none; background: none; padding: 0; cursor: default; text-align: start; overflow: hidden }
+input[type=search i] { box-sizing: border-box }
+textarea { white-space: pre-wrap; overflow-wrap: break-word; overflow: auto; resize: both; border: 1px solid light-dark(#767676, #858585); padding: 2px; font-family: monospace; vertical-align: text-bottom }
+select { box-sizing: border-box; border: 1px solid light-dark(#767676, #858585); border-radius: 0; background-color: field; white-space: pre; cursor: default; align-items: center; overflow: visible }
+select:is([multiple], [size]:not([size=""], [size="0"], [size="1"])) { overflow-x: hidden; overflow-y: scroll; vertical-align: text-bottom; white-space: nowrap }
+optgroup { font-weight: bolder }
+option { font-weight: normal; padding: 0 2px 1px; white-space: nowrap; min-height: 1.2em }
+button, input:is([type=button i], [type=submit i], [type=reset i]), ::file-selector-button { display: inline-block; box-sizing: border-box; padding: 1px 6px; text-align: center; cursor: default; color: buttontext; background-color: buttonface; border: 2px outset buttonborder }
+input:is([type=button i], [type=submit i], [type=reset i]) { white-space: pre; user-select: none }
+input:disabled, textarea:disabled { cursor: default; color: light-dark(#545454, #aaaaaa); background-color: light-dark(rgba(239, 239, 239, 0.3), rgba(59, 59, 59, 0.3)); border-color: rgba(118, 118, 118, 0.3) }
+select:disabled { opacity: 0.7 }
+button:disabled, input:is([type=button i], [type=submit i], [type=reset i]):disabled { color: rgba(16, 16, 16, 0.3); background-color: rgba(239, 239, 239, 0.3); border-color: rgba(118, 118, 118, 0.3) }
+option:disabled, optgroup:disabled { color: light-dark(#808080, #aaaaaa) }
+::placeholder { color: light-dark(#757575, #a9a9a9); text-overflow: inherit; line-height: initial; white-space: pre; overflow-wrap: normal; user-select: none }
+textarea::placeholder { white-space: pre-wrap }
+progress { display: inline-block; appearance: auto; box-sizing: border-box; height: 1em; width: 10em; vertical-align: -0.2em }
+meter { display: inline-block; appearance: auto; box-sizing: border-box; height: 1em; width: 5em; vertical-align: -0.2em }
+output { display: inline }
+fieldset { margin-inline: 2px; border: 2px groove threedface; padding-block: 0.35em 0.625em; padding-inline: 0.75em; min-inline-size: min-content }
+legend { padding-inline: 2px }
+label { cursor: default }
+
+iframe { border: 2px inset; overflow: clip !important }
+img, video, canvas, iframe, embed, object, audio { overflow-clip-margin: content-box; overflow: clip }
+video { object-fit: contain }
+audio:not([controls]) { display: none !important }
+audio { width: 300px; height: 54px }
+img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }
+marquee { display: inline-block; text-align: initial; overflow: hidden; width: -webkit-fill-available }
+
+details > summary:first-of-type { display: list-item; counter-increment: list-item 0; list-style: disclosure-closed inside }
+details[open] > summary:first-of-type { list-style-type: disclosure-open }
+::details-content { display: block; content-visibility: hidden }
+details[open]::details-content { content-visibility: visible }
+
+dialog:not([open]) { display: none }
+dialog { position: absolute; inset-inline: 0; width: fit-content; height: fit-content; margin: auto; border: solid; padding: 1em; background-color: canvas; color: canvastext }
+dialog:modal { position: fixed; overflow: auto; inset-block: 0; max-width: calc(100% - 6px - 2em); max-height: calc(100% - 6px - 2em) }
+::backdrop { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.1) }
+[popover]:not(:popover-open):not(dialog[open]) { display: none }
+dialog:popover-open { display: block }
+[popover] { position: fixed; inset: 0; width: fit-content; height: fit-content; margin: auto; border: solid; padding: 0.25em; overflow: auto; color: canvastext; background-color: canvas }
+[popover]::backdrop { background: transparent }
+:popover-open::backdrop { position: fixed; inset: 0; pointer-events: none !important }
+
+::marker { unicode-bidi: isolate; font-variant-numeric: tabular-nums; text-transform: none; text-indent: 0 !important; text-align: start !important; white-space: pre }
+::selection { color: highlighttext; background-color: highlight }
+
+[contenteditable]:not([contenteditable=false i]) { overflow-wrap: break-word; white-space-collapse: preserve }
+[contenteditable=plaintext-only i] { white-space-collapse: preserve }
+noscript { display: inline }
+
+svg|svg:not(:root), svg|image, svg|marker, svg|pattern, svg|symbol { overflow: hidden }
+svg|svg:not(:root), svg|symbol { transform-origin: 0 0 }
+svg|* { transform-origin: 0 0; transform-box: view-box }
+svg|svg:not(:is(svg|*) > svg|svg) { transform-origin: 50% 50%; transform-box: border-box }
+svg|title, svg|desc, svg|metadata, svg|defs, svg|linearGradient, svg|radialGradient, svg|stop, svg|clipPath, svg|mask, svg|marker, svg|pattern, svg|filter, svg|symbol, svg|script, svg|style { display: none }
+svg|foreignObject { display: block; overflow: hidden }
+svg|text { white-space-collapse: collapse; text-indent: 0 }
+svg|a:any-link { cursor: pointer }
+
+math|math { display: inline math; direction: ltr; text-indent: 0; font-family: math; font-style: normal; font-weight: normal; letter-spacing: normal; line-height: normal; word-spacing: normal; text-shadow: none; math-style: compact; math-shift: normal; math-depth: auto-add }
+math|math[display=block i] { display: block math; math-style: normal }
+math|math[display=inline i] { display: inline math; math-style: compact }
+math|semantics > :not(:first-child), math|annotation, math|annotation-xml, math|mphantom[hidden] { display: none }
+math|mphantom { visibility: hidden }
+math|merror { border: 1px solid red; background-color: lightyellow }
+math|msub > :not(:first-child), math|msup > :not(:first-child), math|msubsup > :not(:first-child), math|mmultiscripts > :not(:first-child), math|munder > :not(:first-child), math|mover > :not(:first-child), math|munderover > :not(:first-child) { math-depth: add(1); math-style: compact; font-size: math }
+math|mfrac > * { math-depth: auto-add; math-style: compact }
+math|mroot > :not(:first-child) { math-depth: add(2); math-style: compact }
+math|ms { display: inline math }

@@ -1,0 +1,42 @@
+# css/css-nesting of the Web Platform Tests: 114 of 134 tests in 26 files pass. 19 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+css/css-nesting/block-skipping.html 1/1
+css/css-nesting/cssom.html 12/14
+  - Simple CSSOM manipulation of subrules 7: assert_equals: @supports is added expected ".a {\n  color: red;\n  & .b { color: green; }\n  @supports selector(&) {\n  & div { font-size: 10px; }\n}\n  & .c { color: blue; }\n}" but got ".a {\n  colo
+  - Simple CSSOM manipulation of subrules 10: assert_equals: invalid rule containing ampersand is kept in serialization expected ".a {\n  :is(!& .foo, .b) { color: green; }\n}" but got ".a {\n  & :is(.b) { color: green; }\n}"
+css/css-nesting/implicit-nesting-ident-recovery.html 2/2
+css/css-nesting/implicit-nesting-ident.html 1/1
+css/css-nesting/invalid-inner-rules.html 0/2
+  - Simple CSSOM manipulation of subrules: assert_equals: expected "div {\n  @media screen {\n  &.a { color: red; }\n}\n}" but got "div {\n  @media screen {\n    &.a { color: red; }\n  }\n}"
+  - Simple CSSOM manipulation of subrules 1: assert_throws_dom: function "() => { ss.cssRules[0].cssRules[0].insertRule('@font-face {}', 0); }" threw object "SyntaxError: Failed to parse the rule '@font-face {}'." that is not a DOMException Hier
+css/css-nesting/invalidation-001.html 1/1
+css/css-nesting/invalidation-002.html 1/1
+css/css-nesting/invalidation-003.html 1/1
+css/css-nesting/invalidation-004.html 1/1
+css/css-nesting/mixed-declarations-rules.html 1/1
+css/css-nesting/nested-declarations-clone-independence.html 1/1
+css/css-nesting/nested-declarations-cssom-whitespace.html 0/2
+  - Empty CSSNestedDeclarations do not affect outer serialization: assert_equals: expected ".a {\n  & { }\n  & { }\n}" but got ".a {\n  & { }\n  \n  & { }\n  \n}"
+  - Empty CSSNestedDeclarations do not affect outer serialization (nested grouping rule): assert_equals: expected "@media (width > 1px) {\n  & { }\n  & { }\n}" but got "@media (width > 1px) {\n  & { }\n  \n  & { }\n  \n}"
+css/css-nesting/nested-declarations-cssom.html 12/12
+css/css-nesting/nested-declarations-matching.html 11/11
+css/css-nesting/nested-error-recovery.html 4/4
+css/css-nesting/nested-media-in-layer.html 1/1
+css/css-nesting/nested-rule-cssom-invalidation.html 5/5
+css/css-nesting/nesting-braces-in-strings.html 8/8
+css/css-nesting/nesting-layer.html 0/1
+  - @layer can be nested: assert_equals: expected "1" but got "0"
+css/css-nesting/nesting-revert-rule.html 4/4
+css/css-nesting/parsing.html 32/32
+css/css-nesting/serialize-group-rules-with-decls.html 5/15
+  - Mixed declarations/rules are on two lines.: assert_equals: Mixed declarations/rules are on two lines. expected "div {\n  @media screen {\n  color: red; background-color: green;\n}\n}" but got "div {\n  @media screen {\n    color: red; backgroun
+  - Implicit rule is serialized: assert_equals: Implicit rule is serialized expected "div {\n  @supports selector(&) {\n  color: red; background-color: green;\n}\n  &:hover { color: navy; }\n}" but got "div {\n  @supports selector(&)
+  - Implicit rule not removed: assert_equals: Implicit rule not removed expected "div {\n  @media screen {\n  & { color: red; }\n}\n}" but got "div {\n  @media screen {\n    & { color: red; }\n  }\n}"
+  - and 7 more
+css/css-nesting/set-selector-text.html 5/7
+  - Outer selectorText text mutation with inner @container rule: assert_equals: z-index of "ax" element before selectorText mutation expected "1" but got "auto"
+  - Outer selectorText text mutation with inner @scope rule: assert_equals: z-index of "ax" element after selectorText mutation expected "auto" but got "1"
+css/css-nesting/style-rule-style-after-insert-rule.html 3/3
+css/css-nesting/top-level-is-scope.html 2/2
+css/css-nesting/top-level-parent-pseudo-specificity.html 0/1
+  - CSS Nesting: Specificity of top-level '&': assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"

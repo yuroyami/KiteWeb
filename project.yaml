@@ -8,6 +8,7 @@ modules:
   - kiteweb-script
   - kiteweb-protocol
   - kiteweb-engine
+  - kiteweb-css
 
 plugins:
   - //build-plugins/abi-check

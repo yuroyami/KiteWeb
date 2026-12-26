@@ -45,6 +45,11 @@ Data and algorithms from others
 8. React 18.3.1 and ReactDOM 18.3.1, only in test resources
    Copyright Facebook, Inc. and its affiliates, licensed MIT.
 
+9. Property and type grammars of the CSS standards (webref)
+   Used in: kiteweb-css/embed/properties.txt and types.txt, which follow the
+   npm package @webref/css 8.8.4.
+   Copyright W3C, licensed MIT.
+
 The code for URLs, encodings, MIME types, host names and the bidirectional
 algorithm in kiteweb-base comes from KitePDF (https://github.com/yuroyami/KitePDF),
 Apache License 2.0.

@@ -52,6 +52,10 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     public val document: KiteDocument? get() = top?.document
     internal var viewport: ToPage.Viewport = ToPage.Viewport(1280f, 720f, 1f, 1280f, 720f, "{}")
 
+    internal var isDark = false
+    internal var isTouch = false
+    internal var reducesMotion = false
+
     /** Shared by the windows of the page: who reports errors for which window. */
     internal var sharedMap: ScriptHandle? = null
     internal val decoders = ArrayList<WebDecoder>()
@@ -296,7 +300,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
             is ToPage.Open -> open(message)
             is ToPage.Close -> close()
             is ToPage.ResponseStart, is ToPage.ResponseData, is ToPage.ResponseEnd -> loads.receive(message)
-            is ToPage.Viewport -> { viewport = message; loop.post { windows.forEach { it.fire(it, "resize", "UIEvent") } } }
+            is ToPage.Viewport -> { viewport = message; isDark = "\"dark\":true" in message.settings; isTouch = "\"touch\":true" in message.settings; reducesMotion = "\"calm\":true" in message.settings; windows.forEach { it.styles.viewportChanged() }; loop.post { windows.forEach { it.fire(it, "resize", "UIEvent") } } }
             is ToPage.Frame -> loop.frame(message.time)
             is ToPage.Evaluate -> loop.post { evaluate(message) }
             is ToPage.Expose -> top?.expose(message.name)

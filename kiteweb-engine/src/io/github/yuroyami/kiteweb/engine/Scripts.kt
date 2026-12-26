@@ -81,7 +81,7 @@ internal class Scripts(private val page: Page) {
 
         if (src == null) {
             val p = Pending(window, e, type, window.document.url).also { it.isInline = true }
-            if (type == Type.CLASSIC) { p.text = text; run(p); return }
+            if (type == Type.CLASSIC) { p.text = text; if (byParser && window.styles.blocking > 0) { p.isReady = true; window.waiting.parserBlocking = p } else run(p); return }
             queue(p, isAsync, true, byParser)
             loadInline(p, text)
             return
@@ -129,16 +129,19 @@ internal class Scripts(private val page: Page) {
     /** Runs the script that the parser waits for. False when it is still on its way. */
     fun runBlocking(window: Window): Boolean {
         val p = window.waiting.parserBlocking ?: return true
-        if (!p.isReady) return false
+        if (!p.isReady || window.styles.blocking > 0) return false
         window.waiting.parserBlocking = null
         run(p)
         return true
     }
 
+    /** The last sheet that a script waited for is here. */
+    fun stylesArrived(window: Window) { if (window.styles.blocking > 0 || window.isClosed) return; if (window.waiting.parserBlocking?.isReady == true) window.pump() else if (window.parser == null && window.readyState != "loading") afterParsing(window) }
+
     fun afterParsing(window: Window) {
         val deferred = window.waiting.deferred
         while (deferred.isNotEmpty()) {
-            if (!deferred.first().isReady) return
+            if (!deferred.first().isReady || window.styles.blocking > 0) return
             run(deferred.removeFirst())
         }
         window.contentIsLoaded()
@@ -356,16 +359,20 @@ internal class Scripts(private val page: Page) {
 @OptIn(InternalKiteWebApi::class)
 internal class Policy {
     private val scripts = ArrayList<List<String>>()
+    private val styles = ArrayList<List<String>>()
 
     /** Adds the policy of a header or a `<meta>`. */
     fun add(text: String) {
         for (policy in text.split(',')) {
             val directives = policy.split(';').map { it.trim().split(Regex("\\s+")) }.filter { it[0].isNotEmpty() }.associate { it[0].lowercase() to it.drop(1) }
             (directives["script-src"] ?: directives["default-src"])?.let { scripts.add(it) }
+            (directives["style-src"] ?: directives["default-src"])?.let { styles.add(it) }
         }
     }
 
-    fun allowsInline(e: KiteElement?, @Suppress("UNUSED_PARAMETER") text: String): Boolean = scripts.all { list ->
+    fun allowsInlineStyle(e: KiteElement?, text: String): Boolean = allows(styles, e, text)
+    fun allowsInline(e: KiteElement?, text: String): Boolean = allows(scripts, e, text)
+    private fun allows(all: List<List<String>>, e: KiteElement?, @Suppress("UNUSED_PARAMETER") text: String): Boolean = all.all { list ->
         val nonce = e?.attribute("nonce")
         val strict = list.any { it.startsWith("'nonce-") || it.startsWith("'sha") }
         if (nonce != null && "'nonce-$nonce'" in list) true else "'unsafe-inline'" in list && !strict

@@ -408,5 +408,4 @@ private fun dayOf(date: String): Long? {
 
 // The parts that need styles and boxes come with their step.
 internal fun Behaviours.network() {}
-internal fun Behaviours.styles() {}
 internal fun Behaviours.layout() {}

@@ -82,10 +82,21 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
         e.drop(main); e.drop(tools)
     }
 
+    /** The sheets and the styles of the present document. */
+    lateinit var styles: Styles
+        private set
+
+    /** The size of the window in CSS pixels. */
+    var size: Pair<Double, Double> = 300.0 to 150.0
+        get() = if (parent == null) page.viewport.width.toDouble() to page.viewport.height.toDouble() else field
+    val isShown: Boolean get() = !isClosed
+
     private fun take(d: KiteDocument) {
         page.adoptDocument(d)
         d.listeners += observers
         document = d
+        styles = Styles(this)
+        styles.added(d)
     }
 
     fun replaceDocument(d: KiteDocument) {
@@ -271,7 +282,15 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
         }
     }
 
-    fun render() { observers.beforeRender() }
+    fun render() { styles.tellQueries(); observers.beforeRender() }
+
+    /** The element that the fragment of the address names. */
+    fun target(): KiteElement? {
+        val f = url.fragment?.takeIf { it.isNotEmpty() } ?: return null
+        return document.getElementById(f) ?: document.getElementById(KiteUrl.utf8Decode(KiteUrl.percentDecode(f)))
+    }
+    fun layoutForStyle(@Suppress("UNUSED_PARAMETER") e: KiteElement) {}
+    fun resolvedBox(@Suppress("UNUSED_PARAMETER") e: KiteElement, @Suppress("UNUSED_PARAMETER") pseudo: String?): io.github.yuroyami.kiteweb.css.ResolvedBox? = null
 
     // ---- Address and history ----
 

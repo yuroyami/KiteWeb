@@ -1,0 +1,199 @@
+# css/css-color of the Web Platform Tests: 10564 of 12765 tests in 70 files pass. 32 files are clean, 1 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+css/css-color/animation/color-composition.html 2/20
+  - Compositing CSS Animations: property <color> underlying [rgb(50, 50, 50)] from add [rgb(10, 10, 10)] to replace [rgb(30, 30, 30)] at (0) should be [rg: assert_equals: expected "rgb ( 60 , 60 , 60 ) " but got "rgb ( 50 , 50 , 50 ) "
+  - Compositing CSS Animations: property <color> underlying [rgb(50, 50, 50)] from add [rgb(10, 10, 10)] to replace [rgb(30, 30, 30)] at (0.2) should be [: assert_equals: expected "rgb ( 54 , 54 , 54 ) " but got "rgb ( 50 , 50 , 50 ) "
+  - Compositing CSS Animations: property <color> underlying [rgb(50, 50, 50)] from add [rgb(10, 10, 10)] to replace [rgb(30, 30, 30)] at (1) should be [rg: assert_equals: expected "rgb ( 30 , 30 , 30 ) " but got "rgb ( 50 , 50 , 50 ) "
+  - and 15 more
+css/css-color/animation/color-interpolation.html 12/192
+  - CSS Transitions: property <color> from neutral to [green] at (-0.3) should be [rgb(255, 255, 0)]: assert_equals: expected "rgb ( 255 , 255 , 0 ) " but got "rgb ( 0 , 128 , 0 ) "
+  - CSS Transitions: property <color> from neutral to [green] at (0) should be [rgb(255, 255, 0)]: assert_equals: expected "rgb ( 255 , 255 , 0 ) " but got "rgb ( 0 , 128 , 0 ) "
+  - CSS Transitions: property <color> from neutral to [green] at (0.3) should be [rgb(179, 217, 0)]: assert_equals: expected "rgb ( 179 , 217 , 0 ) " but got "rgb ( 0 , 128 , 0 ) "
+  - and 177 more
+css/css-color/animation/opacity-interpolation.html 13/120
+  - CSS Transitions: property <opacity> from neutral to [0.2] at (-0.3) should be [0.07]: assert_equals: expected "0.07 " but got "0.2 "
+  - CSS Transitions: property <opacity> from neutral to [0.2] at (0) should be [0.1]: assert_equals: expected "0.1 " but got "0.2 "
+  - CSS Transitions: property <opacity> from neutral to [0.2] at (0.3) should be [0.13]: assert_equals: expected "0.13 " but got "0.2 "
+  - and 104 more
+css/css-color/canvas-display-p3-gamut-mapping.html 0/17
+  - control: in-gamut color(display-p3 0.8 0.4 0.2) is unchanged on a display-p3 canvas: not a function
+  - oklch(90% 0.3 240) painted on a display-p3 canvas: not a function
+  - oklch(60% 0.35 60) painted on a display-p3 canvas: not a function
+  - and 14 more
+css/css-color/canvas-srgb-gamut-mapping.html 0/20
+  - control: in-gamut rgb(200 100 50) is unchanged on an sRGB canvas: not a function
+  - oklch(90% 0.35 0) painted on an sRGB canvas: not a function
+  - oklch(80% 0.35 30) painted on an sRGB canvas: not a function
+  - and 17 more
+css/css-color/color-initial-canvastext.html 2/2
+css/css-color/color-mix-currentcolor-parent-change.html 1/1
+css/css-color/color-mix-currentcolor-visited-getcomputedstyle.html 1/1
+css/css-color/color-mix-missing-components.html 1/3
+  - Property color value 'color-mix(in srgb, rgb(0 255 0 / 0.5), rgb(0 255 0 / none))': Colors do not match. Actual:   color(srgb 0 1 0 / 0.25) Expected: color(srgb 0 1 0 / 0.5). Error: assert_array_approx_equals: Numeric parameters are approximately equal. property 3, expected 0.5 +/- 0
+  - Property color value 'color-mix(in srgb, rgb(0 255 0 / none), rgb(0 255 0 / 0.5))': Colors do not match. Actual:   color(srgb 0 1 0 / 0.25) Expected: color(srgb 0 1 0 / 0.5). Error: assert_array_approx_equals: Numeric parameters are approximately equal. property 3, expected 0.5 +/- 0
+css/css-color/color-mix-variadic-computed-integration.html 8/9
+  - color-mix() with one color inside color-mix() with three colors: Colors do not match. Actual:   rgb(0, 0, 0) Expected: color(srgb 0.333333 0.333333 0.333333). Error: assert_array_approx_equals: Numeric parameters are approximately equal. property 0, expected 0.3333
+css/css-color/color-mix-variadic-invalidation.html 4/5
+  - color-mix() with one color and currentcolor is recomputed when the parent's color changes: Colors do not match. Actual:   rgb(0, 0, 0) Expected: color(srgb 0 0 0). Error: assert_equals: Color format is correct. expected "color(srgb   )" but got "rgb(, , )"
+css/css-color/computed-color.html 10/10
+css/css-color/contrast-color-currentcolor-inherited.html 0/1
+  - currentcolor inside contrast-color() computes to the keyword: assert_equals: white is contrast to black expected "rgb(255, 255, 255)" but got "rgba(0, 0, 0, 0)"
+css/css-color/inheritance.html 4/4
+css/css-color/light-dark-basic.html 2/2
+css/css-color/light-dark-currentcolor-in-color.html 1/1
+css/css-color/light-dark-image.html 12/35
+  - background-image: light-dark(url('light.png'), url('dark.png')): assert_not_equals: Should parse as valid: light-dark(url('light.png'), url('dark.png')) got disallowed value ""
+  - background-image: light-dark(none, url('dark.png')): assert_not_equals: Should parse as valid: light-dark(none, url('dark.png')) got disallowed value ""
+  - background-image: light-dark(url('light.png'), none): assert_not_equals: Should parse as valid: light-dark(url('light.png'), none) got disallowed value ""
+  - and 20 more
+css/css-color/nested-color-mix-with-currentcolor.html 2/2
+css/css-color/none-components-treated-as-zero.html 0/0 [error: Uncaught TypeError: not a function]
+css/css-color/parsing/alpha-color-computed.html 0/33
+  - Property color value 'alpha(from red / 0.5)': assert_true: 'alpha(from red / 0.5)' is a supported value for color. expected true got false
+  - Property color value 'alpha(from blue / 0)': assert_true: 'alpha(from blue / 0)' is a supported value for color. expected true got false
+  - Property color value 'alpha(from rebeccapurple / 1)': assert_true: 'alpha(from rebeccapurple / 1)' is a supported value for color. expected true got false
+  - and 30 more
+css/css-color/parsing/alpha-color-parsing-invalid.html 23/23
+css/css-color/parsing/alpha-color-parsing-valid.html 1/45
+  - e.style['color'] = "alpha(from red / 0.5)" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['color'] = "alpha(from blue / 1)" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['color'] = "alpha(from green / 0)" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 41 more
+css/css-color/parsing/color-computed-color-function.html 446/468
+  - Property color value 'color(srgb calc(50% + (sign(1em - 10px) * 10%)) 0 0 / 0.5)': assert_true: 'color(srgb calc(50% + (sign(1em - 10px) * 10%)) 0 0 / 0.5)' is a supported value for color. expected true got false
+  - Property color value 'color(srgb 0.5 0 0 / calc(50% + (sign(1em - 10px) * 10%)))': assert_true: 'color(srgb 0.5 0 0 / calc(50% + (sign(1em - 10px) * 10%)))' is a supported value for color. expected true got false
+  - Property color value 'color(srgb-linear calc(50% + (sign(1em - 10px) * 10%)) 0 0 / 0.5)': assert_true: 'color(srgb-linear calc(50% + (sign(1em - 10px) * 10%)) 0 0 / 0.5)' is a supported value for color. expected true got false
+  - and 19 more
+css/css-color/parsing/color-computed-color-mix-function.html 889/984
+  - Property color value 'color-mix(in hsl, hsl(none none none), hsl(none none none))': Colors do not match. Actual:   color(srgb 0 0 0) Expected: hsl(none none none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 0 got 3
+  - Property color value 'color-mix(in hsl, hsl(none none none), hsl(30deg 40% 80%))': Colors do not match. Actual:   color(srgb 0.48 0.4 0.32) Expected: color(srgb 0.88 0.8 0.72). Error: assert_array_approx_equals: Numeric parameters are approximately equal. property 0, expected 0.88 +
+  - Property color value 'color-mix(in hsl, hsl(120deg 20% 40%), hsl(none none none))': Colors do not match. Actual:   color(srgb 0.18 0.22 0.18) Expected: color(srgb 0.32 0.48 0.32). Error: assert_array_approx_equals: Numeric parameters are approximately equal. property 0, expected 0.32
+  - and 92 more
+css/css-color/parsing/color-computed-contrast-color-function.html 0/17
+  - Property background-color value 'contrast-color(white)': assert_true: 'contrast-color(white)' is a supported value for background-color. expected true got false
+  - Property background-color value 'contrast-color(black)': assert_true: 'contrast-color(black)' is a supported value for background-color. expected true got false
+  - Property background-color value 'contrast-color(pink)': assert_true: 'contrast-color(pink)' is a supported value for background-color. expected true got false
+  - and 14 more
+css/css-color/parsing/color-computed-hex-color.html 6/6
+css/css-color/parsing/color-computed-hsl.html 3726/3753
+  - Property color value 'hsl(none none none)': Colors do not match. Actual:   rgb(0, 0, 0) Expected: hsl(none none none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 0 got 3
+  - Property color value 'hsl(none none none / none)': Colors do not match. Actual:   rgba(0, 0, 0, 0) Expected: hsl(none none none / none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 0 got 4
+  - Property color value 'hsla(none none none)': Colors do not match. Actual:   rgb(0, 0, 0) Expected: hsl(none none none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 0 got 3
+  - and 24 more
+css/css-color/parsing/color-computed-hwb.html 47/70
+  - Property color value 'hwb(120 30% 50%)': assert_equals: expected "rgb(77, 128, 77)" but got "rgb(77, 127, 77)"
+  - Property color value 'hwb(120 30% 50% / 0.5)': assert_equals: expected "rgba(77, 128, 77, 0.5)" but got "rgba(77, 127, 77, 0.5)"
+  - Property color value 'hwb(120 30% 50% / 50%)': assert_equals: expected "rgba(77, 128, 77, 0.5)" but got "rgba(77, 127, 77, 0.5)"
+  - and 20 more
+css/css-color/parsing/color-computed-lab.html 114/136
+  - Property color value 'lch(50 calc(infinity) 0)': assert_equals: expected "lch(50 calc(infinity) 0)" but got "lch(50 340000000000000000000002880604240206488 0)"
+  - Property color value 'lch(50 10 calc(infinity))': assert_equals: expected "lch(50 10 0)" but got "lch(50 10 8)"
+  - Property color value 'lch(50 10 calc(-infinity))': assert_equals: expected "lch(50 10 0)" but got "lch(50 10 352)"
+  - and 19 more
+css/css-color/parsing/color-computed-named-color.html 455/455
+css/css-color/parsing/color-computed-none.html 206/678
+  - Property color value 'hsl(from hsl(none 50% 50%) h s l)': Colors do not match. Actual:   color(srgb 0.75 0.25 0.25) Expected: hsl(none 50% 50%). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 2 got 3
+  - Property color value 'hsl(from hsl(180 none 50%) h s l)': Colors do not match. Actual:   color(srgb 0.5 0.5 0.5) Expected: hsl(180 none 50%). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 2 got 3
+  - Property color value 'hsl(from hsl(180 50% none) h s l)': Colors do not match. Actual:   color(srgb 0 0 0) Expected: hsl(180 50% none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 2 got 3
+  - and 469 more
+css/css-color/parsing/color-computed-powerless.html 311/570
+  - Property color value 'hsl(from hwb(180 100% 25%) h s l)': Colors do not match. Actual:   color(srgb 0.8 0.8 0.8) Expected: hsl(none 0% 80%). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 2 got 3
+  - Property color value 'hsl(from hwb(180 25% 100%) h s l)': Colors do not match. Actual:   color(srgb 0.2 0.2 0.2) Expected: hsl(none 0% 20%). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 2 got 3
+  - Property color value 'hsl(from hwb(0 100% 25%) h s l)': Colors do not match. Actual:   color(srgb 0.8 0.8 0.8) Expected: hsl(none 0% 80%). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 2 got 3
+  - and 256 more
+css/css-color/parsing/color-computed-relative-color.html 1148/1187
+  - Property color value 'rgb(from rgb(none none none) r g b)': Colors do not match. Actual:   color(srgb 0 0 0) Expected: color(srgb none none none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 0 got 3
+  - Property color value 'rgb(from rgb(none none none / none) r g b)': Colors do not match. Actual:   color(srgb 0 0 0 / 0) Expected: color(srgb none none none / none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expecte
+  - Property color value 'rgb(from rgb(none none none / none) r g b / alpha)': Colors do not match. Actual:   color(srgb 0 0 0 / 0) Expected: color(srgb none none none / none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expecte
+  - and 36 more
+css/css-color/parsing/color-computed-rgb.html 63/99
+  - Property color value 'rgb(none none none)': Colors do not match. Actual:   rgb(0, 0, 0) Expected: color(srgb none none none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 0 got 3
+  - Property color value 'rgb(none none none / none)': Colors do not match. Actual:   rgba(0, 0, 0, 0) Expected: color(srgb none none none / none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 0 g
+  - Property color value 'rgb(128 none none)': Colors do not match. Actual:   rgb(128, 0, 0) Expected: color(srgb 0.501961 none none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 1 got 3
+  - and 33 more
+css/css-color/parsing/color-computed.html 16/16
+css/css-color/parsing/color-invalid-color-function.html 125/125
+css/css-color/parsing/color-invalid-color-layers-function.html 93/93
+css/css-color/parsing/color-invalid-color-mix-function.html 147/147
+css/css-color/parsing/color-invalid-contrast-color-function.html 9/9
+css/css-color/parsing/color-invalid-hex-color.html 10/10
+css/css-color/parsing/color-invalid-hsl.html 23/23
+css/css-color/parsing/color-invalid-hwb.html 6/6
+css/css-color/parsing/color-invalid-lab.html 18/18
+css/css-color/parsing/color-invalid-named-color.html 184/184
+css/css-color/parsing/color-invalid-relative-color.html 161/161
+css/css-color/parsing/color-invalid-rgb.html 30/30
+css/css-color/parsing/color-invalid.html 12/12
+css/css-color/parsing/color-mix-out-of-gamut.html 16/18
+  - Property color value 'color-mix(in hwb, lab(100 104.3 -50.9) 100%, rgb(0, 0, 0) 0%)': Colors do not match. Actual:   color(srgb 0.587759 1.5935 0.775713) Expected: color(srgb 1.59343 0.58802 1.40564). Error: assert_array_approx_equals: Numeric parameters are approximately equal. proper
+  - Property color value 'color-mix(in hwb, lch(100 116 334) 100%, rgb(0, 0, 0) 0%)': Colors do not match. Actual:   color(srgb 0.588021 1.59336 0.776217) Expected: color(srgb 1.59328 0.588284 1.40527). Error: assert_array_approx_equals: Numeric parameters are approximately equal. prop
+css/css-color/parsing/color-valid-color-function.html 250/340
+  - e.style['color'] = "color(srgb calc(0.5 + 1) calc(0.5 - 1) calc(0.5) / calc(-0.5 + 1))" should set the property value: assert_equals: serialization should be canonical expected "color(srgb calc(1.5) calc(-0.5) calc(0.5) / calc(0.5))" but got "color(srgb 1.5 -0.5 0.5 / 0.5)"
+  - e.style['color'] = "color(srgb calc(50% * 3) calc(-150% / 3) calc(50%) / calc(-50% * 3))" should set the property value: assert_equals: serialization should be canonical expected "color(srgb calc(150%) calc(-50%) calc(50%) / calc(-150%))" but got "color(srgb 1.5 -0.5 0.5 / 0)"
+  - e.style['color'] = "color(srgb calc(50%) 50% 0.5)" should set the property value: assert_equals: serialization should be canonical expected "color(srgb calc(50%) 0.5 0.5)" but got "color(srgb 0.5 0.5 0.5)"
+  - and 87 more
+css/css-color/parsing/color-valid-color-layers-function.html 0/170
+  - e.style['color'] = "color-layers(red)" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['color'] = "color-layers(red, blue)" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['color'] = "color-layers(red, blue, green)" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 167 more
+css/css-color/parsing/color-valid-color-mix-function.html 439/696
+  - e.style['color'] = "color-mix(in hsl, red calc(20%), blue)" should set the property value: Colors do not match. Actual:   color-mix(in hsl, red 20%, blue) Expected: color-mix(in hsl, red calc(20%), blue). Error: assert_equals: Color format is correct. expected "color-mix(in hsl, red calc(%)
+  - e.style['color'] = "color-mix(in hsl, red 60%, blue 40%)" should set the property value: Colors do not match. Actual:   color-mix(in hsl, red 60%, blue) Expected: color-mix(in hsl, red 60%, blue 40%). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths d
+  - e.style['color'] = "color-mix(in hsl, hsl(120deg 10% 20%) 25%, hsl(30deg 30% 40%))" should set the property value: Colors do not match. Actual:   color-mix(in hsl, rgb(46, 56, 46) 25%, rgb(133, 102, 71)) Expected: color-mix(in hsl, rgb(46, 56, 46) 25%, rgb(133, 102, 71) 75%). Error: assert_array_approx_equals: Num
+  - and 254 more
+css/css-color/parsing/color-valid-contrast-color-function.html 0/17
+  - e.style['background-color'] = "contrast-color(white)" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['background-color'] = "contrast-color(black)" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['background-color'] = "contrast-color(pink)" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 14 more
+css/css-color/parsing/color-valid-hsl.html 26/60
+  - e.style['color'] = "hsl(none none none)" should set the property value: Colors do not match. Actual:   rgb(0, 0, 0) Expected: hsl(none none none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 0 got 3
+  - e.style['color'] = "hsl(none none none / none)" should set the property value: Colors do not match. Actual:   rgba(0, 0, 0, 0) Expected: hsl(none none none / none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 0 got 4
+  - e.style['color'] = "hsla(none none none)" should set the property value: Colors do not match. Actual:   rgb(0, 0, 0) Expected: hsl(none none none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 0 got 3
+  - and 31 more
+css/css-color/parsing/color-valid-hwb.html 12/39
+  - e.style['color'] = "hwb(120 30% 50%)" should set the property value: Colors do not match. Actual:   rgb(77, 127, 77) Expected: rgb(77, 128, 77). Error: assert_array_approx_equals: Numeric parameters are approximately equal. property 1, expected 128 +/- 0.01, expected 1
+  - e.style['color'] = "hwb(120 30% 50% / 0.5)" should set the property value: Colors do not match. Actual:   rgba(77, 127, 77, 0.5) Expected: rgba(77, 128, 77, 0.5). Error: assert_array_approx_equals: Numeric parameters are approximately equal. property 1, expected 128 +/- 0.01
+  - e.style['color'] = "hwb(none none none)" should set the property value: Colors do not match. Actual:   rgb(255, 0, 0) Expected: hwb(none none none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 0 got 3
+  - and 24 more
+css/css-color/parsing/color-valid-lab.html 96/158
+  - e.style['color'] = "lab(calc(50 * 3) calc(0.5 - 1) calc(1.5) / calc(-0.5 + 1))" should set the property value: assert_equals: serialization should be canonical expected "lab(calc(150) calc(-0.5) calc(1.5) / calc(0.5))" but got "lab(100 -0.5 1.5 / 0.5)"
+  - e.style['color'] = "lab(calc(-50 * 3) calc(0.5 + 1) calc(-1.5) / calc(-0.5 * 2))" should set the property value: assert_equals: serialization should be canonical expected "lab(calc(-150) calc(1.5) calc(-1.5) / calc(-1))" but got "lab(0 1.5 -1.5 / 0)"
+  - e.style['color'] = "lab(calc(50%) 50% 0.5)" should set the property value: assert_equals: serialization should be canonical expected "lab(calc(50%) 62.5 0.5)" but got "lab(50 62.5 0.5)"
+  - and 59 more
+css/css-color/parsing/color-valid-relative-color-opaque-alpha.html 18/18
+css/css-color/parsing/color-valid-relative-color.html 1123/1147
+  - e.style['color'] = "rgb(from rgb(none none none) r g b)" should set the property value: Colors do not match. Actual:   rgb(from rgb(0, 0, 0) r g b) Expected: rgb(from color(srgb none none none) r g b). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths
+  - e.style['color'] = "rgb(from rgb(none none none / none) r g b / alpha)" should set the property value: Colors do not match. Actual:   rgb(from rgba(0, 0, 0, 0) r g b / alpha) Expected: rgb(from color(srgb none none none / none) r g b / alpha). Error: assert_array_approx_equals: Numeric parameters are a
+  - e.style['color'] = "rgb(from rgb(20% none 60%) r g b)" should set the property value: Colors do not match. Actual:   rgb(from rgb(51, 0, 153) r g b) Expected: rgb(from color(srgb 0.2 none 0.6) r g b). Error: assert_array_approx_equals: Numeric parameters are approximately equal. length
+  - and 21 more
+css/css-color/parsing/color-valid-rgb.html 32/70
+  - e.style['color'] = "rgb(none none none)" should set the property value: Colors do not match. Actual:   rgb(0, 0, 0) Expected: color(srgb none none none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 0 got 3
+  - e.style['color'] = "rgb(none none none / none)" should set the property value: Colors do not match. Actual:   rgba(0, 0, 0, 0) Expected: color(srgb none none none / none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 0 g
+  - e.style['color'] = "rgb(128 none none)" should set the property value: Colors do not match. Actual:   rgb(128, 0, 0) Expected: color(srgb 0.50196078 none none). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 1 got 
+  - and 35 more
+css/css-color/parsing/color-valid-system-color.html 19/19
+css/css-color/parsing/color-valid.html 17/17
+css/css-color/parsing/contrast-color-function-calc-container.html 0/2
+  - Property background-color value 'contrast-color(color(srgb calc(1 + (sign(20cqw - 10px) * 1)) calc(1 + (sign(20cqw - 10px) * 1)) calc(1 + (sign(20cqw : assert_true: 'contrast-color(color(srgb calc(1 + (sign(20cqw - 10px) * 1)) calc(1 + (sign(20cqw - 10px) * 1)) calc(1 + (sign(20cqw - 10px) * 1))))' is a supported value for background-color. expected 
+  - e.style['background-color'] = "contrast-color(color(srgb calc(0.5) calc(1 + (sign(20cqw - 10px) * 0.5)) 1 / .5))" should set the property value: assert_not_equals: property should be set got disallowed value ""
+css/css-color/parsing/opacity-computed.html 33/33
+css/css-color/parsing/opacity-invalid.html 4/4
+css/css-color/parsing/opacity-valid.html 33/33
+css/css-color/parsing/relative-color-out-of-gamut.html 25/27
+  - Property color value 'hwb(from lab(100 104.3 -50.9) h w b)': Colors do not match. Actual:   color(srgb 0.587759 1.5935 0.775713) Expected: color(srgb 1.5935 0.58776 1.40555). Error: assert_array_approx_equals: Numeric parameters are approximately equal. propert
+  - Property color value 'hwb(from lch(100 116 334) h w b)': Colors do not match. Actual:   color(srgb 0.588021 1.59336 0.776217) Expected: color(srgb 1.59336 0.58802 1.40517). Error: assert_array_approx_equals: Numeric parameters are approximately equal. prope
+css/css-color/relative-color-with-system-color.html 0/3
+  - System color: not a function
+  - light-dark color: not a function
+  - light-dark + sibling-index(): not a function
+css/css-color/relative-color-with-zoom.html 1/1
+css/css-color/relative-currentcolor-visited-getcomputedstyle.html 1/1
+css/css-color/system-color-compute.html 14/27
+  - Inherited system color keyword is observable on color: not a function
+  - Inherited system color keyword is observable on background-color: not a function
+  - Inherited system color keyword is observable on box-shadow: not a function
+  - and 10 more
+css/css-color/system-color-consistency.html 61/62
+  - Property color value 'CanvasText' has the same color as the color of the html element (dark): assert_equals: expected "rgb(0, 0, 0)" but got "rgb(255, 255, 255)"

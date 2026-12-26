@@ -56,13 +56,14 @@ internal class Bindings private constructor() {
         val known = Behaviours().apply { nodes(); elements(); collections(); windows(); internals(); documents(); network(); forms(); selections(); styles(); layout() }.all
         val entries = LinkedHashMap<String, Entry>()
         var entry: Entry? = null
-        for (line in (Embedded.interfacesTxt() + EXTRA).lineSequence()) {
+        for (line in (Embedded.interfacesTxt() + EXTRA + STYLE_LINES).lineSequence()) {
             if (line.isEmpty() || line[0] == '#') continue
             if (line[0] == ' ') { entry!!.lines.add(line); continue }
             val colon = line.indexOf(':')
             val space = line.indexOf(' ', colon)
             entry = Entry(line.substring(0, colon), line.substring(colon + 1, if (space < 0) line.length else space), if (space < 0) "" else line.substring(space + 1))
-            entries[entry.name] = entry
+            // More lines for an interface that is there already.
+            entry = entries.getOrPut(entry.name) { entry!! }
         }
         // An interface is there when something of it works, or when it only names a kind of element.
         val used = HashSet<String>()
@@ -222,6 +223,8 @@ internal class Bindings private constructor() {
         val SPECIALS = listOf("new", "length", "index-get", "index-set", "name-get", "name-set", "name-delete", "name-list")
         val ELEMENT_CONSTRUCTOR: Behaviour = { _, c -> page.elements.construct(this, c) }
 
+        private val STYLE_LINES by lazy { "\nCSSContainerRule:CSSConditionRule W\n a containerName - - S\n a containerQuery - - S\nCSSFontFaceRule:CSSRule W\n a style w - a\nCSSStyleProperties:CSSStyleDeclaration W\n" + STYLE_PROPERTIES.joinToString("") { " a ${it.first} wc - N\n" } }
+
         /** Interfaces of KiteWeb itself. */
         const val EXTRA = """
 WindowProperties:EventTarget nh
@@ -247,6 +250,10 @@ KiteInternals: n
  m startTimer - 2 ib
  m stopTimer - 1 i
  m wantFrame - 0
+ m adopt - 2 o(Node)a
+ m cssSupports - 1 S!S
+ m cssEscape - 1 S
+ m cssRegister - 1 a
  m wantIdle - 2 id
  m nodeList - 0 *a
  m newObserver - 0

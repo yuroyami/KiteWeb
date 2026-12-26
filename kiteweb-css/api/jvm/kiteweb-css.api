@@ -1,0 +1,1199 @@
+public final class io/github/yuroyami/kiteweb/css/Calc {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/css/Calc;
+	public final fun evaluate (Lio/github/yuroyami/kiteweb/css/CalcNode;D)D
+	public final fun hasPercent (Lio/github/yuroyami/kiteweb/css/CalcNode;)Z
+	public final fun isMath (Lio/github/yuroyami/kiteweb/base/CssToken;)Z
+	public final fun parse (Lio/github/yuroyami/kiteweb/base/CssToken;Lio/github/yuroyami/kiteweb/css/CalcType;Ljava/util/Set;)Lkotlin/Pair;
+	public static synthetic fun parse$default (Lio/github/yuroyami/kiteweb/css/Calc;Lio/github/yuroyami/kiteweb/base/CssToken;Lio/github/yuroyami/kiteweb/css/CalcType;Ljava/util/Set;ILjava/lang/Object;)Lkotlin/Pair;
+	public final fun simplify (Lio/github/yuroyami/kiteweb/css/CalcNode;Lio/github/yuroyami/kiteweb/css/CalcResolver;)Lio/github/yuroyami/kiteweb/css/CalcNode;
+	public static synthetic fun simplify$default (Lio/github/yuroyami/kiteweb/css/Calc;Lio/github/yuroyami/kiteweb/css/CalcNode;Lio/github/yuroyami/kiteweb/css/CalcResolver;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/css/CalcNode;
+	public final fun toValue (Lio/github/yuroyami/kiteweb/css/CalcValue;Lio/github/yuroyami/kiteweb/css/CalcNode;)Lio/github/yuroyami/kiteweb/css/CssValue;
+}
+
+public abstract class io/github/yuroyami/kiteweb/css/CalcNode {
+}
+
+public final class io/github/yuroyami/kiteweb/css/CalcNode$Call : io/github/yuroyami/kiteweb/css/CalcNode {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getArgs ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getWord ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/CalcNode$Invert : io/github/yuroyami/kiteweb/css/CalcNode {
+	public fun <init> (Lio/github/yuroyami/kiteweb/css/CalcNode;)V
+	public final fun getOf ()Lio/github/yuroyami/kiteweb/css/CalcNode;
+}
+
+public final class io/github/yuroyami/kiteweb/css/CalcNode$Leaf : io/github/yuroyami/kiteweb/css/CalcNode {
+	public fun <init> (DLjava/lang/String;)V
+	public final fun getUnit ()Ljava/lang/String;
+	public final fun getValue ()D
+}
+
+public final class io/github/yuroyami/kiteweb/css/CalcNode$Name : io/github/yuroyami/kiteweb/css/CalcNode {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getName ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/CalcNode$Negate : io/github/yuroyami/kiteweb/css/CalcNode {
+	public fun <init> (Lio/github/yuroyami/kiteweb/css/CalcNode;)V
+	public final fun getOf ()Lio/github/yuroyami/kiteweb/css/CalcNode;
+}
+
+public final class io/github/yuroyami/kiteweb/css/CalcNode$Product : io/github/yuroyami/kiteweb/css/CalcNode {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getParts ()Ljava/util/List;
+}
+
+public final class io/github/yuroyami/kiteweb/css/CalcNode$Sum : io/github/yuroyami/kiteweb/css/CalcNode {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getParts ()Ljava/util/List;
+}
+
+public abstract interface class io/github/yuroyami/kiteweb/css/CalcResolver {
+	public abstract fun resolve (DLjava/lang/String;)Ljava/lang/Double;
+}
+
+public final class io/github/yuroyami/kiteweb/css/CalcType {
+	public static final field Companion Lio/github/yuroyami/kiteweb/css/CalcType$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public final fun isNumber ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/css/CalcType$Companion {
+	public final fun getANGLE ()Lio/github/yuroyami/kiteweb/css/CalcType;
+	public final fun getFLEX ()Lio/github/yuroyami/kiteweb/css/CalcType;
+	public final fun getFREQUENCY ()Lio/github/yuroyami/kiteweb/css/CalcType;
+	public final fun getLENGTH ()Lio/github/yuroyami/kiteweb/css/CalcType;
+	public final fun getNUMBER ()Lio/github/yuroyami/kiteweb/css/CalcType;
+	public final fun getPERCENT ()Lio/github/yuroyami/kiteweb/css/CalcType;
+	public final fun getRESOLUTION ()Lio/github/yuroyami/kiteweb/css/CalcType;
+	public final fun getTIME ()Lio/github/yuroyami/kiteweb/css/CalcType;
+	public final fun ofUnit (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/CalcType;
+}
+
+public final class io/github/yuroyami/kiteweb/css/CalcValue : io/github/yuroyami/kiteweb/css/CssValue {
+	public fun <init> (Lio/github/yuroyami/kiteweb/css/CalcNode;Lio/github/yuroyami/kiteweb/css/CalcType;DDZ)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/css/CalcNode;Lio/github/yuroyami/kiteweb/css/CalcType;DDZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMax ()D
+	public final fun getMin ()D
+	public final fun getNode ()Lio/github/yuroyami/kiteweb/css/CalcNode;
+	public final fun getType ()Lio/github/yuroyami/kiteweb/css/CalcType;
+	public fun hashCode ()I
+	public final fun isInteger ()Z
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/ColorMix : io/github/yuroyami/kiteweb/css/CssValue {
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/ColorSpace : java/lang/Enum {
+	public static final field A98 Lio/github/yuroyami/kiteweb/css/ColorSpace;
+	public static final field Companion Lio/github/yuroyami/kiteweb/css/ColorSpace$Companion;
+	public static final field DISPLAY_P3 Lio/github/yuroyami/kiteweb/css/ColorSpace;
+	public static final field DISPLAY_P3_LINEAR Lio/github/yuroyami/kiteweb/css/ColorSpace;
+	public static final field HSL Lio/github/yuroyami/kiteweb/css/ColorSpace;
+	public static final field HWB Lio/github/yuroyami/kiteweb/css/ColorSpace;
+	public static final field LAB Lio/github/yuroyami/kiteweb/css/ColorSpace;
+	public static final field LCH Lio/github/yuroyami/kiteweb/css/ColorSpace;
+	public static final field OKLAB Lio/github/yuroyami/kiteweb/css/ColorSpace;
+	public static final field OKLCH Lio/github/yuroyami/kiteweb/css/ColorSpace;
+	public static final field PROPHOTO Lio/github/yuroyami/kiteweb/css/ColorSpace;
+	public static final field REC2020 Lio/github/yuroyami/kiteweb/css/ColorSpace;
+	public static final field SRGB Lio/github/yuroyami/kiteweb/css/ColorSpace;
+	public static final field SRGB_LINEAR Lio/github/yuroyami/kiteweb/css/ColorSpace;
+	public static final field XYZ_D50 Lio/github/yuroyami/kiteweb/css/ColorSpace;
+	public static final field XYZ_D65 Lio/github/yuroyami/kiteweb/css/ColorSpace;
+	public final fun getCssName ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/ColorSpace;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/css/ColorSpace;
+}
+
+public final class io/github/yuroyami/kiteweb/css/ColorSpace$Companion {
+	public final fun of (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/ColorSpace;
+}
+
+public final class io/github/yuroyami/kiteweb/css/Colors {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/css/Colors;
+	public final fun hex (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/CssColor;
+	public final fun named (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/CssColor;
+	public final fun system (Ljava/lang/String;Z)Lio/github/yuroyami/kiteweb/css/CssColor;
+}
+
+public final class io/github/yuroyami/kiteweb/css/ComputedStyle {
+	public static final field Companion Lio/github/yuroyami/kiteweb/css/ComputedStyle$Companion;
+	public final fun anonymous (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/ComputedStyle;
+	public final fun color (I)Lio/github/yuroyami/kiteweb/css/CssColor;
+	public final fun color (Lio/github/yuroyami/kiteweb/css/CssValue;)Lio/github/yuroyami/kiteweb/css/CssColor;
+	public final fun difference (Lio/github/yuroyami/kiteweb/css/ComputedStyle;)Lio/github/yuroyami/kiteweb/css/Effect;
+	public final fun get (I)Lio/github/yuroyami/kiteweb/css/CssValue;
+	public final fun get (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/CssValue;
+	public final fun getCustom ()Ljava/util/Map;
+	public final fun getDerived ()Ljava/lang/Object;
+	public final fun getFontSize ()D
+	public final fun getTextColor ()Lio/github/yuroyami/kiteweb/css/CssColor;
+	public final fun getZoom ()D
+	public final fun isDark ()Z
+	public final fun isRtl ()Z
+	public final fun isVertical ()Z
+	public final fun number (ID)D
+	public static synthetic fun number$default (Lio/github/yuroyami/kiteweb/css/ComputedStyle;IDILjava/lang/Object;)D
+	public final fun px (ID)D
+	public static synthetic fun px$default (Lio/github/yuroyami/kiteweb/css/ComputedStyle;IDILjava/lang/Object;)D
+	public final fun setDerived (Ljava/lang/Object;)V
+	public final fun with (Ljava/util/Map;)Lio/github/yuroyami/kiteweb/css/ComputedStyle;
+	public final fun word (I)Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/ComputedStyle$Companion {
+	public final fun getInitial ()Lio/github/yuroyami/kiteweb/css/ComputedStyle;
+}
+
+public final class io/github/yuroyami/kiteweb/css/ContainerRule : io/github/yuroyami/kiteweb/css/GroupRule {
+	public final fun getConditionText ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getQuery ()Ljava/lang/String;
+	public fun getText ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/CssColor : io/github/yuroyami/kiteweb/css/CssValue {
+	public static final field Companion Lio/github/yuroyami/kiteweb/css/CssColor$Companion;
+	public fun <init> (Lio/github/yuroyami/kiteweb/css/ColorSpace;DDDDZLjava/lang/String;)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/css/ColorSpace;DDDDZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getA ()D
+	public final fun getAlpha ()D
+	public final fun getArgb ()I
+	public final fun getB ()D
+	public final fun getC ()D
+	public final fun getName ()Ljava/lang/String;
+	public final fun getSpace ()Lio/github/yuroyami/kiteweb/css/ColorSpace;
+	public fun hashCode ()I
+	public final fun isLegacy ()Z
+	public final fun to (Lio/github/yuroyami/kiteweb/css/ColorSpace;)Lio/github/yuroyami/kiteweb/css/CssColor;
+	public final fun withAlpha (D)Lio/github/yuroyami/kiteweb/css/CssColor;
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/CssColor$Companion {
+	public final fun getBLACK ()Lio/github/yuroyami/kiteweb/css/CssColor;
+	public final fun getTRANSPARENT ()Lio/github/yuroyami/kiteweb/css/CssColor;
+	public final fun rgb (I)Lio/github/yuroyami/kiteweb/css/CssColor;
+}
+
+public final class io/github/yuroyami/kiteweb/css/CssOrigin : java/lang/Enum {
+	public static final field AUTHOR Lio/github/yuroyami/kiteweb/css/CssOrigin;
+	public static final field BROWSER Lio/github/yuroyami/kiteweb/css/CssOrigin;
+	public static final field HINT Lio/github/yuroyami/kiteweb/css/CssOrigin;
+	public static final field USER Lio/github/yuroyami/kiteweb/css/CssOrigin;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/CssOrigin;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/css/CssOrigin;
+}
+
+public abstract class io/github/yuroyami/kiteweb/css/CssRule {
+	public final fun getHandle ()Ljava/lang/Object;
+	public final fun getParent ()Lio/github/yuroyami/kiteweb/css/CssRule;
+	public final fun getSheet ()Lio/github/yuroyami/kiteweb/css/StyleSheet;
+	public abstract fun getText ()Ljava/lang/String;
+	public final fun setHandle (Ljava/lang/Object;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class io/github/yuroyami/kiteweb/css/CssValue {
+	public final fun getCommaItems ()Ljava/util/List;
+	public final fun getSpaceItems ()Ljava/util/List;
+	public final fun isKeyword (Ljava/lang/String;)Z
+	public final fun items (C)Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+	public abstract fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/CustomSyntax {
+	public static final field Companion Lio/github/yuroyami/kiteweb/css/CustomSyntax$Companion;
+	public final fun isUniversal ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/css/CustomSyntax$Companion {
+	public final fun parse (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/CustomSyntax;
+}
+
+public final class io/github/yuroyami/kiteweb/css/CustomValue {
+	public fun <init> (Ljava/util/List;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getText ()Ljava/lang/String;
+	public final fun getTokens ()Ljava/util/List;
+	public fun hashCode ()I
+}
+
+public final class io/github/yuroyami/kiteweb/css/Declaration {
+	public fun <init> (ILjava/lang/String;Lio/github/yuroyami/kiteweb/css/CssValue;Z)V
+	public final fun getCustom ()Ljava/lang/String;
+	public final fun getId ()I
+	public final fun getName ()Ljava/lang/String;
+	public final fun getValue ()Lio/github/yuroyami/kiteweb/css/CssValue;
+	public final fun isImportant ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/css/DeclarationBlock {
+	public static final field Companion Lio/github/yuroyami/kiteweb/css/DeclarationBlock$Companion;
+	public final fun find (I)Lio/github/yuroyami/kiteweb/css/Declaration;
+	public final fun findCustom (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/Declaration;
+	public final fun getDeclarations ()Ljava/util/List;
+	public final fun getOnChange ()Lkotlin/jvm/functions/Function0;
+	public final fun getSize ()I
+	public final fun getText ()Ljava/lang/String;
+	public final fun getValue (Ljava/lang/String;)Ljava/lang/String;
+	public final fun getVersion ()I
+	public final fun isImportant (Ljava/lang/String;)Z
+	public final fun remove (Ljava/lang/String;)Ljava/lang/String;
+	public final fun replace (Ljava/lang/String;)V
+	public final fun setOnChange (Lkotlin/jvm/functions/Function0;)V
+	public final fun setText (Ljava/lang/String;)V
+	public final fun setValue (Ljava/lang/String;Ljava/lang/String;Z)Z
+	public static synthetic fun setValue$default (Lio/github/yuroyami/kiteweb/css/DeclarationBlock;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/DeclarationBlock$Companion {
+	public final fun empty ()Lio/github/yuroyami/kiteweb/css/DeclarationBlock;
+	public final fun parse (Ljava/lang/String;ZLjava/lang/String;)Lio/github/yuroyami/kiteweb/css/DeclarationBlock;
+	public static synthetic fun parse$default (Lio/github/yuroyami/kiteweb/css/DeclarationBlock$Companion;Ljava/lang/String;ZLjava/lang/String;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/css/DeclarationBlock;
+}
+
+public final class io/github/yuroyami/kiteweb/css/DescriptorRule : io/github/yuroyami/kiteweb/css/CssRule {
+	public final fun descriptor (Ljava/lang/String;)Ljava/lang/String;
+	public final fun getDescriptors ()Ljava/util/LinkedHashMap;
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getStyleBlock ()Lio/github/yuroyami/kiteweb/css/DeclarationBlock;
+	public fun getText ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/Dimension : io/github/yuroyami/kiteweb/css/CssValue {
+	public static final field Companion Lio/github/yuroyami/kiteweb/css/Dimension$Companion;
+	public fun <init> (DLjava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUnit ()Ljava/lang/String;
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/Dimension$Companion {
+	public final fun getZERO ()Lio/github/yuroyami/kiteweb/css/Dimension;
+	public final fun px (D)Lio/github/yuroyami/kiteweb/css/Dimension;
+}
+
+public final class io/github/yuroyami/kiteweb/css/Effect : java/lang/Enum {
+	public static final field LAYER Lio/github/yuroyami/kiteweb/css/Effect;
+	public static final field LAYOUT Lio/github/yuroyami/kiteweb/css/Effect;
+	public static final field NOTHING Lio/github/yuroyami/kiteweb/css/Effect;
+	public static final field PAINT Lio/github/yuroyami/kiteweb/css/Effect;
+	public static final field SHAPING Lio/github/yuroyami/kiteweb/css/Effect;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/Effect;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/css/Effect;
+}
+
+public abstract interface class io/github/yuroyami/kiteweb/css/FontMeasures {
+	public abstract fun measure (Lio/github/yuroyami/kiteweb/css/ComputedStyle;Ljava/lang/String;)Ljava/lang/Double;
+	public abstract fun normalLineHeight (Lio/github/yuroyami/kiteweb/css/ComputedStyle;)Ljava/lang/Double;
+}
+
+public final class io/github/yuroyami/kiteweb/css/FunctionValue : io/github/yuroyami/kiteweb/css/CssValue {
+	public fun <init> (Ljava/lang/String;Lio/github/yuroyami/kiteweb/css/CssValue;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArgument ()Lio/github/yuroyami/kiteweb/css/CssValue;
+	public final fun getArguments ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public abstract class io/github/yuroyami/kiteweb/css/GroupRule : io/github/yuroyami/kiteweb/css/CssRule, io/github/yuroyami/kiteweb/css/RuleHolder {
+	public fun getRules ()Ljava/util/ArrayList;
+}
+
+public final class io/github/yuroyami/kiteweb/css/Ident : io/github/yuroyami/kiteweb/css/CssValue {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/ImportRule : io/github/yuroyami/kiteweb/css/CssRule {
+	public final fun getImported ()Lio/github/yuroyami/kiteweb/css/StyleSheet;
+	public final fun getLayer ()Ljava/lang/String;
+	public final fun getMedia ()Lio/github/yuroyami/kiteweb/css/MediaList;
+	public final fun getSupportsText ()Ljava/lang/String;
+	public fun getText ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun isSupported ()Z
+	public final fun setImported (Lio/github/yuroyami/kiteweb/css/StyleSheet;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/KeyframeRule : io/github/yuroyami/kiteweb/css/CssRule {
+	public final fun getKeyText ()Ljava/lang/String;
+	public final fun getOffsets ()Ljava/util/List;
+	public final fun getStyle ()Lio/github/yuroyami/kiteweb/css/DeclarationBlock;
+	public fun getText ()Ljava/lang/String;
+	public final fun setKey (Ljava/lang/String;)Z
+	public final fun setOffsets (Ljava/util/List;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/KeyframesRule : io/github/yuroyami/kiteweb/css/CssRule, io/github/yuroyami/kiteweb/css/RuleHolder {
+	public final fun getName ()Ljava/lang/String;
+	public fun getRules ()Ljava/util/ArrayList;
+	public fun getText ()Ljava/lang/String;
+	public final fun setName (Ljava/lang/String;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/Keyword : io/github/yuroyami/kiteweb/css/CssValue {
+	public static final field Companion Lio/github/yuroyami/kiteweb/css/Keyword$Companion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/Keyword$Companion {
+	public final fun getAUTO ()Lio/github/yuroyami/kiteweb/css/Keyword;
+	public final fun getCURRENT_COLOR ()Lio/github/yuroyami/kiteweb/css/Keyword;
+	public final fun getNONE ()Lio/github/yuroyami/kiteweb/css/Keyword;
+	public final fun getNORMAL ()Lio/github/yuroyami/kiteweb/css/Keyword;
+	public final fun of (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/Keyword;
+}
+
+public final class io/github/yuroyami/kiteweb/css/LayerRule : io/github/yuroyami/kiteweb/css/GroupRule {
+	public final fun getName ()Ljava/lang/String;
+	public fun getText ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/LayerStatement : io/github/yuroyami/kiteweb/css/CssRule {
+	public final fun getNames ()Ljava/util/List;
+	public fun getText ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/LightDark : io/github/yuroyami/kiteweb/css/CssValue {
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/LineNames : io/github/yuroyami/kiteweb/css/CssValue {
+	public fun <init> (Ljava/util/List;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNames ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/ListValue : io/github/yuroyami/kiteweb/css/CssValue {
+	public static final field Companion Lio/github/yuroyami/kiteweb/css/ListValue$Companion;
+	public fun <init> (Ljava/util/List;C)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getItems ()Ljava/util/List;
+	public final fun getSeparator ()C
+	public fun hashCode ()I
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/ListValue$Companion {
+	public final fun commas (Ljava/util/List;)Lio/github/yuroyami/kiteweb/css/CssValue;
+	public final fun spaces (Ljava/util/List;)Lio/github/yuroyami/kiteweb/css/CssValue;
+	public final fun spaces ([Lio/github/yuroyami/kiteweb/css/CssValue;)Lio/github/yuroyami/kiteweb/css/CssValue;
+}
+
+public final class io/github/yuroyami/kiteweb/css/Logical {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/css/Logical;
+	public final fun physical (ILjava/lang/String;Z)I
+	public final fun side (ZZLjava/lang/String;Z)I
+}
+
+public final class io/github/yuroyami/kiteweb/css/Matrix {
+	public static final field Companion Lio/github/yuroyami/kiteweb/css/Matrix$Companion;
+	public fun <init> ([D)V
+	public final fun getM ()[D
+	public final fun inverse ()Lio/github/yuroyami/kiteweb/css/Matrix;
+	public final fun isFlat ()Z
+	public final fun isIdentity ()Z
+	public final fun map (DD)Lkotlin/Pair;
+	public final fun times (Lio/github/yuroyami/kiteweb/css/Matrix;)Lio/github/yuroyami/kiteweb/css/Matrix;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/Matrix$Companion {
+	public final fun flat (DDDDDD)Lio/github/yuroyami/kiteweb/css/Matrix;
+	public final fun getIDENTITY ()Lio/github/yuroyami/kiteweb/css/Matrix;
+	public final fun of (Lio/github/yuroyami/kiteweb/css/ComputedStyle;DDDD)Lio/github/yuroyami/kiteweb/css/Matrix;
+	public final fun of (Lio/github/yuroyami/kiteweb/css/FunctionValue;DD)Lio/github/yuroyami/kiteweb/css/Matrix;
+	public final fun ofTransform (Lio/github/yuroyami/kiteweb/css/CssValue;DD)Lio/github/yuroyami/kiteweb/css/Matrix;
+	public final fun perspective (D)Lio/github/yuroyami/kiteweb/css/Matrix;
+	public final fun rotate (DDDD)Lio/github/yuroyami/kiteweb/css/Matrix;
+	public final fun scale (DDD)Lio/github/yuroyami/kiteweb/css/Matrix;
+	public static synthetic fun scale$default (Lio/github/yuroyami/kiteweb/css/Matrix$Companion;DDDILjava/lang/Object;)Lio/github/yuroyami/kiteweb/css/Matrix;
+	public final fun skew (DD)Lio/github/yuroyami/kiteweb/css/Matrix;
+	public final fun translate (DDD)Lio/github/yuroyami/kiteweb/css/Matrix;
+	public static synthetic fun translate$default (Lio/github/yuroyami/kiteweb/css/Matrix$Companion;DDDILjava/lang/Object;)Lio/github/yuroyami/kiteweb/css/Matrix;
+}
+
+public final class io/github/yuroyami/kiteweb/css/MediaEnvironment {
+	public fun <init> ()V
+	public fun <init> (DDDDDZZZZLjava/lang/String;ZLjava/util/List;)V
+	public synthetic fun <init> (DDDDDZZZZLjava/lang/String;ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDensity ()D
+	public final fun getHeight ()D
+	public final fun getPrefersContrast ()Ljava/lang/String;
+	public final fun getReducesMotion ()Z
+	public final fun getRunsScripts ()Z
+	public final fun getSafeArea ()Ljava/util/List;
+	public final fun getScreenHeight ()D
+	public final fun getScreenWidth ()D
+	public final fun getWidth ()D
+	public final fun isDark ()Z
+	public final fun isPrint ()Z
+	public final fun isTouch ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/css/MediaList {
+	public static final field Companion Lio/github/yuroyami/kiteweb/css/MediaList$Companion;
+	public final fun append (Ljava/lang/String;)V
+	public final fun delete (Ljava/lang/String;)Z
+	public final fun get (I)Ljava/lang/String;
+	public final fun getSize ()I
+	public final fun matches (Lio/github/yuroyami/kiteweb/css/MediaEnvironment;)Z
+	public final fun replace (Ljava/lang/String;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/MediaList$Companion {
+	public final fun parse (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/MediaList;
+}
+
+public final class io/github/yuroyami/kiteweb/css/MediaRule : io/github/yuroyami/kiteweb/css/GroupRule {
+	public final fun getMedia ()Lio/github/yuroyami/kiteweb/css/MediaList;
+	public fun getText ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/NamespaceRule : io/github/yuroyami/kiteweb/css/CssRule {
+	public final fun getPrefix ()Ljava/lang/String;
+	public fun getText ()Ljava/lang/String;
+	public final fun getUri ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/NestedDeclarations : io/github/yuroyami/kiteweb/css/CssRule {
+	public final fun getStyle ()Lio/github/yuroyami/kiteweb/css/DeclarationBlock;
+	public fun getText ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/NumberValue : io/github/yuroyami/kiteweb/css/CssValue {
+	public static final field Companion Lio/github/yuroyami/kiteweb/css/NumberValue$Companion;
+	public fun <init> (DZ)V
+	public synthetic fun <init> (DZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public final fun isInteger ()Z
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/NumberValue$Companion {
+	public final fun getONE ()Lio/github/yuroyami/kiteweb/css/NumberValue;
+	public final fun getZERO ()Lio/github/yuroyami/kiteweb/css/NumberValue;
+}
+
+public final class io/github/yuroyami/kiteweb/css/P {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/css/P;
+	public final fun getACCENT_COLOR ()I
+	public final fun getALIGNMENT_BASELINE ()I
+	public final fun getALIGN_CONTENT ()I
+	public final fun getALIGN_ITEMS ()I
+	public final fun getALIGN_SELF ()I
+	public final fun getANIMATION_COMPOSITION ()I
+	public final fun getANIMATION_DELAY ()I
+	public final fun getANIMATION_DIRECTION ()I
+	public final fun getANIMATION_DURATION ()I
+	public final fun getANIMATION_FILL_MODE ()I
+	public final fun getANIMATION_ITERATION_COUNT ()I
+	public final fun getANIMATION_NAME ()I
+	public final fun getANIMATION_PLAY_STATE ()I
+	public final fun getANIMATION_TIMING_FUNCTION ()I
+	public final fun getAPPEARANCE ()I
+	public final fun getASPECT_RATIO ()I
+	public final fun getBACKDROP_FILTER ()I
+	public final fun getBACKFACE_VISIBILITY ()I
+	public final fun getBACKGROUND_ATTACHMENT ()I
+	public final fun getBACKGROUND_BLEND_MODE ()I
+	public final fun getBACKGROUND_CLIP ()I
+	public final fun getBACKGROUND_COLOR ()I
+	public final fun getBACKGROUND_IMAGE ()I
+	public final fun getBACKGROUND_ORIGIN ()I
+	public final fun getBACKGROUND_POSITION_X ()I
+	public final fun getBACKGROUND_POSITION_Y ()I
+	public final fun getBACKGROUND_REPEAT ()I
+	public final fun getBACKGROUND_SIZE ()I
+	public final fun getBASELINE_SHIFT ()I
+	public final fun getBLOCK_SIZE ()I
+	public final fun getBORDER_BLOCK_END_COLOR ()I
+	public final fun getBORDER_BLOCK_END_STYLE ()I
+	public final fun getBORDER_BLOCK_END_WIDTH ()I
+	public final fun getBORDER_BLOCK_START_COLOR ()I
+	public final fun getBORDER_BLOCK_START_STYLE ()I
+	public final fun getBORDER_BLOCK_START_WIDTH ()I
+	public final fun getBORDER_BOTTOM_COLOR ()I
+	public final fun getBORDER_BOTTOM_LEFT_RADIUS ()I
+	public final fun getBORDER_BOTTOM_RIGHT_RADIUS ()I
+	public final fun getBORDER_BOTTOM_STYLE ()I
+	public final fun getBORDER_BOTTOM_WIDTH ()I
+	public final fun getBORDER_COLLAPSE ()I
+	public final fun getBORDER_END_END_RADIUS ()I
+	public final fun getBORDER_END_START_RADIUS ()I
+	public final fun getBORDER_IMAGE_OUTSET ()I
+	public final fun getBORDER_IMAGE_REPEAT ()I
+	public final fun getBORDER_IMAGE_SLICE ()I
+	public final fun getBORDER_IMAGE_SOURCE ()I
+	public final fun getBORDER_IMAGE_WIDTH ()I
+	public final fun getBORDER_INLINE_END_COLOR ()I
+	public final fun getBORDER_INLINE_END_STYLE ()I
+	public final fun getBORDER_INLINE_END_WIDTH ()I
+	public final fun getBORDER_INLINE_START_COLOR ()I
+	public final fun getBORDER_INLINE_START_STYLE ()I
+	public final fun getBORDER_INLINE_START_WIDTH ()I
+	public final fun getBORDER_LEFT_COLOR ()I
+	public final fun getBORDER_LEFT_STYLE ()I
+	public final fun getBORDER_LEFT_WIDTH ()I
+	public final fun getBORDER_RIGHT_COLOR ()I
+	public final fun getBORDER_RIGHT_STYLE ()I
+	public final fun getBORDER_RIGHT_WIDTH ()I
+	public final fun getBORDER_SPACING ()I
+	public final fun getBORDER_START_END_RADIUS ()I
+	public final fun getBORDER_START_START_RADIUS ()I
+	public final fun getBORDER_TOP_COLOR ()I
+	public final fun getBORDER_TOP_LEFT_RADIUS ()I
+	public final fun getBORDER_TOP_RIGHT_RADIUS ()I
+	public final fun getBORDER_TOP_STYLE ()I
+	public final fun getBORDER_TOP_WIDTH ()I
+	public final fun getBOTTOM ()I
+	public final fun getBOX_DECORATION_BREAK ()I
+	public final fun getBOX_SHADOW ()I
+	public final fun getBOX_SIZING ()I
+	public final fun getBREAK_AFTER ()I
+	public final fun getBREAK_BEFORE ()I
+	public final fun getBREAK_INSIDE ()I
+	public final fun getCAPTION_SIDE ()I
+	public final fun getCARET_COLOR ()I
+	public final fun getCLEAR ()I
+	public final fun getCLIP ()I
+	public final fun getCLIP_PATH ()I
+	public final fun getCLIP_RULE ()I
+	public final fun getCOLOR ()I
+	public final fun getCOLOR_INTERPOLATION ()I
+	public final fun getCOLOR_INTERPOLATION_FILTERS ()I
+	public final fun getCOLOR_SCHEME ()I
+	public final fun getCOLUMN_COUNT ()I
+	public final fun getCOLUMN_FILL ()I
+	public final fun getCOLUMN_GAP ()I
+	public final fun getCOLUMN_RULE_COLOR ()I
+	public final fun getCOLUMN_RULE_STYLE ()I
+	public final fun getCOLUMN_RULE_WIDTH ()I
+	public final fun getCOLUMN_SPAN ()I
+	public final fun getCOLUMN_WIDTH ()I
+	public final fun getCONTAIN ()I
+	public final fun getCONTAINER_NAME ()I
+	public final fun getCONTAINER_TYPE ()I
+	public final fun getCONTENT ()I
+	public final fun getCONTENT_VISIBILITY ()I
+	public final fun getCOUNTER_INCREMENT ()I
+	public final fun getCOUNTER_RESET ()I
+	public final fun getCOUNTER_SET ()I
+	public final fun getCURSOR ()I
+	public final fun getCX ()I
+	public final fun getCY ()I
+	public final fun getD ()I
+	public final fun getDIRECTION ()I
+	public final fun getDISPLAY ()I
+	public final fun getDOMINANT_BASELINE ()I
+	public final fun getEMPTY_CELLS ()I
+	public final fun getFIELD_SIZING ()I
+	public final fun getFILL ()I
+	public final fun getFILL_OPACITY ()I
+	public final fun getFILL_RULE ()I
+	public final fun getFILTER ()I
+	public final fun getFLEX_BASIS ()I
+	public final fun getFLEX_DIRECTION ()I
+	public final fun getFLEX_GROW ()I
+	public final fun getFLEX_SHRINK ()I
+	public final fun getFLEX_WRAP ()I
+	public final fun getFLOAT ()I
+	public final fun getFLOOD_COLOR ()I
+	public final fun getFLOOD_OPACITY ()I
+	public final fun getFONT_FAMILY ()I
+	public final fun getFONT_FEATURE_SETTINGS ()I
+	public final fun getFONT_KERNING ()I
+	public final fun getFONT_LANGUAGE_OVERRIDE ()I
+	public final fun getFONT_OPTICAL_SIZING ()I
+	public final fun getFONT_PALETTE ()I
+	public final fun getFONT_SIZE ()I
+	public final fun getFONT_SIZE_ADJUST ()I
+	public final fun getFONT_STRETCH ()I
+	public final fun getFONT_STYLE ()I
+	public final fun getFONT_SYNTHESIS_SMALL_CAPS ()I
+	public final fun getFONT_SYNTHESIS_STYLE ()I
+	public final fun getFONT_SYNTHESIS_WEIGHT ()I
+	public final fun getFONT_VARIANT_ALTERNATES ()I
+	public final fun getFONT_VARIANT_CAPS ()I
+	public final fun getFONT_VARIANT_EAST_ASIAN ()I
+	public final fun getFONT_VARIANT_EMOJI ()I
+	public final fun getFONT_VARIANT_LIGATURES ()I
+	public final fun getFONT_VARIANT_NUMERIC ()I
+	public final fun getFONT_VARIANT_POSITION ()I
+	public final fun getFONT_VARIATION_SETTINGS ()I
+	public final fun getFONT_WEIGHT ()I
+	public final fun getFORCED_COLOR_ADJUST ()I
+	public final fun getGRID_AUTO_COLUMNS ()I
+	public final fun getGRID_AUTO_FLOW ()I
+	public final fun getGRID_AUTO_ROWS ()I
+	public final fun getGRID_COLUMN_END ()I
+	public final fun getGRID_COLUMN_START ()I
+	public final fun getGRID_ROW_END ()I
+	public final fun getGRID_ROW_START ()I
+	public final fun getGRID_TEMPLATE_AREAS ()I
+	public final fun getGRID_TEMPLATE_COLUMNS ()I
+	public final fun getGRID_TEMPLATE_ROWS ()I
+	public final fun getHEIGHT ()I
+	public final fun getHYPHENATE_CHARACTER ()I
+	public final fun getHYPHENATE_LIMIT_CHARS ()I
+	public final fun getHYPHENS ()I
+	public final fun getIMAGE_ORIENTATION ()I
+	public final fun getIMAGE_RENDERING ()I
+	public final fun getINITIAL_LETTER ()I
+	public final fun getINLINE_SIZE ()I
+	public final fun getINSET_BLOCK_END ()I
+	public final fun getINSET_BLOCK_START ()I
+	public final fun getINSET_INLINE_END ()I
+	public final fun getINSET_INLINE_START ()I
+	public final fun getINTERACTIVITY ()I
+	public final fun getINTERPOLATE_SIZE ()I
+	public final fun getISOLATION ()I
+	public final fun getJUSTIFY_CONTENT ()I
+	public final fun getJUSTIFY_ITEMS ()I
+	public final fun getJUSTIFY_SELF ()I
+	public final fun getLEFT ()I
+	public final fun getLETTER_SPACING ()I
+	public final fun getLIGHTING_COLOR ()I
+	public final fun getLINE_BREAK ()I
+	public final fun getLINE_HEIGHT ()I
+	public final fun getLIST_STYLE_IMAGE ()I
+	public final fun getLIST_STYLE_POSITION ()I
+	public final fun getLIST_STYLE_TYPE ()I
+	public final fun getMARGIN_BLOCK_END ()I
+	public final fun getMARGIN_BLOCK_START ()I
+	public final fun getMARGIN_BOTTOM ()I
+	public final fun getMARGIN_INLINE_END ()I
+	public final fun getMARGIN_INLINE_START ()I
+	public final fun getMARGIN_LEFT ()I
+	public final fun getMARGIN_RIGHT ()I
+	public final fun getMARGIN_TOP ()I
+	public final fun getMARKER_END ()I
+	public final fun getMARKER_MID ()I
+	public final fun getMARKER_START ()I
+	public final fun getMASK_CLIP ()I
+	public final fun getMASK_COMPOSITE ()I
+	public final fun getMASK_IMAGE ()I
+	public final fun getMASK_MODE ()I
+	public final fun getMASK_ORIGIN ()I
+	public final fun getMASK_POSITION ()I
+	public final fun getMASK_REPEAT ()I
+	public final fun getMASK_SIZE ()I
+	public final fun getMASK_TYPE ()I
+	public final fun getMATH_DEPTH ()I
+	public final fun getMATH_SHIFT ()I
+	public final fun getMATH_STYLE ()I
+	public final fun getMAX_BLOCK_SIZE ()I
+	public final fun getMAX_HEIGHT ()I
+	public final fun getMAX_INLINE_SIZE ()I
+	public final fun getMAX_WIDTH ()I
+	public final fun getMIN_BLOCK_SIZE ()I
+	public final fun getMIN_HEIGHT ()I
+	public final fun getMIN_INLINE_SIZE ()I
+	public final fun getMIN_WIDTH ()I
+	public final fun getMIX_BLEND_MODE ()I
+	public final fun getOBJECT_FIT ()I
+	public final fun getOBJECT_POSITION ()I
+	public final fun getOFFSET_ANCHOR ()I
+	public final fun getOFFSET_DISTANCE ()I
+	public final fun getOFFSET_PATH ()I
+	public final fun getOFFSET_POSITION ()I
+	public final fun getOFFSET_ROTATE ()I
+	public final fun getOPACITY ()I
+	public final fun getORDER ()I
+	public final fun getORPHANS ()I
+	public final fun getOUTLINE_COLOR ()I
+	public final fun getOUTLINE_OFFSET ()I
+	public final fun getOUTLINE_STYLE ()I
+	public final fun getOUTLINE_WIDTH ()I
+	public final fun getOVERFLOW_ANCHOR ()I
+	public final fun getOVERFLOW_BLOCK ()I
+	public final fun getOVERFLOW_CLIP_MARGIN ()I
+	public final fun getOVERFLOW_INLINE ()I
+	public final fun getOVERFLOW_WRAP ()I
+	public final fun getOVERFLOW_X ()I
+	public final fun getOVERFLOW_Y ()I
+	public final fun getOVERSCROLL_BEHAVIOR_BLOCK ()I
+	public final fun getOVERSCROLL_BEHAVIOR_INLINE ()I
+	public final fun getOVERSCROLL_BEHAVIOR_X ()I
+	public final fun getOVERSCROLL_BEHAVIOR_Y ()I
+	public final fun getPADDING_BLOCK_END ()I
+	public final fun getPADDING_BLOCK_START ()I
+	public final fun getPADDING_BOTTOM ()I
+	public final fun getPADDING_INLINE_END ()I
+	public final fun getPADDING_INLINE_START ()I
+	public final fun getPADDING_LEFT ()I
+	public final fun getPADDING_RIGHT ()I
+	public final fun getPADDING_TOP ()I
+	public final fun getPAGE ()I
+	public final fun getPAINT_ORDER ()I
+	public final fun getPERSPECTIVE ()I
+	public final fun getPERSPECTIVE_ORIGIN ()I
+	public final fun getPOINTER_EVENTS ()I
+	public final fun getPOSITION ()I
+	public final fun getPRINT_COLOR_ADJUST ()I
+	public final fun getQUOTES ()I
+	public final fun getR ()I
+	public final fun getRESIZE ()I
+	public final fun getRIGHT ()I
+	public final fun getROTATE ()I
+	public final fun getROW_GAP ()I
+	public final fun getRUBY_ALIGN ()I
+	public final fun getRUBY_POSITION ()I
+	public final fun getRX ()I
+	public final fun getRY ()I
+	public final fun getSCALE ()I
+	public final fun getSCROLLBAR_COLOR ()I
+	public final fun getSCROLLBAR_GUTTER ()I
+	public final fun getSCROLLBAR_WIDTH ()I
+	public final fun getSCROLL_BEHAVIOR ()I
+	public final fun getSCROLL_MARGIN_BLOCK_END ()I
+	public final fun getSCROLL_MARGIN_BLOCK_START ()I
+	public final fun getSCROLL_MARGIN_BOTTOM ()I
+	public final fun getSCROLL_MARGIN_INLINE_END ()I
+	public final fun getSCROLL_MARGIN_INLINE_START ()I
+	public final fun getSCROLL_MARGIN_LEFT ()I
+	public final fun getSCROLL_MARGIN_RIGHT ()I
+	public final fun getSCROLL_MARGIN_TOP ()I
+	public final fun getSCROLL_PADDING_BLOCK_END ()I
+	public final fun getSCROLL_PADDING_BLOCK_START ()I
+	public final fun getSCROLL_PADDING_BOTTOM ()I
+	public final fun getSCROLL_PADDING_INLINE_END ()I
+	public final fun getSCROLL_PADDING_INLINE_START ()I
+	public final fun getSCROLL_PADDING_LEFT ()I
+	public final fun getSCROLL_PADDING_RIGHT ()I
+	public final fun getSCROLL_PADDING_TOP ()I
+	public final fun getSCROLL_SNAP_ALIGN ()I
+	public final fun getSCROLL_SNAP_STOP ()I
+	public final fun getSCROLL_SNAP_TYPE ()I
+	public final fun getSHAPE_IMAGE_THRESHOLD ()I
+	public final fun getSHAPE_MARGIN ()I
+	public final fun getSHAPE_OUTSIDE ()I
+	public final fun getSHAPE_RENDERING ()I
+	public final fun getSTOP_COLOR ()I
+	public final fun getSTOP_OPACITY ()I
+	public final fun getSTROKE ()I
+	public final fun getSTROKE_DASHARRAY ()I
+	public final fun getSTROKE_DASHOFFSET ()I
+	public final fun getSTROKE_LINECAP ()I
+	public final fun getSTROKE_LINEJOIN ()I
+	public final fun getSTROKE_MITERLIMIT ()I
+	public final fun getSTROKE_OPACITY ()I
+	public final fun getSTROKE_WIDTH ()I
+	public final fun getTABLE_LAYOUT ()I
+	public final fun getTAB_SIZE ()I
+	public final fun getTEXT_ALIGN ()I
+	public final fun getTEXT_ALIGN_LAST ()I
+	public final fun getTEXT_ANCHOR ()I
+	public final fun getTEXT_BOX_EDGE ()I
+	public final fun getTEXT_BOX_TRIM ()I
+	public final fun getTEXT_COMBINE_UPRIGHT ()I
+	public final fun getTEXT_DECORATION_COLOR ()I
+	public final fun getTEXT_DECORATION_LINE ()I
+	public final fun getTEXT_DECORATION_SKIP_INK ()I
+	public final fun getTEXT_DECORATION_STYLE ()I
+	public final fun getTEXT_DECORATION_THICKNESS ()I
+	public final fun getTEXT_EMPHASIS_COLOR ()I
+	public final fun getTEXT_EMPHASIS_POSITION ()I
+	public final fun getTEXT_EMPHASIS_STYLE ()I
+	public final fun getTEXT_INDENT ()I
+	public final fun getTEXT_ORIENTATION ()I
+	public final fun getTEXT_OVERFLOW ()I
+	public final fun getTEXT_RENDERING ()I
+	public final fun getTEXT_SHADOW ()I
+	public final fun getTEXT_TRANSFORM ()I
+	public final fun getTEXT_UNDERLINE_OFFSET ()I
+	public final fun getTEXT_UNDERLINE_POSITION ()I
+	public final fun getTEXT_WRAP_MODE ()I
+	public final fun getTEXT_WRAP_STYLE ()I
+	public final fun getTOP ()I
+	public final fun getTOUCH_ACTION ()I
+	public final fun getTRANSFORM ()I
+	public final fun getTRANSFORM_BOX ()I
+	public final fun getTRANSFORM_ORIGIN ()I
+	public final fun getTRANSFORM_STYLE ()I
+	public final fun getTRANSITION_BEHAVIOR ()I
+	public final fun getTRANSITION_DELAY ()I
+	public final fun getTRANSITION_DURATION ()I
+	public final fun getTRANSITION_PROPERTY ()I
+	public final fun getTRANSITION_TIMING_FUNCTION ()I
+	public final fun getTRANSLATE ()I
+	public final fun getUNICODE_BIDI ()I
+	public final fun getUSER_SELECT ()I
+	public final fun getVECTOR_EFFECT ()I
+	public final fun getVERTICAL_ALIGN ()I
+	public final fun getVISIBILITY ()I
+	public final fun getWEBKIT_BOX_ALIGN ()I
+	public final fun getWEBKIT_BOX_DIRECTION ()I
+	public final fun getWEBKIT_BOX_FLEX ()I
+	public final fun getWEBKIT_BOX_ORDINAL_GROUP ()I
+	public final fun getWEBKIT_BOX_ORIENT ()I
+	public final fun getWEBKIT_BOX_PACK ()I
+	public final fun getWEBKIT_FONT_SMOOTHING ()I
+	public final fun getWEBKIT_LINE_CLAMP ()I
+	public final fun getWEBKIT_TAP_HIGHLIGHT_COLOR ()I
+	public final fun getWEBKIT_TEXT_FILL_COLOR ()I
+	public final fun getWEBKIT_TEXT_SECURITY ()I
+	public final fun getWEBKIT_TEXT_SIZE_ADJUST ()I
+	public final fun getWEBKIT_TEXT_STROKE_COLOR ()I
+	public final fun getWEBKIT_TEXT_STROKE_WIDTH ()I
+	public final fun getWEBKIT_USER_DRAG ()I
+	public final fun getWHITE_SPACE_COLLAPSE ()I
+	public final fun getWIDOWS ()I
+	public final fun getWIDTH ()I
+	public final fun getWILL_CHANGE ()I
+	public final fun getWORD_BREAK ()I
+	public final fun getWORD_SPACING ()I
+	public final fun getWRITING_MODE ()I
+	public final fun getX ()I
+	public final fun getY ()I
+	public final fun getZOOM ()I
+	public final fun getZ_INDEX ()I
+}
+
+public final class io/github/yuroyami/kiteweb/css/Percentage : io/github/yuroyami/kiteweb/css/CssValue {
+	public fun <init> (D)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/Properties {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/css/Properties;
+	public final fun get (I)Lio/github/yuroyami/kiteweb/css/Property;
+	public final fun get (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/Property;
+	public final fun getAliases ()Ljava/util/Map;
+	public final fun getAll ()Ljava/util/List;
+	public final fun getComputedCount ()I
+	public final fun getGroupInherits ()[Z
+	public final fun getGroupNames ()Ljava/util/List;
+	public final fun getGroupSizes ()[I
+	public final fun getLonghandCount ()I
+	public final fun id (Ljava/lang/String;)I
+}
+
+public final class io/github/yuroyami/kiteweb/css/Property {
+	public final fun getEffect ()Lio/github/yuroyami/kiteweb/css/Effect;
+	public final fun getGroup ()I
+	public final fun getId ()I
+	public final fun getInitial ()Lio/github/yuroyami/kiteweb/css/CssValue;
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getLonghands ()[I
+	public final fun getName ()Ljava/lang/String;
+	public final fun getSlot ()I
+	public final fun isInherited ()Z
+	public final fun isLogical ()Z
+	public final fun isShorthand ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/RegisteredProperty {
+	public static final field Companion Lio/github/yuroyami/kiteweb/css/RegisteredProperty$Companion;
+	public fun <init> (Lio/github/yuroyami/kiteweb/css/CustomSyntax;ZLjava/util/List;)V
+	public final fun getInherits ()Z
+	public final fun getInitial ()Lio/github/yuroyami/kiteweb/css/CustomValue;
+	public final fun getSyntax ()Lio/github/yuroyami/kiteweb/css/CustomSyntax;
+}
+
+public final class io/github/yuroyami/kiteweb/css/RegisteredProperty$Companion {
+	public final fun isValid (Lio/github/yuroyami/kiteweb/css/CustomSyntax;Ljava/util/List;)Z
+}
+
+public final class io/github/yuroyami/kiteweb/css/RelativeColor : io/github/yuroyami/kiteweb/css/CssValue {
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/Resolved {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/css/Resolved;
+	public final fun getNames ()Ljava/util/List;
+	public final fun value (Lio/github/yuroyami/kiteweb/css/ComputedStyle;Ljava/lang/String;Lio/github/yuroyami/kiteweb/css/ResolvedBox;)Ljava/lang/String;
+	public static synthetic fun value$default (Lio/github/yuroyami/kiteweb/css/Resolved;Lio/github/yuroyami/kiteweb/css/ComputedStyle;Ljava/lang/String;Lio/github/yuroyami/kiteweb/css/ResolvedBox;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/ResolvedBox {
+	public fun <init> (DDDDLjava/util/List;Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/css/CssValue;Lio/github/yuroyami/kiteweb/css/CssValue;Z)V
+	public synthetic fun <init> (DDDDLjava/util/List;Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/css/CssValue;Lio/github/yuroyami/kiteweb/css/CssValue;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBorderHeight ()D
+	public final fun getBorderWidth ()D
+	public final fun getColumns ()Lio/github/yuroyami/kiteweb/css/CssValue;
+	public final fun getHeight ()D
+	public final fun getInset ()Ljava/util/List;
+	public final fun getMargin ()Ljava/util/List;
+	public final fun getPadding ()Ljava/util/List;
+	public final fun getRows ()Lio/github/yuroyami/kiteweb/css/CssValue;
+	public final fun getWidth ()D
+	public final fun isInline ()Z
+}
+
+public abstract interface class io/github/yuroyami/kiteweb/css/RuleHolder {
+	public abstract fun getRules ()Ljava/util/ArrayList;
+}
+
+public final class io/github/yuroyami/kiteweb/css/ScopeRule : io/github/yuroyami/kiteweb/css/GroupRule {
+	public final fun getEnd ()Lio/github/yuroyami/kiteweb/dom/SelectorList;
+	public final fun getStart ()Lio/github/yuroyami/kiteweb/dom/SelectorList;
+	public fun getText ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/Shorthands {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/css/Shorthands;
+	public final fun write (Lio/github/yuroyami/kiteweb/css/Property;Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/Slash : io/github/yuroyami/kiteweb/css/CssValue {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/css/Slash;
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/StartingStyleRule : io/github/yuroyami/kiteweb/css/GroupRule {
+	public fun getText ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/StringValue : io/github/yuroyami/kiteweb/css/CssValue {
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/StyleData {
+	public fun <init> ()V
+	public final fun getLayout ()Ljava/lang/Object;
+	public final fun getStyle ()Lio/github/yuroyami/kiteweb/css/ComputedStyle;
+	public final fun setLayout (Ljava/lang/Object;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/StyleRule : io/github/yuroyami/kiteweb/css/CssRule, io/github/yuroyami/kiteweb/css/RuleHolder {
+	public fun getRules ()Ljava/util/ArrayList;
+	public final fun getSelectorText ()Ljava/lang/String;
+	public final fun getSelectors ()Lio/github/yuroyami/kiteweb/dom/SelectorList;
+	public final fun getStyle ()Lio/github/yuroyami/kiteweb/css/DeclarationBlock;
+	public fun getText ()Ljava/lang/String;
+	public final fun setSelector (Ljava/lang/String;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/StyleSheet : io/github/yuroyami/kiteweb/css/RuleHolder {
+	public static final field Companion Lio/github/yuroyami/kiteweb/css/StyleSheet$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;ZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun changed ()V
+	public final fun delete (Lio/github/yuroyami/kiteweb/css/RuleHolder;I)V
+	public final fun getBase ()Ljava/lang/String;
+	public final fun getHref ()Ljava/lang/String;
+	public final fun getImportedBy ()Lio/github/yuroyami/kiteweb/css/ImportRule;
+	public final fun getMedia ()Lio/github/yuroyami/kiteweb/css/MediaList;
+	public final fun getMediaObject ()Ljava/lang/Object;
+	public final fun getOnChange ()Lkotlin/jvm/functions/Function0;
+	public final fun getOwner ()Ljava/lang/Object;
+	public final fun getQuirks ()Z
+	public fun getRules ()Ljava/util/ArrayList;
+	public final fun getScriptObject ()Ljava/lang/Object;
+	public final fun getVersion ()I
+	public final fun insert (Lio/github/yuroyami/kiteweb/css/RuleHolder;Ljava/lang/String;I)I
+	public final fun isConstructed ()Z
+	public final fun isDisabled ()Z
+	public final fun isReadable ()Z
+	public final fun replace (Ljava/lang/String;)V
+	public final fun setConstructed (Z)V
+	public final fun setDisabled (Z)V
+	public final fun setHref (Ljava/lang/String;)V
+	public final fun setImportedBy (Lio/github/yuroyami/kiteweb/css/ImportRule;)V
+	public final fun setMediaObject (Ljava/lang/Object;)V
+	public final fun setOnChange (Lkotlin/jvm/functions/Function0;)V
+	public final fun setOwner (Ljava/lang/Object;)V
+	public final fun setReadable (Z)V
+	public final fun setScriptObject (Ljava/lang/Object;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/StyleSheet$Companion {
+	public final fun keyOffsets (Ljava/lang/String;)Ljava/util/List;
+	public final fun parse (Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lio/github/yuroyami/kiteweb/css/StyleSheet;
+	public static synthetic fun parse$default (Lio/github/yuroyami/kiteweb/css/StyleSheet$Companion;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/css/StyleSheet;
+}
+
+public final class io/github/yuroyami/kiteweb/css/StyleTree : io/github/yuroyami/kiteweb/dom/TreeListener {
+	public static final field Companion Lio/github/yuroyami/kiteweb/css/StyleTree$Companion;
+	public fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteDocument;Lio/github/yuroyami/kiteweb/css/MediaEnvironment;Lio/github/yuroyami/kiteweb/dom/ElementStates;)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteDocument;Lio/github/yuroyami/kiteweb/css/MediaEnvironment;Lio/github/yuroyami/kiteweb/dom/ElementStates;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun adopted (Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteDocument;)V
+	public final fun animationChanged (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public fun attributeChanged (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/KiteAttribute;Ljava/lang/String;Ljava/lang/String;)V
+	public fun childrenChanged (Lio/github/yuroyami/kiteweb/dom/KiteNode;Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
+	public final fun containerChanged (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public final fun counterStyle (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/DescriptorRule;
+	public final fun data (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/css/StyleData;
+	public final fun dirty (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public fun elementCloned (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public final fun flatChildren (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Ljava/util/List;
+	public final fun flatParent (Lio/github/yuroyami/kiteweb/dom/KiteNode;)Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun fontFaces ()Ljava/util/List;
+	public final fun fontsChanged ()V
+	public final fun getAllowsInlineStyles ()Z
+	public final fun getAnimator ()Lkotlin/jvm/functions/Function4;
+	public final fun getComputations ()I
+	public final fun getContainerSizes ()Lkotlin/jvm/functions/Function1;
+	public final fun getDocument ()Lio/github/yuroyami/kiteweb/dom/KiteDocument;
+	public final fun getEnvironment ()Lio/github/yuroyami/kiteweb/css/MediaEnvironment;
+	public final fun getFonts ()Lio/github/yuroyami/kiteweb/css/FontMeasures;
+	public final fun getManualSlot ()Lkotlin/jvm/functions/Function1;
+	public final fun getOnDirty ()Lkotlin/jvm/functions/Function0;
+	public final fun getOnRestyle ()Lkotlin/jvm/functions/Function4;
+	public final fun getPageUrl ()Ljava/lang/String;
+	public final fun getStates ()Lio/github/yuroyami/kiteweb/dom/ElementStates;
+	public final fun inline (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/css/DeclarationBlock;
+	public final fun isQuirks ()Z
+	public final fun keyframes (Lio/github/yuroyami/kiteweb/dom/KiteElement;Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/KeyframesRule;
+	public final fun layerNames (Lio/github/yuroyami/kiteweb/dom/KiteNode;)Ljava/util/List;
+	public final fun pageRules ()Ljava/util/List;
+	public fun parserFinished (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public final fun pseudo (Lio/github/yuroyami/kiteweb/dom/KiteElement;Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/ComputedStyle;
+	public final fun register (Ljava/lang/String;Lio/github/yuroyami/kiteweb/css/RegisteredProperty;)Z
+	public fun removing (Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
+	public final fun setAllowsInlineStyles (Z)V
+	public final fun setAnimator (Lkotlin/jvm/functions/Function4;)V
+	public final fun setContainerSizes (Lkotlin/jvm/functions/Function1;)V
+	public final fun setEnvironment (Lio/github/yuroyami/kiteweb/css/MediaEnvironment;)V
+	public final fun setFonts (Lio/github/yuroyami/kiteweb/css/FontMeasures;)V
+	public final fun setManualSlot (Lkotlin/jvm/functions/Function1;)V
+	public final fun setOnDirty (Lkotlin/jvm/functions/Function0;)V
+	public final fun setOnRestyle (Lkotlin/jvm/functions/Function4;)V
+	public final fun setPageUrl (Ljava/lang/String;)V
+	public final fun setSheets (Lio/github/yuroyami/kiteweb/dom/KiteNode;Ljava/util/List;)V
+	public final fun setUserSheets (Ljava/util/List;)V
+	public fun shadowAttached (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public final fun sheetsChanged (Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
+	public final fun slotOf (Lio/github/yuroyami/kiteweb/dom/KiteNode;)Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun startingStyle (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/css/ComputedStyle;
+	public final fun stateChanged (Lio/github/yuroyami/kiteweb/dom/KiteElement;Ljava/lang/String;)V
+	public final fun style (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/css/ComputedStyle;
+	public fun textChanged (Lio/github/yuroyami/kiteweb/dom/KiteCharacterData;Ljava/lang/String;III)V
+	public fun textSplit (Lio/github/yuroyami/kiteweb/dom/KiteText;Lio/github/yuroyami/kiteweb/dom/KiteText;I)V
+	public fun textsJoining (Lio/github/yuroyami/kiteweb/dom/KiteText;Lio/github/yuroyami/kiteweb/dom/KiteText;I)V
+	public final fun update (Lkotlin/jvm/functions/Function0;)Z
+	public static synthetic fun update$default (Lio/github/yuroyami/kiteweb/css/StyleTree;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Z
+}
+
+public final class io/github/yuroyami/kiteweb/css/StyleTree$Companion {
+	public final fun styleAttributeChanged (Lio/github/yuroyami/kiteweb/dom/KiteElement;Ljava/lang/String;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/Substitution {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/css/Substitution;
+	public final fun apply (Ljava/util/List;Lio/github/yuroyami/kiteweb/css/Substitution$Source;)Ljava/util/List;
+}
+
+public abstract interface class io/github/yuroyami/kiteweb/css/Substitution$Source {
+	public abstract fun attribute (Ljava/lang/String;)Ljava/lang/String;
+	public abstract fun environment (Ljava/lang/String;)Ljava/util/List;
+	public abstract fun variable (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class io/github/yuroyami/kiteweb/css/Supports {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/css/Supports;
+	public final fun test (Ljava/lang/String;)Z
+	public final fun test (Ljava/lang/String;Ljava/lang/String;)Z
+}
+
+public final class io/github/yuroyami/kiteweb/css/SupportsRule : io/github/yuroyami/kiteweb/css/GroupRule {
+	public final fun getCondition ()Ljava/lang/String;
+	public final fun getHolds ()Z
+	public fun getText ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/TokenValue : io/github/yuroyami/kiteweb/css/CssValue {
+	public fun <init> (Ljava/util/List;Ljava/lang/String;ILjava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;ILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBase ()Ljava/lang/String;
+	public final fun getShorthand ()I
+	public final fun getText ()Ljava/lang/String;
+	public final fun getTokens ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/UnicodeRange {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/css/UnicodeRange;
+	public final fun parse (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class io/github/yuroyami/kiteweb/css/Units {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/css/Units;
+	public final fun factor (Ljava/lang/String;)D
+	public final fun getLENGTHS ()Ljava/util/Set;
+	public final fun main (Lio/github/yuroyami/kiteweb/css/CalcType;)Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/UrlValue : io/github/yuroyami/kiteweb/css/CssValue {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBase ()Ljava/lang/String;
+	public final fun getResolved ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/ValueParser {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/css/ValueParser;
+	public final fun hasSubstitution (Ljava/util/List;)Z
+}
+
+public final class io/github/yuroyami/kiteweb/css/WideKeyword : io/github/yuroyami/kiteweb/css/CssValue {
+	public static final field Companion Lio/github/yuroyami/kiteweb/css/WideKeyword$Companion;
+	public final fun getName ()Ljava/lang/String;
+	public fun write (Ljava/lang/StringBuilder;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/WideKeyword$Companion {
+	public final fun getINHERIT ()Lio/github/yuroyami/kiteweb/css/WideKeyword;
+	public final fun getINITIAL ()Lio/github/yuroyami/kiteweb/css/WideKeyword;
+	public final fun getREVERT ()Lio/github/yuroyami/kiteweb/css/WideKeyword;
+	public final fun getREVERT_LAYER ()Lio/github/yuroyami/kiteweb/css/WideKeyword;
+	public final fun getREVERT_RULE ()Lio/github/yuroyami/kiteweb/css/WideKeyword;
+	public final fun getUNSET ()Lio/github/yuroyami/kiteweb/css/WideKeyword;
+	public final fun of (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/WideKeyword;
+}
+

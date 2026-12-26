@@ -1,0 +1,9 @@
+/* The rules that only pages without a proper doctype get. */
+@namespace "http://www.w3.org/1999/xhtml";
+table { font-weight: initial; font-style: initial; font-variant: initial; font-size: initial; line-height: initial; white-space: initial; text-align: initial }
+li { list-style-position: inside }
+li li, ul li, ol li, dir li, menu li { list-style-position: outside }
+img[align=left i] { margin-right: 3px }
+img[align=right i] { margin-left: 3px }
+input:not([type=image i]), textarea, select { box-sizing: border-box }
+form { margin-block-end: 1em }

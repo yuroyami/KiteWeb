@@ -304,12 +304,18 @@ public final class io/github/yuroyami/kiteweb/dom/KiteXmlException : java/lang/R
 }
 
 public final class io/github/yuroyami/kiteweb/dom/MatchContext {
-	public fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteNode;ZLio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/ElementStates;)V
-	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteNode;ZLio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/ElementStates;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteNode;ZLio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/ElementStates;Lio/github/yuroyami/kiteweb/dom/MatchMemory;)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteNode;ZLio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/ElementStates;Lio/github/yuroyami/kiteweb/dom/MatchMemory;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getHost ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun getMemory ()Lio/github/yuroyami/kiteweb/dom/MatchMemory;
 	public final fun getQuirks ()Z
 	public final fun getScope ()Lio/github/yuroyami/kiteweb/dom/KiteNode;
 	public final fun getStates ()Lio/github/yuroyami/kiteweb/dom/ElementStates;
+}
+
+public final class io/github/yuroyami/kiteweb/dom/MatchMemory {
+	public fun <init> ()V
+	public final fun clear ()V
 }
 
 public final class io/github/yuroyami/kiteweb/dom/NamesKt {

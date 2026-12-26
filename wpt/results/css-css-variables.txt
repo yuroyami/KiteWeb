@@ -1,0 +1,153 @@
+# css/css-variables of the Web Platform Tests: 392 of 565 tests in 65 files pass. 34 files are clean, 3 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+css/css-variables/css-variable-change-style-001.html 9/9
+css/css-variables/css-variable-change-style-002.html 3/3
+css/css-variables/custom-properties-inherit.html 1/1
+css/css-variables/empty-custom-property-serialization.html 0/4
+  - An existing empty custom property is distinguishable from an absent property: assert_equals: expected " " but got ""
+  - Round-tripping an empty custom property through setProperty preserves its declaration: assert_equals: expected " " but got ""
+  - removeProperty returns the serialization of the existing empty value: assert_equals: expected " " but got ""
+  - and 1 more
+css/css-variables/missing-closing-nested-fallback.html 1/1
+css/css-variables/revert-in-fallback.html 4/4
+css/css-variables/revert-layer-in-fallback.html 4/4
+css/css-variables/revert-rule-in-fallback.html 4/4
+css/css-variables/revert-rule-to-var.html 1/1
+css/css-variables/test_variable_legal_values.html 0/0 [timeout]
+css/css-variables/transition-with-attribute-taint.html 0/1
+  - Attribute tainted value blocked: promise_test: Unhandled rejection with value: object "ReferenceError: runAndWaitForFrameUpdate is not defined"
+css/css-variables/url-token-serialization.html 0/6
+  - Period in url() token must not be escaped: assert_equals: expected "url(image.png)" but got "url(\"image.png\")"
+  - Slashes and periods in url() token must not be escaped: assert_equals: expected "url(path/to/image.png)" but got "url(\"path/to/image.png\")"
+  - Colons, slashes, periods, question marks, equals, ampersands, and hash in url() token must not be escaped: assert_equals: expected "url(https://example.com/image.png?q=1&v=2#frag)" but got "url(\"https://example.com/image.png?q=1&v=2#frag\")"
+  - and 3 more
+css/css-variables/var-fallback-braces.html 0/6
+  - Property color value 'var(--missing, {rgb(1, 2, 3)})': assert_equals: expected "rgb(1, 2, 3)" but got "rgb(0, 0, 0)"
+  - Property color value 'var(--missing, { rgb(1, 2, 3) })': assert_equals: expected "rgb(1, 2, 3)" but got "rgb(0, 0, 0)"
+  - Property color value 'var(--missing, {rgb(1, 2, 3)} )': assert_equals: expected "rgb(1, 2, 3)" but got "rgb(0, 0, 0)"
+  - and 3 more
+css/css-variables/var-ident-function.html 1/5
+  - Referencing a custom property with ident(): assert_equals: expected "PASS" but got "FAIL1"
+  - ident() is substituted on custom properties: assert_equals: expected "x" but got "ident(\"x\")"
+  - ident() causing lookup of invalid custom property, fallback: assert_equals: expected "PASS" but got ""
+  - and 1 more
+css/css-variables/var-parsing.html 10/18
+  - e.style['width'] = "var(--x ())" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['width'] = "var(--x () )" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['width'] = "var(--x() )" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 5 more
+css/css-variables/variable-animation-from-to.html 0/4 [timeout]
+  - Verify CSS variable value before animation: assert_equals: --value is blue before animation runs expected "blue" but got "red"
+  - Verify substituted color value before animation: assert_equals: color is blue before animation runs expected "rgb(0, 0, 255)" but got "rgb(255, 0, 0)"
+  - Verify CSS variable value after animation: 
+  - and 1 more
+css/css-variables/variable-animation-guaranteed-invalid.html 0/6
+  - .test 1: assert_equals:  <div class="test" style="--at:   0" data-expected-width="50"></div> width expected (number) 50 but got (undefined) undefined
+  - .test 2: assert_equals:  <div class="test" style="--at:  24" data-expected-width="50"></div> width expected (number) 50 but got (undefined) undefined
+  - .test 3: assert_equals:  <div class="test" style="--at:  25" data-expected-width="200"></div> width expected (number) 200 but got (undefined) undefined
+  - and 3 more
+css/css-variables/variable-animation-over-transition.html 0/4 [timeout]
+  - Verify CSS variable value before animation: assert_equals: --value is blue before animation runs expected "blue" but got "red"
+  - Verify substituted color value before animation: assert_equals: color is blue before animation runs expected "rgb(0, 0, 255)" but got "rgb(255, 0, 0)"
+  - Verify CSS variable value after animation: 
+  - and 1 more
+css/css-variables/variable-animation-substitute-into-keyframe-shorthand.html 0/2 [timeout]
+  - Verify border-bottom-color before animation: assert_in_array: border-bottom-color is blue before animation runs value "rgb(255, 0, 0)" not in array ["rgb(0, 0, 255)", "rgba(0, 0, 255, 1)"]
+  - Verify border-bottom-color after animation: Test timed out
+css/css-variables/variable-animation-substitute-into-keyframe-transform.html 0/2 [timeout]
+  - Verify transform before animation: assert_equals: scale is 0.5 before animation runs expected "matrix(0.5, 0, 0, 0.5, 0, 0)" but got "none"
+  - Verify transform after animation: Test timed out
+css/css-variables/variable-animation-substitute-into-keyframe.html 0/0 [no result]
+css/css-variables/variable-animation-substitute-within-keyframe-fallback.html 0/2 [timeout]
+  - Verify color before animation: assert_in_array: color is blue before animation runs value "rgb(255, 0, 0)" not in array ["rgb(0, 0, 255)", "rgba(0, 0, 255, 1)"]
+  - Verify color after animation: Test timed out
+css/css-variables/variable-animation-substitute-within-keyframe-multiple.html 0/2 [timeout]
+  - Verify color before animation: assert_in_array: color is blue before animation runs value "rgb(255, 0, 0)" not in array ["rgb(0, 0, 255)", "rgba(0, 0, 255, 1)"]
+  - Verify color after animation: Test timed out
+css/css-variables/variable-animation-substitute-within-keyframe.html 0/2 [timeout]
+  - Verify color before animation: assert_in_array: color is blue before animation runs value "rgb(255, 0, 0)" not in array ["rgb(0, 0, 255)", "rgba(0, 0, 255, 1)"]
+  - Verify color after animation: Test timed out
+css/css-variables/variable-animation-to-only.html 1/2 [timeout]
+  - Verify CSS variable value after animation: Test timed out
+css/css-variables/variable-created-document.html 2/2
+css/css-variables/variable-created-element.html 3/3
+css/css-variables/variable-css-wide-keywords-after-substitution.html 0/6
+  - CSS-wide keyword `initial` after var() substitution: assert_equals: `var(--empty) initial` must resolve identically to `initial` expected "" but got "initial"
+  - CSS-wide keyword `inherit` after var() substitution: assert_equals: `var(--empty) inherit` must resolve identically to `inherit` expected "" but got "inherit"
+  - CSS-wide keyword `unset` after var() substitution: assert_equals: `var(--empty) unset` must resolve identically to `unset` expected "" but got "unset"
+  - and 3 more
+css/css-variables/variable-css-wide-keywords.html 30/30
+css/css-variables/variable-cssText.html 9/11
+  - target9: assert_equals: expected "margin-right: ; margin-bottom: ; margin-left: ; margin-top: 10px;" but got "margin-right:; margin-bottom:; margin-left:; margin-top: 10px;"
+  - target11: assert_equals: expected "color: var(--prop)  /* kept comment */ var(--prop);" but got "color: var(--prop)  var(--prop);"
+css/css-variables/variable-cycles.html 11/11
+css/css-variables/variable-definition-border-shorthand-serialize.html 1/1
+css/css-variables/variable-definition-cascading.html 9/9
+css/css-variables/variable-definition-keywords.html 8/8
+css/css-variables/variable-definition.html 56/73
+  - white space value (single space): assert_equals: Expected Value should match actual value expected " " but got ""
+  - white space value (double space): assert_equals: Expected Value should match actual value expected " " but got ""
+  - can overwrite with no value: assert_equals: Expected Value should match actual value expected " " but got ""
+  - and 14 more
+css/css-variables/variable-empty-name-reserved.html 1/1
+css/css-variables/variable-exponential-blowup.html 1/1
+css/css-variables/variable-first-letter.html 4/4
+css/css-variables/variable-first-line.html 4/4
+css/css-variables/variable-invalidation.html 4/4
+css/css-variables/variable-presentation-attribute.html 35/48
+  - Testing 'clip' on '#test4'.: assert_equals: expected "rect(1px, 160px, 48px, 16px)" but got "auto"
+  - Testing 'alignment-baseline'.: assert_equals: Default value. expected "baseline" but got "auto"
+  - Testing 'color-interpolation-filters'.: assert_equals: Default value. expected "" but got "linearrgb"
+  - and 10 more
+css/css-variables/variable-pseudo-element.html 3/3
+css/css-variables/variable-recalc-with-initial.html 1/1
+css/css-variables/variable-reference-cssom.html 2/2
+css/css-variables/variable-reference-name-substitution-attr-taint.html 6/9
+  - attr()-tainted name argument does not invalidate values that are not URLs: assert_equals: expected "10px" but got "auto"
+  - attr()-tainted name argument substitutes normally into a custom property: assert_equals: expected "url(\"https://does-not-exist.test/404.png\")" but got ""
+  - untainted substituted name argument does not taint the value: assert_equals: expected "image-set(url(\"https://does-not-exist.test/404.png\") 1dppx)" but got "none"
+css/css-variables/variable-reference-name-substitution.html 3/24
+  - var() name comes from another var(): assert_equals: expected "10px" but got "auto"
+  - var() name comes from a chain of var()s: assert_equals: expected "10px" but got "auto"
+  - invalid substituted name falls back: assert_equals: expected "20px" but got "auto"
+  - and 18 more
+css/css-variables/variable-reference-perspective-origin.html 0/6
+  - var() as first value of perspective-origin: assert_equals: expected "0px 100px" but got "0% 50%"
+  - var() as second value of perspective-origin: assert_equals: expected "100px 0px" but got "50% 0%"
+  - var() as both values of perspective-origin: assert_equals: expected "20px 40px" but got "10% 20%"
+  - and 3 more
+css/css-variables/variable-reference-refresh.html 2/2
+css/css-variables/variable-reference-shorthands-cssom.html 1/1
+css/css-variables/variable-reference-shorthands.html 16/16
+css/css-variables/variable-reference-variable.html 2/2
+css/css-variables/variable-reference.html 10/18
+  - width: var(prop);: assert_equals: expected "var(prop)" but got ""
+  - width: var(-prop);: assert_equals: expected "var(-prop)" but got ""
+  - width: var(--prop 20px);: assert_equals: expected "var(--prop 20px)" but got ""
+  - and 5 more
+css/css-variables/variable-resolution-during-prioritary-properties.html 5/5
+css/css-variables/variable-substitution-background-properties.html 7/10
+  - background-image-url: assert_regexp_match: Actual value should contain expected substring expected object "/green-16x16/" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@1a5e5207\")"
+  - background-image-linear-gradient: assert_equals: Expected Value should match actual value expected "linear-gradient(rgb(30, 87, 0) 0%, rgb(125, 232, 185) 100%)" but got "linear-gradient(to bottom, rgb(30, 87, 0) 0%, rgb(125, 232, 185)
+  - background-image-radial-gradient: assert_equals: Expected Value should match actual value expected "radial-gradient(at 25px 25px, rgb(0, 0, 0) 10%, rgb(0, 128, 0) 90%)" but got "radial-gradient(ellipse farthest-corner at 25px 25px, rg
+css/css-variables/variable-substitution-basic.html 13/13
+css/css-variables/variable-substitution-filters.html 7/7
+css/css-variables/variable-substitution-replaced-size.html 6/6
+css/css-variables/variable-substitution-shadow-properties.html 3/3
+css/css-variables/variable-substitution-shorthands.html 51/51
+css/css-variables/variable-substitution-variable-declaration.html 29/31
+  - target5 --varC: assert_equals: expected "" but got "13px"
+  - target10 --varC: assert_equals: expected "" but got "another good one"
+css/css-variables/variable-transitions-transition-property-all-before-value.html 2/4 [timeout]
+  - Verify CSS variable value after transition: 
+  - Verify substituted color value after transition: 
+css/css-variables/variable-transitions-value-before-transition-property-all.html 0/0 [no result]
+css/css-variables/variables-animation-math-functions.html 2/36
+  - CSS Transitions: property <--my-angle> from [100deg] to [calc(sign(20rem - 20px) * 180deg)] at (-1) should be [20deg]: assert_equals: expected "20deg " but got "180deg "
+  - CSS Transitions: property <--my-angle> from [100deg] to [calc(sign(20rem - 20px) * 180deg)] at (0) should be [100deg]: assert_equals: expected "100deg " but got "180deg "
+  - CSS Transitions: property <--my-angle> from [100deg] to [calc(sign(20rem - 20px) * 180deg)] at (0.125) should be [110deg]: assert_equals: expected "110deg " but got "180deg "
+  - and 31 more
+css/css-variables/variables-substitute-guaranteed-invalid.html 1/3
+  - A custom property referencing a cycle becomes guaranteed-invalid: assert_equals: expected "" but got "inherited"
+  - A custom property referencing a non-existent variable becomes guaranteed-invalid: assert_equals: expected "" but got "inherited"
+css/css-variables/vars-border-shorthand-serialize.html 3/3

@@ -1,0 +1,486 @@
+# css/cssom of the Web Platform Tests: 2833 of 3889 tests in 268 files pass. 170 files are clean, 4 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+css/cssom/CSS-escape-numeric-id.html 2/2
+css/cssom/CSS-namespace-object-class-string.html 4/4
+css/cssom/CSS-supports.html 11/11
+css/cssom/CSSConditionRule-conditionText.html 1/1
+css/cssom/CSSCounterStyleRule.html 1/1
+css/cssom/CSSFontFaceRule.html 1/1
+css/cssom/CSSFontFeatureValuesRule.html 0/8
+  - CSSFontFeatureValuesRule is correctly parsed and accessible via CSSOM.: Failed to parse the rule '   @font-feature-values test_family {     @annotation {       the_first: 6;     }     @styleset {       yo: 7;       del: 4;       di: 10 9 4 5;     }   }   '.
+  - CSSFontFeatureValuesRule family is settable and readable.: Failed to parse the rule '   @font-feature-values test_family {     @annotation {       the_first: 6;     }     @styleset {       yo: 7;       del: 4;       di: 10 9 4 5;     }   }   '.
+  - CSSFontFeatureValuesMap entries are settable to single values.: Failed to parse the rule '   @font-feature-values test_family {     @annotation {       the_first: 6;     }     @styleset {       yo: 7;       del: 4;       di: 10 9 4 5;     }   }   '.
+  - and 5 more
+css/cssom/CSSGroupingRule-cssRules.html 0/1
+  - [SameObject] is honored: assert_equals: expected (string) "wpt" but got (undefined) undefined
+css/cssom/CSSGroupingRule-insertRule-computed.html 1/1
+css/cssom/CSSGroupingRule-insertRule.html 5/7
+  - constraint violation: assert_throws_dom: function "function() {             groupingRule.insertRule('@import url("foo.css");', 0);         }" threw object "SyntaxError: Failed to parse the rule '@import url("foo.css");'." 
+  - disallowed namespace rule: assert_throws_dom: function "function() {             groupingRule.insertRule('@namespace url(http://www.w3.org/1999/xhtml);', 0);         }" threw object "SyntaxError: Failed to parse the rule '@name
+css/cssom/CSSImportRule-insertRule-styleSheet-parentStyleSheet.html 0/1
+  - insertRule @import produces a styleSheet whose parentStyleSheet is the containing sheet: cannot read property 'parentStyleSheet' of null
+css/cssom/CSSImportRule-layer-false-positive.html 11/11
+css/cssom/CSSImportRule-layer-media.html 6/6
+css/cssom/CSSImportRule-media-identity.html 1/1
+css/cssom/CSSImportRule-styleSheet-insertRule-computed.html 2/2
+css/cssom/CSSKeyframeRule-keyText-edge-cases.html 14/14
+css/cssom/CSSKeyframeRule-keyText.html 11/11
+css/cssom/CSSKeyframeRule.html 2/2
+css/cssom/CSSKeyframesRule-appendRule-invalid.html 3/4
+  - appendRule with trailing garbage after keyframe block is silently ignored: assert_equals: Trailing garbage after keyframe should be rejected expected 0 but got 1
+css/cssom/CSSKeyframesRule-appendRule-multiple.html 2/2
+css/cssom/CSSKeyframesRule-deleteRule-detach.html 2/2
+css/cssom/CSSKeyframesRule-indexed-getter.html 6/6
+css/cssom/CSSKeyframesRule.html 2/3
+  - cssText serialization of <string> names: assert_equals: <string> name 'default' expected "@keyframes\"default\"{}" but got "@keyframesdefault{}"
+css/cssom/CSSNamespaceRule.html 1/1
+css/cssom/CSSRule-type.html 14/14
+css/cssom/CSSRuleList.html 1/1
+css/cssom/CSSStyleDeclaration-indexed-properties.html 1/6
+  - indexed access returns property names in insertion order: assert_equals: expected (string) "color" but got (undefined) undefined
+  - indexed access works after setting cssText: assert_equals: expected (string) "margin-top" but got (undefined) undefined
+  - indexed access updates after removeProperty: assert_equals: expected (string) "background-color" but got (undefined) undefined
+  - and 2 more
+css/cssom/CSSStyleDeclaration-iterator.html 1/1
+css/cssom/CSSStyleRule-selectorText-setter.html 7/7
+css/cssom/CSSStyleRule-set-selectorText-namespace.html 0/5
+  - CSSStyleRule: selectorText value: |.style1| isMatch: false: assert_equals: expected "svg|*.style0" but got "*.style0"
+  - CSSStyleRule: selectorText value: |svg|*.style1  | isMatch: true: assert_equals: expected "svg|*.style0" but got "*.style0"
+  - CSSStyleRule: selectorText value: |*|*.style1  | isMatch: true: assert_equals: expected "svg|*.style0" but got "*.style0"
+  - and 2 more
+css/cssom/CSSStyleRule-set-selectorText.html 79/82
+  - CSSStyleRule: selectorText value: ||div| isMatch: false: assert_equals: expected "|div" but got "div"
+  - CSSStyleRule: selectorText value: |:lang(zh-CN)| isMatch: true: assert_equals: expected ":lang(zh-CN)" but got ":lang(zh-cn)"
+  - CSSStyleRule: selectorText value: |:lang(tr-AZ)| isMatch: false: assert_equals: expected ":lang(tr-AZ)" but got ":lang(tr-az)"
+css/cssom/CSSStyleRule.html 10/10
+css/cssom/CSSStyleSheet-constructable-baseURL.html 1/3
+  - Constructing sheet with custom base URL ueses that URL for CSS rules: assert_equals: expected "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@444359bd\")" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@15b9b663\")"
+  - Constructing sheet with relative URL adds to the constructor document's base URL: assert_equals: expected "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@6f774ba\")" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@5ea5cba3\")"
+css/cssom/CSSStyleSheet-constructable-cssRules.html 1/1
+css/cssom/CSSStyleSheet-constructable-disabled-regular-sheet-insertion.html 1/1
+css/cssom/CSSStyleSheet-constructable-duplicate.html 4/4
+css/cssom/CSSStyleSheet-constructable-invalidation.html 3/3
+css/cssom/CSSStyleSheet-constructable-replace-cssRules.html 2/2
+css/cssom/CSSStyleSheet-constructable-replace-on-regular-sheet.html 3/3
+css/cssom/CSSStyleSheet-constructable-replace-thenable.html 1/1
+css/cssom/CSSStyleSheet-constructable-replaceSync-detached.html 5/5
+css/cssom/CSSStyleSheet-constructable.html 19/32
+  - new CSSStyleSheet produces empty CSSStyleSheet: assert_equals: expected null but got Document node with 2 children
+  - CSSStyleSheet.replace produces Promise<CSSStyleSheet>: not a function
+  - Changes to constructed stylesheets through CSSOM is reflected: not a function
+  - and 10 more
+css/cssom/CSSStyleSheet-insertRule-computed.html 1/1
+css/cssom/CSSStyleSheet-modify-after-removal.html 2/2
+css/cssom/CSSStyleSheet-replace-detach-old-rules.html 0/4
+  - replaceSync() nullifies parentStyleSheet on old rules: assert_equals: old rule's parentStyleSheet should be null after replacement expected null but got object "[object CSSStyleSheet]"
+  - replaceSync() nullifies parentStyleSheet on old nested rules: assert_equals: old media rule's parentStyleSheet should be null expected null but got object "[object CSSStyleSheet]"
+  - replace() nullifies parentStyleSheet on old rules after replacement: assert_equals: old rule's parentStyleSheet should be null after replacement expected null but got object "[object CSSStyleSheet]"
+  - and 1 more
+css/cssom/CSSStyleSheet-replace-parse-errors.html 8/8
+css/cssom/CSSStyleSheet-template-adoption.html 2/3
+  - adoptedStyleSheets won't be cleared when adopting into/from <template>s: assert_equals: expected 0 but got 1
+css/cssom/CSSStyleSheet.html 15/17
+  - insertRule with #bar selector: assert_equals: [SameObject] cssRules attribute after insertRule function expected (number) 1 but got (undefined) undefined
+  - deleteRule(1): assert_equals: [SameObject] cssRules attribute after deleteRule function expected (number) 1 but got (undefined) undefined
+css/cssom/HTMLLinkElement-disabled-001.html 2/2
+css/cssom/HTMLLinkElement-disabled-002.html 1/1
+css/cssom/HTMLLinkElement-disabled-003.html 1/1
+css/cssom/HTMLLinkElement-disabled-004.html 1/1
+css/cssom/HTMLLinkElement-disabled-005.html 0/1
+  - HTMLLinkElement.disabled's explicitly enabled state persists regardless of rel: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
+css/cssom/HTMLLinkElement-disabled-006.html 1/1
+css/cssom/HTMLLinkElement-disabled-007.html 1/1
+css/cssom/HTMLLinkElement-load-event-002.html 2/2
+css/cssom/HTMLLinkElement-load-event.html 0/1
+  - Link element load event doesn't block the parser.: assert_equals: Should expose both sheets to the OM before running second script expected 2 but got 1
+css/cssom/HTMLStyleElement-load-event.html 1/1
+css/cssom/MediaList-parsing.html 13/13
+css/cssom/MediaList.html 1/1
+css/cssom/MediaList2.xhtml 0/1
+  - MediaList: cannot read property 'ownerNode' of undefined
+css/cssom/MutationObserver-style.html 2/2
+css/cssom/StyleSheet-properties.html 35/35
+css/cssom/StyleSheetList-constructable-shadow-with-style-recalc.html 1/1
+css/cssom/StyleSheetList-constructable-shadow.html 1/1
+css/cssom/StyleSheetList-constructable-with-style-recalc.html 1/1
+css/cssom/StyleSheetList-constructable.html 1/1
+css/cssom/StyleSheetList.html 0/1
+  - CSSOM - StyleSheetList interface: assert_equals: [SameObject] StyleSheetList expected (number) 1 but got (undefined) undefined
+css/cssom/adoptedstylesheets-cascade-order.html 13/13
+css/cssom/adoptedstylesheets-modify-array-and-sheet.html 3/3
+css/cssom/adoptedstylesheets-observablearray-removal.html 12/12
+css/cssom/adoptedstylesheets-observablearray.html 3/5
+  - adoptedStyleSheets should not expose its backing object via prototype: assert_equals: expected null but got [object "[object CSSStyleSheet]", ]
+  - adoptedStyleSheets defineProperty should reject accessors that become non-callable during descriptor conversion: assert_throws_js: function "() => {       Reflect.defineProperty(document.adoptedStyleSheets, "reentrantAccessor",                              descriptor);     }" did not throw
+css/cssom/at-namespace.html 0/1
+  - CSS Test: @namespace in CSSOM is not severely broken: assert_throws_dom: function "function() {     s.sheet.insertRule("myhtml|div { color: red !important }", 0);   }" did not throw
+css/cssom/base-uri.html 0/3
+  - setProperty: assert_true: url("io.github.yuroyami.kiteweb.base.KiteUrl@1679f017") expected true got false
+  - KeyframeEffect constructor: promise_test: Unhandled rejection with value: object "ReferenceError: KeyframeEffect is not defined"
+  - KeyframeEffect.setKeyframes: promise_test: Unhandled rejection with value: object "ReferenceError: KeyframeEffect is not defined"
+css/cssom/border-shorthand-serialization.html 3/3
+css/cssom/caretPositionFromPoint-audioVideo.html 0/2
+  - document.caretPositionFromPoint() should return a CaretPosition over audio elements: not a function
+  - document.caretPositionFromPoint() should return a CaretPosition over video elements: not a function
+css/cssom/caretPositionFromPoint-in-flex-container.html 0/3
+  - caretPositionFromPoint just inside a tall flex child resolves to that child: not a function
+  - caretPositionFromPoint well inside a tall flex child resolves to that child: not a function
+  - caretPositionFromPoint inside the short flex child resolves correctly: not a function
+css/cssom/caretPositionFromPoint-svg-text-scaled.html 0/2
+  - Point on the first glyph of a scaled SVG text resolves to that glyph: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'ready' of undefined"
+  - Point on the second glyph of a scaled SVG text resolves to that glyph: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'ready' of undefined"
+css/cssom/caretPositionFromPoint-textarea.html 0/4
+  - Point in blank space below the text of a textarea resolves to the end of the value: not a function
+  - Point at the start of the first line of a textarea resolves to offset 0: not a function
+  - Point past the end of the first line of a textarea resolves to the end of the value: not a function
+  - and 1 more
+css/cssom/caretPositionFromPoint-with-transformation.html 0/1
+  - iframe's with equal content should report the same caret offset: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+css/cssom/caretPositionFromPoint.html 1/7
+  - document.caretPositionFromPoint() should return null for a document with no viewport: not a function
+  - document.caretPositionFromPoint() should return null if given coordinates outside of the viewport: not a function
+  - document.caretPositionFromPoint() should return a CaretPosition at the specified location: not a function
+  - and 3 more
+css/cssom/computed-style-001.html 3/4
+  - relative_property_values: assert_equals: expected "100px" but got "50%"
+css/cssom/computed-style-002.html 0/1
+  - Check that a percent width in an iframe is resolved against iframe width for getComputedStyle.: assert_equals: expected "100px" but got "100%"
+css/cssom/computed-style-003.html 0/1
+  - Check that a percent width in an iframe is the resolved width when the iframe is displayed.: assert_equals: expected "100px" but got "100%"
+css/cssom/computed-style-004.html 0/2
+  - Check that the initial width is 100px.: assert_equals: expected "100px" but got "100%"
+  - Check that the resolved width of the inner div is affected by changing the width of outer iframe.: assert_equals: expected "200px" but got "100%"
+css/cssom/computed-style-005.html 1/4
+  - absolute_computed_margins: assert_equals: expected "10px" but got "auto"
+  - relative_computed_margins: assert_equals: expected "10px" but got "auto"
+  - relative_computed_left_and_right: assert_equals: expected "0px" but got "auto"
+css/cssom/computed-style-in-subframe-reflects-owner-document.html 0/2
+  - Hiding an ancestor of the frame is reflected in a resolved value read from inside it: assert_not_equals: a displayed frame should report a used value got disallowed value "auto"
+  - Displaying an ancestor of the frame is reflected in a resolved value read from inside it: assert_not_equals: a displayed frame should report a used value got disallowed value "auto"
+css/cssom/computed-style-set-property.html 5/5
+css/cssom/css-rule-selector-text.html 1/2
+  - Each cssRule: assert_equals: selectorText matches expected "svg|a" but got "a"
+css/cssom/css-style-attr-decl-block.html 6/7
+  - Changes to CSS declaration block after a base URL change: assert_equals: getComputedStyle(elem).backgroundImage after setting background-color expected "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@38e4d2ea\")" but got "url(\"io.github.yuroyami.kiteweb.base
+css/cssom/css-style-attribute-modifications.html 1/1
+css/cssom/css-style-declaration-modifications.html 4/4
+css/cssom/css-style-reparse.html 2/2
+css/cssom/cssimportrule-parent.html 1/1
+css/cssom/cssimportrule-sheet-identity.html 1/1
+css/cssom/cssimportrule.html 12/12
+css/cssom/cssom-cssText-serialize.html 1/1
+css/cssom/cssom-cssstyledeclaration-set.html 1/1
+css/cssom/cssom-fontfacerule-constructors.html 1/2
+  - The style attribute must return a CSSFontFaceDescriptors block: assert_equals: expected "[object CSSFontFaceDescriptors]" but got "[object CSSStyleProperties]"
+css/cssom/cssom-fontfacerule.html 0/1
+  - CSSStyleDeclaration values are represented within CSSFontFaceRule: assert_equals: expected (string) "url(\"http://foo/bar/font.ttf\")" but got (undefined) undefined
+css/cssom/cssom-getPropertyValue-common-checks.html 5/11
+  - All shorthands can serialize their longhands set to 'initial': assert_array_equals: lengths differ, expected array [] length 0, got […, ["grid", ""], ["container", ""], ["font-synthesis", ""], ["font-variant", ""], ["font", ""], ["marker", ""], ["animation", ""],
+  - All aliases can serialize target property set to 'initial': assert_array_equals: lengths differ, expected array [] length 0, got […, ["-webkit-transform", ""], ["-webkit-transform-origin", ""], ["-webkit-transform-style", ""], ["-webkit-transition-delay", ""],
+  - Can't serialize shorthand when longhands are set to different css-wide keywords: assert_array_equals: lengths differ, expected array [] length 0, got […, ["-webkit-flex", undefined, "initial"], ["-webkit-flex", undefined, "initial"], ["-webkit-flex", undefined, "initial"], ["-webk
+  - and 3 more
+css/cssom/cssom-pagerule.html 10/22
+  - Set selectorText to :left pseudo page: assert_equals: expected ":left" but got ""
+  - Set cssText to :left pseudo page: assert_equals: expected "@page :left { }" but got "@page { }"
+  - Set selectorText to named page: assert_equals: expected "named" but got ""
+  - and 9 more
+css/cssom/cssom-ruleTypeAndOrder.html 7/7
+css/cssom/cssom-setProperty-shorthand.html 76/76
+css/cssom/cssstyledeclaration-all-shorthand.html 27/27
+css/cssom/cssstyledeclaration-csstext-all-shorthand.html 1/6
+  - 'all' shorthand alone: assert_equals: expected "all: inherit;" but got "color: inherit; font: inherit; font-palette: inherit; font-synthesis: inherit; -webkit-text-size-adjust: inherit; math-depth: inherit; math-style: inhe
+  - 'all' shorthand with 'width' and 'height': assert_equals: expected "all: inherit;" but got "color: inherit; font: inherit; font-palette: inherit; font-synthesis: inherit; -webkit-text-size-adjust: inherit; math-depth: inherit; math-style: inhe
+  - 'all' shorthand with 'direction' and 'unicode-bidi': assert_equals: expected "direction: ltr; all: inherit; unicode-bidi: plaintext;" but got "direction: ltr; color: inherit; font: inherit; font-palette: inherit; font-synthesis: inherit; -webkit-text-si
+  - and 2 more
+css/cssom/cssstyledeclaration-csstext-final-delimiter.html 3/3
+css/cssom/cssstyledeclaration-csstext-important.html 1/1
+css/cssom/cssstyledeclaration-csstext-setter.window.html 9/9
+css/cssom/cssstyledeclaration-csstext.html 10/11
+  - Shorthands aren't serialized if there are other properties with different logical groups in between: assert_equals: expected "margin-top: 10px; margin-right: 10px; margin-left: 10px; margin-inline-start: 10px; margin-block: 10px; margin-inline-end: 10px; margin-bottom: 10px;" but got "margin: 10px; m
+css/cssom/cssstyledeclaration-custom-properties.html 0/4
+  - Custom properties are included in computed style: assert_equals: Should show up in .length expected 372 but got 371
+  - Overriding an inherited custom property lists each name exactly once: cannot read property 'startsWith' of undefined
+  - Guaranteed-invalid custom properties are excluded with 0 additional properties: assert_equals: expected 369 but got 371
+  - and 1 more
+css/cssom/cssstyledeclaration-mutability.html 3/3
+css/cssom/cssstyledeclaration-mutationrecord-001.html 1/1
+css/cssom/cssstyledeclaration-mutationrecord-002.html 1/1
+css/cssom/cssstyledeclaration-mutationrecord-003.html 1/1
+css/cssom/cssstyledeclaration-mutationrecord-004.html 1/1
+css/cssom/cssstyledeclaration-mutationrecord-005.html 1/1
+css/cssom/cssstyledeclaration-nested.html 1/1
+css/cssom/cssstyledeclaration-properties.html 1/1
+css/cssom/cssstyledeclaration-registered-custom-properties.html 0/3
+  - Registered custom properties are included in CSSComputedStyleDeclaration: assert_not_equals: got disallowed value -1
+  - Only relevant custom properties are included: assert_not_equals: got disallowed value -1
+  - Removing an inherited property preserves registered properties with initial values: assert_equals: expected 370 but got 371
+css/cssom/cssstyledeclaration-removeProperty-all.html 2/2
+css/cssom/cssstyledeclaration-setter-attr.html 2/2
+css/cssom/cssstyledeclaration-setter-declarations.html 0/4
+  - setProperty with longhand should update only the declaration being set: assert_object_equals: Declaration block content should match in initial block property "name" expected "bottom" got undefined
+  - property setter should update only the declaration being set: assert_object_equals: Declaration block content should match in initial block property "name" expected "bottom" got undefined
+  - setProperty with shorthand should update only the declarations being set: assert_object_equals: Declaration block content should match in initial block property "name" expected "margin-bottom" got undefined
+  - and 1 more
+css/cssom/cssstyledeclaration-setter-form-controls.html 8/8
+css/cssom/cssstyledeclaration-setter-logical.html 0/1
+  - newly set declaration should be after all declarations in the same logical property group but have different logical kind: assert_less_than: padding-block-start should be after padding-top initially expected a number less than -1 but got -1
+css/cssom/delete-namespace-rule-when-child-rule-exists.html 1/1
+css/cssom/delete-namespace-rule-when-layer-statement-exists.html 2/2
+css/cssom/escape.html 10/10
+css/cssom/flex-serialization.html 4/5
+  - Single value flex with non-CSS-wide value should serialize correctly.: assert_in_array: value "flex: 0 1 0%;" not in array ["flex: 0px;", "flex: 0 1 0px;"]
+css/cssom/font-family-serialization-001.html 0/3 [error: Uncaught ReferenceError: kNonGenericFontFamilyKeywords is not defined]
+  - Serialization of <generic-family>: kGenericFontFamilyKeywords is not defined
+  - Serialization of quoted "<generic-family>": kGenericFontFamilyKeywords is not defined
+  - Serialization of prefixed -webkit-<generic-family>: kGenericFontFamilyKeywords is not defined
+css/cssom/font-shorthand-serialization.html 1/1
+css/cssom/font-variant-shorthand-serialization.html 6/7
+  - font: menu serialization: assert_equals: font-variant-ligatures was set expected "" but got "normal"
+css/cssom/functional-values-comma.html 7/7
+css/cssom/getComputedStyle-animations-replaced-into-ib-split.html 0/1
+  - getComputedStyle() should return animation styles for nodes just inserted into the document, even if they're in an IB-split: not a function
+css/cssom/getComputedStyle-basic.html 4/4
+css/cssom/getComputedStyle-calc.html 4/5
+  - getComputedStyle() returns computed value for calc(100% - 40px): assert_not_equals: Does not match specified value got disallowed value "calc(100% - 40px)"
+css/cssom/getComputedStyle-detached-subtree.html 4/6
+  - getComputedStyle returns no style for element in non-rendered iframe (display: none): assert_true: expected true got false
+  - getComputedStyle returns no style for element in non-rendered iframe (display: none) from iframe's window: assert_true: expected true got false
+css/cssom/getComputedStyle-display-none-001.html 2/2
+css/cssom/getComputedStyle-display-none-002.html 1/1
+css/cssom/getComputedStyle-display-none-003.html 1/1
+css/cssom/getComputedStyle-display-none-shadow-invalidation.html 2/2
+css/cssom/getComputedStyle-dynamic-subdoc.html 0/1
+  - getComputedStyle cross-doc properly reflects media query changes: assert_equals: Initial color should be red expected "rgb(255, 0, 0)" but got "rgb(0, 128, 0)"
+css/cssom/getComputedStyle-important.html 2/2
+css/cssom/getComputedStyle-inset-inline-containing-block-vertical.html 0/0 [error: Uncaught TypeError: not a function]
+css/cssom/getComputedStyle-insets-absolute-roundtrip.html 4/4
+css/cssom/getComputedStyle-insets-absolute.html 108/324
+  - horizontal-tb ltr inside horizontal-tb ltr - Percentages are absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "10%"
+  - horizontal-tb ltr inside horizontal-tb ltr - calc() is absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "calc(10% - 1px)"
+  - horizontal-tb ltr inside horizontal-tb ltr - Percentages absolutize the computed value when overconstrained: assert_equals: 'top' expected "undefinedpx" but got "100%"
+  - and 213 more
+css/cssom/getComputedStyle-insets-fixed.html 108/324
+  - horizontal-tb ltr inside horizontal-tb ltr - Percentages are absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "10%"
+  - horizontal-tb ltr inside horizontal-tb ltr - calc() is absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "calc(10% - 1px)"
+  - horizontal-tb ltr inside horizontal-tb ltr - Percentages absolutize the computed value when overconstrained: assert_equals: 'top' expected "undefinedpx" but got "100%"
+  - and 213 more
+css/cssom/getComputedStyle-insets-grid.html 0/5
+  - Position absolute getComputedStyle insets for display: grid (ltr): assert_equals: ltr left expected "0px" but got "auto"
+  - Position absolute getComputedStyle insets for display: grid (rtl): assert_equals: rtl left expected "40px" but got "auto"
+  - Position absolute getComputedStyle insets for display: grid (vlr): assert_equals: vlr left expected "0px" but got "auto"
+  - and 2 more
+css/cssom/getComputedStyle-insets-nobox.html 216/216
+css/cssom/getComputedStyle-insets-relative.html 72/252
+  - horizontal-tb ltr inside horizontal-tb ltr - Percentages are absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "10%"
+  - horizontal-tb ltr inside horizontal-tb ltr - calc() is absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "calc(10% - 1px)"
+  - horizontal-tb ltr inside horizontal-tb ltr - If start side is 'auto' and end side is not, 'auto' resolves to used value: assert_equals: 'top' expected "-3px" but got "auto"
+  - and 177 more
+css/cssom/getComputedStyle-insets-relpos-block-in-inline.html 0/4
+  - top: assert_equals: expected "50px" but got "50%"
+  - bottom: assert_equals: expected "-50px" but got "auto"
+  - left: assert_equals: expected "75px" but got "75%"
+  - and 1 more
+css/cssom/getComputedStyle-insets-relpos-inline-002.html 0/4
+  - top: assert_equals: expected "50px" but got "50%"
+  - bottom: assert_equals: expected "-50px" but got "auto"
+  - left: assert_equals: expected "75px" but got "75%"
+  - and 1 more
+css/cssom/getComputedStyle-insets-relpos-inline.html 0/0 [error: Uncaught TypeError: cannot read property 'ready' of undefined]
+css/cssom/getComputedStyle-insets-static.html 216/216
+css/cssom/getComputedStyle-insets-sticky-container-for-abspos.html 180/252
+  - horizontal-tb ltr inside horizontal-tb ltr - Percentages are absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "10%"
+  - horizontal-tb ltr inside horizontal-tb ltr - calc() is absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "calc(10% - 1px)"
+  - horizontal-tb ltr inside horizontal-tb rtl - Percentages are absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "10%"
+  - and 69 more
+css/cssom/getComputedStyle-insets-sticky.html 180/252
+  - horizontal-tb ltr inside horizontal-tb ltr - Percentages are absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "10%"
+  - horizontal-tb ltr inside horizontal-tb ltr - calc() is absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "calc(10% - 1px)"
+  - horizontal-tb ltr inside horizontal-tb rtl - Percentages are absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "10%"
+  - and 69 more
+css/cssom/getComputedStyle-layout-dependent-removed-ib-sibling.html 0/1
+  - getComputedStyle() should return the correct used value for nodes that have had an IB-split sibling removed: assert_true: Should return the used value for width expected true got false
+css/cssom/getComputedStyle-layout-dependent-replaced-into-ib-split.html 0/1
+  - getComputedStyle() should return used value correctly for nodes just inserted into the document, even if they're in an IB-split: not a function
+css/cssom/getComputedStyle-line-height.html 4/4
+css/cssom/getComputedStyle-live.html 1/1
+css/cssom/getComputedStyle-logical-enumeration.html 0/1
+  - Logical properties in enumeration of computed style: assert_true: Logical longhands should be enumerated in computed style expected true got false
+css/cssom/getComputedStyle-margins-roundtrip.html 4/4
+css/cssom/getComputedStyle-math-function-percentage.html 12/12
+css/cssom/getComputedStyle-mutations.html 9/9
+css/cssom/getComputedStyle-page-rule.xhtml 1/1
+css/cssom/getComputedStyle-pointerEvents.html 3/3
+css/cssom/getComputedStyle-property-order.html 1/1
+css/cssom/getComputedStyle-pseudo-checkmark.html 2/3
+  - Resolution of width is correct when pseudo-element argument is ignored (due to single-colon): assert_equals: expected "" but got "13px"
+css/cssom/getComputedStyle-pseudo-class.html 1/1
+css/cssom/getComputedStyle-pseudo-picker-icon.html 2/3
+  - Resolution of width is correct when pseudo-element argument is ignored (due to single-colon): assert_equals: expected "" but got "13px"
+css/cssom/getComputedStyle-pseudo-picker.html 7/9
+  - ::picker(select) on non-select element with no rules resolves the style: assert_equals: expected "rgba(0, 0, 0, 0)" but got ""
+  - Invalid pseudo-element should return empty style: :picker(select): assert_equals: expected 0 but got 371
+css/cssom/getComputedStyle-pseudo-shadow.html 2/2
+css/cssom/getComputedStyle-pseudo-with-argument.html 21/22
+  - This pseudo-element should not parse: :highlight(name): assert_equals: expected 0 but got 371
+css/cssom/getComputedStyle-pseudo.html 13/28
+  - Resolution of width is correct when pseudo-element argument is invalid (due to a trailing token): assert_equals: :before  expected "" but got "50%"
+  - Resolution of width is correct for ::before and ::after pseudo-elements (single-colon): assert_equals: expected "50px" but got "50%"
+  - Resolution of width is correct for ::before and ::after pseudo-elements (double-colon): assert_equals: expected "50px" but got "50%"
+  - and 12 more
+css/cssom/getComputedStyle-realm.html 0/4 [timeout]
+  - getComputedStyle.call creates CSSStyleDeclaration in the receiver Window's realm: assert_equals: expected object "[object CSSStyleDeclaration]" but got object "[object CSSStyleProperties]"
+  - getComputedStyle on a detached iframe Window preserves the receiver realm: assert_equals: expected object "[object CSSStyleDeclaration]" but got object "[object CSSStyleProperties]"
+  - getComputedStyle preserves receiver realm when receiver iframe is detached during argument conversion: assert_equals: expected object "[object CSSStyleDeclaration]" but got object "[object CSSStyleProperties]"
+  - and 1 more
+css/cssom/getComputedStyle-resolved-colors.html 13/13
+css/cssom/getComputedStyle-resolved-min-max-clamping.html 1/1
+css/cssom/getComputedStyle-resolved-min-size-auto.html 9/16
+  - Resolved value of min-width & min-height 'auto' keyword behaves as expected on element with id="block-box": assert_equals: block-box: 'min-width:auto' should be converted to 0px in getComputedStyle (as initial value) expected "0px" but got "auto"
+  - Resolved value of min-width & min-height 'auto' keyword behaves as expected on element with id="inline-box": assert_equals: inline-box: 'min-width:auto' should be converted to 0px in getComputedStyle (as initial value) expected "0px" but got "auto"
+  - Resolved value of min-width & min-height 'auto' keyword behaves as expected on element with id="display-none": assert_equals: display-none: 'min-width:auto' should be converted to 0px in getComputedStyle (as initial value) expected "0px" but got "auto"
+  - and 4 more
+css/cssom/getComputedStyle-root-variables.html 1/1
+css/cssom/getComputedStyle-root.html 1/1
+css/cssom/getComputedStyle-ruby-width-height.html 4/5
+  - Resolved width of a block-level ruby is the used value: assert_not_equals: got disallowed value "10%"
+css/cssom/getComputedStyle-shadow-host.html 1/1
+css/cssom/getComputedStyle-shadow-inherit.html 2/2
+css/cssom/getComputedStyle-sticky-pos-percent.html 0/1
+  - Sticky element's top property percentage value should be resolved against the div with overflow: hidden: assert_equals: expected "250px" but got "50%"
+css/cssom/getComputedStyle-style-element-updates.html 4/4
+css/cssom/getComputedStyle-visibility-nominal-case.html 2/2
+css/cssom/getComputedStyle-visibility-override.html 2/2
+css/cssom/getComputedStyle-visibility-unset.html 2/2
+css/cssom/grouping-rule-no-nested-declarations.html 5/5
+css/cssom/historical.html 20/20
+css/cssom/idlharness.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/cssom.idl."
+css/cssom/import-namespace-invalid-prelude.html 0/0 [no result]
+css/cssom/inline-style-001.html 5/5
+css/cssom/insertRule-across-context.html 0/2
+  - The constructor of inserted rule object must be from iframe: assert_equals: expected function "function CSSStyleRule() {     [native code] }" but got function "function CSSStyleRule() {     [native code] }"
+  - The constructor of inserted rule object must be from iframe for new CSSStyleSheet(): assert_equals: expected function "function CSSStyleRule() {     [native code] }" but got function "function CSSStyleRule() {     [native code] }"
+css/cssom/insertRule-charset-no-index.html 2/2
+css/cssom/insertRule-font-face.html 1/1
+css/cssom/insertRule-import-no-index.html 2/2
+css/cssom/insertRule-namespace-after-import.html 2/2
+css/cssom/insertRule-namespace-no-index.html 3/3
+css/cssom/insertRule-no-index.html 2/2
+css/cssom/insertRule-syntax-error-01.html 0/1
+  - A syntax error in insertRule should throw and not affect the style of the page: assert_throws_dom: function "() => document.styleSheets[0].insertRule("p { color: red; } garbage", 1)" did not throw
+css/cssom/invalid-pseudo-elements.html 1/1
+css/cssom/link-element-stylesheet-title.html 0/2
+  - StyleSheet.title: assert_equals: expected 3 but got 0
+  - Executing setAttribute('title', '') results in the title being set to null: cannot read property 'title' of undefined
+css/cssom/medialist-appendmedium-parse-single-and-dedup.html 3/3
+css/cssom/medialist-deletemedium-parse-and-remove-all.html 2/2
+css/cssom/medialist-interfaces-001.html 4/4
+css/cssom/medialist-interfaces-002.html 3/3
+css/cssom/medialist-interfaces-004.html 2/2
+css/cssom/medialist-mutation-after-owner-gc.html 9/9
+css/cssom/mediaquery-sort-dedup.html 2/2
+css/cssom/nested-import-namespace-invalid.html 4/4
+css/cssom/overflow-serialization.html 10/10
+css/cssom/page-descriptors.html 14/21
+  - CSSPageDescriptors exposes "page-orientation": assert_own_property: CSSPageDescriptors should have property page-orientation expected property "page-orientation" missing
+  - CSSPageDescriptors exposes "size": assert_own_property: CSSPageDescriptors should have property size expected property "size" missing
+  - @page size descriptor is parsed and serialized from CSS: assert_equals: expected (string) "a3" but got (undefined) undefined
+  - and 4 more
+css/cssom/preferred-stylesheet-order.html 1/1
+css/cssom/preferred-stylesheet-reversed-order.html 0/1
+  - Preferred stylesheet where insertion order is tree order: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+css/cssom/property-accessors.html 9/9
+css/cssom/resolved-border-width.html 2/2
+css/cssom/rule-restrictions.html 0/2
+  - @page: assert_equals: Transform doesn't quite apply to pages expected 1 but got 2
+  - @keyframe: assert_equals: animation-name doesn't apply to keyframes expected 1 but got 2
+css/cssom/selectorSerialize.html 17/23
+  - single pseudo (simple) selector "lang" which accepts arguments in the sequence of simple selectors that is not a universal selector: assert_equals: expected ":lang(j\\ a)" but got ":lang(j a)"
+  - escaped character in attribute prefix: assert_equals: expected "[ns\\:odd|foo]" but got "[foo]"
+  - escaped character in both attribute prefix and name: assert_equals: expected "[ns\\:odd|odd\\:name]" but got "[odd\\:name]"
+  - and 3 more
+css/cssom/selectorText-modification-restyle-002.html 2/2
+css/cssom/serialization-CSSDeclaration-with-important.html 4/4
+css/cssom/serialize-all-longhands.html 0/2
+  - Specified style: assert_array_equals: lengths differ, expected array [] length 0, got […, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefi
+  - Computed style: assert_array_equals: lengths differ, expected array [] length 0, got […, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefi
+css/cssom/serialize-custom-props.html 18/20
+  - An unregistered custom prop can take a 25-digit integer: assert_equals: expected "1111111111111111111111111" but got "1111111111111111040624860"
+  - An <integer> custom prop can take a 25-digit integer: assert_equals: expected "1111111111111111111111111" but got "1111111111111111040624860"
+css/cssom/serialize-media-rule.html 11/12
+  - type - omission of all: assert_equals: expected "@media (color) {\n}" but got "@media all and (color) {\n}"
+css/cssom/serialize-namespaced-type-selectors.html 14/60
+  - Type selector without a namespace: assert_equals: expected "|e" but got "e"
+  - Type selector with any namespace: assert_equals: expected "*|e" but got "e"
+  - Universal selector without a namespace: assert_equals: expected "|*" but got "*"
+  - and 43 more
+css/cssom/serialize-values.html 682/697
+  - alignment-baseline: text-bottom: assert_equals: alignment-baseline raw inline style declaration expected "text-bottom" but got ""
+  - alignment-baseline: text-top: assert_equals: alignment-baseline raw inline style declaration expected "text-top" but got ""
+  - baseline-shift: top: assert_equals: baseline-shift raw inline style declaration expected "top" but got ""
+  - and 12 more
+css/cssom/serialize-variable-reference-whitespace.html 7/8
+  - Whitespace inside a variable reference is preserved: assert_equals: expected "var(--a,   fallback   )" but got "var(--a, fallback )"
+css/cssom/serialize-variable-reference.html 4/4
+css/cssom/serialize-whitespace.html 1/1
+css/cssom/set-selector-text-attachment.html 1/1
+css/cssom/setproperty-custom-property-override-important.html 5/5
+css/cssom/setproperty-null-undefined.html 4/4
+css/cssom/shadow-dom-style-sheet.html 3/3
+css/cssom/shorthand-serialization.html 7/7
+css/cssom/shorthand-values.html 20/20
+css/cssom/style-attr-update-across-documents.html 1/1
+css/cssom/style-background-position-longhands.html 0/0 [no result]
+css/cssom/style-background-position.html 5/7
+  - 3 values: assert_equals: expected "left 10px top" but got "left 10px top 0%"
+  - Multiple background positions: assert_equals: expected "left 10px top, right 20px bottom" but got "left 10px top 0%, right 20px bottom 0%"
+css/cssom/style-background-repeat.html 3/3
+css/cssom/style-background-shorthand-overwrite.html 4/4
+css/cssom/style-backgroundcolor-oklch.html 1/1
+css/cssom/style-backgroundcolor-table-row.html 1/1
+css/cssom/style-backgroundimage-lineargradient.html 1/1
+css/cssom/style-border-shorthand-var.html 1/1
+css/cssom/style-color-values.html 6/6
+css/cssom/style-color.html 4/4
+css/cssom/style-cssText-mutations.html 4/4
+css/cssom/style-element-inline-important.html 1/1
+css/cssom/style-element-insertion-removal-computed.html 2/2
+css/cssom/style-font-shorthand.html 1/1
+css/cssom/style-global-variable.html 1/1
+css/cssom/style-set-cssText.html 2/3
+  - sets only the valid properties for partially valid cssText: assert_equals: expected "color: orange;" but got "color: blue;"
+css/cssom/style-set-custom-property-priority.html 3/3
+css/cssom/style-set-custom-property.html 1/1
+css/cssom/style-set-property.html 20/21
+  - set toString() returning whitespace for div.style.setProperty custom property: assert_equals: expected " " but got ""
+css/cssom/style-sheet-interfaces-001.html 7/7
+css/cssom/style-sheet-interfaces-002.html 2/2
+css/cssom/style-width-calc-vh-vw.html 1/1
+css/cssom/stylesheet-title.html 2/2
+css/cssom/stylesheets-in-non-rendered-document.html 0/3
+  - A DOMParser document exposes the style sheets it was parsed with: assert_equals: one sheet expected 1 but got 0
+  - A createHTMLDocument document collects a style sheet inserted after parsing: assert_equals: the inserted sheet is collected expected 1 but got 0
+  - Removing a style element from a non-rendered document updates styleSheets: assert_equals: collected once expected 1 but got 0
+css/cssom/system-color-inherit.html 2/2
+css/cssom/system-color-lowercase.html 4/4
+css/cssom/ttwf-cssom-doc-ext-load-count.html 0/3
+  - stylesheet.css should be loaded and styleSheets.length === 1: assert_equals: styleSheets.length is incorrect: expected 1 but got 0
+  - stylesheet.css should be unloaded and styleSheets.length === 0: cannot read property 'ownerNode' of null
+  - stylesheet-1.css should be loaded and styleSheets.length === 1: assert_equals: styleSheets.length is incorrect: expected 1 but got 0
+css/cssom/ttwf-cssom-doc-ext-load-tree-order.html 1/6
+  - styleSheets.length must be 5: assert_equals: styleSheets.length is incorrect: expected 5 but got 1
+  - styleSheets item 1 title must be zebra: cannot read property 'title' of null
+  - styleSheets item 0 title must be kilo: cannot read property 'title' of null
+  - and 2 more
+css/cssom/ttwf-cssom-document-extension.html 1/1
+css/cssom/variable-names.html 0/6
+  - custom property '--a': assert_equals: name returned correctly from specified style indexed getter (before serialization/re-parsing) expected (string) "--a" but got (undefined) undefined
+  - custom property '--a;b': assert_equals: name returned correctly from specified style indexed getter (before serialization/re-parsing) expected (string) "--a;b" but got (undefined) undefined
+  - custom property '---': assert_equals: name returned correctly from specified style indexed getter (before serialization/re-parsing) expected (string) "---" but got (undefined) undefined
+  - and 3 more
+css/cssom/xml-stylesheet-pi-in-doctype.xhtml 1/1
+css/cssom/xml-stylesheet-pi-malformed-pseudo-attributes.xhtml 1/5
+  - Control: well-formed pseudo-attributes: assert_not_equals: got disallowed value null
+  - No style sheet: href="…" ><lol: assert_equals: computed style expected "" but got "1"
+  - No style sheet: href="…" ><lol></oops>: assert_equals: computed style expected "" but got "1"
+  - and 1 more

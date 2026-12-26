@@ -61,7 +61,7 @@ internal object SelectorMatcher {
         val host = context.host ?: return false
         if (element !== host) return false
         val list = part.list ?: return true
-        val outside = MatchContext(context.scope, context.quirks, null, context.states)
+        val outside = MatchContext(context.scope, context.quirks, null, context.states, context.memory)
         if (!part.outer) return list.matches(host, outside)
         var up: KiteElement? = host
         while (up != null) {
@@ -101,9 +101,27 @@ internal object SelectorMatcher {
         if (part.of != null && !part.of.matches(element, context)) return false
         // The first or the last one needs no count.
         if (part.a == 0 && part.b == 1) return siblings(element, part, context, limit = 1) == 0
-        val position = siblings(element, part, context, Int.MAX_VALUE) + 1
+        val position = place(element, part, context)
         val n = position - part.b
         return if (part.a == 0) n == 0 else n % part.a == 0 && n / part.a >= 0
+    }
+
+    /** Counts from the nearest sibling whose place is known. */
+    private fun place(element: KiteElement, part: SimpleSelector.Nth, context: MatchContext): Int {
+        val known = context.memory.places.getOrPut(part) { HashMap() }
+        known[element]?.let { return it }
+        var count = 1
+        var other = if (part.last) element.nextElement else element.previousElement
+        while (other != null) {
+            if (!part.ofType || other.localName == element.localName && other.namespace == element.namespace) {
+                val at = known[other]
+                if (at != null) { count += at; break }
+                if (part.of == null || part.of.matches(other, context)) count++
+            }
+            other = if (part.last) other.nextElement else other.previousElement
+        }
+        known[element] = count
+        return count
     }
 
     private fun siblings(element: KiteElement, part: SimpleSelector.Nth, context: MatchContext, limit: Int): Int {
@@ -121,8 +139,13 @@ internal object SelectorMatcher {
     /** `:has()`: looks below or after [anchor] for an element that fits and whose chain ends at the anchor. */
     private fun has(list: SelectorList, anchor: KiteElement, context: MatchContext): Boolean {
         for (selector in list.selectors) {
-            when (selector.leading) {
-                Combinator.CHILD, Combinator.DESCENDANT, null -> {
+            when (selector.leading ?: Combinator.DESCENDANT) {
+                Combinator.DESCENDANT if selector.compounds.size == 1 -> if (below(selector, anchor, context)) return true
+                Combinator.CHILD if selector.compounds.size == 1 -> {
+                    var child = anchor.firstChild
+                    while (child != null) { if (child is KiteElement && selector.compounds[0].matches(child, context)) return true; child = child.nextSibling }
+                }
+                Combinator.CHILD, Combinator.DESCENDANT -> {
                     var node = anchor.next(anchor)
                     while (node != null) {
                         if (node is KiteElement && matchesRelative(selector, 0, node, anchor, context)) return true
@@ -146,6 +169,25 @@ internal object SelectorMatcher {
             }
         }
         return false
+    }
+
+    /** Whether something below [anchor] fits. What was searched before is not searched again. */
+    private fun below(selector: ComplexSelector, anchor: KiteElement, context: MatchContext): Boolean {
+        val known = context.memory.has.getOrPut(selector) { HashMap() }
+        known[anchor]?.let { return it }
+        var found = false
+        var node = anchor.next(anchor)
+        while (node != null) {
+            if (node is KiteElement) {
+                if (selector.compounds[0].matches(node, context)) { found = true; break }
+                when (known[node]) { true -> { found = true; break }; false -> { node = node.nextSkippingChildren(anchor); continue }; null -> Unit }
+            }
+            node = node.next(anchor)
+        }
+        known[anchor] = found
+        // All that stand around a find have it too, up to the anchor.
+        if (found) { var up = node?.parentElement; while (up != null && up !== anchor) { known[up] = true; up = up.parentElement } }
+        return found
     }
 
     private fun matchesRelative(selector: ComplexSelector, index: Int, element: KiteElement, anchor: KiteElement, context: MatchContext): Boolean {

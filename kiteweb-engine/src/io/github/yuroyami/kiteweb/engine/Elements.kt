@@ -32,6 +32,12 @@ internal class ElementState {
     var files: ScriptHandle? = null
     var slotted: List<KiteNode>? = null
 
+    /** The sheet of a `<style>` or a `<link>`, and whether a script turned it on. */
+    var sheet: io.github.yuroyami.kiteweb.css.StyleSheet? = null
+    var sheetChosen = false
+    var isPopoverOpen = false
+    var isModal = false
+
     /** What a script loads or a link holds. */
     var resource: Any? = null
 }
@@ -220,6 +226,7 @@ internal class Elements(private val page: Page) : TreeListener {
         if (new == null) s?.attributes?.remove(attribute)?.detach(old.orEmpty())
         if (s != null && s.custom == 2) enqueue(element, ATTRIBUTE, attribute.localName, old, new, attribute.namespace)
         if (attribute.namespace == null && element.isFrame) page.frames.attributeChanged(element, attribute.localName, new)
+        if (attribute.namespace == null && attribute.localName == "style") io.github.yuroyami.kiteweb.css.StyleTree.styleAttributeChanged(element, new)
         if (attribute.namespace == null) page.scripts.attributeChanged(element, attribute.localName, old, new)
     }
 

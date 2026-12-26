@@ -25,7 +25,17 @@ public class MatchContext(
     /** The host of the shadow tree that the style sheet belongs to, for `:host`. */
     public val host: KiteElement? = null,
     public val states: ElementStates? = null,
+    /** Answers that hold until the tree or a state changes. */
+    public val memory: MatchMemory = MatchMemory(),
 )
+
+/** Remembers what `:has()` found and the places among siblings, so that a rule for many elements does not count again for each. */
+@InternalKiteWebApi
+public class MatchMemory {
+    internal val has = HashMap<ComplexSelector, HashMap<KiteElement, Boolean>>()
+    internal val places = HashMap<SimpleSelector.Nth, HashMap<KiteElement, Int>>()
+    public fun clear() { has.clear(); places.clear() }
+}
 
 /** One condition on an element. */
 @InternalKiteWebApi

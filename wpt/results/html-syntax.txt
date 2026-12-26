@@ -1,4 +1,4 @@
-# html/syntax of the Web Platform Tests: 2727 of 2924 tests in 107 files pass. 44 files are clean, 7 gave no result.
+# html/syntax of the Web Platform Tests: 2753 of 2953 tests in 107 files pass. 44 files are clean, 6 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 html/syntax/charset/inheritance-bogus-meta-utf-8.html 0/3
   - Child with bogus <meta charset>: assert_equals: expected "\ufffd\n" but got "¢\n"
@@ -80,7 +80,7 @@ html/syntax/parsing/adoption-agency-reparenting-template-cycle.html 0/1
   - Adoption agency move that would create a host-including cycle via template contents: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'contains' of undefined"
 html/syntax/parsing/adoption-agency-reparenting.html 5/5
 html/syntax/parsing/adoption_agency_check_the_end_tag_name.html 1/1
-html/syntax/parsing/ambiguous-ampersand.html 0/0 [timeout]
+html/syntax/parsing/ambiguous-ampersand.html 0/0 [no result]
 html/syntax/parsing/cdata-in-integration-point-fragment.html 15/15
 html/syntax/parsing/consecutive-newline-whitespace-in-head.html 2/2
 html/syntax/parsing/custom-element-reparenting-shadow-cycle.html 0/1
@@ -122,7 +122,10 @@ html/syntax/parsing/newline-normalization-cr-then-lf.html 6/6
 html/syntax/parsing/no-doctype-name.html 1/1
 html/syntax/parsing/noscript-template-querySelector.html 2/3
   - noscript contents are escaped when serialized in a template: assert_equals: expected "&lt;div&gt;&lt;/div&gt;" but got "<div></div>"
-html/syntax/parsing/parser-text-node-coalescing-and-mutations.html 0/0 [no result]
+html/syntax/parsing/parser-text-node-coalescing-and-mutations.html 26/29 [timeout]
+  - Chunked network HTML document loading flushes pending text per networking task and appends subsequent chunks via replace data: Test timed out
+  - Chunked network text/plain document loading flushes pending text per networking task and appends subsequent chunks via replace data: 
+  - Aborting an active parser via window.stop() retains flushed text and discards subsequent chunks: 
 html/syntax/parsing/processing-instruction-parsing.html 2/5
   - tokenizer states: assert_equals: "<?foo a\u0000b?>" expected "pi:foo:a\ufffdb" but got "pi:foo:a\0b"
   - carriage returns: cannot read property 'firstChild' of null
