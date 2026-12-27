@@ -373,6 +373,7 @@ internal class Policy {
     private val styles = ArrayList<List<String>>()
     private val images = ArrayList<List<String>>()
     private val fonts = ArrayList<List<String>>()
+    private val media = ArrayList<List<String>>()
     private val workers = ArrayList<List<String>>()
 
     /** Adds the policy of a header or a `<meta>`. */
@@ -383,6 +384,7 @@ internal class Policy {
             (directives["style-src"] ?: directives["default-src"])?.let { styles.add(it) }
             (directives["img-src"] ?: directives["default-src"])?.let { images.add(it) }
             (directives["worker-src"] ?: directives["child-src"] ?: directives["script-src"] ?: directives["default-src"])?.let { workers.add(it) }
+            (directives["media-src"] ?: directives["default-src"])?.let { media.add(it) }
             (directives["font-src"] ?: directives["default-src"])?.let { fonts.add(it) }
         }
     }
@@ -390,6 +392,7 @@ internal class Policy {
     fun allowsImage(window: Window, url: String): Boolean = images.all { from(window, it, url) }
     fun allowsWorker(window: Window, url: String): Boolean = workers.all { from(window, it, url) }
     fun allowsScript(window: Window, url: String): Boolean = scripts.all { from(window, it, url) }
+    fun allowsMedia(window: Window, url: String): Boolean = media.all { from(window, it, url) }
     fun allowsFont(window: Window, url: String): Boolean = fonts.all { from(window, it, url) }
 
     /** Whether one of the sources in [list] covers [url]. */

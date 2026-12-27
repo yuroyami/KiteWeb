@@ -29,6 +29,7 @@ public final class io/github/yuroyami/kiteweb/host/KiteWebConfig {
 	public final fun insecure (Ljava/lang/String;)V
 	public final fun loader (Lio/github/yuroyami/kiteweb/host/KiteWebLoader;)V
 	public final fun log (Lkotlin/jvm/functions/Function1;)V
+	public final fun media (Lio/github/yuroyami/kiteweb/host/KiteWebMedia;)V
 	public final fun requests (Lkotlin/jvm/functions/Function1;)V
 	public final fun rules (Ljava/lang/String;Ljava/lang/String;)V
 	public final fun scripts (Lio/github/yuroyami/kiteweb/host/KiteWebScripts;)V
@@ -71,6 +72,74 @@ public final class io/github/yuroyami/kiteweb/host/KiteWebLoader$DefaultImpls {
 	public static fun connect (Lio/github/yuroyami/kiteweb/host/KiteWebLoader;Lio/github/yuroyami/kiteweb/host/LoadRequest;Ljava/util/List;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
+public abstract interface class io/github/yuroyami/kiteweb/host/KiteWebMedia {
+	public abstract fun getCodecs ()Ljava/util/Set;
+	public fun getNeedsTap ()Z
+	public abstract fun getTypes ()Ljava/util/Set;
+	public abstract fun open (Lio/github/yuroyami/kiteweb/host/KiteWebMediaEvents;)Lio/github/yuroyami/kiteweb/host/KiteWebMediaSession;
+}
+
+public final class io/github/yuroyami/kiteweb/host/KiteWebMedia$DefaultImpls {
+	public static fun getNeedsTap (Lio/github/yuroyami/kiteweb/host/KiteWebMedia;)Z
+}
+
+public abstract interface class io/github/yuroyami/kiteweb/host/KiteWebMediaEvents {
+	public abstract fun ended ()V
+	public abstract fun failed (Lio/github/yuroyami/kiteweb/host/KiteWebMediaFailure;Ljava/lang/String;)V
+	public abstract fun loaded ()V
+	public abstract fun person (Z)V
+	public abstract fun personSpeed (D)V
+	public abstract fun personVolume (DZ)V
+	public abstract fun playing ()V
+	public abstract fun ready (Ljava/lang/Double;IIZZ)V
+	public abstract fun seeked (D)V
+	public abstract fun seeking (D)V
+	public abstract fun time (DLjava/util/List;)V
+	public abstract fun waiting ()V
+}
+
+public final class io/github/yuroyami/kiteweb/host/KiteWebMediaFailure : java/lang/Enum {
+	public static final field DECODER Lio/github/yuroyami/kiteweb/host/KiteWebMediaFailure;
+	public static final field NETWORK Lio/github/yuroyami/kiteweb/host/KiteWebMediaFailure;
+	public static final field NOT_SUPPORTED Lio/github/yuroyami/kiteweb/host/KiteWebMediaFailure;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/host/KiteWebMediaFailure;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/host/KiteWebMediaFailure;
+}
+
+public final class io/github/yuroyami/kiteweb/host/KiteWebMediaFile {
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun open ()Lio/github/yuroyami/kiteweb/host/KiteWebMediaReader;
+	public final fun related (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/host/KiteWebMediaFile;
+}
+
+public final class io/github/yuroyami/kiteweb/host/KiteWebMediaReader : java/lang/AutoCloseable {
+	public final fun begin (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun close ()V
+	public final fun getCanSeek ()Z
+	public final fun getLocation ()Ljava/lang/String;
+	public final fun getSize ()Ljava/lang/Long;
+	public final fun getType ()Ljava/lang/String;
+	public final fun read ([BIILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun seek (J)V
+}
+
+public abstract interface class io/github/yuroyami/kiteweb/host/KiteWebMediaSession {
+	public fun captions (Ljava/lang/String;)V
+	public abstract fun close ()V
+	public abstract fun load (Lio/github/yuroyami/kiteweb/host/KiteWebMediaFile;)V
+	public abstract fun loop (Z)V
+	public abstract fun pause ()V
+	public abstract fun play ()V
+	public abstract fun seek (DZ)V
+	public abstract fun speed (DZ)V
+	public abstract fun volume (D)V
+}
+
+public final class io/github/yuroyami/kiteweb/host/KiteWebMediaSession$DefaultImpls {
+	public static fun captions (Lio/github/yuroyami/kiteweb/host/KiteWebMediaSession;Ljava/lang/String;)V
+}
+
 public final class io/github/yuroyami/kiteweb/host/KiteWebPage : java/lang/AutoCloseable {
 	public final fun attach (Lio/github/yuroyami/kiteweb/host/PageView;)V
 	public final fun awaitLoaded (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -82,6 +151,7 @@ public final class io/github/yuroyami/kiteweb/host/KiteWebPage : java/lang/AutoC
 	public final fun frame ()V
 	public final fun getConsole ()Lkotlinx/coroutines/flow/SharedFlow;
 	public final fun getEngine ()Lio/github/yuroyami/kiteweb/host/KiteWebEngine;
+	public final fun getMediaSessions ()Lkotlinx/coroutines/flow/StateFlow;
 	public final fun getOnNavigate ()Lkotlin/jvm/functions/Function1;
 	public final fun getOpenOutside ()Lkotlin/jvm/functions/Function1;
 	public final fun getQuestions ()Lkotlinx/coroutines/flow/StateFlow;

@@ -421,6 +421,17 @@ public sealed interface ToPage : Message {
         }
     }
 
+    /** News of a video or a sound that plays in the host half. */
+    @InternalKiteWebApi
+    public class Media(public val id: Int, public val event: String, public val numbers: List<String>) : ToPage {
+        override fun encode(to: ByteWriter) {
+            to.byte(36)
+            to.int(id)
+            to.text(event)
+            to.texts(numbers)
+        }
+    }
+
     @InternalKiteWebApi
     public companion object {
         /** Reads one message. Throws [ProtocolException] for anything else. */
@@ -463,6 +474,7 @@ public sealed interface ToPage : Message {
                 33 -> Worker(from.int(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))
                 34 -> Broadcast(from.text(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))
                 35 -> Database(from.int(), from.text(), from.texts(), (if (from.flag()) from.bytes() else null))
+                36 -> Media(from.int(), from.text(), from.texts())
                 else -> throw ProtocolException("no message $number")
             }
             if (!from.isAtEnd) throw ProtocolException("a message is too long")
@@ -858,7 +870,7 @@ public sealed interface FromPage : Message {
         }
     }
 
-    /** The elements whose places the app fills, as a list of pairs: the number of the place in the picture, and the number of the selector. */
+    /** The elements whose places the app fills, as a list of pairs: the number of the place in the picture, and the number of the selector. A video or a sound has -1 as its selector, and then its own number, whether it has a picture, whether it shows controls, and its object-fit. */
     @InternalKiteWebApi
     public class Slots(public val json: String) : FromPage {
         override fun encode(to: ByteWriter) {
@@ -981,6 +993,19 @@ public sealed interface FromPage : Message {
         }
     }
 
+    /** Opens, moves or ends a video or a sound, which plays in the host half. */
+    @InternalKiteWebApi
+    public class Media(public val id: Int, public val command: String, public val text: String, public val number: Double, public val bytes: ByteArray?) : FromPage {
+        override fun encode(to: ByteWriter) {
+            to.byte(47)
+            to.int(id)
+            to.text(command)
+            to.text(text)
+            to.double(number)
+            to.flag(bytes != null); if (bytes != null) to.bytes(bytes)
+        }
+    }
+
     @InternalKiteWebApi
     public companion object {
         /** Reads one message. Throws [ProtocolException] for anything else. */
@@ -1034,6 +1059,7 @@ public sealed interface FromPage : Message {
                 44 -> Worker(from.int(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))
                 45 -> Broadcast(from.text(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))
                 46 -> Database(from.int(), from.text(), from.texts(), (if (from.flag()) from.bytes() else null))
+                47 -> Media(from.int(), from.text(), from.text(), from.double(), (if (from.flag()) from.bytes() else null))
                 else -> throw ProtocolException("no message $number")
             }
             if (!from.isAtEnd) throw ProtocolException("a message is too long")

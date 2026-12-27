@@ -51,7 +51,10 @@ internal class Stage(val page: KiteWebPage) : PageView {
     var cursor by mutableStateOf("default")
     /** The elements that the app fills, with the number of what it shows there. */
     var fills by mutableStateOf(emptyList<Fill>()); private set
-    class Fill(val id: Int, val rule: Int) { var wanted: Size? = null }
+    class Fill(val id: Int, val rule: Int, val media: Int = 0, val hasPicture: Boolean = false, val hasControls: Boolean = false, val fit: String = "") { var wanted: Size? = null
+        /** A video without controls lets the page have the taps. */
+        val takesHand get() = rule >= 0 || hasControls
+        fun isSame(o: Fill) = id == o.id && rule == o.rule && media == o.media && hasPicture == o.hasPicture && hasControls == o.hasControls && fit == o.fit }
     var zoom by mutableFloatStateOf(1f); private set
     /** The part of the window that a zoomed view shows begins here, in CSS pixels. */
     var look = Offset.Zero; private set
@@ -88,8 +91,8 @@ internal class Stage(val page: KiteWebPage) : PageView {
             is FromPage.Selected -> { val m = marks(message); later { marks = m?.let { Marks(it.text, it.boxes, it.isCaret, it.isEditable, it.color, offsetOf(0)) } } }
             is FromPage.Input -> later { input = message }
             is FromPage.Menu -> later { menu = message }
-            is FromPage.Slots -> { val l = runCatching { Json.parseToJsonElement(message.json).jsonArray.map { it.jsonArray.let { p -> Fill(p[0].jsonPrimitive.int, p[1].jsonPrimitive.int) } } }.getOrNull().orEmpty()
-                later { val old = fills; fills = l.map { n -> old.firstOrNull { it.id == n.id && it.rule == n.rule } ?: n }; moves++ } }
+            is FromPage.Slots -> { val l = runCatching { Json.parseToJsonElement(message.json).jsonArray.map { it.jsonArray.let { p -> if (p.size < 6) Fill(p[0].jsonPrimitive.int, p[1].jsonPrimitive.int) else Fill(p[0].jsonPrimitive.int, -1, p[2].jsonPrimitive.int, p[3].jsonPrimitive.int != 0, p[4].jsonPrimitive.int != 0, p[5].jsonPrimitive.content) } } }.getOrNull().orEmpty()
+                later { val old = fills; fills = l.map { n -> old.firstOrNull { it.isSame(n) } ?: n }; moves++ } }
             is FromPage.Cursor -> later { cursor = message.name }
             is FromPage.Clipboard -> later { onClipboard(message.text) }
             is FromPage.WantPaste -> later { onPaste() }
@@ -205,7 +208,7 @@ internal class Stage(val page: KiteWebPage) : PageView {
     fun isApps(p: Offset): Boolean {
         if (fills.isEmpty()) return false
         val f = shown?.frame ?: return false; val at = places(f.scene)
-        for (c in f.scene.chunks.asReversed()) { val q = if (at.isAway(c.space)) null else at.inside(c.space, p); if (q != null) for (i in c.items.asReversed()) if (covers(i, q)) return i is SceneItem.Slot && slotPlaces(size).any { it.id == i.id && it.shows(p) } }
+        for (c in f.scene.chunks.asReversed()) { val q = if (at.isAway(c.space)) null else at.inside(c.space, p); if (q != null) for (i in c.items.asReversed()) if (covers(i, q)) return i is SceneItem.Slot && fills.any { it.id == i.id && it.takesHand } && slotPlaces(size).any { it.id == i.id && it.shows(p) } }
         return false
     }
     /** Tells the page how large the composable at [fill] would like to be, in CSS pixels. */

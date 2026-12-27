@@ -18,6 +18,7 @@ modules:
   - kiteweb
   - kiteweb-core
   - kiteweb-hyphenation
+  - kiteweb-media
 
 plugins:
   - //build-plugins/abi-check

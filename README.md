@@ -39,6 +39,7 @@ fun Shop() {
 | `kiteweb-paint` | drawing: display lists, SVG, form controls, filters, hit tests, and a rasterizer in plain Kotlin |
 | `kiteweb-testkit` | what the tests share, such as the fonts of the system; JVM only so far |
 | `kiteweb-engine` | a page without a view: scripts, style sheets, events, timers, fetch, forms, custom elements, frames, pictures, network fonts, animations, Canvas 2D, workers, IndexedDB, and the sizes that scripts read |
+| `kiteweb-media` | `video` and `audio` of the app's own pages, played by KitePlayer; an app adds it when it needs it |
 | `kiteweb-hyphenation` | where words may be cut, for 71 languages; an app ships only those it names |
 | `kiteweb-host` | the app's side: which pages are its own, network rules, CORS, cookies, cache, storage, databases, history, downloads, dialogs and typed calls between a page and Kotlin |
 | `kiteweb-net` | loading over the network with Ktor |

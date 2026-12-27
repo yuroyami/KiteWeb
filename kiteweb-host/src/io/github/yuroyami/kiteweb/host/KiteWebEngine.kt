@@ -30,6 +30,7 @@ public class KiteWebConfig @InternalKiteWebApi constructor(internal val foreign:
     internal var loader: KiteWebLoader? = null
     internal var requestFilter: ((PageRequest) -> Boolean)? = null
     internal var hasScripts = false
+    internal var media: KiteWebMedia? = null
     @InternalKiteWebApi public var maker: PageHalfMaker? = null
     internal var rules: Pair<String, ByteArray>? = null
     internal var log: (String) -> Unit = {}
@@ -67,6 +68,8 @@ public class KiteWebConfig @InternalKiteWebApi constructor(internal val foreign:
     public fun insecure(address: String) { insecure.add(Address.of(address)) }
     /** Runs scripts with [engine]. Without this line, pages are documents only. */
     public fun scripts(@Suppress("UNUSED_PARAMETER") engine: KiteWebScripts) { hasScripts = true }
+    /** Plays videos and sounds of the app's own pages with [player]. Without this line, pages see that they have no video. */
+    public fun media(player: KiteWebMedia) { media = player }
     /** Brings answers from the network with [loader]. */
     public fun loader(loader: KiteWebLoader) { this.loader = loader }
     /** Asks [allow] before each request. This is the place for a block list. It runs on a thread of the engine. */

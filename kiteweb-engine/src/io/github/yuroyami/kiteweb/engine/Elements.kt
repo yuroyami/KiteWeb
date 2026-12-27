@@ -42,6 +42,8 @@ internal class ElementState {
     var imageIsQueued = false
     /** The pixels of a `canvas`. */
     var canvas: CanvasBits? = null
+    /** What a `video` or an `audio` element plays. */
+    var media: MediaState? = null
     var isPopoverOpen = false
     var isModal = false
 
@@ -223,6 +225,7 @@ internal class Elements(private val page: Page) : TreeListener {
         }
         for (node in removed) page.frames.removed(node)
         for (node in added) page.images.inserted(node)
+        page.medias.changed(parent, added, removed, previous)
         if (parent is KiteElement && parent.isHtml("picture")) page.images.sourcesChanged(parent)
         if (parent.isConnected) for (node in added) page.scripts.inserted(node)
         if (parent is KiteElement && parent.isHtml("script")) page.scripts.childrenChanged(parent)
@@ -238,6 +241,7 @@ internal class Elements(private val page: Page) : TreeListener {
         if (attribute.namespace == null && attribute.localName == "style") io.github.yuroyami.kiteweb.css.StyleTree.styleAttributeChanged(element, new)
         if (attribute.namespace == null && element.isHtml("canvas") && (attribute.localName == "width" || attribute.localName == "height")) canvasResized(element)
         if (attribute.namespace == null && page.images.concerns(element, attribute.localName)) page.images.changed(element)
+        if (attribute.namespace == null) page.medias.attributeChanged(element, attribute.localName, new)
         if (attribute.namespace == null) page.scripts.attributeChanged(element, attribute.localName, old, new)
     }
 

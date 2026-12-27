@@ -100,6 +100,11 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     internal class Part { var runner: Runner? = null; var databases: Databases<Part>? = null; val loads = HashMap<Int, Job>(); val sockets = HashMap<Int, Channel<suspend (LoadSocket) -> Unit>>(); var frame: Job? = null
         fun drop() { runner?.close(); runner = null; databases?.gone(this); databases = null; frame?.cancel(); for (j in loads.values.toList()) j.cancel(); loads.clear(); for (s in sockets.values) s.close(); sockets.clear() } }
     private var main = Part()
+    private var media: MediaHub? = null
+    private val players = MutableStateFlow<Map<Int, KiteWebMediaSession>>(emptyMap())
+    /** The players of the page that is open, by their numbers. */
+    @InternalKiteWebApi
+    public val mediaSessions: StateFlow<Map<Int, KiteWebMediaSession>> get() = players
     private var workers: WorkerHub<Part>? = null
     /** The body of the document, which the page half asks for first. */
     private var waiting: Waiting? = null
@@ -315,7 +320,8 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
             store!!.local[origin.toString()]?.let { m -> r.send(ToPage.Storage(0, origin.toString(), m.entries.map { it.key to it.value })) }
             session["$site $origin"]?.let { m -> r.send(ToPage.Storage(1, origin.toString(), m.entries.map { it.key to it.value })) }
         }
-        val options = buildJsonObject { put("paints", true); put("app", own); engine.siteCss(url)?.let { put("css", it) } }.toString()
+        if (own) config.media?.let { p -> media = MediaHub(p, MediaLoads(engine.network, engine.lane, engine.scope) { asker(null) }, { x -> r.send(x) }, players) }
+        val options = buildJsonObject { put("paints", true); put("app", own); media?.let { put("media", it.options) }; engine.siteCss(url)?.let { put("css", it) } }.toString()
         r.send(ToPage.Open(url.href(), html, referrer, "", scriptsRun, options))
         if (own) for ((a, n, _) in gifts) if (a.covers(url)) r.send(ToPage.Expose(n))
         if (own) tellElements(r)
@@ -343,6 +349,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     private fun tellHistory() { mutable.update { it.copy(canGoBack = backTarget() != null, canGoForward = at < history.size - 1) } }
 
     private fun drop() {
+        media?.close(); media = null
         runner = null; workers?.workers?.toList()?.forEach { it.drop() }; workers = null; main.drop()
         waiting?.job?.cancel(); waiting = null
         frameJob?.cancel(); frameJob = null
@@ -358,6 +365,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     private fun ended(number: Int, failure: Throwable?) {
         if (number != document || failure == null) return
         config.log("The page ${documentUrl.href()} ended with an error: ${failure.stackTraceToString()}")
+        media?.close(); media = null
         runner = null; workers?.workers?.toList()?.forEach { it.drop() }; workers = null; main.databases?.gone(main); main.databases = null
         mutable.update { it.copy(isLoading = false, hasCrashed = true) }; stages.value = document to 2
     }
@@ -457,6 +465,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
             is FromPage.Worker -> workers?.take(part, m, "", documentUrl.href(true))
             is FromPage.Broadcast -> broadcast(m, part)
             is FromPage.Database -> if (!origin.isOpaque) store!!.databases(origin.toString()).let { part.databases = it; it.take(part, m) }
+            is FromPage.Media -> media?.take(m)
             is FromPage.Title -> { val t = m.text.take(1000); history.getOrNull(at)?.title = t; mutable.update { it.copy(title = t) } }
             is FromPage.Icon -> mutable.update { it.copy(icon = m.url) }
             is FromPage.Address -> address(m)

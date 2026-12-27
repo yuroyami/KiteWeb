@@ -9,6 +9,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import io.github.yuroyami.kiteweb.host.KiteWebMediaSession
 import io.github.yuroyami.kiteweb.base.InternalKiteWebApi
 import io.github.yuroyami.kiteweb.protocol.SceneItem
 import io.github.yuroyami.kiteweb.protocol.SceneShape
@@ -99,4 +100,10 @@ private fun pathOf(s: SceneShape): Path = when (s) {
         val r = s.radii; fun at(i: Int) = if (r == null) androidx.compose.ui.geometry.CornerRadius.Zero else androidx.compose.ui.geometry.CornerRadius(r[i * 2], r[i * 2 + 1])
         p.addRoundRect(androidx.compose.ui.geometry.RoundRect(s.left, s.top, s.right, s.bottom, at(0), at(1), at(2), at(3)))
     }
+}
+
+/** A player that can stand in the page as a composable. `KitePlayerMedia` of the module `kiteweb-media` makes them. */
+public interface KiteWebVideo : KiteWebMediaSession {
+    /** Shows the picture when there is one, the captions, and with [hasControls] the controls. [fit] is the value of `object-fit`. It fills its place. */
+    @Composable public fun Show(hasPicture: Boolean, hasControls: Boolean, fit: String)
 }

@@ -14,8 +14,17 @@ internal class Slots(private val page: Page) : TreeListener {
     private var all = LinkedHashMap<KiteElement, Slot>()
     private var version = -1
     private var told = "[]"
+    private var media = emptyList<MediaState>()
+
+    /** A video came, went or changed its look. */
+    fun again() { version = -1; page.loop.wantFrame() }
+
+    /** Another view shows the page now, and it knows nothing yet. */
+    fun repeat() { told = "[]"; again() }
 
     fun has(e: KiteElement): Boolean = all.isNotEmpty() && e in all
+    /** Whether the view draws something of the app here: a composable, or a video that has begun. */
+    fun isFilled(e: KiteElement): Boolean = has(e) || media.isNotEmpty() && media.any { it.element === e }
     fun natural(e: KiteElement): NaturalSize? = all[e]?.let { it.size ?: NaturalSize(0.0, 0.0, null) }
 
     fun choose(m: ToPage.Elements) {
@@ -29,7 +38,7 @@ internal class Slots(private val page: Page) : TreeListener {
     /** Looks which elements match now. It comes before the layout, which gives those elements no children. */
     fun look() {
         val w = page.top ?: return
-        if (version == w.document.version || selectors.isEmpty() && all.isEmpty()) return
+        if (version == w.document.version || version != -1 && selectors.isEmpty() && all.isEmpty() && media.isEmpty()) return
         version = w.document.version
         val new = LinkedHashMap<KiteElement, Slot>()
         for ((i, s) in selectors.withIndex()) {
@@ -38,11 +47,12 @@ internal class Slots(private val page: Page) : TreeListener {
             // The outer one of two wins, and so does the first selector.
             for (e in found) if (e !in new && generateSequence(e.parent) { it.parent }.none { it in new }) new[e] = all[e]?.takeIf { it.rule == i } ?: Slot(i)
         }
-        if (new == all) return
+        media = page.medias.shown.filter { it.element !in new }
         val changed = (all.keys + new.keys).filter { (it in all) != (it in new) }
         all = new
         for (e in changed) w.geometry.layout.kindChanged(e)
-        val text = all.entries.joinToString(",", "[", "]") { "[${page.scenes.numberOf(it.key)},${it.value.rule}]" }
+        val text = (all.entries.map { "[${page.scenes.numberOf(it.key)},${it.value.rule}]" } + media.filter { !it.showsPoster || page.medias.showsControls(it) }.map { m ->
+            "[${page.scenes.numberOf(m.element)},-1,${m.id},${if (m.hasPicture && m.element.localName == "video") 1 else 0},${if (page.medias.showsControls(m)) 1 else 0},\"${(m.window.styles.tree.style(m.element)?.get(io.github.yuroyami.kiteweb.css.P.OBJECT_FIT))?.toString() ?: "contain"}\"]" }).joinToString(",", "[", "]")
         if (text != told) { told = text; page.host.send(FromPage.Slots(text)) }
     }
 

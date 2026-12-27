@@ -1,0 +1,33 @@
+# webvtt/api of the Web Platform Tests: 59 of 64 tests in 26 files pass. 23 files are clean, 0 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+webvtt/api/VTTCue/align.html 2/2
+webvtt/api/VTTCue/constructor-exceptions.html 3/3
+webvtt/api/VTTCue/constructor.html 5/5
+webvtt/api/VTTCue/getCueAsHTML.html 14/15
+  - VTTCue.getCueAsHTML(), x\0: assert_equals: data expected "x\0" but got "x\ufffd"
+webvtt/api/VTTCue/line.html 2/2
+webvtt/api/VTTCue/lineAlign.html 1/1
+webvtt/api/VTTCue/position.html 1/1
+webvtt/api/VTTCue/positionAlign.html 1/1
+webvtt/api/VTTCue/region.html 1/1
+webvtt/api/VTTCue/size.html 1/1
+webvtt/api/VTTCue/snapToLines.html 2/2
+webvtt/api/VTTCue/text.html 2/2
+webvtt/api/VTTCue/vertical.html 2/2
+webvtt/api/VTTRegion/constructor.html 2/2
+webvtt/api/VTTRegion/id.html 1/1
+webvtt/api/VTTRegion/lines.html 1/1
+webvtt/api/VTTRegion/non-visible-cue-with-region.html 1/1
+webvtt/api/VTTRegion/regionAnchorX.html 1/1
+webvtt/api/VTTRegion/regionAnchorY.html 1/1
+webvtt/api/VTTRegion/scroll.html 1/1
+webvtt/api/VTTRegion/viewportAnchorX.html 1/1
+webvtt/api/VTTRegion/viewportAnchorY.html 1/1
+webvtt/api/VTTRegion/width.html 1/1
+webvtt/api/cue-pseudo-parsing.html 5/8
+  - "::cue(v)" should be a valid selector: '::cue(v)' is not a valid selector.
+  - "::cue(*)" should be a valid selector: '::cue(*)' is not a valid selector.
+  - "::cue(.loud)" should be a valid selector: '::cue(.loud)' is not a valid selector.
+webvtt/api/historical.html 6/6
+webvtt/api/idlharness.window.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/dom.idl."

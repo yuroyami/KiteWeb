@@ -5,12 +5,14 @@ kitefont = "0.1.0"
 archivekodec = "0.2.0"
 imagekodec = "0.5.0"
 kitecanvas = "0.4.0"
+kiteplayer = "0.4.0"
 kotlinxCoroutines = "1.12.0-rc01"
 kotlinxIo = "0.9.3"
 ktor = "3.6.3"
 skiko = "0.156.1"
 
 [libraries]
+kiteplayer-compose = { module = "io.github.yuroyami:kiteplayer-compose", version.ref = "kiteplayer" }
 # The same version as in compose.module-template.yaml.
 compose-ui-backhandler = { module = "org.jetbrains.compose.ui:ui-backhandler", version = "1.13.0" }
 kitecanvas-vector = { module = "io.github.yuroyami:kitecanvas-vector", version.ref = "kitecanvas" }

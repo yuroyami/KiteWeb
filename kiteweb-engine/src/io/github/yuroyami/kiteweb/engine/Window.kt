@@ -71,7 +71,7 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
         // The document lives as long as the window, and so does all that hangs in it.
         e.pin(document.scriptHandle, true)
         if (workerKind.isEmpty()) e.chain(realm, page.bindings.numbers.getValue("Window"), page.value(singles.getOrPut("names") { NamedWindow(this) }, realm) as HostObject)
-        val source = "(function(H,T,DATA){" + Embedded.preludeJs() + "\n" + Embedded.webJs() + "\n" + Embedded.graphicsJs() + "\n" + Embedded.workersJs() + "\n" + Embedded.databaseJs() + "\nreturn out;})"
+        val source = "(function(H,T,DATA){" + Embedded.preludeJs() + "\n" + Embedded.webJs() + "\n" + Embedded.graphicsJs() + "\n" + Embedded.workersJs() + "\n" + Embedded.databaseJs() + "\n" + Embedded.mediaJs() + "\nreturn out;})"
         val main = e.evaluate(realm, source, "kiteweb:prelude") as ScriptHandle
         val tools = e.tools(realm)
         out = try {
@@ -235,6 +235,7 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
             styles.added(d)
             // The tree was made before the page knew it, so nothing told of its pictures.
             page.images.inserted(d)
+            page.medias.inserted(d)
             pumpXml()
             forEachInclusive(d) { if (it is KiteElement && it.isFrame) page.frames.added(it) }
         } else pump()

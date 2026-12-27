@@ -11,6 +11,14 @@ public final class io/github/yuroyami/kiteweb/compose/KiteWebElements {
 	public final fun element (Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V
 }
 
+public abstract interface class io/github/yuroyami/kiteweb/compose/KiteWebVideo : io/github/yuroyami/kiteweb/host/KiteWebMediaSession {
+	public abstract fun Show (ZZLjava/lang/String;Landroidx/compose/runtime/Composer;I)V
+}
+
+public final class io/github/yuroyami/kiteweb/compose/KiteWebVideo$DefaultImpls {
+	public static fun captions (Lio/github/yuroyami/kiteweb/compose/KiteWebVideo;Ljava/lang/String;)V
+}
+
 public final class io/github/yuroyami/kiteweb/compose/KiteWebViewKt {
 	public static final fun KiteWebView (Lio/github/yuroyami/kiteweb/compose/KiteWebViewState;Landroidx/compose/ui/Modifier;Lio/github/yuroyami/kiteweb/compose/KiteWebViewOptions;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 	public static final fun rememberKiteWebViewState (Lio/github/yuroyami/kiteweb/host/KiteWebEngine;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Lio/github/yuroyami/kiteweb/compose/KiteWebViewState;

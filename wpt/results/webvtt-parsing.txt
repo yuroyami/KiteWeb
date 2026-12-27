@@ -1,0 +1,54 @@
+# webvtt/parsing of the Web Platform Tests: 129 of 132 tests in 49 files pass. 46 files are clean, 0 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+webvtt/parsing/cue-text-parsing/tests/entities-trusted-types.html 1/1
+webvtt/parsing/cue-text-parsing/tests/entities.html 25/25
+webvtt/parsing/cue-text-parsing/tests/tags.html 28/28
+webvtt/parsing/cue-text-parsing/tests/text.html 5/5
+webvtt/parsing/cue-text-parsing/tests/timestamps.html 10/10
+webvtt/parsing/cue-text-parsing/tests/tree-building.html 10/10
+webvtt/parsing/file-parsing/signature-invalid.html 11/11
+webvtt/parsing/file-parsing/tests/arrows.html 1/1
+webvtt/parsing/file-parsing/tests/comment-in-cue-text.html 1/1
+webvtt/parsing/file-parsing/tests/header-garbage.html 1/1
+webvtt/parsing/file-parsing/tests/header-regions.html 1/1
+webvtt/parsing/file-parsing/tests/header-space.html 1/1
+webvtt/parsing/file-parsing/tests/header-tab.html 1/1
+webvtt/parsing/file-parsing/tests/header-timings.html 1/1
+webvtt/parsing/file-parsing/tests/ids-across-region-block.html 0/1 [timeout]
+  - ids not carried across a region block: Test timed out
+webvtt/parsing/file-parsing/tests/ids-across-style-block.html 1/1
+webvtt/parsing/file-parsing/tests/ids.html 1/1
+webvtt/parsing/file-parsing/tests/newlines.html 1/1
+webvtt/parsing/file-parsing/tests/nulls.html 1/1
+webvtt/parsing/file-parsing/tests/regions-edge-case.html 1/1
+webvtt/parsing/file-parsing/tests/regions-id.html 1/1
+webvtt/parsing/file-parsing/tests/regions-lines.html 1/1
+webvtt/parsing/file-parsing/tests/regions-old.html 1/1
+webvtt/parsing/file-parsing/tests/regions-regionanchor.html 1/1
+webvtt/parsing/file-parsing/tests/regions-scroll.html 1/1
+webvtt/parsing/file-parsing/tests/regions-viewportanchor.html 1/1
+webvtt/parsing/file-parsing/tests/settings-align.html 1/1
+webvtt/parsing/file-parsing/tests/settings-line.html 0/1
+  - settings, line: assert_equals: Failed with cue 33 expected (string) "auto" but got (number) Infinity
+webvtt/parsing/file-parsing/tests/settings-multiple.html 1/1
+webvtt/parsing/file-parsing/tests/settings-position.html 1/1
+webvtt/parsing/file-parsing/tests/settings-region.html 1/1
+webvtt/parsing/file-parsing/tests/settings-size.html 1/1
+webvtt/parsing/file-parsing/tests/settings-vertical.html 1/1
+webvtt/parsing/file-parsing/tests/signature-bom.html 1/1
+webvtt/parsing/file-parsing/tests/signature-no-newline.html 1/1
+webvtt/parsing/file-parsing/tests/signature-space-no-newline.html 1/1
+webvtt/parsing/file-parsing/tests/signature-space.html 1/1
+webvtt/parsing/file-parsing/tests/signature-tab-no-newline.html 1/1
+webvtt/parsing/file-parsing/tests/signature-tab.html 1/1
+webvtt/parsing/file-parsing/tests/signature-timings.html 1/1
+webvtt/parsing/file-parsing/tests/stylesheets.html 1/1
+webvtt/parsing/file-parsing/tests/timings-60.html 1/1
+webvtt/parsing/file-parsing/tests/timings-eof.html 1/1
+webvtt/parsing/file-parsing/tests/timings-garbage.html 1/1
+webvtt/parsing/file-parsing/tests/timings-negative.html 1/1
+webvtt/parsing/file-parsing/tests/timings-omitted-hours.html 1/1
+webvtt/parsing/file-parsing/tests/timings-too-long.html 0/1 [timeout]
+  - timings, too long: Test timed out
+webvtt/parsing/file-parsing/tests/timings-too-short.html 1/1
+webvtt/parsing/file-parsing/tests/whitespace-chars.html 1/1

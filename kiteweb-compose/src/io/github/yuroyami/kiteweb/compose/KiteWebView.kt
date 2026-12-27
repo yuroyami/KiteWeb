@@ -192,8 +192,11 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
                 if (marks != null && !marks.isCaret) for (b in marks.boxes) drawRect(SELECTED, placed(stage, marks, b).topLeft, placed(stage, marks, b).size)
             },
         content = {
-            for (f in stage.fills) key(f.id, f.rule) {
+            val sessions by state.page.mediaSessions.collectAsState()
+            for (f in stage.fills) key(f.id, f.rule, f.media) {
                 val c = contents.getOrNull(f.rule)
+                val film = if (f.rule < 0) sessions[f.media] as? KiteWebVideo else null
+                if (film != null) Box(Modifier.layoutId(f).onFocusChanged { if (it.hasFocus) focusedFill = f.id else if (focusedFill == f.id) focusedFill = null }, propagateMinConstraints = true) { film.Show(f.hasPicture, f.hasControls, f.fit) }
                 if (c != null) Box(Modifier.layoutId(f).onFocusChanged { if (it.hasFocus) focusedFill = f.id else if (focusedFill == f.id) focusedFill = null }, propagateMinConstraints = true) { c.content() }
                 DisposableEffect(Unit) { onDispose { if (focusedFill == f.id) focusedFill = null } }
             }
@@ -223,7 +226,7 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
             val f = m.layoutId as? Stage.Fill ?: return@mapNotNull null
             val b = boxes[f.id]
             // Some composables cannot tell a size before they are measured. The style sheet has to give them one.
-            runCatching { val w = m.maxIntrinsicWidth(Constraints.Infinity); f to Size(w / density.density, m.maxIntrinsicHeight(b?.let { (it.width * density.density).roundToInt() } ?: width) / density.density) }.getOrNull()?.let { (_, s) -> stage.want(f, s) }
+            if (f.rule >= 0) runCatching { val w = m.maxIntrinsicWidth(Constraints.Infinity); f to Size(w / density.density, m.maxIntrinsicHeight(b?.let { (it.width * density.density).roundToInt() } ?: width) / density.density) }.getOrNull()?.let { (_, s) -> stage.want(f, s) }
             f.id to m.measure(if (b == null) Constraints(0, width, 0, height.coerceAtLeast(1)) else Constraints.fixed((b.width * density.density).roundToInt().coerceIn(0, 1 shl 15), (b.height * density.density).roundToInt().coerceIn(0, 1 shl 15)))
         }.toMap()
         val above = measurables.filter { it.layoutId is Above }.map { it.measure(Constraints.fixed(width, height)) }

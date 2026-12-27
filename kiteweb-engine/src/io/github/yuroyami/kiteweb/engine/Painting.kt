@@ -64,6 +64,7 @@ internal class Painting(private val window: Window) : PaintSource {
     // ---- What the painter asks ----
 
     override fun picture(e: KiteElement): Drawn? {
+        if (e.isHtml("video")) return page.medias.posterOf(e)?.let { drawn(it, 1.0) }
         if (e.isHtml("canvas")) return e.moreOrNull?.canvas?.drawn()
         if (e.isSvg) {
             val h = e.attribute("href") ?: e.getAttributeNS("http://www.w3.org/1999/xlink", "href") ?: return null
@@ -113,7 +114,7 @@ internal class Painting(private val window: Window) : PaintSource {
         }
     }
 
-    override fun isSlot(e: KiteElement): Boolean = page.slots.has(e)
+    override fun isSlot(e: KiteElement): Boolean = page.slots.isFilled(e)
     override fun frame(e: KiteElement, width: Double, height: Double): PaintFrame? = window.children.firstOrNull { it.frame === e && !it.isClosed }?.painting?.frame()
     override fun selection(node: KiteText): IntRange? {
         val r = window.selection.shown ?: return null

@@ -35,6 +35,7 @@ Ended(id: Int) # All files that belong to the request are there.
 Worker(id: Int, kind: String, text: String, bytes: Bytes?) # A worker of the page says something, or in a worker the page that made it, which has the number 0. Pages that share a worker have numbers below 0.
 Broadcast(origin: String, name: String, text: String, bytes: Bytes?) # A message for the BroadcastChannels of that name.
 Database(id: Int, kind: String, words: Texts, bytes: Bytes?) # An answer of a database of the origin, or news about one.
+Media(id: Int, event: String, numbers: Texts) # News of a video or a sound that plays in the host half.
 == FromPage What a page tells the host half.
 Request(id: Int, method: String, url: String, headers: Headers, body: Bytes?, destination: String, mode: String, credentials: String, cache: String, redirect: String, referrer: String, origin: String) # Asks for an address.
 Cancel(id: Int) # The page does not want the answer any more.
@@ -72,7 +73,7 @@ Cursor(name: String) # The pointer should look like this.
 Input(isActive: Boolean, kind: String, hint: String, x: Float, y: Float, width: Float, height: Float, text: String, start: Int, end: Int) # A field has the focus or not: its keyboard, its place, its text and selection.
 Clipboard(text: String, html: String) # The page put something on the clipboard.
 WantPaste() # A person pressed the keys to paste. The answer is an Edit with the clipboard.
-Slots(json: String) # The elements whose places the app fills, as a list of pairs: the number of the place in the picture, and the number of the selector.
+Slots(json: String) # The elements whose places the app fills, as a list of pairs: the number of the place in the picture, and the number of the selector. A video or a sound has -1 as its selector, and then its own number, whether it has a picture, whether it shows controls, and its object-fit.
 Picker(id: Int, kind: String, accept: String, value: String, options: String, isMultiple: Boolean) # Asks a person for a file, a date, a color or an entry of a list.
 Menu(x: Float, y: Float, link: String, picture: String, text: String, isEditable: Boolean) # A long press or the right button, and what is there: the addresses of a link and a picture, and the selected text.
 Download(url: String, name: String, bytes: Bytes?) # A person wants to keep a file.
@@ -83,6 +84,7 @@ Feature(name: String) # The page asked for something that KiteWeb does not have.
 Worker(id: Int, kind: String, text: String, bytes: Bytes?) # Starts or ends a worker, or tells it something. In a worker the number 0 is the page that made it.
 Broadcast(origin: String, name: String, text: String, bytes: Bytes?) # A message of a BroadcastChannel for the other pages and workers of the origin.
 Database(id: Int, kind: String, words: Texts, bytes: Bytes?) # What a script asks of the databases of its origin.
+Media(id: Int, command: String, text: String, number: Double, bytes: Bytes?) # Opens, moves or ends a video or a sound, which plays in the host half.
 == Question What a page asks while it waits.
 Dialog(kind: String, text: String, value: String) # alert, confirm, prompt and beforeunload.
 Fetch(method: String, url: String, headers: Headers, body: Bytes?, mode: String, destination: String, origin: String) # An XMLHttpRequest that is not asynchronous, or a script that a worker imports.

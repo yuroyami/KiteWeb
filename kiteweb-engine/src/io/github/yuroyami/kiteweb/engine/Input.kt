@@ -36,7 +36,7 @@ internal class Input(private val page: Page) {
     private var lastX = 0.0; private var lastY = 0.0; private var lastModifiers = 0
     private var cursor = ""
     /** When a person last did something on purpose, in the time of the page. */
-    var touchedAt = -1e9; private set
+    var touchedAt = -1e9; private set(v) { field = v; page.wasTapped = true }
     val isActive: Boolean get() = page.now() - touchedAt < 5000
 
     /** The window that gets the keys. */

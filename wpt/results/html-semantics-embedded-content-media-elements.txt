@@ -1,0 +1,382 @@
+# html/semantics/embedded-content/media-elements of the Web Platform Tests: 774 of 855 tests in 317 files pass. 264 files are clean, 6 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+html/semantics/embedded-content/media-elements/audio_loop_base.html 0/1 [timeout]
+  - Check if audio.loop is set to true that expecting the seeking event is fired more than once: 
+html/semantics/embedded-content/media-elements/audio_loop_seek_to_eos.html 1/1
+html/semantics/embedded-content/media-elements/audio_volume_check.html 6/6
+html/semantics/embedded-content/media-elements/autoplay-allowed-by-permissions-policy-attribute-redirect-on-load.https.sub.html 0/0 [no result; The connection to web-platform.test ended.]
+html/semantics/embedded-content/media-elements/autoplay-allowed-by-permissions-policy-attribute.https.sub.html 0/0 [no result; The connection to web-platform.test ended.]
+html/semantics/embedded-content/media-elements/autoplay-allowed-by-permissions-policy.https.sub.html 0/0 [no result; The connection to web-platform.test ended.]
+html/semantics/embedded-content/media-elements/autoplay-default-permissions-policy.https.sub.html 0/0 [no result; The connection to web-platform.test ended.]
+html/semantics/embedded-content/media-elements/autoplay-disabled-by-permissions-policy.https.sub.html 0/0 [no result; The connection to web-platform.test ended.]
+html/semantics/embedded-content/media-elements/autoplay-supported-by-permissions-policy.html 0/1
+  - document.permissionsPolicy.features should advertise autoplay.: cannot read property 'features' of undefined
+html/semantics/embedded-content/media-elements/autoplay-with-broken-track.html 3/3
+html/semantics/embedded-content/media-elements/error-codes/error.html 6/6
+html/semantics/embedded-content/media-elements/error-sequence.html 2/10
+  - fetch resource: promise_test: Unhandled rejection with value: object "ReferenceError: MediaSourceUtil is not defined"
+  - error event while HAVE_NOTHING: promise_test: Unhandled rejection with value: object "ReferenceError: MediaSource is not defined"
+  - error attribute while HAVE_NOTHING: promise_test: Unhandled rejection with value: object "ReferenceError: MediaSource is not defined"
+  - and 5 more
+html/semantics/embedded-content/media-elements/event_canplay.html 4/4
+html/semantics/embedded-content/media-elements/event_canplay_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_canplaythrough.html 4/4
+html/semantics/embedded-content/media-elements/event_canplaythrough_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_loadeddata.html 4/4
+html/semantics/embedded-content/media-elements/event_loadeddata_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_loadedmetadata.html 4/4
+html/semantics/embedded-content/media-elements/event_loadedmetadata_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_loadstart.html 4/4
+html/semantics/embedded-content/media-elements/event_loadstart_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_order_canplay_canplaythrough.html 4/4
+html/semantics/embedded-content/media-elements/event_order_canplay_playing.html 4/4
+html/semantics/embedded-content/media-elements/event_order_durationchange_resize_loadedmetadata.html 4/4
+html/semantics/embedded-content/media-elements/event_order_loadedmetadata_loadeddata.html 4/4
+html/semantics/embedded-content/media-elements/event_order_loadstart_progress.html 4/4
+html/semantics/embedded-content/media-elements/event_pause.html 4/4
+html/semantics/embedded-content/media-elements/event_pause_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_play.html 4/4
+html/semantics/embedded-content/media-elements/event_play_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_playing.html 4/4
+html/semantics/embedded-content/media-elements/event_playing_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_progress.html 4/4
+html/semantics/embedded-content/media-elements/event_progress_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_timeupdate.html 2/2
+html/semantics/embedded-content/media-elements/event_timeupdate_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_volumechange.html 18/18
+html/semantics/embedded-content/media-elements/historical.html 54/54
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLMediaElement/addTextTrack.html 11/11
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLMediaElement/crossOrigin.html 11/11
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLMediaElement/removeTextTrack.html 1/10
+  - removeTextTrack() removes a track added by addTextTrack() from audio: not a function
+  - removeTextTrack() removes a track added by addTextTrack() from video: not a function
+  - removeTextTrack() keeps the order of the remaining tracks: not a function
+  - and 6 more
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLMediaElement/textTracks.html 1/1
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLTrackElement/default.html 7/7
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLTrackElement/kind.html 20/20
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLTrackElement/label.html 11/11
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLTrackElement/readyState.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLTrackElement/src.html 11/11
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLTrackElement/srclang.html 11/11
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLTrackElement/track.html 1/1
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/activeCues.html 6/6
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/addCue.html 5/5
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/constants.html 1/1
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/cues.html 5/5
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/kind.html 3/3
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/label.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/language.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/mode.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/oncuechange.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/removeCue.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCue/constructor.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCue/endTime.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCue/id.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCue/onenter.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCue/onexit.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCue/pauseOnExit.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCue/startTime.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCue/track.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCueList/getCueById.html 4/4
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCueList/getter.html 3/3
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCueList/length.html 1/1
+html/semantics/embedded-content/media-elements/interfaces/TextTrackList/getTrackById.html 1/1
+html/semantics/embedded-content/media-elements/interfaces/TextTrackList/getter.html 3/3
+html/semantics/embedded-content/media-elements/interfaces/TextTrackList/length.html 1/1
+html/semantics/embedded-content/media-elements/interfaces/TextTrackList/onaddtrack.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackList/onremovetrack.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TrackEvent/constructor.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TrackEvent/createEvent.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/autoplay-overrides-preload.html 4/4
+html/semantics/embedded-content/media-elements/loading-the-media-resource/load-events-networkState.html 4/4
+html/semantics/embedded-content/media-elements/loading-the-media-resource/load-removes-queued-error-event.html 2/3
+  - source error event: assert_array_equals: expected property 1 to be "loadstart" but got "error" (expected array ["loadstart", "loadstart", "error"] got ["loadstart", "error", "loadstart"])
+html/semantics/embedded-content/media-elements/loading-the-media-resource/media-blob-url-revoked.window.html 2/3
+  - media loads from a blob: URL revoked after the fetch started: assert_equals: Expected loadeddata event, but got error event instead expected "loadeddata" but got "error"
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-candidate-insert-before.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-candidate-moved.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-candidate-remove-addEventListener.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-candidate-remove-no-listener.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-candidate-remove-onerror.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-currentSrc.html 0/1 [error: Uncaught ReferenceError: MediaSource is not defined]
+  - Test currentSrc behaviour in various playback scenarios: Test timed out
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-encoding-parse.html 0/2
+  - src attribute: assert_equals: expected "?q=%DF" but got "?q=%C3%9F"
+  - source element: assert_equals: expected "?q=%DF" but got "?q=%C3%9F"
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-audio-constructor-no-src.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-audio-constructor.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-in-sync-event.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-fragment-into-document.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-into-document.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-into-iframe.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-parent-into-document.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-source-in-div.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-source-in-namespace.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-source-networkState.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-source-not-in-document.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-source.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-load.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-move-source-audio.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-move-source-in-div.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-move-source-in-namespace.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-move-source-not-in-document.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-move-source-same-parent.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-move-source.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-pause-networkState.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-pause.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-play.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-remove-from-document-networkState.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-remove-from-document.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-remove-src.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-set-src-in-namespace.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-set-src-networkState.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-set-src-not-in-document.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-set-src.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-pointer-control.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-pointer-insert-br.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-pointer-insert-source.html 0/1
+  - pointer updates (adding source elements): assert_equals: error events on x1 expected 0 but got 1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-pointer-insert-text.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-pointer-remove-source-after.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-pointer-remove-source.html 0/1
+  - pointer updates (removing source elements): assert_equals: error events on x1 expected 1 but got 0
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-pointer-remove-text.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-remove-source.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-remove-src.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-resumes-onload.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-source-media-env-change.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-source-media.html 1/1
+html/semantics/embedded-content/media-elements/location-of-the-media-resource/currentSrc.html 18/18
+html/semantics/embedded-content/media-elements/media_fragment_seek.html 0/1
+  - Video should seek to time specified in media fragment syntax: assert_equals: expected 4 but got 0
+html/semantics/embedded-content/media-elements/mime-types/canPlayType.html 68/68
+html/semantics/embedded-content/media-elements/networkState_during_loadstart.html 2/2
+html/semantics/embedded-content/media-elements/networkState_during_progress.html 4/4
+html/semantics/embedded-content/media-elements/networkState_initial.html 2/2
+html/semantics/embedded-content/media-elements/no-autoplay-audio-history-back-does-not-play.html 0/1
+  - No autoplay audio remains paused after iframe history back: promise_test: Unhandled rejection with value: object "Error: Timed out waiting for ready_a"
+html/semantics/embedded-content/media-elements/offsets-into-the-media-resource/currentTime-move-within-document.html 1/1
+html/semantics/embedded-content/media-elements/offsets-into-the-media-resource/currentTime.html 3/3
+html/semantics/embedded-content/media-elements/offsets-into-the-media-resource/duration.html 1/1
+html/semantics/embedded-content/media-elements/paused_false_during_play.html 4/4
+html/semantics/embedded-content/media-elements/paused_true_during_pause.html 4/4
+html/semantics/embedded-content/media-elements/played-loop.html 1/1
+html/semantics/embedded-content/media-elements/playing-the-media-resource/fragmented-mp4-end.html 0/1
+  - fragmented-mp4-end: assert_equals: Expected seeked event, but got error event instead expected "seeked" but got "error"
+html/semantics/embedded-content/media-elements/playing-the-media-resource/pause-move-to-other-document.html 1/1
+html/semantics/embedded-content/media-elements/playing-the-media-resource/pause-move-within-document.html 1/1
+html/semantics/embedded-content/media-elements/playing-the-media-resource/pause-remove-from-document-different-load.html 1/1
+html/semantics/embedded-content/media-elements/playing-the-media-resource/pause-remove-from-document-networkState.html 0/0 [no result; http://web-platform.test:8000/html/semantics/embedded-content/media-elements/playing-the-media-resource/pause-remove-from-document-networkState.html]
+html/semantics/embedded-content/media-elements/playing-the-media-resource/pause-remove-from-document.html 1/1
+html/semantics/embedded-content/media-elements/playing-the-media-resource/play-in-detached-document.html 1/1
+html/semantics/embedded-content/media-elements/playing-the-media-resource/playbackRate.html 7/7
+html/semantics/embedded-content/media-elements/preload_reflects_none_autoplay.html 2/2
+html/semantics/embedded-content/media-elements/preserves-pitch.html 2/9
+  - Setup Audio element and AudioContext: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - The default playbackRate should not affect pitch: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - The default playbackRate should not affect pitch, even with preservesPitch=false: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 4 more
+html/semantics/embedded-content/media-elements/ready-states/autoplay-hidden.optional.html 0/1 [timeout]
+  - Allow delaying autoplay until video elements become visible: Test timed out
+html/semantics/embedded-content/media-elements/ready-states/autoplay-with-slow-text-tracks.html 1/1
+html/semantics/embedded-content/media-elements/ready-states/autoplay.html 10/10
+html/semantics/embedded-content/media-elements/readyState_during_canplay.html 4/4
+html/semantics/embedded-content/media-elements/readyState_during_canplaythrough.html 4/4
+html/semantics/embedded-content/media-elements/readyState_during_loadeddata.html 4/4
+html/semantics/embedded-content/media-elements/readyState_during_loadedmetadata.html 4/4
+html/semantics/embedded-content/media-elements/readyState_during_playing.html 4/4
+html/semantics/embedded-content/media-elements/readyState_initial.html 2/2
+html/semantics/embedded-content/media-elements/replay.html 6/6
+html/semantics/embedded-content/media-elements/seeking/seek-to-currentTime.html 1/1
+html/semantics/embedded-content/media-elements/seeking/seek-to-max-value.htm 1/1
+html/semantics/embedded-content/media-elements/seeking/seek-to-negative-time.htm 1/1
+html/semantics/embedded-content/media-elements/src_object_blob.html 1/1
+html/semantics/embedded-content/media-elements/src_reflects_attribute_not_source_elements.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/cloneNode.html 4/4
+html/semantics/embedded-content/media-elements/track/track-element/cors/003.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/004.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/005.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/006.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/007.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/008.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/009.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/010.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/011.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/012.html 0/1
+  - track CORS: Use Credentials, not same-origin, no headers: assert_object_equals: property "cookie" expected "yes" got "no"
+html/semantics/embedded-content/media-elements/track/track-element/cors/013.html 0/1
+  - track CORS: Use Credentials, not same-origin, with headers: assert_object_equals: property "cookie" expected "yes" got "no"
+html/semantics/embedded-content/media-elements/track/track-element/cors/014.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/015.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/016.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/017.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/018.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/019.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/020.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/021.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/022.html 0/1
+  - track CORS: Anonymous, not same-origin, with headers, redirects to same-origin, with headers: assert_object_equals: property "event" expected "load" got "error"
+html/semantics/embedded-content/media-elements/track/track-element/cors/023.html 0/1
+  - track CORS: Use Credentials, not same-origin, no headers, redirects to same-origin, no headers: assert_object_equals: property "cookie" expected "yes" got "no"
+html/semantics/embedded-content/media-elements/track/track-element/cors/024.html 0/1
+  - track CORS: Use Credentials, not same-origin, with headers, redirects to same-origin, no headers: assert_object_equals: property "cookie" expected "yes" got "no"
+html/semantics/embedded-content/media-elements/track/track-element/cors/025.html 0/1
+  - track CORS: Use Credentials, not same-origin, with headers, redirects to same-origin, with headers: assert_object_equals: property "event" expected "load" got "error"
+html/semantics/embedded-content/media-elements/track/track-element/cors/026.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/027.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/028.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/029.html 0/1
+  - track CORS: Use Credentials, same-origin, no headers, redirects to not same-origin, no headers: assert_object_equals: property "cookie" expected "yes" got "no"
+html/semantics/embedded-content/media-elements/track/track-element/cors/030.html 0/1
+  - track CORS: Use Credentials, same-origin, with headers, redirects to not same-origin, with headers: assert_object_equals: property "cookie" expected "yes" got "no"
+html/semantics/embedded-content/media-elements/track/track-element/cors/031.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/032.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/033.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/034.html 0/1
+  - track CORS: Use Credentials, not same-origin, no headers, redirects to not same-origin, with headers: assert_object_equals: property "cookie" expected "yes" got "no"
+html/semantics/embedded-content/media-elements/track/track-element/cors/035.html 0/1
+  - track CORS: Use Credentials, not same-origin, with headers, redirects to not same-origin, no headers: assert_object_equals: property "cookie" expected "yes" got "no"
+html/semantics/embedded-content/media-elements/track/track-element/cors/036.html 0/1
+  - track CORS: Use Credentials, not same-origin, with headers, redirects to not same-origin, with headers: assert_object_equals: property "cookie" expected "yes" got "no"
+html/semantics/embedded-content/media-elements/track/track-element/cors/037.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/038.html 0/1
+  - track CORS: Anonymous, same-origin, with headers, redirects to not same-origin, with headers, redirects to same-origin, with headers: assert_object_equals: property "event" expected "load" got "error"
+html/semantics/embedded-content/media-elements/track/track-element/cors/039.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/040.html 0/1
+  - track CORS: Use Credentials, same-origin, no headers, redirects to not same-origin, no headers, redirects to same-origin, no headers: assert_object_equals: property "cookie" expected "yes" got "no"
+html/semantics/embedded-content/media-elements/track/track-element/cors/041.html 0/1
+  - track CORS: Use Credentials, same-origin, with headers, redirects to not same-origin, with headers, redirects to same-origin, with headers: assert_object_equals: property "event" expected "load" got "error"
+html/semantics/embedded-content/media-elements/track/track-element/cors/042.html 0/1
+  - track CORS: Use Credentials, same-origin, no headers, redirects to not same-origin, with headers, redirects to same-origin, no headers: assert_object_equals: property "cookie" expected "yes" got "no"
+html/semantics/embedded-content/media-elements/track/track-element/cors/043.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/044.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/045.html 0/1
+  - track CORS: Use Credentials, same-origin, no headers, redirects to same-origin, no headers, redirects to not same-origin, no headers: assert_object_equals: property "cookie" expected "yes" got "no"
+html/semantics/embedded-content/media-elements/track/track-element/cors/046.html 0/1
+  - track CORS: Use Credentials, same-origin, no headers, redirects to same-origin, no headers, redirects to not same-origin, with headers: assert_object_equals: property "cookie" expected "yes" got "no"
+html/semantics/embedded-content/media-elements/track/track-element/no-cuechange-before-play.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/src-clear-cues.html 0/3
+  - track element changing "track URL" and clearing cues, set mode, add cue, set src: assert_equals: cues.length after setting src expected 0 but got 1
+  - track element changing "track URL" and clearing cues, set mode, set src, add cue, change src: assert_equals: cues.length after changing src expected 0 but got 1
+  - track element changing "track URL" and clearing cues, set mode, add cue, change mode to disabled, set src: assert_equals: cues.length after changing src expected 0 but got 1
+html/semantics/embedded-content/media-elements/track/track-element/src-empty-string.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-active-cues.html 0/1
+  - Ensure that no text track cues are active after the video is unloaded: assert_equals: expected 0 but got 1
+html/semantics/embedded-content/media-elements/track/track-element/track-add-remove-cue.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-add-track.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-addtrack-kind.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-adopt-media-query.html 3/3
+html/semantics/embedded-content/media-elements/track/track-element/track-api-texttracks.html 3/3
+html/semantics/embedded-content/media-elements/track/track-element/track-blob-url-revoked.window.html 2/3
+  - track loads from a blob: URL revoked after src is set: assert_unreached: error event fired Reached unreachable code
+html/semantics/embedded-content/media-elements/track/track-element/track-change-event.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-css-cue-pseudo-class.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-empty.html 0/1
+  - Invoke getCueAsHTML() on an empty cue: assert_equals: expected 1 but got 0
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-inline.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-mutable-fragment.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-mutable.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-negative-duration.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-negative-timestamp-events.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-negative-timestamp.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-order.html 5/6
+  - Text track cue order, equal start and end times with startTime mutations.: assert_equals: "1" moved first expected "123" but got "231"
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-rendering-empty-cue.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-add-new-track.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-cuechange-dynamically-created-track-element.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-cuechange.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-end-time.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-ended.html 0/1
+  - Cues ending at the end of the media resource are exited before ended: assert_equals: no active cues at ended expected 0 but got 1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-enter-exit.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-enter-seeking.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-missed-no-immediate-events.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-missed.html 0/1
+  - Events are triggered for missed (skipped) cues during normal playback: assert_equals: expected "Negative length cue. Should be treated correctly." but got "I said Bear is coming now!!!!"
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-pause-on-exit.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-seeking.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-sorted-before-dispatch.html 0/1
+  - All events are triggered in chronological order: assert_equals: expected 14 but got 18
+html/semantics/embedded-content/media-elements/track/track-element/track-data-url.html 3/3
+html/semantics/embedded-content/media-elements/track/track-element/track-default-attribute.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-default-load-timer-during-parser-block.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-delete-during-setup.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-disabled-addcue.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-disabled.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-element-dom-change.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-element-src-aborted-load.html 0/1
+  - HTMLTrackElement 'src' attribute changed, load pending: assert_unreached: first source should not load Reached unreachable code
+html/semantics/embedded-content/media-elements/track/track-element/track-element-src-change-error.html 0/1
+  - HTMLTrackElement 'src' attribute mutations: assert_unreached: 'error' event is not fired when an empty URL is set Reached unreachable code
+html/semantics/embedded-content/media-elements/track/track-element/track-element-src-change.html 0/1
+  - HTMLTrackElement 'src' attribute mutations: assert_equals: readyState after changing 'src' to the same value expected 2 but got 1
+html/semantics/embedded-content/media-elements/track/track-element/track-id.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-insert-after-load.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-large-timestamp.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-load-error-readyState.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-load-from-element-readyState.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-load-from-src-readyState.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-mode-disabled.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-mode-not-changed-by-new-track.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-mode-triggers-loading.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-mode.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-node-add-remove.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-remove-active-cue.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-remove-by-setting-innerHTML.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-remove-insert-ready-state.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-remove-quickly.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-remove-track-inband.html 0/1 [timeout]
+  - Tests that the 'removetrack' event is NOT fired for inband TextTrack on a failed load.: Test timed out
+html/semantics/embedded-content/media-elements/track/track-element/track-remove-track.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-selection-metadata.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-selection-parser-adoption-agency.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-selection-task-order.html 0/1
+  - HTMLTrackElement Text Track Selection Task Order: assert_equals: Text track selection hasn't started yet. expected "disabled" but got "showing"
+html/semantics/embedded-content/media-elements/track/track-element/track-text-track-cue-list.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-texttracks.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-align-positioning.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-align-text-line-position.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-alignment.html 3/3
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-blank-lines.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-bom.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-class-markup.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-cue-identifiers.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-cue-no-id.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-cue-recovery.html 3/3
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-cue-size-align.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-cue-size.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-degenerate-cues.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-empty-cue.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-entities.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-header-checks.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-header-comment.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-interspersed-non-cue.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-line-position.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-magic-header.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-markup.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-newlines.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-no-timings.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-positioning.html 3/3
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-settings.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-timestamp.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-timings-hour.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-timings-no-hours.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-timings-whitespace.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-unsupported-markup.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-utf8.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-valign.html 3/3
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-voice.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/vtt-cue-float-precision.html 1/1
+html/semantics/embedded-content/media-elements/user-interface/muted.html 41/51
+  - adding muted attribute has no effect on audio.muted after setter: assert_false: expected false got true
+  - removing muted attribute has no effect on audio.muted after setter: assert_true: expected true got false
+  - defaultMuted does not affect audio.muted after the setter: assert_false: expected false got true
+  - and 7 more
+html/semantics/embedded-content/media-elements/video_loop_base.html 1/1
+html/semantics/embedded-content/media-elements/video_volume_check.html 6/6
+html/semantics/embedded-content/media-elements/volume_nonfinite.html 6/6
+html/semantics/embedded-content/media-elements/volumechange-ratechange-queue-task.html 4/4
+html/semantics/embedded-content/media-elements/xml-empty-element-loadedmetadata.xhtml 0/2 [timeout]
+  - An XML audio empty-element tag fires loadedmetadata: 
+  - An XML video empty-element tag fires loadedmetadata: 

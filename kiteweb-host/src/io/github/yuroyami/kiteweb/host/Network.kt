@@ -28,6 +28,8 @@ internal class Fetch(
 
 /** The head of an answer after all rules. [kind] is `basic`, `cors`, `opaque`, `opaqueredirect`. */
 internal class Head(val url: KiteUrl, val status: Int, val statusText: String, val headers: List<Pair<String, String>>, val kind: String, val isEncrypted: Boolean) {
+    /** The size of the whole file and whether this is a part of it, for players. The page half does not learn it for the files of others. */
+    var length: Long? = null
     fun header(n: String): String? = headers.filter { it.first.equals(n, true) }.takeIf { it.isNotEmpty() }?.joinToString(", ") { it.second }
 }
 
@@ -105,13 +107,16 @@ internal class Network(private val engine: KiteWebEngine) {
                         if (method != "GET" && method != "HEAD" && status < 400) cache.remove(site, address)
                         val vary = fresh.filter { it.first.equals("vary", true) }.flatMap { it.second.split(',') }.map { it.trim() }.filter { it.isNotEmpty() && !it.equals("accept-encoding", true) }.map { n -> n to out.firstOrNull { it.first.equals(n, true) }?.second }
                         if (next != null && f.redirect != "manual") { if (keeps) cache.keep(site, Kept(address, status, r.statusText, fresh, ByteArray(0), asked, now(), vary)); corsOnRedirect(kind, fresh, origin, sends); return@load }
-                        head(finish(f, by, at, status, r.statusText, fresh, kind, origin, sends, target))
+                        val h = finish(f, by, at, status, r.statusText, fresh, kind, origin, sends, target)
+                        fun first(n: String) = fresh.firstOrNull { it.first.equals(n, true) }?.second
+                        h.length = if (status == 206) first("content-range")?.substringAfter('/')?.trim()?.toLongOrNull() else if (first("content-encoding") == null) first("content-length")?.toLongOrNull() else null
+                        head(h)
                         val parts = if (keeps) ArrayList<ByteArray>() else null; var size = 0L
                         while (true) {
                             val b = r.read() ?: break
                             if (b.isEmpty()) continue
                             size += b.size
-                            if (size > config.answerLimit) throw FetchError("The answer is larger than ${config.answerLimit shr 20} MB.", setting = "answerLimit")
+                            if (size > config.answerLimit && f.destination != "video") throw FetchError("The answer is larger than ${config.answerLimit shr 20} MB.", setting = "answerLimit")
                             if (parts != null && size < 16 shl 20) parts.add(b)
                             data(b)
                         }

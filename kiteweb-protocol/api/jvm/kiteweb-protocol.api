@@ -272,6 +272,17 @@ public final class io/github/yuroyami/kiteweb/protocol/FromPage$Loading : io/git
 	public fun toBytes ()[B
 }
 
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Media : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;D[B)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getBytes ()[B
+	public final fun getCommand ()Ljava/lang/String;
+	public final fun getId ()I
+	public final fun getNumber ()D
+	public final fun getText ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
 public final class io/github/yuroyami/kiteweb/protocol/FromPage$Menu : io/github/yuroyami/kiteweb/protocol/FromPage {
 	public fun <init> (FFLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
@@ -1030,6 +1041,15 @@ public final class io/github/yuroyami/kiteweb/protocol/ToPage$Key : io/github/yu
 	public final fun getText ()Ljava/lang/String;
 	public final fun isDown ()Z
 	public final fun isRepeat ()Z
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Media : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (ILjava/lang/String;Ljava/util/List;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getEvent ()Ljava/lang/String;
+	public final fun getId ()I
+	public final fun getNumbers ()Ljava/util/List;
 	public fun toBytes ()[B
 }
 

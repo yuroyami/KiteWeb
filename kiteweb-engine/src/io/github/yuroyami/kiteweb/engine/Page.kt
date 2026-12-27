@@ -83,6 +83,9 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     /** Grows when a canvas in the page gets other pixels. */
     internal var drawings = 0L
     internal val canvasRaster by lazy { io.github.yuroyami.kiteweb.paint.Raster() }
+    internal val medias = Medias(this)
+    /** Whether a person ever touched the page. Sound may begin only then. */
+    internal var wasTapped = false
     internal val blobs = HashMap<String, Pair<String, ByteArray>>()
 
     internal fun now(): Double = clock() - start
@@ -359,6 +362,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
             is ToPage.Elements -> loop.post { slots.choose(message) }
             is ToPage.Snapshot -> loop.post { snapshot(message) }
             is ToPage.Worker -> workers.receive(message)
+            is ToPage.Media -> medias.receive(message)
             is ToPage.Database -> workers.answered(message)
             is ToPage.Broadcast -> loop.post { workers.heard(message, null) }
         }
@@ -384,7 +388,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     }
     /** The space that bars or a notch take: top, right, bottom and left. */
     internal var safeArea: List<Double> = NONE
-    private var viewportTag: String? = null; private var saidTag = false
+    private var viewportTag: String? = null; internal var saidTag = false
     private var title = ""; private var icon: String? = null
     /** Tells the name and the icon of the page when they have changed. */
     internal fun tellName() {
@@ -407,6 +411,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
         check(top == null) { "a page opens one address" }
         scriptsAllowed = m.scripts
         paints = "\"paints\":true" in m.options
+        Regex("\"media\":\"([^\"]*)\"").find(m.options)?.let { val (a, b, tap) = it.groupValues[1].split('|'); medias.kinds = MediaKinds(a.split(' ').toSet(), b.split(' ').toSet(), tap == "tap") }
         val worker = Regex("\"worker\":\"([a-z ]+)\"").find(m.options)?.groupValues?.get(1).orEmpty()
         val window = Window(this, KiteDocument.empty().also { it.url = m.url }, m.name, m.referrer, worker)
         top = window

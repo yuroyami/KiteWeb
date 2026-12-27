@@ -57,7 +57,7 @@ internal class Bindings private constructor() {
     private class Entry(val name: String, val parent: String, val flags: String) { val lines = ArrayList<String>() }
 
     init {
-        val known = Behaviours().apply { nodes(); elements(); collections(); windows(); internals(); documents(); network(); forms(); selections(); input(); editing(); styles(); innerText(); layout(); canvas(); workers() }.all
+        val known = Behaviours().apply { nodes(); elements(); collections(); windows(); internals(); documents(); network(); forms(); selections(); input(); editing(); styles(); innerText(); layout(); canvas(); workers(); media() }.all
         val entries = LinkedHashMap<String, Entry>()
         var entry: Entry? = null
         for (line in (Embedded.interfacesTxt() + EXTRA + STYLE_LINES).lineSequence()) {
@@ -375,6 +375,11 @@ KiteInternals: n
  m canvasContext - 2 ab
  m canvasGive - 1 o(Element)
  m canvasPattern - 2 aS
+ m mediaPlay - 1 o(Element)
+ m mediaRanges - 2 o(Element)i
+ m mediaSource - 2 o(Element)?S
+ m mediaCaptions - 2 o(Element)S
+ m mediaPlace - 1 o(Element)
  m canvasRound - 2 aS
  m canvasDash - 1 a!S
  m canvasMatrix - 1 a

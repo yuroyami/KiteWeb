@@ -118,6 +118,7 @@ internal class Frames(private val page: Page) {
         w.fire(w, "pagehide", "PageTransitionEvent", "{\"persisted\":false}")
         w.fire(w, "unload")
         w.isClosed = true
+        page.medias.closed(w)
         w.parser?.abort()
         w.release()
         loop.stop(w)

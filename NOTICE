@@ -62,6 +62,14 @@ Data and algorithms from others
    Hungarian, a choice that includes the Mozilla Public License 1.1. Their texts
    are in kiteweb-hyphenation/resources/META-INF/LICENSE-HYPHENATION.
 
+11. A small video of the Web Platform Tests, only in test resources
+   Used in: kiteweb-media/testResources@jvm/green.webm
+   Copyright web-platform-tests contributors, 3-Clause BSD License.
+
+12. KitePlayer, only when an app adds kiteweb-media
+   https://github.com/yuroyami/KitePlayer. It is not part of this repository.
+   It brings FFmpeg, licensed LGPL 2.1 or later. Its own notices apply.
+
 The code for URLs, encodings, MIME types, host names and the bidirectional
 algorithm in kiteweb-base and the WOFF 1.0 reader in kiteweb-layout come from KitePDF (https://github.com/yuroyami/KitePDF),
 Apache License 2.0.
