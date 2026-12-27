@@ -1,0 +1,69 @@
+# Brings answers from the network with Ktor. No other module depends on Ktor.
+
+product:
+  type: kmp/lib
+  platforms:
+    - jvm
+    - android
+    - js
+    - wasmJs
+    - iosArm64
+    - iosSimulatorArm64
+    - iosX64
+    - macosArm64
+    - tvosArm64
+    - tvosSimulatorArm64
+    - watchosArm64
+    - watchosDeviceArm64
+    - watchosSimulatorArm64
+    - linuxX64
+    - linuxArm64
+    - mingwX64
+
+apply:
+  - //library.module-template.yaml
+
+aliases:
+  - java: [ jvm, android ]
+
+dependencies:
+  - //kiteweb-host: exported
+  - $libs.ktor.client.core: exported
+
+dependencies@java:
+  - $libs.ktor.client.okhttp
+
+dependencies@apple:
+  - $libs.ktor.client.darwin
+
+dependencies@linux:
+  - $libs.ktor.client.curl
+
+dependencies@mingw:
+  - $libs.ktor.client.winhttp
+
+dependencies@web:
+  - $libs.ktor.client.js
+
+settings:
+  android:
+    namespace: io.github.yuroyami.kiteweb.net
+  publishing:
+    pom:
+      name: KiteWeb Net
+      description: >-
+        A loader for KiteWeb on top of Ktor.
+
+plugins:
+  abi-check:
+    enabled: true
+    # The klibAbi check reads the klibs of these platforms, so compile them first.
+    klibPlatforms: [ iosArm64, iosSimulatorArm64, iosX64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, wasmJs, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64 ]
+  dokka:
+    enabled: true
+    moduleName: kiteweb-net
+    includes: [ Module.md ]
+    customStyleSheets: [ ../docs/api-theme/kite.css ]
+    templatesDir: ../dokka-templates
+    footerMessage: Apache-2.0 · KiteWeb is part of the Kite family.
+    sourceLinkUrl: https://github.com/yuroyami/KiteWeb/blob/main/kiteweb-net/src
