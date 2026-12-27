@@ -17,6 +17,11 @@ product:
 
 apply:
   - //library.module-template.yaml
+  - //android21.module-template.yaml
+
+# src@java holds what the JVM and Android share.
+aliases:
+  - java: [ jvm, android ]
 
 dependencies:
   - //kiteweb-base: exported
@@ -27,6 +32,7 @@ dependencies:
   - //kiteweb-protocol: exported
   - //kiteweb-script
   - $libs.imagekodec
+  - $libs.kotlinx.io.core
 
 test-dependencies@jvm:
   - //kiteweb-testkit

@@ -10,3 +10,7 @@ public class EnginePages(private val fonts: FontSource) : PageHalfMaker {
     override fun make(host: PageHost, clock: () -> Double, settings: PageSettings): PageHalf =
         Page(host, clock, PageOptions(scriptMemory = settings.scriptMemory, scriptStack = settings.scriptStack, memory = settings.memory, userAgent = settings.userAgent, fonts = fonts, languages = settings.languages))
 }
+
+/** The picture of the page as the layout made it, for tests of other modules. */
+@InternalKiteWebApi
+public fun Page.frameForTest(): io.github.yuroyami.kiteweb.paint.PaintFrame = top!!.painting.frame()

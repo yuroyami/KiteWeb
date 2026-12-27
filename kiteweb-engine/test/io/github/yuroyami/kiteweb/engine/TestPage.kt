@@ -52,9 +52,12 @@ class TestPage(
     /** Runs until nothing is left, or until [limit] milliseconds of the page have passed. */
     fun settle(limit: Double = 5000.0, until: () -> Boolean = { false }) {
         val end = time + limit
+        // A page whose every frame takes longer than its share of a second never comes to that end.
+        val patience = started.elapsedNow().inWholeMilliseconds + maxOf(20_000.0, limit * 4)
         while (!until()) {
             while (inbox.isNotEmpty()) page.receive(pipe.pass(inbox.removeFirst()))
             frame?.let { if (it <= page.now()) { frame = null; lastFrame = page.now(); page.receive(pipe.pass(ToPage.Frame(lastFrame))) } }
+            if (started.elapsedNow().inWholeMilliseconds > patience) return
             if (page.run(1000.0) || inbox.isNotEmpty()) continue
             // Nothing is due, so the clock goes to what comes next: a frame, 60 in a second, or a timer.
             val f = frame; val t = wake
