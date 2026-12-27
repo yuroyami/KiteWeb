@@ -45,7 +45,7 @@ internal class Geometry(private val window: Window, private val styles: Styles) 
             val box = w.frame?.let { layout.resolved(it) } ?: continue
             val inner = layout.contentBox(w.frame!!)
             val size = if (inner == null) box.width to box.height else inner.width to inner.height
-            if (size != w.size) { w.size = size; w.styles.viewportChanged(); page.loop.wantFrame() }
+            if (size != w.size) { w.size = size; w.styles.viewportChanged(); page.frames.sized(w); page.loop.wantFrame() }
         }
     }
 

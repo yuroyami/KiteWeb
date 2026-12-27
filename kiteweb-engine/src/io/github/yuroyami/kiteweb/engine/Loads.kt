@@ -129,6 +129,8 @@ internal class Loads(private val page: Page) {
             }
 
             override fun end(error: String?) {
+                // The server sent the frame on to a stranger.
+                if (error != null && error.startsWith("!>")) { page.frames.strange(window, error.substring(2)); return }
                 if (error != null && decoder == null && waiting.isEmpty()) {
                     page.console(window, "error", "Failed to load $url: $error")
                     window.feed("")

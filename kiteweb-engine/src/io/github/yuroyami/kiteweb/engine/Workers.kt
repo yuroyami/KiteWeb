@@ -46,6 +46,7 @@ internal class Workers(private val page: Page) {
     fun receive(m: ToPage.Worker) {
         page.loop.post {
             if (m.kind == "canvas") { canvas(m); return@post }
+            if (m.id > 0 && page.frames.heard(m.id, m.kind)) return@post
             val h = held
             if (h != null) { h.add(m); return@post }
             val w = (if (m.id <= 0) self ?: page.top else owners[m.id])?.takeIf { !it.isClosed } ?: return@post
@@ -166,6 +167,8 @@ internal fun Behaviours.workers() {
     h("link") { c -> page.workers.send(c.int(0), c.text(1), c.text(2), c.bytes(3)); Undefined }
     h("newLink") { page.workers.newLink(this) }
     h("hasOpener") { page.hasOpener && this === page.top }
+    h("isFramed") { if (page.isFramed && this === page.top) if (page.isDeepFrame) 2 else 1 else 0 }
+    h("setOuter") { c -> page.outer = c.handle(0)?.let { page.engine!!.keep(it) }; page.outermost = c.handle(1)?.let { page.engine!!.keep(it) }; Undefined }
     h("mayOpen") { page.opensFreely || page.input.isActive }
     h("frameNamed") { c -> page.frames.named(this, c.text(0)) }
     h("openWindow") { c -> page.host.send(FromPage.OpenWindow(c.text(0), c.text(1), c.text(2), c.int(3))); page.input.use(); Undefined }

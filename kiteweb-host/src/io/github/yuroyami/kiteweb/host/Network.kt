@@ -34,7 +34,7 @@ internal class Head(val url: KiteUrl, val status: Int, val statusText: String, v
 }
 
 /** A rule said no, or nothing answered. [setting] names what an app can change. */
-internal class FetchError(message: String, val reason: LoadException.Reason = LoadException.Reason.OTHER, val setting: String? = null, val url: KiteUrl? = null, val isHttpsFailure: Boolean = false) : Exception(message) {
+internal class FetchError(message: String, val reason: LoadException.Reason = LoadException.Reason.OTHER, val setting: String? = null, val url: KiteUrl? = null, val isHttpsFailure: Boolean = false, /** Where a frame has to go on as a page of its own. */ val stranger: KiteUrl? = null) : Exception(message) {
     /** A rule said no, so asking again helps nothing. */
     val isFinal: Boolean get() = url == null && (reason == LoadException.Reason.OTHER || reason == LoadException.Reason.PRIVATE)
 }
@@ -143,6 +143,7 @@ internal class Network(private val engine: KiteWebEngine) {
             if (n.fragment == null) n.fragment = url.fragment
             if ((status == 301 || status == 302) && method == "POST" || status == 303 && method != "GET" && method != "HEAD") { method = "GET"; body = null; headers = headers.filter { !it.first.lowercase().startsWith("content-") } }
             val from = KiteOrigin.of(url); val into = KiteOrigin.of(n)
+            if (f.destination == "document" && !f.isNavigation && into != by.origin) throw FetchError("The frame goes to another origin.", stranger = n)
             if (from != into) { headers = headers.filter { !it.first.equals("authorization", true) }; if (by.origin != from && kind != "basic") origin = KiteOrigin.opaque() }
             if ((n.username.isNotEmpty() || n.password.isNotEmpty()) && f.mode == "cors" && into != by.origin) throw FetchError("A redirect with a name and a password is not allowed.")
             url = n
@@ -166,7 +167,7 @@ internal class Network(private val engine: KiteWebEngine) {
     private fun upgraded(f: Fetch, by: Asker, url: KiteUrl): KiteUrl {
         if (url.scheme != "http" || KiteOrigin.of(url).isTrustworthy || config.isInsecure(url) || isPrivateAddress(url.host.orEmpty())) return url
         fun https(): KiteUrl { val u = KiteUrl.parse(url.href())!!; u.scheme = "https"; if (u.port == 80) u.port = null; return u }
-        if (f.isNavigation) return if (engine.isHttpAllowed(url)) url else https()
+        if (f.isNavigation) return if (engine.isHttpAllowed(url) || f.destination == "iframe" && by.topUrl?.scheme == "http") url else https()
         val top = by.topUrl ?: return url
         if (top.scheme != "https" && top.scheme != "app") return url
         if (f.destination in setOf("image", "audio", "video")) return https()

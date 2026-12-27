@@ -154,6 +154,7 @@ public final class io/github/yuroyami/kiteweb/host/KiteWebPage : java/lang/AutoC
 	public final fun frame ()V
 	public final fun getConsole ()Lkotlinx/coroutines/flow/SharedFlow;
 	public final fun getEngine ()Lio/github/yuroyami/kiteweb/host/KiteWebEngine;
+	public final fun getFrames ()Lkotlinx/coroutines/flow/StateFlow;
 	public final fun getMediaSessions ()Lkotlinx/coroutines/flow/StateFlow;
 	public final fun getOnNavigate ()Lkotlin/jvm/functions/Function1;
 	public final fun getOpenOutside ()Lkotlin/jvm/functions/Function1;
@@ -161,6 +162,7 @@ public final class io/github/yuroyami/kiteweb/host/KiteWebPage : java/lang/AutoC
 	public final fun getRefusals ()Lkotlinx/coroutines/flow/SharedFlow;
 	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
 	public final fun getWindows ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun isFramed ()Z
 	public final fun isPinned ()Z
 	public final fun load (Ljava/lang/String;)V
 	public final fun loadHtml (Ljava/lang/String;Ljava/lang/String;)V

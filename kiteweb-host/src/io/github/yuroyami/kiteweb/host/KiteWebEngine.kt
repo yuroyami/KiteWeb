@@ -164,7 +164,7 @@ public class KiteWebEngine @InternalKiteWebApi constructor(public val storage: K
 
     /** Closes hidden pages with scripts when there are too many. */
     internal fun makeRoom(forPage: KiteWebPage) {
-        val live = pages.filter { it.isLive && it.hasScripts }
+        val live = pages.filter { it.isLive && it.hasScripts && !it.isFramed }
         var over = live.size + 1 - config.livePages
         for (p in live.filter { it !== forPage && !it.isShown && !it.isPinned }.sortedWith(compareBy({ it.wasTyped }, { it.shownAt }))) { if (over <= 0) return; p.sleep(); over-- }
     }

@@ -244,6 +244,8 @@ KiteInternals: n
  m link - 3 iSS!z
  m newLink - 0
  m hasOpener - 0
+ m isFramed - 0
+ m setOuter - 2 aa
  m mayOpen - 0
  m frameNamed - 1 S
  m openWindow - 4 SSSi

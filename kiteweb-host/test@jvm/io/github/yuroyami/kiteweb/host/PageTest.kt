@@ -71,6 +71,32 @@ class PageTest {
     }
 
     /** What the app gives belongs to an address. A redirect to a stranger leaves nothing of it. */
+    /** A frame of another origin is a page of its own, which can only send messages. */
+    @Test fun framesOfOthers() = test {
+        val net = Servers { r -> when {
+            r.url == "https://own.example/" -> html("<title>own</title><iframe id=f name=inner src=https://other.example/a></iframe><iframe id=g src=/moves></iframe><iframe id=h src=https://deny.example/></iframe><script>window.got = []; onmessage = e => { got.push(e.data); if (got.length == 2) all() }; window.done = new Promise(d => window.all = d); window.over = new Promise(d => onload = d)</script>")
+            r.url == "https://own.example/moves" -> Servers.Reply(302, "", "Location" to "https://other.example/b")
+            r.url == "https://deny.example/" -> Servers.Reply(200, "<script>parent.postMessage('denied stands', '*')</script>", "Content-Type" to "text/html", "X-Frame-Options" to "DENY")
+            r.url.startsWith("https://other.example/deep") -> html("<script>top.postMessage(['deep', top === parent, parent === self], '*')</script>")
+            r.url.startsWith("https://other.example/") -> Servers.Reply(200, "<script>let r; try { r = parent.document.title } catch (e) { r = e.name }; document.cookie = 'plain=1'; document.cookie = 'open=1; Secure; SameSite=None'; localStorage.x = 1; parent.postMessage([location.pathname, r, document.cookie, typeof kite, top === parent, name, document.referrer], 'https://own.example')</script>", "Content-Type" to "text/html", "Set-Cookie" to "id=1; Secure; SameSite=None")
+            else -> null
+        } }
+        val e = engine(net) { site("https://own.example", scripts = true) }
+        val p = e.newPage(); val r = p.on("https://own.example"); r.expose<Int, Int>("gift") { it }
+        val told = async { p.refusals.first() }; yield()
+        p.load("https://own.example/"); p.awaitLoaded()
+        r.evaluateJson("done.then(() => 0)")
+        assertEquals("""[["/a","SecurityError","id=1; open=1","undefined",true,"inner","https://own.example/"],["/b","SecurityError","id=1; open=1","undefined",true,"","https://own.example/"]]""", r.evaluateJson("got.sort()"))
+        assertTrue("deny.example" in told.await().reason)
+        assertEquals("""[null,"SecurityError",3]""", r.evaluateJson("(() => { let n; try { f.contentWindow.document } catch (e) { n = e.name } return [f.contentDocument, n, length] })()"))
+        // The data of the frame belongs to this site around it.
+        assertEquals("https://own.example", net.of("other.example").first().header("Referer")?.trimEnd('/'))
+        assertEquals(3, p.frames.value.size)
+        r.evaluateJson("f.remove()"); p.frames.first { it.size == 2 }
+        p.load("https://own.example/moves"); p.frames.first { it.isEmpty() }
+        e.close()
+    }
+
     /** A sign-in at another site, in a window that answers the page and then closes itself. */
     @Test fun signInWindow() = test {
         val net = Servers { r -> when (r.url) {

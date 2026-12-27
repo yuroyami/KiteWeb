@@ -119,8 +119,9 @@ function closePort(s) {
   if (s.remote) { s.remote.link.send('shut', s.remote.c); s.remote.link.ports.delete(s.remote.c); return; }
 }
 assign(out, {
+  remoteFrame: id => remoteWindow(id, true),
   link(id, kind, text, bytes) {
-    const l = links.get(id) ?? (id < 0 ? newLink(id, () => {}) : null);
+    const l = links.get(id) ?? (id >= 0 ? null : H.isWorker() ? newLink(id, () => {}) : (remoteWindow(id), links.get(id)));
     if (!l) return;
     if (kind === 'port') { const s = l.ports.get(text.slice(0, 36))?.other; if (s) { const [data, ports] = unpack(text.slice(36), bytes, l); toPort(s, data, ports); } }
     else if (kind === 'shut') { const s = l.ports.get(text)?.other; l.ports.delete(text); if (s) { s.other = null; closePort(s); } }
@@ -143,7 +144,7 @@ const guarded = own => new Proxy(create(null), {
   ownKeys: () => [], getOwnPropertyDescriptor: (_, k) => { if (k in own || !QUIET.has(k)) closed(); },
 });
 const remotes = new WeakSet();
-function remoteWindow(id) {
+function remoteWindow(id, isFrame) {
   let gone = false;
   const go = v => { const p = H.url(str(v), H.base()); if (!p) throw err('SyntaxError', `'${v}' is not a valid URL.`); link.send('go', p[0]); };
   const link = newLink(id, (kind, text, bytes) => {
@@ -162,9 +163,10 @@ function remoteWindow(id) {
       const [text, bytes] = messageOf('Window', message, transfer === undefined ? undefined : [...transfer], link), mine = H.source().origin;
       if (!gone) link.send('post', `${originOf(target)}\n${mine}\n${text}`, bytes);
     },
-    close() { if (id > 0) { gone = true; link.send('end'); } }, focus() {}, blur() {},
+    close() { if (id > 0 && !isFrame) { gone = true; link.send('end'); } }, focus() {}, blur() {},
     get closed() { return gone; }, get location() { return location; }, set location(v) { go(v); },
-    length: 0, opener: null, get self() { return self; }, get window() { return self; }, get frames() { return self; }, get top() { return self; }, get parent() { return self; },
+    length: 0, opener: null, get self() { return self; }, get window() { return self; }, get frames() { return self; },
+    get top() { return isFrame ? G.top : self; }, get parent() { return isFrame ? G : self; },
   };
   const self = guarded(own);
   remotes.add(self);
@@ -172,6 +174,8 @@ function remoteWindow(id) {
 }
 if (!H.isWorker()) {
   let opener = H.hasOpener() ? remoteWindow(0) : null;
+  const depth = H.isFramed();
+  if (depth) { const around = remoteWindow(0); H.setOuter(around, depth > 1 ? remoteWindow(-1) : around); }
   const named = new Map();
   mix(G, {
     get opener() { return opener; },
@@ -182,6 +186,7 @@ if (!H.isWorker()) {
       if (url !== '' && !p) throw err('SyntaxError', `Unable to open a window with invalid URL '${url}'.`);
       const words = new Map(features.toLowerCase().split(/[\s,]+/).filter(x => x).map(x => { const [k, v = ''] = x.split('='); return [k, !['0', 'no', 'false'].includes(v)]; }));
       const isAlone = !!(words.get('noopener') || words.get('noreferrer'));
+      if (depth && /^_(parent|top)$/i.test(target)) { const w = /top/i.test(target) ? G.top : G.parent; if (p) w.location = p[0]; return w; }
       const here = H.frameNamed(target);
       if (here) { if (p) here.location = p[0]; return isAlone ? null : here; }
       const old = named.get(target);

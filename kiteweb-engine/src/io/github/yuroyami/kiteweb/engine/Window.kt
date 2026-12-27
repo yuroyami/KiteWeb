@@ -34,6 +34,11 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
     var frame: KiteElement? = null
     val children = ArrayList<Window>()
 
+    /** The number of the page in the host half that this frame shows, or 0. */
+    var link = 0
+    /** What scripts get for the window of such a page. */
+    var alias: ScriptHandle? = null
+
     /** The empty document that a frame has before it loads. */
     var isInitial = false
     var runsScripts = true

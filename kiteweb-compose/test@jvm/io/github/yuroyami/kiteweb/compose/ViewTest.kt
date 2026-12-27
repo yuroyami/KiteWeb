@@ -56,6 +56,18 @@ class ViewTest {
 
     private val long = "<!doctype html><body style='margin:0'><div style='height:200px;background:red'></div><div style='height:3000px;background:lime'></div>"
 
+    @Test fun framesOfOthers() = Screen("""<!doctype html><body style='margin:0;background:red'><script>onmessage = e => { window.got = [e.data, e.origin, e.source === f.contentWindow, f.contentDocument] }</script><iframe id=f sandbox=allow-scripts style='position:absolute;left:50px;top:40px;width:200px;height:150px;border:0' srcdoc='<body style=margin:0><div style="width:100px;height:100px;background:lime" onclick="parent.postMessage([innerWidth, innerHeight, event.clientX, origin], String.fromCharCode(42))"></div><div style=height:900px></div>'></iframe>""").use { s ->
+        val red = 0xFFFF0000.toInt(); val lime = 0xFF00FF00.toInt()
+        s.until("the frame shows") { s.pixel(60, 50) == lime }; s.shot("frame")
+        // The page shows through where the frame has no color.
+        assertEquals(red, s.pixel(200, 60)); assertEquals(red, s.pixel(20, 20))
+        s.tap(70f, 60f); s.until("the message") { s.js("window.got ? 1 : 0") == "1" }
+        assertEquals("""[[200,150,20,"null"],"null",true,null]""", s.js("got"))
+        // It scrolls for itself.
+        s.swipe(100f, 130f, 60f); s.pass(200); assertEquals(red, s.pixel(60, 110)); assertEquals("0", s.js("scrollY"))
+        s.js("f.remove()"); s.until("the frame goes") { s.page.frames.value.isEmpty() && s.pixel(60, 45) == red }
+    }
+
     @Test fun windowsAreSheets() = Screen("<!doctype html><body style='margin:0;background:red;height:300px' onclick='window.w = window.open(\"two.html\")'>").use { s ->
         val red = 0xFFFF0000.toInt()
         assertEquals(red, s.pixel(200, 200)); s.tap(200f, 200f)

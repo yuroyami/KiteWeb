@@ -123,3 +123,8 @@ internal class Sites(private val storage: KiteWebStorage, private val now: () ->
 internal const val DATABASE_LIMIT: Long = 64L shl 20
 /** How many characters one origin can keep in its local storage, as in other browsers. */
 internal const val LOCAL_LIMIT: Int = 5 * 1024 * 1024
+
+/** Targets that mean a page around the frame. */
+internal val NEAR: Set<String> = setOf("_top", "_parent")
+/** How many frames of other origins stand in a page at once. */
+internal const val FRAMES: Int = 60

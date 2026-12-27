@@ -7,8 +7,9 @@ import io.github.yuroyami.kiteweb.script.*
 
 /**
  * The frames of a page. A frame of the same origin is a window of this page and shares its script engine. A frame of another
- * origin never gets into this page: it stays an empty window with an origin of its own, and the host half may show a page
- * of its own in its place.
+ * origin never gets into this page: the host half opens a page of its own for it, with its own script engine, and the view
+ * shows that page in the place of the frame. Here stays an empty window, and scripts get an object for it that can only
+ * send messages.
  */
 @OptIn(InternalKiteWebApi::class)
 internal class Frames(private val page: Page) {
@@ -80,21 +81,53 @@ internal class Frames(private val page: Page) {
             }
             val isLocal = target.scheme == "about" || target.scheme == "data" || target.scheme == "blob"
             val stranger = target.scheme == "data" || !isLocal && KiteOrigin.of(target) != parent.origin || w.origin.isOpaque
-            if (stranger) {
-                // Code of strangers never runs beside this page.
-                page.host.send(FromPage.Feature("frame ${target.href()}"))
-                w.origin = KiteOrigin.opaque()
-                w.release()
-                parent.fire(e, "load")
-                return@post
-            }
+            if (stranger) { strange(w, target.href(), html, method, body, mime); return@post }
             val next = fresh(w, target.href())
             if (html != null || target.scheme == "about") next.load(target.href(), html ?: "") else page.loads.document(next, target.href(), method, body, mime)
         }
     }
 
+    /** Whether the page of [e] is in the host half. */
+    fun isStrange(e: KiteElement): Boolean = strangers != 0 && (windows[e]?.link ?: 0) > 0
+    /** The links of the frames that the view fills. */
+    fun strange(): List<Pair<KiteElement, Int>> = if (strangers == 0) emptyList() else windows.entries.filter { it.value.link > 0 && it.key.isConnected }.map { it.key to it.value.link }
+    private var strangers = 0
+
+    /** Code of strangers never runs beside this page, so the host half opens [address] as a page of its own. */
+    fun strange(w0: Window, address: String, html: String? = null, method: String = "GET", body: ByteArray? = null, mime: String = "") {
+        val e = w0.frame ?: return; val parent = w0.parent ?: return
+        if (!page.hasFrames) { page.host.send(FromPage.Feature("frame $address")); w0.origin = KiteOrigin.opaque(); w0.release(); parent.fire(e, "load"); return }
+        val w = if (w0.isInitial) w0 else fresh(w0, "about:blank").also { it.isInitial = true; it.readyState = "complete" }
+        w.origin = KiteOrigin.opaque()
+        if (w.link == 0) {
+            w.link = page.workers.newLink(parent); strangers++
+            if (parent.realm >= 0) w.alias = parent.call("remoteFrame", w.link) as? ScriptHandle
+            parent.geometry.layout.kindChanged(e); page.slots.again()
+        }
+        val sandbox = e.attribute("sandbox")
+        val words = listOf("url" to address, "html" to html, "name" to w.name, "sandbox" to sandbox, "base" to html?.let { page.baseOf(parent.document) }, "method" to method, "mime" to mime, "size" to "${w.size.first} ${w.size.second}")
+        page.host.send(FromPage.Worker(w.link, "frame", words.filter { it.second != null }.joinToString(",", "{", "}") { (k, v) -> "\"$k\":${json(v!!)}" }, body))
+    }
+    /** What the host says about the frame of [link]. False when it is no frame. */
+    fun heard(link: Int, kind: String): Boolean {
+        if (strangers == 0 || kind != "loaded" && kind != "closed") return false
+        val w = windows.values.firstOrNull { it.link == link } ?: return false
+        val e = w.frame ?: return true
+        if (w.isWaited || kind == "loaded") { w.release(); w.parent?.fire(e, "load") }
+        return true
+    }
+    fun sized(w: Window) { if (w.link > 0) page.host.send(FromPage.Worker(w.link, "size", "${w.size.first} ${w.size.second}", null)) }
+    /** The page in the host half ends. */
+    private fun forsake(w: Window) {
+        if (w.link == 0) return
+        page.workers.send(w.link, "stop", "", null); w.link = 0; strangers--
+        w.alias?.let { a -> w.alias = null; page.engine?.drop(a) }
+        page.slots.again()
+    }
+
     /** The first document of a frame keeps the window. Later ones get a new one. */
     private fun fresh(w: Window, address: String): Window {
+        if (w.link > 0) { forsake(w); w.origin = w.parent!!.origin; w.frame?.let { w.parent!!.geometry.layout.kindChanged(it) } }
         val d = KiteDocument.empty().also { it.url = address }
         val next = if (w.isInitial) w else Window(page, d, w.name, w.parent!!.url.href(true)).also { n ->
             n.parent = w.parent; n.frame = w.frame; n.origin = w.parent!!.origin; n.runsScripts = w.runsScripts; n.isWaited = w.isWaited; n.navigation = w.navigation
@@ -115,6 +148,7 @@ internal class Frames(private val page: Page) {
     private fun close(w: Window) {
         for (c in w.children.toList()) { close(c); c.frame?.let { windows.remove(it) } }
         if (w.isClosed) return
+        forsake(w)
         w.fire(w, "pagehide", "PageTransitionEvent", "{\"persisted\":false}")
         w.fire(w, "unload")
         w.isClosed = true
@@ -144,8 +178,8 @@ internal class Frames(private val page: Page) {
     /** The window that a `target` names, or null for one that only the host can open. */
     fun named(from: Window, target: String): Window? = when (target.lowercaseAscii()) {
         "", "_self" -> from
-        "_parent" -> from.parent ?: from
-        "_top" -> page.top
+        "_parent" -> from.parent ?: from.takeIf { !page.isFramed }
+        "_top" -> page.top.takeIf { !page.isFramed }
         "_blank" -> null
         else -> page.windows.firstOrNull { it.name == target }
     }

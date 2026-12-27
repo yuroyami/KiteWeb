@@ -63,7 +63,7 @@ public sealed interface ToPage : Message {
         }
     }
 
-    /** The answer has ended, with an error or without. An error with ! in front will come again. */
+    /** The answer has ended, with an error or without. An error with ! in front will come again. One with !> says where a frame goes on as a page of its own. */
     @InternalKiteWebApi
     public class ResponseEnd(public val id: Int, public val error: String?) : ToPage {
         override fun encode(to: ByteWriter) {

@@ -131,7 +131,20 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     /** The windows that the present document opened and talks to. */
     private val ties = HashMap<Int, KiteWebPage>()
     private var openerPolicy = ""
-    private val tie: KiteWebPage? get() = opener?.takeIf { openerLink > 0 && it.document == openerDocument && it.ties[openerLink] === this }
+    /** The page that shows this one in a frame. */
+    private var container: KiteWebPage? = null
+    /** What the `sandbox` attribute of the frame allows, or null without one. */
+    private var sandbox: Set<String>? = null
+    private val root: KiteWebPage get() { var p = this; while (true) p = p.container ?: return p }
+    /** The origins of the pages around this one. */
+    private fun around(): List<KiteOrigin> = generateSequence(container) { it.container }.map { it.origin }.toList()
+    private val inside = MutableStateFlow<Map<Int, KiteWebPage>>(emptyMap())
+    /** The pages in the frames of this one that belong to other origins, by the numbers that the picture has for them. */
+    @InternalKiteWebApi
+    public val frames: StateFlow<Map<Int, KiteWebPage>> get() = inside
+    /** Pages that this one heard from without being next to them, by numbers below -1. */
+    private val peers = HashMap<Int, KiteWebPage>(); private var lastPeer = -1
+    private val tie: KiteWebPage? get() = (container ?: opener)?.takeIf { openerLink > 0 && it.document == openerDocument && it.ties[openerLink] === this }
 
     internal val isLive: Boolean get() = runner != null
     internal val hasScripts: Boolean get() = scriptsRun
@@ -211,6 +224,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     private fun isActive() = engine.now() - touchedAt < 5000
 
     private fun refuse(url: String, why: String, setting: String?) {
+        if (container != null) { root.refuse(url, why, setting); return }
         refused.tryEmit(Refusal(url, why, setting))
         config.log("$why ($url)" + (setting?.let { " Change it with $it." } ?: ""))
     }
@@ -219,12 +233,13 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     private fun asker(target: KiteUrl?): Asker {
         // A tap on a link comes from the page. An address of the app comes from nobody.
         val s = store ?: engine.sites.of(site)
-        return Asker(origin, documentUrl.href(true), documentUrl, isForeign, s, listOf(origin), site)
+        return Asker(origin, documentUrl.href(true), root.documentUrl, isForeign, s, listOf(origin) + around(), site)
     }
 
     /** Opens an address for the app, for a link or for a script. */
-    private fun go(url: KiteUrl, way: Way, from: FromPage.Navigate?, byPerson: Boolean, isSecondWindow: Boolean = false, cache: String = "default", restores: Entry? = null) {
+    private fun go(url: KiteUrl, way: Way, from: FromPage.Navigate?, byPerson: Boolean, isSecondWindow: Boolean = false, cache: String = "default", restores: Entry? = null, asks: KiteWebPage = this) {
         if (isClosed) return
+        if (container != null) { goInFrame(url, from, asks, cache); return }
         val target = url.href(); val foreign = !engine.isOwn(url) && url.scheme != "about"
         val w = if (restores != null) Navigation.Default else onNavigate(NavigationRequest(target, if (from != null) documentUrl.href() else null, byPerson, isSecondWindow, foreign))
         if (w == Navigation.Refuse) return
@@ -241,12 +256,87 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
                 return
             }
         }
-        if (url.scheme == "app" && from != null && isForeign) { refuse(target, "A foreign page cannot open pages of the app.", null); return }
+        if (url.scheme == "app" && from != null && asks.isForeign) { refuse(target, "A foreign page cannot open pages of the app.", null); return }
         navigation?.cancel()
         mutable.update { it.copy(isLoading = true, error = null) }
-        val sender = if (from != null) asker(url) else Asker(KiteOrigin.of(url), "", null, false, engine.sites.of(siteOf(url)), emptyList(), siteOf(url))
+        val sender = if (from != null) asks.asker(url) else Asker(KiteOrigin.of(url), "", null, false, engine.sites.of(siteOf(url)), emptyList(), siteOf(url))
         navigation = lane.launch { fetchDocument(url, way, from, sender, byPerson, cache, restores) }
     }
+
+    /** Opens an address in this frame. The history of the page knows nothing of it. */
+    private fun goInFrame(url: KiteUrl, from: FromPage.Navigate?, asks: KiteWebPage, cache: String, html: String? = null) {
+        val c = container ?: return
+        navigation?.cancel()
+        val target = url.href()
+        fun shows(text: String, u: KiteUrl = KiteUrl.parse("about:blank")!!) = commitHtml(u, text, Way.REPLACE)
+        when (url.scheme) {
+            "about" -> shows(html.orEmpty(), url)
+            "data" -> { val m = Regex("data:([^,]*),([\\s\\S]*)").matchEntire(target); val b = m?.let { dataBytes(it.groupValues[1], it.groupValues[2]) }
+                if (b == null) shows("") else shows(if (MimeType.parse(m.groupValues[1].substringBefore(";base64"))?.essence.let { it == "text/html" || it == "application/xhtml+xml" || it == "image/svg+xml" }) b.decodeToString() else "<pre>" + b.decodeToString().replace("&", "&amp;").replace("<", "&lt;") + "</pre>", url) }
+            "http", "https", "app" -> {
+                if (url.scheme == "app" && (asks.isForeign || c.isForeign)) { refuse(target, "A foreign page cannot open pages of the app.", null); shows(""); return }
+                mutable.update { it.copy(isLoading = true, error = null) }
+                navigation = lane.launch { fetchDocument(url, Way.REPLACE, from, asks.asker(url), false, cache, null) }
+            }
+            "tel", "mailto", "sms" -> if (isActive()) { if (root.isForeign || isForeign) ask(KiteWebQuestion.OtherApp(documentUrl.hostname, target) { if (it) root.openOutside(target) }) else root.openOutside(target) }
+            else -> { refuse(target, "A frame cannot open an address with ${url.scheme}:.", null); shows("") }
+        }
+    }
+    @OptIn(kotlin.io.encoding.ExperimentalEncodingApi::class)
+    private fun dataBytes(kind: String, text: String): ByteArray? { val b = KiteUrl.percentDecode(text); return if (!kind.trim().endsWith("base64", true)) b else try { kotlin.io.encoding.Base64.withPadding(kotlin.io.encoding.Base64.PaddingOption.PRESENT_OPTIONAL).decode(b.decodeToString().filter { !it.isWhitespace() }) } catch (_: IllegalArgumentException) { null } }
+
+    /** A frame of this page goes to another origin. It becomes a page of its own. */
+    private fun frame(m: FromPage.Worker) {
+        val o = try { Json.parseToJsonElement(m.text).jsonObject.mapValues { it.value.jsonPrimitive.content } } catch (e: IllegalArgumentException) { throw ProtocolException("a frame that is none") }
+        val u = KiteUrl.parse(o["url"].orEmpty()) ?: return
+        val p = ties[m.id] ?: run {
+            if (root.count() >= FRAMES || around().size > 8) { refuse(u.href(), "The page has too many frames.", null); runner?.send(ToPage.Worker(m.id, "loaded", "", null)); return }
+            KiteWebPage(engine).also { p -> p.container = this; p.openerLink = m.id; p.openerDocument = document; ties[m.id] = p; engine.pages.add(p); inside.update { it + (m.id to p) } }
+        }
+        val outer = sandbox
+        p.sandbox = o["sandbox"]?.lowercase()?.split(' ', '\t', '\n', '\r', '\u000C')?.filter { it.isNotEmpty() }?.toSet()?.let { s -> if (outer != null) s intersect outer else s } ?: outer
+        p.windowName = o["name"].orEmpty(); p.baseUrl = o["base"].orEmpty()
+        o["size"]?.let { p.sized(it) }
+        val method = o["method"] ?: "GET"
+        p.goInFrame(u, FromPage.Navigate(u.href(), "", method, m.bytes, o["mime"].orEmpty(), true, false, documentUrl.href(true)), this, "default", o["html"])
+    }
+    private var baseUrl = ""
+    private fun within(): Sequence<KiteWebPage> = sequence { yield(this@KiteWebPage); for (f in inside.value.values) yieldAll(f.within()) }
+    /** Whether another page shows this one in a frame. */
+    @InternalKiteWebApi
+    public val isFramed: Boolean get() = container != null
+    private fun count(): Int = inside.value.values.sumOf { 1 + it.count() }
+    /** The size of the frame in the page around it. A view that shows the frame knows it better. */
+    private fun sized(text: String) {
+        val (w, h) = text.split(' ').map { it.toFloatOrNull() ?: 0f }.takeIf { it.size == 2 } ?: return
+        if (view != null) return
+        val v = container!!.viewport; viewport = ToPage.Viewport(w, h, v.density, v.screenWidth, v.screenHeight, v.settings); runner?.send(viewport)
+    }
+    /** Whether the pages around allow the answer to stand in them. */
+    private fun mayStand(h: Head): Boolean {
+        val all = around(); val own = KiteOrigin.of(h.url)
+        val policies = h.headers.filter { it.first.equals("content-security-policy", true) }.flatMap { it.second.split(',') }.mapNotNull { p -> p.split(';').map { it.trim() }.firstOrNull { it.startsWith("frame-ancestors", true) && (it.length == 15 || it[15].isWhitespace()) } }
+        if (policies.isNotEmpty()) return policies.all { p -> val list = p.split(' ', '\t').drop(1).filter { it.isNotEmpty() }; all.all { o -> list.any { ancestor(it, o, own) } } }
+        val x = h.headers.filter { it.first.equals("x-frame-options", true) }.flatMap { it.second.split(',') }.map { it.trim().lowercase() }.toSet()
+        return if ("deny" in x || x.size > 1 && x.any { it == "sameorigin" || it == "allowall" }) false else if (x == setOf("sameorigin")) all.all { it == own } else true
+    }
+    private fun ancestor(word: String, o: KiteOrigin, own: KiteOrigin): Boolean {
+        val w = word.lowercase()
+        if (w == "'none'") return false
+        if (w == "'self'") return o == own
+        val u = KiteUrl.parse(o.toString()) ?: return false
+        if (w == "*") return u.scheme == "http" || u.scheme == "https" || u.scheme == own.toString().substringBefore(':')
+        if (w.endsWith(":")) return u.scheme + ":" == w || w == "http:" && u.scheme == "https"
+        val m = Regex("(?:([a-z][a-z0-9+.-]*)://)?(\\*|(?:\\*\\.)?[a-z0-9.-]+)(?::(\\d+|\\*))?(?:/.*)?").matchEntire(w) ?: return false
+        val (scheme, host, port) = m.destructured
+        val s = scheme.ifEmpty { own.toString().substringBefore(':') }
+        if (u.scheme != s && !(s == "http" && u.scheme == "https")) return false
+        if (host != "*" && !(if (host.startsWith("*.")) u.hostname.endsWith(host.drop(1)) else u.hostname == host)) return false
+        fun usual(x: String) = if (x == "https") 443 else 80
+        return port == "*" || (u.port ?: usual(u.scheme)) == (port.toIntOrNull() ?: usual(u.scheme))
+    }
+    /** The frame shows its document, or that there is none. */
+    private fun tellAround() { if (container != null) tie?.main?.runner?.send(ToPage.Worker(openerLink, "loaded", "", null)) }
 
     private suspend fun fetchDocument(url: KiteUrl, way: Way, from: FromPage.Navigate?, by: Asker, byPerson: Boolean, cache: String, restores: Entry?) {
         val me = currentCoroutineContext()[Job]!!
@@ -254,11 +344,11 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
         var w: Waiting? = null
         val headers = if (from != null && from.contentType.isNotEmpty()) listOf("Content-Type" to from.contentType) else emptyList()
         // The cookies and the cache are those of the site that opens, not of the one that asked.
-        val into = Asker(by.origin, by.referrer, by.topUrl, by.isForeign, engine.sites.of(siteOf(url)), by.chain, siteOf(url))
+        val into = if (container != null) by else Asker(by.origin, by.referrer, by.topUrl, by.isForeign, engine.sites.of(siteOf(url)), by.chain, siteOf(url))
         val body = CompletableDeferred<Head?>()
         val load = lane.launch {
             try {
-                engine.network.fetch(Fetch(url, method, headers, from?.body, "document", "navigate", "include", cache, "follow", isNavigation = true, byPerson = byPerson), into,
+                engine.network.fetch(Fetch(url, method, headers, from?.body, if (container != null) "iframe" else "document", "navigate", "include", cache, "follow", isNavigation = true, byPerson = byPerson), into,
                     head = { h -> w = Waiting(h); body.complete(h) }, data = { w!!.parts.send(it) })
                 body.complete(null)
             } catch (e: CancellationException) { w?.error = "The load was stopped."; throw e }
@@ -267,7 +357,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
             finally { w?.parts?.close() }
         }
         val head = try { body.await() } catch (e: FetchError) {
-            if (e.isHttpsFailure && e.url != null && e.reason != LoadException.Reason.CERTIFICATE) {
+            if (container == null && e.isHttpsFailure && e.url != null && e.reason != LoadException.Reason.CERTIFICATE) {
                 // The person decides whether a page may come without encryption.
                 val yes = CompletableDeferred<Boolean>()
                 val q = KiteWebQuestion.NoEncryption(url.hostname, url.href()) { yes.complete(it) }
@@ -277,16 +367,19 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
             if (e.reason == LoadException.Reason.PRIVATE || e.setting != null) refuse(e.url?.href() ?: url.href(), e.message!!, e.setting)
             mutable.update { it.copy(isLoading = false, error = PageError(url.href(), e.message!!, e.reason)) }
             stages.value = document to 2
+            if (container != null) commitHtml(KiteUrl.parse("about:blank")!!, "<body style='font: 14px sans-serif; color: gray'>", Way.REPLACE)
             return
         } catch (e: CancellationException) { load.cancel(); throw e }
         if (!me.isActive) { load.cancel(); return }
         val got = w
-        if (head == null || got == null || head.status == 204 || head.status == 205) { load.cancel(); mutable.update { it.copy(isLoading = false) }; return }
+        if (head == null || got == null || head.status == 204 || head.status == 205) { load.cancel(); mutable.update { it.copy(isLoading = false) }; tellAround(); return }
         got.job = load
+        if (container != null && !mayStand(head)) { load.cancel(); refuse(head.url.href(), "${head.url.hostname} does not want to stand in a frame of this page.", null); commitHtml(KiteUrl.parse("about:blank")!!, "", Way.REPLACE); return }
         val type = head.header("content-type")?.let { MimeType.parse(it)?.essence } ?: "text/html"
         val disposition = head.header("content-disposition").orEmpty()
         if (disposition.trim().startsWith("attachment", true) || !isShown(type)) {
-            mutable.update { it.copy(isLoading = false) }
+            mutable.update { it.copy(isLoading = false) }; tellAround()
+            if (sandbox?.contains("allow-downloads") == false) { load.cancel(); return }
             offer(head.url, nameOf(head.url, disposition, null), head.header("content-length")?.toLongOrNull(), type, got)
             return
         }
@@ -302,15 +395,18 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
         document++
         documentUrl = url; isUsed = false
         for (n in ties.keys.toList()) untie(n)
-        val own = html == null && engine.isOwn(url)
-        isForeign = html == null && !own
-        origin = if (html == null) KiteOrigin.of(url) else KiteOrigin.opaque()
-        site = if (html == null) siteOf(url) else "null"
+        peers.clear(); lastPeer = -1
+        val around = container; val known = html == null && engine.isOwn(url)
+        // What the app gives to its pages stays out of frames.
+        val own = known && around == null
+        isForeign = if (html == null) !known else around?.isForeign == true
+        origin = if (html == null && sandbox?.contains("allow-same-origin") != false) KiteOrigin.of(url) else KiteOrigin.opaque()
+        site = around?.root?.site ?: if (html == null) siteOf(url) else "null"
         // A page can say that it wants to know nothing of the other window.
         openerPolicy = body?.head?.header("cross-origin-opener-policy").orEmpty().substringBefore(';').trim()
-        tie?.let { o -> if (html == null && o.origin != origin && (openerPolicy == "same-origin" || openerPolicy == "noopener-allow-popups" || o.openerPolicy == "same-origin")) leave() }
-        store = if (html == null) engine.sites.of(site).also { engine.sites.visit(it, isForeign) } else SiteStore("null", engine::now)
-        scriptsRun = html == null && engine.runsScripts(url)
+        if (around == null) tie?.let { o -> if (html == null && o.origin != origin && (openerPolicy == "same-origin" || openerPolicy == "noopener-allow-popups" || o.openerPolicy == "same-origin")) leave() }
+        store = if (around != null) around.root.store else if (html == null) engine.sites.of(site).also { engine.sites.visit(it, isForeign) } else SiteStore("null", engine::now)
+        scriptsRun = (if (html == null) engine.runsScripts(url) else around?.scriptsRun == true) && sandbox?.contains("allow-scripts") != false
         waiting = body
         loadedStage = -1; stages.value = document to -1
         wasTyped = false
@@ -335,8 +431,8 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
             showStorage()
             session["$site $origin"]?.let { m -> r.send(ToPage.Storage(1, origin.toString(), m.entries.map { it.key to it.value })) }
         }
-        if (own) config.media?.let { p -> media = MediaHub(p, MediaLoads(engine.network, engine.lane, engine.scope) { asker(null) }, { x -> r.send(x) }, players) }
-        val options = buildJsonObject { put("paints", true); put("app", own); if (tie != null) put("opener", true); if (config.windowsNeedNoTap) put("windows", true); media?.let { put("media", it.options) }; engine.siteCss(url)?.let { put("css", it) } }.toString()
+        if (known && !root.isForeign) config.media?.let { p -> media = MediaHub(p, MediaLoads(engine.network, engine.lane, engine.scope) { asker(null) }, { x -> r.send(x) }, players) }
+        val options = buildJsonObject { put("paints", true); put("app", own); if (around != null) { put("framed", if (around.container != null) 2 else 1); if (html != null && baseUrl.isNotEmpty()) put("base", baseUrl) } else if (tie != null) put("opener", true); put("frames", true); if (config.windowsNeedNoTap) put("windows", true); media?.let { put("media", it.options) }; engine.siteCss(url)?.let { put("css", it) } }.toString()
         r.send(ToPage.Open(url.href(), html, referrer, windowName, scriptsRun, options))
         if (own) for ((a, n, _) in gifts) if (a.covers(url)) r.send(ToPage.Expose(n))
         if (own) tellElements(r)
@@ -364,6 +460,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     private fun tellHistory() { mutable.update { it.copy(canGoBack = backTarget() != null, canGoForward = at < history.size - 1) } }
 
     private fun drop() {
+        for (f in inside.value.values) f.end()
         media?.close(); media = null
         runner = null; workers?.workers?.toList()?.forEach { it.drop() }; workers = null; main.drop()
         waiting?.job?.cancel(); waiting = null
@@ -377,7 +474,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     internal fun sleep() { drop(); mutable.update { it.copy(isLoading = false) } }
     internal fun end() {
         if (isClosed) return
-        isClosed = true; navigation?.cancel(); leave(); drop(); opener?.opened?.update { it - this }; for (w in opened.value) w.end(); for (q in asked.value) q.refuse(); engine.pages.remove(this)
+        isClosed = true; navigation?.cancel(); leave(); drop(); opener?.root?.opened?.update { it - this }; container?.inside?.update { m -> m.filterValues { it !== this } }; for (w in opened.value) w.end(); for (q in asked.value) q.refuse(); engine.pages.remove(this)
     }
     private fun ended(number: Int, failure: Throwable?) {
         if (number != document || failure == null) return
@@ -436,11 +533,11 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
         private suspend fun answer(q: Question): Answer {
             if (number != document || part !== main && q !is Question.Fetch) return Answer.Text(null)
             return when (q) {
-                is Question.Cookie -> Answer.Text(own(q.url)?.let { store!!.cookies.header(it, forScript = true) } ?: "")
+                is Question.Cookie -> Answer.Text(own(q.url)?.let { store!!.cookies.header(it, forScript = true, isCrossSite = isOutsider()) } ?: "")
                 is Question.Dialog -> {
                     val done = CompletableDeferred<String?>()
                     val kind = when (q.kind) { "alert" -> KiteWebQuestion.Dialog.Kind.Alert; "confirm" -> KiteWebQuestion.Dialog.Kind.Confirm; else -> KiteWebQuestion.Dialog.Kind.Prompt }
-                    if (view == null) { lines.tryEmit("${q.kind}: ${q.text}") }
+                    if (view == null) { root.lines.tryEmit("${q.kind}: ${q.text}") }
                     val d = KiteWebQuestion.Dialog(documentUrl.hostname, kind, q.text.take(10_000), q.value.take(10_000)) { done.complete(it) }
                     this@KiteWebPage.ask(d); Answer.Text(done.await())
                 }
@@ -454,6 +551,8 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
             }
         }
     }
+    /** Whether another site stands around this frame. */
+    private fun isOutsider() = around().any { !it.isSameSite(origin) }
     /** An address of the origin of this page, or null. */
     private fun own(url: String): KiteUrl? = KiteUrl.parse(url)?.takeIf { !origin.isOpaque && KiteOrigin.of(it) == origin }
 
@@ -479,25 +578,25 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
         when (m) {
             is FromPage.Request -> request(m, part)
             is FromPage.Cancel -> loads.remove(m.id)?.cancel()
-            is FromPage.Worker -> if (part === main && (m.id == 0 || m.id in ties)) across(m) else workers?.take(part, m, "", documentUrl.href(true))
+            is FromPage.Worker -> if (part === main && (m.id <= 0 || m.id in ties || m.kind == "frame")) across(m) else workers?.take(part, m, "", documentUrl.href(true))
             is FromPage.Broadcast -> broadcast(m, part)
             is FromPage.Database -> if (!origin.isOpaque) store!!.databases(origin.toString()).let { part.databases = it; it.take(part, m) }
             is FromPage.Media -> media?.take(m)
             is FromPage.Title -> { val t = m.text.take(1000); history.getOrNull(at)?.title = t; mutable.update { it.copy(title = t) } }
             is FromPage.Icon -> mutable.update { it.copy(icon = m.url) }
             is FromPage.Address -> address(m)
-            is FromPage.Loading -> { if (m.state > loadedStage) loadedStage = m.state; stages.value = document to loadedStage; if (m.state == 2) mutable.update { it.copy(isLoading = navigation?.isActive == true) } }
-            is FromPage.Navigate -> KiteUrl.parse(m.url)?.let { u -> if (m.target == "_self" || m.target.isEmpty() || m.target == "_top" || m.target == "_parent") go(u, if (m.isReplacing) Way.REPLACE else Way.NEW, m, isActive()) else window(u, m) }
+            is FromPage.Loading -> { if (m.state > loadedStage) loadedStage = m.state; stages.value = document to loadedStage; if (m.state == 2) { mutable.update { it.copy(isLoading = navigation?.isActive == true) }; tellAround() } }
+            is FromPage.Navigate -> KiteUrl.parse(m.url)?.let { u -> if (m.target.lowercase() in NEAR && container != null) goAround(u, m, m.target.lowercase() == "_top") else if (m.target == "_self" || m.target.isEmpty() || m.target == "_top" || m.target == "_parent") go(u, if (m.isReplacing) Way.REPLACE else Way.NEW, m, isActive()) else window(u, m) }
             is FromPage.OpenWindow -> KiteUrl.parse(m.url)?.let { window(it, FromPage.Navigate(m.url, m.name, "GET", null, "", false, true, if ("noreferrer" in m.features) "" else documentUrl.href(true)), m.link) }
-            is FromPage.Traverse -> traverse((at + m.delta).coerceIn(0, maxOf(0, history.size - 1)))
+            is FromPage.Traverse -> if (container != null && at + m.delta !in history.indices) root.let { r -> if (isActive()) r.traverse((r.at + m.delta).coerceIn(0, maxOf(0, r.history.size - 1))) } else traverse((at + m.delta).coerceIn(0, maxOf(0, history.size - 1)))
             is FromPage.CloseWindow -> if (opener != null) end()
-            is FromPage.Console -> lines.tryEmit("${m.level}: ${m.text}")
-            is FromPage.Uncaught -> lines.tryEmit("error: ${m.message}" + if (m.url.isNotEmpty()) " (${m.url}:${m.line})" else "")
+            is FromPage.Console -> root.lines.tryEmit("${m.level}: ${m.text}")
+            is FromPage.Uncaught -> root.lines.tryEmit("error: ${m.message}" + if (m.url.isNotEmpty()) " (${m.url}:${m.line})" else "")
             is FromPage.Evaluated -> evaluations.remove(m.id)?.let { d -> if (m.error != null) d.completeExceptionally(KiteWebScriptException(m.error!!)) else d.complete(m.json) }
             is FromPage.Call -> call(m)
             is FromPage.Post -> if (!isForeign) for ((a, f) in listeners.toList()) if (a.covers(documentUrl)) f(m.json)
             is FromPage.StorageWrite -> storage(m)
-            is FromPage.CookieWrite -> own(m.url)?.let { store!!.cookies.set(it, m.text, fromScript = true, isCrossSite = false) }
+            is FromPage.CookieWrite -> own(m.url)?.let { store!!.cookies.set(it, m.text, fromScript = true, isCrossSite = isOutsider()) }
             is FromPage.SocketConnect -> connect(m, part)
             is FromPage.SocketSend -> sockets[m.id]?.trySend { s -> m.text?.let { s.send(it) }; m.bytes?.let { s.send(it) } }
             is FromPage.SocketClose -> sockets[m.id]?.trySend { s -> s.close(m.code, m.reason) }
@@ -534,7 +633,8 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
                 r.send(ToPage.ResponseEnd(m.id, null))
             } catch (e: FetchError) {
                 if (e.reason == LoadException.Reason.PRIVATE || e.setting != null) refuse(m.url, e.message!!, e.setting)
-                r.send(ToPage.ResponseEnd(m.id, if (e.isFinal) "!" + e.message else e.message))
+                val on = e.stranger
+                r.send(ToPage.ResponseEnd(m.id, if (on != null) "!>" + on.href() else if (e.isFinal) "!" + e.message else e.message))
             } catch (e: CancellationException) { throw e } catch (e: Exception) { r.send(ToPage.ResponseEnd(m.id, e.message ?: "Nothing answered.")) }
             finally { loads.remove(m.id) }
         }
@@ -562,15 +662,18 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
 
     /** Something for a window that this page opened, or for the page that opened this one. The page half names itself, and that is not believed. */
     private fun across(m: FromPage.Worker) {
-        val to = (if (m.id == 0) tie else ties[m.id]) ?: return
-        val id = if (m.id == 0) openerLink else 0
+        if (m.kind == "frame") { frame(m); return }
+        val to = (when { m.id == 0 -> tie; m.id > 0 -> ties[m.id]; m.id == -1 -> root.takeIf { it !== container && it !== this }; else -> peers[m.id] })?.takeIf { !it.isClosed } ?: return
+        val id = if (m.id == 0) openerLink else if (m.id > 0) 0 else if (to.container?.container != null && to.root === this) -1 else to.peers.entries.firstOrNull { it.value === this }?.key ?: (--to.lastPeer).also { to.peers[it] = this }
         when (m.kind) {
             "post" -> {
                 val (target, from, data) = m.text.split('\n', limit = 3).takeIf { it.size == 3 } ?: return
                 if (from == origin.toString() && (target == "*" || target == to.origin.toString())) to.main.runner?.send(ToPage.Worker(id, "post", "$from\n$data", m.bytes))
             }
             "port", "shut" -> to.main.runner?.send(ToPage.Worker(id, m.kind, m.text, m.bytes))
+            "size" -> to.sized(m.text)
             "go" -> KiteUrl.parse(m.text)?.let { u ->
+                if (m.id <= 0 && container != null) { if (m.id == -1 || m.id == 0) goAround(u, FromPage.Navigate(m.text, "", "GET", null, "", false, false, documentUrl.href(true)), m.id == -1); return }
                 if (u.scheme == "app" && isForeign) refuse(m.text, "A foreign page cannot open pages of the app.", null)
                 else to.go(u, Way.NEW, FromPage.Navigate(m.text, "", "GET", null, "", false, false, documentUrl.href(true)), false)
             }
@@ -578,23 +681,36 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
             "stop" -> untie(m.id)
         }
     }
-    private fun untie(id: Int) { ties.remove(id)?.let { it.main.runner?.send(ToPage.Worker(0, "closed", "", null)); it.openerLink = 0 } }
+    private fun untie(id: Int) { ties.remove(id)?.let { if (it.container != null) { it.end(); return }; it.main.runner?.send(ToPage.Worker(0, "closed", "", null)); it.openerLink = 0 } }
     /** This window does not belong to its opener any more. */
     private fun leave() { val o = tie; if (o != null) { o.ties.remove(openerLink); o.main.runner?.send(ToPage.Worker(openerLink, "closed", "", null)) }; openerLink = 0 }
 
+    /** A frame sends the page around it to another address. */
+    private fun goAround(u: KiteUrl, m: FromPage.Navigate, isTop: Boolean) {
+        val c = container ?: return; val to = if (isTop) root else c
+        val s = sandbox
+        val may = to.origin == origin && !origin.isOpaque || (if (to === root) (s == null || "allow-top-navigation" in s || "allow-top-navigation-by-user-activation" in s) && isActive() else false)
+        if (!may) { refuse(u.href(), "A frame wanted to open another address in the page around it.", null); return }
+        to.go(u, Way.NEW, m, isActive(), asks = this)
+    }
     private fun window(u: KiteUrl, m: FromPage.Navigate, link: Int = 0) {
+        val name = m.target.lowercase()
+        if (container != null && name in NEAR) { goAround(u, m, name == "_top"); return }
+        // A window of that name can be open already, in a frame of another origin.
+        if (name.isNotEmpty() && !name.startsWith("_")) root.within().firstOrNull { it.windowName == m.target && it.container != null }?.let { it.goInFrame(u, m, this, "default"); return }
+        if (sandbox?.contains("allow-popups") == false) { refuse(u.href(), "A frame that may not open windows wanted to open one.", null); return }
         if (!config.windowsNeedNoTap && !isActive()) { refuse(u.href(), "A page wanted to open a window without a tap.", null); return }
         touchedAt = Long.MIN_VALUE / 2
         if (u.scheme != "http" && u.scheme != "https" && u.scheme != "app" && u.scheme != "about") { go(u, Way.NEW, m, true, true); return }
         val w = onNavigate(NavigationRequest(u.href(), documentUrl.href(), true, true, !engine.isOwn(u)))
         if (w == Navigation.Refuse) return
         if (w == Navigation.Browser) { openOutside(u.href()); return }
-        if (opened.subscriptionCount.value == 0) { go(u, Way.NEW, m, true); return }
+        if (root.opened.subscriptionCount.value == 0) { root.go(u, Way.NEW, m, true, asks = this); return }
         if (u.scheme == "app" && isForeign) { refuse(u.href(), "A foreign page cannot open pages of the app.", null); return }
-        val p = engine.newPage(); p.opener = this; p.onNavigate = onNavigate; p.openOutside = openOutside; p.viewport = viewport; p.windowName = m.target.takeIf { !it.startsWith("_") }.orEmpty()
+        val p = engine.newPage(); p.opener = this; p.onNavigate = root.onNavigate; p.openOutside = root.openOutside; p.viewport = root.viewport; if (sandbox?.contains("allow-popups-to-escape-sandbox") == false) p.sandbox = sandbox; p.windowName = m.target.takeIf { !it.startsWith("_") }.orEmpty()
         if (link > 0) { ties[link] = p; p.openerLink = link; p.openerDocument = document }
         if (u.scheme == "about") p.commitHtml(u, "", Way.NEW) else { val by = asker(u); p.mutable.update { it.copy(isLoading = true) }; p.navigation = lane.launch { p.fetchDocument(u, Way.NEW, m, by, true, "default", null) } }
-        opened.update { it + p }
+        root.opened.update { it + p }
     }
 
     private fun download(u: KiteUrl, m: FromPage.Download) {

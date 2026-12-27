@@ -53,7 +53,7 @@ internal class Stage(val page: KiteWebPage) : PageView {
     var fills by mutableStateOf(emptyList<Fill>()); private set
     class Fill(val id: Int, val rule: Int, val media: Int = 0, val hasPicture: Boolean = false, val hasControls: Boolean = false, val fit: String = "") { var wanted: Size? = null
         /** A video without controls lets the page have the taps. */
-        val takesHand get() = rule >= 0 || hasControls
+        val takesHand get() = rule != -1 || hasControls
         fun isSame(o: Fill) = id == o.id && rule == o.rule && media == o.media && hasPicture == o.hasPicture && hasControls == o.hasControls && fit == o.fit }
     var zoom by mutableFloatStateOf(1f); private set
     /** The part of the window that a zoomed view shows begins here, in CSS pixels. */
@@ -91,13 +91,13 @@ internal class Stage(val page: KiteWebPage) : PageView {
             is FromPage.Selected -> { val m = marks(message); later { marks = m?.let { Marks(it.text, it.boxes, it.isCaret, it.isEditable, it.color, offsetOf(0)) } } }
             is FromPage.Input -> later { input = message }
             is FromPage.Menu -> later { menu = message }
-            is FromPage.Slots -> { val l = runCatching { Json.parseToJsonElement(message.json).jsonArray.map { it.jsonArray.let { p -> if (p.size < 6) Fill(p[0].jsonPrimitive.int, p[1].jsonPrimitive.int) else Fill(p[0].jsonPrimitive.int, -1, p[2].jsonPrimitive.int, p[3].jsonPrimitive.int != 0, p[4].jsonPrimitive.int != 0, p[5].jsonPrimitive.content) } } }.getOrNull().orEmpty()
+            is FromPage.Slots -> { val l = runCatching { Json.parseToJsonElement(message.json).jsonArray.map { it.jsonArray.let { p -> if (p.size < 6) Fill(p[0].jsonPrimitive.int, p[1].jsonPrimitive.int, p.getOrNull(2)?.jsonPrimitive?.int ?: 0) else Fill(p[0].jsonPrimitive.int, -1, p[2].jsonPrimitive.int, p[3].jsonPrimitive.int != 0, p[4].jsonPrimitive.int != 0, p[5].jsonPrimitive.content) } } }.getOrNull().orEmpty()
                 later { val old = fills; fills = l.map { n -> old.firstOrNull { it.isSame(n) } ?: n }; moves++ } }
             is FromPage.Cursor -> later { cursor = message.name }
             is FromPage.Clipboard -> later { onClipboard(message.text) }
             is FromPage.WantPaste -> later { onPaste() }
             is FromPage.LeaveFocus -> later { onLeave(message.isForward) }
-            is FromPage.ViewportTag -> later { tag = ViewportTag.of(message.content, page.state.value.isForeign, isPhone); measure() }
+            is FromPage.ViewportTag -> if (!page.isFramed) later { tag = ViewportTag.of(message.content, page.state.value.isForeign, isPhone); measure() }
             else -> Unit
         }
     }
@@ -134,7 +134,7 @@ internal class Stage(val page: KiteWebPage) : PageView {
     private var sent: ToPage.Viewport? = null
     private fun measure() {
         if (size.width <= 0 || size.height <= 0) return
-        val t = tag ?: ViewportTag.of(if (page.state.value.isForeign) null else "", page.state.value.isForeign, isPhone)
+        val t = tag ?: if (page.isFramed) ViewportTag(null, 1f, 1f, 1f, false) else ViewportTag.of(if (page.state.value.isForeign) null else "", page.state.value.isForeign, isPhone)
         val dp = size.width / density
         layoutWidth = t.width ?: dp
         layoutHeight = (windowHeight ?: size.height) / density / fit

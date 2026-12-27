@@ -50,6 +50,8 @@ public interface PaintSource {
     public fun frame(e: KiteElement, width: Double, height: Double): PaintFrame? = null
     /** Whether an app or another page fills the place of [e]. */
     public fun isSlot(e: KiteElement): Boolean = false
+    /** The page stands in another one, which shows where it has no background. */
+    public val isFramed: Boolean get() = false
     /** The state of a control: whether it is checked, and the part of a slider or a progress bar that is done, or -1. */
     public fun isChecked(e: KiteElement): Boolean = e.hasAttribute("checked")
     public fun isIndeterminate(e: KiteElement): Boolean = false

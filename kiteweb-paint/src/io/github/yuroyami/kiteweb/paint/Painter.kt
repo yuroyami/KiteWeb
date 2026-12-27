@@ -78,7 +78,7 @@ public class Painter(private val layout: PageLayout, private val source: PaintSo
             canvasBox = b
             val s = b.css
             val color = s.color(Q.BACKGROUND_COLOR).argb
-            val base = if (h.css.isDark) 0xFF121212.toInt() else -1
+            val base = if (h.css.isDark) 0xFF121212.toInt() else if (source.isFramed) 0 else -1
             if (s[Q.BACKGROUND_IMAGE] != Keyword.NONE && h.css.word(P.VISIBILITY) != "hidden") {
                 val p = h.pieces.firstOrNull() ?: return base
                 val f = p.fragment as? BoxFragment ?: return base
@@ -87,7 +87,7 @@ public class Painter(private val layout: PageLayout, private val source: PaintSo
                 val fixed = window(place)
                 boxes.background(s, areas(f, p.x, p.y, null), cover, fixed, skipColor = true)
             }
-            return if (color ushr 24 == 255) color else Gradients.mix(base, color or 0xFF000000.toInt(), (color ushr 24) / 255.0)
+            return if (color ushr 24 == 255 || base == 0) color else Gradients.mix(base, color or 0xFF000000.toInt(), (color ushr 24) / 255.0)
         }
         /** The window in the numbers of [place], for things that do not scroll with the page. */
         private fun window(place: Place): RoundRect? {

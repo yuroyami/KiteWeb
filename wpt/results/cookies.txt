@@ -1,0 +1,120 @@
+# cookies of the Web Platform Tests: 1098 of 1150 tests in 76 files pass. 48 files are clean, 8 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+cookies/attributes/attributes-ctl.sub.html 428/429
+  - Cookie with %x9 after Secure attribute is handled correctly.: assert_equals: The cookie was set as expected. expected "test9secure2=t" but got ""
+cookies/attributes/domain.sub.html 0/0 [no result; http://web-platform.test:8000/cookies/attributes/domain.sub.html]
+cookies/attributes/expires.html 23/23
+cookies/attributes/httponly-overwrite.https.window.html 8/8
+cookies/attributes/invalid.html 26/26
+cookies/attributes/max-age.html 15/15
+cookies/attributes/path-redirect.html 18/18
+cookies/attributes/path.html 21/21
+cookies/attributes/secure-non-secure.html 12/12
+cookies/attributes/secure.https.html 9/9
+cookies/cookie-enabled-noncookie-frame.html 0/1
+  - navigator.cookieEnabled behavior on frames without cookie access: assert_true: expected true got false
+cookies/domain/domain-attribute-host-with-and-without-leading-period.sub.https.html 3/3
+cookies/domain/domain-attribute-host-with-leading-period.sub.https.html 3/3
+cookies/domain/domain-attribute-idn-host.sub.https.html 6/6
+cookies/domain/domain-attribute-matches-host.sub.https.html 3/3
+cookies/domain/domain-attribute-missing.sub.html 3/3
+cookies/encoding/charset.html 6/6
+cookies/meta-blocked.html 1/1
+cookies/name/name-ctl.html 63/66
+  - Cookie with %x0 in name is rejected or modified (HTTP).: assert_equals: The cookie was set as expected. expected "test0 name=0" but got ""
+  - Cookie with %xa in name is rejected or modified (HTTP).: assert_equals: The cookie was set as expected. expected "test10 name=10" but got "test10"
+  - Cookie with %xd in name is rejected or modified (HTTP).: assert_equals: The cookie was set as expected. expected "test13 name=13" but got ""
+cookies/name/name.html 45/45
+cookies/navigated-away.html 0/1
+  - document.cookie behavior on documents without browser context: assert_not_equals: got disallowed value -1
+cookies/ordering/ordering.sub.html 5/5
+cookies/origin-bound-cookies/port-bound-cookies.html 0/1
+  - Cookies should be bound to their origin's port.: assert_equals: Cookie set on first port should not be visible to second port. expected (object) null but got (string) "1"
+cookies/origin-bound-cookies/scheme-bound-cookies.https.html 1/2
+  - Check scheme bounding behavior is working.: assert_equals: Cookie should be set on the secure origin expected (string) "1" but got (object) null
+cookies/partitioned-cookies/partitioned-cookies-samesite-attribute.https.html 2/2
+cookies/path/default.html 1/1
+cookies/path/match-percent-encoded.https.window.html 0/10 [error: TypeError: cannot read property 'register' of undefined]
+  - CONTROL a cookie for the probed path is visible in it: 
+  - CONTROL a cookie for a prefix of the probed path is visible in it: 
+  - A Path attribute where a literal space does not match a percent-encoded space: 
+  - and 7 more
+cookies/path/match-segment-boundaries.https.window.html 6/6
+cookies/path/match.html 16/16
+cookies/path/non-ascii-path-attribute.https.window.html 7/7
+cookies/prefix/__Host-Http.https.html 7/7
+cookies/prefix/__Http.https.html 7/7
+cookies/prefix/__host.document-cookie.html 18/18
+cookies/prefix/__host.document-cookie.https.html 14/14
+cookies/prefix/__host.explicit-path.https.window.html 0/0 [no result; https://web-platform.test:8443/cookies/prefix/__host.explicit-path.https.window.html]
+cookies/prefix/__host.header.html 26/26
+cookies/prefix/__host.header.https.html 20/20
+cookies/prefix/__secure.document-cookie.html 12/12
+cookies/prefix/__secure.document-cookie.https.html 12/12
+cookies/prefix/__secure.header.html 16/16
+cookies/prefix/__secure.header.https.html 16/16
+cookies/prefix/document-cookie.non-secure.html 35/35
+cookies/samesite-none-secure/cookies-without-samesite-must-be-secure.https.html 1/1
+cookies/samesite/about-blank-nested.https.html 0/1 [timeout]
+  - SameSite cookies with intervening about:blank iframes and navigation: Test timed out
+cookies/samesite/about-blank-subresource.https.html 0/1
+  - SameSite cookies on subresource of top-level about:blank window: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+cookies/samesite/about-blank-toplevel.https.html 0/1
+  - SameSite cookies with top-level about:blank window: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+cookies/samesite/fetch.https.html 8/12
+  - Cross-site fetches are cross-site: assert_equals: SameSite=None cookies are always sent. expected (string) "0.16988997368290493" but got (undefined) undefined
+  - Same-host redirecting to cross-site fetches are cross-site: assert_equals: SameSite=None cookies are always sent. expected (string) "0.7687934717008034" but got (undefined) undefined
+  - Subdomain redirecting to cross-site fetches are cross-site: assert_equals: SameSite=None cookies are always sent. expected (string) "0.8762731428659662" but got (undefined) undefined
+  - and 1 more
+cookies/samesite/form-get-blank-reload.https.html 0/3 [timeout]
+  - Reloaded same-host top-level form GETs are strictly same-site: Test timed out
+  - Reloaded subdomain top-level form GETs are strictly same-site: 
+  - Reloaded cross-site top-level form GETs are strictly same-site: 
+cookies/samesite/form-get-blank.https.html 0/0 [no result; https://web-platform.test:8443/cookies/samesite/form-get-blank.https.html]
+cookies/samesite/form-post-blank-reload.https.html 0/3 [timeout]
+  - Reloaded same-host top-level form POSTs are strictly same-site: Test timed out
+  - Reloaded subdomain top-level form POSTs are strictly same-site: 
+  - Reloaded cross-site top-level form POSTs are strictly same-site: 
+cookies/samesite/form-post-blank.https.html 0/0 [no result; https://web-platform.test:8443/cookies/samesite/form-post-blank.https.html]
+cookies/samesite/get_all_cookies-default-samesite.html 1/1
+cookies/samesite/get_named_cookie-default-samesite.html 1/1
+cookies/samesite/iframe-reload.https.html 0/0 [no result; https://web-platform.test:8443/cookies/samesite/iframe-reload.https.html]
+cookies/samesite/iframe.document.https.html 0/0 [no result; https://web-platform.test:8443/cookies/samesite/iframe.document.https.html]
+cookies/samesite/iframe.https.html 0/0 [no result; https://web-platform.test:8443/cookies/samesite/iframe.https.html]
+cookies/samesite/img.https.html 8/12
+  - Cross-site images are cross-site: promise_test: Unhandled rejection with value: "'samesite_none=0.7321916473760299' not present on https://not-web-platform.test:8443"
+  - Same-host redirecting to cross-site images are cross-site: promise_test: Unhandled rejection with value: "'samesite_none=0.2805716852310409' not present on https://web-platform.test:8443/cookies/resources/redirectWithCORSHeaders.py?status=307&location=https%3
+  - Subdomain redirecting to cross-site images are cross-site: promise_test: Unhandled rejection with value: "'samesite_none=0.24579471112895024' not present on https://www1.web-platform.test:8443/cookies/resources/redirectWithCORSHeaders.py?status=307&location=h
+  - and 1 more
+cookies/samesite/multiple-samesite-attributes.https.html 12/12
+cookies/samesite/sandbox-iframe-nested.https.html 0/1 [timeout]
+  - SameSite cookies with intervening sandboxed iframe and navigation: Test timed out
+cookies/samesite/sandbox-iframe-subresource.https.html 0/1 [timeout]
+  - SameSite cookies with intervening sandboxed iframe and subresources: Test timed out
+cookies/samesite/setcookie-lax.https.html 1/2
+  - Cross-site window shouldn't be able to set `SameSite=Lax` or `SameSite=Strict` cookies.: assert_equals: `samesite_none=0.17253693321512342` in `document.cookie` expected true but got false
+cookies/samesite/setcookie-navigation.https.html 0/8
+  - Same-site top-level navigation should be able to set SameSite=* cookies.: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - Cross-site top-level navigation should be able to set SameSite=* cookies.: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - Same-site top-level POST should be able to set SameSite=* cookies.: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - and 5 more
+cookies/samesite/window-open-reload.https.html 0/3 [timeout]
+  - Reloaded same-host auxiliary navigations are strictly same-site.: Test timed out
+  - Reloaded subdomain auxiliary navigations are strictly same-site.: 
+  - Reloaded cross-site auxiliary navigations are strictly same-site: 
+cookies/samesite/window-open.https.html 0/0 [no result; https://web-platform.test:8443/cookies/samesite/window-open.https.html]
+cookies/secure/set-from-dom.https.sub.html 2/2
+cookies/secure/set-from-dom.sub.html 2/2
+cookies/secure/set-from-http.https.sub.html 2/2
+cookies/secure/set-from-http.sub.html 2/2
+cookies/secure/set-from-ws.sub.html 1/1
+cookies/secure/set-from-wss.https.sub.html 1/1
+cookies/set-and-delete-document-cookie.window.html 1/1
+cookies/size/attributes.www.sub.html 14/14
+cookies/size/name-and-value.html 11/11
+cookies/value/value-ctl.html 63/66
+  - Cookie with %x0 in name is rejected or modified (HTTP).: assert_equals: The cookie was set as expected. expected "test0 name=0" but got ""
+  - Cookie with %xa in name is rejected or modified (HTTP).: assert_equals: The cookie was set as expected. expected "test10 name=10" but got "test10"
+  - Cookie with %xd in name is rejected or modified (HTTP).: assert_equals: The cookie was set as expected. expected "test13 name=13" but got ""
+cookies/value/value-overwrite.https.window.html 25/25
+cookies/value/value.html 28/28

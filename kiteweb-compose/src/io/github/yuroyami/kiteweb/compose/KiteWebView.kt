@@ -115,6 +115,15 @@ public fun KiteWebView(state: KiteWebViewState, modifier: Modifier = Modifier, o
     questions.firstOrNull()?.let { q -> key(q) { options.question(q) } }
 }
 
+/** The page in a frame. What it asks stands on its own, with its host. */
+@Composable
+private fun Frame(state: KiteWebViewState, options: KiteWebViewOptions) {
+    LaunchedEffect(state) { state.follow() }
+    Page(state, Modifier, options, emptyList())
+    val questions by state.page.questions.collectAsState()
+    questions.firstOrNull()?.let { q -> key(q) { options.question(q) } }
+}
+
 @Composable
 private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebViewOptions, contents: List<KiteWebContent.Fill>) {
     val stage = state.stage
@@ -198,10 +207,15 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
                 if (marks != null && !marks.isCaret) for (b in marks.boxes) drawRect(SELECTED, placed(stage, marks, b).topLeft, placed(stage, marks, b).size)
             },
         content = {
-            val sessions by state.page.mediaSessions.collectAsState()
+            val sessions by state.page.mediaSessions.collectAsState(); val frames by state.page.frames.collectAsState()
             for (f in stage.fills) key(f.id, f.rule, f.media) {
                 val c = contents.getOrNull(f.rule)
-                val film = if (f.rule < 0) sessions[f.media] as? KiteWebVideo else null
+                // A frame of another origin is a page of its own. The bar of the page around it says who that is.
+                val inner = if (f.rule == -2) frames[f.media] else null
+                if (inner != null) key(inner) {
+                    Box(Modifier.layoutId(f).onFocusChanged { if (it.hasFocus) focusedFill = f.id else if (focusedFill == f.id) focusedFill = null }, propagateMinConstraints = true) { Frame(remember { KiteWebViewState(inner) }, options) }
+                }
+                val film = if (f.rule == -1) sessions[f.media] as? KiteWebVideo else null
                 if (film != null) Box(Modifier.layoutId(f).onFocusChanged { if (it.hasFocus) focusedFill = f.id else if (focusedFill == f.id) focusedFill = null }, propagateMinConstraints = true) { film.Show(f.hasPicture, f.hasControls, f.fit) }
                 if (c != null) Box(Modifier.layoutId(f).onFocusChanged { if (it.hasFocus) focusedFill = f.id else if (focusedFill == f.id) focusedFill = null }, propagateMinConstraints = true) { c.content() }
                 DisposableEffect(Unit) { onDispose { if (focusedFill == f.id) focusedFill = null } }

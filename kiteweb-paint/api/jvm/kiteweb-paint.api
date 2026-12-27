@@ -400,6 +400,7 @@ public abstract interface class io/github/yuroyami/kiteweb/paint/PaintSource {
 	public fun frame (Lio/github/yuroyami/kiteweb/dom/KiteElement;DD)Lio/github/yuroyami/kiteweb/paint/PaintFrame;
 	public fun isBroken (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public fun isChecked (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
+	public fun isFramed ()Z
 	public fun isIndeterminate (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public fun isSelected (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public fun isSlot (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
@@ -414,6 +415,7 @@ public final class io/github/yuroyami/kiteweb/paint/PaintSource$DefaultImpls {
 	public static fun frame (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;DD)Lio/github/yuroyami/kiteweb/paint/PaintFrame;
 	public static fun isBroken (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public static fun isChecked (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
+	public static fun isFramed (Lio/github/yuroyami/kiteweb/paint/PaintSource;)Z
 	public static fun isIndeterminate (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public static fun isSelected (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public static fun isSlot (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z

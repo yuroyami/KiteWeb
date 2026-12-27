@@ -1,0 +1,41 @@
+# cors of the Web Platform Tests: 445 of 459 tests in 25 files pass. 19 files are clean, 0 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+cors/304.htm 0/4
+  - A 304 response with no CORS headers inherits from the stored response: assert_equals: didn't get successful 1st response; expected "Success" but got ""
+  - A 304 can expand Access-Control-Expose-Headers: assert_equals: didn't get successful 1st response; expected "Success" but got ""
+  - A 304 can contract Access-Control-Expose-Headers: assert_equals: didn't get successful 1st response; expected "Success" but got ""
+  - and 1 more
+cors/access-control-expose-headers-parsing.window.html 14/16
+  - Parsing: Access-Control-Expose-Headers%3A%20bb-8%0C: assert_equals: expected (object) null but got (string) "hey"
+  - Parsing: Access-Control-Expose-Headers%3A%20bb-8%0B: assert_equals: expected (object) null but got (string) "hey"
+cors/basic.htm 12/12
+cors/client-hint-request-headers.htm 8/8
+cors/cors-safelisted-request-header.any.html 48/49
+  - No preflight for {"range":"bytes=100-200"}: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+cors/cors-safelisted-request-header.any.worker.html 49/49
+cors/credentials-flag.htm 13/15
+  - Access-Control-Allow-Credentials: true%0B should be disallowed (async): assert_unreached: onload Reached unreachable code
+  - Access-Control-Allow-Credentials: true%0C should be disallowed (async): assert_unreached: onload Reached unreachable code
+cors/image-tainting-in-cross-origin-iframe.sub.html 1/1
+cors/late-upload-events.htm 2/2
+cors/origin.htm 60/64
+  - Disallow origin: *: assert_throws_dom: send function "function() { client.send() }" did not throw
+  - Disallow origin: *: assert_throws_dom: send function "function() { client.send() }" did not throw
+  - Disallow origin: *: assert_throws_dom: send function "function() { client.send() }" did not throw
+  - and 1 more
+cors/preflight-cache-partitioning.sub.window.html 1/1
+cors/preflight-cache.htm 6/6
+cors/preflight-failure.htm 37/37
+cors/redirect-origin.htm 43/43
+cors/redirect-preflight-2.htm 2/2
+cors/redirect-preflight.htm 5/5
+cors/redirect-userinfo.htm 6/6
+cors/remote-origin.htm 45/45
+cors/request-headers.htm 6/6
+cors/response-headers.htm 16/17
+  - getResponseHeader: Don't trim whitespace: Invalid name
+cors/script-304.html 2/2
+cors/simple-requests.htm 24/24
+cors/status-async.htm 24/24
+cors/status-preflight.htm 16/16
+cors/status.htm 5/5

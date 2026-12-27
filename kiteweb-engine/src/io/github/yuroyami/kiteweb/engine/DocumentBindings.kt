@@ -182,7 +182,7 @@ internal fun Window.named(d: KiteDocument): Set<String> {
 internal fun Behaviours.windows() {
     for (n in listOf("HTMLIFrameElement", "HTMLFrameElement")) {
         get<KiteElement>("$n.contentWindow") { page.frames.windowOf(it) }
-        get<KiteElement>("$n.contentDocument") { e -> page.frames.windowOf(e)?.takeIf { it.origin == origin }?.document }
+        get<KiteElement>("$n.contentDocument") { e -> page.frames.windowOf(e)?.takeIf { it.origin == origin && it.link == 0 }?.document }
     }
     add("EventTarget.new") { _, _ -> Plain("EventTarget") }
     on<NamedWindow>("WindowProperties.name-get") { w, c ->
@@ -196,8 +196,8 @@ internal fun Behaviours.windows() {
         }
     }
     for (n in listOf("window", "self", "frames")) get<Window>("Window.$n") { it }
-    get<Window>("Window.top") { it.page.top }
-    get<Window>("Window.parent") { it.parent ?: it }
+    get<Window>("Window.top") { it.page.outermost ?: it.page.top }
+    get<Window>("Window.parent") { it.parent ?: it.page.outer ?: it }
     get<Window>("Window.document") { it.document }
     get<Window>("Window.frameElement") { it.frame }
     get<Window>("Window.length") { it.children.size }

@@ -70,6 +70,14 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     internal var hasOpener = false; private set
     /** Windows open without a tap, which only tests want. */
     internal var opensFreely = false; private set
+    /** The host half opens the frames of other origins. */
+    internal var hasFrames = false; private set
+    /** This page is a frame itself. The windows around it are objects that only send messages. */
+    internal var isFramed = false; private set
+    internal var isDeepFrame = false; private set
+    internal var outer: ScriptHandle? = null
+    internal var outermost: ScriptHandle? = null
+    private var base = ""
     /** A person did what happens now, and held these keys. */
     internal var isPerson = false
     internal var clickModifiers = 0
@@ -178,6 +186,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     /** Any value of the page as the engine takes it. */
     internal fun value(v: Any?, realm: Int): Any? = when (v) {
         is KiteNode -> wrap(v)
+        is Window -> v.alias ?: wrap(v).let { if (it.realm == -1) HostObject(it.id, it.iface, realm, it.tree) else it }
         is WebObject -> wrap(v).let { if (it.realm == -1) HostObject(it.id, it.iface, realm, it.tree) else it }
         is List<*> -> v.map { value(it, realm) }
         else -> v
@@ -323,7 +332,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
 
     /** The address that relative ones start from. */
     internal fun baseOf(document: KiteDocument): String {
-        val base = document.querySelectorAllFast("base").firstOrNull { it.attribute("href") != null } ?: return document.url.let { u -> if (u.startsWith("about:")) windows.firstOrNull { it.document === document }?.parent?.let { baseOf(it.document) } ?: top?.document?.url?.takeIf { it != u } ?: u else u }
+        val base = document.querySelectorAllFast("base").firstOrNull { it.attribute("href") != null } ?: return document.url.let { u -> if (u.startsWith("about:")) windows.firstOrNull { it.document === document }?.parent?.let { baseOf(it.document) } ?: base.ifEmpty { null } ?: top?.document?.url?.takeIf { it != u } ?: u else u }
         return KiteUrl.parse(base.attribute("href")!!, document.url)?.href() ?: document.url
     }
 
@@ -415,6 +424,8 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
         check(top == null) { "a page opens one address" }
         scriptsAllowed = m.scripts
         paints = "\"paints\":true" in m.options; hasOpener = "\"opener\":true" in m.options; opensFreely = "\"windows\":true" in m.options
+        hasFrames = "\"frames\":true" in m.options; isFramed = "\"framed\":" in m.options; isDeepFrame = "\"framed\":2" in m.options
+        Regex("\"base\":(\"(?:[^\"\\\\]|\\\\.)*\")").find(m.options)?.let { base = jsonList("[${it.groupValues[1]}]").first() }
         Regex("\"media\":\"([^\"]*)\"").find(m.options)?.let { val (a, b, tap) = it.groupValues[1].split('|'); medias.kinds = MediaKinds(a.split(' ').toSet(), b.split(' ').toSet(), tap == "tap") }
         val worker = Regex("\"worker\":\"([a-z ]+)\"").find(m.options)?.groupValues?.get(1).orEmpty()
         val window = Window(this, KiteDocument.empty().also { it.url = m.url }, m.name, m.referrer, worker)
