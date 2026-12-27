@@ -27,7 +27,8 @@ SocketMessage(id: Int, text: String?, bytes: Bytes?) # A message of a WebSocket.
 SocketClosed(id: Int, code: Int, reason: String, wasClean: Boolean) # A WebSocket has closed.
 Traverse(state: Int) # Goes to an entry of the history of this document.
 GoTo(x: Float, y: Float) # Scrolls the window as soon as the page is large enough, for a return to an earlier entry.
-Slot(id: Int, width: Float, height: Float) # The size of a composable that stands in the page, or -1 when it has none.
+Elements(selectors: Texts) # The app fills the places of the elements that match one of these selectors.
+Slot(id: Int, width: Float, height: Float) # The size that a composable in the page would like to have, in CSS pixels.
 Snapshot(id: Int, width: Float, height: Float) # Asks for a display list of the whole page.
 Bytes(id: Int, name: String, kind: String, bytes: ByteArray) # A file that a person chose, or other data the page asked for.
 Ended(id: Int) # All files that belong to the request are there.
@@ -71,7 +72,7 @@ Cursor(name: String) # The pointer should look like this.
 Input(isActive: Boolean, kind: String, hint: String, x: Float, y: Float, width: Float, height: Float, text: String, start: Int, end: Int) # A field has the focus or not: its keyboard, its place, its text and selection.
 Clipboard(text: String, html: String) # The page put something on the clipboard.
 WantPaste() # A person pressed the keys to paste. The answer is an Edit with the clipboard.
-Slots(json: String) # The places of the composables in the page.
+Slots(json: String) # The elements whose places the app fills, as a list of pairs: the number of the place in the picture, and the number of the selector.
 Picker(id: Int, kind: String, accept: String, value: String, options: String, isMultiple: Boolean) # Asks a person for a file, a date, a color or an entry of a list.
 Menu(x: Float, y: Float, link: String, picture: String, text: String, isEditable: Boolean) # A long press or the right button, and what is there: the addresses of a link and a picture, and the selected text.
 Download(url: String, name: String, bytes: Bytes?) # A person wants to keep a file.

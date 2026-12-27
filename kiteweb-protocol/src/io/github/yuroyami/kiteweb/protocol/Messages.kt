@@ -333,11 +333,20 @@ public sealed interface ToPage : Message {
         }
     }
 
-    /** The size of a composable that stands in the page, or -1 when it has none. */
+    /** The app fills the places of the elements that match one of these selectors. */
+    @InternalKiteWebApi
+    public class Elements(public val selectors: List<String>) : ToPage {
+        override fun encode(to: ByteWriter) {
+            to.byte(28)
+            to.texts(selectors)
+        }
+    }
+
+    /** The size that a composable in the page would like to have, in CSS pixels. */
     @InternalKiteWebApi
     public class Slot(public val id: Int, public val width: Float, public val height: Float) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(28)
+            to.byte(29)
             to.int(id)
             to.float(width)
             to.float(height)
@@ -348,7 +357,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Snapshot(public val id: Int, public val width: Float, public val height: Float) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(29)
+            to.byte(30)
             to.int(id)
             to.float(width)
             to.float(height)
@@ -359,7 +368,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Bytes(public val id: Int, public val name: String, public val kind: String, public val bytes: ByteArray) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(30)
+            to.byte(31)
             to.int(id)
             to.text(name)
             to.text(kind)
@@ -371,7 +380,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Ended(public val id: Int) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(31)
+            to.byte(32)
             to.int(id)
         }
     }
@@ -380,7 +389,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Worker(public val id: Int, public val kind: String, public val text: String, public val bytes: ByteArray?) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(32)
+            to.byte(33)
             to.int(id)
             to.text(kind)
             to.text(text)
@@ -392,7 +401,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Broadcast(public val origin: String, public val name: String, public val text: String, public val bytes: ByteArray?) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(33)
+            to.byte(34)
             to.text(origin)
             to.text(name)
             to.text(text)
@@ -404,7 +413,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Database(public val id: Int, public val kind: String, public val words: List<String>, public val bytes: ByteArray?) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(34)
+            to.byte(35)
             to.int(id)
             to.text(kind)
             to.texts(words)
@@ -446,13 +455,14 @@ public sealed interface ToPage : Message {
                 25 -> SocketClosed(from.int(), from.int(), from.text(), from.flag())
                 26 -> Traverse(from.int())
                 27 -> GoTo(from.float(), from.float())
-                28 -> Slot(from.int(), from.float(), from.float())
-                29 -> Snapshot(from.int(), from.float(), from.float())
-                30 -> Bytes(from.int(), from.text(), from.text(), from.bytes())
-                31 -> Ended(from.int())
-                32 -> Worker(from.int(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))
-                33 -> Broadcast(from.text(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))
-                34 -> Database(from.int(), from.text(), from.texts(), (if (from.flag()) from.bytes() else null))
+                28 -> Elements(from.texts())
+                29 -> Slot(from.int(), from.float(), from.float())
+                30 -> Snapshot(from.int(), from.float(), from.float())
+                31 -> Bytes(from.int(), from.text(), from.text(), from.bytes())
+                32 -> Ended(from.int())
+                33 -> Worker(from.int(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))
+                34 -> Broadcast(from.text(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))
+                35 -> Database(from.int(), from.text(), from.texts(), (if (from.flag()) from.bytes() else null))
                 else -> throw ProtocolException("no message $number")
             }
             if (!from.isAtEnd) throw ProtocolException("a message is too long")
@@ -848,7 +858,7 @@ public sealed interface FromPage : Message {
         }
     }
 
-    /** The places of the composables in the page. */
+    /** The elements whose places the app fills, as a list of pairs: the number of the place in the picture, and the number of the selector. */
     @InternalKiteWebApi
     public class Slots(public val json: String) : FromPage {
         override fun encode(to: ByteWriter) {

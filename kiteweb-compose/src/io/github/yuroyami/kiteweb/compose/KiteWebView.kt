@@ -20,6 +20,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -27,6 +28,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.*
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.AnnotatedString
@@ -36,6 +38,7 @@ import androidx.compose.ui.unit.*
 import io.github.yuroyami.kiteweb.base.InternalKiteWebApi
 import io.github.yuroyami.kiteweb.host.*
 import io.github.yuroyami.kiteweb.protocol.FromPage
+import io.github.yuroyami.kiteweb.protocol.SceneItem
 import io.github.yuroyami.kiteweb.protocol.ToPage
 import kotlinx.coroutines.delay
 import kotlin.math.max
@@ -83,13 +86,21 @@ public class KiteWebViewOptions(
  *
  * One CSS pixel is one dp. Where the parent gives no limit to the height, as in a column that scrolls, the view is as high
  * as its page. A page that belongs to a stranger has a bar with its host above it, which an app can replace but not leave out.
+ *
+ * [content] puts composables of the app into its own pages:
+ * ```
+ * KiteWebView(state) { on("app://shop") { element("#map") { StoreMap() } } }
+ * ```
  */
 @Composable
-public fun KiteWebView(state: KiteWebViewState, modifier: Modifier = Modifier, options: KiteWebViewOptions = remember { KiteWebViewOptions() }) {
+public fun KiteWebView(state: KiteWebViewState, modifier: Modifier = Modifier, options: KiteWebViewOptions = remember { KiteWebViewOptions() }, content: KiteWebContent.() -> Unit = {}) {
     LaunchedEffect(state) { state.follow() }
+    val fills = KiteWebContent().apply(content).fills
+    val chosen = fills.map { it.address to it.selector }
+    LaunchedEffect(state, chosen) { state.page.fill(chosen) }
     val isForeign = state.state.isForeign
     // The bar first, and the page takes what is left. A column cannot do that when nothing limits its height.
-    Layout(contents = listOf({ if (isForeign) options.bar(state) }, { Page(state, Modifier, options) }), modifier = modifier) { (bar, page), c ->
+    Layout(contents = listOf({ if (isForeign) options.bar(state) }, { Page(state, Modifier, options, fills) }), modifier = modifier) { (bar, page), c ->
         val top = bar.map { it.measure(c.copy(minHeight = 0)) }; val h = top.sumOf { it.height }
         val body = page.map { it.measure(Constraints(c.minWidth, c.maxWidth, (c.minHeight - h).coerceAtLeast(0), if (c.hasBoundedHeight) (c.maxHeight - h).coerceAtLeast(0) else Constraints.Infinity)) }
         layout(body.maxOfOrNull { it.width } ?: c.minWidth, h + body.sumOf { it.height }) { var y = 0; for (p in top + body) { p.place(0, y); y += p.height } }
@@ -99,7 +110,7 @@ public fun KiteWebView(state: KiteWebViewState, modifier: Modifier = Modifier, o
 }
 
 @Composable
-private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebViewOptions) {
+private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebViewOptions, contents: List<KiteWebContent.Fill>) {
     val stage = state.stage
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
@@ -114,6 +125,8 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
     val clock = remember { TimeSource.Monotonic.markNow() }
     val typing = remember(stage) { Typing { stage.page.send(it) }.also { t -> t.now = { clock.elapsedNow().inWholeMilliseconds } } }
     var hasFocus by remember { mutableStateOf(false) }
+    /** The composable of the app that has the focus. The keys belong to it then. */
+    var focusedFill by remember(stage) { mutableStateOf<Int?>(null) }
 
     SideEffect {
         hands.decay = decay; hands.slop = slop; hands.near = with(density) { 24.dp.toPx() }
@@ -145,7 +158,7 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
     val input = stage.input
     LaunchedEffect(input, hasFocus) {
         if (input == null) return@LaunchedEffect
-        if (hasFocus) { if (input.isActive && input.kind != "none" && hasSoftKeyboard) runCatching { fieldFocus.requestFocus() } else runCatching { self.requestFocus() } }
+        if (hasFocus && focusedFill == null) { if (input.isActive && input.kind != "none" && hasSoftKeyboard) runCatching { fieldFocus.requestFocus() } else runCatching { self.requestFocus() } }
         while (!typing.take(input)) delay(100)
     }
 
@@ -154,6 +167,7 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
         modifier = modifier.clipToBounds()
             .onFocusChanged { if (it.hasFocus != hasFocus) { hasFocus = it.hasFocus; stage.page.send(ToPage.Focus(it.hasFocus)) } }
             .onPreviewKeyEvent { e ->
+                if (focusedFill != null) return@onPreviewKeyEvent false
                 val m = Keys.message(e) ?: return@onPreviewKeyEvent false
                 // Android sends its back key as Escape on some devices, and the page does not need keys that nothing hears.
                 stage.page.send(m); true
@@ -162,18 +176,35 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
             .nestedScroll(NONE, dispatcher)
             .pointerHoverIcon(iconOf(stage.cursor))
             .pointerInput(stage) {
-                awaitPointerEventScope { try { while (true) hands.event(awaitPointerEvent()) } finally { hands.cancel() } }
+                awaitPointerEventScope { try { while (true) {
+                    // The page comes before the composables that it covers, and after those that it does not.
+                    val early = awaitPointerEvent(PointerEventPass.Initial)
+                    if (stage.fills.isNotEmpty() && hands.isPages(early)) { hands.event(early); for (c in early.changes) c.consume() } else hands.event(awaitPointerEvent())
+                } } finally { hands.cancel() } }
             }
             .drawBehind {
                 stage.moves
                 val s = stage.shown ?: return@drawBehind
                 val f = s.frame
                 drawRect(Color(f.background))
-                drawIntoCanvas { c -> c.save(); s.painter.draw(c, f.scene, stage.matrix, Rect(Offset.Zero, size), stage::place); c.restore() }
+                drawIntoCanvas { c -> c.save(); s.painter.draw(c, f.scene, stage.matrix, Rect(Offset.Zero, size), stage::place, stage.slotPlaces(size).map { it.id }, 0); c.restore() }
                 val marks = stage.marks
                 if (marks != null && !marks.isCaret) for (b in marks.boxes) drawRect(SELECTED, placed(stage, marks, b).topLeft, placed(stage, marks, b).size)
             },
         content = {
+            for (f in stage.fills) key(f.id, f.rule) {
+                val c = contents.getOrNull(f.rule)
+                if (c != null) Box(Modifier.layoutId(f).onFocusChanged { if (it.hasFocus) focusedFill = f.id else if (focusedFill == f.id) focusedFill = null }, propagateMinConstraints = true) { c.content() }
+                DisposableEffect(Unit) { onDispose { if (focusedFill == f.id) focusedFill = null } }
+            }
+            // What the page draws above each of them.
+            for (n in stage.fills.indices) key("above", n) {
+                Spacer(Modifier.layoutId(Above(n)).drawBehind {
+                    stage.moves
+                    val s = stage.shown ?: return@drawBehind; val cuts = stage.slotPlaces(size).map { it.id }
+                    if (n < cuts.size) drawIntoCanvas { c -> c.save(); s.painter.draw(c, s.frame.scene, stage.matrix, Rect(Offset.Zero, size), stage::place, cuts, n + 1); c.restore() }
+                })
+            }
             if (hasSoftKeyboard) SystemField(input, typing, fieldFocus)
             Caret(stage, hasFocus)
             if (hands.isFinger) Handles(stage)
@@ -186,16 +217,39 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
         val isAsHigh = !constraints.hasBoundedHeight
         if (isAsHigh) stage.shown
         val height = if (isAsHigh) max(stage.pageHeight.roundToInt(), 1).coerceIn(constraints.minHeight, 1 shl 20) else constraints.maxHeight
-        val placeables = measurables.map { it.measure(Constraints(0, width, 0, height.coerceAtLeast(1))) to (it.parentData as? Place) }
+        val placeables = measurables.filter { it.layoutId == null }.map { it.measure(Constraints(0, width, 0, height.coerceAtLeast(1))) to (it.parentData as? Place) }
+        val boxes = if (stage.fills.isEmpty()) emptyMap() else stage.shown?.frame?.scene?.chunks?.flatMap { c -> c.items.filterIsInstance<SceneItem.Slot>() }.orEmpty().associate { it.id to it.box }
+        val filled = measurables.mapNotNull { m ->
+            val f = m.layoutId as? Stage.Fill ?: return@mapNotNull null
+            val b = boxes[f.id]
+            // Some composables cannot tell a size before they are measured. The style sheet has to give them one.
+            runCatching { val w = m.maxIntrinsicWidth(Constraints.Infinity); f to Size(w / density.density, m.maxIntrinsicHeight(b?.let { (it.width * density.density).roundToInt() } ?: width) / density.density) }.getOrNull()?.let { (_, s) -> stage.want(f, s) }
+            f.id to m.measure(if (b == null) Constraints(0, width, 0, height.coerceAtLeast(1)) else Constraints.fixed((b.width * density.density).roundToInt().coerceIn(0, 1 shl 15), (b.height * density.density).roundToInt().coerceIn(0, 1 shl 15)))
+        }.toMap()
+        val above = measurables.filter { it.layoutId is Above }.map { it.measure(Constraints.fixed(width, height)) }
         layout(width, height) {
             val at = coordinates?.let { c -> val p = c.localToWindow2(); Rect(p, Size(width.toFloat(), height.toFloat())) } ?: Rect.Zero
             if (at != bounds) bounds = at
             val w = IntSize(window.width, window.height)
             stage.resize(Size(width.toFloat(), height.toFloat()), density.density, if (isAsHigh) (w.height.takeIf { it > 0 } ?: 800).toFloat() else null, if (w.width > 0) Size(w.width.toFloat(), w.height.toFloat()) else Size(width.toFloat(), height.toFloat()), settings(w, at))
-            for ((p, place) in placeables) { val o = place?.at?.invoke(p.width, p.height, width, height) ?: IntOffset.Zero; p.place(o) }
+            if (filled.isNotEmpty()) {
+                stage.moves
+                stage.slotPlaces(Size(width.toFloat(), height.toFloat())).forEachIndexed { i, s ->
+                    filled[s.id]?.placeWithLayer(IntOffset.Zero, i * 2f) {
+                        transformOrigin = TransformOrigin(0f, 0f); translationX = s.origin.x; translationY = s.origin.y
+                        rotationZ = s.turn * 180f / kotlin.math.PI.toFloat(); scaleX = s.scaleX / density.density; scaleY = s.scaleY / density.density
+                        alpha = s.opacity; clip = true; shape = s.shape()
+                    }
+                    above.getOrNull(i)?.place(0, 0, i * 2f + 1)
+                }
+            }
+            for ((p, place) in placeables) { val o = place?.at?.invoke(p.width, p.height, width, height) ?: IntOffset.Zero; p.place(o, 1e6f) }
         }
     }
 }
+
+/** Names the picture of what the page draws above its composable number [n]. */
+private data class Above(val n: Int)
 
 private fun androidx.compose.ui.layout.LayoutCoordinates.localToWindow2(): Offset = if (isAttached) localToWindow(Offset.Zero) else Offset.Zero
 

@@ -2,13 +2,17 @@
 
 package io.github.yuroyami.kiteweb.compose
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.graphics.toArgb
@@ -28,11 +32,11 @@ import kotlin.test.*
 
 class ViewTest {
     private object Js : KiteWebScripts
-    private inner class Screen(html: String, val width: Int = 400, val height: Int = 300, density: Float = 1f, around: @Composable (@Composable () -> Unit) -> Unit = { it() }) : AutoCloseable {
+    private inner class Screen(html: String, val width: Int = 400, val height: Int = 300, density: Float = 1f, content: KiteWebContent.() -> Unit = {}, around: @Composable (@Composable () -> Unit) -> Unit = { it() }) : AutoCloseable {
         val web = KiteWebEngine(KiteWebStorage.inMemory(), KiteWebConfig(Foreign.Off).apply { scripts(Js); maker = EnginePages(SystemFonts); app("t") { p -> if (p.endsWith("two.html")) "<title>two</title>two".encodeToByteArray() else html.encodeToByteArray() } })
         val state = KiteWebViewState(web.newPage().also { it.load("app://t/index.html") })
         val page get() = state.page
-        val scene = ImageComposeScene((width * density).toInt(), (height * density).toInt(), Density(density)) { around { KiteWebView(state, Modifier.fillMaxWidth()) } }
+        val scene = ImageComposeScene((width * density).toInt(), (height * density).toInt(), Density(density)) { around { KiteWebView(state, Modifier.fillMaxWidth(), content = content) } }
         var time = 0L
         fun pass(ms: Long) { val end = System.nanoTime() + ms * 1_000_000; do { scene.render(time).close(); time += 16_000_000; Thread.sleep(8) } while (System.nanoTime() < end) }
         fun until(what: String, limit: Long = 10_000, f: () -> Boolean) { val end = System.nanoTime() + limit * 1_000_000; while (!f()) { if (System.nanoTime() > end) { shot("failed"); fail("not in time: $what. ${page.state.value} ${js("document.body?.outerHTML?.slice(0, 300)")}") }; pass(16) } }
@@ -51,6 +55,29 @@ class ViewTest {
     private class ComposeScenePointer(val id: Long, val x: Float, val y: Float, val pressed: Boolean)
 
     private val long = "<!doctype html><body style='margin:0'><div style='height:200px;background:red'></div><div style='height:3000px;background:lime'></div>"
+
+    @Test fun composablesStandInThePage() {
+        var taps = 0; var made = 0
+        val html = "<!doctype html><body style='margin:0;background:white'><div id=map style='height:100px;margin:20px'>nothing</div><div class=card></div><div style='position:absolute;left:0;top:60px;width:100px;height:20px;background:red' onclick='this.style.background=\"yellow\"'></div><div style='height:3000px;background:lime'></div>"
+        Screen(html, content = { on("app://t") {
+            element("#map") { DisposableEffect(Unit) { made++; onDispose { } }; Box(Modifier.background(Color.Blue).clickable(null, null) { taps++ }) }
+            element(".card") { Box(Modifier.fillMaxWidth().height(50.dp).background(Color.Magenta)) }
+        } }).use { s ->
+            val blue = 0xFF0000FF.toInt()
+            s.until("the card has its height") { s.js("document.querySelector('.card').offsetHeight") == "50" }; s.pass(100); s.shot("slots")
+            assertEquals(blue, s.pixel(200, 70)); assertEquals(blue, s.pixel(22, 22)); assertEquals(0xFFFFFFFF.toInt(), s.pixel(10, 30)); assertEquals(0xFFFF00FF.toInt(), s.pixel(200, 160))
+            // What the page draws above the map, also takes the taps there.
+            assertEquals(0xFFFF0000.toInt(), s.pixel(50, 70))
+            s.tap(50f, 70f); s.pass(100); assertEquals(0, taps); assertEquals(0xFFFFFF00.toInt(), s.pixel(50, 70))
+            s.tap(200f, 70f); assertEquals(1, taps)
+            // A scroll that begins on the map moves the page and the map with it.
+            s.swipe(200f, 90f, 40f); val y = s.js("scrollY")!!.toFloat(); assertTrue(y in 30f..51f, "scrolled $y"); assertEquals(1, taps)
+            assertEquals(0xFF00FF00.toInt(), s.pixel(200, 200)); assertEquals(blue, s.pixel(200, 60))
+            // A script takes the place away and gives it back.
+            s.js("map.id = 'x'"); s.pass(100); assertNotEquals(blue, s.pixel(200, 40)); s.js("x.id = 'map'"); s.until("the map is back") { s.pixel(200, 40) == blue }
+            assertEquals(2, made)
+        }
+    }
 
     @Test fun showsAndScrolls() = Screen(long).use { s ->
         assertEquals(0xFFFF0000.toInt(), s.pixel(200, 100)); assertEquals(0xFF00FF00.toInt(), s.pixel(200, 250))

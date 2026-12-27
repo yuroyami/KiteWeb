@@ -1,5 +1,18 @@
+public final class io/github/yuroyami/kiteweb/compose/KiteWebContent {
+	public static final field $stable I
+	public final fun on (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract interface annotation class io/github/yuroyami/kiteweb/compose/KiteWebDsl : java/lang/annotation/Annotation {
+}
+
+public final class io/github/yuroyami/kiteweb/compose/KiteWebElements {
+	public static final field $stable I
+	public final fun element (Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V
+}
+
 public final class io/github/yuroyami/kiteweb/compose/KiteWebViewKt {
-	public static final fun KiteWebView (Lio/github/yuroyami/kiteweb/compose/KiteWebViewState;Landroidx/compose/ui/Modifier;Lio/github/yuroyami/kiteweb/compose/KiteWebViewOptions;Landroidx/compose/runtime/Composer;II)V
+	public static final fun KiteWebView (Lio/github/yuroyami/kiteweb/compose/KiteWebViewState;Landroidx/compose/ui/Modifier;Lio/github/yuroyami/kiteweb/compose/KiteWebViewOptions;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 	public static final fun rememberKiteWebViewState (Lio/github/yuroyami/kiteweb/host/KiteWebEngine;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Lio/github/yuroyami/kiteweb/compose/KiteWebViewState;
 }
 

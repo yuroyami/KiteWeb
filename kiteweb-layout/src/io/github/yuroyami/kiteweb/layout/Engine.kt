@@ -309,6 +309,7 @@ internal class Engine(val loop: TreeLoop, val book: FontBook, val source: Conten
         fun toBlock(i: Int) = if (whole) maxOf((i / ratio).toInt(), bp.block) else ((i - bp.inline).atLeastZero() / ratio + 0.5).toInt() + bp.block
         fun toInline(b: Int) = if (whole) maxOf((b * ratio).toInt(), bp.inline) else ((b - bp.block).atLeastZero() * ratio + 0.5).toInt() + bp.inline
         val fixedInline = if (s.fixedInline != INDEFINITE) s.fixedInline else inlineOf(box, st.inlineSize(d), s, bp, margins)
+            ?: if (!st.isInlineLevel && !st.isFloat && !st.isOutOfFlow && s.inline != INDEFINITE && box.element?.let { source.fillsLine(it) } == true) maxOf(s.inline - margins, bp.inline) else null
         val fixedBlock = if (s.fixedBlock != INDEFINITE) s.fixedBlock else blockOf(box, st.blockSize(d), s, bp) ?: if (s.fillsBlock && s.block != INDEFINITE && st.blockSize(d).isAuto) maxOf(s.block - st.margins(d, s.percentInline.orZero()).block, bp.block) else null
         val maxI = if (s.fixedInline != INDEFINITE) MAX_UNITS else inlineOf(box, st.maxInline(d), s, bp, margins) ?: MAX_UNITS
         val minI = if (s.fixedInline != INDEFINITE) 0 else inlineOf(box, st.minInline(d), s, bp, margins) ?: 0

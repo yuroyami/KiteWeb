@@ -113,6 +113,7 @@ internal class Painting(private val window: Window) : PaintSource {
         }
     }
 
+    override fun isSlot(e: KiteElement): Boolean = page.slots.has(e)
     override fun frame(e: KiteElement, width: Double, height: Double): PaintFrame? = window.children.firstOrNull { it.frame === e && !it.isClosed }?.painting?.frame()
     override fun selection(node: KiteText): IntRange? {
         val r = window.selection.shown ?: return null

@@ -44,6 +44,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     internal val loads = Loads(this)
     internal val frames = Frames(this)
     internal val workers = Workers(this)
+    internal val slots = Slots(this)
 
     /** The window whose script runs at the bottom of the stack. */
     internal var entry: Window? = null
@@ -354,7 +355,8 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
             is ToPage.Scroll -> scrolled(message)
             is ToPage.Visual -> loop.post { look(message) }
             is ToPage.GoTo -> { goTo = message; loop.wantFrame() }
-            is ToPage.Slot -> loop.post { slotSize(message) }
+            is ToPage.Slot -> loop.post { slots.sized(message) }
+            is ToPage.Elements -> loop.post { slots.choose(message) }
             is ToPage.Snapshot -> loop.post { snapshot(message) }
             is ToPage.Worker -> workers.receive(message)
             is ToPage.Database -> workers.answered(message)
@@ -396,7 +398,6 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     }
     /** Where an earlier visit was, until the page is as large again. */
     internal var goTo: ToPage.GoTo? = null
-    private fun slotSize(m: ToPage.Slot) = Unit
     private fun snapshot(m: ToPage.Snapshot) = Unit
 
     private val storages = HashMap<Pair<Int, String>, StorageArea>()

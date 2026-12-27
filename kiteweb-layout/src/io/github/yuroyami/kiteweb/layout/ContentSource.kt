@@ -17,6 +17,8 @@ public interface ContentSource {
     public fun isReplaced(e: KiteElement): Boolean = e.isHtml && e.localName in REPLACED
     /** The size of the content of [e], or null when there is none yet. */
     public fun natural(e: KiteElement): NaturalSize? = null
+    /** Whether [e], as a block without a width, is as wide as its parent. A picture is not. */
+    public fun fillsLine(e: KiteElement): Boolean = false
     /** Whether [value] is a picture that can stand in `content`. */
     public fun isImage(value: CssValue): Boolean = value is UrlValue || value is FunctionValue && (value.name.endsWith("gradient") || value.name == "image-set" || value.name == "-webkit-image-set" || value.name == "cross-fade")
     public fun natural(image: CssValue): NaturalSize? = null

@@ -77,6 +77,7 @@ public final class io/github/yuroyami/kiteweb/host/KiteWebPage : java/lang/AutoC
 	public final fun back ()Z
 	public fun close ()V
 	public final fun detach (Lio/github/yuroyami/kiteweb/host/PageView;)V
+	public final fun fill (Ljava/util/List;)V
 	public final fun forward ()Z
 	public final fun frame ()V
 	public final fun getConsole ()Lkotlinx/coroutines/flow/SharedFlow;

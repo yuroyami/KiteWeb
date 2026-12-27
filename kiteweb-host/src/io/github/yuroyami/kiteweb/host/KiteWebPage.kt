@@ -318,6 +318,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
         val options = buildJsonObject { put("paints", true); put("app", own); engine.siteCss(url)?.let { put("css", it) } }.toString()
         r.send(ToPage.Open(url.href(), html, referrer, "", scriptsRun, options))
         if (own) for ((a, n, _) in gifts) if (a.covers(url)) r.send(ToPage.Expose(n))
+        if (own) tellElements(r)
         if (restores != null && (restores.x != 0f || restores.y != 0f)) r.send(ToPage.GoTo(restores.x, restores.y))
         r.send(ToPage.Visible(isShown || view == null)); if (hasFocus) r.send(ToPage.Focus(true))
         mutable.update { PageState(url.href(), "", null, true, false, false, isForeign, url.hostname, body?.head?.isEncrypted ?: (url.scheme == "app"), scriptsRun) }
@@ -621,6 +622,14 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
 
     // ---- The bridge ----
 
+    private var elements = emptyList<Pair<Address, String>>()
+    private fun tellElements(r: Runner) { if (elements.isNotEmpty()) r.send(ToPage.Elements(elements.map { (a, s) -> if (!isForeign && a.covers(documentUrl)) s else "" })) }
+    /** The app fills the places of the elements that match a selector of this list, on the pages of its address. The view tells the numbers of the selectors. */
+    @InternalKiteWebApi
+    public fun fill(list: List<Pair<String, String>>) {
+        val all = list.map { (a, s) -> require(engine.isOwn(requireNotNull(KiteUrl.parse(a)) { "'$a' is not an address." })) { "$a is not a page of the app, so it cannot have composables." }; Address.of(a) to s }
+        lane.launch { val had = elements.isNotEmpty(); elements = all; runner?.let { r -> if (all.isEmpty() && had) r.send(ToPage.Elements(emptyList())) else tellElements(r) } }
+    }
     internal fun expose(a: Address, name: String, answer: suspend (String) -> String) {
         lane.launch { gifts.removeAll { it.first.toString() == a.toString() && it.second == name }; gifts.add(Triple(a, name, answer)); if (!isForeign && runner != null && a.covers(documentUrl)) runner?.send(ToPage.Expose(name)) }
     }

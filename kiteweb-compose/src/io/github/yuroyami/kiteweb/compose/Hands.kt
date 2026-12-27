@@ -55,11 +55,22 @@ internal class Hands(private val stage: Stage, private val scope: CoroutineScope
     }
 
     private fun send(kind: String, c: PointerInputChange, m: Int, clicks: Int = 0, at: Offset = c.position) {
+        if (isApps) return
         val p = stage.toCss(at)
         stage.page.send(ToPage.Pointer(kind, c.id.value.toInt(), if (c.type == PointerType.Stylus || c.type == PointerType.Eraser) "pen" else "touch", p.x, p.y, 0, if (kind == "up" || kind == "cancel") 0 else 1, c.pressure, m, clicks))
     }
 
+    /** Whether the finger or the mouse belongs to a composable of the app. A scroll that begins there still moves the page. */
+    private var isApps = false
+    /** Whether the page itself gets [e], although a composable of the app may lie below. It is asked before [event]. */
+    fun isPages(e: PointerEvent): Boolean {
+        val c = e.changes.firstOrNull() ?: return true
+        if (if (c.type == PointerType.Mouse) buttons == 0 else down.isEmpty()) isApps = stage.isApps(c.position)
+        return !isApps
+    }
+
     fun event(e: PointerEvent) {
+        if (stage.fills.isEmpty()) isApps = false
         val c = e.changes.firstOrNull() ?: return
         if (c.type == PointerType.Mouse) mouse(e, c) else touch(e)
     }
@@ -82,16 +93,16 @@ internal class Hands(private val stage: Stage, private val scope: CoroutineScope
             holdJob?.cancel(); askJob?.cancel(); mode = Mode.Pinches; c.consume(); return
         }
         if (down.size > 1) { if (mode == Mode.Page) send("down", c, m); return }
-        onDown()
+        if (!isApps) onDown()
         // A finger that stops a page in motion does not tap on it.
         isQuiet = flingJob?.isActive == true; flingJob?.cancel()
         first = c.id; start = c.position; last = c.position; mode = Mode.Waits; isTaken = false; asked = 1; answered = 0
-        flags = stage.flags(c.position); chain = stage.chain(c.position)
+        flags = if (isApps) 0 else stage.flags(c.position); chain = stage.chain(c.position)
         tracker = VelocityTracker(); tracker.addPosition(c.uptimeMillis, c.position)
         taps = if (c.uptimeMillis - tapTime < 300 && (c.position - tapAt).getDistance() < near) taps + 1 else 1
         send("down", c, m, if (isQuiet) 0 else taps)
         holdJob?.cancel()
-        holdJob = scope.launch { delay(500); if (mode == Mode.Waits && down.size == 1) { mode = Mode.Holds; send("hold", c, m) } }
+        holdJob = scope.launch { delay(500); if (!isApps && mode == Mode.Waits && down.size == 1) { mode = Mode.Holds; send("hold", c, m) } }
     }
     private fun move(c: PointerInputChange, m: Int) {
         if (c.id != first) { if (mode == Mode.Page) send("move", c, m); return }
@@ -122,7 +133,7 @@ internal class Hands(private val stage: Stage, private val scope: CoroutineScope
     private fun begin() {
         askJob?.cancel(); mode = Mode.Scrolls
         val p = stage.toCss(last)
-        stage.page.send(ToPage.Pointer("cancel", first.value.toInt(), "touch", p.x, p.y, 0, 0, 0f, 0, 0))
+        if (!isApps) stage.page.send(ToPage.Pointer("cancel", first.value.toInt(), "touch", p.x, p.y, 0, 0, 0f, 0, 0))
         val d = last - start; val l = d.getDistance()
         if (l > slop) drag(d * ((l - slop) / l))
     }
@@ -144,7 +155,7 @@ internal class Hands(private val stage: Stage, private val scope: CoroutineScope
         if (c.id != first) { if (mode == Mode.Page) send("up", c, m); return }
         holdJob?.cancel(); askJob?.cancel()
         when (mode) {
-            Mode.Waits -> { send("up", c, m, if (isQuiet) 0 else taps); tapAt = c.position; tapTime = c.uptimeMillis; if (!isQuiet) c.consume() }
+            Mode.Waits -> { send("up", c, m, if (isQuiet) 0 else taps); tapAt = c.position; tapTime = c.uptimeMillis; if (!isQuiet && !isApps) c.consume() }
             Mode.Asks, Mode.Page, Mode.Holds -> { send("up", c, m); c.consume() }
             Mode.Scrolls -> { if (!isLost) { tracker.addPosition(c.uptimeMillis, c.position); val v = tracker.calculateVelocity(); fling(Velocity(if (axisX) v.x else 0f, if (axisY) v.y else 0f)) }; isLost = false }
             Mode.Pinches -> Unit
@@ -179,7 +190,7 @@ internal class Hands(private val stage: Stage, private val scope: CoroutineScope
     /** The gesture ended from outside. */
     fun cancel() {
         holdJob?.cancel(); askJob?.cancel()
-        if (down.isNotEmpty() && mode != Mode.Scrolls && mode != Mode.Pinches) { val p = stage.toCss(last); stage.page.send(ToPage.Pointer("cancel", first.value.toInt(), "touch", p.x, p.y, 0, 0, 0f, 0, 0)) }
+        if (!isApps && down.isNotEmpty() && mode != Mode.Scrolls && mode != Mode.Pinches) { val p = stage.toCss(last); stage.page.send(ToPage.Pointer("cancel", first.value.toInt(), "touch", p.x, p.y, 0, 0, 0f, 0, 0)) }
         down.clear(); mode = Mode.Waits; isLost = false
     }
 
@@ -191,6 +202,7 @@ internal class Hands(private val stage: Stage, private val scope: CoroutineScope
         fun tell(kind: String, button: Int, count: Int) = stage.page.send(ToPage.Pointer(kind, 1, "mouse", at.x, at.y, button, buttons, if (buttons != 0) 0.5f else 0f, m, count))
         val now = (if (e.buttons.isPrimaryPressed) 1 else 0) or (if (e.buttons.isSecondaryPressed) 2 else 0) or (if (e.buttons.isTertiaryPressed) 4 else 0) or (if (e.buttons.isBackPressed) 8 else 0) or (if (e.buttons.isForwardPressed) 16 else 0)
         val changed = now xor buttons
+        if (isApps && e.type != PointerEventType.Scroll) { if (e.type == PointerEventType.Press || e.type == PointerEventType.Release) buttons = now; return }
         val button = when { changed and 1 != 0 -> 0; changed and 4 != 0 -> 1; changed and 2 != 0 -> 2; changed and 8 != 0 -> 3; changed and 16 != 0 -> 4; else -> 0 }
         when (e.type) {
             PointerEventType.Press -> {
@@ -214,7 +226,7 @@ internal class Hands(private val stage: Stage, private val scope: CoroutineScope
     private var wheelRest = Offset.Zero; private var wheelChain = emptyList<Int>(); private var wheelJob: Job? = null; private var wheelIsTaken = false; private var wheelTime = 0L
     private fun wheel(c: PointerInputChange, m: Int) {
         val d = c.scrollDelta / wheelUnitsPerNotch * NOTCH
-        if (d == Offset.Zero) return
+        if (d == Offset.Zero || isApps && c.isConsumed) return
         c.consume(); flingJob?.cancel()
         if (m and (2 or 8) != 0 && stage.mayZoom && d.y != 0f) { stage.zoomBy(if (d.y < 0) 1.1f else 1 / 1.1f, c.position); return }
         val by = if (m and 1 != 0 && d.x == 0f) Offset(d.y, 0f) else d
@@ -222,8 +234,8 @@ internal class Hands(private val stage: Stage, private val scope: CoroutineScope
         // Notches that follow each other go to the same box, although another one may be under the pointer by now.
         if (c.uptimeMillis - wheelTime > 400) wheelChain = stage.chain(c.position)
         wheelTime = c.uptimeMillis
-        stage.page.send(ToPage.Wheel(at.x, at.y, by.x, by.y, m))
-        if (stage.flags(c.position) and 1 == 0) { roll(by); return }
+        if (!isApps) stage.page.send(ToPage.Wheel(at.x, at.y, by.x, by.y, m))
+        if (isApps || stage.flags(c.position) and 1 == 0) { roll(by); return }
         wheelRest += by
         if (wheelJob?.isActive != true) wheelJob = scope.launch { delay(200); val r = wheelRest; wheelRest = Offset.Zero; roll(r) }
     }

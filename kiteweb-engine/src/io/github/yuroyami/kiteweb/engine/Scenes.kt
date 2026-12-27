@@ -30,7 +30,8 @@ internal class Scenes(private val page: Page) {
     fun forget() { fonts.clear(); pictures.clear(); letters.clear() }
     fun scroller(id: Int): Any? = scrollers.entries.firstOrNull { it.value == id }?.key
     private var scrollerCount = 0
-    val slots = HashMap<Int, KiteElement>()
+    /** The number of a box that scrolls, or of one that the app fills. */
+    fun numberOf(e: KiteElement): Int = scrollers.getOrPut(e) { ++scrollerCount }
 
     /** The whole [frame], or only the part between the heights [from] and [to] of the page. */
     fun frame(frame: PaintFrame, scrolls: Int, from: Double, to: Double, regions: (space: (SpaceNode?) -> Int) -> List<SceneRegion>): ByteArray {
@@ -246,7 +247,7 @@ internal class Scenes(private val page: Page) {
             }
             is Item.Image -> picture(i.picture, i.sx, i.sy, i.sw, i.sh, i.to, i.scaling)
             is Item.Shadow -> SceneItem.Shadow(box(i.figure), i.sigma.toFloat(), i.argb, box(i.cut), i.isInner)
-            is Item.Slot -> SceneItem.Slot(scrollers.getOrPut(i.element) { ++scrollerCount }.also { slots[it] = i.element }, box(i.box))
+            is Item.Slot -> SceneItem.Slot(numberOf(i.element), box(i.box))
         }
         private fun picture(p: Picture, sx: Double, sy: Double, sw: Double, sh: Double, to: RoundRect, scaling: Scaling): SceneItem? {
             if (to.isEmpty || sw <= 0 || sh <= 0) return null

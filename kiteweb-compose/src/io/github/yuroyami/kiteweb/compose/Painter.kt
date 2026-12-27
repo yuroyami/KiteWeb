@@ -43,12 +43,16 @@ internal fun path(verbs: ByteArray, p: FloatArray, isEvenOdd: Boolean, up: Float
 internal class Painter(private val assets: Assets) {
     private val paths = HashMap<Any, Path>()
     private val shaders = HashMap<Any, Shader>()
-    /** Where the places of the app are, in the pixels of the canvas. */
-    val slots = LinkedHashMap<Int, Pair<FloatArray, SceneShape.Box>>()
+    /**
+     * Draws a scene. With [cuts], the numbers of places that the app fills now, it draws only what lies between two of them:
+     * [part] 0 is everything below the first one, and the last part everything above the last one.
+     */
+    fun draw(canvas: Canvas, scene: Scene, base: FloatArray, bounds: Rect, scroll: (SceneSpace.Scroll) -> Offset?, cuts: List<Int> = emptyList(), part: Int = 0) {
+        val firsts = if (cuts.isEmpty()) null else IntArray(scene.chunks.size + 1).also { var n = 0; for ((i, c) in scene.chunks.withIndex()) { it[i] = n; n += c.items.count { x -> x is SceneItem.Slot && x.id in cuts } }; it[scene.chunks.size] = n }
+        Run(canvas, scene, Places(scene, base, scroll), bounds, sizeOf(base), 0, firsts, cuts, part).all()
+    }
 
-    fun draw(canvas: Canvas, scene: Scene, base: FloatArray, bounds: Rect, scroll: (SceneSpace.Scroll) -> Offset?) { slots.clear(); Run(canvas, scene, Places(scene, base, scroll), bounds, sizeOf(base), 0).all() }
-
-    private inner class Run(var canvas: Canvas, val scene: Scene, val places: Places, val bounds: Rect, val pixel: Float, val depth: Int) {
+    private inner class Run(var canvas: Canvas, val scene: Scene, val places: Places, val bounds: Rect, val pixel: Float, val depth: Int, val firsts: IntArray? = null, val cuts: List<Int> = emptyList(), val part: Int = 0) {
         private val layers = scene.layers
         private var clip = -2
         private var pushed = 0
@@ -59,15 +63,17 @@ internal class Painter(private val assets: Assets) {
         /** The layer of [c] that lies directly in [outer], or -1. */
         private fun inner(layer: Int, outer: Int): Int { var x = layer; while (x >= 0 && layers[x].parent != outer) x = layers[x].parent; return x }
 
+        /** Whether something between these chunks belongs to the part that is drawn. */
+        private fun concerns(from: Int, to: Int) = firsts == null || part >= firsts[from] && part <= firsts[to]
         private fun group(from: Int, to: Int, outer: Int, level: Int) {
             var i = from
             while (i < to) {
                 val c = scene.chunks[i]
                 // Hardly a page has a hundred layers in each other, and the stack of the UI thread has an end.
                 val l = if (c.layer == outer || level > 60) -1 else inner(c.layer, outer)
-                if (l < 0) { chunk(c); i++; continue }
+                if (l < 0) { if (concerns(i, i + 1)) chunk(c, i); i++; continue }
                 var end = i + 1; while (end < to && inner(scene.chunks[end].layer, outer) == l) end++
-                layer(layers[l], l, i, end, level)
+                if (concerns(i, end)) layer(layers[l], l, i, end, level)
                 i = end
             }
             unclip()
@@ -128,13 +134,14 @@ internal class Painter(private val assets: Assets) {
         // ---- Items ----
 
         private fun concat(m: FloatArray) { canvas.concat(Matrix(m)) }
-        private fun chunk(c: SceneChunk) {
+        private fun chunk(c: SceneChunk, at: Int) {
             if (places.isAway(c.space)) return
             clip(c.clip)
             val m = places.of(c.space)
             canvas.save(); concat(m)
             val straight = isStraight(m)
-            for (i in c.items) item(i, m, straight)
+            var seen = firsts?.get(at) ?: 0
+            for (i in c.items) { if (i is SceneItem.Slot && i.id in cuts) seen++ else if (firsts == null || seen == part) item(i, m, straight) }
             canvas.restore()
         }
         private fun item(i: SceneItem, m: FloatArray, straight: Boolean) {
@@ -156,7 +163,7 @@ internal class Painter(private val assets: Assets) {
                 is SceneItem.Glyphs -> glyphs(i, m, straight)
                 is SceneItem.Image -> image(i, m, straight)
                 is SceneItem.Shadow -> shadow(i)
-                is SceneItem.Slot -> if (depth == 0) slots[i.id] = m to i.box
+                is SceneItem.Slot -> Unit
                 is SceneItem.Drawing -> {
                     if (depth > 16) return
                     canvas.save()

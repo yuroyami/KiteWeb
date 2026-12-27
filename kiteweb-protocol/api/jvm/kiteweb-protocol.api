@@ -959,6 +959,13 @@ public final class io/github/yuroyami/kiteweb/protocol/ToPage$Edit : io/github/y
 	public fun toBytes ()[B
 }
 
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Elements : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (Ljava/util/List;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getSelectors ()Ljava/util/List;
+	public fun toBytes ()[B
+}
+
 public final class io/github/yuroyami/kiteweb/protocol/ToPage$Ended : io/github/yuroyami/kiteweb/protocol/ToPage {
 	public fun <init> (I)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V

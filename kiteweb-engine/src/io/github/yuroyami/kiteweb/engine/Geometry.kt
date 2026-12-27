@@ -32,6 +32,7 @@ internal class Geometry(private val window: Window, private val styles: Styles) 
         isLayingOut = true
         try {
             // A script asks: the layout runs to its end.
+            if (window === page.top) page.slots.look()
             tree.update()
             fonts.update()
             layout.layout()
@@ -50,7 +51,9 @@ internal class Geometry(private val window: Window, private val styles: Styles) 
 
     // ---- What the layout asks ----
 
+    override fun fillsLine(e: KiteElement): Boolean = page.slots.has(e)
     override fun isReplaced(e: KiteElement): Boolean {
+        if (page.slots.has(e)) return true
         if (!e.isHtml) return false
         return when (e.localName) {
             "img" -> page.images.of(e).let { it != null && !it.hasFailed || e.attribute("alt").isNullOrEmpty() && (it != null || e.attribute("alt") != null || styles.tree.isQuirks || !e.attribute("src").isNullOrEmpty()) }
@@ -59,7 +62,7 @@ internal class Geometry(private val window: Window, private val styles: Styles) 
             else -> super.isReplaced(e)
         }
     }
-    override fun natural(e: KiteElement): NaturalSize? = when (e.localName) {
+    override fun natural(e: KiteElement): NaturalSize? = page.slots.natural(e) ?: when (e.localName) {
         "img", "input", "object" -> page.images.of(e)?.let { page.images.natural(it, page.images.densityOf(e)) } ?: NaturalSize(0.0, 0.0, null)
         "canvas" -> e.moreOrNull?.canvas?.takeIf { it.isGiven }?.let { NaturalSize(it.columns.toDouble(), it.rows.toDouble()) } ?: NaturalSize(side(e, "width", 300), side(e, "height", 150))
         else -> null

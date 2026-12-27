@@ -49,6 +49,9 @@ internal class Stage(val page: KiteWebPage) : PageView {
     var input by mutableStateOf<FromPage.Input?>(null)
     var menu by mutableStateOf<FromPage.Menu?>(null)
     var cursor by mutableStateOf("default")
+    /** The elements that the app fills, with the number of what it shows there. */
+    var fills by mutableStateOf(emptyList<Fill>()); private set
+    class Fill(val id: Int, val rule: Int) { var wanted: Size? = null }
     var zoom by mutableFloatStateOf(1f); private set
     /** The part of the window that a zoomed view shows begins here, in CSS pixels. */
     var look = Offset.Zero; private set
@@ -71,7 +74,7 @@ internal class Stage(val page: KiteWebPage) : PageView {
     private fun later(f: () -> Unit) { inbox.trySend(f) }
 
     override fun reset() = later {
-        assets = Assets(); offsets.clear(); lastScrolls = -1; marks = null; input = null; menu = null; cursor = "default"; tag = null; isStart = true; look = Offset.Zero
+        assets = Assets(); offsets.clear(); lastScrolls = -1; marks = null; input = null; menu = null; fills = emptyList(); cursor = "default"; tag = null; isStart = true; look = Offset.Zero
     }
     override fun receive(message: FromPage) {
         // What takes long happens here, on the thread of the engine.
@@ -85,6 +88,8 @@ internal class Stage(val page: KiteWebPage) : PageView {
             is FromPage.Selected -> { val m = marks(message); later { marks = m?.let { Marks(it.text, it.boxes, it.isCaret, it.isEditable, it.color, offsetOf(0)) } } }
             is FromPage.Input -> later { input = message }
             is FromPage.Menu -> later { menu = message }
+            is FromPage.Slots -> { val l = runCatching { Json.parseToJsonElement(message.json).jsonArray.map { it.jsonArray.let { p -> Fill(p[0].jsonPrimitive.int, p[1].jsonPrimitive.int) } } }.getOrNull().orEmpty()
+                later { val old = fills; fills = l.map { n -> old.firstOrNull { it.id == n.id && it.rule == n.rule } ?: n }; moves++ } }
             is FromPage.Cursor -> later { cursor = message.name }
             is FromPage.Clipboard -> later { onClipboard(message.text) }
             is FromPage.WantPaste -> later { onPaste() }
@@ -196,6 +201,16 @@ internal class Stage(val page: KiteWebPage) : PageView {
         val b = when (i) { is SceneItem.Fill -> { if ((i.brush as? SceneBrush.Flat)?.argb?.ushr(24) == 0) return false; i.shape as? SceneShape.Box ?: return false }; is SceneItem.Image -> i.box; is SceneItem.Slot -> i.box; else -> return false }
         return q.x >= b.left && q.x < b.right && q.y >= b.top && q.y < b.bottom
     }
+    /** Whether the topmost thing at [p] is a composable of the app. */
+    fun isApps(p: Offset): Boolean {
+        if (fills.isEmpty()) return false
+        val f = shown?.frame ?: return false; val at = places(f.scene)
+        for (c in f.scene.chunks.asReversed()) { val q = if (at.isAway(c.space)) null else at.inside(c.space, p); if (q != null) for (i in c.items.asReversed()) if (covers(i, q)) return i is SceneItem.Slot && slotPlaces(size).any { it.id == i.id && it.shows(p) } }
+        return false
+    }
+    /** Tells the page how large the composable at [fill] would like to be, in CSS pixels. */
+    fun want(fill: Fill, size: Size) { if (fill.wanted != size) { fill.wanted = size; page.send(ToPage.Slot(fill.id, size.width, size.height)) } }
+
     /** Whether the scroll of the window ends here even when nothing is left, because the page says so. */
     val keepsScroll: Boolean get() = (window?.flags ?: 0) and 1 != 0
     private val window: SceneSpace.Scroll? get() = shown?.frame?.scene?.spaces?.firstOrNull { it is SceneSpace.Scroll && it.id == 0 } as? SceneSpace.Scroll
