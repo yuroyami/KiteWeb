@@ -92,12 +92,17 @@ internal class Lines(private val flow: Flow) {
     private var isForced = false
     private var isLast = false
     private var gap = Floats.Gap(0, 0, 0, 0)
+    /** The floats that have their place already while the line around them goes down. */
+    private val stay = HashSet<InlineItem>()
 
     /** Makes one line. False when it goes to the next page. */
     private suspend fun line(): Boolean {
         val y = flow.top + flow.at
-        val count = flow.floats.count
-        val placedCount = flow.placed.size
+        val firstCount = flow.floats.count
+        val firstPlaced = flow.placed.size
+        var count = firstCount
+        var placedCount = firstPlaced
+        stay.clear()
         var top = y
         var tall = 1
         var tries = 0
@@ -110,7 +115,9 @@ internal class Lines(private val flow: Flow) {
             if (isNarrow && ++tries < 200) {
                 val overflows = width() > gap.width + 0
                 if (overflows) {
-                    flow.floats.reset(count); while (flow.placed.size > placedCount) flow.placed.removeAt(flow.placed.size - 1)
+                    // The floats of this line stay where they are, and only the line itself goes down.
+                    for (x in pieces) if (x.item.kind == InlineItem.Kind.FLOAT && waiting.none { it.first === x.item.box }) stay.add(x.item)
+                    count = flow.floats.count; placedCount = flow.placed.size
                     var down = flow.floats.find(flow.contentLeft, flow.contentRight, top, minOf(width(), flow.contentInline), maxOf(tall, 1), true).top
                     if (down <= top) down = nextEdge(top)
                     if (down < MAX_UNITS) { top = down; tall = 1; continue }
@@ -131,7 +138,7 @@ internal class Lines(private val flow: Flow) {
             val room = p.size - (p.used + rel)
             if (lineAscent + lineDescent > room && p.used + rel > 0) {
                 p.measure?.let { it.shortage = minOf(it.shortage, lineAscent + lineDescent - room); it.breaks++ }
-                flow.floats.reset(count); while (flow.placed.size > placedCount) flow.placed.removeAt(flow.placed.size - 1)
+                flow.floats.reset(firstCount); while (flow.placed.size > firstPlaced) flow.placed.removeAt(flow.placed.size - 1)
                 val orphans = box.css.number(P.ORPHANS).toInt()
                 if (lineCount in 0 until orphans && flow.s.token == null && p.used > 0) flow.orphan = true
                 flow.token = BreakToken(box, 0, emptyList(), 0, item = item, offset = offset)
@@ -206,7 +213,7 @@ internal class Lines(private val flow: Flow) {
                     nextPos = Pos(k, i.end); isLast = k >= c.items.size; break }
                 InlineItem.Kind.BLOCK -> { if (!fits(width()) && bestPos != null) { back(); break }; nextPos = Pos(k, i.start); isForced = true; break }
                 InlineItem.Kind.ABSOLUTE -> pieces.add(Piece(i, i.start, i.end, 0))
-                InlineItem.Kind.FLOAT -> {
+                InlineItem.Kind.FLOAT -> if (i in stay) pieces.add(Piece(i, i.start, i.end, 0)) else {
                     val f = flow.measureFloat(i.box)
                     // The float stands beside this line when it fits, and else below it.
                     val g = flow.floats.find(flow.contentLeft, flow.contentRight, maxOf(top, flow.floats.last), 0, 1)
