@@ -5,6 +5,7 @@ ResponseStart(id: Int, url: String, status: Int, statusText: String, headers: He
 ResponseData(id: Int, bytes: ByteArray) # The next bytes of an answer.
 ResponseEnd(id: Int, error: String?) # The answer has ended, with an error or without.
 Viewport(width: Float, height: Float, density: Float, screenWidth: Float, screenHeight: Float, settings: String) # The size of the view in CSS pixels, and in JSON what else media queries ask.
+Visual(x: Float, y: Float, width: Float, height: Float, scale: Float) # The part of the view that a person sees after zooming, for window.visualViewport.
 Frame(time: Double) # A picture is due. The time is in milliseconds since the page began.
 Pointer(kind: String, id: Int, device: String, x: Float, y: Float, button: Int, buttons: Int, pressure: Float, modifiers: Int, clicks: Int) # A finger, mouse or pen did something.
 Wheel(x: Float, y: Float, deltaX: Float, deltaY: Float, modifiers: Int) # A wheel or a trackpad.
@@ -45,6 +46,7 @@ WantFrame() # The page wants to draw, and asks for a Frame.
 Wake(time: Double) # The page has something to do at that time, in milliseconds since it began.
 Title(text: String) # The title changed.
 Icon(url: String) # The address of the icon changed.
+ViewportTag(content: String?) # What the viewport tag of the page says, or null without one. It comes before the first picture and after each change.
 Address(url: String, index: Int, length: Int, isNew: Boolean) # The page changed its own address, by a fragment or by history.pushState.
 Loading(state: Int) # 0 the page began to load, 1 the tree is complete, 2 everything has loaded.
 ContentSize(width: Float, height: Float) # The size of the whole page.

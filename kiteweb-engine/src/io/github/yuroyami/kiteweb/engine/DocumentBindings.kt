@@ -8,9 +8,11 @@ import io.github.yuroyami.kiteweb.protocol.*
 import io.github.yuroyami.kiteweb.script.*
 
 internal class Implementation(override val owner: KiteDocument) : WebObject("DOMImplementation")
+/** `window.visualViewport`. */
+internal class VisualView(val window: Window) : WebObject("VisualViewport") { override val owner: KiteNode get() = window.document }
 internal class Plain(iface: String, override val owner: KiteNode? = null) : WebObject(iface)
-internal class LocationObject(val window: Window) : WebObject("Location")
-internal class HistoryObject(val window: Window) : WebObject("History")
+internal class LocationObject(val window: Window) : WebObject("Location") { override val owner: KiteNode get() = window.document }
+internal class HistoryObject(val window: Window) : WebObject("History") { override val owner: KiteNode get() = window.document }
 
 private fun Window.windowFor(d: KiteDocument): Window? = page.windows.firstOrNull { it.document === d }
 
@@ -209,9 +211,10 @@ internal fun Behaviours.windows() {
     get<Window>("Window.location") { w -> w.singles.getOrPut("location") { LocationObject(w) } }
     set<Window>("Window.location") { w, c -> w.navigate(page.engine!!.string(c.realm, c.any(0))) }
     get<Window>("Window.history") { w -> w.singles.getOrPut("history") { HistoryObject(w) } }
-    get<Window>("Window.navigator") { w -> w.singles.getOrPut("navigator") { Plain("Navigator") } }
-    get<Window>("Window.clientInformation") { w -> w.singles.getOrPut("navigator") { Plain("Navigator") } }
-    get<Window>("Window.screen") { w -> w.singles.getOrPut("screen") { Plain("Screen") } }
+    get<Window>("Window.navigator") { w -> w.singles.getOrPut("navigator") { Plain("Navigator", w.document) } }
+    get<Window>("Window.clientInformation") { w -> w.singles.getOrPut("navigator") { Plain("Navigator", w.document) } }
+    get<Window>("Window.visualViewport") { w -> if (w.isClosed) null else w.singles.getOrPut("visualViewport") { VisualView(w) } }
+    get<Window>("Window.screen") { w -> w.singles.getOrPut("screen") { Plain("Screen", w.document) } }
     get<Window>("Window.origin") { it.origin.toString() }
     get<Window>("Window.isSecureContext") { it.origin.isTrustworthy }
     get<Window>("Window.crossOriginIsolated") { false }
@@ -278,6 +281,15 @@ internal fun Behaviours.windows() {
     get<WebObject>("Navigator.pdfViewerEnabled") { false }
     on<WebObject>("Navigator.javaEnabled") { _, _ -> false }
 
+    for (n in listOf("offsetLeft", "offsetTop", "pageLeft", "pageTop", "width", "height", "scale")) get<VisualView>("VisualViewport.$n") { v ->
+        val w = v.window; val s = page.visual?.takeIf { w.parent == null }
+        when (n) {
+            "offsetLeft" -> s?.x?.toDouble() ?: 0.0; "offsetTop" -> s?.y?.toDouble() ?: 0.0
+            "pageLeft" -> (s?.x ?: 0f) + w.geometry.ready().scrolled(null).first; "pageTop" -> (s?.y ?: 0f) + w.geometry.ready().scrolled(null).second
+            "width" -> s?.width?.toDouble() ?: w.size.first; "height" -> s?.height?.toDouble() ?: w.size.second
+            else -> s?.scale?.toDouble() ?: 1.0
+        }
+    }
     for (n in listOf("width", "availWidth")) get<WebObject>("Screen.$n") { page.viewport.screenWidth.toInt() }
     for (n in listOf("height", "availHeight")) get<WebObject>("Screen.$n") { page.viewport.screenHeight.toInt() }
     for (n in listOf("colorDepth", "pixelDepth")) get<WebObject>("Screen.$n") { 24 }

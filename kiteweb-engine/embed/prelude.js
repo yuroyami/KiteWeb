@@ -183,6 +183,9 @@ const heard = new Set();
 const blocks = new Set(['touchstart', 'touchmove', 'wheel', 'mousewheel']);
 function hear(t, name) { if (!heard.has(name)) { heard.add(name); H.listening(name); } }
 
+// A media query lives as long as somebody listens to it, even when the page did not keep it.
+const heardQueries = new Set();
+function keepQuery(t) { if (is(t, 'MediaQueryList')) heardQueries.add(t); }
 function addListener(target, name, callback, options) {
   if (options.signal?.aborted || callback == null) return;
   const all = listenersOf(target, true), list = all[name] ??= [];
@@ -192,7 +195,7 @@ function addListener(target, name, callback, options) {
   // A dispatch that runs goes over the old list.
   all[name] = [...list, l];
   if (!passive && blocks.has(name)) H.blocks(target);
-  hear(target, name);
+  hear(target, name); keepQuery(target);
   if (options.signal) onAbort(options.signal, () => removeListener(target, name, l));
 }
 function removeListener(target, name, l) {
@@ -200,6 +203,7 @@ function removeListener(target, name, l) {
   if (!list) return;
   l.gone = true;
   all[name] = list.filter(x => x !== l);
+  if (heardQueries.size && !all[name].length && heardQueries.has(target) && !keys(all).some(x => all[x].length)) heardQueries.delete(target);
 }
 function flatten(options) { return typeof options === 'object' && options !== null || typeof options === 'function' ? !!options.capture : !!options; }
 const targetOf = t => { t ??= G; if (!is(t, 'EventTarget')) throw type('Illegal invocation'); return t; };
@@ -274,6 +278,10 @@ function invokeAt(event, s, path, i, phase) {
   const found = innerInvoke(event, s, target, phase, s.type);
   if (!found && s.trusted && prefixed[s.type]) { const old = s.type; s.type = prefixed[old]; innerInvoke(event, s, target, phase, s.type); s.type = old; }
 }
+if (G.MediaQueryList) mix(MediaQueryList.prototype, {
+  addListener(callback) { if (callback != null) this.addEventListener('change', callback); },
+  removeListener(callback) { if (callback != null) this.removeEventListener('change', callback); },
+});
 function dispatch(target, event, override) {
   const s = stateOf(event);
   s.dispatch = true;
@@ -318,7 +326,7 @@ function setHandler(target, name, value) {
   const lists = listenersOf(target, true), l = all[name] = { f: G, capture: false, once: false, passive: false, gone: false, handler: true, value };
   lists[type] = [...lists[type] ?? [], l];
   if (blocks.has(type)) H.blocks(target);
-  hear(target, type);
+  hear(target, type); keepQuery(target);
 }
 function compile(target, name, l) {
   const { source } = l.value;

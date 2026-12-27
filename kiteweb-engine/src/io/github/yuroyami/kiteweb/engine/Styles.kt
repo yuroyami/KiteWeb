@@ -35,7 +35,7 @@ internal class Styles(private val window: Window) : TreeListener {
     fun environment(): MediaEnvironment {
         val v = page.viewport
         val size = window.size
-        return MediaEnvironment(size.first, size.second, v.density.toDouble(), v.screenWidth.toDouble(), v.screenHeight.toDouble(), page.isDark, isTouch = page.isTouch, reducesMotion = page.reducesMotion, runsScripts = page.scriptsAllowed && window.runsScripts)
+        return MediaEnvironment(size.first, size.second, v.density.toDouble(), v.screenWidth.toDouble(), v.screenHeight.toDouble(), page.isDark, isTouch = page.isTouch, reducesMotion = page.reducesMotion, runsScripts = page.scriptsAllowed && window.runsScripts, safeArea = if (window.parent == null) page.safeArea else listOf(0.0, 0.0, 0.0, 0.0))
     }
     fun viewportChanged() {
         val old = tree.environment
@@ -265,7 +265,7 @@ internal class MediaQuery(val list: MediaList, private val styles: Styles) : Web
 
 // ---- Objects of the scripts ----
 
-internal class SheetObject(val sheet: StyleSheet) : WebObject("CSSStyleSheet") { val list = RuleList(sheet, sheet) }
+internal class SheetObject(val sheet: StyleSheet) : WebObject("CSSStyleSheet") { val list = RuleList(sheet, sheet); override val owner: KiteNode? get() = sheet.owner as? KiteNode }
 internal class RuleList(val holder: RuleHolder, val sheet: StyleSheet?) : WebObject("CSSRuleList")
 internal class RuleObject(val rule: CssRule, iface: String) : WebObject(iface) { val list by lazy { RuleList(rule as RuleHolder, rule.sheet) }; val style by lazy { styleOf(rule)?.let { StyleObject(it, this, null) } }; val media by lazy { MediaObject((rule as? MediaRule)?.media ?: (rule as ImportRule).media) { rule.sheet?.changed() } } }
 internal class MediaObject(val list: MediaList, val changed: () -> Unit) : WebObject("MediaList")

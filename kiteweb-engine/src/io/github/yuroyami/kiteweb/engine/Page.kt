@@ -323,7 +323,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
             is ToPage.Open -> open(message)
             is ToPage.Close -> close()
             is ToPage.ResponseStart, is ToPage.ResponseData, is ToPage.ResponseEnd -> loads.receive(message)
-            is ToPage.Viewport -> { val density = viewport.density; viewport = message; if (density != message.density) images.densityChanged(); isDark = "\"dark\":true" in message.settings; isTouch = "\"touch\":true" in message.settings; reducesMotion = "\"calm\":true" in message.settings; windows.forEach { it.styles.viewportChanged() }; loop.wantFrame() }
+            is ToPage.Viewport -> { val density = viewport.density; viewport = message; if (density != message.density) images.densityChanged(); isDark = "\"dark\":true" in message.settings; isTouch = "\"touch\":true" in message.settings; reducesMotion = "\"calm\":true" in message.settings; safeArea = SAFE.find(message.settings)?.let { m -> List(4) { m.groupValues[it + 1].toDoubleOrNull() ?: 0.0 } } ?: NONE; windows.forEach { it.styles.viewportChanged() }; loop.wantFrame() }
             is ToPage.Frame -> loop.frame(message.time)
             is ToPage.Evaluate -> loop.post { evaluate(message) }
             is ToPage.Expose -> top?.expose(message.name)
@@ -346,6 +346,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
             is ToPage.Bytes -> input.file(message)
             is ToPage.Ended -> loop.post { input.filesEnded(message.id) }
             is ToPage.Scroll -> scrolled(message)
+            is ToPage.Visual -> loop.post { look(message) }
             is ToPage.GoTo -> { goTo = message; loop.wantFrame() }
             is ToPage.Slot -> loop.post { slotSize(message) }
             is ToPage.Snapshot -> loop.post { snapshot(message) }
@@ -361,12 +362,26 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
         }
         w.geometry.scrolledByView(e, m.x.toDouble(), m.y.toDouble())
     }
+    /** What a person sees of the window, or null when that is all of it. */
+    internal var visual: ToPage.Visual? = null
+    private fun look(m: ToPage.Visual) {
+        val old = visual; visual = m
+        val w = top?.takeIf { !it.isClosed } ?: return
+        val v = w.singles["visualViewport"] ?: return
+        if (old?.width != m.width || old.height != m.height || old.scale != m.scale) w.fire(v, "resize")
+        if ((old?.x ?: 0f) != m.x || (old?.y ?: 0f) != m.y) w.fire(v, "scroll")
+    }
+    /** The space that bars or a notch take: top, right, bottom and left. */
+    internal var safeArea: List<Double> = NONE
+    private var viewportTag: String? = null; private var saidTag = false
     private var title = ""; private var icon: String? = null
     /** Tells the name and the icon of the page when they have changed. */
     internal fun tellName() {
         val d = top?.takeIf { !it.isClosed }?.document ?: return
         val t = d.title
         if (t != title) { title = t; host.send(FromPage.Title(t)) }
+        val tag = d.head?.children?.lastOrNull { e -> e is KiteElement && e.isHtml("meta") && e.attribute("name").equals("viewport", ignoreCase = true) && e.attribute("content") != null }?.let { (it as KiteElement).attribute("content") }
+        if (!saidTag || tag != viewportTag) { saidTag = true; viewportTag = tag; host.send(FromPage.ViewportTag(tag)) }
         val i = (d.head?.children ?: return).filterIsInstance<KiteElement>().lastOrNull { e -> e.isHtml("link") && e.attribute("href") != null && e.attribute("rel").orEmpty().lowercase().split(' ').let { "icon" in it } }?.let { resolve(d, it.attribute("href")!!) }
         if (i != icon && i != null) { icon = i; host.send(FromPage.Icon(i)) }
     }
@@ -446,3 +461,6 @@ internal inline fun Page.guard(window: Window, run: () -> Unit) {
         console(window, "error", "The page is too large: ${e.message}")
     }
 }
+
+private val NONE = listOf(0.0, 0.0, 0.0, 0.0)
+private val SAFE = Regex("\"safe\":\\[([-0-9.eE]+),([-0-9.eE]+),([-0-9.eE]+),([-0-9.eE]+)]")

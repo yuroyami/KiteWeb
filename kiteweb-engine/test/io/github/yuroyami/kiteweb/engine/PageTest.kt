@@ -166,4 +166,24 @@ class PageTest {
         assertEquals(emptyList(), log)
         assertEquals("[\"r\",\"text/xml\"]", eval("{ const d = frames[0].document.documentElement; [d.tagName, d.getAttribute('ran')] }"))
     }
+
+    /** What a page writes on an object of the browser stays, even when the page does not keep the object. */
+    @Test
+    fun objectsOfTheWindowStay() = onPage("<style>a{}</style>") {
+        eval("for (const o of [navigator, screen, location, history, document.styleSheets[0]]) o.mine = 1; self.n = 0; matchMedia('(min-width: 500px)').addListener(() => n++), 0")
+        page.collect()
+        assertEquals("[1,1,1,1,1]", eval("[navigator.mine, screen.mine, location.mine, history.mine, document.styleSheets[0].mine]"))
+        send(ToPage.Viewport(300f, 200f, 1f, 300f, 200f, "{}")); settle()
+        assertEquals("1", eval("n"))
+    }
+
+    @Test
+    fun viewportOfAPhone() = onPage("<meta name=Viewport content='width=device-width, initial-scale=2'><body style='padding-top:env(safe-area-inset-top);height:3000px'>") {
+        assertEquals(listOf<String?>("width=device-width, initial-scale=2"), messages.filterIsInstance<FromPage.ViewportTag>().map { it.content })
+        assertEquals("[0,1,true]", eval("self.seen = []; visualViewport.onresize = () => seen.push('resize'); visualViewport.onscroll = () => seen.push('scroll'); [visualViewport.offsetTop, visualViewport.scale, visualViewport.width === innerWidth]"))
+        send(ToPage.Visual(10f, 20f, 200f, 100f, 2f)); send(ToPage.Viewport(400f, 200f, 1f, 400f, 200f, "{\"safe\":[24,0,8,0]}")); settle()
+        assertEquals("[[\"resize\",\"scroll\"],20,2,200,\"24px\"]", eval("[seen, visualViewport.offsetTop, visualViewport.scale, visualViewport.width, getComputedStyle(document.body).paddingTop]"))
+        eval("document.querySelector('meta').remove(); document.body.append('x'), 0"); settle()
+        assertEquals(null, messages.filterIsInstance<FromPage.ViewportTag>().last().content)
+    }
 }

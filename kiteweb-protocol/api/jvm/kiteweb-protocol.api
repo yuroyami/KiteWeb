@@ -446,6 +446,13 @@ public final class io/github/yuroyami/kiteweb/protocol/FromPage$Uncaught : io/gi
 	public fun toBytes ()[B
 }
 
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$ViewportTag : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getContent ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
 public final class io/github/yuroyami/kiteweb/protocol/FromPage$Wake : io/github/yuroyami/kiteweb/protocol/FromPage {
 	public fun <init> (D)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
@@ -1125,6 +1132,17 @@ public final class io/github/yuroyami/kiteweb/protocol/ToPage$Visible : io/githu
 	public fun <init> (Z)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
 	public final fun isVisible ()Z
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Visual : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (FFFFF)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getHeight ()F
+	public final fun getScale ()F
+	public final fun getWidth ()F
+	public final fun getX ()F
+	public final fun getY ()F
 	public fun toBytes ()[B
 }
 

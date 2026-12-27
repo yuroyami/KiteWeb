@@ -87,11 +87,24 @@ public sealed interface ToPage : Message {
         }
     }
 
+    /** The part of the view that a person sees after zooming, for window.visualViewport. */
+    @InternalKiteWebApi
+    public class Visual(public val x: Float, public val y: Float, public val width: Float, public val height: Float, public val scale: Float) : ToPage {
+        override fun encode(to: ByteWriter) {
+            to.byte(6)
+            to.float(x)
+            to.float(y)
+            to.float(width)
+            to.float(height)
+            to.float(scale)
+        }
+    }
+
     /** A picture is due. The time is in milliseconds since the page began. */
     @InternalKiteWebApi
     public class Frame(public val time: Double) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(6)
+            to.byte(7)
             to.double(time)
         }
     }
@@ -100,7 +113,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Pointer(public val kind: String, public val id: Int, public val device: String, public val x: Float, public val y: Float, public val button: Int, public val buttons: Int, public val pressure: Float, public val modifiers: Int, public val clicks: Int) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(7)
+            to.byte(8)
             to.text(kind)
             to.int(id)
             to.text(device)
@@ -118,7 +131,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Wheel(public val x: Float, public val y: Float, public val deltaX: Float, public val deltaY: Float, public val modifiers: Int) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(8)
+            to.byte(9)
             to.float(x)
             to.float(y)
             to.float(deltaX)
@@ -131,7 +144,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Key(public val isDown: Boolean, public val key: String, public val code: String, public val keyCode: Int, public val modifiers: Int, public val isRepeat: Boolean, public val text: String) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(9)
+            to.byte(10)
             to.flag(isDown)
             to.text(key)
             to.text(code)
@@ -146,7 +159,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Text(public val text: String, public val isComposing: Boolean, public val start: Int, public val end: Int) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(10)
+            to.byte(11)
             to.text(text)
             to.flag(isComposing)
             to.int(start)
@@ -158,7 +171,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Edit(public val command: String, public val text: String) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(11)
+            to.byte(12)
             to.text(command)
             to.text(text)
         }
@@ -168,7 +181,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Scroll(public val node: Int, public val x: Float, public val y: Float) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(12)
+            to.byte(13)
             to.int(node)
             to.float(x)
             to.float(y)
@@ -179,7 +192,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Focus(public val isFocused: Boolean) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(13)
+            to.byte(14)
             to.flag(isFocused)
         }
     }
@@ -188,7 +201,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Visible(public val isVisible: Boolean) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(14)
+            to.byte(15)
             to.flag(isVisible)
         }
     }
@@ -197,7 +210,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Evaluate(public val id: Int, public val code: String, public val address: String) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(15)
+            to.byte(16)
             to.int(id)
             to.text(code)
             to.text(address)
@@ -208,7 +221,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Expose(public val name: String) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(16)
+            to.byte(17)
             to.text(name)
         }
     }
@@ -217,7 +230,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class ExposedResult(public val id: Int, public val json: String?, public val error: String?) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(17)
+            to.byte(18)
             to.int(id)
             to.textOrNull(json)
             to.textOrNull(error)
@@ -228,7 +241,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Post(public val json: String, public val origin: String) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(18)
+            to.byte(19)
             to.text(json)
             to.text(origin)
         }
@@ -238,7 +251,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Storage(public val area: Int, public val origin: String, public val entries: List<Pair<String, String>>) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(19)
+            to.byte(20)
             to.int(area)
             to.text(origin)
             to.pairs(entries)
@@ -249,7 +262,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class StorageChanged(public val origin: String, public val key: String?, public val value: String?, public val url: String) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(20)
+            to.byte(21)
             to.text(origin)
             to.textOrNull(key)
             to.textOrNull(value)
@@ -261,7 +274,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Cookies(public val url: String, public val text: String) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(21)
+            to.byte(22)
             to.text(url)
             to.text(text)
         }
@@ -271,7 +284,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class SocketOpen(public val id: Int, public val protocol: String, public val extensions: String) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(22)
+            to.byte(23)
             to.int(id)
             to.text(protocol)
             to.text(extensions)
@@ -282,7 +295,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class SocketMessage(public val id: Int, public val text: String?, public val bytes: ByteArray?) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(23)
+            to.byte(24)
             to.int(id)
             to.textOrNull(text)
             to.flag(bytes != null); if (bytes != null) to.bytes(bytes)
@@ -293,7 +306,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class SocketClosed(public val id: Int, public val code: Int, public val reason: String, public val wasClean: Boolean) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(24)
+            to.byte(25)
             to.int(id)
             to.int(code)
             to.text(reason)
@@ -305,7 +318,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Traverse(public val state: Int) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(25)
+            to.byte(26)
             to.int(state)
         }
     }
@@ -314,7 +327,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class GoTo(public val x: Float, public val y: Float) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(26)
+            to.byte(27)
             to.float(x)
             to.float(y)
         }
@@ -324,7 +337,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Slot(public val id: Int, public val width: Float, public val height: Float) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(27)
+            to.byte(28)
             to.int(id)
             to.float(width)
             to.float(height)
@@ -335,7 +348,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Snapshot(public val id: Int, public val width: Float, public val height: Float) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(28)
+            to.byte(29)
             to.int(id)
             to.float(width)
             to.float(height)
@@ -346,7 +359,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Bytes(public val id: Int, public val name: String, public val kind: String, public val bytes: ByteArray) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(29)
+            to.byte(30)
             to.int(id)
             to.text(name)
             to.text(kind)
@@ -358,7 +371,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Ended(public val id: Int) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(30)
+            to.byte(31)
             to.int(id)
         }
     }
@@ -375,31 +388,32 @@ public sealed interface ToPage : Message {
                 3 -> ResponseData(from.int(), from.bytes())
                 4 -> ResponseEnd(from.int(), from.textOrNull())
                 5 -> Viewport(from.float(), from.float(), from.float(), from.float(), from.float(), from.text())
-                6 -> Frame(from.double())
-                7 -> Pointer(from.text(), from.int(), from.text(), from.float(), from.float(), from.int(), from.int(), from.float(), from.int(), from.int())
-                8 -> Wheel(from.float(), from.float(), from.float(), from.float(), from.int())
-                9 -> Key(from.flag(), from.text(), from.text(), from.int(), from.int(), from.flag(), from.text())
-                10 -> Text(from.text(), from.flag(), from.int(), from.int())
-                11 -> Edit(from.text(), from.text())
-                12 -> Scroll(from.int(), from.float(), from.float())
-                13 -> Focus(from.flag())
-                14 -> Visible(from.flag())
-                15 -> Evaluate(from.int(), from.text(), from.text())
-                16 -> Expose(from.text())
-                17 -> ExposedResult(from.int(), from.textOrNull(), from.textOrNull())
-                18 -> Post(from.text(), from.text())
-                19 -> Storage(from.int(), from.text(), from.pairs())
-                20 -> StorageChanged(from.text(), from.textOrNull(), from.textOrNull(), from.text())
-                21 -> Cookies(from.text(), from.text())
-                22 -> SocketOpen(from.int(), from.text(), from.text())
-                23 -> SocketMessage(from.int(), from.textOrNull(), (if (from.flag()) from.bytes() else null))
-                24 -> SocketClosed(from.int(), from.int(), from.text(), from.flag())
-                25 -> Traverse(from.int())
-                26 -> GoTo(from.float(), from.float())
-                27 -> Slot(from.int(), from.float(), from.float())
-                28 -> Snapshot(from.int(), from.float(), from.float())
-                29 -> Bytes(from.int(), from.text(), from.text(), from.bytes())
-                30 -> Ended(from.int())
+                6 -> Visual(from.float(), from.float(), from.float(), from.float(), from.float())
+                7 -> Frame(from.double())
+                8 -> Pointer(from.text(), from.int(), from.text(), from.float(), from.float(), from.int(), from.int(), from.float(), from.int(), from.int())
+                9 -> Wheel(from.float(), from.float(), from.float(), from.float(), from.int())
+                10 -> Key(from.flag(), from.text(), from.text(), from.int(), from.int(), from.flag(), from.text())
+                11 -> Text(from.text(), from.flag(), from.int(), from.int())
+                12 -> Edit(from.text(), from.text())
+                13 -> Scroll(from.int(), from.float(), from.float())
+                14 -> Focus(from.flag())
+                15 -> Visible(from.flag())
+                16 -> Evaluate(from.int(), from.text(), from.text())
+                17 -> Expose(from.text())
+                18 -> ExposedResult(from.int(), from.textOrNull(), from.textOrNull())
+                19 -> Post(from.text(), from.text())
+                20 -> Storage(from.int(), from.text(), from.pairs())
+                21 -> StorageChanged(from.text(), from.textOrNull(), from.textOrNull(), from.text())
+                22 -> Cookies(from.text(), from.text())
+                23 -> SocketOpen(from.int(), from.text(), from.text())
+                24 -> SocketMessage(from.int(), from.textOrNull(), (if (from.flag()) from.bytes() else null))
+                25 -> SocketClosed(from.int(), from.int(), from.text(), from.flag())
+                26 -> Traverse(from.int())
+                27 -> GoTo(from.float(), from.float())
+                28 -> Slot(from.int(), from.float(), from.float())
+                29 -> Snapshot(from.int(), from.float(), from.float())
+                30 -> Bytes(from.int(), from.text(), from.text(), from.bytes())
+                31 -> Ended(from.int())
                 else -> throw ProtocolException("no message $number")
             }
             if (!from.isAtEnd) throw ProtocolException("a message is too long")
@@ -555,11 +569,20 @@ public sealed interface FromPage : Message {
         }
     }
 
+    /** What the viewport tag of the page says, or null without one. It comes before the first picture and after each change. */
+    @InternalKiteWebApi
+    public class ViewportTag(public val content: String?) : FromPage {
+        override fun encode(to: ByteWriter) {
+            to.byte(14)
+            to.textOrNull(content)
+        }
+    }
+
     /** The page changed its own address, by a fragment or by history.pushState. */
     @InternalKiteWebApi
     public class Address(public val url: String, public val index: Int, public val length: Int, public val isNew: Boolean) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(14)
+            to.byte(15)
             to.text(url)
             to.int(index)
             to.int(length)
@@ -571,7 +594,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Loading(public val state: Int) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(15)
+            to.byte(16)
             to.int(state)
         }
     }
@@ -580,7 +603,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class ContentSize(public val width: Float, public val height: Float) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(16)
+            to.byte(17)
             to.float(width)
             to.float(height)
         }
@@ -590,7 +613,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Navigate(public val url: String, public val target: String, public val method: String, public val body: ByteArray?, public val contentType: String, public val isReplacing: Boolean, public val byPerson: Boolean, public val referrer: String) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(17)
+            to.byte(18)
             to.text(url)
             to.text(target)
             to.text(method)
@@ -606,7 +629,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Traverse(public val delta: Int) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(18)
+            to.byte(19)
             to.int(delta)
         }
     }
@@ -615,7 +638,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class OpenWindow(public val url: String, public val name: String, public val features: String) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(19)
+            to.byte(20)
             to.text(url)
             to.text(name)
             to.text(features)
@@ -626,7 +649,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class CloseWindow : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(20)
+            to.byte(21)
         }
     }
 
@@ -634,7 +657,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Console(public val level: String, public val text: String, public val url: String, public val line: Int) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(21)
+            to.byte(22)
             to.text(level)
             to.text(text)
             to.text(url)
@@ -646,7 +669,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Uncaught(public val message: String, public val url: String, public val line: Int, public val stack: String) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(22)
+            to.byte(23)
             to.text(message)
             to.text(url)
             to.int(line)
@@ -658,7 +681,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Evaluated(public val id: Int, public val json: String?, public val error: String?) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(23)
+            to.byte(24)
             to.int(id)
             to.textOrNull(json)
             to.textOrNull(error)
@@ -669,7 +692,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Call(public val id: Int, public val name: String, public val json: String) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(24)
+            to.byte(25)
             to.int(id)
             to.text(name)
             to.text(json)
@@ -680,7 +703,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Post(public val json: String) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(25)
+            to.byte(26)
             to.text(json)
         }
     }
@@ -689,7 +712,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class StorageWrite(public val area: Int, public val origin: String, public val key: String?, public val value: String?) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(26)
+            to.byte(27)
             to.int(area)
             to.text(origin)
             to.textOrNull(key)
@@ -701,7 +724,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class CookieWrite(public val url: String, public val text: String) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(27)
+            to.byte(28)
             to.text(url)
             to.text(text)
         }
@@ -711,7 +734,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class SocketConnect(public val id: Int, public val url: String, public val protocols: String, public val origin: String) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(28)
+            to.byte(29)
             to.int(id)
             to.text(url)
             to.text(protocols)
@@ -723,7 +746,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class SocketSend(public val id: Int, public val text: String?, public val bytes: ByteArray?) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(29)
+            to.byte(30)
             to.int(id)
             to.textOrNull(text)
             to.flag(bytes != null); if (bytes != null) to.bytes(bytes)
@@ -734,7 +757,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class SocketClose(public val id: Int, public val code: Int, public val reason: String) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(30)
+            to.byte(31)
             to.int(id)
             to.int(code)
             to.text(reason)
@@ -745,7 +768,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Cursor(public val name: String) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(31)
+            to.byte(32)
             to.text(name)
         }
     }
@@ -754,7 +777,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Input(public val isActive: Boolean, public val kind: String, public val hint: String, public val x: Float, public val y: Float, public val width: Float, public val height: Float, public val text: String, public val start: Int, public val end: Int) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(32)
+            to.byte(33)
             to.flag(isActive)
             to.text(kind)
             to.text(hint)
@@ -772,7 +795,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Clipboard(public val text: String, public val html: String) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(33)
+            to.byte(34)
             to.text(text)
             to.text(html)
         }
@@ -782,7 +805,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class WantPaste : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(34)
+            to.byte(35)
         }
     }
 
@@ -790,7 +813,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Slots(public val json: String) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(35)
+            to.byte(36)
             to.text(json)
         }
     }
@@ -799,7 +822,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Picker(public val id: Int, public val kind: String, public val accept: String, public val value: String, public val options: String, public val isMultiple: Boolean) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(36)
+            to.byte(37)
             to.int(id)
             to.text(kind)
             to.text(accept)
@@ -813,7 +836,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Menu(public val x: Float, public val y: Float, public val link: String, public val picture: String, public val text: String, public val isEditable: Boolean) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(37)
+            to.byte(38)
             to.float(x)
             to.float(y)
             to.text(link)
@@ -827,7 +850,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Download(public val url: String, public val name: String, public val bytes: ByteArray?) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(38)
+            to.byte(39)
             to.text(url)
             to.text(name)
             to.flag(bytes != null); if (bytes != null) to.bytes(bytes)
@@ -838,7 +861,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Fullscreen(public val isOn: Boolean) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(39)
+            to.byte(40)
             to.flag(isOn)
         }
     }
@@ -847,7 +870,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Snapshot(public val id: Int, public val list: ByteArray, public val width: Float, public val height: Float) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(40)
+            to.byte(41)
             to.int(id)
             to.bytes(list)
             to.float(width)
@@ -859,7 +882,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class ScriptsEnded(public val reason: String) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(41)
+            to.byte(42)
             to.text(reason)
         }
     }
@@ -868,7 +891,7 @@ public sealed interface FromPage : Message {
     @InternalKiteWebApi
     public class Feature(public val name: String) : FromPage {
         override fun encode(to: ByteWriter) {
-            to.byte(42)
+            to.byte(43)
             to.text(name)
         }
     }
@@ -893,35 +916,36 @@ public sealed interface FromPage : Message {
                 11 -> Wake(from.double())
                 12 -> Title(from.text())
                 13 -> Icon(from.text())
-                14 -> Address(from.text(), from.int(), from.int(), from.flag())
-                15 -> Loading(from.int())
-                16 -> ContentSize(from.float(), from.float())
-                17 -> Navigate(from.text(), from.text(), from.text(), (if (from.flag()) from.bytes() else null), from.text(), from.flag(), from.flag(), from.text())
-                18 -> Traverse(from.int())
-                19 -> OpenWindow(from.text(), from.text(), from.text())
-                20 -> CloseWindow()
-                21 -> Console(from.text(), from.text(), from.text(), from.int())
-                22 -> Uncaught(from.text(), from.text(), from.int(), from.text())
-                23 -> Evaluated(from.int(), from.textOrNull(), from.textOrNull())
-                24 -> Call(from.int(), from.text(), from.text())
-                25 -> Post(from.text())
-                26 -> StorageWrite(from.int(), from.text(), from.textOrNull(), from.textOrNull())
-                27 -> CookieWrite(from.text(), from.text())
-                28 -> SocketConnect(from.int(), from.text(), from.text(), from.text())
-                29 -> SocketSend(from.int(), from.textOrNull(), (if (from.flag()) from.bytes() else null))
-                30 -> SocketClose(from.int(), from.int(), from.text())
-                31 -> Cursor(from.text())
-                32 -> Input(from.flag(), from.text(), from.text(), from.float(), from.float(), from.float(), from.float(), from.text(), from.int(), from.int())
-                33 -> Clipboard(from.text(), from.text())
-                34 -> WantPaste()
-                35 -> Slots(from.text())
-                36 -> Picker(from.int(), from.text(), from.text(), from.text(), from.text(), from.flag())
-                37 -> Menu(from.float(), from.float(), from.text(), from.text(), from.text(), from.flag())
-                38 -> Download(from.text(), from.text(), (if (from.flag()) from.bytes() else null))
-                39 -> Fullscreen(from.flag())
-                40 -> Snapshot(from.int(), from.bytes(), from.float(), from.float())
-                41 -> ScriptsEnded(from.text())
-                42 -> Feature(from.text())
+                14 -> ViewportTag(from.textOrNull())
+                15 -> Address(from.text(), from.int(), from.int(), from.flag())
+                16 -> Loading(from.int())
+                17 -> ContentSize(from.float(), from.float())
+                18 -> Navigate(from.text(), from.text(), from.text(), (if (from.flag()) from.bytes() else null), from.text(), from.flag(), from.flag(), from.text())
+                19 -> Traverse(from.int())
+                20 -> OpenWindow(from.text(), from.text(), from.text())
+                21 -> CloseWindow()
+                22 -> Console(from.text(), from.text(), from.text(), from.int())
+                23 -> Uncaught(from.text(), from.text(), from.int(), from.text())
+                24 -> Evaluated(from.int(), from.textOrNull(), from.textOrNull())
+                25 -> Call(from.int(), from.text(), from.text())
+                26 -> Post(from.text())
+                27 -> StorageWrite(from.int(), from.text(), from.textOrNull(), from.textOrNull())
+                28 -> CookieWrite(from.text(), from.text())
+                29 -> SocketConnect(from.int(), from.text(), from.text(), from.text())
+                30 -> SocketSend(from.int(), from.textOrNull(), (if (from.flag()) from.bytes() else null))
+                31 -> SocketClose(from.int(), from.int(), from.text())
+                32 -> Cursor(from.text())
+                33 -> Input(from.flag(), from.text(), from.text(), from.float(), from.float(), from.float(), from.float(), from.text(), from.int(), from.int())
+                34 -> Clipboard(from.text(), from.text())
+                35 -> WantPaste()
+                36 -> Slots(from.text())
+                37 -> Picker(from.int(), from.text(), from.text(), from.text(), from.text(), from.flag())
+                38 -> Menu(from.float(), from.float(), from.text(), from.text(), from.text(), from.flag())
+                39 -> Download(from.text(), from.text(), (if (from.flag()) from.bytes() else null))
+                40 -> Fullscreen(from.flag())
+                41 -> Snapshot(from.int(), from.bytes(), from.float(), from.float())
+                42 -> ScriptsEnded(from.text())
+                43 -> Feature(from.text())
                 else -> throw ProtocolException("no message $number")
             }
             if (!from.isAtEnd) throw ProtocolException("a message is too long")

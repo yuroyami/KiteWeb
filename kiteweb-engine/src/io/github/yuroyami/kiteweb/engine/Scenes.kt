@@ -7,6 +7,7 @@ import io.github.yuroyami.kitecanvas.pixels.PixelBuffer
 import io.github.yuroyami.kitecanvas.vector.*
 import io.github.yuroyami.kiteweb.base.*
 import io.github.yuroyami.kiteweb.css.Matrix
+import io.github.yuroyami.kiteweb.css.P
 import io.github.yuroyami.kiteweb.dom.KiteElement
 import io.github.yuroyami.kiteweb.layout.FontFace
 import io.github.yuroyami.kiteweb.paint.*
@@ -166,12 +167,18 @@ internal class Scenes(private val page: Page) {
                 val p = n.parent?.let { spaceIds.getValue(it) } ?: -1
                 val made = when (n) {
                     is SpaceNode.Transform -> SceneSpace.Transform(p, FloatArray(16) { n.matrix.m[it].toFloat() }, n.keepsDepth, n.hidesBack)
-                    is SpaceNode.Scroll -> SceneSpace.Scroll(p, (n.element ?: n.owner)?.let { e -> if (e === page.top?.geometry?.layout) 0 else scrollers.getOrPut(e) { ++scrollerCount } } ?: 0, n.x.toFloat(), n.y.toFloat(), n.minX.toFloat(), n.minY.toFloat(), maxOf(n.minX, n.maxX).toFloat(), maxOf(n.minY, n.maxY).toFloat(), box(n.port), 0, FloatArray(0), FloatArray(0))
+                    is SpaceNode.Scroll -> SceneSpace.Scroll(p, (n.element ?: n.owner)?.let { e -> if (e === page.top?.geometry?.layout) 0 else scrollers.getOrPut(e) { ++scrollerCount } } ?: 0, n.x.toFloat(), n.y.toFloat(), n.minX.toFloat(), n.minY.toFloat(), maxOf(n.minX, n.maxX).toFloat(), maxOf(n.minY, n.maxY).toFloat(), box(n.port), limits(n), FloatArray(0), FloatArray(0))
                     is SpaceNode.Sticky -> SceneSpace.Sticky(p, rule(n.rule))
                 }
                 spaceIds[n] = spaces.size; spaces.add(made)
             }
             return spaceIds.getValue(s)
+        }
+        /** Whether a scroll that comes to the end of this box goes on in the one around it: not when `overscroll-behavior` keeps it. */
+        private fun limits(n: SpaceNode.Scroll): Int {
+            val e = n.element ?: page.top?.document?.documentElement ?: return 0
+            val s = page.windows.firstOrNull { it.document === e.ownerDocument }?.styles?.tree?.shown(e) ?: return 0
+            return if (s.word(P.OVERSCROLL_BEHAVIOR_Y).let { it != null && it != "auto" } || s.word(P.OVERSCROLL_BEHAVIOR_X).let { it != null && it != "auto" }) 1 else 0
         }
         private fun rule(r: StickyRule): Int = ruleIds[r] ?: run {
             val outer = r.outer?.let { rule(it) } ?: -1
