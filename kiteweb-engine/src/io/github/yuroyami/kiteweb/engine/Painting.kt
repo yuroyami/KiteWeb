@@ -85,7 +85,7 @@ internal class Painting(private val window: Window) : PaintSource {
     override fun isBroken(e: KiteElement): Boolean = page.images.of(e)?.hasFailed == true
 
     private fun drawn(p: Picture, density: Double): Drawn? {
-        if (!p.isReady) return null
+        if (!p.isReady || p.isEmpty) return null
         return p.drawn.getOrPut(density) {
             val d = p.svg
             if (d != null) {

@@ -36,7 +36,7 @@ class TestPage(
                 }
             }
             is FromPage.Wake -> wake = message.time
-            is FromPage.WantFrame -> inbox.add(ToPage.Frame(0.0))
+            is FromPage.WantFrame -> frame = maxOf(lastFrame + 1000.0 / 60, if (lastFrame < 0) 0.0 else page.now())
             is FromPage.Console -> log.add(message.text)
             is FromPage.Uncaught -> log.add(message.message)
             else -> Unit
@@ -45,14 +45,21 @@ class TestPage(
 
     override fun ask(question: Question): Answer = Answer.Text(answer(if (question is Question.Dialog) question.text else "cookie"))
 
+    /** When the next frame comes, if the page wants one. */
+    private var frame: Double? = null
+    private var lastFrame = -1000.0
+
     /** Runs until nothing is left, or until [limit] milliseconds of the page have passed. */
     fun settle(limit: Double = 5000.0, until: () -> Boolean = { false }) {
         val end = time + limit
         while (!until()) {
-            while (inbox.isNotEmpty()) page.receive(pipe.pass(inbox.removeFirst().let { if (it is ToPage.Frame) ToPage.Frame(page.now()) else it }))
+            while (inbox.isNotEmpty()) page.receive(pipe.pass(inbox.removeFirst()))
+            frame?.let { if (it <= page.now()) { frame = null; lastFrame = page.now(); page.receive(pipe.pass(ToPage.Frame(lastFrame))) } }
             if (page.run(1000.0) || inbox.isNotEmpty()) continue
-            val w = wake ?: return
-            wake = null
+            // Nothing is due, so the clock goes to what comes next: a frame, 60 in a second, or a timer.
+            val f = frame; val t = wake
+            val w = if (f == null) t ?: return else if (t == null) f else minOf(f, t)
+            if (w == t) wake = null
             val now = page.now()
             if (w > now) time += w - now
             if (time > end) return

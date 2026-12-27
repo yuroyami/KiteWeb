@@ -305,6 +305,24 @@ KiteInternals: n
  m sizes - 1 o(Element)
  m flatDepth - 1 o(Element)
  m view - 3 o(Element)?o(Node)S
+ m motionMake - 2 bb
+ m motionRead - 2 iS
+ m motionDo - 3 iSa
+ m motionList - 3 ?o(Element)?So(Node)
+ m motionTime - 0
+ m motionDrop - 1 i
+ m effectMake - 0
+ m effectRead - 2 iS
+ m effectTarget - 1 i
+ m effectAim - 3 i?o(Element)?S
+ m effectWrite - 2 iS
+ m effectTiming - 2 iS
+ m effectFrames - 1 i
+ m effectSet - 2 iS
+ m effectPseudo - 1 S
+ m motionNames - 1 S
+ m motionEasing - 1 S
+ m motionCommit - 1 i
  m fonts - 0
  m fontMake - 2 Sz
  m fontPut - 2 ib

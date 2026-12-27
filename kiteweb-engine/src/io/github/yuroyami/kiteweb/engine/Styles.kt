@@ -485,7 +485,7 @@ internal fun Behaviours.styles() {
     }
 }
 
-private fun selectors(text: String): SelectorList? = SelectorParser(CssTokenizer.tokenize(text)).parseList()
+internal fun selectors(text: String): SelectorList? = SelectorParser(CssTokenizer.tokenize(text)).parseList()
 
 private fun Window.insert(sheet: StyleSheet, holder: RuleHolder, text: String, index: Int): Int {
     val n = sheet.insert(holder, text, index)

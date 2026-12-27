@@ -13,8 +13,15 @@ public class StyleData {
     public var style: ComputedStyle? = null; internal set
     /** The style without animations. */
     internal var base: ComputedStyle? = null
+    /** The style by the rules alone, without what animations put over it. */
+    public val own: ComputedStyle? get() = base
     internal var parent: ComputedStyle? = null
     internal var pseudos: HashMap<String, ComputedStyle?>? = null
+    /** The styles of pseudo-elements before the last change, and what the rules say about them. */
+    internal var pseudosBefore: HashMap<String, ComputedStyle?>? = null
+    internal var wasShown = false
+    /** Only an animation went on. */
+    internal var isTicking = false
     internal var isDirty = true
     /** Something below has to be looked at. */
     internal var hasDirtyBelow = true
@@ -23,6 +30,23 @@ public class StyleData {
     internal var writesAttribute = false
     /** A place for the boxes of the layout. */
     public var layout: Any? = null
+}
+
+/** What animations and transitions put over the rules of one element. All values are computed. */
+@InternalKiteWebApi
+public class StyleOverlay(
+    public val values: Map<Int, CssValue>, public val custom: Map<String, CustomValue>,
+    /** Transitions are stronger than `!important` rules. Animations are not. */
+    public val transitions: Map<Int, CssValue>, public val customTransitions: Map<String, CustomValue>,
+)
+
+/** The part that knows the running animations. */
+@InternalKiteWebApi
+public interface StyleAnimator {
+    /** [e] has the style [base] from its rules, and had [before] until now, both without animations. Null for [before] means that it was not shown. */
+    public fun styled(e: KiteElement, pseudo: String?, before: ComputedStyle?, base: ComputedStyle, isNew: Boolean): StyleOverlay?
+    /** [e] is not shown any more. */
+    public fun gone(e: KiteElement)
 }
 
 /** A custom property that was registered with `@property` or by a script. */
@@ -53,8 +77,7 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
     public val isQuirks: Boolean get() = document.quirksMode == QuirksMode.QUIRKS
     /** The size of the content box of a container, by the last layout. */
     public var containerSizes: ((KiteElement) -> Pair<Double, Double>?)? = null
-    /** Changes the style of an element that is animated. It gets the element, the pseudo-element, the style before and the new one. */
-    public var animator: ((KiteElement, String?, ComputedStyle?, ComputedStyle) -> ComputedStyle)? = null
+    public var animator: StyleAnimator? = null
     /** Called for each element whose style changed in [update]. */
     public var onRestyle: ((KiteElement, ComputedStyle?, ComputedStyle, Effect) -> Unit)? = null
     /** Called when something became dirty. */
@@ -107,6 +130,8 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
     /** `CSS.registerProperty()`. False when the name is taken. */
     public fun register(name: String, p: RegisteredProperty): Boolean { if (name in scriptRegistered) return false; scriptRegistered[name] = p; all(); return true }
 
+    /** What `@property` or a script says about the custom property [name]. */
+    public fun registration(name: String): RegisteredProperty? = registered[name]
     /** The `@keyframes` rule that [e] sees under [name]. */
     public fun keyframes(e: KiteElement, name: String): KeyframesRule? {
         var root: KiteNode? = rootOf(e)
@@ -161,7 +186,8 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
         while (up != null) { chain.add(up); val p = flatParent(up); if (p == null && up !== document.documentElement) return null; up = p }
         var parent: ComputedStyle = ComputedStyle.initial
         var root: ComputedStyle? = null
-        for (i in chain.indices.reversed()) { val s = one(chain[i], parent, root, null); if (root == null) root = s; parent = s }
+        var isShown = true
+        for (i in chain.indices.reversed()) { val s = one(chain[i], parent, root, null, isShown); if (root == null) root = s; parent = s; if (s[P.DISPLAY] == Keyword.NONE) isShown = false }
         return parent
     }
 
@@ -183,24 +209,52 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
         val root = document.documentElement?.let { data(it).style }
         var s = resolver.resolve(e, name, own, root, null)
         computations++
-        if (s != null) animator?.let { a -> s = a(e, name, null, s!!) }
+        val a = animator
+        if (a != null) {
+            val before = d.pseudosBefore?.get(name)
+            val base = s ?: return null.also { all[name] = null; d.pseudosBefore?.remove(name) }
+            if (d.wasShown) { a.styled(e, name, before, base, true)?.let { s = overlaid(e, name, own, root, base, it) }; (d.pseudosBefore ?: HashMap<String, ComputedStyle?>().also { d.pseudosBefore = it })[name] = base }
+        }
         all[name] = s
         return s
     }
 
-    private fun one(e: KiteElement, parent: ComputedStyle, root: ComputedStyle?, filter: AncestorFilter?): ComputedStyle {
+    private fun one(e: KiteElement, parent: ComputedStyle, root: ComputedStyle?, filter: AncestorFilter?, isShown: Boolean): ComputedStyle {
         val d = data(e)
         val old = d.style
-        if (old != null && !d.isDirty && d.parent === parent) return old
-        if (old != null && !d.isDirty && d.parent!!.inheritsLike(parent) && !(parentMatters(d.parent!!, parent))) { d.parent = parent; return old }
-        val base = resolver.resolve(e, null, parent, root, filter)!!
-        computations++
-        val s = animator?.invoke(e, null, d.base, base) ?: base
-        d.base = base; d.parent = parent; d.isDirty = false; d.pseudos = null
+        if (old != null && !d.isDirty && !d.isTicking && d.parent === parent && d.wasShown == isShown) return old
+        if (old != null && !d.isDirty && !d.isTicking && d.wasShown == isShown && d.parent!!.inheritsLike(parent) && !(parentMatters(d.parent!!, parent))) { d.parent = parent; return old }
+        val ticks = d.isTicking
+        val same = d.base?.takeIf { !d.isDirty && d.parent === parent }
+        val base = same ?: resolver.resolve(e, null, parent, root, filter)!!.also { computations++ }
+        var s = base
+        val a = animator
+        if (a != null) {
+            if (isShown) a.styled(e, null, if (d.wasShown) d.base else null, base, same == null)?.let { s = overlaid(e, null, parent, root, base, it) }
+            else if (d.wasShown) a.gone(e)
+        }
+        d.base = base; d.parent = parent; d.isDirty = false; d.isTicking = false; d.pseudos = null
+        d.wasShown = isShown
+        if (!isShown) d.pseudosBefore = null
         d.style = s
-        if (old !== s) { val effect = if (old == null) Effect.LAYOUT else old.difference(s); onRestyle?.invoke(e, old, s, effect) }
+        if (old !== s || ticks) { val effect = if (old == null) Effect.LAYOUT else old.difference(s); onRestyle?.invoke(e, old, s, effect) }
         return s
     }
+    private fun overlaid(e: KiteElement, pseudo: String?, parent: ComputedStyle, root: ComputedStyle?, base: ComputedStyle, o: StyleOverlay): ComputedStyle {
+        if (o.values.isEmpty() && o.custom.isEmpty() && o.transitions.isEmpty() && o.customTransitions.isEmpty()) return base
+        val isSimple = o.custom.isEmpty() && o.customTransitions.isEmpty() && o.values.keys.none { it in ENTANGLED } && o.transitions.keys.none { it in ENTANGLED } && (o.values.isEmpty() || base.dependence and ComputedStyle.HAS_IMPORTANT == 0)
+        if (isSimple) return base.with(o.values + o.transitions)
+        return resolver.resolve(e, pseudo, parent, root, null, overlay = o) ?: base
+    }
+    /** The style of [e] when the declarations of a keyframe count over all rules. */
+    public fun keyframe(e: KiteElement, pseudo: String?, block: DeclarationBlock): ComputedStyle? {
+        val d = data(e)
+        val parent = if (pseudo == null) d.parent ?: flatParent(e)?.let { data(it).style } ?: ComputedStyle.initial else d.style ?: return null
+        return resolver.resolve(e, pseudo, parent, document.documentElement?.takeIf { it !== e || pseudo != null }?.let { data(it).style }, null, keyframe = block)
+    }
+    /** What stands below [e] is not shown any more. */
+    private fun hide(e: KiteElement) { below(e) { val d = it.renderData as? StyleData; if (d != null && d.wasShown) { d.wasShown = false; d.pseudosBefore = null; animator?.gone(it) } } }
+
     /** The display and the place of the parent can change a child that inherits nothing new, and so can `inherit`. */
     private fun parentMatters(a: ComputedStyle, b: ComputedStyle): Boolean = a.groups.indices.any { !Properties.groupInherits[it] && a.groups[it] !== b.groups[it] && !a.groups[it].contentEquals(b.groups[it]) }
 
@@ -223,11 +277,11 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
         fun enter(e: KiteElement, parent: ComputedStyle, force: Boolean) {
             val d = data(e)
             val before = d.style
-            val s = if (force || d.isDirty || before == null || d.parent !== parent) one(e, parent, root, filter) else before
+            val s = if (force || d.isDirty || d.isTicking || before == null || d.parent !== parent || !d.wasShown) one(e, parent, root, filter, true) else before
             if (root == null) root = s
             val deeper = s !== before
             if (!deeper && !d.hasDirtyBelow) return
-            if (s[P.DISPLAY].isKeyword("none")) return
+            if (s[P.DISPLAY].isKeyword("none")) { if (before != null && before[P.DISPLAY] != Keyword.NONE) hide(e); return }
             d.hasDirtyBelow = false
             filter.push(e)
             stack.add(Open(e, s, flatChildren(e), 0, deeper))
@@ -408,7 +462,15 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
     public fun fontsChanged() { document.documentElement?.let { r -> dirtyFonts(r); below(r) { dirtyFonts(it) } }; resolver.clear() }
     private fun dirtyFonts(e: KiteElement) { if ((data(e).base?.dependence ?: 0) and ComputedStyle.USES_FONT != 0) dirty(e) }
     /** The animated style of [e] has to be made again. */
-    public fun animationChanged(e: KiteElement) { dirty(e) }
+    public fun animationChanged(e: KiteElement) {
+        if (!e.isConnected) return
+        val d = data(e)
+        if (d.isTicking) return
+        d.isTicking = true
+        // The style of a pseudo-element is made again when the layout asks for it.
+        d.pseudos = null
+        markUp(e)
+    }
 
     // ---- Changes ----
 
@@ -517,7 +579,7 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
 
     /** What left the page keeps its `style` object and nothing else. */
     private fun forget(n: KiteNode) {
-        fun one(e: KiteElement) { val d = e.renderData as? StyleData ?: return; d.style = null; d.base = null; d.parent = null; d.pseudos = null; d.isDirty = true; d.hasDirtyBelow = true; d.layout = null; e.shadowRoot?.let { indexes.remove(it) } }
+        fun one(e: KiteElement) { val d = e.renderData as? StyleData ?: return; if (d.wasShown) { d.wasShown = false; d.pseudosBefore = null; animator?.gone(e) }; d.style = null; d.base = null; d.parent = null; d.pseudos = null; d.isDirty = true; d.hasDirtyBelow = true; d.layout = null; e.shadowRoot?.let { indexes.remove(it) } }
         if (n is KiteElement) { one(n); below(n) { one(it) } }
     }
 
@@ -543,6 +605,8 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
     }
 
     public companion object {
+        /** Properties that others hang on, so that a change of them needs the whole cascade. */
+        private val ENTANGLED: Set<Int> by lazy { ((0 until Properties.computedCount).filter { ComputedStyle.GROUP[it] == ComputedStyle.GROUP[P.FONT_SIZE] && it != P.COLOR } + listOf(P.ZOOM, P.COLOR_SCHEME, P.WRITING_MODE, P.POSITION, P.FLOAT, P.DISPLAY, P.OVERFLOW_X, P.OVERFLOW_Y, P.CONTENT)).toSet() }
         /** Takes the new text of a `style` attribute, also in a page that nobody shows. */
         public fun styleAttributeChanged(e: KiteElement, text: String?) { val d = e.renderData as? StyleData ?: return; if (!d.writesAttribute) d.inline?.replace(text ?: "") }
         private val BROWSER: StyleSheet by lazy { shared(Embedded.browserCss()) }

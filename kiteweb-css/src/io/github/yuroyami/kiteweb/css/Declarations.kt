@@ -133,6 +133,8 @@ public class DeclarationBlock internal constructor(private var source: List<CssT
 
     public companion object {
         public fun parse(text: String, quirks: Boolean = false, base: String? = null): DeclarationBlock = DeclarationBlock(CssTokenizer.tokenize(text), ValueContext(quirks, base))
+        /** A block with the declarations [list], for a keyframe. */
+        public fun of(list: List<Declaration>): DeclarationBlock = empty().also { it.read(); it.list.addAll(list) }
         public fun empty(): DeclarationBlock = DeclarationBlock(emptyList(), ValueContext())
 
         /** The shorthands of a longhand, the widest one first. */

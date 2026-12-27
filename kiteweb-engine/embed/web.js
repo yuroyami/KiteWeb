@@ -1190,3 +1190,215 @@ assign(out, {
   fontSettled(n, state, left) { tellFonts(fontSet, n, state, left); },
   fontsReady() { tellFonts(fontSet, 0, '', 0); },
 });
+
+// ---- Animations ----
+
+const motionObjects = new Map(), motionGone = new FinalizationRegistry(n => { if (!motionObjects.get(n)?.deref()) { motionObjects.delete(n); H.motionDrop(n); } }), motionKept = new Set();
+const timeOf = (v, what) => { if (v === null || v === undefined) return null; v = +v; if (!Number.isFinite(v)) throw type(`Failed to set '${what}': The provided double value is non-finite.`); return v; };
+class AnimationTimeline { constructor(key) { if (key !== H) throw type('Illegal constructor'); } get currentTime() { return null; } get duration() { return null; } }
+expose(AnimationTimeline);
+class DocumentTimeline extends AnimationTimeline { #origin; constructor(options) { super(H); this.#origin = +(dictionary(options, 'DocumentTimeline').originTime ?? 0); } get currentTime() { return H.motionTime() - this.#origin; } }
+expose(DocumentTimeline);
+const mainTimeline = new DocumentTimeline();
+mix(proto('Document'), { get timeline() { return mainTimeline; } });
+
+const propertyName = k => k.startsWith('--') ? k : k === 'cssFloat' ? 'float' : k === 'cssOffset' ? 'offset' : k.includes('-') || k === 'float' || k === 'offset' ? null : (/^(webkit|moz|ms)[A-Z]/.test(k) ? '-' : '') + k.replace(/[A-Z]/g, c => '-' + c.toLowerCase());
+const attributeName = k => k.startsWith('--') ? k : k === 'float' ? 'cssFloat' : k === 'offset' ? 'cssOffset' : k.replace(/^-/, '').replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+const composites = ['replace', 'add', 'accumulate'];
+const easingOf = v => { v = str(v); const e = H.motionEasing(v); if (e === null) throw type(`'${v}' is not a valid value for easing`); return e; };
+const compositeOf = v => { v = str(v); if (v !== 'auto' && !composites.includes(v)) throw type(`The provided value '${v}' is not a valid enum value of type CompositeOperationOrAuto.`); return v; };
+const animatedKeys = o => {
+  const keys = new Map();
+  for (const k of Object.keys(o)) { const n = propertyName(k); if (n !== null) keys.set(n, k); }
+  if (!keys.size) return [];
+  const known = new Set(H.motionNames([...keys.keys()].join(',')));
+  return [...keys].filter(p => known.has(p[0])).sort((a, b) => a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0);
+};
+function readFrames(input) {
+  if (input === null || input === undefined) return [];
+  if (!isObject(input)) throw type('Keyframes must be an object, or null or undefined');
+  const out = [], method = input[iterator];
+  const offsetOf = v => { if (v === null || v === undefined) return null; v = +v; if (!Number.isFinite(v)) throw type('The provided double value is non-finite.'); return v; };
+  if (method !== null && method !== undefined) {
+    const it = method.call(input);
+    if (!isObject(it)) throw type('The iterator is not an object.');
+    for (;;) {
+      const r = it.next();
+      if (!isObject(r)) throw type('The iterator result is not an object.');
+      if (r.done) break;
+      const f = r.value;
+      if (f !== null && f !== undefined && !isObject(f)) throw type('Keyframes must be objects.');
+      if (f == null) { out.push({ offset: null, easing: 'linear', composite: 'auto', values: [] }); continue; }
+      const composite = f.composite, easing = f.easing, offset = f.offset;
+      const k = { composite: composite === undefined ? 'auto' : compositeOf(composite), easing: easing === undefined ? 'linear' : str(easing), offset: offsetOf(offset), values: [] };
+      for (const [n, a] of animatedKeys(f)) k.values.push([n, str(f[a])]);
+      out.push(k);
+    }
+  } else {
+    const list = v => v === undefined ? [] : isObject(v) && v[iterator] != null ? [...v] : [v];
+    const composite = list(input.composite).map(compositeOf), easing = list(input.easing).map(str), offset = list(input.offset).map(offsetOf);
+    const byOffset = new Map();
+    for (const [n, a] of animatedKeys(input)) {
+      const v = input[a]; if (v === undefined) continue;
+      const values = isObject(v) && v[iterator] != null ? [...v].map(str) : [str(v)];
+      values.forEach((x, i) => { const o = values.length === 1 ? 1 : i / (values.length - 1); let k = byOffset.get(o); if (!k) byOffset.set(o, k = { offset: null, computed: o, easing: 'linear', composite: 'auto', values: [] }); k.values.push([n, x]); });
+    }
+    out.push(...[...byOffset.values()].sort((a, b) => a.computed - b.computed));
+    out.forEach((k, i) => { if (i < offset.length) k.offset = offset[i]; if (easing.length) k.easing = easing[i % easing.length]; if (composite.length) k.composite = composite[i % composite.length]; });
+    for (const e of easing.slice(out.length)) easingOf(e);
+  }
+  let last = -Infinity;
+  for (const k of out) if (k.offset !== null) { if (k.offset < last) throw type('Offsets must be monotonically non-decreasing.'); last = k.offset; if (k.offset < 0 || k.offset > 1) throw type('Offsets must be null or in the range [0,1].'); }
+  for (const k of out) k.easing = easingOf(k.easing);
+  return out;
+}
+const timingFields = ['delay', 'direction', 'duration', 'easing', 'endDelay', 'fill', 'iterationStart', 'iterations'];
+function readTiming(o, out = []) {
+  const finite = (v, n) => { v = +v; if (!Number.isFinite(v)) throw type(`Failed to read the '${n}' property: The provided double value is non-finite.`); return v; };
+  const pick = (v, list, n) => { v = str(v); if (!list.includes(v)) throw type(`The provided value '${v}' is not a valid enum value of type ${n}.`); return v; };
+  const x = {}; for (const n of timingFields) { const v = o[n]; if (v !== undefined) x[n] = v; }
+  if ('delay' in x) x.delay = finite(x.delay, 'delay');
+  if ('direction' in x) x.direction = pick(x.direction, ['normal', 'reverse', 'alternate', 'alternate-reverse'], 'PlaybackDirection');
+  if ('duration' in x) { let v = x.duration; if (typeof v !== 'number') { const s = typeof v === 'object' && v !== null ? str(v) : v; v = typeof s === 'string' ? (s === 'auto' ? s : NaN) : +s; } if (v !== 'auto' && !(v >= 0)) throw type(`duration must be non-negative or auto.`); x.duration = v; }
+  if ('easing' in x) x.easing = easingOf(x.easing);
+  if ('endDelay' in x) x.endDelay = finite(x.endDelay, 'endDelay');
+  if ('fill' in x) x.fill = pick(x.fill, ['none', 'forwards', 'backwards', 'both', 'auto'], 'FillMode');
+  if ('iterationStart' in x) { x.iterationStart = finite(x.iterationStart, 'iterationStart'); if (x.iterationStart < 0) throw type('iterationStart must be non-negative.'); }
+  if ('iterations' in x) { x.iterations = +x.iterations; if (!(x.iterations >= 0)) throw type('iterationCount must be non-negative.'); }
+  for (const n of timingFields) if (n in x) out.push(n, String(x[n]));
+  return out.join('\0');
+}
+const framesText = list => list.map(k => [k.offset ?? '', k.easing, k.composite, k.values.length, ...k.values.flat()].join('\0')).join('\0');
+const pseudoOf = v => { if (v === null || v === undefined) return null; v = str(v); const p = H.effectPseudo(v); if (p === null) throw err('SyntaxError', `'${v}' is not a valid pseudo-element.`); return p; };
+let effectNumber, effectObject; const effectObjects = new Map(), effectGone = new FinalizationRegistry(n => { if (!effectObjects.get(n)?.deref()) effectObjects.delete(n); });
+class AnimationEffect {
+  #n;
+  constructor(key, n) { if (key !== H) throw type('Illegal constructor'); this.#n = n; effectObjects.set(n, new WeakRef(this)); effectGone.register(this, n); }
+  static { effectNumber = e => e.#n; }
+  getTiming() { return H.effectRead(this.#n, 'timing'); }
+  getComputedTiming() { return H.effectRead(this.#n, 'computed'); }
+  updateTiming(timing) { H.effectTiming(this.#n, readTiming(dictionary(timing, "updateTiming' on 'AnimationEffect"))); }
+}
+expose(AnimationEffect);
+class KeyframeEffect extends AnimationEffect {
+  constructor(target, keyframes, options) {
+    if (target === H) { super(H, keyframes); return; }
+    need(1, arguments, 'KeyframeEffect');
+    super(H, H.effectMake());
+    const n = effectNumber(this);
+    if (target instanceof KeyframeEffect) {
+      const o = effectNumber(target);
+      H.effectAim(n, H.effectTarget(o), H.effectRead(o, 'pseudo')?.slice(2) ?? null);
+      const t = H.effectRead(o, 'timing'); H.effectTiming(n, timingFields.flatMap(k => [k, String(t[k])]).join('\0'));
+      H.effectWrite(n, 'composite=' + target.composite); H.effectWrite(n, 'iterationComposite=' + target.iterationComposite);
+      H.effectSet(n, framesText(H.effectFrames(o).map(f => ({ offset: f[0], easing: f[2], composite: f[3], values: Object.entries(f[4]) }))));
+      return;
+    }
+    if (target !== null && !is(target, 'Element')) throw type("Failed to construct 'KeyframeEffect': parameter 1 is not of type 'Element'.");
+    setupEffect(n, target, keyframes, options);
+  }
+  static { effectObject = n => { if (n === null) return null; return effectObjects.get(n)?.deref() ?? new KeyframeEffect(H, n); }; }
+  get target() { return H.effectTarget(effectNumber(this)); } set target(v) { if (v != null && !is(v, 'Element')) throw type("Failed to set 'target': The provided value is not of type 'Element'."); H.effectAim(effectNumber(this), v ?? null, this.pseudoElement?.slice(2) ?? null); }
+  get pseudoElement() { return H.effectRead(effectNumber(this), 'pseudo'); } set pseudoElement(v) { const p = pseudoOf(v); H.effectAim(effectNumber(this), this.target, p); }
+  get composite() { return H.effectRead(effectNumber(this), 'composite'); } set composite(v) { v = str(v); if (composites.includes(v)) H.effectWrite(effectNumber(this), 'composite=' + v); }
+  get iterationComposite() { return H.effectRead(effectNumber(this), 'iterationComposite'); } set iterationComposite(v) { v = str(v); if (v === 'replace' || v === 'accumulate') H.effectWrite(effectNumber(this), 'iterationComposite=' + v); }
+  getKeyframes() { return H.effectFrames(effectNumber(this)).map(([offset, computedOffset, easing, composite, values]) => { const o = { offset, computedOffset, easing, composite }; for (const k in values) o[attributeName(k)] = values[k]; return o; }); }
+  setKeyframes(keyframes) { need(1, arguments, "setKeyframes' on 'KeyframeEffect"); H.effectSet(effectNumber(this), framesText(readFrames(keyframes))); }
+}
+const setupEffect = (n, target, keyframes, options) => {
+  const o = typeof options === 'number' ? { duration: options } : dictionary(options, 'KeyframeEffect');
+  let c = o.composite, i = o.iterationComposite;
+  if (c !== undefined) { c = str(c); if (!composites.includes(c)) throw type(`The provided value '${c}' is not a valid enum value of type CompositeOperation.`); }
+  if (i !== undefined) { i = str(i); if (i !== 'replace' && i !== 'accumulate') throw type(`The provided value '${i}' is not a valid enum value of type IterationCompositeOperation.`); }
+  const timing = readTiming(o), pseudo = pseudoOf(o.pseudoElement), frames = framesText(readFrames(keyframes));
+  H.effectAim(n, target, pseudo); if (timing) H.effectTiming(n, timing);
+  if (c) H.effectWrite(n, 'composite=' + c); if (i) H.effectWrite(n, 'iterationComposite=' + i);
+  H.effectSet(n, frames);
+};
+expose(KeyframeEffect);
+let motionNumber, motionObject, motionTold;
+class Animation extends G.EventTarget {
+  #n; #timeline = mainTimeline; #ready; #finished; #isDone = false;
+  constructor(effect = null, timeline = mainTimeline) {
+    super();
+    if (effect === H) this.#n = timeline;
+    else {
+      if (effect !== null && !(effect instanceof AnimationEffect)) throw type("Failed to construct 'Animation': parameter 1 is not of type 'AnimationEffect'.");
+      if (timeline !== null && !(timeline instanceof AnimationTimeline)) throw type("Failed to construct 'Animation': parameter 2 is not of type 'AnimationTimeline'.");
+      this.#n = H.motionMake(timeline instanceof DocumentTimeline, false); this.#timeline = timeline;
+      if (effect) H.motionDo(this.#n, 'effect', effectNumber(effect));
+    }
+    motionObjects.set(this.#n, new WeakRef(this)); motionGone.register(this, this.#n);
+    this.#renew('ready'); this.#renew('finished');
+    if (effect !== H || !H.motionRead(this.#n, 'pending')) this.#ready.resolve(this);
+    if (effect === H && H.motionRead(this.#n, 'playState') === 'finished') { this.#isDone = true; this.#finished.resolve(this); }
+  }
+  #renew(which) { const p = Promise.withResolvers(); p.promise.catch(() => {}); if (which === 'ready') this.#ready = p; else this.#finished = p; }
+  static {
+    motionNumber = a => a.#n;
+    motionObject = n => { if (n === null) return null; let a = motionObjects.get(n)?.deref(); if (!a) { const k = H.motionRead(n, 'kind'); a = new (k === 1 ? CSSAnimation : k === 2 ? CSSTransition : Animation)(H, n); } return a; };
+    motionTold = list => {
+      for (const [n, what, , current, time] of list) {
+        const a = motionObjects.get(n)?.deref(); if (!a) continue;
+        const abort = p => p.reject(err('AbortError', 'The user aborted a request.'));
+        const later = name => { const e = new AnimationPlaybackEvent(name, { currentTime: current, timelineTime: time }); motionEvents.push(() => fireAt(a, e)); H.wantFrame(); };
+        switch (what) {
+          case 'wait': motionKept.add(a); if (a.#isReady) { a.#renew('ready'); a.#isReady = false; } break;
+          case 'ready': a.#isReady = true; a.#ready.resolve(a); break;
+          case 'cancelReady': abort(a.#ready); a.#renew('ready'); a.#isReady = true; a.#ready.resolve(a); break;
+          case 'finish': case 'finishNow': if (!a.#isDone) { a.#isDone = true; a.#finished.resolve(a); later('finish'); } motionKept.delete(a); break;
+          case 'again': if (a.#isDone) { a.#isDone = false; a.#renew('finished'); motionKept.add(a); } break;
+          case 'cancel': abort(a.#finished); a.#renew('finished'); a.#isDone = false; later('cancel'); motionKept.delete(a); break;
+          case 'remove': later('remove'); break;
+        }
+      }
+    };
+  }
+  #isReady = true;
+  #do(name, v = null) { H.motionDo(this.#n, name, v); }
+  #read(name) { return H.motionRead(this.#n, name); }
+  get id() { return this.#read('id'); } set id(v) { this.#do('id', str(v)); }
+  get effect() { return effectObject(this.#read('effect')); } set effect(v) { if (v != null && !(v instanceof AnimationEffect)) throw type("Failed to set 'effect'"); this.#do('effect', v ? effectNumber(v) : null); }
+  get timeline() { return this.#timeline; } set timeline(v) { if (v != null && !(v instanceof AnimationTimeline)) throw type("Failed to set 'timeline'"); this.#timeline = v ?? null; this.#do('timeline', v instanceof DocumentTimeline); }
+  get startTime() { return this.#read('startTime'); } set startTime(v) { this.#do('startTime', timeOf(v, 'startTime')); }
+  get currentTime() { return this.#read('currentTime'); } set currentTime(v) { this.#do('currentTime', timeOf(v, 'currentTime')); }
+  get playbackRate() { return this.#read('playbackRate'); } set playbackRate(v) { v = +v; if (!Number.isFinite(v)) throw type("Failed to set the 'playbackRate' property on 'Animation': The provided double value is non-finite."); this.#do('playbackRate', v); }
+  get playState() { return this.#read('playState'); } get replaceState() { return this.#read('replaceState'); } get pending() { return this.#read('pending'); }
+  get overallProgress() { const t = this.currentTime, e = this.effect?.getComputedTiming().endTime; if (t === null || e === undefined) return null; return e === 0 ? (t < 0 ? 0 : 1) : e === Infinity ? 0 : Math.min(1, Math.max(0, t / e)); }
+  get ready() { return this.#ready.promise; } get finished() { return this.#finished.promise; }
+  cancel() { this.#do('cancel'); } finish() { this.#do('finish'); } play() { this.#do('play'); } pause() { this.#do('pause'); } reverse() { this.#do('reverse'); } persist() { this.#do('persist'); }
+  updatePlaybackRate(rate) { need(1, arguments, "updatePlaybackRate' on 'Animation"); rate = +rate; if (!Number.isFinite(rate)) throw type('The provided double value is non-finite.'); this.#do('updateRate', rate); }
+  commitStyles() { H.motionCommit(this.#n); }
+}
+onProperties(Animation, ['finish', 'cancel', 'remove']);
+expose(Animation);
+class CSSAnimation extends Animation { constructor(key, n) { if (key !== H) throw type('Illegal constructor'); super(key, n); } get animationName() { return H.motionRead(motionNumber(this), 'name'); } }
+expose(CSSAnimation);
+class CSSTransition extends Animation { constructor(key, n) { if (key !== H) throw type('Illegal constructor'); super(key, n); } get transitionProperty() { return H.motionRead(motionNumber(this), 'name'); } }
+expose(CSSTransition);
+class AnimationPlaybackEvent extends Event { #d; constructor(name, o) { need(1, arguments, 'AnimationPlaybackEvent'); super(name, o); o = dictionary(o, 'AnimationPlaybackEvent'); this.#d = [o.currentTime == null ? null : +o.currentTime, o.timelineTime == null ? null : +o.timelineTime]; } get currentTime() { return this.#d[0]; } get timelineTime() { return this.#d[1]; } }
+expose(AnimationPlaybackEvent);
+let motionEvents = [];
+const deepOf = o => { o = dictionary(o, 'getAnimations'); const p = o.pseudoElement == null ? '' : pseudoOf(o.pseudoElement) ?? ''; return p + ' ' + (o.subtree ? 'deep' : ''); };
+mix(proto('Element'), {
+  animate(keyframes, options) {
+    need(1, arguments, "animate' on 'Element");
+    const o = typeof options === 'number' ? {} : dictionary(options, 'animate');
+    const timeline = o.timeline === undefined ? mainTimeline : o.timeline;
+    if (timeline !== null && !(timeline instanceof AnimationTimeline)) throw type("Failed to read the 'timeline' property.");
+    const e = new KeyframeEffect(this, keyframes, options), a = new Animation(e, timeline);
+    if (o.id !== undefined) a.id = str(o.id);
+    a.play();
+    return a;
+  },
+  getAnimations(options) { return H.motionList(this, deepOf(options), this).map(motionObject); },
+});
+for (const C of ['Document', 'ShadowRoot']) mix(proto(C), { getAnimations() { return H.motionList(null, null, this).map(motionObject); } });
+assign(out, {
+  motionTold,
+  motionEvent(target, name, n, what, elapsedTime, pseudoElement, kind) {
+    const init = { bubbles: true, cancelable: kind === 1, elapsedTime, pseudoElement, animation: motionObject(n) };
+    fireAt(target, kind === 1 ? new G.AnimationEvent(name, { ...init, animationName: what }) : new G.TransitionEvent(name, { ...init, propertyName: what }));
+  },
+  motionEvents() { const list = motionEvents; motionEvents = []; for (const f of list) f(); },
+});

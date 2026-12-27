@@ -89,6 +89,8 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
     /** The boxes of the present document. */
     lateinit var geometry: Geometry
         private set
+    lateinit var animations: Animations
+        private set
     val painting: Painting by lazy { Painting(this) }
 
     /** The size of the window in CSS pixels. */
@@ -102,6 +104,8 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
         document = d
         styles = Styles(this)
         geometry = Geometry(this, styles)
+        animations = Animations(this)
+        styles.tree.animator = animations
         styles.added(d)
     }
 
@@ -149,6 +153,7 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
     private var handlerVersion = -1
     private val handlerNames = HashSet<String>()
 
+    fun hears(name: String) = mayHaveHandler(name)
     private fun mayHaveHandler(name: String): Boolean {
         val version = document.version
         if (handlerVersion != version) {
@@ -226,6 +231,8 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
             forEachInclusive(d) { if (it is KiteElement) it.isParserInserted = false; if (it is KiteElement && it.localName == "script") { it.isParserInserted = true; it.isAlreadyStarted = false; xmlScripts.add(it) } }
             replaceDocument(d)
             styles.added(d)
+            // The tree was made before the page knew it, so nothing told of its pictures.
+            page.images.inserted(d)
             pumpXml()
             forEachInclusive(d) { if (it is KiteElement && it.isFrame) page.frames.added(it) }
         } else pump()

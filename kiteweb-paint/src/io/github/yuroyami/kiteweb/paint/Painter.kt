@@ -354,7 +354,7 @@ public class Painter(private val layout: PageLayout, private val source: PaintSo
                     else {
                         // The parts of an inline box share one background that goes on from line to line.
                         val areas = if (b.kind == BoxKind.INLINE && b.pieces.size > 1 && s[Q.BACKGROUND_IMAGE] != Keyword.NONE && s.word(Q.BREAK) != "clone") spread(b, f, a) else a
-                        boxes.background(s, areas, if (areas !== a) a.border else null, fixed, asText)
+                        boxes.background(s, areas, if (areas !== a) a.border else null, fixed, asText, local = local(b, f, a, e))
                     }
                 }
                 if (!isPart) {
@@ -373,6 +373,15 @@ public class Painter(private val layout: PageLayout, private val source: PaintSo
             if (x is ColumnRules) rules(f, x, e)
             if (x is TableExtra && b.isTableWithJoinedBorders) g.lines.add(0, Entry(f, e.x, e.y, e.place, JOINED))
             if (s.word(Q.POINTER_EVENTS) != "none") closestOf(b)?.let { hits.add(HitArea(it, a.border, e.place.space, e.place.clip, pseudo = b.pseudo)) }
+        }
+        /** The space of the content of a box that scrolls, when a background goes with it. */
+        private fun local(b: LayoutBox, f: BoxFragment, a: BoxPainter.Areas, e: Entry): BoxPainter.Local? {
+            if (!b.scrolls || b.css[Q.BACKGROUND_ATTACHMENT].commaItems.none { it.isKeyword("local") }) return null
+            val space = inside(f, e.place, e.x, e.y).space ?: return null
+            val r = layout.scrollRange(b); val p = a.padding
+            val inner = RoundRect(p.left + minOf(0, r.x).toPx(), p.top + minOf(0, r.y).toPx(), p.right + maxOf(0, r.x + r.width).toPx(), p.bottom + maxOf(0, r.y + r.height).toPx())
+            fun d(q: RoundRect, o: RoundRect, k: Double) = RoundRect(o.left + (q.left - p.left) * k, o.top + (q.top - p.top) * k, o.right + (q.right - p.right) * k, o.bottom + (q.bottom - p.bottom) * k)
+            return BoxPainter.Local(space, BoxPainter.Areas(d(a.border, inner, 1.0), inner, d(a.content, inner, 1.0)))
         }
         private fun closestOf(b: LayoutBox): KiteNode? = b.element ?: if (b.pseudo != null) closest(b) else null
 
@@ -405,12 +414,12 @@ public class Painter(private val layout: PageLayout, private val source: PaintSo
         }
         /** All letters inside of a box, for a background that shows through them. */
         private fun letters(f: BoxFragment, x: Int, y: Int, ink: Ink) {
-            class At(val f: Fragment, val x: Int, val y: Int)
-            val stack = ArrayList<At>(); stack.add(At(f, x, y))
+            class At(val f: Fragment, val x: Int, val y: Int, val base: Int)
+            val stack = ArrayList<At>(); stack.add(At(f, x, y, y))
             while (stack.isNotEmpty()) {
                 val a = stack.removeAt(stack.size - 1)
-                if (a.f is TextFragment) texts.plain(a.f, a.x.toPx(), a.y.toPx(), ink)
-                else for (c in a.f.children) if ((c.fragment as? BoxFragment)?.box?.isOutOfFlow != true) stack.add(At(c.fragment, a.x + c.x, a.y + c.y))
+                if (a.f is TextFragment) texts.plain(a.f, a.x.toPx(), a.y.toPx(), a.base.toPx(), ink)
+                else for (c in a.f.children) if ((c.fragment as? BoxFragment)?.box?.isOutOfFlow != true) stack.add(At(c.fragment, a.x + c.x, a.y + c.y, (a.f as? LineFragment)?.let { l -> if (layoutIsVertical(c.fragment)) a.x + l.width - l.baseline else a.y + l.baseline } ?: a.base))
             }
         }
         private fun rules(f: BoxFragment, r: ColumnRules, e: Entry) {

@@ -35,7 +35,7 @@ internal class StyleResolver(private val tree: StyleTree) {
     fun clear() { cache.clear(); substituted.clear() }
 
     /** The style of [e], or of its [pseudo] element. Null when no rule makes the pseudo-element. */
-    fun resolve(e: KiteElement, pseudo: String?, parent: ComputedStyle, root: ComputedStyle?, filter: AncestorFilter?, starting: Boolean = false): ComputedStyle? {
+    fun resolve(e: KiteElement, pseudo: String?, parent: ComputedStyle, root: ComputedStyle?, filter: AncestorFilter?, starting: Boolean = false, overlay: StyleOverlay? = null, keyframe: DeclarationBlock? = null): ComputedStyle? {
         val version = tree.document.version.toLong()
         if (version != memoryOf) { memory.clear(); memoryOf = version }
         matched.clear()
@@ -43,7 +43,8 @@ internal class StyleResolver(private val tree: StyleTree) {
         if (pseudo != null && matched.none { it.origin != CssOrigin.HINT } && pseudo != "marker") return null
         matched.sortWith(NORMAL)
         val usesAttributes = matched.any { m -> m.style.declarations.any { it.value is TokenValue && usesAttr((it.value as TokenValue).tokens) } }
-        val key = if (usesAttributes || cache.size > 5000) null else Key(Array(matched.size) { matched[it].style }, parent, root == null, pseudo ?: parentDisplayKind(e))
+        this.overlay = overlay; this.keyframe = keyframe
+        val key = if (usesAttributes || cache.size > 5000 || overlay != null || keyframe != null) null else Key(Array(matched.size) { matched[it].style }, parent, root == null, pseudo ?: parentDisplayKind(e))
         if (key != null) cache[key]?.let { return it }
         val style = cascade(e, pseudo, parent, root)
         // What depends on the place or on the container is not the same for the next element with the same rules.
@@ -162,6 +163,14 @@ internal class StyleResolver(private val tree: StyleTree) {
 
     // ---- The cascade ----
 
+    /** What animations put over the rules, and the block of a keyframe whose values are asked for. */
+    private var overlay: StyleOverlay? = null
+    private var keyframe: DeclarationBlock? = null
+    private fun push(values: Map<Int, CssValue>, custom: Map<String, CustomValue>) {
+        for ((id, v) in values) push(Declaration(id, null, v, false), ANIMATED)
+        for ((n, v) in custom) push(Declaration(-1, n, TokenValue(v.tokens, v.text), false), ANIMATED)
+    }
+
     private val winner = arrayOfNulls<CssValue>(Properties.longhandCount)
     private val rank = IntArray(Properties.longhandCount)
     private var declared = arrayOfNulls<Declaration>(256)
@@ -177,8 +186,11 @@ internal class StyleResolver(private val tree: StyleTree) {
     private fun cascade(e: KiteElement, pseudo: String?, parent: ComputedStyle, root: ComputedStyle?): ComputedStyle {
         // The strongest declaration comes first.
         count = 0
+        overlay?.let { push(it.transitions, it.customTransitions) }
+        keyframe?.let { k -> val l = k.declarations; for (i in l.indices.reversed()) if (!l[i].isImportant) push(l[i], KEYFRAME) }
         val strong = matched.filter { m -> m.style.declarations.any { it.isImportant } }
         if (strong.isNotEmpty()) for (m in strong.sortedWith(IMPORTANT).asReversed()) { val l = m.style.declarations; for (i in l.indices.reversed()) if (l[i].isImportant) push(l[i], m) }
+        overlay?.let { push(it.values, it.custom) }
         for (k in matched.indices.reversed()) { val m = matched[k]; val l = m.style.declarations; for (i in l.indices.reversed()) if (!l[i].isImportant) push(l[i], m) }
 
         winner.fill(null)
@@ -234,7 +246,8 @@ internal class StyleResolver(private val tree: StyleTree) {
         for (id in MIXED) if (parent.groups[ComputedStyle.GROUP[id]] !== initial[ComputedStyle.GROUP[id]]) set(id, initial[ComputedStyle.GROUP[id]][ComputedStyle.SLOT[id]])
         /** Handles `inherit`, `initial` and `unset`. Null means that a value is left to compute. */
         fun apply(id: Int, v: CssValue, compute: (CssValue) -> CssValue) {
-            if (v is WideKeyword) {
+            if (level[rank[id]] === ANIMATED && winner[id] === v) set(id, v)
+            else if (v is WideKeyword) {
                 val inherits = v === WideKeyword.INHERIT || v !== WideKeyword.INITIAL && Properties[id].isInherited
                 if (inherits) set(id, parent[id]) else set(id, compute(Properties[id].initial))
             } else set(id, compute(v))
@@ -264,7 +277,8 @@ internal class StyleResolver(private val tree: StyleTree) {
         val mono = get(P.FONT_FAMILY).isKeyword("monospace"); val was = parent.groups.isNotEmpty() && parent[P.FONT_FAMILY].isKeyword("monospace")
         val familyFactor = if (mono == was || parent.dependence and ComputedStyle.FIXED_SIZE != 0) 1.0 else if (mono) 13.0 / 16 else 16.0 / 13
         var isFixed = parent.dependence and ComputedStyle.FIXED_SIZE != 0
-        if (size != null && !(size is WideKeyword && size !== WideKeyword.INITIAL)) {
+        if (size != null && level[rank[P.FONT_SIZE]] === ANIMATED) { set(P.FONT_SIZE, size); isFixed = true }
+        else if (size != null && !(size is WideKeyword && size !== WideKeyword.INITIAL)) {
             val v = if (size is WideKeyword) Keyword.of("medium") else size
             var px = Computer.fontSize(computer, v, get(P.FONT_FAMILY))
             if (v is Keyword && v.name !in RELATIVE_SIZES) isFixed = false
@@ -276,6 +290,7 @@ internal class StyleResolver(private val tree: StyleTree) {
             val f = computer.zoom / parent.zoom * familyFactor
             if (f != 1.0) set(P.FONT_SIZE, Dimension.px(parent.fontSize * f))
         }
+        if (strong.isNotEmpty()) computer.dependence = computer.dependence or ComputedStyle.HAS_IMPORTANT
         if (isFixed) computer.dependence = computer.dependence or ComputedStyle.FIXED_SIZE
         computer.fontSize = (get(P.FONT_SIZE) as Dimension).value
         fun snapshot() = ComputedStyle(Array(groups.size) { groups[it]?.copyOf() ?: base(it) }, custom, 0, computer.zoom, computer.isDark)
@@ -424,6 +439,8 @@ internal class StyleResolver(private val tree: StyleTree) {
     }
 
     private companion object {
+        val ANIMATED = Matched(DeclarationBlock(emptyList(), ValueContext()), CssOrigin.AUTHOR, 0, true, null, 0, 0, 0)
+        val KEYFRAME = Matched(DeclarationBlock(emptyList(), ValueContext()), CssOrigin.AUTHOR, 0, true, null, 0, 0, 0)
         val FONT_UNITS = setOf("ex", "ch", "cap", "ic", "lh")
         val FONT_FIRST by lazy { listOf(P.FONT_WEIGHT, P.FONT_STYLE, P.FONT_STRETCH, P.FONT_SIZE_ADJUST, P.FONT_VARIATION_SETTINGS, P.FONT_FEATURE_SETTINGS) }
         /** Properties that are not inherited but share a group with some that are. */

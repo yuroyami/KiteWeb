@@ -19,6 +19,7 @@ internal class Picture(val url: String) {
     /** The text of an SVG file. */
     var svg: KiteDocument? = null
     var size: NaturalSize? = null
+    var isEmpty = false
     val waiting = ArrayList<() -> Unit>()
     /** What the painter draws, by density. */
     val drawn = HashMap<Double, io.github.yuroyami.kiteweb.paint.Picture>()
@@ -96,9 +97,16 @@ internal class Images(private val page: Page) {
             if (root == null || !root.isSvg || root.localName != "svg") { p.hasFailed = true; return }
             fun side(n: String): Double? = root.attribute(n)?.trim()?.let { v -> if (v.endsWith("%")) null else v.toDoubleOrNull() ?: page.top?.styles?.tree?.length(v) }
             val w = side("width"); val h = side("height")
-            val box = root.attribute("viewBox")?.trim()?.split(Regex("[\\s,]+"))?.mapNotNull { it.toDoubleOrNull() }?.takeIf { it.size == 4 && it[2] > 0 && it[3] > 0 }
+            // `picture.svg#name` shows the part that a `view` element names.
+            val name = p.url.substringAfter('#', "")
+            if (name.isNotEmpty()) (d.descendants.firstOrNull { it is KiteElement && it.isSvg && it.localName == "view" && it.attribute("id") == name } as? KiteElement)?.let { v ->
+                for (a in listOf("viewBox", "preserveAspectRatio")) v.attribute(a)?.let { root.setAttribute(a, it) }
+            }
+            val box = root.attribute("viewBox")?.trim()?.split(Regex("[\\s,]+"))?.mapNotNull { it.toDoubleOrNull() }?.takeIf { it.size == 4 && it[2] >= 0 && it[3] >= 0 }
+            // A view box without an area hides the picture.
+            p.isEmpty = box != null && (box[2] == 0.0 || box[3] == 0.0)
             p.svg = d; p.bytes = bytes
-            p.size = NaturalSize(w, h, if (w != null && h != null && w > 0 && h > 0) w / h else box?.let { it[2] / it[3] })
+            p.size = NaturalSize(w, h, if (w != null && h != null && w > 0 && h > 0) w / h else box?.takeIf { !p.isEmpty }?.let { it[2] / it[3] })
         } else {
             val info = ImageKodec.probeOrNull(bytes)
             if (info == null || info.width <= 0 || info.height <= 0) { p.hasFailed = true; return }

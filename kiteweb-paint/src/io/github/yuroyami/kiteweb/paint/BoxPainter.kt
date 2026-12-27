@@ -53,14 +53,15 @@ internal class BoxPainter(private val sink: Sink, private val source: PaintSourc
      * Draws the background of [s]. [cover] is what it fills when that is not the box, as for the window; [fixed] is the window for
      * `background-attachment: fixed`. [asText] draws the text of the box, for `background-clip: text`.
      */
-    fun background(s: ComputedStyle, areas: Areas, cover: RoundRect? = null, fixed: RoundRect? = null, asText: ((Ink) -> Unit)? = null, skipColor: Boolean = false) {
+    fun background(s: ComputedStyle, areas: Areas, cover: RoundRect? = null, fixed: RoundRect? = null, asText: ((Ink) -> Unit)? = null, skipColor: Boolean = false, local: Local? = null) {
         val images = s[Q.BACKGROUND_IMAGE]
         val list = images.commaItems
         val clips = s[Q.BACKGROUND_CLIP]
         val color = s.color(Q.BACKGROUND_COLOR).argb
         if (color ushr 24 != 0 && !skipColor) {
             val word = (clips.layer(list.size - 1) as? Keyword)?.name ?: "border-box"
-            fill(cover, areas, word, Ink.Flat(color), asText)
+            if (local != null && cover == null && s[Q.BACKGROUND_ATTACHMENT].layer(list.size - 1).isKeyword("local")) scrolled(local, areas) { fill(null, local.areas, word, Ink.Flat(color), asText) }
+            else fill(cover, areas, word, Ink.Flat(color), asText)
         }
         if (images == Keyword.NONE) return
         for (i in list.indices.reversed()) {
@@ -68,6 +69,12 @@ internal class BoxPainter(private val sink: Sink, private val source: PaintSourc
             if (v == Keyword.NONE) continue
             val word = (clips.layer(i) as? Keyword)?.name ?: "border-box"
             val isFixed = s[Q.BACKGROUND_ATTACHMENT].layer(i).isKeyword("fixed") && fixed != null
+            if (local != null && cover == null && s[Q.BACKGROUND_ATTACHMENT].layer(i).isKeyword("local")) {
+                val whole = local.areas
+                val k = image(v, s, s[Q.BACKGROUND_X].layer(i), s[Q.BACKGROUND_Y].layer(i), s[Q.BACKGROUND_SIZE].layer(i), s[Q.BACKGROUND_REPEAT].layer(i), whole.of((s[Q.BACKGROUND_ORIGIN].layer(i) as? Keyword)?.name ?: "padding-box"), whole.of(if (word == "text" || word == "border-area") "border-box" else word)) ?: continue
+                scrolled(local, areas) { fill(null, whole, word, k.first, asText, k.second) }
+                continue
+            }
             val origin = if (isFixed) fixed!! else areas.of((s[Q.BACKGROUND_ORIGIN].layer(i) as? Keyword)?.name ?: "padding-box")
             val target = cover ?: areas.of(if (word == "text" || word == "border-area") "border-box" else word)
             val ink = image(v, s, s[Q.BACKGROUND_X].layer(i), s[Q.BACKGROUND_Y].layer(i), s[Q.BACKGROUND_SIZE].layer(i), s[Q.BACKGROUND_REPEAT].layer(i), origin, target) ?: continue
@@ -76,12 +83,18 @@ internal class BoxPainter(private val sink: Sink, private val source: PaintSourc
             if (blend != KiteBlendMode.Normal) {
                 val e = sink.effect
                 sink.at(sink.space, sink.clip, EffectNode(e, sink.space, null, blend = blend))
-                fill(cover, areas, word, ink.first, asText, cut)
+                fill(cover, areas, word, ink.first, asText, cut, s)
                 sink.at(sink.space, sink.clip, e)
-            } else fill(cover, areas, word, ink.first, asText, cut)
+            } else fill(cover, areas, word, ink.first, asText, cut, s)
         }
     }
-    private fun fill(cover: RoundRect?, areas: Areas, word: String, ink: Ink, asText: ((Ink) -> Unit)?, cut: RoundRect? = null) {
+    /** The content of a box that scrolls, for `background-attachment: local`: the space that moves with it, and its size. */
+    class Local(val space: SpaceNode, val areas: Areas)
+    private inline fun scrolled(l: Local, areas: Areas, draw: () -> Unit) {
+        val space = sink.space; val clip = sink.clip
+        sink.at(l.space, ClipNode(clip, space, areas.padding), sink.effect); draw(); sink.at(space, clip, sink.effect)
+    }
+    private fun fill(cover: RoundRect?, areas: Areas, word: String, ink: Ink, asText: ((Ink) -> Unit)?, cut: RoundRect? = null, s: ComputedStyle? = null) {
         if (word == "text") { asText?.invoke(ink); return }
         var f = cover ?: areas.of(word)
         if (cut != null) {
@@ -94,7 +107,13 @@ internal class BoxPainter(private val sink: Sink, private val source: PaintSourc
                 sink.at(sink.space, ClipNode(c, sink.space, f), sink.effect); sink.add(Item.Fill(RoundRect(l, t, r, b), ink)); sink.at(sink.space, c, sink.effect); return
             }
         }
-        if (word == "border-area") { ring(areas.border, areas.padding, ink); return }
+        if (word == "border-area") {
+            // The borders are the hole that the background shows through.
+            if (s == null) { ring(areas.border, areas.padding, ink); return }
+            inkOver = ink
+            border(s, areas.border, doubleArrayOf(areas.padding.top - areas.border.top, areas.border.right - areas.padding.right, areas.border.bottom - areas.padding.bottom, areas.padding.left - areas.border.left))
+            inkOver = null; return
+        }
         if (!f.isEmpty) sink.add(Item.Fill(f, ink))
     }
     private fun ring(outer: RoundRect, inner: RoundRect, ink: Ink) {
@@ -159,11 +178,14 @@ internal class BoxPainter(private val sink: Sink, private val source: PaintSourc
     // ---- Borders ----
 
     /** [widths] in the order top, right, bottom, left. */
+    /** Replaces the colors of borders, for `background-clip: border-area`. */
+    private var inkOver: Ink? = null
+    private fun flat(argb: Int): Ink = inkOver ?: Ink.Flat(argb)
     fun border(s: ComputedStyle, outer: RoundRect, widths: DoubleArray, hasStart: Boolean = true, hasEnd: Boolean = true) {
         if (borderImage(s, outer, widths)) return
         if (widths.all { it <= 0 }) return
         val styles = Array(4) { s.word(Q.BORDER_STYLES[it]) }
-        val colors = IntArray(4) { s.color(Q.BORDER_COLORS[it]).argb }
+        val colors = IntArray(4) { if (inkOver != null) 0xFF000000.toInt() else s.color(Q.BORDER_COLORS[it]).argb }
         sides(outer, widths, styles, colors)
     }
     fun sides(outer: RoundRect, widths: DoubleArray, styles: Array<String>, colors: IntArray) {
@@ -173,11 +195,11 @@ internal class BoxPainter(private val sink: Sink, private val source: PaintSourc
         val inner = outer.inset(widths[0], widths[1], widths[2], widths[3])
         val first = shown[0]
         val isEven = shown.size == 4 && shown.all { styles[it] == styles[first] && colors[it] == colors[first] }
-        if (isEven && styles[first] == "solid") { ring(outer, inner, Ink.Flat(colors[first])); return }
+        if (isEven && styles[first] == "solid") { ring(outer, inner, flat(colors[first])); return }
         if (isEven && styles[first] == "double" && widths.all { it >= 3 }) {
             fun third(k: Double) = DoubleArray(4) { sink.snap(widths[it] * k) }
-            val a = third(1 / 3.0); ring(outer, outer.inset(a[0], a[1], a[2], a[3]), Ink.Flat(colors[first]))
-            ring(outer.inset(widths[0] - a[0], widths[1] - a[1], widths[2] - a[2], widths[3] - a[3]), inner, Ink.Flat(colors[first])); return
+            val a = third(1 / 3.0); ring(outer, outer.inset(a[0], a[1], a[2], a[3]), flat(colors[first]))
+            ring(outer.inset(widths[0] - a[0], widths[1] - a[1], widths[2] - a[2], widths[3] - a[3]), inner, flat(colors[first])); return
         }
         // Straight sides that do not touch another color need no clip.
         val opaqueFirst = shown.sortedBy { if (styles[it] == "solid") 1 else 0 }
@@ -187,25 +209,25 @@ internal class BoxPainter(private val sink: Sink, private val source: PaintSourc
     private fun side(outer: RoundRect, inner: RoundRect, w: DoubleArray, i: Int, style: String, argb: Int, shown: List<Int>) {
         val before = (i + 3) % 4; val after = (i + 1) % 4
         val alone = outer.radii == null && (before !in shown || w[before] <= 0) && (after !in shown || w[after] <= 0)
-        if (alone && style == "solid") { sink.add(Item.Fill(strip(outer, i, w[i]), Ink.Flat(argb))); return }
+        if (alone && style == "solid") { sink.add(Item.Fill(strip(outer, i, w[i]), flat(argb))); return }
         val clip = sink.clip
         // The part of the ring that belongs to this side: up to the line through the outer and the inner corner.
         if (!alone) sink.at(sink.space, ClipNode(clip, sink.space, PathFigure(wedge(outer, inner, w, i))), sink.effect)
         when (style) {
-            "solid" -> if (outer.radii == null) sink.add(Item.Fill(strip(outer, i, w[i]), Ink.Flat(argb))) else ring(outer, inner, Ink.Flat(argb))
-            "double" -> if (w[i] < 3) ring(outer, inner, Ink.Flat(argb)) else {
+            "solid" -> if (outer.radii == null) sink.add(Item.Fill(strip(outer, i, w[i]), flat(argb))) else ring(outer, inner, flat(argb))
+            "double" -> if (w[i] < 3) ring(outer, inner, flat(argb)) else {
                 val a = DoubleArray(4) { sink.snap(w[it] / 3) }
-                ring(outer, outer.inset(a[0], a[1], a[2], a[3]), Ink.Flat(argb))
-                ring(outer.inset(w[0] - a[0], w[1] - a[1], w[2] - a[2], w[3] - a[3]), inner, Ink.Flat(argb))
+                ring(outer, outer.inset(a[0], a[1], a[2], a[3]), flat(argb))
+                ring(outer.inset(w[0] - a[0], w[1] - a[1], w[2] - a[2], w[3] - a[3]), inner, flat(argb))
             }
-            "groove", "ridge" -> if (w[i] * sink.scale < 1.5) ring(outer, inner, Ink.Flat(argb)) else {
+            "groove", "ridge" -> if (w[i] * sink.scale < 1.5) ring(outer, inner, flat(argb)) else {
                 val dark = shaded(argb); val bright = lit(argb); val isLight = (style == "ridge") == (i == 0 || i == 3)
                 fun half(v: Double) = ceil(v * sink.scale / 2 - 1e-9) / sink.scale
                 val m = outer.inset(half(w[0]), half(w[1]), half(w[2]), half(w[3]))
-                ring(outer, m, Ink.Flat(if (isLight) bright else dark)); ring(m, inner, Ink.Flat(if (isLight) dark else bright))
+                ring(outer, m, flat(if (isLight) bright else dark)); ring(m, inner, flat(if (isLight) dark else bright))
             }
-            "inset" -> ring(outer, inner, Ink.Flat(if (i == 0 || i == 3) shaded(argb) else lit(argb)))
-            "outset" -> ring(outer, inner, Ink.Flat(if (i == 1 || i == 2) shaded(argb) else lit(argb)))
+            "inset" -> ring(outer, inner, flat(if (i == 0 || i == 3) shaded(argb) else lit(argb)))
+            "outset" -> ring(outer, inner, flat(if (i == 1 || i == 2) shaded(argb) else lit(argb)))
             "dotted", "dashed" -> dashes(outer, w, i, style == "dotted", argb)
         }
         if (!alone) sink.at(sink.space, clip, sink.effect)
@@ -239,7 +261,7 @@ internal class BoxPainter(private val sink: Sink, private val source: PaintSourc
             // Around the corners the dashes follow the middle of the border.
             val m = o.inset(w[0] / 2, w[1] / 2, w[2] / 2, w[3] / 2)
             val length = (m.width + m.height) * 2 * 0.95
-            sink.add(Item.Stroke(m.toPath(), pen(t, length, isDotted, isRound, true), Ink.Flat(argb))); return
+            sink.add(Item.Stroke(m.toPath(), pen(t, length, isDotted, isRound, true), flat(argb))); return
         }
         val b = KitePath.Builder()
         val x0: Double; val y0: Double; val x1: Double; val y1: Double
@@ -249,7 +271,7 @@ internal class BoxPainter(private val sink: Sink, private val source: PaintSourc
             val dx = if (y0 == y1) t / 2 else 0.0; val dy = if (y0 == y1) 0.0 else t / 2
             b.moveTo(x0 + dx, y0 + dy); b.lineTo(maxOf(x0 + dx, x1 - dx), maxOf(y0 + dy, y1 - dy))
         } else { b.moveTo(x0, y0); b.lineTo(x1, y1) }
-        sink.add(Item.Stroke(b.build(), pen(t, if (isRound) length - t else length, isDotted, isRound, false), Ink.Flat(argb)))
+        sink.add(Item.Stroke(b.build(), pen(t, if (isRound) length - t else length, isDotted, isRound, false), flat(argb)))
     }
     /** Dashes with gaps that make the last dash end at the corner. */
     fun pen(t: Double, length: Double, isDotted: Boolean, isRound: Boolean, isClosed: Boolean): StrokeStyle {

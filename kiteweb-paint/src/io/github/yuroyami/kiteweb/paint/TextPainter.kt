@@ -64,8 +64,10 @@ internal class TextPainter(private val sink: Sink, private val fonts: FontBook, 
         return Item.Glyphs(k.face, k.size, p.glyphs, if (moved) DoubleArray(p.xs.size) { p.xs[it] + dx } else p.xs, if (moved) DoubleArray(p.ys.size) { p.ys[it] + dy } else p.ys, ink, p.turns, k.isFakeItalic, if (k.isFakeBold) k.size / 24 + 0.0 else 0.0, stroke, if (sigma == 0.0 && !moved) f.shape!!.text else "", sigma)
     }
 
-    /** Only the letters, in one ink, for backgrounds that show through text. */
-    fun plain(f: TextFragment, x: Double, y: Double, ink: Ink) { val p = place(f, x, y) ?: return; sink.add(glyphs(f, p, ink)) }
+    /** The text with its lines, all in [ink], for backgrounds that show through text. */
+    fun plain(f: TextFragment, x: Double, y: Double, lineBase: Double, ink: Ink) { inkOver = ink; text(f, x, y, lineBase, null); inkOver = null }
+    private var inkOver: Ink? = null
+    private fun flat(argb: Int): Ink = inkOver ?: Ink.Flat(argb)
 
     /** The text [f] at ([x], [y]). [lineBase] is the baseline of its line, across the line. */
     fun text(f: TextFragment, x: Double, y: Double, lineBase: Double, selected: IntRange?) {
@@ -111,14 +113,14 @@ internal class TextPainter(private val sink: Sink, private val fonts: FontBook, 
         }
         val skips = s.word(Q.SKIP_INK) != "none"
         fun draw(n: Line, sigma: Double = 0.0, argb: Int = n.argb, dx: Double = 0.0, dy: Double = 0.0) {
-            if (argb ushr 24 == 0) return
+            if (argb ushr 24 == 0 && inkOver == null) return
             val gaps = if (skips && n.word != "line-through" && p != null && n.style != "wavy" && f.orientation != Orientation.UPRIGHT) crossings(f, p, n.at, n.thickness, isVertical) else emptyList()
             var a = from
             for ((g0, g1) in gaps + listOf(from + length to from + length)) { val e = minOf(g0, from + length); if (e > a) bar(a + if (isVertical) dy else dx, e + if (isVertical) dy else dx, n.at + if (isVertical) dx else dy, n.thickness, n.style, argb, isVertical, sigma); a = maxOf(a, g1) }
         }
         val strokeWidth = s.px(Q.TEXT_STROKE_WIDTH)
         val shadows = s[Q.TEXT_SHADOW]
-        if (shadows != Keyword.NONE) for (v in shadows.commaItems.asReversed()) {
+        if (shadows != Keyword.NONE && inkOver == null) for (v in shadows.commaItems.asReversed()) {
             val i = v.spaceItems
             val n = i.filter { it is Dimension || it is CalcValue || it is NumberValue }.map { it.length(0.0) }
             if (n.size < 2) continue
@@ -138,9 +140,9 @@ internal class TextPainter(private val sink: Sink, private val fonts: FontBook, 
         for (u in under) draw(u)
         if (p != null) {
             val strokeFirst = s[Q.PAINT_ORDER].spaceItems.firstOrNull { it.isKeyword("fill") || it.isKeyword("stroke") }.let { it != null && it.isKeyword("stroke") }
-            fun pen() { if (strokeWidth > 0) { val c = s.color(Q.TEXT_STROKE).argb; if (c ushr 24 != 0) sink.add(glyphs(f, p, Ink.Flat(c), stroke = StrokeStyle(strokeWidth, join = Join.Miter, miterLimit = 4.0))) } }
+            fun pen() { if (strokeWidth > 0) { val c = s.color(Q.TEXT_STROKE).argb; if (c ushr 24 != 0 || inkOver != null) sink.add(glyphs(f, p, flat(c), stroke = StrokeStyle(strokeWidth, join = Join.Miter, miterLimit = 4.0))) } }
             if (strokeFirst) pen()
-            if (color ushr 24 != 0) sink.add(glyphs(f, p, Ink.Flat(color)))
+            if (color ushr 24 != 0 || inkOver != null) sink.add(glyphs(f, p, flat(color)))
             if (!strokeFirst) pen()
         }
         emphasis(f, x, y, isVertical)
@@ -151,7 +153,7 @@ internal class TextPainter(private val sink: Sink, private val fonts: FontBook, 
         fun rect(from: Double, to: Double, top: Double, h: Double) {
             val y = sink.snap(top)
             val r = if (isVertical) RoundRect(y, from, y + h, to) else RoundRect(from, y, to, y + h)
-            if (sigma > 0) sink.add(Item.Shadow(r, sigma, argb, RoundRect(0.0, 0.0, 0.0, 0.0), false)) else sink.add(Item.Fill(r, Ink.Flat(argb)))
+            if (sigma > 0) sink.add(Item.Shadow(r, sigma, argb, RoundRect(0.0, 0.0, 0.0, 0.0), false)) else sink.add(Item.Fill(r, flat(argb)))
         }
         when (style) {
             "double" -> { rect(a, b, at, t); rect(a, b, at + t + maxOf(1.0, t), t) }
@@ -159,7 +161,7 @@ internal class TextPainter(private val sink: Sink, private val fonts: FontBook, 
                 val y = sink.snap(at) + t / 2
                 val k = KitePath.Builder(); if (isVertical) { k.moveTo(y, a); k.lineTo(y, b) } else { k.moveTo(a, y); k.lineTo(b, y) }
                 val isRound = style == "dotted" && t >= 3
-                sink.add(Item.Stroke(k.build(), StrokeStyle(t, if (isRound) Cap.Round else Cap.Butt, dashes = if (isRound) doubleArrayOf(0.0, t * 2) else if (style == "dotted") doubleArrayOf(t, t) else doubleArrayOf(t * 3, t * 2)), Ink.Flat(argb)))
+                sink.add(Item.Stroke(k.build(), StrokeStyle(t, if (isRound) Cap.Round else Cap.Butt, dashes = if (isRound) doubleArrayOf(0.0, t * 2) else if (style == "dotted") doubleArrayOf(t, t) else doubleArrayOf(t * 3, t * 2)), flat(argb)))
             }
             "wavy" -> {
                 val step = 2 * t + 1.0 * 0 + 2; val high = t + 1.5
@@ -170,7 +172,7 @@ internal class TextPainter(private val sink: Sink, private val fonts: FontBook, 
                 fun pt(px: Double, py: Double) = if (isVertical) py to px else px to py
                 pt(q, y).let { k.moveTo(it.first, it.second) }
                 while (q < b) { val c1 = pt(q + step, y + high * 1.5); val c2 = pt(q + step, y - high * 1.5); val e = pt(q + 2 * step, y); k.curveTo(c1.first, c1.second, c2.first, c2.second, e.first, e.second); q += 2 * step }
-                sink.add(Item.Stroke(k.build(), StrokeStyle(t), Ink.Flat(argb)))
+                sink.add(Item.Stroke(k.build(), StrokeStyle(t), flat(argb)))
                 sink.at(sink.space, clip, sink.effect)
             }
             else -> rect(a, b, at, t)

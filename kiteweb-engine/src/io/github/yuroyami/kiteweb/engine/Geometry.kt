@@ -323,6 +323,7 @@ internal fun Behaviours.layout() {
     fonts()
     images()
     painting()
+    animations()
 }
 private fun bounding(all: List<Box>): RectObject = (all.filter { it.width != 0.0 || it.height != 0.0 }.reduceOrNull(Box::covering) ?: all.firstOrNull())?.script() ?: RectObject(0.0, 0.0, 0.0, 0.0)
 

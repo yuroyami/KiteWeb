@@ -59,6 +59,7 @@ internal class EventLoop(private val page: Page) {
             wantsFrame = false
             val all = page.windows.toList()
             for (w in all) if (!w.isClosed) w.geometry.beforeFrame()
+            for (w in all) if (!w.isClosed) w.animations.frame(frameTime)
             for (w in all) if (!w.isClosed) page.script(w) { w.call("frame", frameTime) }
             for (w in all) if (!w.isClosed) w.render()
             return true

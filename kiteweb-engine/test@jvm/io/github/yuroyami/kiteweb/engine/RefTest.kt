@@ -36,7 +36,8 @@ class RefTest {
             p.send(ToPage.Open(HOST + "/" + path, null, "", "", true, "{}"))
             p.settle(3000.0)
             fun waits() = p.page.top?.document?.documentElement?.attribute("class")?.split(' ')?.contains("reftest-wait") == true
-            if (waits()) p.settle(6000.0) { !waits() }
+            // The tests are told when the first picture is there, and change the page then.
+            if (waits()) { p.page.top!!.painting.frame(); p.eval("document.documentElement.dispatchEvent(new Event('TestRendered', {bubbles: true})), 0"); p.settle(6000.0) { !waits() } }
             val top = p.page.top ?: return Shot(IntArray(0), "no page")
             // Drawing asks for the pictures of backgrounds, which come after it.
             var frame = top.painting.frame()

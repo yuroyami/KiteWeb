@@ -35,6 +35,9 @@ public class ComputedStyle internal constructor(
     public operator fun get(id: Int): CssValue = groups[GROUP[id]][SLOT[id]]
     public operator fun get(name: String): CssValue = get(Properties.id(name))
 
+    /** Whether the element can start animations or transitions. */
+    public val isAnimated: Boolean get() { val g = GROUP[P.ANIMATION_NAME]; return groups[g] !== initial.groups[g] }
+
     /** The word that the property [id] is, or an empty text. */
     public fun word(id: Int): String = (get(id) as? Keyword)?.name ?: ""
 
@@ -109,6 +112,8 @@ public class ComputedStyle internal constructor(
         internal const val WAS_INLINE = 32
         /** The font size comes from a length, so it does not follow the usual size of the font family. */
         internal const val FIXED_SIZE = 64
+        /** Some rule was `!important`, so an animation may not show. */
+        internal const val HAS_IMPORTANT = 128
 
         /** The style that the root inherits from. */
         public val initial: ComputedStyle by lazy {
