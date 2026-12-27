@@ -53,7 +53,7 @@ internal class Bindings private constructor() {
     private class Entry(val name: String, val parent: String, val flags: String) { val lines = ArrayList<String>() }
 
     init {
-        val known = Behaviours().apply { nodes(); elements(); collections(); windows(); internals(); documents(); network(); forms(); selections(); input(); editing(); styles(); innerText(); layout() }.all
+        val known = Behaviours().apply { nodes(); elements(); collections(); windows(); internals(); documents(); network(); forms(); selections(); input(); editing(); styles(); innerText(); layout(); canvas() }.all
         val entries = LinkedHashMap<String, Entry>()
         var entry: Entry? = null
         for (line in (Embedded.interfacesTxt() + EXTRA + STYLE_LINES).lineSequence()) {
@@ -69,7 +69,7 @@ internal class Bindings private constructor() {
         val used = HashSet<String>()
         fun isElement(e: Entry): Boolean { var x: Entry? = e; while (x != null) { if (x.name == "HTMLElement" || x.name == "SVGElement") return true; x = entries[x.parent] }; return false }
         fun use(name: String) { var e = entries[name]; while (e != null && used.add(e.name)) e = entries[e.parent] }
-        for (name in listOf("CDATASection", "ProcessingInstruction", "DocumentType", "XMLDocument", "NodeFilter")) use(name)
+        for (name in listOf("CanvasPattern", "CDATASection", "ProcessingInstruction", "DocumentType", "XMLDocument", "NodeFilter")) use(name)
         for (name in known.keys) use(name.removePrefix("set ").substringBefore('.'))
         val events = HashSet<String>()
         fun isEvent(e: Entry): Boolean { var x: Entry? = e; while (x != null) { if (x.name == "Event") return true; x = entries[x.parent] }; return false }
@@ -346,6 +346,23 @@ KiteInternals: n
  m blob - 3 SSz
  m dropBlob - 1 S
  m formEntries - 2 o(Element)?o(Element)
+ m canvasContext - 2 ab
+ m canvasGive - 1 o(Element)
+ m canvasPattern - 2 aS
+ m canvasRound - 2 aS
+ m canvasDash - 1 a!S
+ m canvasMatrix - 1 a
+ m canvasRead - 5 aiiii
+ m canvasWrite - 3 azS
+ m canvasEncode - 3 aSd
+ m canvasUrl - 3 aSd
+ m canvasBitmap - 2 aS
+ m canvasDecode - 1 z
+ m canvasTake - 1 a
+ m canvasMove - 1 a
+ m canvasGone - 1 a
+ m pathAdd - 3 aaS
+ m matrixText - 1 S
 """
     }
 }

@@ -1,0 +1,64 @@
+# css/geometry of the Web Platform Tests: 800 of 833 tests in 29 files pass. 22 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+css/geometry/DOMMatrix-001.html 130/138
+  - new DOMMatrix("translateX(calc(10px * sibling-index()))"): assert_throws_dom: function "function() { new self[constr](string); }" did not throw
+  - new DOMMatrix("rotate(calc(5deg * sibling-index()))"): assert_throws_dom: function "function() { new self[constr](string); }" did not throw
+  - new DOMMatrix(" "): assert_throws_dom: function "function() { new self[constr](string); }" did not throw
+  - new DOMMatrix("none;"): assert_throws_dom: function "function() { new self[constr](string); }" did not throw
+  - new DOMMatrixReadOnly("translateX(calc(10px * sibling-index()))"): assert_throws_dom: function "function() { new self[constr](string); }" did not throw
+  - new DOMMatrixReadOnly("rotate(calc(5deg * sibling-index()))"): assert_throws_dom: function "function() { new self[constr](string); }" did not throw
+  - new DOMMatrixReadOnly(" "): assert_throws_dom: function "function() { new self[constr](string); }" did not throw
+  - new DOMMatrixReadOnly("none;"): assert_throws_dom: function "function() { new self[constr](string); }" did not throw
+css/geometry/DOMMatrix-002.html 13/13
+css/geometry/DOMMatrix-003.html 23/24
+  - test multiply with inverse is identity: assert_equals: isIdentity expected true but got false
+css/geometry/DOMMatrix-a-f-alias.html 36/36
+css/geometry/DOMMatrix-attributes.html 22/22
+css/geometry/DOMMatrix-invert-invertible.html 6/6
+css/geometry/DOMMatrix-invert-non-invertible.html 2/2
+css/geometry/DOMMatrix-invert-preserves-2d.html 1/2
+  - rotate: assert_equals: expected 1 but got 0.9999999999999999
+css/geometry/DOMMatrix-invertSelf.html 4/4
+css/geometry/DOMMatrix-newobject.html 30/30
+css/geometry/DOMMatrix-setMatrixValue.html 1/1
+css/geometry/DOMMatrix-stringifier.html 78/78
+css/geometry/DOMMatrix2DInit-validate-fixup.html 112/112
+css/geometry/DOMMatrixInit-validate-fixup.html 91/91
+css/geometry/DOMPoint-001.html 16/16
+css/geometry/DOMPoint-002.html 40/40
+css/geometry/DOMPoint-matrixTransform-translation-w.html 4/4
+css/geometry/DOMQuad-001.html 33/33
+css/geometry/DOMQuad-002.html 17/17
+css/geometry/DOMQuad-nan.html 8/8
+css/geometry/DOMRect-001.html 30/30
+css/geometry/DOMRect-002.html 32/32
+css/geometry/DOMRect-nan.html 0/8
+  - DOMRect's x coordinate is NaN: assert_object_equals: property "x" expected NaN got null
+  - DOMRect's y coordinate is NaN: assert_object_equals: property "y" expected NaN got null
+  - DOMRect's width is NaN: assert_object_equals: property "width" expected NaN got null
+  - DOMRect's height is NaN: assert_object_equals: property "height" expected NaN got null
+  - DOMRectReadOnly's x coordinate is NaN: assert_object_equals: property "x" expected NaN got null
+  - DOMRectReadOnly's y coordinate is NaN: assert_object_equals: property "y" expected NaN got null
+  - DOMRectReadOnly's width is NaN: assert_object_equals: property "width" expected NaN got null
+  - DOMRectReadOnly's height is NaN: assert_object_equals: property "height" expected NaN got null
+css/geometry/DOMRectList.html 5/5
+css/geometry/WebKitCSSMatrix.html 3/3
+css/geometry/historical.html 37/39
+  - DOMPointReadOnly matrixTransform number of required arguments: assert_equals: on prototype expected 0 but got 1
+  - DOMMatrix preMultiplySelf number of required arguments: assert_equals: on prototype expected 0 but got 1
+css/geometry/idlharness.any.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/geometry.idl."
+css/geometry/spec-examples.html 7/7
+css/geometry/structured-serialization.html 19/31
+  - DOMPointReadOnly clone: throwing getters: assert_unreached: getter for x Reached unreachable code
+  - DOMPoint clone: throwing getters: assert_unreached: getter for x Reached unreachable code
+  - DOMRectReadOnly clone: basic: promise_test: Unhandled rejection with value: object "DataCloneError: [object DOMRectReadOnly] could not be cloned."
+  - DOMRectReadOnly clone: custom property: promise_test: Unhandled rejection with value: object "DataCloneError: [object DOMRectReadOnly] could not be cloned."
+  - DOMRectReadOnly clone: throwing getters: promise_test: Unhandled rejection with value: object "DataCloneError: [object DOMRectReadOnly] could not be cloned."
+  - DOMRectReadOnly clone: non-initial values: promise_test: Unhandled rejection with value: object "DataCloneError: [object DOMRectReadOnly] could not be cloned."
+  - DOMRect clone: basic: promise_test: Unhandled rejection with value: object "DataCloneError: [object DOMRect] could not be cloned."
+  - DOMRect clone: custom property: promise_test: Unhandled rejection with value: object "DataCloneError: [object DOMRect] could not be cloned."
+  - DOMRect clone: throwing getters: promise_test: Unhandled rejection with value: object "DataCloneError: [object DOMRect] could not be cloned."
+  - DOMRect clone: non-initial values: promise_test: Unhandled rejection with value: object "DataCloneError: [object DOMRect] could not be cloned."
+  - DOMQuad clone: throwing getters: assert_unreached: getter for p1 Reached unreachable code
+  - DOMMatrix clone: non-initial values (2d): assert_equals: m13 expected 0 but got -0

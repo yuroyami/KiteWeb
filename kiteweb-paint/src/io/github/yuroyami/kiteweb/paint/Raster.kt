@@ -314,6 +314,12 @@ public class Raster {
                 t = KiteMatrix((r - l) / pixels.width, 0.0, 0.0, (b - tp) / pixels.height, l, tp)
                 if (r - l == pixels.width.toDouble() && b - tp == pixels.height.toDouble()) { surface.drawPixels(pixels, l.toInt(), tp.toInt()); return }
             }
+            // What lies next to a cut part must not shine into its edges.
+            val l = sx * kx; val o = sy * ky; val w = sw * kx; val h = sh * ky
+            if (!isWhole && scaling == Scaling.SMOOTH && listOf(l, o, w, h).all { abs(it - floor(it + 0.5)) < 1e-6 } && w >= 1 && h >= 1 && l >= 0 && o >= 0 && l + w <= pixels.width && o + h <= pixels.height) {
+                val x0 = (l + 0.5).toInt(); val y0 = (o + 0.5).toInt(); val cols = (w + 0.5).toInt(); val rows = (h + 0.5).toInt()
+                pixels = pixels.subBuffer(x0, y0, cols, rows); t = f.concat(KiteMatrix(to.width / cols, 0.0, 0.0, to.height / rows, to.left, to.top))
+            }
             if (!isWhole) surface.pushClip(if (f.b == 0.0 && f.c == 0.0) sharp(to, f) else to.toPath().transformed(f))
             surface.drawPixels(pixels, t, smooth = scaling == Scaling.SMOOTH)
             if (!isWhole) surface.popClip()

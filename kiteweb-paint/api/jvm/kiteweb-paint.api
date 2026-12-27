@@ -6,6 +6,11 @@ public final class io/github/yuroyami/kiteweb/paint/BitmapPicture : io/github/yu
 	public final fun getRows ()I
 }
 
+public final class io/github/yuroyami/kiteweb/paint/CanvasSupportKt {
+	public static final fun filtersOf (Lio/github/yuroyami/kiteweb/css/CssValue;Lio/github/yuroyami/kiteweb/css/ComputedStyle;Lio/github/yuroyami/kiteweb/css/StyleTree;Lio/github/yuroyami/kiteweb/layout/FontBook;DD)Ljava/util/List;
+	public static final fun inkBox (Lio/github/yuroyami/kiteweb/paint/Item$Glyphs;)[D
+}
+
 public final class io/github/yuroyami/kiteweb/paint/Chunk {
 	public fun <init> (Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lio/github/yuroyami/kiteweb/paint/ClipNode;Lio/github/yuroyami/kiteweb/paint/EffectNode;Ljava/util/List;)V
 	public final fun getClip ()Lio/github/yuroyami/kiteweb/paint/ClipNode;

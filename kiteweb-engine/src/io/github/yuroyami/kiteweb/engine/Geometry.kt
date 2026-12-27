@@ -61,7 +61,7 @@ internal class Geometry(private val window: Window, private val styles: Styles) 
     }
     override fun natural(e: KiteElement): NaturalSize? = when (e.localName) {
         "img", "input", "object" -> page.images.of(e)?.let { page.images.natural(it, page.images.densityOf(e)) } ?: NaturalSize(0.0, 0.0, null)
-        "canvas" -> NaturalSize(side(e, "width", 300), side(e, "height", 150))
+        "canvas" -> e.moreOrNull?.canvas?.takeIf { it.isGiven }?.let { NaturalSize(it.columns.toDouble(), it.rows.toDouble()) } ?: NaturalSize(side(e, "width", 300), side(e, "height", 150))
         else -> null
     }
     private fun side(e: KiteElement, name: String, usual: Int): Double = (e.attribute(name)?.let { Images.nonNegative(it) } ?: usual).toDouble()

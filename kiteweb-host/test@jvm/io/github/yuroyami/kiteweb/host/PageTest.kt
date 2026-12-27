@@ -109,6 +109,24 @@ class PageTest {
         e.close()
     }
 
+    /** A canvas with a picture of another site cannot be read, also when the picture came over a redirect. */
+    @Test fun picturesOfOthersCloseACanvas() = test {
+        val svg = "<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4'><rect width='4' height='4' fill='red'/></svg>"
+        val net = Servers { r -> when {
+            "page" in r.url && "pic" !in r.url -> html("""<script>(async () => { const o = [];
+                for (const [u, c] of [['/pic', null], ['https://other.example/pic', null], ['/picout', null], ['https://other.example/pic', 'anonymous'], ['https://open.example/pic', 'anonymous']]) {
+                    const i = new Image(); if (c) i.crossOrigin = c; i.src = u;
+                    try { await i.decode(); const x = document.createElement('canvas').getContext('2d'); x.drawImage(i, 0, 0); o.push([...x.getImageData(1, 1, 1, 1).data].join('.')); } catch (e) { o.push(e.name); }
+                } document.title = o.join() })()</script>""")
+            r.url.endsWith("/picout") -> Servers.Reply(302, "", "Location" to "https://other.example/pic")
+            "open.example" in r.url -> Servers.Reply(200, svg, "Content-Type" to "image/svg+xml", "Access-Control-Allow-Origin" to "*")
+            else -> Servers.Reply(200, svg, "Content-Type" to "image/svg+xml")
+        } }
+        val e = engine(net); val p = e.newPage(); p.load("https://page.example/")
+        assertEquals("255.0.0.255,SecurityError,SecurityError,EncodingError,255.0.0.255", p.state.first { it.title.isNotEmpty() }.title)
+        e.close()
+    }
+
     @Test fun historyGoesBackAndForward() = test {
         val net = Servers { r -> html("<title>${r.url.substringAfterLast('/')}</title><script>if (location.pathname == '/2') { history.pushState(1, '', '/2b'); document.title = '2b'; onpopstate = () => document.title = 'popped' + location.pathname }</script>") }
         val e = engine(net); val p = e.newPage()

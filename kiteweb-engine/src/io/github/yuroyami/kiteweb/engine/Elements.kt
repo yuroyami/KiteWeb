@@ -40,6 +40,8 @@ internal class ElementState {
     var imageIsBusy = false
     var imageHolds = false
     var imageIsQueued = false
+    /** The pixels of a `canvas`. */
+    var canvas: CanvasBits? = null
     var isPopoverOpen = false
     var isModal = false
 
@@ -234,6 +236,7 @@ internal class Elements(private val page: Page) : TreeListener {
         if (s != null && s.custom == 2) enqueue(element, ATTRIBUTE, attribute.localName, old, new, attribute.namespace)
         if (attribute.namespace == null && element.isFrame) page.frames.attributeChanged(element, attribute.localName, new)
         if (attribute.namespace == null && attribute.localName == "style") io.github.yuroyami.kiteweb.css.StyleTree.styleAttributeChanged(element, new)
+        if (attribute.namespace == null && element.isHtml("canvas") && (attribute.localName == "width" || attribute.localName == "height")) canvasResized(element)
         if (attribute.namespace == null && page.images.concerns(element, attribute.localName)) page.images.changed(element)
         if (attribute.namespace == null) page.scripts.attributeChanged(element, attribute.localName, old, new)
     }

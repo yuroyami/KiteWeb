@@ -78,6 +78,9 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     internal var calls = 0
 
     /** What `URL.createObjectURL` holds: the type and the bytes. */
+    /** Grows when a canvas in the page gets other pixels. */
+    internal var drawings = 0L
+    internal val canvasRaster by lazy { io.github.yuroyami.kiteweb.paint.Raster() }
     internal val blobs = HashMap<String, Pair<String, ByteArray>>()
 
     internal fun now(): Double = clock() - start

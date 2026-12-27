@@ -79,6 +79,8 @@ public class FontBook(private val source: FontSource) : FontMeasures {
     public fun changed() { version++; fonts.clear() }
 
     /** The font of [style] for text in [language]. */
+    /** The first font of [style] that is there. */
+    public fun primaryFace(style: ComputedStyle): FontFace? = font(style).primary
     internal fun font(style: ComputedStyle, language: String? = null): TextFont {
         val known = LayoutStyle.of(style)
         known.font?.let { if (it.version == version && it.language == language) return it }

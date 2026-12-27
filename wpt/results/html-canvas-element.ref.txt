@@ -1,0 +1,153 @@
+# html/canvas/element, reference tests: 109 of 151 look the same as their reference.
+# Made by RefTest.
+ok   html/canvas/element/2d.putImageData.html
+ok   html/canvas/element/2d.text-outside-of-the-flat-tree.html
+ok   html/canvas/element/compositing/2d.composite.full.mode.alpha.html
+ok   html/canvas/element/compositing/2d.composite.grid.filter.no_shadow.drawImage.html
+ok   html/canvas/element/compositing/2d.composite.grid.filter.no_shadow.fillRect.html
+ok   html/canvas/element/compositing/2d.composite.grid.filter.no_shadow.pattern.html
+ok   html/canvas/element/compositing/2d.composite.grid.filter.shadow.drawImage.html
+ok   html/canvas/element/compositing/2d.composite.grid.filter.shadow.fillRect.html
+ok   html/canvas/element/compositing/2d.composite.grid.filter.shadow.pattern.html
+ok   html/canvas/element/compositing/2d.composite.grid.no_filter.no_shadow.drawImage.html
+ok   html/canvas/element/compositing/2d.composite.grid.no_filter.no_shadow.fillRect.html
+ok   html/canvas/element/compositing/2d.composite.grid.no_filter.no_shadow.pattern.html
+ok   html/canvas/element/compositing/2d.composite.grid.no_filter.shadow.drawImage.html
+ok   html/canvas/element/compositing/2d.composite.grid.no_filter.shadow.fillRect.html
+ok   html/canvas/element/compositing/2d.composite.grid.no_filter.shadow.pattern.html
+FAIL html/canvas/element/fill-and-stroke-styles/2d.gradient.colorInterpolationMethod.html [75000 pixels differ, by 132 at most]
+FAIL html/canvas/element/fill-and-stroke-styles/2d.gradient.hueInterpolationMethod.html [80000 pixels differ, by 255 at most]
+ok   html/canvas/element/fill-and-stroke-styles/2d.gradient.radial.transform.translated.repeat.html
+FAIL html/canvas/element/fill-and-stroke-styles/2d.strokeStyle.gradient.arc.html [834 pixels differ, by 94 at most]
+ok   html/canvas/element/fill-and-stroke-styles/2d.strokeStyle.pattern.arc.html
+ok   html/canvas/element/filters/2d.filter.drop-shadow-globalAlpha.html
+ok   html/canvas/element/layers/2d.layer.blur-from-outside-canvas.no-clipping.ctx-filter.html
+ok   html/canvas/element/layers/2d.layer.blur-from-outside-canvas.with-clipping.ctx-filter.html
+ok   html/canvas/element/layers/2d.layer.clearRect.full.html
+FAIL html/canvas/element/layers/2d.layer.clearRect.partial.html [2200 pixels differ, by 255 at most]
+ok   html/canvas/element/layers/2d.layer.clip-inside-and-outside.ctx-filter.html
+ok   html/canvas/element/layers/2d.layer.clip-inside.ctx-filter.html
+ok   html/canvas/element/layers/2d.layer.clip-outside.ctx-filter.html
+FAIL html/canvas/element/layers/2d.layer.cross-layer-paths.html [100 pixels differ, by 128 at most]
+FAIL html/canvas/element/layers/2d.layer.ctm.ctx-filter.html [6775 pixels differ, by 255 at most]
+FAIL html/canvas/element/layers/2d.layer.ctm.resetTransform.html [800 pixels differ, by 255 at most]
+FAIL html/canvas/element/layers/2d.layer.ctm.setTransform.html [1200 pixels differ, by 255 at most]
+FAIL html/canvas/element/layers/2d.layer.ctm.shadow-in-transformed-layer.html [6321 pixels differ, by 255 at most]
+FAIL html/canvas/element/layers/2d.layer.draw-in-filter.html [900 pixels differ, by 255 at most]
+ok   html/canvas/element/layers/2d.layer.drawImage.ctx-filter.html
+FAIL html/canvas/element/layers/2d.layer.flush-on-frame-presentation.plain_layer.html [still waits]
+FAIL html/canvas/element/layers/2d.layer.global-states.ctx-filter.no-transform.html [61032 pixels differ, by 255 at most]
+FAIL html/canvas/element/layers/2d.layer.global-states.ctx-filter.rotation.html [61528 pixels differ, by 255 at most]
+FAIL html/canvas/element/layers/2d.layer.global-states.no-cxt-filter.no-transform.html [55736 pixels differ, by 255 at most]
+FAIL html/canvas/element/layers/2d.layer.global-states.no-cxt-filter.rotation.html [55736 pixels differ, by 255 at most]
+FAIL html/canvas/element/layers/2d.layer.globalCompositeOperation.html [107851 pixels differ, by 255 at most]
+FAIL html/canvas/element/layers/2d.layer.nested-ctx-filter.html [16825 pixels differ, by 255 at most]
+FAIL html/canvas/element/layers/2d.layer.nested.html [5164 pixels differ, by 255 at most]
+ok   html/canvas/element/layers/2d.layer.non-invertible-matrix.html
+ok   html/canvas/element/layers/2d.layer.non-invertible-matrix.shadow.html
+ok   html/canvas/element/layers/2d.layer.non-invertible-matrix.with-render-states.plain-layer.html
+FAIL html/canvas/element/layers/2d.layer.opaque-canvas.ctx-filter.html [90000 pixels differ, by 255 at most]
+FAIL html/canvas/element/layers/2d.layer.reset.plain_layer.html [3000 pixels differ, by 255 at most]
+ok   html/canvas/element/layers/2d.layer.resize-canvas-in-filter.html
+FAIL html/canvas/element/layers/2d.layer.restore-style.html [4900 pixels differ, by 192 at most]
+FAIL html/canvas/element/layers/2d.layer.several-complex.html [8880 pixels differ, by 255 at most]
+FAIL html/canvas/element/layers/2d.layer.shadow-from-outside-canvas.long-distance-with-clipping.ctx-filter.html [6400 pixels differ, by 255 at most]
+FAIL html/canvas/element/layers/2d.layer.shadow-from-outside-canvas.long-distance.ctx-filter.html [10000 pixels differ, by 255 at most]
+FAIL html/canvas/element/layers/2d.layer.shadow-from-outside-canvas.short-distance-with-clipping.ctx-filter.html [6400 pixels differ, by 255 at most]
+FAIL html/canvas/element/layers/2d.layer.shadow-from-outside-canvas.short-distance.ctx-filter.html [10000 pixels differ, by 255 at most]
+ok   html/canvas/element/manual/building-paths/canvas_complexshapes_arcto_001.htm
+ok   html/canvas/element/manual/building-paths/canvas_complexshapes_beziercurveto_001.htm
+ok   html/canvas/element/manual/compositing/canvas_compositing_globalcompositeoperation_001.htm
+FAIL html/canvas/element/manual/compositing/colr-glyph-composition.html [97 pixels differ, by 1 at most]
+ok   html/canvas/element/manual/context-attributes/clearRect_alpha_false.html
+ok   html/canvas/element/manual/context-attributes/drawImage_alpha_false.html
+ok   html/canvas/element/manual/context-attributes/fillRect_alpha_false.html
+ok   html/canvas/element/manual/context-attributes/fill_alpha_false.html
+ok   html/canvas/element/manual/context-attributes/initial_color_alpha_false.html
+ok   html/canvas/element/manual/context-attributes/reset_color_alpha_false.html
+FAIL html/canvas/element/manual/draw-element-image/css-transform-on-siblings.html [20844 pixels differ, by 255 at most]
+FAIL html/canvas/element/manual/drawing-images-to-the-canvas/createpattern_svg_image_element_view_fragment.html [still waits]
+FAIL html/canvas/element/manual/drawing-images-to-the-canvas/createpattern_svg_image_view_fragment.html [10000 pixels differ, by 255 at most]
+ok   html/canvas/element/manual/drawing-images-to-the-canvas/drawimage_canvas_self.html
+FAIL html/canvas/element/manual/drawing-images-to-the-canvas/drawimage_css_image_value_view_fragment.html [still waits]
+FAIL html/canvas/element/manual/drawing-text-to-the-canvas/canvas.2d.disconnected-font-size-math.html [620 pixels differ, by 255 at most]
+ok   html/canvas/element/manual/fill-and-stroke-styles/conic-gradient-rotation.html
+ok   html/canvas/element/manual/fill-and-stroke-styles/conic-gradient.html
+ok   html/canvas/element/manual/filters/canvas-fillStyle-opacity.html
+ok   html/canvas/element/manual/filters/canvas-filter-opacity-alpha-and-fillStyle.html
+ok   html/canvas/element/manual/filters/canvas-filter-opacity.html
+ok   html/canvas/element/manual/filters/canvas-filter-shadow-and-properties-blur.html
+ok   html/canvas/element/manual/filters/canvas-filter-shadow-and-properties.html
+ok   html/canvas/element/manual/filters/canvas-filter-shadow.html
+ok   html/canvas/element/manual/filters/canvas-globalAlpha.html
+ok   html/canvas/element/manual/filters/canvas-opacity-blend-modes.html
+FAIL html/canvas/element/manual/filters/svg-filter-lh-rlh.html [12800 pixels differ, by 255 at most]
+FAIL html/canvas/element/manual/filters/tentative/canvas-filter-object-blur.html [52185 pixels differ, by 255 at most]
+FAIL html/canvas/element/manual/filters/tentative/canvas-filter-object-component-transfer.html [24000 pixels differ, by 255 at most]
+FAIL html/canvas/element/manual/filters/tentative/canvas-filter-object-convolve-matrix.html [119466 pixels differ, by 255 at most]
+FAIL html/canvas/element/manual/filters/tentative/canvas-filter-object-turbulence.html [308603 pixels differ, by 179 at most]
+ok   html/canvas/element/manual/filters/tentative/idl-conversions/canvas-filter-boolean-conversion.html
+ok   html/canvas/element/manual/filters/tentative/idl-conversions/canvas-filter-long-conversion.html
+ok   html/canvas/element/manual/imagebitmap/createImageBitmap-svg-resize.html
+ok   html/canvas/element/manual/imagebitmap/imageBitmap-from-imageData-no-image-rotation.html
+ok   html/canvas/element/manual/imagebitmap/imageBitmapRendering-transferFromImageBitmap-flipped.html
+ok   html/canvas/element/manual/imagebitmap/imageBitmapRendering-transferFromImageBitmap-webgl.html
+ok   html/canvas/element/manual/imagebitmap/imageBitmapRendering-transferFromImageBitmap.html
+ok   html/canvas/element/manual/layers/unclosed-layers.html
+ok   html/canvas/element/manual/layers/unclosed-nested-layers.html
+ok   html/canvas/element/manual/line-styles/canvas_linestyles_linecap_001.htm
+ok   html/canvas/element/manual/line-styles/lineto_a.html
+ok   html/canvas/element/manual/shadows/canvas_shadows_002.htm
+ok   html/canvas/element/manual/shadows/canvas_shadows_system_colors.html
+ok   html/canvas/element/manual/text/canvas.2d.direction.inherit.canvas.html
+FAIL html/canvas/element/manual/text/canvas.2d.direction.inherit.disconnected.canvas.html [894 pixels differ, by 255 at most]
+ok   html/canvas/element/manual/text/canvas.2d.direction.inherit.document.html
+ok   html/canvas/element/manual/text/canvas.2d.direction.inherit.dynamic.canvas.html
+ok   html/canvas/element/manual/text/canvas.2d.direction.inherit.style.html
+ok   html/canvas/element/manual/text/canvas.2d.disconnected.html
+ok   html/canvas/element/manual/text/canvas.2d.fontStretch.condensed.html
+ok   html/canvas/element/manual/text/canvas.2d.fontStretch.expanded.html
+ok   html/canvas/element/manual/text/canvas.2d.fontStretch.extra-condensed.html
+ok   html/canvas/element/manual/text/canvas.2d.fontStretch.extra-expanded.html
+ok   html/canvas/element/manual/text/canvas.2d.fontStretch.normal.html
+ok   html/canvas/element/manual/text/canvas.2d.fontStretch.semi-condensed.html
+ok   html/canvas/element/manual/text/canvas.2d.fontStretch.semi-expanded.html
+ok   html/canvas/element/manual/text/canvas.2d.fontStretch.ultra-condensed.html
+ok   html/canvas/element/manual/text/canvas.2d.fontStretch.ultra-expanded.html
+ok   html/canvas/element/manual/text/canvas.2d.lang.dynamic.html
+ok   html/canvas/element/manual/text/canvas.2d.lang.empty.canvas.html
+ok   html/canvas/element/manual/text/canvas.2d.lang.html
+ok   html/canvas/element/manual/text/canvas.2d.lang.inherit.disconnected.canvas.html
+ok   html/canvas/element/manual/text/canvas.2d.lang.inherit.disconnected.canvas.no.lang.html
+ok   html/canvas/element/manual/text/canvas.2d.lang.inherit.html
+ok   html/canvas/element/manual/text/canvas_text_font_001.htm
+ok   html/canvas/element/manual/the-canvas-state/canvas_state_restore_001.htm
+ok   html/canvas/element/manual/transformations/canvas_transformations_reset_001.html
+ok   html/canvas/element/manual/transformations/canvas_transformations_scale_001.htm
+ok   html/canvas/element/manual/transformations/transform_a.html
+ok   html/canvas/element/manual/unclosed-canvas-1.htm
+ok   html/canvas/element/manual/unclosed-canvas-2.htm
+ok   html/canvas/element/manual/unclosed-canvas-3.htm
+ok   html/canvas/element/manual/unclosed-canvas-4.htm
+ok   html/canvas/element/path-objects/2d.path.clip.scale.html
+ok   html/canvas/element/reset/2d.reset.after-rasterization.html
+ok   html/canvas/element/reset/2d.reset.render.drop_shadow.html
+ok   html/canvas/element/reset/2d.reset.render.global_composite_operation.html
+ok   html/canvas/element/reset/2d.reset.render.line.html
+ok   html/canvas/element/reset/2d.reset.render.misc.html
+ok   html/canvas/element/reset/2d.reset.render.miter_limit.html
+ok   html/canvas/element/reset/2d.reset.render.text.html
+ok   html/canvas/element/reset/2d.reset.state.clip.html
+ok   html/canvas/element/text/2d.text.drawing.style.reset.fontKerning.none2.html
+ok   html/canvas/element/text/2d.text.fontVariantCaps.after.reset.font.html
+ok   html/canvas/element/text/2d.text.fontVariantCaps1.html
+ok   html/canvas/element/text/2d.text.fontVariantCaps3.html
+ok   html/canvas/element/text/2d.text.fontVariantCaps4.html
+ok   html/canvas/element/text/2d.text.fontVariantCaps5.html
+ok   html/canvas/element/text/2d.text.fontVariantCaps6.html
+ok   html/canvas/element/text/2d.text.writingmode.html
+FAIL html/canvas/element/text/direction-inherit-rtl.html [1893 pixels differ, by 2 at most]
+ok   html/canvas/element/text/direction-ltr.html
+FAIL html/canvas/element/text/direction-rtl.html [1893 pixels differ, by 2 at most]
+FAIL html/canvas/element/text/fillText-bidi-ltr.html [583 pixels differ, by 4 at most]
+FAIL html/canvas/element/text/fillText-bidi-rtl.html [352 pixels differ, by 3 at most]

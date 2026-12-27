@@ -1,33 +1,32 @@
-# css/css-font-loading of the Web Platform Tests: 23 of 70 tests in 26 files pass. 7 files are clean, 1 gave no result.
+# css/css-font-loading of the Web Platform Tests: 32 of 69 tests in 26 files pass. 11 files are clean, 2 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/css-font-loading/empty-family-load.html 1/1
-css/css-font-loading/font-face-reject.html 0/1
-  - font-face-reject: promise_rejects_dom: function "function() { throw e; }" threw object "SyntaxError: Failed to set the 'src' property on 'FontFace': The value provided ('local("nonexistentfont-9a1a9f78-c8d4-11e9-af16-4
+css/css-font-loading/font-face-reject.html 1/1
 css/css-font-loading/fontface-css-connected-descriptors.html 0/12
   - CSS-connected FontFace objects should be present: assert_not_equals: got disallowed value undefined
   - ascentOverride should be set correctly: cannot read property 'ascentOverride' of undefined
   - descentOverride should be set correctly: cannot read property 'descentOverride' of undefined
-  - and 9 more
-css/css-font-loading/fontface-descriptor-updates-2.html 0/4
-  - FontFace descriptor mutations are reflected in FontFaceSet: assert_in_array: weights: expected 700 to be present value "700" not in array ["normal", "normal", "normal", "normal", "normal", "normal", "normal"]
-  - Descriptor mutations before adding to FontFaceSet are correctly reflected: promise_test: Unhandled rejection with value: object "SyntaxError: Failed to set the 'font-weight' property on 'FontFace': The value provided ('300') could not be parsed."
-  - Font matching uses updated style and family name: promise_test: Unhandled rejection with value: object "SyntaxError: Failed to set the 'src' property on 'FontFace': The value provided ('url(resources/GenR102.woff2)') could not be parsed."
-  - and 1 more
-css/css-font-loading/fontface-font-variation-settings-persisted-js-api.html 0/1
-  - Test FontFace variationSettings property: assert_equals: expected "\"wght\" 850" but got "normal"
+  - display should be set correctly: cannot read property 'display' of undefined
+  - featureSettings should be set correctly: cannot read property 'featureSettings' of undefined
+  - stretch should be set correctly: cannot read property 'stretch' of undefined
+  - font-width should initialize the width and stretch attributes: cannot read property 'width' of undefined
+  - style should be set correctly: cannot read property 'style' of undefined
+  - variationSettings should be set correctly: cannot read property 'variationSettings' of undefined
+  - weight should be set correctly: cannot read property 'weight' of undefined
+  - lineGapOverride should be set correctly: cannot read property 'lineGapOverride' of undefined
+  - unicodeRange should be set correctly: cannot read property 'unicodeRange' of undefined
+css/css-font-loading/fontface-descriptor-updates-2.html 2/4
+  - FontFace descriptor mutations are reflected in FontFaceSet: assert_in_array: ranges: expected U+20-7F to be present value "U+20-7F" not in array ["U+0-10FFFF", "U+0-10FFFF", "U/**/+20/**/-7F", "U+0-10FFFF", "U+0-10FFFF", "U+0-10FFFF", "U+0-10FFFF"]
+  - Descriptor mutations before adding to FontFaceSet are correctly reflected: promise_test: Unhandled rejection with value: object "SyntaxError: Failed to set the 'unicode-range' property on 'FontFace': The value provided ('U+0000-00FF') could not be parsed."
+css/css-font-loading/fontface-font-variation-settings-persisted-js-api.html 1/1
 css/css-font-loading/fontface-fonts-loading.html 0/1
   - document.fonts.ready is replaced as new fonts are loaded: assert_not_equals: A new FontFace added should create a new document.fonts.ready promise got disallowed value object "[object Promise]"
 css/css-font-loading/fontface-invalid-arraybuffer.html 1/1
 css/css-font-loading/fontface-load-in-modal-dialog.html 0/0 [error: Uncaught TypeError: not a function]
-css/css-font-loading/fontface-loadingevent.html 0/1
-  - FontFaceSet fires correct loading event: promise_test: Unhandled rejection with value: object "SyntaxError: Failed to set the 'src' property on 'FontFace': The value provided ('url(/fonts/Ahem.ttf)') could not be parsed."
-css/css-font-loading/fontface-width.html 1/5
-  - The width constructor descriptor initializes both aliases: assert_equals: expected "expanded" but got "normal"
-  - The width constructor descriptor takes precedence over stretch: assert_equals: expected "expanded" but got "normal"
-  - Setting either width alias updates the other alias: Failed to set the 'font-stretch' property on 'FontFace': The value provided ('condensed') could not be parsed.
-  - and 1 more
-css/css-font-loading/fontfaceset-check-error-status.html 0/1
-  - check() returns false for a family whose only matching face has already failed to load: promise_rejects_dom: function "function() { throw e; }" threw object "SyntaxError: Failed to set the 'src' property on 'FontFace': The value provided ('local("nonexistentfont-fb9e6ab2-c0a0-4f0a-9f0a-9
+css/css-font-loading/fontface-loadingevent.html 1/1
+css/css-font-loading/fontface-width.html 4/5
+  - Setting width to an invalid value throws and preserves its value: assert_throws_dom: function "() => { face.width = "invalid"; }" did not throw
+css/css-font-loading/fontfaceset-check-error-status.html 1/1
 css/css-font-loading/fontfaceset-clear-css-connected.html 0/1
   - fontfaceset-clear-css-connected: assert_equals: expected 1 but got 2
 css/css-font-loading/fontfaceset-delete-css-connected.html 0/1
@@ -38,14 +37,21 @@ css/css-font-loading/fontfaceset-load-css-wide-keywords.html 12/24
   - Loading CSS-wide keyword "initial" causes SyntaxError (worker): promise_rejects_dom: function "function() { throw e; }" threw object "ReferenceError: Worker is not defined" that is not a DOMException SyntaxError: property "code" is equal to undefined, expected 12
   - Loading CSS-wide keyword "inherit" causes SyntaxError (worker): promise_rejects_dom: function "function() { throw e; }" threw object "ReferenceError: Worker is not defined" that is not a DOMException SyntaxError: property "code" is equal to undefined, expected 12
   - Loading CSS-wide keyword "unset" causes SyntaxError (worker): promise_rejects_dom: function "function() { throw e; }" threw object "ReferenceError: Worker is not defined" that is not a DOMException SyntaxError: property "code" is equal to undefined, expected 12
-  - and 9 more
+  - Loading CSS-wide keyword "default" causes SyntaxError (worker): promise_rejects_dom: function "function() { throw e; }" threw object "ReferenceError: Worker is not defined" that is not a DOMException SyntaxError: property "code" is equal to undefined, expected 12
+  - Loading CSS-wide keyword "revert" causes SyntaxError (worker): promise_rejects_dom: function "function() { throw e; }" threw object "ReferenceError: Worker is not defined" that is not a DOMException SyntaxError: property "code" is equal to undefined, expected 12
+  - Loading CSS-wide keyword "revert-layer" causes SyntaxError (worker): promise_rejects_dom: function "function() { throw e; }" threw object "ReferenceError: Worker is not defined" that is not a DOMException SyntaxError: property "code" is equal to undefined, expected 12
+  - Loading value with CSS-wide keyword "initial" causes SyntaxError (worker): promise_rejects_dom: function "function() { throw e; }" threw object "ReferenceError: Worker is not defined" that is not a DOMException SyntaxError: property "code" is equal to undefined, expected 12
+  - Loading value with CSS-wide keyword "inherit" causes SyntaxError (worker): promise_rejects_dom: function "function() { throw e; }" threw object "ReferenceError: Worker is not defined" that is not a DOMException SyntaxError: property "code" is equal to undefined, expected 12
+  - Loading value with CSS-wide keyword "unset" causes SyntaxError (worker): promise_rejects_dom: function "function() { throw e; }" threw object "ReferenceError: Worker is not defined" that is not a DOMException SyntaxError: property "code" is equal to undefined, expected 12
+  - Loading value with CSS-wide keyword "default" causes SyntaxError (worker): promise_rejects_dom: function "function() { throw e; }" threw object "ReferenceError: Worker is not defined" that is not a DOMException SyntaxError: property "code" is equal to undefined, expected 12
+  - Loading value with CSS-wide keyword "revert" causes SyntaxError (worker): promise_rejects_dom: function "function() { throw e; }" threw object "ReferenceError: Worker is not defined" that is not a DOMException SyntaxError: property "code" is equal to undefined, expected 12
+  - Loading value with CSS-wide keyword "revert-layer" causes SyntaxError (worker): promise_rejects_dom: function "function() { throw e; }" threw object "ReferenceError: Worker is not defined" that is not a DOMException SyntaxError: property "code" is equal to undefined, expected 12
 css/css-font-loading/fontfaceset-load-var.html 2/4
   - Loading "var(--x) serif" causes SyntaxError (worker): promise_rejects_dom: function "function() { throw e; }" threw object "ReferenceError: Worker is not defined" that is not a DOMException SyntaxError: property "code" is equal to undefined, expected 12
   - Loading "var(--x, 10px) serif" causes SyntaxError (worker): promise_rejects_dom: function "function() { throw e; }" threw object "ReferenceError: Worker is not defined" that is not a DOMException SyntaxError: property "code" is equal to undefined, expected 12
 css/css-font-loading/fontfaceset-loadingdone-css-connected.html 0/1 [timeout]
   - FontFaceSet loadingdone event contains CSS-connected fonts that loaded: Test timed out
-css/css-font-loading/fontfaceset-loadingdone-event.html 0/1
-  - loadingdone event contains the FontFace that finished loading: promise_test: Unhandled rejection with value: object "SyntaxError: Failed to set the 'src' property on 'FontFace': The value provided ('url(/fonts/Ahem.ttf)') could not be parsed."
+css/css-font-loading/fontfaceset-loadingdone-event.html 0/0 [no result]
 css/css-font-loading/fontfaceset-loadingerror-css-connected.html 0/1 [timeout]
   - FontFaceSet loadingerror event contains CSS-connected fonts that failed to load: Test timed out
 css/css-font-loading/fontfaceset-loadingerror-event.html 0/1 [timeout]

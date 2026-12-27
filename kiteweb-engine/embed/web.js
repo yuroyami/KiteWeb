@@ -711,7 +711,7 @@ expose(WebSocket);
 const errorTypes = { Error, EvalError, RangeError, ReferenceError, SyntaxError, TypeError, URIError };
 function clone(value, transfer = []) {
   const seen = new Map(), moved = new Map(), no = v => { let t; try { t = typeof v === 'function' ? v.toString().slice(0, 60) : Object.prototype.toString.call(v); } catch { t = 'value'; } return err('DataCloneError', `${t} could not be cloned.`); };
-  for (const t of transfer) { if (moved.has(t)) throw err('DataCloneError', 'The transfer list holds an object twice.'); if (t instanceof ArrayBuffer) moved.set(t, null); else if (t instanceof MessagePort) moved.set(t, movePort(t)); else throw err('DataCloneError', 'Value could not be transferred.'); }
+  for (const t of transfer) { if (moved.has(t)) throw err('DataCloneError', 'The transfer list holds an object twice.'); if (t instanceof ArrayBuffer) moved.set(t, null); else if (t instanceof MessagePort) moved.set(t, movePort(t)); else if (t instanceof OffscreenCanvas) moved.set(t, H.canvasMove(t)); else if (t instanceof ImageBitmap) { moved.set(t, H.canvasBitmap(t, '- - - - - - - -')); t.close(); } else throw err('DataCloneError', 'Value could not be transferred.'); }
   const buffer = b => { if (moved.has(b)) { let x = moved.get(b); if (!x) { x = b.transfer(); moved.set(b, x); } return x; } return b.slice(0); };
   // Without recursion: what an object holds is copied later from a list.
   const later = [];
@@ -731,6 +731,13 @@ function clone(value, transfer = []) {
     else if (v instanceof File) r = new File([v], v.name, { type: v.type, lastModified: v.lastModified });
     else if (v instanceof Blob) r = new Blob([v], { type: v.type });
     else if (v instanceof FileList) r = fileList([...v]);
+    else if (imageDataOf(v)) { const d = imageDataOf(v); r = new ImageData(copy(d.data), d.w, d.h, { colorSpace: v.colorSpace }); }
+    else if (v instanceof DOMMatrix) r = DOMMatrix.fromMatrix(v);
+    else if (v instanceof DOMMatrixReadOnly) r = DOMMatrixReadOnly.fromMatrix(v);
+    else if (v instanceof DOMPoint) r = DOMPoint.fromPoint(v);
+    else if (v instanceof DOMPointReadOnly) r = DOMPointReadOnly.fromPoint(v);
+    else if (v instanceof DOMQuad) r = DOMQuad.fromQuad(v);
+    else if (v instanceof ImageBitmap) r = moved.get(v) ?? H.canvasBitmap(v, '- - - - - - - -');
     else if (v instanceof DOMException) r = new DOMException(v.message, v.name);
     else if (v instanceof Error) { r = new (errorTypes[v.name] ?? Error)(v.message); defineProperty(r, 'stack', { value: v.stack, writable: true, configurable: true }); if ('cause' in v) defineProperty(r, 'cause', { value: copy(v.cause), writable: true, configurable: true }); }
     else if (moved.has(v)) r = moved.get(v);

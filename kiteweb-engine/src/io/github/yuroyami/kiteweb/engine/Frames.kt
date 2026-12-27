@@ -25,6 +25,8 @@ internal class Frames(private val page: Page) {
         var up: Window? = parent
         while (up != null) { depth++; up = up.parent }
         if (depth > 10 || windows.size >= 200) return
+        // Every frame has all of the web platform in it, about a megabyte. When there is no room for that, the element stays empty.
+        if (page.scriptsAllowed && page.requireEngine().memoryUsed > page.options.scriptMemory / 16 * 10) return
         val w = blank(e, parent)
         windows[e] = w
         parent.children.add(w)

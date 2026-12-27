@@ -135,7 +135,7 @@ internal class Fonts(private val window: Window, private val styles: Styles) {
 
 internal fun Behaviours.fonts() {
     // A value of a descriptor of `@font-face` in its usual form, or null when it is wrong.
-    on<Internals>("KiteInternals.cssFont") { _, c -> val v = c.text(1); if (v.any { it == ';' || it == '{' || it == '}' }) null else (StyleSheet("@font-face{${c.text(0)}:$v}").rules.firstOrNull() as? DescriptorRule)?.descriptor(c.text(0)) }
+    on<Internals>("KiteInternals.cssFont") { _, c -> val v = c.text(1); if (v.any { it == ';' || it == '{' || it == '}' }) null else (StyleSheet.parse("@font-face{${c.text(0)}:$v}").rules.firstOrNull() as? DescriptorRule)?.descriptor(c.text(0)) }
     fun font(w: Window, c: CallFrame, i: Int = 0) = w.geometry.fonts.made[c.int(i)]
     // The state of the set: the numbers of the fonts.
     on<Internals>("KiteInternals.fonts") { _, _ -> geometry.fonts.all().map { it.number } }

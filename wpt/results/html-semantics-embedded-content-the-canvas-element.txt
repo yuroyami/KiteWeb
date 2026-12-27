@@ -1,0 +1,99 @@
+# html/semantics/embedded-content/the-canvas-element of the Web Platform Tests: 87 of 117 tests in 67 files pass. 45 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+html/semantics/embedded-content/the-canvas-element/2d-getcontext-options.html 1/1
+html/semantics/embedded-content/the-canvas-element/canvas-descendants-focusability-001.html 9/9
+html/semantics/embedded-content/the-canvas-element/canvas-descendants-focusability-002.html 0/5
+  - <button data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+  - <section tabindex="-1" data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+  - <div tabindex="-1" data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+  - <span tabindex="-1" data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+  - <a href="#" data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+html/semantics/embedded-content/the-canvas-element/canvas-descendants-focusability-005.html 6/11
+  - <button hidden="" data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+  - <section tabindex="-1" hidden="" data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+  - <div tabindex="-1" data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+  - <span tabindex="-1" data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+  - <a href="#" data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+html/semantics/embedded-content/the-canvas-element/canvas-descendants-focusability-006.html 1/2
+  - <option id="option" tabindex="-1" data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+html/semantics/embedded-content/the-canvas-element/context.arguments.missing.html 1/1
+html/semantics/embedded-content/the-canvas-element/context.casesensitive.html 1/1
+html/semantics/embedded-content/the-canvas-element/context.emptystring.html 1/1
+html/semantics/embedded-content/the-canvas-element/context.unrecognised.badname.html 1/1
+html/semantics/embedded-content/the-canvas-element/context.unrecognised.badsuffix.html 1/1
+html/semantics/embedded-content/the-canvas-element/context.unrecognised.nullsuffix.html 1/1
+html/semantics/embedded-content/the-canvas-element/context.unrecognised.unicode.html 1/1
+html/semantics/embedded-content/the-canvas-element/fallback.basic.html 1/1
+html/semantics/embedded-content/the-canvas-element/fallback.multiple.html 1/1
+html/semantics/embedded-content/the-canvas-element/fallback.nested.html 1/1
+html/semantics/embedded-content/the-canvas-element/historical.html 22/22
+html/semantics/embedded-content/the-canvas-element/imagedata.html 7/7
+html/semantics/embedded-content/the-canvas-element/security.dataURI.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.drawImage.canvas.cross.html 0/1
+  - drawImage of unclean canvas makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.drawImage.canvas.redirect.html 0/1
+  - drawImage of unclean canvas makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.drawImage.image.cross.html 0/1
+  - drawImage of different-origin image makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.drawImage.image.redirect.html 0/1
+  - drawImage of different-origin image makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.pattern.canvas.fillStyle.cross.html 0/1
+  - Setting fillStyle to a pattern of an unclean canvas makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.pattern.canvas.fillStyle.redirect.html 0/1
+  - Setting fillStyle to a pattern of an unclean canvas makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.pattern.canvas.strokeStyle.cross.html 0/1
+  - Setting strokeStyle to a pattern of an unclean canvas makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.pattern.canvas.strokeStyle.redirect.html 0/1
+  - Setting strokeStyle to a pattern of an unclean canvas makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.pattern.canvas.timing.cross.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.pattern.canvas.timing.redirect.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.pattern.create.cross.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.pattern.create.redirect.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.pattern.cross.cross.html 0/1
+  - Using an unclean pattern makes the target canvas origin-unclean, not the pattern canvas: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.pattern.cross.redirect.html 0/1
+  - Using an unclean pattern makes the target canvas origin-unclean, not the pattern canvas: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.pattern.image.fillStyle.cross.html 0/1
+  - Setting fillStyle to a pattern of a different-origin image makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.pattern.image.fillStyle.redirect.html 0/1
+  - Setting fillStyle to a pattern of a different-origin image makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.pattern.image.strokeStyle.cross.html 0/1
+  - Setting strokeStyle to a pattern of a different-origin image makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.pattern.image.strokeStyle.redirect.html 0/1
+  - Setting strokeStyle to a pattern of a different-origin image makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.reset.cross.html 0/1
+  - Resetting the canvas state resets the origin-clean flag: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.reset.redirect.html 0/1
+  - Resetting the canvas state resets the origin-clean flag: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.resize.cross.html 0/1
+  - Resizing the canvas dimensions resets the origin-clean flag: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.resize.redirect.html 0/1
+  - Resizing the canvas dimensions resets the origin-clean flag: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/size.attributes.style.html 1/1
+html/semantics/embedded-content/the-canvas-element/toBlob-cross-realm-callback-report-exception.html 0/1
+  - toBlob() reports the exception from its callback in the callback's global object: assert_array_equals: expected property 0 to be "frame1" but got "frame0" (expected array ["frame1"] got ["frame0"])
+html/semantics/embedded-content/the-canvas-element/toBlob.jpeg.html 1/1
+html/semantics/embedded-content/the-canvas-element/toBlob.null.html 1/1
+html/semantics/embedded-content/the-canvas-element/toBlob.png.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.arguments.1.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.arguments.2.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.arguments.3.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.bogustype.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.default.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.jpeg.alpha.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.jpeg.primarycolours.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.jpeg.quality.basic.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.jpeg.quality.notnumber.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.jpeg.quality.outsiderange.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.jpg.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.lowercase.ascii.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.lowercase.unicode.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.nocontext.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.png.complexcolours.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.png.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.png.primarycolours.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.unrecognised.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.zeroheight.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.zerosize.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.zerowidth.html 1/1
+html/semantics/embedded-content/the-canvas-element/type.exists.html 1/1

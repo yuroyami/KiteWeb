@@ -14,6 +14,8 @@ import io.github.yuroyami.kiteweb.script.*
 internal class Picture(val url: String) {
     var isReady = false
     var hasFailed = false
+    /** From another site that did not allow scripts to read it. */
+    var isForeign = false
     var bytes: ByteArray? = null
     var info: ImageInfo? = null
     /** The text of an SVG file. */
@@ -39,6 +41,8 @@ internal class Images(private val page: Page) {
     fun densityOf(e: KiteElement): Double = choice(e)?.density ?: 1.0
     fun currentUrl(e: KiteElement): String = choice(e)?.url.orEmpty()
     fun isComplete(e: KiteElement): Boolean { val c = choice(e) ?: return true; return c.picture == null || c.picture!!.let { it.isReady || it.hasFailed } && !isBusy(e) }
+    /** Whether [e] waits for another picture than the one that it shows. */
+    fun isWaiting(e: KiteElement) = e.moreOrNull?.let { it.imageIsBusy || it.imageIsQueued } == true
     private fun isBusy(e: KiteElement) = e.moreOrNull?.imageIsBusy == true
 
     /** The size of the picture on the page, in CSS pixels. */
@@ -54,9 +58,11 @@ internal class Images(private val page: Page) {
         val known = all[key]
         if (known != null) { if (done != null) { if (known.isReady || known.hasFailed) done() else known.waiting.add(done) }; return known }
         val p = Picture(url)
+        p.isForeign = cors == null && KiteUrl.parse(url).let { it == null || it.scheme != "data" && KiteOrigin.of(it) != window.origin }
         all[key] = p
         if (done != null) p.waiting.add(done)
         page.loads.whole(window, url, "image", blocks, if (cors == null) "no-cors" else "cors", if (cors == "use-credentials" || cors == null) "include" else "same-origin") { a ->
+            if (a.kind == "opaque" || cors == null && a.url.isNotEmpty() && KiteUrl.parse(a.url).let { it == null || it.scheme != "data" && KiteOrigin.of(it) != window.origin }) p.isForeign = true
             if (a.error != null) p.hasFailed = true else read(p, a.body, a.header("content-type").orEmpty())
             arrivals++
             val list = p.waiting.toList(); p.waiting.clear()
@@ -252,5 +258,5 @@ internal fun Behaviours.images() {
     }
     get<KiteElement>("$i.x") { e -> page.windows.firstOrNull { it.document === e.ownerDocument }?.geometry?.ready()?.offsetPlace(e)?.first ?: 0 }
     get<KiteElement>("$i.y") { e -> page.windows.firstOrNull { it.document === e.ownerDocument }?.geometry?.ready()?.offsetPlace(e)?.second ?: 0 }
-    on<Internals>("KiteInternals.imageState") { _, c -> val e = page.objectAt(c.host(0)) as KiteElement; val p = page.images.of(e); if (p == null || p.hasFailed) 2 else if (p.isReady) 1 else 0 }
+    on<Internals>("KiteInternals.imageState") { _, c -> val e = page.objectAt(c.host(0)) as KiteElement; val p = page.images.of(e); if (page.images.isWaiting(e)) 0 else if (p == null || p.hasFailed) 2 else if (p.isReady) 1 else 0 }
 }

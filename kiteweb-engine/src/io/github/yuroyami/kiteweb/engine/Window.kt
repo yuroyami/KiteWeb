@@ -71,7 +71,7 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
         // The document lives as long as the window, and so does all that hangs in it.
         e.pin(document.scriptHandle, true)
         e.chain(realm, page.bindings.numbers.getValue("Window"), page.value(singles.getOrPut("names") { NamedWindow(this) }, realm) as HostObject)
-        val source = "(function(H,T,DATA){" + Embedded.preludeJs() + "\n" + Embedded.webJs() + "\nreturn out;})"
+        val source = "(function(H,T,DATA){" + Embedded.preludeJs() + "\n" + Embedded.webJs() + "\n" + Embedded.graphicsJs() + "\nreturn out;})"
         val main = e.evaluate(realm, source, "kiteweb:prelude") as ScriptHandle
         val tools = e.tools(realm)
         out = try {
@@ -92,6 +92,8 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
     lateinit var animations: Animations
         private set
     val painting: Painting by lazy { Painting(this) }
+    /** Sets the text of canvases. */
+    val canvasText by lazy { CanvasText(this) }
 
     /** The size of the window in CSS pixels. */
     var size: Pair<Double, Double> = 300.0 to 150.0

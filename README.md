@@ -32,13 +32,13 @@ fun Shop() {
 |---|---|
 | `kiteweb-base` | URLs, encodings, MIME types, host names, origins, public suffixes |
 | `kiteweb-dom` | the page tree, the HTML and XML parsers, selectors, ranges |
-| `kiteweb-css` | the CSS parser, the cascade and computed styles; no animations yet |
+| `kiteweb-css` | the CSS parser, the cascade, computed styles and the values between two styles for animations |
 | `kiteweb-script` | QuickJS in a cage: one block of memory that scripts cannot leave |
 | `kiteweb-protocol` | the messages between a page and the app around it |
 | `kiteweb-layout` | boxes, lines, flex, grid, tables, columns and fonts: styled elements become boxes with a size and a place |
 | `kiteweb-paint` | drawing: display lists, SVG, form controls, filters, hit tests, and a rasterizer in plain Kotlin |
 | `kiteweb-testkit` | what the tests share, such as the fonts of the system; JVM only so far |
-| `kiteweb-engine` | a page without a view: scripts, style sheets, events, timers, fetch, forms, custom elements, frames, pictures, network fonts, and the sizes that scripts read |
+| `kiteweb-engine` | a page without a view: scripts, style sheets, events, timers, fetch, forms, custom elements, frames, pictures, network fonts, animations, Canvas 2D, and the sizes that scripts read |
 | `kiteweb-hyphenation` | where words may be cut, for 71 languages; an app ships only those it names |
 | `kiteweb-host` | the app's side: which pages are its own, network rules, CORS, cookies, cache, storage, history, downloads, dialogs and typed calls between a page and Kotlin |
 | `kiteweb-net` | loading over the network with Ktor |

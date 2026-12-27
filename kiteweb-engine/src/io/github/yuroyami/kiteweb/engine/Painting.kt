@@ -32,7 +32,7 @@ internal class Painting(private val window: Window) : PaintSource {
         frame = f; version = now; hits = null
         return f
     }
-    private fun stamp(l: PageLayout): Long { var n = l.version.toLong() * 31 + page.images.arrivals; n = n * 31 + window.document.version; for (w in window.children) if (!w.isClosed) n = n * 31 + w.painting.stampNow(); return n }
+    private fun stamp(l: PageLayout): Long { var n = l.version.toLong() * 31 + page.images.arrivals + page.drawings; n = n * 31 + window.document.version; for (w in window.children) if (!w.isClosed) n = n * 31 + w.painting.stampNow(); return n }
     private fun stampNow() = stamp(window.geometry.ready())
 
     fun hitTest(): HitTest { val f = frame(); return hits ?: HitTest(f, Spaces { s -> placeOf(s) }).also { hits = it } }
@@ -64,6 +64,7 @@ internal class Painting(private val window: Window) : PaintSource {
     // ---- What the painter asks ----
 
     override fun picture(e: KiteElement): Drawn? {
+        if (e.isHtml("canvas")) return e.moreOrNull?.canvas?.drawn()
         if (e.isSvg) {
             val h = e.attribute("href") ?: e.getAttributeNS("http://www.w3.org/1999/xlink", "href") ?: return null
             return page.images.load(window, page.resolve(e.ownerDocument, h) ?: return null)?.let { drawn(it, 1.0) }
