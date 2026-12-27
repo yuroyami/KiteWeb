@@ -520,7 +520,7 @@ internal class Input(private val page: Page) {
         when (m.key) { "ArrowDown" -> dy = 40.0; "ArrowUp" -> dy = -40.0; "ArrowLeft" -> dx = -40.0; "ArrowRight" -> dx = 40.0; "PageDown" -> dy = h * 0.875; "PageUp" -> dy = -h * 0.875; " " -> dy = if (m.modifiers and 1 != 0) -h * 0.875 else h * 0.875; "Home" -> dy = -1e8; "End" -> dy = 1e8; else -> return }
         val l = w.geometry.ready()
         val chain: List<KiteElement?> = (if (e == null) emptyList() else listOf(e) + l.scrollers(e)) + null
-        for (s in chain) { val (x, y) = l.scrolled(s); if (s != null && l.boxOf(s) == null) continue; w.geometry.scroll(s, x + dx, y + dy); if (l.scrolled(s) != x to y) return }
+        for (s in chain) { val (x, y) = l.scrolled(s); if (s != null && l.boxOf(s) == null) continue; w.geometry.scroll(s, x + dx, y + dy, "auto", sign(dx).toInt(), sign(dy).toInt()); if (w.geometry.isGliding(s) || l.scrolled(s) != x to y) return }
         val up = w.parent ?: return
         scrollKey(up, w.frame, m)
     }

@@ -168,12 +168,16 @@ internal class Scenes(private val page: Page) {
                 val p = n.parent?.let { spaceIds.getValue(it) } ?: -1
                 val made = when (n) {
                     is SpaceNode.Transform -> SceneSpace.Transform(p, FloatArray(16) { n.matrix.m[it].toFloat() }, n.keepsDepth, n.hidesBack)
-                    is SpaceNode.Scroll -> SceneSpace.Scroll(p, (n.element ?: n.owner)?.let { e -> if (e === page.top?.geometry?.layout) 0 else scrollers.getOrPut(e) { ++scrollerCount } } ?: 0, n.x.toFloat(), n.y.toFloat(), n.minX.toFloat(), n.minY.toFloat(), maxOf(n.minX, n.maxX).toFloat(), maxOf(n.minY, n.maxY).toFloat(), box(n.port), limits(n), FloatArray(0), FloatArray(0))
+                    is SpaceNode.Scroll -> { val (snapX, snapY) = snaps(n); SceneSpace.Scroll(p, (n.element ?: n.owner)?.let { e -> if (e === page.top?.geometry?.layout) 0 else scrollers.getOrPut(e) { ++scrollerCount } } ?: 0, n.x.toFloat(), n.y.toFloat(), n.minX.toFloat(), n.minY.toFloat(), maxOf(n.minX, n.maxX).toFloat(), maxOf(n.minY, n.maxY).toFloat(), box(n.port), limits(n) or (if (snapX.size + snapY.size > 0) 8 else 0), snapX, snapY) }
                     is SpaceNode.Sticky -> SceneSpace.Sticky(p, rule(n.rule))
                 }
                 spaceIds[n] = spaces.size; spaces.add(made)
             }
             return spaceIds.getValue(s)
+        }
+        private fun snaps(n: SpaceNode.Scroll): Pair<FloatArray, FloatArray> {
+            val g = (if (n.element == null) page.windows.firstOrNull { it.geometry.layout === n.owner } ?: page.top else page.windows.firstOrNull { it.document === n.element!!.ownerDocument })?.geometry
+            return if (g == null || !g.snaps.isUsed) FloatArray(0) to FloatArray(0) else g.snaps.lists(n.element)
         }
         /** Whether a scroll that comes to the end of this box goes on in the one around it: not when `overscroll-behavior` keeps it. */
         private fun limits(n: SpaceNode.Scroll): Int {

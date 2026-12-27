@@ -1,0 +1,260 @@
+# css/css-scroll-snap of the Web Platform Tests: 708 of 800 tests in 166 files pass. 102 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+css/css-scroll-snap/capturing-snap-positions.html 0/1
+  - The third item should be snapped to by default, not the second's child.: assert_equals: expected 200 but got 100
+css/css-scroll-snap/ignore-snap-points-orthogonal-to-snap-axis.html 1/1
+css/css-scroll-snap/inheritance.html 38/38
+css/css-scroll-snap/input/keyboard-snap-interruption.html 0/1
+  - Interrupting a snap animation with another key press targeting the same node preserves snapping destination: assert_less_than: Scroll should not have finished yet expected a number less than 600 but got 600
+css/css-scroll-snap/input/keyboard.html 4/8
+  - Snaps to bottom-left after pressing ArrowDown: assert_greater_than: expected a number greater than 1 but got 1
+  - Snaps to top-left after pressing ArrowUp: assert_greater_than: expected a number greater than 1 but got 1
+  - Snaps to top-right after pressing ArrowRight: assert_greater_than: expected a number greater than 1 but got 1
+  - and 1 more
+css/css-scroll-snap/input/mouse-wheel.html 1/1
+css/css-scroll-snap/input/paged.html 4/5
+  - Doesn't skip past small snappable content: assert_array_equals: expected property 0 to be 2 but got 3 (expected array [2] got [3])
+css/css-scroll-snap/input/scroll-padding-paged.html 0/1 [timeout]
+  - After page down, the scroll padding is also taken into account: Test timed out
+css/css-scroll-snap/input/snap-area-overflow-boundary-viewport-covering.html 2/2
+css/css-scroll-snap/multicol-001.html 3/3
+css/css-scroll-snap/multicol-002.html 0/3
+  - start: assert_equals: expected 340 but got 220
+  - end: assert_equals: expected 250 but got 20
+  - center: assert_equals: expected 295 but got 120
+css/css-scroll-snap/multicol-003.html 3/3
+css/css-scroll-snap/nested-scrollIntoView-snaps.html 1/1
+css/css-scroll-snap/no-snap-position.html 3/3
+css/css-scroll-snap/overflowing-snap-areas-nested.html 0/2
+  - Snap within a snap area which covers snapport on x selects a valid snap position that avoids the overlapping areas at 800-1000 and 1400-1600.: assert_equals: expected 1000 but got 800
+  - Snap within a snap area which covers snapport on y selects a valid snap position that avoids the overlapping areas at 800-1000 and 1400-1600.: assert_equals: expected 1000 but got 800
+css/css-scroll-snap/overflowing-snap-areas.html 11/11
+css/css-scroll-snap/overscroll-snap.html 1/1
+css/css-scroll-snap/parsing/scroll-margin-block-inline-computed.html 14/14
+css/css-scroll-snap/parsing/scroll-margin-block-inline-invalid.html 24/24
+css/css-scroll-snap/parsing/scroll-margin-block-inline-shorthand.html 12/12
+css/css-scroll-snap/parsing/scroll-margin-block-inline-valid.html 14/14
+css/css-scroll-snap/parsing/scroll-margin-computed.html 12/12
+css/css-scroll-snap/parsing/scroll-margin-invalid.html 21/21
+css/css-scroll-snap/parsing/scroll-margin-shorthand.html 20/20
+css/css-scroll-snap/parsing/scroll-margin-valid.html 19/19
+css/css-scroll-snap/parsing/scroll-padding-block-inline-computed.html 42/42
+css/css-scroll-snap/parsing/scroll-padding-block-inline-invalid.html 32/32
+css/css-scroll-snap/parsing/scroll-padding-block-inline-shorthand.html 12/12
+css/css-scroll-snap/parsing/scroll-padding-block-inline-valid.html 36/36
+css/css-scroll-snap/parsing/scroll-padding-computed.html 42/42
+css/css-scroll-snap/parsing/scroll-padding-invalid.html 28/28
+css/css-scroll-snap/parsing/scroll-padding-shorthand.html 20/20
+css/css-scroll-snap/parsing/scroll-padding-valid.html 36/36
+css/css-scroll-snap/parsing/scroll-snap-align-computed.html 7/7
+css/css-scroll-snap/parsing/scroll-snap-align-invalid.html 4/4
+css/css-scroll-snap/parsing/scroll-snap-align-valid.html 8/8
+css/css-scroll-snap/parsing/scroll-snap-stop-before.html 0/1
+  - e.style['scroll-snap-stop'] = "before" should set the property value: assert_not_equals: property should be set got disallowed value ""
+css/css-scroll-snap/parsing/scroll-snap-stop-computed.html 2/2
+css/css-scroll-snap/parsing/scroll-snap-stop-invalid.html 2/2
+css/css-scroll-snap/parsing/scroll-snap-stop-valid.html 2/2
+css/css-scroll-snap/parsing/scroll-snap-type-computed.html 8/8
+css/css-scroll-snap/parsing/scroll-snap-type-invalid.html 16/16
+css/css-scroll-snap/parsing/scroll-snap-type-pair.html 0/3
+  - e.style['scroll-snap-type'] = "pair" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['scroll-snap-type'] = "pair mandatory" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['scroll-snap-type'] = "pair proximity" should set the property value: assert_not_equals: property should be set got disallowed value ""
+css/css-scroll-snap/parsing/scroll-snap-type-valid.html 11/11
+css/css-scroll-snap/resnap-on-layout-is-immediate.html 1/1
+css/css-scroll-snap/resnap-on-layout-smooth-is-immediate.html 1/1
+css/css-scroll-snap/resnap-on-snap-alignment-change-smooth-advanced.html 1/2
+  - Re-snap animates when the scroller itself has scroll-behavior: smooth, regardless of ancestors: assert_true: The scroller's own scroll-behavior: smooth applies expected true got false
+css/css-scroll-snap/resnap-on-snap-alignment-change-smooth-root.html 0/1
+  - Root re-snap after scroll-snap-align change animates with scroll-behavior: smooth: assert_true: Re-snap should animate through intermediate positions expected true got false
+css/css-scroll-snap/resnap-on-snap-alignment-change-smooth.html 1/3
+  - Re-snap after scroll-snap-align change animates with scroll-behavior: smooth (inline axis): assert_true: Re-snap should animate through intermediate positions expected true got false
+  - Re-snap after scroll-snap-align change animates with scroll-behavior: smooth (block axis): assert_true: Re-snap should animate through intermediate positions expected true got false
+css/css-scroll-snap/resnap-on-snap-alignment-change.html 1/1
+css/css-scroll-snap/scroll-initial-target/parsing/scroll-initial-target-computed.html 0/2
+  - Property scroll-initial-target value 'nearest': assert_true: scroll-initial-target doesn't seem to be supported in the computed style expected true got false
+  - Property scroll-initial-target value 'none': assert_true: scroll-initial-target doesn't seem to be supported in the computed style expected true got false
+css/css-scroll-snap/scroll-initial-target/parsing/scroll-initial-target-invalid.html 5/5
+css/css-scroll-snap/scroll-initial-target/parsing/scroll-initial-target-valid.html 0/2
+  - e.style['scroll-initial-target'] = "none" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['scroll-initial-target'] = "nearest" should set the property value: assert_not_equals: property should be set got disallowed value ""
+css/css-scroll-snap/scroll-margin-editable.html 1/1
+css/css-scroll-snap/scroll-margin-focus.html 1/1
+css/css-scroll-snap/scroll-margin-overflow-ancestor.html 2/4
+  - scroll-margin is respected when overflowing an overflow: auto container: assert_equals: gives 40px margin to element slightly above inner scroller expected 960 but got 940
+  - scroll-margin and scroll-padding are respected when overflowing an overflow: auto container: assert_equals: gives 40px margin and 20px padding to element slightly above inner scroller expected 940 but got 920
+css/css-scroll-snap/scroll-margin-visibility-check.html 1/1
+css/css-scroll-snap/scroll-margin.html 2/2
+css/css-scroll-snap/scroll-on-large-element-not-covering-snapport.html 1/1
+css/css-scroll-snap/scroll-padding-and-margin.html 2/2
+css/css-scroll-snap/scroll-padding-focus.html 2/2
+css/css-scroll-snap/scroll-padding-percentage.html 2/2
+css/css-scroll-snap/scroll-padding.html 1/1
+css/css-scroll-snap/scroll-snap-nested-snap-area-layout-changed.html 2/2
+css/css-scroll-snap/scroll-snap-stop-001.html 4/4
+css/css-scroll-snap/scroll-snap-stop-002-nested.html 1/1
+css/css-scroll-snap/scroll-snap-stop-002.html 6/6
+css/css-scroll-snap/scroll-snap-stop-change.html 2/2
+css/css-scroll-snap/scroll-snap-type-change.html 2/2
+css/css-scroll-snap/scroll-snap-type-on-root-element.html 2/3
+  - The writing-mode (vertical-lr) on the body is used: assert_equals: inline should snap expected 1500 but got 1800
+css/css-scroll-snap/scroll-snap-type-pair-001.html 0/1
+  - Single-axis snap areas (start none / none start) are skipped under scroll-snap-type: pair: assert_equals: scrollLeft must snap to valid 2D target expected 400 but got 0
+css/css-scroll-snap/scroll-snap-type-pair-002.html 0/1
+  - Single-axis scroll prioritizes candidates along the scrolled axis without jumping axes: assert_equals: scrollLeft should snap to target-x on X axis expected 600 but got 500
+css/css-scroll-snap/scroll-snap-type-pair-003.html 0/1
+  - Resolves dual-axis candidate conflicts using 2D Euclidean distance to base position: assert_equals: scrollLeft should snap to closer target expected 100 but got 400
+css/css-scroll-snap/scroll-snap-type-pair-004.html 0/1
+  - Resolves X-axis tie between candidates to the area matching the Y-axis snap selection: assert_equals: scrollTop should snap to tie-b expected 1200 but got 1100
+css/css-scroll-snap/scroll-snap-type-pair-005.html 0/1 [timeout]
+  - Dispatches scrollsnapchange with the single dual-axis target under scroll-snap-type: pair: Test timed out
+css/css-scroll-snap/scroll-snap-type-pair-006.html 0/1
+  - Relatively positioned targets with scroll-snap-align: center snap accurately under pair mandatory: assert_equals: Initial scrollLeft should center target1 expected 25 but got 0
+css/css-scroll-snap/scroll-snap-type-pair-007.html 0/1
+  - DirectionStrategy prefers higher cosine similarity candidate during 2D scrollBy: assert_equals: Initial scrollLeft is 100 expected 100 but got 0
+css/css-scroll-snap/scroll-snap-type.html 4/4
+css/css-scroll-snap/scroll-target-margin-005.html 1/1
+css/css-scroll-snap/scroll-target-margin-006.html 1/1
+css/css-scroll-snap/scrollTo-scrollBy-snaps.html 40/40
+css/css-scroll-snap/selection-target.html 0/1
+  - Test scrolling into view when typing: assert_true: Scroll-padding should be respected expected true got false
+css/css-scroll-snap/single-axis-001.html 0/2
+  - Single-axis scroll container with overflow-y: clip propagates vertical snap area to outer scroller: assert_equals: outer1 should snap target center vertically expected 100 but got 0
+  - Single-axis scroll container with overflow-x: clip propagates horizontal snap area to outer scroller: assert_equals: outer2 should snap target inline-start horizontally expected 150 but got 0
+css/css-scroll-snap/single-axis-002.html 2/2
+css/css-scroll-snap/single-axis-003.html 0/1
+  - Single-axis scroll container with overflow-y: clip propagates column pseudo element vertical snap area to outer scroller: assert_equals: outer should snap to column pseudo element vertically expected 100 but got 0
+css/css-scroll-snap/single-axis-004.html 0/2
+  - Single-axis scroll container with overflow-y: clip propagates vertical snap area to outer scroller (vertical-lr): assert_equals: outer1 should snap target inline-start vertically expected 150 but got 0
+  - Single-axis scroll container with overflow-x: clip propagates horizontal snap area to outer scroller (vertical-lr): assert_equals: outer2 should snap target block-center horizontally expected 100 but got 0
+css/css-scroll-snap/single-axis-005.html 0/2
+  - Single-axis scroll container with overflow-y: clip propagates vertical snap area to outer scroller (vertical-rl): assert_equals: outer1 should snap target inline-center vertically expected 100 but got 0
+  - Single-axis scroll container with overflow-x: clip propagates horizontal snap area to outer scroller (vertical-rl): assert_equals: outer2 should snap target block-start horizontally expected -150 but got 0
+css/css-scroll-snap/single-axis-006.html 0/2
+  - Single-axis scroll container with overflow-y: clip propagates vertical snap area to outer scroller (sideways-rl RTL): assert_equals: outer1 should snap target inline-end vertically expected -50 but got 0
+  - Single-axis scroll container with overflow-x: clip propagates horizontal snap area to outer scroller (sideways-rl RTL): assert_equals: outer2 should snap target block-start horizontally expected -150 but got 0
+css/css-scroll-snap/single-axis-007.html 0/1
+  - Single-axis scroll container propagates snap area preserving DOM order for same-position snap areas: assert_equals: outer should snap to 150 expected 150 but got 120
+css/css-scroll-snap/single-axis-008.html 0/2
+  - Single-axis scroll container with overflow-y: clip propagates vertical snap area using inner writing mode: assert_equals: outer1 should snap target inline-center vertically expected 100 but got 0
+  - Single-axis scroll container with overflow-x: clip propagates horizontal snap area using inner writing mode: assert_equals: outer2 should snap target block-start horizontally expected 150 but got 0
+css/css-scroll-snap/single-axis-009.html 0/1
+  - Outer scroller re-snaps to its previous y-axis snap target through a single-axis scroller only while that snap area remains: assert_equals: outer should re-snap to target2 in the y axis when layout shifts expected 300 but got 200
+css/css-scroll-snap/single-axis-010.html 0/1
+  - Single-axis scroll container resolves inline-start of a propagated snap area against the outer scroller's direction: assert_equals: outer should align the target's right edge to its snapport's right edge expected -150 but got 0
+css/css-scroll-snap/single-axis-011.html 0/1
+  - Changing scroll-snap-align of a snap area inside a single-axis scroll container re-snaps the outer scroller even when layout containment is in between: assert_equals: outer should drop target2 and snap to target1 at 0 expected 0 but got 200
+css/css-scroll-snap/smooth-anchor-scroll-in-snap-container.html 0/1 [timeout]
+  - smooth scroll to anchor link target in snap container works.: Test timed out
+css/css-scroll-snap/snap-after-initial-layout/initial-snap-matches-scroll.html 0/1 [timeout]
+  - initial scroll snap matches scrolling scroll snap position.: Test timed out
+css/css-scroll-snap/snap-after-relayout/adding-only-snap-area.html 1/1
+css/css-scroll-snap/snap-after-relayout/adding-snap-area-while-snapped.html 1/1
+css/css-scroll-snap/snap-after-relayout/changing-scroll-snap-align-nested.html 2/2
+css/css-scroll-snap/snap-after-relayout/changing-scroll-snap-align.html 3/3
+css/css-scroll-snap/snap-after-relayout/changing-scroll-snap-type-on-root-element.html 3/3
+css/css-scroll-snap/snap-after-relayout/changing-scroll-snap-type.html 3/3
+css/css-scroll-snap/snap-after-relayout/focus-element-no-snap.html 0/1
+  - Resnap to focused element after relayout: assert_equals: expected 0 but got 40
+css/css-scroll-snap/snap-after-relayout/layout-follows-focused-targeted-block.html 0/4
+  - focused area prefered over targeted area.: assert_equals: scroller followed box1 in x axis expected 300 but got 0
+  - targeted area prefered over non-focused area.: assert_not_equals: sanity check that box1 is not focused. got disallowed value Element node <div tabindex="1" id="box1" class="target" style="">Box 1...
+  - block axis area is preferred.: assert_not_equals: sanity check that box1 is not focused. got disallowed value Element node <div tabindex="1" id="box1" class="target" style="">Box 1...
+  - and 1 more
+css/css-scroll-snap/snap-after-relayout/move-current-target.html 4/4
+css/css-scroll-snap/snap-after-relayout/multiple-aligned-targets/common-to-both-axes-supercedes-first-in-tree-order.html 10/10
+css/css-scroll-snap/snap-after-relayout/multiple-aligned-targets/nested-supercedes-common-to-both-axes.html 0/1
+  - scroller prefers nested area over area aligned in both axes.: assert_equals: scroller followed box2 in y axis after layout change expected 100 but got 0
+css/css-scroll-snap/snap-after-relayout/multiple-aligned-targets/prefer-common-to-both-axes.html 1/2
+  - scroller follows selected snap target after layout shift, regardless of common snap area.: assert_equals: scroller followed box8 in y axis after layout change expected 480 but got 380
+css/css-scroll-snap/snap-after-relayout/multiple-aligned-targets/prefer-first-in-flat-tree-order.html 0/1 [timeout]
+  - scroller follows the element that is first in flat tree order, not DOM order: Test timed out
+css/css-scroll-snap/snap-after-relayout/multiple-aligned-targets/prefer-first-in-tree-order.html 0/1
+  - first in tree-order is selected as snap target.: assert_equals: scroller followed outertarget2 in y axis after layout change expected 250 but got 150
+css/css-scroll-snap/snap-after-relayout/multiple-aligned-targets/prefer-focused-element-scaled-ancestor.html 0/1
+  - out-of-viewport focused element is not the selected snap target under a scaled ancestor.: assert_equals: snapped to top row expected 0 but got 1
+css/css-scroll-snap/snap-after-relayout/multiple-aligned-targets/prefer-focused-element.html 1/3
+  - out-of-viewport focused element is not the selected snap target.: assert_equals: scroller followed bottomleft in y axis after layout change expected 300 but got 200
+  - scroller follows selected snap target through layout shift,regardless of focus: assert_equals: scroller followed bottomleft in y axis after layout change expected 500 but got 400
+css/css-scroll-snap/snap-after-relayout/multiple-aligned-targets/prefer-focused-nested-containers.html 0/1
+  - Snap container prefers focused nested snap target.: assert_equals: scroller followed rightcontainer in y axis after layout change expected 600 but got 500
+css/css-scroll-snap/snap-after-relayout/multiple-aligned-targets/prefer-inner-target.html 2/2
+css/css-scroll-snap/snap-after-relayout/multiple-aligned-targets/prefer-snap-target-containing-focused-element.html 0/1 [timeout]
+  - Re-snap prefers snap target containing the focused element when multiple targets are aligned: Test timed out
+css/css-scroll-snap/snap-after-relayout/multiple-aligned-targets/prefer-targeted-element-both-axes.html 1/1
+css/css-scroll-snap/snap-after-relayout/multiple-aligned-targets/prefer-targeted-element-main-frame.html 0/1 [error: Unhandled rejection: unexpected token: '#']
+  - targeted box is selected snap target.: Test timed out
+css/css-scroll-snap/snap-after-relayout/multiple-aligned-targets/prefer-targeted-element-positioned.html 5/5
+css/css-scroll-snap/snap-after-relayout/multiple-aligned-targets/prefer-targeted-element.html 9/9
+css/css-scroll-snap/snap-after-relayout/multiple-aligned-targets/prefer-tree-order-over-geometric-containment.html 1/1
+css/css-scroll-snap/snap-after-relayout/multiple-aligned-targets/re-snap-focused-target-after-scrollBy.html 1/1
+css/css-scroll-snap/snap-after-relayout/multiple-aligned-targets/re-snap-per-axis-target.html 0/1 [timeout]
+  - Re-snap tracks snap target on each axis independently: Test timed out
+css/css-scroll-snap/snap-after-relayout/not-resnap-outside-proximity-threshold.html 1/1
+css/css-scroll-snap/snap-after-relayout/remove-current-target.html 1/1
+css/css-scroll-snap/snap-after-relayout/resnap-equidistant-snap-positions.html 3/3
+css/css-scroll-snap/snap-after-relayout/resnap-on-oveflow-hidden-container.html 1/1
+css/css-scroll-snap/snap-after-relayout/resnap-on-overflowing-snap-area.html 1/1
+css/css-scroll-snap/snap-after-relayout/resnap-on-reconstructing-frame.html 1/1
+css/css-scroll-snap/snap-after-relayout/resnap-to-focused.html 1/1
+css/css-scroll-snap/snap-after-relayout/snap-to-different-targets.html 0/1
+  - Scroller should snap to at least one of the targets if unable to snap to both after a layout change.: assert_true: expected true got false
+css/css-scroll-snap/snap-after-relayout/two-consecutive-resnaps-align-end.html 1/1
+css/css-scroll-snap/snap-after-relayout/two-consecutive-resnaps.html 1/1
+css/css-scroll-snap/snap-after-style-change-respects-scroll-behavior.html 0/1 [timeout]
+  - Dynamically enabling scroll-snap should trigger a smooth scroll if scroll-behavior is smooth.: Test timed out
+css/css-scroll-snap/snap-area-capturing-add-scroll-container.html 2/2
+css/css-scroll-snap/snap-area-capturing-remove-scroll-container.html 0/1
+  - Making a snap container not scrollable should promote the next scrollable ancestor to become a snap container.: assert_equals: expected 0 but got 300
+css/css-scroll-snap/snap-area-clipped-by-ancestor.html 1/1
+css/css-scroll-snap/snap-at-user-scroll-end.html 1/1
+css/css-scroll-snap/snap-events/scrollsnapchange/scrollsnapchange-same-targets-after-layout-changed.html 0/2
+  - scrollsnapchange doesn't fire after layout change if snapped to the same elements: assert_true: scrollsnapchange not supported expected true got false
+  - scrollsnapchange doesn't fire after snap to the same targets after scroll. elements: assert_true: scrollsnapchange not supported expected true got false
+css/css-scroll-snap/snap-events/scrollsnapchange/scrollsnapchange-scroll-snap-type-change.html 0/1
+  - Trigger scrollsnapchange event on scroll-snap-type change: promise_test: Unhandled rejection with value: undefined
+css/css-scroll-snap/snap-events/snap-events-with-shadow-dom.html 0/2
+  - snapTarget for scrollsnapchange is the host element when a snap area is inside a closed shadow root: assert_true: scrollsnapchange not supported expected true got false
+  - snapTarget for scrollsnapchanging is the host element when a snap area is inside a closed shadow root: assert_true: scrollsnapchanging not supported expected true got false
+css/css-scroll-snap/snap-events/snapevents-at-document-bubble-to-window.html 0/2
+  - scrollsnapchange bubbles when fired at the document (addEventListener).: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'bubbles' of null"
+  - scrollsnapchange bubbles when fired at the document (onscrollsnapchange).: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'bubbles' of null"
+css/css-scroll-snap/snap-fling-in-large-area.html 0/1 [timeout]
+  - fling within a large area is not interrupted by scroll snap: Test timed out
+css/css-scroll-snap/snap-fling-past-furthest-area.html 0/1 [timeout]
+  - Touch fling past snap areas snaps to diagonal target: Test timed out
+css/css-scroll-snap/snap-inline-block.html 8/8
+css/css-scroll-snap/snap-intended-direction.html 1/1
+css/css-scroll-snap/snap-into-covering-area.html 1/1
+css/css-scroll-snap/snap-on-focus.html 1/1
+css/css-scroll-snap/snap-to-column-scroll-origin.html 0/4
+  - Snaps to ::column snap areas of an LTR multicol scroll snap container: assert_equals: should snap to column 2 expected 200 but got 150
+  - Snaps to ::column snap areas of an RTL multicol scroll snap container: assert_equals: should snap to column 2 expected -200 but got -150
+  - Snaps to ::column snap areas of a vertical-rl, direction: rtl multicol scroll snap container: assert_equals: should snap to column 2 expected -200 but got -150
+  - and 1 more
+css/css-scroll-snap/snap-to-combination-of-two-elements-1.html 0/1
+  - Snap to points of combinations of two different elements: assert_equals: expected 50 but got 200
+css/css-scroll-snap/snap-to-combination-of-two-elements-2.html 0/1
+  - Snap to points of combinations of two different elements: assert_equals: expected 50 but got 200
+css/css-scroll-snap/snap-to-empty-sized-element.html 0/1
+  - Resnap to empty sized element: assert_equals: expected 200 but got 100
+css/css-scroll-snap/snap-to-transformed-target.html 3/3
+css/css-scroll-snap/snap-to-visible-areas-both-pseudo.html 0/1
+  - Only snap to visible areas in the case where taking the closest snap point of   each axis does not snap to a visible area: assert_equals: expected 800 but got 0
+css/css-scroll-snap/snap-to-visible-areas-both.html 0/1
+  - Only snap to visible areas in the case where taking the closest snap point of   each axis does not snap to a visible area: assert_equals: expected 0 but got 800
+css/css-scroll-snap/snap-to-visible-areas-margin-both.html 1/1
+css/css-scroll-snap/snap-to-visible-areas-margin-x-axis.html 1/1
+css/css-scroll-snap/snap-to-visible-areas-margin-y-axis.html 1/1
+css/css-scroll-snap/snap-to-visible-areas-unreachable.html 2/4
+  - Snap to a zero-width area at the start edge of the scrollable overflow: assert_equals: expected 0 but got 600
+  - Snap to a zero-width area at the end edge of the scrollable overflow: assert_equals: expected 0 but got 600
+css/css-scroll-snap/snap-to-visible-areas-x-axis.html 1/1
+css/css-scroll-snap/snap-to-visible-areas-y-axis.html 1/1
+css/css-scroll-snap/snap-to-zero-height-interior-area.html 3/3
+css/css-scroll-snap/snapevent-constructor.html 4/4
+css/css-scroll-snap/unreachable-snap-positions-001.html 1/1
+css/css-scroll-snap/unreachable-snap-positions-002.html 4/4
+css/css-scroll-snap/unreachable-snap-positions-003.html 1/1
+css/css-scroll-snap/unreachable-snap-positions-004.html 1/1
+css/css-scroll-snap/unrelated-gesture-scroll-during-snap.html 2/2

@@ -90,7 +90,7 @@ internal class TextPainter(private val sink: Sink, private val fonts: FontBook, 
             var isMoved = false; var q: LayoutBox? = f.box.parent
             while (q != null && q !== b) { if (q.kind == BoxKind.INLINE && !q.css[P.VERTICAL_ALIGN].isKeyword("baseline")) { isMoved = true; break }; q = q.parent }
             val at = if (isMoved) lineBase else base
-            val size = bs.fontSize
+            val size = bs.fontSize * fonts.textScale
             val face = fonts.runs(bs, "x").firstOrNull()?.pick
             val t = when (val v = bs[Q.LINE_THICKNESS]) { is Keyword -> if (v.name == "from-font" && face != null) face.face.underlineThickness * face.size else size / 10; else -> v.length(size) }
             val thick = maxOf(1 / sink.scale, round(t * sink.scale) / sink.scale).let { if (t < 1) maxOf(1.0, it) else floor(maxOf(1.0, t)) }

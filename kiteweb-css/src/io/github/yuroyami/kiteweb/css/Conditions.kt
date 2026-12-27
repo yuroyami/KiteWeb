@@ -25,6 +25,8 @@ public class MediaEnvironment(
     public val runsScripts: Boolean = true,
     /** The space that bars or a notch take, as `env(safe-area-inset-top)` and its family say it. */
     public val safeArea: List<Double> = listOf(0.0, 0.0, 0.0, 0.0),
+    /** The height of the keyboard on the screen where it covers the page, for `env(keyboard-inset-height)`. */
+    public val keyboard: Double = 0.0,
 )
 
 /** A condition with `and`, `or` and `not`. */

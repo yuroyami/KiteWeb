@@ -368,7 +368,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
             is ToPage.Open -> open(message)
             is ToPage.Close -> close()
             is ToPage.ResponseStart, is ToPage.ResponseData, is ToPage.ResponseEnd -> loads.receive(message)
-            is ToPage.Viewport -> { val density = viewport.density; viewport = message; if (density != message.density) images.densityChanged(); isDark = "\"dark\":true" in message.settings; isTouch = "\"touch\":true" in message.settings; reading.isWanted = "\"reads\":true" in message.settings; reducesMotion = "\"calm\":true" in message.settings; showsWholeHeight = "\"whole\":true" in message.settings; top?.let { w -> w.geometry.layout.showsWholeHeight = showsWholeHeight; if (showsWholeHeight) w.geometry.scroll(null, w.geometry.ready().scrolled(null).first, 0.0) }; safeArea = SAFE.find(message.settings)?.let { m -> List(4) { m.groupValues[it + 1].toDoubleOrNull() ?: 0.0 } } ?: NONE; windows.forEach { it.styles.viewportChanged() }; loop.wantFrame() }
+            is ToPage.Viewport -> { val density = viewport.density; viewport = message; if (density != message.density) images.densityChanged(); isDark = "\"dark\":true" in message.settings; isTouch = "\"touch\":true" in message.settings; reading.isWanted = "\"reads\":true" in message.settings; reducesMotion = "\"calm\":true" in message.settings; showsWholeHeight = "\"whole\":true" in message.settings; top?.let { w -> w.geometry.layout.showsWholeHeight = showsWholeHeight; if (showsWholeHeight) w.geometry.scroll(null, w.geometry.ready().scrolled(null).first, 0.0) }; safeArea = SAFE.find(message.settings)?.let { m -> List(4) { m.groupValues[it + 1].toDoubleOrNull() ?: 0.0 } } ?: NONE; keyboard = KEYS.find(message.settings)?.groupValues?.get(1)?.toDoubleOrNull() ?: 0.0; textScale = TEXT.find(message.settings)?.groupValues?.get(1)?.toDoubleOrNull()?.takeIf { it in 0.2..10.0 } ?: 1.0; windows.forEach { it.geometry.fonts.book.textScale = textScale; it.styles.viewportChanged() }; loop.wantFrame() }
             is ToPage.Frame -> loop.frame(message.time)
             is ToPage.Evaluate -> loop.post { evaluate(message) }
             is ToPage.Expose -> top?.expose(message.name)
@@ -424,6 +424,10 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     }
     /** The space that bars or a notch take: top, right, bottom and left. */
     internal var safeArea: List<Double> = NONE
+    /** How much of the view the keyboard of the system covers. */
+    internal var keyboard = 0.0
+    /** How much larger the phone wants all text. */
+    internal var textScale = 1.0
     private var viewportTag: String? = null; internal var saidTag = false
     private var title = ""; private var icon: String? = null
     /** Tells the name and the icon of the page when they have changed. */
@@ -521,4 +525,5 @@ internal inline fun Page.guard(window: Window, run: () -> Unit) {
 }
 
 private val NONE = listOf(0.0, 0.0, 0.0, 0.0)
+private val KEYS = Regex("\"keys\":([-0-9.eE]+)"); private val TEXT = Regex("\"text\":([-0-9.eE]+)")
 private val SAFE = Regex("\"safe\":\\[([-0-9.eE]+),([-0-9.eE]+),([-0-9.eE]+),([-0-9.eE]+)]")

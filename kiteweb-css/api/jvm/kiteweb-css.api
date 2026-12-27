@@ -485,10 +485,11 @@ public final class io/github/yuroyami/kiteweb/css/Matrix$Companion {
 
 public final class io/github/yuroyami/kiteweb/css/MediaEnvironment {
 	public fun <init> ()V
-	public fun <init> (DDDDDZZZZLjava/lang/String;ZLjava/util/List;)V
-	public synthetic fun <init> (DDDDDZZZZLjava/lang/String;ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (DDDDDZZZZLjava/lang/String;ZLjava/util/List;D)V
+	public synthetic fun <init> (DDDDDZZZZLjava/lang/String;ZLjava/util/List;DILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getDensity ()D
 	public final fun getHeight ()D
+	public final fun getKeyboard ()D
 	public final fun getPrefersContrast ()Ljava/lang/String;
 	public final fun getReducesMotion ()Z
 	public final fun getRunsScripts ()Z

@@ -492,7 +492,7 @@ internal class SvgPainter(private val sink: Sink, private val source: PaintSourc
             while (j < letters.size && !isAlone && spacing == 0.0) { val n = letters[j]; if (n.s !== l.s || n.x != null || n.y != null || n.dx != 0.0 || n.dy != 0.0 || n.turn != 0.0 || n.path !== l.path || words != 0.0 && letters[j - 1].c == ' ') break; j++ }
             val t = CharArray(j - i) { letters[i + it].c }.concatToString()
             val shift = baseline(l.s)
-            for (r in fonts.runs(l.s, t, l.s.word(P.DIRECTION) == "rtl", null)) {
+            for (r in fonts.runs(l.s, t, l.s.word(P.DIRECTION) == "rtl", null, true)) {
                 if (track != null) {
                     val p = track.point(along + r.width / 2)
                     if (p != null) { val a = p.third * PI / 180; val back = r.width / 2; val up = side + shift; out.add(TextRun(r, l.s, l.e, p.first - cos(a) * back - sin(a) * up, p.second - sin(a) * back + cos(a) * up, p.third + l.turn)) }
@@ -515,10 +515,10 @@ internal class SvgPainter(private val sink: Sink, private val source: PaintSourc
     }
     private fun affineOf(e: KiteElement): KiteMatrix? = styles.shown(e)?.let { Matrix.of(it, 0.0, 0.0, 0.0, 0.0) }?.let { affine(it) }
     private fun List<Letter>.groupRuns(): List<List<Letter>> { val out = ArrayList<List<Letter>>(); var a = 0; for (i in 1..size) if (i == size || this[i].s !== this[a].s) { out.add(subList(a, i)); a = i }; return out }
-    private fun width(l: List<Letter>) = fonts.runs(l[0].s, CharArray(l.size) { l[it].c }.concatToString()).sumOf { it.width } + l.size * l[0].s[P.LETTER_SPACING].length(l[0].s.fontSize)
+    private fun width(l: List<Letter>) = fonts.runs(l[0].s, CharArray(l.size) { l[it].c }.concatToString(), isDrawing = true).sumOf { it.width } + l.size * l[0].s[P.LETTER_SPACING].length(l[0].s.fontSize)
     private fun part(t: String, base: Double, s: ComputedStyle): Double { if (t.endsWith("%")) return (t.dropLast(1).toDoubleOrNull() ?: 0.0) * base / 100; return t.toDoubleOrNull() ?: styles.length(t) ?: (t.removeSuffix("em").toDoubleOrNull()?.times(s.fontSize)) ?: 0.0 }
     private fun baseline(s: ComputedStyle): Double {
-        val f = fonts.runs(s, "x").firstOrNull()?.pick ?: return 0.0
+        val f = fonts.runs(s, "x", isDrawing = true).firstOrNull()?.pick ?: return 0.0
         val a = f.face.ascent * f.size; val d = f.face.descent * f.size
         val word = s.word(Q.ALIGNMENT_BASELINE).takeIf { it != "auto" && it != "baseline" && it != "" } ?: s.word(Q.BASELINE)
         val by = when (word) { "middle" -> s.fontSize * 0.25; "central" -> (a - d) / 2; "hanging" -> a * 0.8; "text-before-edge", "text-top" -> a; "text-after-edge", "text-bottom", "ideographic" -> -d; "mathematical" -> a / 2; else -> 0.0 }

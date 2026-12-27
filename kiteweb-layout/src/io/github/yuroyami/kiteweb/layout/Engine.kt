@@ -379,10 +379,10 @@ internal class Engine(val loop: TreeLoop, val book: FontBook, val source: Conten
         }
     }
     fun lineHeight(css: ComputedStyle, font: TextFont): Int = when (val v = css[P.LINE_HEIGHT]) {
-        is NumberValue -> (v.value * css.fontSize).units()
-        is Dimension -> v.value.units()
-        is Percentage -> (v.value * css.fontSize / 100).units()
-        is CalcValue -> Length.of(v).orZero(css.fontSize.units())
+        is NumberValue -> (v.value * css.fontSize * book.textScale).units()
+        is Dimension -> (v.value * book.textScale).units()
+        is Percentage -> (v.value * css.fontSize * book.textScale / 100).units()
+        is CalcValue -> (Length.of(v).orZero(css.fontSize.units()) * book.textScale).toInt()
         else -> font.lineHeight * 64
     }
 

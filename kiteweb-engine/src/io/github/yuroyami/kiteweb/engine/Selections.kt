@@ -102,7 +102,11 @@ internal fun Behaviours.selections() {
     get<KiteDocument>("Document.activeElement") { d -> active(this, d) ?: if (d.isHtml) d.body ?: d.documentElement else d.documentElement }
     get<KiteShadowRoot>("ShadowRoot.activeElement") { active(this, it) }
     for (i in listOf("HTMLElement", "SVGElement")) {
-        on<KiteElement>("$i.focus") { e, _ -> windowFor(e)?.focus(e) }
+        on<KiteElement>("$i.focus") { e, c ->
+            val w = windowFor(e)
+            if (w != null) { val was = w.focused; w.focus(e); if (w.focused === e && was !== e && (c.any(0) as? ScriptHandle)?.let { page.engine!!.get(c.realm, it, "preventScroll") == true } != true) w.geometry.reveal(e, "needed", "needed") }
+            Undefined
+        }
         on<KiteElement>("$i.blur") { e, _ -> windowFor(e)?.let { if (it.focused === e) it.focus(null) } }
     }
 

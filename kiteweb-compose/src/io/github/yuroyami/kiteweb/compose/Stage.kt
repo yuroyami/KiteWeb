@@ -90,7 +90,7 @@ internal class Stage(val page: KiteWebPage) : PageView {
             is FromPage.Forget -> later { for (n in message.pictures.split(',')) assets.pictures.remove(n.toIntOrNull() ?: continue) }
             is FromPage.Touched -> later { onTouched(message.id, message.isTaken) }
             is FromPage.Selected -> { val m = marks(message); later { marks = m?.let { Marks(it.text, it.boxes, it.isCaret, it.isEditable, it.color, offsetOf(0)) } } }
-            is FromPage.Input -> later { input = message }
+            is FromPage.Input -> later { val isNew = message.isActive && input?.isActive != true; input = message; if (isNew) uncover() }
             is FromPage.Reading -> { val h = Heard.of(message.json); later { heard = h } }
             is FromPage.Menu -> later { menu = message }
             is FromPage.Slots -> { val l = runCatching { Json.parseToJsonElement(message.json).jsonArray.map { it.jsonArray.let { p -> if (p.size < 6) Fill(p[0].jsonPrimitive.int, p[1].jsonPrimitive.int, p.getOrNull(2)?.jsonPrimitive?.int ?: 0) else Fill(p[0].jsonPrimitive.int, -1, p[2].jsonPrimitive.int, p[3].jsonPrimitive.int != 0, p[4].jsonPrimitive.int != 0, p[5].jsonPrimitive.content) } } }.getOrNull().orEmpty()
@@ -157,7 +157,22 @@ internal class Stage(val page: KiteWebPage) : PageView {
     val pageHeight: Float get() = shown?.frame?.let { it.pageHeight * scale } ?: 0f
 
     /** How much of the window the view shows, in CSS pixels. */
-    private val visible: Size get() = Size(size.width / scale, size.height / scale)
+    private val visible: Size get() = Size(size.width / scale, max(1f, size.height - covered) / scale)
+    /** How many pixels the keyboard of the system takes at the bottom. The page keeps its size, and what is seen of it gets smaller. */
+    private var covered = 0f
+    fun cover(pixels: Float) {
+        if (pixels == covered) return
+        val grows = pixels > covered; covered = pixels; look = bound(look); looked()
+        if (grows) uncover()
+    }
+    /** Brings the field that takes the text above the keyboard. */
+    fun uncover() {
+        val f = input?.takeIf { it.isActive } ?: return
+        if (covered <= 0) return
+        val bottom = toView(Offset(f.x, f.y + f.height)).y; val top = toView(Offset(f.x, f.y)).y; val room = size.height - covered; val gap = 12 * density
+        val by = min(bottom + gap - room, top - gap)
+        if (by > 0) scroll(listOf(0), Offset(0f, -by))
+    }
     private fun bound(o: Offset): Offset = Offset(o.x.coerceIn(0f, max(0f, layoutWidth - visible.width)), o.y.coerceIn(0f, max(0f, layoutHeight - visible.height)))
     fun toCss(p: Offset): Offset = Offset(p.x / scale + look.x, p.y / scale + look.y)
     fun toView(p: Offset): Offset = Offset((p.x - look.x) * scale, (p.y - look.y) * scale)
@@ -241,6 +256,24 @@ internal class Stage(val page: KiteWebPage) : PageView {
             page.send(ToPage.Scroll(id, new.x, new.y)); moves++
         }
         return Offset(by.x + restX * scale, by.y + restY * scale)
+    }
+
+    /** The first box of [chain] that can rest only at certain places. A box that does not snap comes first when it still moves. */
+    fun snapper(chain: List<Int>): Int? {
+        val scene = shown?.frame?.scene ?: return null
+        for (id in chain) { val s = scene.spaces.firstOrNull { it is SceneSpace.Scroll && it.id == id } as? SceneSpace.Scroll ?: continue; if (s.flags and 8 != 0) return id; if (s.maxX > s.minX || s.maxY > s.minY) return null }
+        return null
+    }
+    /** How far box [id] goes in CSS pixels until it rests, when it began at [start] and would go on by [far]. */
+    fun settle(id: Int, start: Offset, far: Offset, isMoving: Boolean): Offset? {
+        val s = shown?.frame?.scene?.spaces?.firstOrNull { it is SceneSpace.Scroll && it.id == id } as? SceneSpace.Scroll ?: return null
+        val now = place(s) ?: Offset(s.x, s.y)
+        fun axis(list: FloatArray, port: Float, at: Float, from: Float, by: Float, lo: Float, hi: Float): Float {
+            val end = (at + by).coerceIn(lo, max(lo, hi)); val way = if (!isMoving) 0 else if (end - from > 1) 1 else if (end - from < -1) -1 else 0
+            return (Snaps.choose(list, port, end, from, way) ?: end) - at
+        }
+        val o = Offset(axis(s.snapX, s.port.right - s.port.left, now.x, start.x, far.x, s.minX, s.maxX), axis(s.snapY, s.port.bottom - s.port.top, now.y, start.y, far.y, s.minY, s.maxY))
+        return if (o.getDistance() < 0.5f) Offset.Zero else o
     }
 
     /** What a finger may do at [p]: 1 a script may take it, 2 no scrolling sideways, 4 none up and down, 8 no zoom. */

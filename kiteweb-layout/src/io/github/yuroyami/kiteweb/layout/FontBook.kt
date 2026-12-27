@@ -45,6 +45,9 @@ public class WebFont(
 public class FontBook(private val source: FontSource) : FontMeasures {
     /** Changes when a font arrives, so that what was found before is out of date. */
     public var version: Int = 0; private set
+    /** How much larger the phone wants all text. Style sheets do not see it, and neither do drawings. */
+    public var textScale: Double = 1.0
+        set(v) { if (field != v) { field = v; changed() } }
     private val web = LinkedHashMap<String, ArrayList<WebFont>>()
     private val fonts = HashMap<Key, TextFont>()
     private val shapes = HashMap<ShapeKey, Shape>()
@@ -55,9 +58,9 @@ public class FontBook(private val source: FontSource) : FontMeasures {
 
     /** A piece of a text in one font. */
     public class Run internal constructor(public val shape: Shape, public val pick: FontPick) { public val width: Double get() = shape.width * pick.size }
-    /** The glyphs of [text] in [style], for text that does not stand in a line: marks, and text in drawings. */
-    public fun runs(style: ComputedStyle, text: String, isRtl: Boolean = false, language: String? = null): List<Run> {
-        val f = font(style, language)
+    /** The glyphs of [text] in [style], for text that does not stand in a line: marks, and text in drawings, which keeps its size. */
+    public fun runs(style: ComputedStyle, text: String, isRtl: Boolean = false, language: String? = null, isDrawing: Boolean = false): List<Run> {
+        val f = if (isDrawing && textScale != 1.0) make(style, language, style.fontSize) else font(style, language)
         val out = ArrayList<Run>()
         var i = 0; var from = 0; var now: FontPick? = null
         while (i < text.length) {
@@ -84,13 +87,14 @@ public class FontBook(private val source: FontSource) : FontMeasures {
     internal fun font(style: ComputedStyle, language: String? = null): TextFont {
         val known = LayoutStyle.of(style)
         known.font?.let { if (it.version == version && it.language == language) return it }
+        return make(style, language, style.fontSize * textScale).also { known.font = it }
+    }
+    private fun make(style: ComputedStyle, language: String?, size: Double): TextFont {
         val slantText = style[P.FONT_STYLE].spaceItems.firstOrNull().toString()
         val slant = when { slantText.startsWith("italic") -> 1; slantText.startsWith("oblique") -> 2; else -> 0 }
         val synthesis = (if (style.word(P.FONT_SYNTHESIS_WEIGHT) == "none") 0 else 1) + (if (style.word(P.FONT_SYNTHESIS_STYLE) == "none") 0 else 2)
-        val key = Key(style[P.FONT_FAMILY], weight(style), slant, stretch(style[P.FONT_STRETCH]), style.fontSize, style[P.FONT_SIZE_ADJUST], language, style.word(P.FONT_VARIANT_CAPS), synthesis)
-        val f = fonts.getOrPut(key) { TextFont(this, key.family, key.weight, slant, key.stretch, key.size, key.adjust, language, synthesis) }
-        known.font = f
-        return f
+        val key = Key(style[P.FONT_FAMILY], weight(style), slant, stretch(style[P.FONT_STRETCH]), size, style[P.FONT_SIZE_ADJUST], language, style.word(P.FONT_VARIANT_CAPS), synthesis)
+        return fonts.getOrPut(key) { TextFont(this, key.family, key.weight, slant, key.stretch, key.size, key.adjust, language, synthesis) }
     }
     private fun weight(s: ComputedStyle): Int = when (val v = s[P.FONT_WEIGHT]) { is NumberValue -> v.value.toInt().coerceIn(1, 1000); is Keyword -> if (v.name == "bold") 700 else 400; else -> 400 }
 

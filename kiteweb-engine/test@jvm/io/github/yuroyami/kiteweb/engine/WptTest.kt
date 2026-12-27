@@ -22,12 +22,12 @@ class WptTest {
         add_completion_callback((tests, status) => { const s = kite.postMessage; s({status: status.status, message: status.message ?? null, tests: tests.map(t => t.name.replace(/[\n\r]/g, ' ') + '\u0001' + t.status + '\u0001' + (t.message ?? '').replace(/[\n\r]/g, ' '))}); });
     """.trimIndent()
 
-    /** What a screen reader hears. The element gets a mark, by which Kotlin finds it. */
-    private val driver = """
-        (() => { let n = 0; const i = test_driver_internal; i.in_automation = true;
-          const ask = async (e, what) => { const k = String(++n); e.setAttribute('data-kite-asked', k); try { return await kite.read([k, what]); } finally { e.removeAttribute('data-kite-asked'); } };
-          i.get_computed_role = e => ask(e, 'role'); i.get_computed_label = e => ask(e, 'name'); })();
-    """.trimIndent()
+    /** The texts of an array in an array, as calls of `kite` send them. */
+    private fun jsonStrings(t: String): List<String> = Regex("\"((?:[^\"\\\\]|\\\\.)*)\"").findAll(t).map { m ->
+        Regex("\\\\(u[0-9a-fA-F]{4}|.)").replace(m.groupValues[1]) { e -> val x = e.groupValues[1]; when (x[0]) { 't' -> "\t"; 'n' -> "\n"; 'r' -> "\r"; 'b' -> "\b"; 'f' -> "\u000C"; 'u' -> x.drop(1).toInt(16).toChar().toString(); else -> x } }
+    }.toList()
+    /** The hands of the test driver, and what a screen reader hears: the element gets a mark, by which Kotlin finds it. */
+    private val driver by lazy { File("../wpt/driver.js").readText() }
     private fun read(page: Page, json: String): String {
         val (n, what) = Regex("\"([^\"]*)\"").findAll(json).map { it.groupValues[1] }.toList()
         for (w in page.windows) forEachShadowIncluding(w.document) { if (it is io.github.yuroyami.kiteweb.dom.KiteElement && it.getAttribute("data-kite-asked") == n) return Names(w).let { a -> if (what == "role") a.role(it) else a.name(it) } }
@@ -69,10 +69,12 @@ class WptTest {
     private fun run(path: String): Result {
         val p = TestPage(options = PageOptions(scriptMemory = 256 shl 20, scriptTime = 20_000.0, fonts = io.github.yuroyami.kiteweb.testkit.SystemFonts), find = ::find)
         try {
-            p.onCall = { c -> ToPage.ExposedResult(c.id, json(read(p.page, c.json)), null) }
+            p.onCall = { c ->
+                if (c.name == "hand") { for (l in jsonStrings(c.json)) p.send(io.github.yuroyami.kiteweb.testkit.Hands.message(l)); ToPage.ExposedResult(c.id, "null", null) } else ToPage.ExposedResult(c.id, json(read(p.page, c.json)), null)
+            }
             p.send(ToPage.Viewport(800f, 600f, 1f, 800f, 600f, "{}"))
             p.send(ToPage.Open(HOST + "/" + path, null, "", "", true, "{\"app\":true}"))
-            p.send(ToPage.Expose("read"));
+            p.send(ToPage.Expose("read")); p.send(ToPage.Expose("hand"))
             p.settle(12_000.0) { p.messages.lastOrNull() is FromPage.Post }
             val m = p.messages.firstOrNull { it is FromPage.Post } as? FromPage.Post
                 ?: return Result(path, 0, 0, "no result" + (p.page.scriptsEnded?.let { ", the engine ended: $it at ${p.page.scriptFailure?.stackTrace?.firstOrNull { "kiteweb.engine" in it.className }}" } ?: "") + (p.log.firstOrNull()?.let { ", $it" } ?: ""), emptyList())

@@ -10,6 +10,7 @@ apply:
 
 dependencies:
   - //kiteweb-layout: exported
+  - //kiteweb-protocol: exported
 
 settings:
   publishing:

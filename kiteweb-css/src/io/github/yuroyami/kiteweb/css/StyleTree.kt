@@ -157,7 +157,12 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
 
     internal fun environmentValue(name: String): List<CssToken>? {
         val i = listOf("safe-area-inset-top", "safe-area-inset-right", "safe-area-inset-bottom", "safe-area-inset-left").indexOf(name)
-        return if (i >= 0) listOf(CssToken(CssTokenType.DIMENSION, "px", environment.safeArea[i])) else null
+        val v = if (i >= 0) environment.safeArea[i] else if (!name.startsWith("keyboard-inset-")) return null else when (name.substring(15)) {
+            "height" -> environment.keyboard; "width" -> if (environment.keyboard > 0) environment.width else 0.0
+            "top" -> if (environment.keyboard > 0) environment.height - environment.keyboard else 0.0
+            "left", "right", "bottom" -> 0.0; else -> return null
+        }
+        return listOf(CssToken(CssTokenType.DIMENSION, "px", v))
     }
 
     /** Whether some element has a shadow tree. Without one the top of every tree here is the document, and nobody has to walk there. */

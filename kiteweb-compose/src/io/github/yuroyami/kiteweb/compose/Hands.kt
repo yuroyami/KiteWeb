@@ -5,6 +5,9 @@ package io.github.yuroyami.kiteweb.compose
 import androidx.compose.animation.core.AnimationState
 import androidx.compose.animation.core.DecayAnimationSpec
 import androidx.compose.animation.core.animateDecay
+import androidx.compose.animation.core.animateTo
+import androidx.compose.animation.core.calculateTargetValue
+import androidx.compose.animation.core.spring
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -171,7 +174,11 @@ internal class Hands(private val stage: Stage, private val scope: CoroutineScope
             val before = dispatcher.dispatchPreFling(v0); val v = v0 - before
             val speed = kotlin.math.sqrt(v.x * v.x + v.y * v.y)
             var left = Velocity.Zero
-            if (speed > 50) {
+            val snapper = stage.snapper(chain)
+            if (snapper != null) {
+                val far = if (speed > 50) decay.calculateTargetValue(0f, speed) else 0f
+                glide(snapper, stage.offsetOf(snapper), if (speed > 50) Offset(-v.x, -v.y) / speed * far / stage.scale else Offset.Zero, speed > 50, speed)
+            } else if (speed > 50) {
                 val dx = v.x / speed; val dy = v.y / speed; var done = 0f
                 AnimationState(0f, speed).animateDecay(decay) {
                     val step = value - done; done = value
@@ -181,6 +188,15 @@ internal class Hands(private val stage: Stage, private val scope: CoroutineScope
             }
             dispatcher.dispatchPostFling(v - left, if (ends) Velocity.Zero else left)
         }
+    }
+    /** Brings the box [id] to a place where it may rest. */
+    private suspend fun glide(id: Int, start: Offset, far: Offset, isMoving: Boolean, speed: Float) {
+        val way = (stage.settle(id, start, far, isMoving) ?: return) * stage.scale; val d = way.getDistance()
+        if (d < 0.5f) return
+        val dir = way / d; var done = 0f
+        AnimationState(0f, speed.coerceAtMost(d * 12)).animateTo(d, spring(stiffness = 220f, visibilityThreshold = 0.5f)) { val step = value - done; done = value; stage.scroll(listOf(id), Offset(-dir.x * step, -dir.y * step)) }
+        // The last part of a pixel counts too, or the box would not stand where its style says.
+        if (done != d) stage.scroll(listOf(id), Offset(-dir.x * (d - done), -dir.y * (d - done)))
     }
     private fun pinch(id: PointerId, old: Offset, new: Offset) {
         val other = down.entries.firstOrNull { it.key != id }?.value ?: return
@@ -244,11 +260,16 @@ internal class Hands(private val stage: Stage, private val scope: CoroutineScope
         if (wheelJob?.isActive != true) wheelJob = scope.launch { delay(200); val r = wheelRest; wheelRest = Offset.Zero; roll(r) }
     }
     private fun wheelAnswer(taken: Boolean) { val r = wheelRest; if (r == Offset.Zero) return; wheelJob?.cancel(); wheelRest = Offset.Zero; if (!taken) roll(r) }
+    private var restJob: Job? = null; private var rollFrom = Offset.Zero
     /** Rolls by CSS pixels. Down is positive. */
     private fun roll(by: Offset) {
         val d = Offset(-by.x * stage.scale, -by.y * stage.scale)
         val before = dispatcher.dispatchPreScroll(d, NestedScrollSource.UserInput); val rest = d - before
+        val snapper = stage.snapper(wheelChain)
+        if (snapper != null && restJob?.isActive != true) rollFrom = stage.offsetOf(snapper)
         val used = stage.scroll(wheelChain, rest)
+        // After the last notch the box goes on to where it may rest.
+        if (snapper != null) { restJob?.cancel(); restJob = scope.launch { delay(120); flingJob = scope.launch { glide(snapper, rollFrom, Offset.Zero, true, 0f) } } }
         dispatcher.dispatchPostScroll(before + used, if (0 !in wheelChain || stage.keepsScroll) Offset.Zero else rest - used, NestedScrollSource.UserInput)
     }
 

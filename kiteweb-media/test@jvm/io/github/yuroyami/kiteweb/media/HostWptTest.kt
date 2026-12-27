@@ -56,7 +56,7 @@ class HostWptTest {
             page.on(base) { exposeJson("report") { answer.complete(it); "null" } }
             // The fingers of the test driver.
             fun drives(page: KiteWebPage) { for (at in listOf(base, base.replace("//", "//www."))) {
-            page.on(at) { exposeJson("click") { a -> val (x, y) = Regex("-?[0-9.]+").findAll(a).map { it.value.toFloat() }.toList(); for (k in listOf("down", "up")) page.send(ToPage.Pointer(k, 1, "mouse", x, y, 0, if (k == "down") 1 else 0, if (k == "down") 0.5f else 0f, 1, 0)); "null" } }
+            page.on(at) { exposeJson("hand") { a -> for (l in Json.parseToJsonElement(a).jsonArray.let { (it.firstOrNull() as? JsonArray) ?: it }) page.send(io.github.yuroyami.kiteweb.testkit.Hands.message(l.jsonPrimitive.content)); "null" } }
             page.on(at) { exposeJson("clearCookies") { engine.clearAll(); "null" }; exposeJson("cookieFacts") { JsonArray(engine.cookieFacts(base).map { m -> JsonObject(m.mapValues { (_, v) -> JsonPrimitive(v) }) }).toString() } }
             } }
             drives(page)
@@ -130,11 +130,7 @@ class HostWptTest {
     }
 
     private companion object {
-        val DRIVER = """{ let kite = self.kite; try { kite ??= top.kite; } catch {}
-            if (kite?.click) { const i = test_driver_internal; i.in_automation = true; i.click = async (e, at) => { await kite.click([at.x, at.y]); await new Promise(r => setTimeout(r, 30)); };
-                const facts = async () => (await kite.cookieFacts()).map(c => ({ ...c, secure: c.secure === 'true', httpOnly: c.httpOnly === 'true', expiry: c.expiry === null ? undefined : +c.expiry }));
-                i.delete_all_cookies = async () => { await kite.clearCookies(); }; i.get_all_cookies = facts; i.get_named_cookie = async n => (await facts()).find(c => c.name === n); }
-        }""".trimIndent()
+        val DRIVER by lazy { File("../wpt/driver.js").readText() }
         const val HOST = "web-platform.test"
         val HOSTS = listOf(HOST, "not-$HOST").flatMap { h -> listOf(h) + listOf("www", "www1", "www2", "xn--n8j6ds53lwwkrqhv28a", "xn--lve-6lad").map { "$it.$h" } }
         val MAX = System.getenv("KITEWEB_WPT_LINES")?.toInt() ?: 3

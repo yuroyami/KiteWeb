@@ -77,6 +77,8 @@ public fun rememberKiteWebViewState(web: KiteWebEngine, url: String? = null, pre
 public class KiteWebViewOptions(
     /** Whether the back gesture goes back in the page while that has a history. */
     public val takesBack: Boolean = true,
+    /** Whether the text size that the person has chosen for the phone counts for the text of pages too. */
+    public val scalesText: Boolean = true,
     /** Shows something that the page asks, such as an alert or a list to choose from. [KiteWebQuestionPopup] is what KiteWeb has for all of them. */
     public val question: @Composable (KiteWebQuestion) -> Unit = { KiteWebQuestionPopup(it) },
     /** Stands above a page of a stranger, and has to show its host. */
@@ -166,14 +168,15 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
 
     // What the platform prefers.
     val isDark = isSystemInDarkTheme(); val isCalm = platformPrefersReducedMotion(); val isRead = platformReadsScreen(); val direction = LocalLayoutDirection.current
-    val safe = WindowInsets.safeDrawing
+    val safe = WindowInsets.systemBars.union(WindowInsets.displayCutout); val keys = LocalKeyboard.current ?: WindowInsets.ime
+    val text = if (options.scalesText) density.fontScale else 1f
     val window = LocalWindowInfo.current.containerSize
-    val settings = remember(isDark, isCalm, isRead, density) { { w: IntSize, bounds: Rect, isWhole: Boolean ->
+    val settings = remember(isDark, isCalm, isRead, density, text, keys) { { w: IntSize, bounds: Rect, isWhole: Boolean ->
         // Only what covers the view itself counts.
         val l = max(0f, safe.getLeft(density, direction) - bounds.left); val t = max(0f, safe.getTop(density) - bounds.top)
         val r = max(0f, safe.getRight(density, direction) - (w.width - bounds.right)); val b = max(0f, safe.getBottom(density) - (w.height - bounds.bottom))
         val s = if (w.width <= 0 || bounds == Rect.Zero) "0,0,0,0" else listOf(t, r, b, l).joinToString(",") { (it / density.density).roundToInt().toString() }
-        "{\"dark\":$isDark,\"touch\":$isPhone,\"calm\":$isCalm,\"reads\":$isRead,\"whole\":$isWhole,\"safe\":[$s]}"
+        "{\"dark\":$isDark,\"touch\":$isPhone,\"calm\":$isCalm,\"reads\":$isRead,\"whole\":$isWhole,\"safe\":[$s],\"text\":$text,\"keys\":${if (bounds == Rect.Zero) 0 else (max(0f, keys.getBottom(density) - (w.height - bounds.bottom)) / density.density).roundToInt()}}"
     } }
 
     PageBack(options.takesBack && state.state.canGoBack) { stage.page.back() }
@@ -265,6 +268,8 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
             if (at != bounds) bounds = at
             val w = IntSize(window.width, window.height)
             stage.resize(Size(width.toFloat(), height.toFloat()), density.density, if (isAsHigh) (w.height.takeIf { it > 0 } ?: 800).toFloat() else null, if (w.width > 0) Size(w.width.toFloat(), w.height.toFloat()) else Size(width.toFloat(), height.toFloat()), settings(w, at, isAsHigh))
+            // A page that is as high as its content moves with the app, which has to make the room.
+            if (!isAsHigh) stage.cover(if (at == Rect.Zero) 0f else max(0f, keys.getBottom(density) - (w.height - at.bottom)))
             if (filled.isNotEmpty()) {
                 stage.moves
                 stage.slotPlaces(Size(width.toFloat(), height.toFloat())).forEachIndexed { i, s ->
@@ -280,6 +285,9 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
         }
     }
 }
+
+/** A keyboard for tests, where the system has none. */
+internal val LocalKeyboard = staticCompositionLocalOf<WindowInsets?> { null }
 
 /** Names the picture of what the page draws above its composable number [n]. */
 private data class Above(val n: Int)

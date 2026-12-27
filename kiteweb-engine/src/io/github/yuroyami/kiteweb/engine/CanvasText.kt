@@ -37,7 +37,9 @@ internal class CanvasText(private val window: Window) {
         if (version != book.version) { version = book.version; lines.clear() }
         val key = look to text
         lines.remove(key)?.let { lines[key] = it; return it }
-        box.setAttribute("style", "position:absolute;white-space:pre;font:${look.font};letter-spacing:${look.letters};word-spacing:${look.words};font-kerning:${look.kerning};" +
+        // A drawing keeps its size when the phone wants larger text.
+        val font = if (book.textScale == 1.0) look.font else (SIZE.find(look.font)?.let { m -> look.font.replaceRange(m.range, "${m.groupValues[1].toDouble() / book.textScale}px") } ?: look.font)
+        box.setAttribute("style", "position:absolute;white-space:pre;font:$font;letter-spacing:${look.letters};word-spacing:${look.words};font-kerning:${look.kerning};" +
             (if (look.stretch != "normal") "font-stretch:${look.stretch};" else "") + (if (look.caps != "normal") "font-variant-caps:${look.caps};" else "") + "text-rendering:${look.rendering};direction:${if (look.isRtl) "rtl" else "ltr"}")
         if (look.language.isEmpty()) box.removeAttribute("lang") else box.setAttribute("lang", look.language)
         box.textContent = text
@@ -47,7 +49,7 @@ internal class CanvasText(private val window: Window) {
         val piece = b.pieces.first()
         // The first font of the list says where the baseline is, also for a text without letters.
         val css = b.css; val face = book.primaryFace(css)
-        val size = css.fontSize
+        val size = css.fontSize * book.textScale
         val up = (face?.ascent ?: 0.8) * size; val down = (face?.descent ?: 0.2) * size
         var width = 0.0; var base = Double.NaN
         fun walk(f: Fragment, y: Double) { if (f is TextFragment) { width += widthOf(f); if (base.isNaN()) base = y + f.baseline.toPx() } else for (c in f.children) walk(c.fragment, y + c.y.toPx()) }
@@ -62,6 +64,7 @@ internal class CanvasText(private val window: Window) {
         if (lines.size > 600) lines.remove(lines.keys.first())
         return line
     }
+    private val SIZE = Regex("([0-9.]+)px")
     private fun Int.toPx() = this / 64.0
     private fun widthOf(f: TextFragment): Double {
         val s = f.shape ?: return f.width.toPx(); val p = f.pick ?: return f.width.toPx()

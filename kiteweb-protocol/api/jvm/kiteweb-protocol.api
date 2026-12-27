@@ -909,6 +909,11 @@ public final class io/github/yuroyami/kiteweb/protocol/SceneSticky {
 	public final fun getViewWidth ()F
 }
 
+public final class io/github/yuroyami/kiteweb/protocol/Snaps {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/protocol/Snaps;
+	public final fun choose ([FFFFI)Ljava/lang/Float;
+}
+
 public abstract interface class io/github/yuroyami/kiteweb/protocol/ToPage : io/github/yuroyami/kiteweb/protocol/Message {
 	public static final field Companion Lio/github/yuroyami/kiteweb/protocol/ToPage$Companion;
 }

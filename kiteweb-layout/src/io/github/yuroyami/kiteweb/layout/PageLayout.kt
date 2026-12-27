@@ -413,6 +413,8 @@ public class PageLayout(
     }
     /** How far [e], or the window for null, is scrolled. */
     public fun scrolled(e: KiteElement?): Pair<Double, Double> { if (e == null) return scrollX.px to scrollY.px; val b = builder.boxOf(e) ?: return 0.0 to 0.0; return b.scrollX.px to b.scrollY.px }
+    /** Whether [e] has a box that scrolls. */
+    public fun canScroll(e: KiteElement): Boolean = builder.boxOf(e)?.let { it.style.scrolls && it.kind != BoxKind.INLINE } == true
     /** Scrolls and returns whether something moved. */
     public fun scrollTo(e: KiteElement?, x: Double, y: Double): Boolean {
         val b = if (e == null) null else builder.boxOf(e) ?: return false

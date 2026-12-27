@@ -1,4 +1,4 @@
-# css/cssom-view of the Web Platform Tests: 1617 of 2238 tests in 238 files pass. 131 files are clean, 2 gave no result.
+# css/cssom-view of the Web Platform Tests: 1619 of 2241 tests in 238 files pass. 132 files are clean, 1 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/cssom-view/CaretPosition-001.html 2/2
 css/cssom-view/DOMRectList.html 2/2
@@ -23,10 +23,7 @@ css/cssom-view/MediaQueryList-extends-EventTarget-interop.html 1/8
   - listener added with addListener and addEventListener is called once: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
   - listener added with addListener and addEventListener (capture) is called twice: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
   - removeEventListener removes listener added with addListener: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
-  - removeEventListener (capture) doesn't remove listener added with addListener: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
-  - removeListener removes listener added with addEventListener: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
-  - removeListener doesn't remove listener added with addEventListener (capture): promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
-  - capturing event listener fires before non-capturing listener at target: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
+  - and 4 more
 css/cssom-view/MediaQueryList-extends-EventTarget.html 7/7
 css/cssom-view/MediaQueryListEvent.html 6/6
 css/cssom-view/Screen-pixelDepth-Screen-colorDepth001.html 2/2
@@ -35,8 +32,7 @@ css/cssom-view/checkVisibility.html 16/21
   - checkVisibility on content-visibility:hidden element.: assert_false: expected false got true
   - checkVisibility on element slotted in content-visibility: hidden shadow host.: assert_false: expected false got true
   - checkVisibility on content-visibility:auto element which is outside the viewport.: assert_false: contentVisibilityAuto: true expected false got true
-  - checkVisibility on content-visibility:auto with visibility:hidden inside.: assert_false: expected false got true
-  - checkVisibility on content-visibility:hidden child after forced layout update.: assert_false: expected false got true
+  - and 2 more
 css/cssom-view/client-props-inline-list-item.html 0/1
   - client* returns the same for non-replaced inlines regardless of list-item-ness: assert_equals: clientWidth should match expected 25 but got 0
 css/cssom-view/client-props-input.html 0/1
@@ -54,84 +50,39 @@ css/cssom-view/cssom-geometryutils-convertPointFromNode.html 0/20
   - convertPointFromNode() maps margin origin to margin coordinates: not a function
   - convertPointFromNode() maps margin origin to border coordinates: not a function
   - convertPointFromNode() maps margin origin to padding coordinates: not a function
-  - convertPointFromNode() maps margin origin to content coordinates: not a function
-  - convertPointFromNode() maps border origin to margin coordinates: not a function
-  - convertPointFromNode() maps border origin to border coordinates: not a function
-  - convertPointFromNode() maps border origin to padding coordinates: not a function
-  - convertPointFromNode() maps border origin to content coordinates: not a function
-  - convertPointFromNode() maps padding origin to margin coordinates: not a function
-  - convertPointFromNode() maps padding origin to border coordinates: not a function
-  - convertPointFromNode() maps padding origin to padding coordinates: not a function
-  - convertPointFromNode() maps padding origin to content coordinates: not a function
-  - and 8 more
+  - and 17 more
 css/cssom-view/cssom-geometryutils-convertQuadFromNode.html 0/18
-  - convertQuadFromNode() maps margin quad to margin coordinates: DOMQuad is not defined
-  - convertQuadFromNode() maps margin quad to border coordinates: DOMQuad is not defined
-  - convertQuadFromNode() maps margin quad to padding coordinates: DOMQuad is not defined
-  - convertQuadFromNode() maps margin quad to content coordinates: DOMQuad is not defined
-  - convertQuadFromNode() maps border quad to margin coordinates: DOMQuad is not defined
-  - convertQuadFromNode() maps border quad to border coordinates: DOMQuad is not defined
-  - convertQuadFromNode() maps border quad to padding coordinates: DOMQuad is not defined
-  - convertQuadFromNode() maps border quad to content coordinates: DOMQuad is not defined
-  - convertQuadFromNode() maps padding quad to margin coordinates: DOMQuad is not defined
-  - convertQuadFromNode() maps padding quad to border coordinates: DOMQuad is not defined
-  - convertQuadFromNode() maps padding quad to padding coordinates: DOMQuad is not defined
-  - convertQuadFromNode() maps padding quad to content coordinates: DOMQuad is not defined
-  - and 6 more
+  - convertQuadFromNode() maps margin quad to margin coordinates: not a function
+  - convertQuadFromNode() maps margin quad to border coordinates: not a function
+  - convertQuadFromNode() maps margin quad to padding coordinates: not a function
+  - and 15 more
 css/cssom-view/cssom-geometryutils-convertRectFromNode.html 0/18
   - convertRectFromNode() maps margin rect to margin coordinates: not a function
   - convertRectFromNode() maps margin rect to border coordinates: not a function
   - convertRectFromNode() maps margin rect to padding coordinates: not a function
-  - convertRectFromNode() maps margin rect to content coordinates: not a function
-  - convertRectFromNode() maps border rect to margin coordinates: not a function
-  - convertRectFromNode() maps border rect to border coordinates: not a function
-  - convertRectFromNode() maps border rect to padding coordinates: not a function
-  - convertRectFromNode() maps border rect to content coordinates: not a function
-  - convertRectFromNode() maps padding rect to margin coordinates: not a function
-  - convertRectFromNode() maps padding rect to border coordinates: not a function
-  - convertRectFromNode() maps padding rect to padding coordinates: not a function
-  - convertRectFromNode() maps padding rect to content coordinates: not a function
-  - and 6 more
+  - and 15 more
 css/cssom-view/cssom-geometryutils-document-domain.html 0/1
   - Relaxing document.domain does not allow cross-origin geometry conversions: promise_test: Unhandled rejection with value: object "SecurityError: Assignment is forbidden for this page."
 css/cssom-view/cssom-geometryutils-element-types.html 1/41
   - getBoxQuads() bounds match getBoundingClientRect() for HTML element: not a function
   - convertQuadFromNode() maps a local HTML element quad to the viewport: not a function
   - convertPointFromNode() maps a local HTML element point to the viewport: not a function
-  - convertRectFromNode() maps a local HTML element rect as a DOMQuad: not a function
-  - getBoxQuads() bounds match getBoundingClientRect() for outer SVG element: not a function
-  - convertQuadFromNode() maps a local outer SVG element quad to the viewport: not a function
-  - convertPointFromNode() maps a local outer SVG element point to the viewport: not a function
-  - convertRectFromNode() maps a local outer SVG element rect as a DOMQuad: not a function
-  - getBoxQuads() bounds match getBoundingClientRect() for SVG group element: not a function
-  - convertQuadFromNode() maps a local SVG group element quad to the viewport: not a function
-  - convertPointFromNode() maps a local SVG group element point to the viewport: not a function
-  - convertRectFromNode() maps a local SVG group element rect as a DOMQuad: not a function
-  - and 28 more
+  - and 37 more
 css/cssom-view/cssom-geometryutils-fragmentation.html 0/4
   - getBoxQuads() returns every multicol fragment: not a function
   - getBoxQuads({relativeTo}) maps every fragment relative to a container: not a function
   - getBoxQuads({relativeTo}) maps every fragment relative to an ancestor: not a function
-  - getBoxQuads({relativeTo}) works when relativeTo is a fragmented element: not a function
+  - and 1 more
 css/cssom-view/cssom-geometryutils-getBoxQuads-options.html 0/17
   - GeometryUtils APIs exist on Element: assert_equals: Element.prototype.getBoxQuads expected "function" but got "undefined"
   - getBoxQuads({box: "margin"}) returns the requested CSS box: not a function
   - getBoxQuads({box: "border"}) returns the requested CSS box: not a function
-  - getBoxQuads({box: "padding"}) returns the requested CSS box: not a function
-  - getBoxQuads({box: "content"}) returns the requested CSS box: not a function
-  - getBoxQuads() defaults to the border box: not a function
-  - getBoxQuads({relativeTo}) uses the relative element border-box origin: not a function
-  - getBoxQuads() combines box and relativeTo options: not a function
-  - getBoxQuads() point order is physical for bidi and writing-mode: not a function
-  - getBoxQuads({box: "margin"}) applies box edges to inline fragments: not a function
-  - getBoxQuads({box: "border"}) applies box edges to inline fragments: not a function
-  - getBoxQuads({box: "padding"}) applies box edges to inline fragments: not a function
-  - and 5 more
+  - and 14 more
 css/cssom-view/cssom-geometryutils-lifecycle.html 0/4
   - getBoxQuads() updates a dirty embedding document: promise_test: Unhandled rejection with value: object "TypeError: not a function"
   - getBoxQuads() updates a dirty display-locked subtree: not a function
   - getBoxQuads() immediately after a transform style update: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-  - getBoxQuads() updates unrelated display-locked endpoints: not a function
+  - and 1 more
 css/cssom-view/cssom-geometryutils-same-origin-iframe.html 0/2
   - getBoxQuads() works in a same-origin iframe document: promise_test: Unhandled rejection with value: object "TypeError: not a function"
   - GeometryUtils converts same-origin iframe content to the outer document: promise_test: Unhandled rejection with value: object "TypeError: not a function"
@@ -145,12 +96,7 @@ css/cssom-view/cssom-geometryutils-transforms.html 1/10
   - getBoxQuads() matches getBoundingClientRect() for transform, transform-origin, skew, rotate and scale: not a function
   - getBoxQuads() matches getBoundingClientRect() for individual translate, rotate and scale: not a function
   - getBoxQuads() matches getBoundingClientRect() for zoom with transform: not a function
-  - getBoxQuads() matches getBoundingClientRect() for perspective and perspective-origin: not a function
-  - getBoxQuads() matches getBoundingClientRect() for transform-style: preserve-3d: not a function
-  - getBoxQuads() matches getBoundingClientRect() for offset-path, offset-distance and offset-rotate: not a function
-  - getBoxQuads() preserves non-axis-aligned corners for CSS transforms: not a function
-  - getBoxQuads() returns a zero-size bounds for scale(0): not a function
-  - getBoxQuads({relativeTo}) matches convertQuadFromNode() in a transformed subtree: not a function
+  - and 6 more
 css/cssom-view/cssom-getBoundingClientRect-001.html 2/2
 css/cssom-view/cssom-getBoundingClientRect-002.html 1/1
 css/cssom-view/cssom-getBoundingClientRect-003.html 0/2
@@ -160,9 +106,7 @@ css/cssom-view/cssom-getBoxQuads-001.html 0/6
   - Block layout border box is expected width.: not a function
   - Block layout margin box is expected width.: not a function
   - Flex layout border box is expected width.: not a function
-  - Flex layout margin box is expected width.: not a function
-  - Flex layout border box is expected height.: not a function
-  - Flex layout margin box is expected height.: not a function
+  - and 3 more
 css/cssom-view/cssom-getBoxQuads-002.html 0/1
   - CSSOM View - getBoxQuads() returns consistent box for SVG test: not a function
 css/cssom-view/cssom-getClientRects-002.html 1/1
@@ -179,36 +123,17 @@ css/cssom-view/element-scroll-promise-after-removal.html 0/5
   - Element.scrollTo promise after scroller removal: assert_unreached: unresolved scroll_promise Reached unreachable code
   - Element.scrollBy promise after scroller removal: assert_unreached: unresolved scroll_promise Reached unreachable code
   - Element.scrollIntoView promise after outer scroller removal: assert_unreached: unresolved scroll_promise Reached unreachable code
-  - Element.scrollIntoView promise after inner scroller removal: assert_unreached: unresolved scroll_promise Reached unreachable code
-  - Element.scrollBy promise after iframe removal: assert_unreached: unresolved scroll_promise Reached unreachable code
+  - and 2 more
 css/cssom-view/element-scroll-promise-interruption.html 0/14
   - Element.scrollTo interrupted by a non-promise scroll: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
   - Element.scrollTo uninterrupted by an unrelated non-promise scroll: assert_not_equals: Position before promise wait got disallowed value 5000
   - Element.scrollBy interrupted by a non-promise scroll: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
-  - Element.scrollBy uninterrupted by an unrelated non-promise scroll: assert_not_equals: Position before promise wait got disallowed value 5000
-  - Element.scrollIntoView interrupted by a non-promise scroll: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
-  - Element.scrollIntoView uninterrupted by an unrelated non-promise scroll: assert_not_equals: Position before promise wait got disallowed value 5000
-  - Element.scrollTo: interrupted by auto scroll: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
-  - Element.scrollBy: interrupted by auto scroll: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
-  - Element.scrollIntoView: interrupted by auto scroll: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
-  - Element.scrollTo: interrupted by smooth scroll: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
-  - Element.scrollBy: interrupted by smooth scroll: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
-  - Element.scrollIntoView: interrupted by smooth scroll: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
-  - and 2 more
+  - and 11 more
 css/cssom-view/element-scroll-promises.html 0/24
   - Element.scroll(auto): return type: assert_true: expected true got false
   - Element.scroll(auto): promise behavior: assert_equals: expected "object" but got "undefined"
   - Element.scroll(instant): return type: assert_true: expected true got false
-  - Element.scroll(instant): promise behavior: assert_equals: expected "object" but got "undefined"
-  - Element.scroll(smooth): return type: assert_true: expected true got false
-  - Element.scroll(smooth): promise behavior: assert_true: Position before await expected true got false
-  - Element.scrollTo(auto): return type: assert_true: expected true got false
-  - Element.scrollTo(auto): promise behavior: assert_equals: expected "object" but got "undefined"
-  - Element.scrollTo(instant): return type: assert_true: expected true got false
-  - Element.scrollTo(instant): promise behavior: assert_equals: expected "object" but got "undefined"
-  - Element.scrollTo(smooth): return type: assert_true: expected true got false
-  - Element.scrollTo(smooth): promise behavior: assert_true: Position before await expected true got false
-  - and 12 more
+  - and 21 more
 css/cssom-view/elementFromPoint-001.html 1/1
 css/cssom-view/elementFromPoint-002.html 1/1
 css/cssom-view/elementFromPoint-003.html 1/1
@@ -231,8 +156,7 @@ css/cssom-view/elementFromPosition.html 11/16
   - test some point of the element: top right corner: assert_equals: expected true but got false
   - test some point of the element: right line: assert_equals: expected true but got false
   - test some point of the element: bottom left corner: assert_equals: expected true but got false
-  - test some point of the element: bottom line: assert_equals: expected true but got false
-  - test some point of the element: bottom right corner: assert_equals: expected true but got false
+  - and 2 more
 css/cssom-view/elementScroll-002.html 4/4
 css/cssom-view/elementScroll.html 8/8
 css/cssom-view/elementsFromPoint-iframes.html 2/2
@@ -254,13 +178,12 @@ css/cssom-view/elementsFromPoint-svg.html 1/6
   - elementsFromPoint for a point inside two rects that are inside an svg element with pointer-events: bounding-box: assert_equals: document.elementsFromPoint(325,125) expected "rect#topRightRect2, rect#topRightRect1, svg#topRightSvg, svg#svg, DIV#sandbox, BODY, HTML" but got "rect#topRightRect2, rect#topRightRect1,
   - elementsFromPoint for a point inside two rects that are inside a <g>: assert_equals: document.elementsFromPoint(225,225) expected "rect#middleRect2, rect#middleRect1, g#middleG2, g#middleG1, svg#svg, DIV#sandbox, BODY, HTML" but got "rect#middleRect2, rect#middleRect1, 
   - elementsFromPoint for a point inside two images: assert_equals: document.elementsFromPoint(125,325) expected "image#bottomLeftImage2, image#bottomLeftImage1, g#bottomLeftG, svg#svg, DIV#sandbox, BODY, HTML" but got "svg#svg, DIV#sandbox, BODY, HTML"
-  - elementsFromPoint for a point inside transformed rects and <g>: assert_equals: document.elementsFromPoint(325,325) expected "rect#bottomRightRect2, rect#bottomRightRect1, g#bottomRightG2, g#bottomRightG1, svg#svg, DIV#sandbox, BODY, HTML" but got "rect#bottomRight
-  - elementsFromPoint for a point inside a foreignObject: assert_equals: document.elementsFromPoint(350,250) expected "DIV#foDiv, foreignObject#fo, svg#svg, DIV#sandbox, BODY, HTML" but got "svg#svg, DIV#sandbox, BODY, HTML"
+  - and 2 more
 css/cssom-view/elementsFromPoint-table.html 0/4
   - elementsFromPoint for points inside table cells: assert_equals: document.elementsFromPoint(125,125) expected "TD#td11, TABLE#testtable, DIV#sandbox, BODY, HTML" but got "TD#td11, TR#tr1, TBODY, TABLE#testtable, DIV#sandbox, BODY, HTML"
   - elementsFromPoint for points between table cells: assert_equals: document.elementsFromPoint(199,199) expected "TABLE#testtable, DIV#sandbox, BODY, HTML" but got "TBODY, TABLE#testtable, DIV#sandbox, BODY, HTML"
   - elementsFromPoint for points inside cells in a right-to-left table: assert_equals: document.elementsFromPoint(125,125) expected "TD#td14, TABLE#testtable, DIV#sandbox, BODY, HTML" but got "TD#td14, TR#tr1, TBODY, TABLE#testtable, DIV#sandbox, BODY, HTML"
-  - elementsFromPoint for points inside cells in a flipped (writing-mode:vertical-lr) table: assert_equals: document.elementsFromPoint(125,275) expected "TD#td14, TABLE#testtable, DIV#sandbox, BODY, HTML" but got "TD#td14, TR#tr1, TBODY, TABLE#testtable, DIV#sandbox, BODY, HTML"
+  - and 1 more
 css/cssom-view/elementsFromPoint.html 8/9
   - no hit target at x,y: assert_array_equals: Should have returned the sequence [html] lengths differ, expected array [] length 0, got [Element node <html><head><style>   html, body { padding:9px; border:1p...] length 1
 css/cssom-view/focused-text-field-resize-does-not-scroll-viewport.html 1/2
@@ -277,12 +200,7 @@ css/cssom-view/getBoundingClientRect-shy.html 3/12
   - Range 0-6 should not include the hyphen.: assert_equals: expected 60 but got 55
   - Range 1-6 should not include the hyphen.: assert_equals: expected 50 but got 45
   - Range 0-7 should include the hyphen.: assert_equals: expected 70 but got 60
-  - Range 1-7 should include the hyphen.: assert_equals: expected 60 but got 50
-  - Range 0-8 should include the hyphen.: assert_equals: expected 70 but got 60
-  - Range 0-8 should include only the first hyphen.: assert_equals: expected 70 but got 60
-  - Collapsed soft-hyphen should be 0 width.: assert_equals: expected 0 but got 5
-  - Rendered soft-hyphen should have a width.: assert_equals: expected 10 but got 5
-  - Rendered soft-hyphen in a span should have a width.: assert_equals: expected 10 but got 0
+  - and 6 more
 css/cssom-view/getBoundingClientRect-svg.html 3/3
 css/cssom-view/getBoundingClientRect-zoom.html 5/5
 css/cssom-view/getClientRects-br-htb-ltr.html 1/1
@@ -333,16 +251,7 @@ css/cssom-view/offsetTopLeft-inline-offsetParent.html 13/37
   - direction: rtl; inline box 'position: relative; border: 10px solid; padding: 5px'; in-flow inline-block: assert_equals: offsetLeft expected 42 but got 32
   - direction: rtl; inline box 'position: relative; border: 10px solid; padding: 5px'; absolutely positioned box at its static position: assert_equals: offsetLeft expected 37 but got 27
   - direction: rtl; inline box 'position: relative; border: 10px solid; padding: 5px'; absolutely positioned box with 'left: 0; top: 0': assert_equals: offsetLeft expected 10 but got 0
-  - direction: rtl; inline box 'position: relative; border: 10px solid; padding: 5px'; absolutely positioned box with 'right: 0; bottom: 0': assert_equals: offsetLeft expected 70 but got 60
-  - direction: rtl; inline box 'position: relative; border: 10px solid; padding: 5px'; absolutely positioned box with 'left: 0': assert_equals: offsetLeft expected 10 but got 0
-  - direction: rtl; inline box 'position: relative; border: 10px solid; padding: 5px'; absolutely positioned box with 'top: 0': assert_equals: offsetLeft expected 37 but got 27
-  - direction: ltr; inline box 'position: relative; border: 10px solid; padding: 5px'; in-flow inline-block: assert_equals: offsetLeft expected 42 but got 32
-  - direction: ltr; inline box 'position: relative; border: 10px solid; padding: 5px'; absolutely positioned box at its static position: assert_equals: offsetLeft expected 42 but got 32
-  - direction: ltr; inline box 'position: relative; border: 10px solid; padding: 5px'; absolutely positioned box with 'left: 0; top: 0': assert_equals: offsetLeft expected 10 but got 0
-  - direction: ltr; inline box 'position: relative; border: 10px solid; padding: 5px'; absolutely positioned box with 'right: 0; bottom: 0': assert_equals: offsetLeft expected 70 but got 60
-  - direction: ltr; inline box 'position: relative; border: 10px solid; padding: 5px'; absolutely positioned box with 'left: 0': assert_equals: offsetLeft expected 10 but got 0
-  - direction: ltr; inline box 'position: relative; border: 10px solid; padding: 5px'; absolutely positioned box with 'top: 0': assert_equals: offsetLeft expected 42 but got 32
-  - and 12 more
+  - and 21 more
 css/cssom-view/offsetTopLeft-leading-space-inline.html 3/3
 css/cssom-view/offsetTopLeft-table-caption.html 1/1
 css/cssom-view/offsetTopLeft-trailing-space-inline.html 3/3
@@ -373,43 +282,17 @@ css/cssom-view/scroll-behavior-element.html 21/39
   - Element with auto scroll-behavior ; scroll() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
   - Element with smooth scroll-behavior ; scroll() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
   - Element with smooth scroll-behavior ; scroll() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Element with smooth scroll-behavior ; scroll() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Element with auto scroll-behavior ; scrollTo() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Element with smooth scroll-behavior ; scrollTo() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Element with smooth scroll-behavior ; scrollTo() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Element with smooth scroll-behavior ; scrollTo() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Element with auto scroll-behavior ; scrollBy() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Element with smooth scroll-behavior ; scrollBy() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Element with smooth scroll-behavior ; scrollBy() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Element with smooth scroll-behavior ; scrollBy() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - and 6 more
+  - and 15 more
 css/cssom-view/scroll-behavior-main-frame-root.html 22/40
   - Main frame with auto scroll-behavior ; scroll() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
   - Main frame with smooth scroll-behavior ; scroll() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
   - Main frame with smooth scroll-behavior ; scroll() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with smooth scroll-behavior ; scroll() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with auto scroll-behavior ; scrollTo() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with smooth scroll-behavior ; scrollTo() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with smooth scroll-behavior ; scrollTo() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with smooth scroll-behavior ; scrollTo() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with auto scroll-behavior ; scrollBy() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with smooth scroll-behavior ; scrollBy() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with smooth scroll-behavior ; scrollBy() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with smooth scroll-behavior ; scrollBy() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - and 6 more
+  - and 15 more
 css/cssom-view/scroll-behavior-main-frame-window.html 16/28
   - Main frame with auto scroll-behavior ; scroll() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
   - Main frame with smooth scroll-behavior ; scroll() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
   - Main frame with smooth scroll-behavior ; scroll() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with smooth scroll-behavior ; scroll() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with auto scroll-behavior ; scrollTo() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with smooth scroll-behavior ; scrollTo() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with smooth scroll-behavior ; scrollTo() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with smooth scroll-behavior ; scrollTo() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with auto scroll-behavior ; scrollBy() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with smooth scroll-behavior ; scrollBy() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with smooth scroll-behavior ; scrollBy() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - Main frame with smooth scroll-behavior ; scrollBy() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
+  - and 9 more
 css/cssom-view/scroll-behavior-scrollintoview-nested.html 1/2
   - scrollIntoView with nested elements with different scroll-behavior: assert_less_than: Element with smooth behavior should not scroll immediately expected a number less than 500 but got 500
 css/cssom-view/scroll-behavior-smooth-after-hiding-iframe.html 1/1
@@ -424,29 +307,12 @@ css/cssom-view/scroll-behavior-subframe-root.html 22/40
   - Subframe with auto scroll-behavior ; scroll() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
   - Subframe with smooth scroll-behavior ; scroll() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
   - Subframe with smooth scroll-behavior ; scroll() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Subframe with smooth scroll-behavior ; scroll() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Subframe with auto scroll-behavior ; scrollTo() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Subframe with smooth scroll-behavior ; scrollTo() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Subframe with smooth scroll-behavior ; scrollTo() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Subframe with smooth scroll-behavior ; scrollTo() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Subframe with auto scroll-behavior ; scrollBy() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Subframe with smooth scroll-behavior ; scrollBy() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Subframe with smooth scroll-behavior ; scrollBy() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Subframe with smooth scroll-behavior ; scrollBy() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - and 6 more
+  - and 15 more
 css/cssom-view/scroll-behavior-subframe-window.html 16/28
   - Main frame with auto scroll-behavior ; scroll() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
   - Main frame with smooth scroll-behavior ; scroll() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
   - Main frame with smooth scroll-behavior ; scroll() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Main frame with smooth scroll-behavior ; scroll() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Main frame with auto scroll-behavior ; scrollTo() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Main frame with smooth scroll-behavior ; scrollTo() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Main frame with smooth scroll-behavior ; scrollTo() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Main frame with smooth scroll-behavior ; scrollTo() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Main frame with auto scroll-behavior ; scrollBy() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Main frame with smooth scroll-behavior ; scrollBy() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Main frame with smooth scroll-behavior ; scrollBy() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - Main frame with smooth scroll-behavior ; scrollBy() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
+  - and 9 more
 css/cssom-view/scroll-clamp-after-transform-shrinks-overflow.html 0/1
   - Scroll offset is clamped when a transform animation shrinks scrollable overflow: assert_equals: precondition: transform extends scrollable overflow to 2H expected 480 but got 240
 css/cssom-view/scroll-no-layout-box.html 1/1
@@ -469,15 +335,13 @@ css/cssom-view/scrollIntoView-fixed.html 0/4
   - [Box A] scrollIntoView from unscrollable position:fixed: assert_equals: must not scroll window [scrollX] expected 0 but got 85
   - [Box B] scrollIntoView from unscrollable position:fixed in iframe: assert_approx_equals: must scroll outer window [scrollX] expected 100 +/- 20 but got 16
   - [Box C] scrollIntoView from scrollable position:fixed: assert_equals: must not scroll window [scrollX] expected 0 but got 780
-  - [Box D] scrollIntoView from scrollable position:fixed in iframe: assert_approx_equals: must scroll outer window [scrollX] expected 740 +/- 20 but got 16
+  - and 1 more
 css/cssom-view/scrollIntoView-horizontal-partially-visible.html 1/1
 css/cssom-view/scrollIntoView-horizontal-tb-writing-mode-and-rtl-direction.html 3/9
   - scrollIntoView({"block":"start","inline":"start"}): assert_approx_equals: scrollX expected -200 +/- 0.5 but got -100
   - scrollIntoView({"block":"start","inline":"end"}): assert_approx_equals: scrollX expected -100 +/- 0.5 but got -200
   - scrollIntoView({"block":"center","inline":"start"}): assert_approx_equals: scrollX expected -200 +/- 0.5 but got -100
-  - scrollIntoView({"block":"center","inline":"end"}): assert_approx_equals: scrollX expected -100 +/- 0.5 but got -200
-  - scrollIntoView({"block":"end","inline":"start"}): assert_approx_equals: scrollX expected -200 +/- 0.5 but got -100
-  - scrollIntoView({"block":"end","inline":"end"}): assert_approx_equals: scrollX expected -100 +/- 0.5 but got -200
+  - and 3 more
 css/cssom-view/scrollIntoView-horizontal-tb-writing-mode.html 9/9
 css/cssom-view/scrollIntoView-iframes.html 1/4 [timeout]
   - scrollIntoView in same-origin iframe can scroll in parent window: assert_equals: scrollTop expected 1200 but got 750
@@ -500,40 +364,28 @@ css/cssom-view/scrollIntoView-sideways-lr-writing-mode-and-rtl-direction.html 3/
   - scrollIntoView({"block":"start","inline":"center"}): assert_approx_equals: scrollX expected 200 +/- 0.5 but got 150
   - scrollIntoView({"block":"start","inline":"end"}): assert_approx_equals: scrollX expected 200 +/- 0.5 but got 100
   - scrollIntoView({"block":"center","inline":"start"}): assert_approx_equals: scrollX expected 150 +/- 0.5 but got 200
-  - scrollIntoView({"block":"center","inline":"end"}): assert_approx_equals: scrollX expected 150 +/- 0.5 but got 100
-  - scrollIntoView({"block":"end","inline":"start"}): assert_approx_equals: scrollX expected 100 +/- 0.5 but got 200
-  - scrollIntoView({"block":"end","inline":"center"}): assert_approx_equals: scrollX expected 100 +/- 0.5 but got 150
+  - and 3 more
 css/cssom-view/scrollIntoView-sideways-lr-writing-mode.html 1/9
   - scrollIntoView({"block":"start","inline":"start"}): assert_approx_equals: scrollY expected -200 +/- 0.5 but got -100
   - scrollIntoView({"block":"start","inline":"center"}): assert_approx_equals: scrollX expected 200 +/- 0.5 but got 150
   - scrollIntoView({"block":"start","inline":"end"}): assert_approx_equals: scrollX expected 200 +/- 0.5 but got 100
-  - scrollIntoView({"block":"center","inline":"start"}): assert_approx_equals: scrollX expected 150 +/- 0.5 but got 200
-  - scrollIntoView({"block":"center","inline":"end"}): assert_approx_equals: scrollX expected 150 +/- 0.5 but got 100
-  - scrollIntoView({"block":"end","inline":"start"}): assert_approx_equals: scrollX expected 100 +/- 0.5 but got 200
-  - scrollIntoView({"block":"end","inline":"center"}): assert_approx_equals: scrollX expected 100 +/- 0.5 but got 150
-  - scrollIntoView({"block":"end","inline":"end"}): assert_approx_equals: scrollY expected -100 +/- 0.5 but got -200
+  - and 5 more
 css/cssom-view/scrollIntoView-sideways-rl-writing-mode-and-rtl-direction.html 3/9
   - scrollIntoView({"block":"start","inline":"start"}): assert_approx_equals: scrollX expected -200 +/- 0.5 but got -100
   - scrollIntoView({"block":"start","inline":"center"}): assert_approx_equals: scrollX expected -200 +/- 0.5 but got -150
   - scrollIntoView({"block":"center","inline":"start"}): assert_approx_equals: scrollX expected -150 +/- 0.5 but got -100
-  - scrollIntoView({"block":"center","inline":"end"}): assert_approx_equals: scrollX expected -150 +/- 0.5 but got -200
-  - scrollIntoView({"block":"end","inline":"center"}): assert_approx_equals: scrollX expected -100 +/- 0.5 but got -150
-  - scrollIntoView({"block":"end","inline":"end"}): assert_approx_equals: scrollX expected -100 +/- 0.5 but got -200
+  - and 3 more
 css/cssom-view/scrollIntoView-sideways-rl-writing-mode.html 1/9
   - scrollIntoView({"block":"start","inline":"start"}): assert_approx_equals: scrollX expected -200 +/- 0.5 but got -100
   - scrollIntoView({"block":"start","inline":"center"}): assert_approx_equals: scrollX expected -200 +/- 0.5 but got -150
   - scrollIntoView({"block":"start","inline":"end"}): assert_approx_equals: scrollY expected 100 +/- 0.5 but got 200
-  - scrollIntoView({"block":"center","inline":"start"}): assert_approx_equals: scrollX expected -150 +/- 0.5 but got -100
-  - scrollIntoView({"block":"center","inline":"end"}): assert_approx_equals: scrollX expected -150 +/- 0.5 but got -200
-  - scrollIntoView({"block":"end","inline":"start"}): assert_approx_equals: scrollY expected 200 +/- 0.5 but got 100
-  - scrollIntoView({"block":"end","inline":"center"}): assert_approx_equals: scrollX expected -100 +/- 0.5 but got -150
-  - scrollIntoView({"block":"end","inline":"end"}): assert_approx_equals: scrollX expected -100 +/- 0.5 but got -200
+  - and 5 more
 css/cssom-view/scrollIntoView-smooth.html 4/4
 css/cssom-view/scrollIntoView-svg-container.html 4/8
   - scrollIntoView on an SVG container element, group: assert_not_equals: x before scroll got disallowed value 0
   - scrollIntoView on an SVG container element, translated: assert_not_equals: x before scroll got disallowed value 0
   - scrollIntoView on an SVG container element, nested: assert_not_equals: x before scroll got disallowed value 0
-  - scrollIntoView on an SVG container element, use: assert_not_equals: x before scroll got disallowed value 0
+  - and 1 more
 css/cssom-view/scrollIntoView-svg-shape.html 0/3
   - scrollIntoView on an SVG shape element, geometry: assert_not_equals: x before scroll got disallowed value 0
   - scrollIntoView on an SVG shape element, translated: assert_not_equals: x before scroll got disallowed value 0
@@ -544,27 +396,17 @@ css/cssom-view/scrollIntoView-vertical-lr-writing-mode-and-rtl-direction.html 1/
   - scrollIntoView({"block":"start","inline":"start"}): assert_approx_equals: scrollY expected -200 +/- 0.5 but got -100
   - scrollIntoView({"block":"start","inline":"center"}): assert_approx_equals: scrollX expected 200 +/- 0.5 but got 150
   - scrollIntoView({"block":"start","inline":"end"}): assert_approx_equals: scrollX expected 200 +/- 0.5 but got 100
-  - scrollIntoView({"block":"center","inline":"start"}): assert_approx_equals: scrollX expected 150 +/- 0.5 but got 200
-  - scrollIntoView({"block":"center","inline":"end"}): assert_approx_equals: scrollX expected 150 +/- 0.5 but got 100
-  - scrollIntoView({"block":"end","inline":"start"}): assert_approx_equals: scrollX expected 100 +/- 0.5 but got 200
-  - scrollIntoView({"block":"end","inline":"center"}): assert_approx_equals: scrollX expected 100 +/- 0.5 but got 150
-  - scrollIntoView({"block":"end","inline":"end"}): assert_approx_equals: scrollY expected -100 +/- 0.5 but got -200
+  - and 5 more
 css/cssom-view/scrollIntoView-vertical-lr-writing-mode.html 3/9
   - scrollIntoView({"block":"start","inline":"center"}): assert_approx_equals: scrollX expected 200 +/- 0.5 but got 150
   - scrollIntoView({"block":"start","inline":"end"}): assert_approx_equals: scrollX expected 200 +/- 0.5 but got 100
   - scrollIntoView({"block":"center","inline":"start"}): assert_approx_equals: scrollX expected 150 +/- 0.5 but got 200
-  - scrollIntoView({"block":"center","inline":"end"}): assert_approx_equals: scrollX expected 150 +/- 0.5 but got 100
-  - scrollIntoView({"block":"end","inline":"start"}): assert_approx_equals: scrollX expected 100 +/- 0.5 but got 200
-  - scrollIntoView({"block":"end","inline":"center"}): assert_approx_equals: scrollX expected 100 +/- 0.5 but got 150
+  - and 3 more
 css/cssom-view/scrollIntoView-vertical-rl-writing-mode.html 1/9
   - scrollIntoView({"block":"start","inline":"start"}): assert_approx_equals: scrollX expected -200 +/- 0.5 but got -100
   - scrollIntoView({"block":"start","inline":"center"}): assert_approx_equals: scrollX expected -200 +/- 0.5 but got -150
   - scrollIntoView({"block":"start","inline":"end"}): assert_approx_equals: scrollY expected 100 +/- 0.5 but got 200
-  - scrollIntoView({"block":"center","inline":"start"}): assert_approx_equals: scrollX expected -150 +/- 0.5 but got -100
-  - scrollIntoView({"block":"center","inline":"end"}): assert_approx_equals: scrollX expected -150 +/- 0.5 but got -200
-  - scrollIntoView({"block":"end","inline":"start"}): assert_approx_equals: scrollY expected 200 +/- 0.5 but got 100
-  - scrollIntoView({"block":"end","inline":"center"}): assert_approx_equals: scrollX expected -100 +/- 0.5 but got -150
-  - scrollIntoView({"block":"end","inline":"end"}): assert_approx_equals: scrollX expected -100 +/- 0.5 but got -200
+  - and 5 more
 css/cssom-view/scrollLeft-of-scroller-with-wider-scrollbar.html 1/1
 css/cssom-view/scrollLeftTop.html 6/6
 css/cssom-view/scrollParent-quirks-mode.html 0/1
@@ -573,67 +415,32 @@ css/cssom-view/scrollParent-shadow-tree.html 0/4
   - scrollParent skips intermediate closed shadow tree nodes: not a function
   - scrollParent skips intermediate open shadow tree nodes: not a function
   - scrollParent from inside closed shadow tree: not a function
-  - scrollParent from inside open shadow tree: not a function
+  - and 1 more
 css/cssom-view/scrollParent.html 0/12
   - scrollParent returns the nearest scroll container.: not a function
   - hidden element is a scroll container.: not a function
   - Element with no box has null scrollParent.: not a function
-  - scrollParent follows absolute positioned containing block chain.: not a function
-  - scrollParent follows fixed positioned containing block chain.: not a function
-  - scrollParent of element fixed to root is null.: not a function
-  - scrollParent of child in root viewport returns document scrolling element.: not a function
-  - scrollParent of fixed element contained within root is document scrolling element.: not a function
-  - scrollParent of body is document scrolling element when body is not document scrolling element.: not a function
-  - scrollParent of root is null.: not a function
-  - scrollParent skips ancestors with `display: contents`.: not a function
-  - scrollParent of scrolling element is null.: not a function
+  - and 9 more
 css/cssom-view/scrollTo-after-focusing-text-field.html 2/2
 css/cssom-view/scrollWidthHeight-contain-layout.html 96/128
   - scroll{Width,Height} should match with contain: layout for display: flex, overflow: hidden, padding: 2px, border: 0: assert_equals: scrollHeight should match for visible and hidden expected 2004 but got 2002
   - scroll{Width,Height} should match with contain: layout for display: flow-root, overflow: hidden, padding: 2px, border: 0: assert_equals: scrollHeight should match for visible and hidden expected 2004 but got 2002
   - scroll{Width,Height} should match with contain: layout for display: inline-flex, overflow: hidden, padding: 2px, border: 0: assert_equals: scrollHeight should match for visible and hidden expected 2004 but got 2002
-  - scroll{Width,Height} should match with contain: layout for display: inline-grid, overflow: hidden, padding: 2px, border: 0: assert_equals: scrollHeight should match for visible and hidden expected 2004 but got 2002
-  - scroll{Width,Height} should match with contain: layout for display: flex, overflow: hidden, padding: 2px, border: 3px solid: assert_equals: scrollHeight should match for visible and hidden expected 2004 but got 2002
-  - scroll{Width,Height} should match with contain: layout for display: flow-root, overflow: hidden, padding: 2px, border: 3px solid: assert_equals: scrollHeight should match for visible and hidden expected 2004 but got 2002
-  - scroll{Width,Height} should match with contain: layout for display: inline-flex, overflow: hidden, padding: 2px, border: 3px solid: assert_equals: scrollHeight should match for visible and hidden expected 2004 but got 2002
-  - scroll{Width,Height} should match with contain: layout for display: inline-grid, overflow: hidden, padding: 2px, border: 3px solid: assert_equals: scrollHeight should match for visible and hidden expected 2004 but got 2002
-  - scroll{Width,Height} should match with contain: layout for display: flex, overflow: auto, padding: 2px, border: 0: assert_equals: scrollHeight should match for visible and auto expected 2004 but got 2002
-  - scroll{Width,Height} should match with contain: layout for display: flow-root, overflow: auto, padding: 2px, border: 0: assert_equals: scrollHeight should match for visible and auto expected 2004 but got 2002
-  - scroll{Width,Height} should match with contain: layout for display: inline-flex, overflow: auto, padding: 2px, border: 0: assert_equals: scrollHeight should match for visible and auto expected 2004 but got 2002
-  - scroll{Width,Height} should match with contain: layout for display: inline-grid, overflow: auto, padding: 2px, border: 0: assert_equals: scrollHeight should match for visible and auto expected 2004 but got 2002
-  - and 20 more
+  - and 29 more
 css/cssom-view/scrollWidthHeight-flex-column-padding-001.html 2/2
 css/cssom-view/scrollWidthHeight-negative-margin-001.html 4/4
 css/cssom-view/scrollWidthHeight-negative-margin-002.html 558/600
   - scrollWidth with negative margins: display: flow-root; overflow: hidden; direction: ltr; writing-mode: horizontal-tb; flex-direction: row;: assert_equals: scrollWidth expected 216 but got 220
   - scrollHeight with negative margins: display: flow-root; overflow: hidden; direction: ltr; writing-mode: horizontal-tb; flex-direction: row;: assert_equals: scrollHeight expected 201 but got 209
   - scrollWidth with negative margins: display: flow-root; overflow: auto; direction: ltr; writing-mode: horizontal-tb; flex-direction: row;: assert_equals: scrollWidth expected 216 but got 220
-  - scrollHeight with negative margins: display: flow-root; overflow: auto; direction: ltr; writing-mode: horizontal-tb; flex-direction: row;: assert_equals: scrollHeight expected 201 but got 209
-  - scrollHeight with negative margins: display: flow-root; overflow: clip; direction: ltr; writing-mode: horizontal-tb; flex-direction: row;: assert_equals: scrollHeight expected 201 but got 209
-  - scrollWidth with negative margins: display: flow-root; overflow: scroll; direction: ltr; writing-mode: horizontal-tb; flex-direction: row;: assert_equals: scrollWidth expected 216 but got 220
-  - scrollHeight with negative margins: display: flow-root; overflow: scroll; direction: ltr; writing-mode: horizontal-tb; flex-direction: row;: assert_equals: scrollHeight expected 201 but got 209
-  - scrollWidth with negative margins: display: flow-root; overflow: hidden; direction: ltr; writing-mode: vertical-lr; flex-direction: row;: assert_equals: scrollWidth expected 216 but got 220
-  - scrollHeight with negative margins: display: flow-root; overflow: hidden; direction: ltr; writing-mode: vertical-lr; flex-direction: row;: assert_equals: scrollHeight expected 201 but got 209
-  - scrollWidth with negative margins: display: flow-root; overflow: auto; direction: ltr; writing-mode: vertical-lr; flex-direction: row;: assert_equals: scrollWidth expected 216 but got 220
-  - scrollHeight with negative margins: display: flow-root; overflow: auto; direction: ltr; writing-mode: vertical-lr; flex-direction: row;: assert_equals: scrollHeight expected 201 but got 209
-  - scrollWidth with negative margins: display: flow-root; overflow: clip; direction: ltr; writing-mode: vertical-lr; flex-direction: row;: assert_equals: scrollWidth expected 216 but got 220
-  - and 30 more
+  - and 39 more
 css/cssom-view/scrollWidthHeight-not-scrollable-fractional-zoom.html 5/5
 css/cssom-view/scrollWidthHeight-overflow-visible-margin-collapsing.html 140/140
 css/cssom-view/scrollWidthHeight-overflow-visible-negative-margins.html 26/50
   - scroll{Width,Height} with negative margins with overflow: hidden, padding: 10px 20px, border: 0, display: block: assert_equals: scrollHeight expecting 0px of overflow expected 75 but got 80
   - scroll{Width,Height} with negative margins with overflow: hidden, padding: 10px 20px, border: 0, display: flow-root: assert_equals: scrollHeight expecting 0px of overflow expected 75 but got 80
   - scroll{Width,Height} with negative margins with overflow: hidden, padding: 10px 20px, border: 0, display: inline-block: assert_equals: scrollHeight expecting 0px of overflow expected 75 but got 80
-  - scroll{Width,Height} with negative margins with overflow: hidden, padding: 10px 20px, border: 3px solid, display: block: assert_equals: scrollHeight expecting 0px of overflow expected 75 but got 80
-  - scroll{Width,Height} with negative margins with overflow: hidden, padding: 10px 20px, border: 3px solid, display: flow-root: assert_equals: scrollHeight expecting 0px of overflow expected 75 but got 80
-  - scroll{Width,Height} with negative margins with overflow: hidden, padding: 10px 20px, border: 3px solid, display: inline-block: assert_equals: scrollHeight expecting 0px of overflow expected 75 but got 80
-  - scroll{Width,Height} with negative margins with overflow: auto, padding: 10px 20px, border: 0, display: block: assert_equals: scrollHeight expecting 0px of overflow expected 75 but got 80
-  - scroll{Width,Height} with negative margins with overflow: auto, padding: 10px 20px, border: 0, display: flow-root: assert_equals: scrollHeight expecting 0px of overflow expected 75 but got 80
-  - scroll{Width,Height} with negative margins with overflow: auto, padding: 10px 20px, border: 0, display: inline-block: assert_equals: scrollHeight expecting 0px of overflow expected 75 but got 80
-  - scroll{Width,Height} with negative margins with overflow: auto, padding: 10px 20px, border: 3px solid, display: block: assert_equals: scrollHeight expecting 0px of overflow expected 75 but got 80
-  - scroll{Width,Height} with negative margins with overflow: auto, padding: 10px 20px, border: 3px solid, display: flow-root: assert_equals: scrollHeight expecting 0px of overflow expected 75 but got 80
-  - scroll{Width,Height} with negative margins with overflow: auto, padding: 10px 20px, border: 3px solid, display: inline-block: assert_equals: scrollHeight expecting 0px of overflow expected 75 but got 80
-  - and 12 more
+  - and 21 more
 css/cssom-view/scrollWidthHeight.xht 12/12
 css/cssom-view/scrollWidthHeightWhenNotScrollable.xht 10/12
   - elemOverflow.scrollHeight is the height of its scrolled contents (plus padding, since we overflowed): assert_equals: expected 200 but got 150
@@ -645,7 +452,7 @@ css/cssom-view/scrollingElement.html 4/8 [timeout]
   - scrollingElement in quirks mode: Test timed out
   - scrollingElement in quirks mode (body table): Test timed out
   - scrollingElement in quirks mode (root table): Test timed out
-  - scrollingElement in quirks mode (root table, body table): Test timed out
+  - and 1 more
 css/cssom-view/scrollintoview-containingblock-chain.html 1/1
 css/cssom-view/scrollintoview-zero-height-item.html 0/1
   - scrollIntoView on zero height item: not a function
@@ -656,32 +463,32 @@ css/cssom-view/smooth-scroll-nonstop.html 2/2
 css/cssom-view/smooth-scrollIntoView-with-smooth-fragment-scroll.html 0/2 [timeout]
   - Smooth scroll to hash fragment (on pageload) alongside smooth scrollIntoView runs to completion.: Test timed out
   - Smooth scroll to hash fragment (on click) alongside smooth scrollIntoView runs to completion.: 
-css/cssom-view/smooth-scrollIntoView-with-unrelated-gesture-scroll.html 0/1 [error: Unhandled rejection: action_sequence() is not implemented by testdriver-vendor.js]
-  - scrollIntoView is not interrupted by unrelated gesture scroll: Test timed out
+css/cssom-view/smooth-scrollIntoView-with-unrelated-gesture-scroll.html 1/1
 css/cssom-view/table-border-collapse-client-width-height.html 1/1
 css/cssom-view/table-border-separate-client-width-height.html 1/1
 css/cssom-view/table-client-props.html 11/15
   - Table with separated border: assert_equals: Table with separated border clientWidth expected 26 but got 20
   - Table with collapsed border: assert_equals: Table with collapsed border clientWidth expected 26 but got 14
   - Flex-level table with separated border: assert_equals: Flex-level table with separated border clientWidth expected 26 but got 20
-  - Flex-level table with collapsed border: assert_equals: Flex-level table with collapsed border clientWidth expected 26 but got 20
+  - and 1 more
 css/cssom-view/table-offset-props.html 13/13
 css/cssom-view/table-scroll-props.html 11/16
   - Table with separated border: assert_equals: Table with separated border scrollWidth expected 26 but got 20
   - Table with collapsed border: assert_equals: Table with collapsed border scrollWidth expected 26 but got 16
   - Table with content overflowing to the right: assert_equals: Table with content overflowing to the right scrollWidth expected 340 but got 300
-  - RTL table with content overflowing to the left: assert_equals: RTL table with content overflowing to the left scrollWidth expected 320 but got 300
-  - Table with content overflowing to the bottom: assert_equals: Table with content overflowing to the bottom scrollWidth expected 100 but got 40
+  - and 2 more
 css/cssom-view/table-with-border-client-width-height.html 0/1
   - Table's clientWidth/Height and OffsetWidth/Height should be the same: assert_equals: expected 41 but got 25
 css/cssom-view/ttwf-js-cssomview-getclientrects-length.html 3/3
-css/cssom-view/user-scroll-interrupts-smooth-scroll.html 0/0 [no result]
+css/cssom-view/user-scroll-interrupts-smooth-scroll.html 1/3
+  - Aborting a smooth scroll with a keyboard event that causes another scroll: assert_less_than: Smooth scroll shouldn't reach the destination immediately. expected a number less than 2480 but got 2480
+  - Aborting a smooth scroll with a keyboard event that does not cause another scroll: assert_less_than: Smooth scroll shouldn't reach the destination immediately. expected a number less than 2480 but got 2480
 css/cssom-view/visual-scrollIntoView-001.html 0/1
-  - Element.scrollIntoView scrolls visually: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Element.scrollIntoView scrolls visually: assert_greater_than: expected a number greater than 1 but got 1
 css/cssom-view/visual-scrollIntoView-002.html 0/1
-  - Element.scrollIntoView scrolls visually to a position: fixed element with non-zero layout scroll offset: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Element.scrollIntoView scrolls visually to a position: fixed element with non-zero layout scroll offset: assert_greater_than: expected a number greater than 1 but got 1
 css/cssom-view/visual-scrollIntoView-003.html 0/1
-  - Element.scrollIntoView scrolls visually to an element in nested position: fixed elements: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Element.scrollIntoView scrolls visually to an element in nested position: fixed elements: assert_greater_than: expected a number greater than 1 but got 1
 css/cssom-view/window-screen-height-immutable.html 1/1
 css/cssom-view/window-screen-height.html 3/3
 css/cssom-view/window-screen-width-immutable.html 1/1
@@ -694,18 +501,9 @@ css/cssom-view/window-scroll-promise-interruption.html 0/4
   - Window.scrollTo: interruption by auto scroll call: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
   - Window.scrollBy: interruption by auto scroll call: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
   - Window.scrollTo: interruption by smooth scroll call: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
-  - Window.scrollBy: interruption by smooth scroll call: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
+  - and 1 more
 css/cssom-view/window-scroll-promises.html 0/18
   - Window.scroll(auto): return type: assert_true: expected true got false
   - Window.scroll(auto): promise behavior: assert_equals: expected "object" but got "undefined"
   - Window.scroll(instant): return type: assert_true: expected true got false
-  - Window.scroll(instant): promise behavior: assert_equals: expected "object" but got "undefined"
-  - Window.scroll(smooth): return type: assert_true: expected true got false
-  - Window.scroll(smooth): promise behavior: assert_true: Position before await expected true got false
-  - Window.scrollTo(auto): return type: assert_true: expected true got false
-  - Window.scrollTo(auto): promise behavior: assert_equals: expected "object" but got "undefined"
-  - Window.scrollTo(instant): return type: assert_true: expected true got false
-  - Window.scrollTo(instant): promise behavior: assert_equals: expected "object" but got "undefined"
-  - Window.scrollTo(smooth): return type: assert_true: expected true got false
-  - Window.scrollTo(smooth): promise behavior: assert_true: Position before await expected true got false
-  - and 6 more
+  - and 15 more

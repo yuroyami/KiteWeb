@@ -57,7 +57,7 @@ public sealed class SceneItem {
 public sealed class SceneSpace(public val parent: Int) {
     /** [matrix] has sixteen numbers, column by column. */
     public class Transform(parent: Int, public val matrix: FloatArray, public val keepsDepth: Boolean, public val hidesBack: Boolean) : SceneSpace(parent)
-    /** [id] names the box for messages. 0 is the window. [flags]: 1 the scroll ends here (`overscroll-behavior`), 2 no scrolling by fingers sideways, 4 none up and down, 8 snaps. */
+    /** [id] names the box for messages. 0 is the window. [flags]: 1 the scroll ends here (`overscroll-behavior`), 2 no scrolling by fingers sideways, 4 none up and down, 8 snaps. [snapX] and [snapY] are lists for [Snaps]. */
     public class Scroll(parent: Int, public val id: Int, public val x: Float, public val y: Float, public val minX: Float, public val minY: Float, public val maxX: Float, public val maxY: Float, public val port: SceneShape.Box, public val flags: Int, public val snapX: FloatArray, public val snapY: FloatArray) : SceneSpace(parent)
     /** `position: sticky`. [rule] is the number of its rule. */
     public class Sticky(parent: Int, public val rule: Int) : SceneSpace(parent)

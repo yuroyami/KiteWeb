@@ -118,12 +118,14 @@ public final class io/github/yuroyami/kiteweb/layout/Direction$Companion {
 public final class io/github/yuroyami/kiteweb/layout/FontBook : io/github/yuroyami/kiteweb/css/FontMeasures {
 	public fun <init> (Lio/github/yuroyami/kiteweb/layout/FontSource;)V
 	public final fun changed ()V
+	public final fun getTextScale ()D
 	public final fun getVersion ()I
 	public fun measure (Lio/github/yuroyami/kiteweb/css/ComputedStyle;Ljava/lang/String;)Ljava/lang/Double;
 	public fun normalLineHeight (Lio/github/yuroyami/kiteweb/css/ComputedStyle;)Ljava/lang/Double;
 	public final fun primaryFace (Lio/github/yuroyami/kiteweb/css/ComputedStyle;)Lio/github/yuroyami/kiteweb/layout/FontFace;
-	public final fun runs (Lio/github/yuroyami/kiteweb/css/ComputedStyle;Ljava/lang/String;ZLjava/lang/String;)Ljava/util/List;
-	public static synthetic fun runs$default (Lio/github/yuroyami/kiteweb/layout/FontBook;Lio/github/yuroyami/kiteweb/css/ComputedStyle;Ljava/lang/String;ZLjava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public final fun runs (Lio/github/yuroyami/kiteweb/css/ComputedStyle;Ljava/lang/String;ZLjava/lang/String;Z)Ljava/util/List;
+	public static synthetic fun runs$default (Lio/github/yuroyami/kiteweb/layout/FontBook;Lio/github/yuroyami/kiteweb/css/ComputedStyle;Ljava/lang/String;ZLjava/lang/String;ZILjava/lang/Object;)Ljava/util/List;
+	public final fun setTextScale (D)V
 	public final fun setWebFonts (Ljava/util/List;)V
 }
 
@@ -306,6 +308,7 @@ public final class io/github/yuroyami/kiteweb/layout/PageLayout : io/github/yuro
 	public fun attributeChanged (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/KiteAttribute;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun begin ()Lio/github/yuroyami/kiteweb/base/TreeLoop$Task;
 	public final fun boxOf (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/layout/LayoutBox;
+	public final fun canScroll (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public fun childrenChanged (Lio/github/yuroyami/kiteweb/dom/KiteNode;Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
 	public final fun client (Lio/github/yuroyami/kiteweb/dom/KiteElement;)[I
 	public final fun clipped (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/layout/Box;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/layout/Box;

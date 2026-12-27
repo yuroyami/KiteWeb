@@ -35,12 +35,12 @@ internal class Styles(private val window: Window) : TreeListener {
     fun environment(): MediaEnvironment {
         val v = page.viewport
         val size = window.size
-        return MediaEnvironment(size.first, size.second, v.density.toDouble(), v.screenWidth.toDouble(), v.screenHeight.toDouble(), page.isDark, isTouch = page.isTouch, reducesMotion = page.reducesMotion, runsScripts = page.scriptsAllowed && window.runsScripts, safeArea = if (window.parent == null) page.safeArea else listOf(0.0, 0.0, 0.0, 0.0))
+        return MediaEnvironment(size.first, size.second, v.density.toDouble(), v.screenWidth.toDouble(), v.screenHeight.toDouble(), page.isDark, isTouch = page.isTouch, reducesMotion = page.reducesMotion, runsScripts = page.scriptsAllowed && window.runsScripts, safeArea = if (window.parent == null) page.safeArea else listOf(0.0, 0.0, 0.0, 0.0), keyboard = if (window.parent == null) page.keyboard else 0.0)
     }
     fun viewportChanged() {
         val old = tree.environment
         val new = environment()
-        if (old.width == new.width && old.height == new.height && old.density == new.density && old.isDark == new.isDark && old.isTouch == new.isTouch && old.reducesMotion == new.reducesMotion) return
+        if (old.width == new.width && old.height == new.height && old.density == new.density && old.isDark == new.isDark && old.isTouch == new.isTouch && old.reducesMotion == new.reducesMotion && old.safeArea == new.safeArea && old.keyboard == new.keyboard) return
         tree.environment = new
         // Listeners of matchMedia hear of it with the next frame.
         page.loop.wantFrame()

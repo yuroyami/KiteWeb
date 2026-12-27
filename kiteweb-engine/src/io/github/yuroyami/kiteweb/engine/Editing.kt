@@ -540,7 +540,7 @@ internal class Editor(private val page: Page) {
         (before as? KiteText)?.let { places.caret(it, it.data.length)?.let { b -> return b } }
         (next as? KiteElement)?.let { x -> l.rects(x).firstOrNull()?.let { return Box(it.x, it.y, 0.0, it.height) } }
         val c = l.contentPlace(e) ?: return null
-        val h = min(c.height, (l.boxOf(e)?.css?.fontSize ?: 16.0) * 1.2).let { if (it <= 0) (l.boxOf(e)?.css?.fontSize ?: 16.0) * 1.2 else it }
+        val h = min(c.height, (l.boxOf(e)?.css?.fontSize ?: 16.0) * 1.2 * page.textScale).let { if (it <= 0) (l.boxOf(e)?.css?.fontSize ?: 16.0) * 1.2 * page.textScale else it }
         return Box(c.x, c.y, 0.0, h)
     }
 

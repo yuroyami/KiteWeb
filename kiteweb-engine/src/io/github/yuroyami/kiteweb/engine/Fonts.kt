@@ -20,7 +20,7 @@ internal class PageFont(val number: Int, val descriptors: HashMap<String, String
 /** The fonts of one document: finds the rules, loads the files when a text needs them, and keeps what scripts add. */
 internal class Fonts(private val window: Window, private val styles: Styles) {
     private val page get() = window.page
-    val book = FontBook(page.options.fonts)
+    val book = FontBook(page.options.fonts).also { it.textScale = page.textScale }
     private var rules: List<DescriptorRule> = emptyList()
     private var ofRules: List<PageFont> = emptyList()
     val made = HashMap<Int, PageFont>()

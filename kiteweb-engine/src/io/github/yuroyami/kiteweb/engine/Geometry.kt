@@ -8,6 +8,7 @@ import io.github.yuroyami.kiteweb.dom.*
 import io.github.yuroyami.kiteweb.layout.*
 import io.github.yuroyami.kiteweb.script.*
 import kotlin.math.floor
+import kotlin.math.*
 
 /** The boxes of one document: when to lay out, what is scrolled, and what the observers of sizes see. */
 internal class Geometry(private val window: Window, private val styles: Styles) : ContentSource {
@@ -18,10 +19,13 @@ internal class Geometry(private val window: Window, private val styles: Styles) 
     private val scrolled = LinkedHashSet<KiteElement?>()
     private var lastSize = window.size
     private var isLayingOut = false
+    val snaps = Snapping(window, this)
 
     init {
-        layout.onDirty = { if (window.isShown) page.loop.wantFrame() }
+        layout.onDirty = { snaps.isDirty = true; if (window.isShown) page.loop.wantFrame() }
         window.document.listeners += layout
+        val next = styles.tree.onRestyle
+        styles.tree.onRestyle = { e, old, new, effect -> snaps.restyled(e, new); next?.invoke(e, old, new, effect) }
     }
 
     /** The boxes as they are now. The frame around this window decides its size, so it comes first. */
@@ -37,6 +41,7 @@ internal class Geometry(private val window: Window, private val styles: Styles) 
             fonts.update()
             layout.layout()
             sizeFrames()
+            if (snaps.isDirty) { if (snaps.isUsed) snaps.follow({ it in quiet || it in glides }) { e, x, y -> if (layout.scrollTo(e, x, y)) moved(e) } else snaps.isDirty = false }
         } finally { isLayingOut = false }
         return layout
     }
@@ -89,23 +94,58 @@ internal class Geometry(private val window: Window, private val styles: Styles) 
 
     // ---- Scrolling ----
 
-    fun scroll(e: KiteElement?, x: Double, y: Double) {
+    private class Glide(val x0: Double, val y0: Double, val x1: Double, val y1: Double, val start: Double, val time: Double)
+    /** The boxes on their way to a place, with `scroll-behavior: smooth`. */
+    private val glides = LinkedHashMap<KiteElement?, Glide>()
+    /** The boxes that a person moves, with the time when that is over. */
+    private val quiet = LinkedHashMap<KiteElement?, Double>()
+    private val ended = LinkedHashSet<KiteElement?>()
+    private fun moved(e: KiteElement?) { scrolled.add(e); page.painter.scrolls++; window.painting.forget(); page.loop.wantFrame() }
+
+    /** Scrolls [e], or the window for null. [how] is `auto`, `instant` or `smooth`. [dx] and [dy] say the way of a scroll that has one. */
+    fun scroll(e: KiteElement?, x: Double, y: Double, how: String = "auto", dx: Int = 0, dy: Int = 0) {
         val l = ready()
-        if (l.scrollTo(e, if (x.isFinite()) x else 0.0, if (y.isFinite()) y else 0.0)) { scrolled.add(e); page.painter.scrolls++; window.painting.forget(); page.loop.wantFrame() }
+        var tx = if (x.isFinite()) x else 0.0; var ty = if (y.isFinite()) y else 0.0
+        val b = if (e == null) null else l.boxOf(e) ?: return
+        if (e != null && !l.canScroll(e)) return
+        val r = l.scrollRange(b)
+        tx = tx.coerceIn(r.x / 64.0, (r.x + r.width) / 64.0); ty = ty.coerceIn(r.y / 64.0, (r.y + r.height) / 64.0)
+        if (snaps.isUsed) snaps.choose(e, tx, ty, dx, dy).let { tx = it.first; ty = it.second }
+        val (ox, oy) = l.scrolled(e)
+        val far = hypot(tx - ox, ty - oy)
+        val isSmooth = how == "smooth" || how == "auto" && styles.tree.style(e ?: window.document.documentElement ?: return)?.word(P.SCROLL_BEHAVIOR) == "smooth"
+        if (isSmooth && far >= 1 && page.paints && !page.reducesMotion) { glides[e] = Glide(ox, oy, tx, ty, page.now(), (120 + 18 * sqrt(far)).coerceAtMost(750.0)); page.loop.wantFrame(); return }
+        glides.remove(e)
+        if (l.scrollTo(e, tx, ty)) { ended.add(e); moved(e) }
+        if (snaps.isUsed) snaps.rested(e)
+    }
+    fun isGliding(e: KiteElement?): Boolean = e in glides
+    private fun glide() {
+        if (glides.isEmpty()) return
+        val now = page.now()
+        for ((e, g) in glides.toList()) {
+            val t = ((now - g.start) / g.time).coerceIn(0.0, 1.0); val part = if (t < 0.5) 4 * t * t * t else 1 - (2 - 2 * t).pow(3) / 2
+            if (e != null && layout.boxOf(e) == null) { glides.remove(e); continue }
+            if (layout.scrollTo(e, g.x0 + (g.x1 - g.x0) * part, g.y0 + (g.y1 - g.y0) * part)) moved(e)
+            if (t >= 1) { glides.remove(e); ended.add(e); scrolled.add(e); if (snaps.isUsed) snaps.rested(e) }
+        }
+        if (glides.isNotEmpty()) page.loop.wantFrame()
     }
 
     /** The view moved a box itself, so it needs no news about it. */
-    fun scrolledByView(e: KiteElement?, x: Double, y: Double) { if (ready().scrollTo(e, x, y)) { scrolled.add(e); window.painting.moved(); page.loop.wantFrame() } }
+    fun scrolledByView(e: KiteElement?, x: Double, y: Double) { glides.remove(e); quiet[e] = page.now() + 150; page.loop.wantFrame(); if (ready().scrollTo(e, x, y)) { scrolled.add(e); window.painting.moved() } }
 
     /** The first part of a frame: tells about new sizes, scrolling and media queries. */
     fun beforeFrame() {
         val size = window.size
         if (size != lastSize) { lastSize = size; window.fire(window, "resize", "UIEvent") }
+        glide()
+        if (quiet.isNotEmpty()) { val now = page.now(); for ((e, t) in quiet.toList()) if (now >= t) { quiet.remove(e); ended.add(e); if (snaps.isUsed) snaps.rested(e) }; if (quiet.isNotEmpty()) page.loop.wantFrame() }
         if (scrolled.isNotEmpty()) {
             val all = scrolled.toList(); scrolled.clear()
             for (e in all) { if (e == null) window.fire(window.document, "scroll", bubbles = true) else window.fire(e, "scroll") }
-            for (e in all) { if (e == null) window.fire(window.document, "scrollend", bubbles = true) else window.fire(e, "scrollend") }
         }
+        if (ended.isNotEmpty()) { val all = ended.toList(); ended.clear(); for (e in all) { if (e == null) window.fire(window.document, "scrollend", bubbles = true) else window.fire(e, "scrollend") } }
         styles.tellQueries()
     }
 
@@ -173,13 +213,15 @@ internal class Geometry(private val window: Window, private val styles: Styles) 
     private fun meet(a: Box, b: Box): Box? { val x = maxOf(a.x, b.x); val y = maxOf(a.y, b.y); val r = minOf(a.right, b.right); val d = minOf(a.bottom, b.bottom); return if (r < x || d < y) null else Box(x, y, r - x, d - y) }
 
     /** Scrolls all boxes around [e] so that it can be seen. */
-    fun reveal(e: KiteElement, block: String, inline: String) {
+    fun reveal(e: KiteElement, block: String, inline: String, how: String = "auto") {
         val l = ready()
         var box = l.rects(e).reduceOrNull(Box::covering) ?: return
         val s = styles.tree.style(e)
+        if (snaps.isUsed) snaps.isDirty = true
         fun m(p: Int) = s?.px(p) ?: 0.0
         if (s != null) { box = Box(box.x - m(P.SCROLL_MARGIN_LEFT), box.y - m(P.SCROLL_MARGIN_TOP), box.width + m(P.SCROLL_MARGIN_LEFT) + m(P.SCROLL_MARGIN_RIGHT), box.height + m(P.SCROLL_MARGIN_TOP) + m(P.SCROLL_MARGIN_BOTTOM)) }
         fun wanted(at: Double, size: Double, from: Double, room: Double, how: String): Double = when (how) {
+            "needed" -> if (at >= from && at + size <= from + room) 0.0 else at + size / 2 - (from + room / 2)
             "start" -> at - from
             "end" -> at + size - (from + room)
             "center" -> at + size / 2 - (from + room / 2)
@@ -193,13 +235,13 @@ internal class Geometry(private val window: Window, private val styles: Styles) 
             val dx = wanted(box.x, box.width, inner.x, inner.width, inline); val dy = wanted(box.y, box.height, inner.y, inner.height, block)
             if (dx == 0.0 && dy == 0.0) continue
             val old = l.scrolled(p)
-            scroll(p, old.first + dx, old.second + dy)
-            val now = l.scrolled(p)
+            scroll(p, old.first + dx, old.second + dy, how)
+            val now = glides[p]?.let { it.x1 to it.y1 } ?: l.scrolled(p)
             box = Box(box.x - (now.first - old.first), box.y - (now.second - old.second), box.width, box.height)
         }
         val f = window.frame ?: return
         val up = window.parent ?: return
-        if (up.origin.toString() == window.origin.toString()) up.geometry.reveal(f, block, inline)
+        if (up.origin.toString() == window.origin.toString()) up.geometry.reveal(f, block, inline, how)
     }
 }
 
@@ -234,14 +276,14 @@ private fun Window.rangeRects(r: RangeObject): List<Box> {
 private fun KiteNode.lastDeep(): KiteNode { var n = this; while (true) n = n.lastChild ?: return n }
 
 /** The places of `scrollTo(x, y)` and `scrollTo({ left, top })`, with NaN for what is not named. */
-private fun Window.place(c: CallFrame): Pair<Double, Double> {
+private fun Window.place(c: CallFrame): Triple<Double, Double, String> {
     val e = page.engine!!
-    if (c.size > 1 && c.has(1)) return c.number(1).let { y -> number(c, 0) to y }
-    val o = c.any(0) as? ScriptHandle ?: return if (c.isNull(0)) Double.NaN to Double.NaN else throw ScriptError("TypeError", "The provided value is not of type 'ScrollToOptions'.")
+    if (c.size > 1 && c.has(1)) return c.number(1).let { y -> Triple(number(c, 0), y, "auto") }
+    val o = c.any(0) as? ScriptHandle ?: return if (c.isNull(0)) Triple(Double.NaN, Double.NaN, "auto") else throw ScriptError("TypeError", "The provided value is not of type 'ScrollToOptions'.")
     fun read(n: String): Double = when (val v = e.get(c.realm, o, n)) { is Number -> v.toDouble().let { if (it.isFinite()) it else 0.0 }; null -> 0.0; Undefined -> Double.NaN; is String -> v.toDoubleOrNull() ?: 0.0; else -> 0.0 }
     val how = e.get(c.realm, o, "behavior")
     if (how is String && how !in setOf("auto", "instant", "smooth")) throw ScriptError("TypeError", "The provided value '$how' is not a valid enum value of type ScrollBehavior.")
-    return read("left") to read("top")
+    return Triple(read("left"), read("top"), how as? String ?: "auto")
 }
 private fun number(c: CallFrame, i: Int): Double = when (val v = c.any(i)) { is Number -> v.toDouble().let { if (it.isFinite()) it else 0.0 }; is String -> v.trim().toDoubleOrNull() ?: 0.0; true -> 1.0; else -> 0.0 }
 
@@ -274,26 +316,28 @@ internal fun Behaviours.layout() {
     fun scroller(l: PageLayout, e: KiteElement): KiteElement? = if (l.isWindow(e)) null else e
     get<KiteElement>("Element.scrollLeft") { e -> geometryOf(e)?.ready()?.let { it.scrolled(scroller(it, e)).first } ?: 0.0 }
     get<KiteElement>("Element.scrollTop") { e -> geometryOf(e)?.ready()?.let { it.scrolled(scroller(it, e)).second } ?: 0.0 }
-    fun move(g: Geometry, e: KiteElement?, x: Double, y: Double, by: Boolean = false) {
+    fun move(g: Geometry, e: KiteElement?, x: Double, y: Double, by: Boolean = false, how: String = "auto") {
         val l = g.ready()
         val at = if (e == null) null else scroller(l, e)
         val old = l.scrolled(at)
-        if (by) g.scroll(at, if (x.isNaN()) old.first else old.first + x, if (y.isNaN()) old.second else old.second + y) else g.scroll(at, if (x.isNaN()) old.first else x, if (y.isNaN()) old.second else y)
+        fun way(v: Double) = if (!by || v.isNaN() || v == 0.0) 0 else if (v > 0) 1 else -1
+        if (by) g.scroll(at, if (x.isNaN()) old.first else old.first + x, if (y.isNaN()) old.second else old.second + y, how, way(x), way(y)) else g.scroll(at, if (x.isNaN()) old.first else x, if (y.isNaN()) old.second else y, how)
     }
     set<KiteElement>("Element.scrollLeft") { e, c -> geometryOf(e)?.let { move(it, e, c.number(0).let { v -> if (v.isFinite()) v else 0.0 }, Double.NaN) } }
     set<KiteElement>("Element.scrollTop") { e, c -> geometryOf(e)?.let { move(it, e, Double.NaN, c.number(0).let { v -> if (v.isFinite()) v else 0.0 }) } }
     for (n in listOf("scroll", "scrollTo", "scrollBy")) {
-        on<KiteElement>("Element.$n") { e, c -> val (x, y) = place(c); geometryOf(e)?.let { move(it, e, x, y, n == "scrollBy") }; Undefined }
-        on<Window>("Window.$n") { w, c -> val (x, y) = place(c); move(w.geometry, null, x, y, n == "scrollBy"); Undefined }
+        on<KiteElement>("Element.$n") { e, c -> val (x, y, how) = place(c); geometryOf(e)?.let { move(it, e, x, y, n == "scrollBy", how) }; Undefined }
+        on<Window>("Window.$n") { w, c -> val (x, y, how) = place(c); move(w.geometry, null, x, y, n == "scrollBy", how); Undefined }
     }
     on<KiteElement>("Element.scrollIntoView") { e, c ->
-        var block = "start"; var inline = "nearest"
+        var block = "start"; var inline = "nearest"; var how = "auto"
         val a = c.any(0)
         if (a == false) block = "end" else if (a is ScriptHandle) {
             fun word(n: String, d: String) = (page.engine!!.get(c.realm, a, n) as? String ?: d).also { if (it !in setOf("start", "end", "center", "nearest")) throw ScriptError("TypeError", "The provided value '$it' is not a valid enum value of type ScrollLogicalPosition.") }
             block = word("block", "start"); inline = word("inline", "nearest")
+            (page.engine!!.get(c.realm, a, "behavior") as? String)?.let { if (it !in setOf("auto", "instant", "smooth")) throw ScriptError("TypeError", "The provided value '$it' is not a valid enum value of type ScrollBehavior."); how = it }
         }
-        geometryOf(e)?.reveal(e, block, inline); Undefined
+        geometryOf(e)?.reveal(e, block, inline, how); Undefined
     }
     get<KiteElement>("HTMLElement.offsetWidth") { e -> geometryOf(e)?.ready()?.offsetSize(e)?.first ?: 0 }
     get<KiteElement>("HTMLElement.offsetHeight") { e -> geometryOf(e)?.ready()?.offsetSize(e)?.second ?: 0 }

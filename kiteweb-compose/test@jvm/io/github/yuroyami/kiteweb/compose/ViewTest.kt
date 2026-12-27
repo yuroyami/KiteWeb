@@ -9,6 +9,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -41,12 +43,12 @@ class ViewTest {
         override fun dispatch(context: kotlin.coroutines.CoroutineContext, block: Runnable) { all.add(block) }
         fun run() { while (true) (all.poll() ?: return).run() }
     }
-    private inner class Screen(html: String, val width: Int = 400, val height: Int = 300, density: Float = 1f, content: KiteWebContent.() -> Unit = {}, around: @Composable (@Composable () -> Unit) -> Unit = { it() }) : AutoCloseable {
+    private inner class Screen(html: String, val width: Int = 400, val height: Int = 300, density: Float = 1f, options: KiteWebViewOptions = KiteWebViewOptions(), content: KiteWebContent.() -> Unit = {}, around: @Composable (@Composable () -> Unit) -> Unit = { it() }) : AutoCloseable {
         val web = KiteWebEngine(KiteWebStorage.inMemory(), KiteWebConfig(Foreign.Off).apply { scripts(Js); maker = EnginePages(SystemFonts); app("t") { p -> if (p.endsWith("two.html")) "<title>two</title>two".encodeToByteArray() else html.encodeToByteArray() } })
         val state = KiteWebViewState(web.newPage().also { it.load("app://t/index.html") })
         val page get() = state.page
         private val hand = Hand()
-        val scene = ImageComposeScene((width * density).toInt(), (height * density).toInt(), Density(density), coroutineContext = hand) { around { KiteWebView(state, Modifier.fillMaxWidth(), content = content) } }
+        val scene = ImageComposeScene((width * density).toInt(), (height * density).toInt(), Density(density), coroutineContext = hand) { around { KiteWebView(state, Modifier.fillMaxWidth(), options, content) } }
         var time = 0L
         fun pass(ms: Long) { val end = System.nanoTime() + ms * 1_000_000; do { hand.run(); scene.render(time).close(); time += 16_000_000; Thread.sleep(8) } while (System.nanoTime() < end) }
         fun until(what: String, limit: Long = 10_000, f: () -> Boolean) { val end = System.nanoTime() + limit * 1_000_000; while (!f()) { if (System.nanoTime() > end) { shot("failed"); fail("not in time: $what. ${page.state.value} ${js("document.body?.outerHTML?.slice(0, 300)")}") }; pass(16) } }
@@ -164,6 +166,37 @@ class ViewTest {
         val page = nodes().first { SemanticsActions.ScrollBy in it.config }; val range = page.config[SemanticsProperties.VerticalScrollAxisRange]; assertTrue(range.maxValue() > 2000)
         page.config[SemanticsActions.ScrollBy].action!!(0f, 2800f); node("The end"); assertTrue(range.value() > 2000); assertNull(find("Again"))
     }
+
+    @Test fun snapsToPages() = Screen("""<!doctype html><body style='margin:0'><div id=c style='width:400px;height:200px;overflow:auto;white-space:nowrap;font-size:0;scroll-snap-type:x mandatory'>${"<div style='display:inline-block;width:400px;height:180px;scroll-snap-align:start;background:lime'></div>".repeat(5)}</div>
+        <script>self.ends = 0; c.addEventListener('scrollend', () => ends++)</script>""").use { s ->
+        fun left() = s.js("c.scrollLeft")!!.toFloat()
+        // A slow drag over less than half of a page goes back, and one over more goes on.
+        s.finger(PointerEventType.Press, 300f, 100f, ms = 1000); for (i in 1..10) { s.pass(20); s.finger(PointerEventType.Move, 300f - i * 10, 100f, ms = 60) }; s.pass(20); s.finger(PointerEventType.Move, 200f, 100f, ms = 400); s.finger(PointerEventType.Release, 200f, 100f, ms = 100)
+        s.pass(50); s.until("back to the first") { left() == 0f }
+        s.finger(PointerEventType.Press, 350f, 100f, ms = 1000); for (i in 1..10) { s.pass(20); s.finger(PointerEventType.Move, 350f - i * 26, 100f, ms = 60) }; s.pass(20); s.finger(PointerEventType.Move, 90f, 100f, ms = 400); s.finger(PointerEventType.Release, 90f, 100f, ms = 100)
+        s.until("the second") { left() == 400f }; s.until("one end for each") { s.js("ends")!!.toInt() in 1..2 }
+        // A fling goes in its direction, also when it was short.
+        s.finger(PointerEventType.Press, 300f, 100f, ms = 1000); for (i in 1..5) { s.pass(16); s.finger(PointerEventType.Move, 300f - i * 14, 100f) }; s.finger(PointerEventType.Release, 230f, 100f, ms = 4); s.until("the next one") { left() >= 800f && left() % 400 == 0f }
+        // What a script asks for snaps too, and the box stays with its page when the layout changes.
+        s.js("c.scrollTo(790, 0)"); assertEquals(800f, left()); s.js("c.children[0].style.width = '500px'"); s.until("it follows") { left() == 900f }
+        s.js("c.scrollTo({ left: 0, behavior: 'smooth' })"); assertTrue(left() > 0); s.until("the glide ends") { left() == 0f }
+    }
+
+    @Test fun largerText() {
+        val html = "<!doctype html><body style='margin:0;font:16px/20px Arial'><p id=p style='margin:0;width:300px'>One line of text</p><div id=d style='height:1em'></div><svg width=100 height=20><text id=t y=15>drawn</text></svg>"
+        fun sizes(scale: Float, scales: Boolean = true) = Screen(html, around = { v -> androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides Density(1f, scale)) { v() } }, options = KiteWebViewOptions(scalesText = scales)).use { s -> s.js("[p.offsetHeight, d.offsetHeight, getComputedStyle(p).fontSize]") }
+        assertEquals("[20,16,\"16px\"]", sizes(1f)); assertEquals("[30,16,\"16px\"]", sizes(1.5f)); assertEquals("[20,16,\"16px\"]", sizes(1.5f, false))
+    }
+
+    @Test fun keyboardLeavesTheField() { var high by androidx.compose.runtime.mutableStateOf(0)
+        Screen("<!doctype html><body style='margin:0;height:300px'><input id=i style='position:absolute;top:260px;height:30px'><p id=p style='position:absolute;margin:0;height:env(keyboard-inset-height)'></p>",
+            around = { v -> androidx.compose.runtime.CompositionLocalProvider(LocalKeyboard provides WindowInsets(bottom = high)) { v() } }).use { s ->
+        s.tap(50f, 275f); s.until("the field") { s.state.stage.input?.isActive == true }
+        // As if a keyboard of 150 pixels came up. The page is not longer than the view, so what is seen of it moves.
+        high = 150; s.until("the view moves") { s.state.stage.look.y > 0 }; s.pass(100)
+        assertTrue(s.state.stage.look.y >= 140, "${s.state.stage.look}"); assertEquals("[150,true,300,150]", s.js("[visualViewport.height, visualViewport.offsetTop >= 140, innerHeight, p.offsetHeight]"))
+        high = 0; s.until("the view moves back") { s.state.stage.look == Offset.Zero }
+    } }
 
     @Test fun showsAndScrolls() = Screen(long).use { s ->
         assertEquals(0xFFFF0000.toInt(), s.pixel(200, 100)); assertEquals(0xFF00FF00.toInt(), s.pixel(200, 250))
