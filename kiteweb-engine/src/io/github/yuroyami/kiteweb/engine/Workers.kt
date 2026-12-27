@@ -36,7 +36,12 @@ internal class Workers(private val page: Page) {
     }
 
     /** The window [window] is gone, and its workers with it. */
-    fun stop(window: Window) { for (id in owners.filterValues { it === window }.keys.toList()) send(id, "stop", "", null) }
+    fun stop(window: Window) {
+        for (t in transactions.filterValues { it === window }.keys) page.host.send(FromPage.Database(0, "abort", listOf(t), null))
+        for (c in connections.filterValues { it === window }.keys) page.host.send(FromPage.Database(0, "close", listOf(c), null))
+        transactions.values.removeAll { it === window }; connections.values.removeAll { it === window }
+        for (id in owners.filterValues { it === window }.keys.toList()) send(id, "stop", "", null)
+    }
 
     fun receive(m: ToPage.Worker) {
         page.loop.post {
@@ -111,6 +116,26 @@ internal class Workers(private val page: Page) {
         for (w in page.windows.toList()) if (w !== from && !w.isClosed && w.origin.toString() == m.origin) w.call("broadcast", m.name, m.text, m.bytes?.let { ScriptBytes(it) })
     }
 
+    // ---- Databases ----
+
+    private val callers = HashMap<Int, Window>()
+    private val connections = HashMap<String, Window>()
+    private val transactions = HashMap<String, Window>()
+    private var lastCall = 0
+    fun databaseCall(window: Window): Int = (++lastCall).also { callers[it] = window }
+    fun ask(window: Window, id: Int, kind: String, words: List<String>, bytes: ByteArray?) {
+        if (kind == "begin") { callers.remove(words[1].toInt()); transactions[words[1]] = window }
+        page.host.send(FromPage.Database(id, kind, words, bytes))
+    }
+    fun answered(m: ToPage.Database) {
+        when (m.kind) { "upgrade" -> { connections[m.words[0]] = callers[m.id] ?: return; transactions[m.words[1]] = callers[m.id]!! }; "opened" -> callers[m.id]?.let { connections[m.words[0]] = it } }
+        page.loop.post {
+            val w = if (m.id != 0) (if (m.kind == "blocked" || m.kind == "upgrade") callers[m.id] else callers.remove(m.id)) else if (m.kind == "versionchange") connections[m.words[0]] else transactions.remove(m.words[0])
+            if (w == null || w.isClosed) { if (m.kind == "opened") page.host.send(FromPage.Database(0, "close", listOf(m.words[0]), null)); return@post }
+            w.call("database", m.id, m.kind, m.words, m.bytes?.let { ScriptBytes(it) })
+        }
+    }
+
     // ---- Canvases that a worker draws ----
 
     private val given = HashMap<Int, CanvasBits>()
@@ -147,6 +172,9 @@ internal fun Behaviours.workers() {
     h("isSecure") { origin.isTrustworthy }
     h("importScript") { c -> page.workers.import(this, c.text(0)) }
     h("workerClose") { page.workers.close(); Undefined }
+    h("database") { c -> page.workers.ask(this, c.int(0), c.text(1), jsonList(c.text(2)), c.bytes(3)); Undefined }
+    h("databaseCall") { page.workers.databaseCall(this) }
+    h("turn") { page.loop.turn }
     h("hidden") { if (workerKind.isEmpty()) page.bindings.onlyInWorkers else page.bindings.onlyInWindows }
     h("broadcast") { c -> page.workers.broadcast(this, c.text(0), c.text(1), c.bytes(2)); Undefined }
     h("bitmapOut") { c -> val b = page.objectAt(c.host(0)) as BitmapObject; val p = b.pixels ?: throw ScriptError("DataCloneError", "The ImageBitmap is closed."); listOf(b.columns, b.rows, b.isTainted, ScriptBytes(Workers.bytesOf(p))) }

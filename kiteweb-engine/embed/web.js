@@ -826,6 +826,8 @@ function clone(value, transfer = []) {
     else if (v instanceof DOMPoint) r = DOMPoint.fromPoint(v);
     else if (v instanceof DOMPointReadOnly) r = DOMPointReadOnly.fromPoint(v);
     else if (v instanceof DOMQuad) r = DOMQuad.fromQuad(v);
+    else if (v instanceof DOMRect) r = DOMRect.fromRect(v);
+    else if (v instanceof DOMRectReadOnly) r = DOMRectReadOnly.fromRect(v);
     else if (v instanceof ImageBitmap) { if (!v.width) throw gone('An ImageBitmap'); r = moved.get(v)?.[1] ?? H.canvasBitmap(v, '- - - - - - - -'); }
     else if (k === 'DOMException') { r = v instanceof G.QuotaExceededError ? new QuotaExceededError(v.message, { quota: v.quota ?? undefined, requested: v.requested ?? undefined }) : new DOMException(v.message, v.name); }
     else if (k === 'Error') {

@@ -55,6 +55,7 @@ public final class io/github/yuroyami/kiteweb/protocol/ByteReader {
 	public final fun pairs ()Ljava/util/List;
 	public final fun text ()Ljava/lang/String;
 	public final fun textOrNull ()Ljava/lang/String;
+	public final fun texts ()Ljava/util/List;
 }
 
 public final class io/github/yuroyami/kiteweb/protocol/ByteWriter {
@@ -75,7 +76,19 @@ public final class io/github/yuroyami/kiteweb/protocol/ByteWriter {
 	public final fun pairs (Ljava/util/List;)V
 	public final fun text (Ljava/lang/String;)V
 	public final fun textOrNull (Ljava/lang/String;)V
+	public final fun texts (Ljava/util/List;)V
 	public final fun toByteArray ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/Databases {
+	public fun <init> (JLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (JLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBytes ()J
+	public final fun gone (Ljava/lang/Object;)V
+	public final fun isBusy ()Z
+	public final fun load ([B)V
+	public final fun take (Ljava/lang/Object;Lio/github/yuroyami/kiteweb/protocol/FromPage$Database;)V
+	public final fun toBytes ()[B
 }
 
 public abstract interface class io/github/yuroyami/kiteweb/protocol/FromPage : io/github/yuroyami/kiteweb/protocol/Message {
@@ -166,6 +179,16 @@ public final class io/github/yuroyami/kiteweb/protocol/FromPage$Cursor : io/gith
 	public fun <init> (Ljava/lang/String;)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
 	public final fun getName ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Database : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (ILjava/lang/String;Ljava/util/List;[B)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getBytes ()[B
+	public final fun getId ()I
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getWords ()Ljava/util/List;
 	public fun toBytes ()[B
 }
 
@@ -911,6 +934,16 @@ public final class io/github/yuroyami/kiteweb/protocol/ToPage$Cookies : io/githu
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
 	public final fun getText ()Ljava/lang/String;
 	public final fun getUrl ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Database : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (ILjava/lang/String;Ljava/util/List;[B)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getBytes ()[B
+	public final fun getId ()I
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getWords ()Ljava/util/List;
 	public fun toBytes ()[B
 }
 

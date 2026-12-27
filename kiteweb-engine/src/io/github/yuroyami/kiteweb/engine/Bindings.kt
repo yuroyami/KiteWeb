@@ -232,6 +232,9 @@ internal class Bindings private constructor() {
 
         /** Interfaces of KiteWeb itself. */
         const val EXTRA = """
+IDBVersionChangeEvent:Event WK
+ e oldVersion 0
+ e newVersion null
 ShadowRoot:DocumentFragment W
  m elementFromPoint - 2 dd
  m elementsFromPoint - 2 dd
@@ -253,6 +256,9 @@ KiteInternals: n
  m bitmapIn - 4 iibz
  m canvasOut - 1 a
  m canvasIn - 3 iii
+ m database - 3 iSS!z
+ m databaseCall - 0
+ m turn - 0
  m now - 0
  m listening - 1 S
  m isTop - 1 a

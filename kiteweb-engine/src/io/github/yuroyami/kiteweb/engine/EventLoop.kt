@@ -53,7 +53,10 @@ internal class EventLoop(private val page: Page) {
     fun frame(time: Double) { frameIsDue = true; frameTime = time }
 
     /** Runs one step. False when nothing is due. */
+    /** Counts the tasks. */
+    var turn = 0; private set
     private fun step(): Boolean {
+        turn++
         if (page.workers.isOver) { clear(); page.workers.tellEnd(); return false }
         val now = page.now()
         if (frameIsDue) {

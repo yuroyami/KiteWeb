@@ -18,7 +18,8 @@ class TestPage(
     private val root: TestPage = owner?.root ?: this
     val workers = ArrayList<TestPage>()
     private val hub: WorkerHub<TestPage> = owner?.hub ?: WorkerHub(make = { from, open -> TestPage(files, PageOptions(scriptMemory = 64 shl 20, scriptTime = options.scriptTime, fonts = options.fonts), answer, from, find).also { root.workers.add(it); it.send(open) } },
-        send = { to, m -> to.send(m) }, end = { root.workers.remove(it); it.close() })
+        send = { to, m -> to.send(m) }, end = { root.workers.remove(it); databases.gone(it); it.close() })
+    val databases: Databases<TestPage> by lazy { owner?.databases ?: Databases(64L shl 20) { to, m -> to.send(m) } }
     private val started = kotlin.time.TimeSource.Monotonic.markNow()
     private val pipe = BytePipe(this)
     val page = Page(pipe, { now() }, options)
@@ -32,6 +33,7 @@ class TestPage(
     override fun send(message: FromPage) {
         messages.add(message)
         when (message) {
+            is FromPage.Database -> databases.take(this, message)
             is FromPage.Broadcast -> for (p in listOf(root) + root.workers) if (p !== this) p.send(ToPage.Broadcast(message.origin, message.name, message.text, message.bytes))
             is FromPage.Worker -> hub.take(this, message, "", "")
             is FromPage.Request -> {

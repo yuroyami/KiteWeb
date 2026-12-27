@@ -33,6 +33,7 @@ function pack(value, ports = [], link = null) {
     if (imageDataOf(v)) { const d = imageDataOf(v); return { t: 'i', v: plain(d.data), w: d.w, h: d.h, c: v.colorSpace }; }
     if (v instanceof DOMMatrixReadOnly) return { t: 'M', k: v instanceof DOMMatrix, v: (v.is2D ? matrixParts : matrixAll).map(k => plain(v[k])) };
     if (v instanceof DOMPointReadOnly) return { t: 'P', k: v instanceof DOMPoint, v: [v.x, v.y, v.z, v.w].map(plain) };
+    if (v instanceof DOMRectReadOnly) return { t: 'R', k: v instanceof DOMRect, v: [v.x, v.y, v.width, v.height].map(plain) };
     if (v instanceof DOMQuad) return { t: 'Q', v: [v.p1, v.p2, v.p3, v.p4].map(plain) };
     if (v instanceof ImageBitmap) { const [w, h, foreign, b] = H.bitmapOut(v); return { t: 'I', w, h, foreign, at: put(new Uint8Array(b)) }; }
     if (v instanceof OffscreenCanvas) { if (!link) throw err('DataCloneError', 'An OffscreenCanvas cannot be stored.'); return { t: 'O', v: H.canvasOut(v) }; }
@@ -69,6 +70,7 @@ function unpack(text, buffer, link = null) {
       case 'i': return new ImageData(plain(d.v), d.w, d.h, { colorSpace: d.c });
       case 'M': return new (d.k ? DOMMatrix : DOMMatrixReadOnly)(d.v.map(plain));
       case 'P': return new (d.k ? DOMPoint : DOMPointReadOnly)(...d.v.map(plain));
+      case 'R': return new (d.k ? DOMRect : DOMRectReadOnly)(...d.v.map(plain));
       case 'Q': return new DOMQuad(...d.v.map(plain));
       case 'I': return H.bitmapIn(d.w, d.h, d.foreign, cut(d.at));
       case 'O': return H.canvasIn(...d.v);

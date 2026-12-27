@@ -261,7 +261,7 @@ function innerInvoke(event, s, target, phase, name) {
       if (l.handler) runHandler(l, event, s, target, name);
       else if (typeof l.f === 'function') apply(l.f, target, [event]);
       else { const f = l.f.handleEvent; if (typeof f !== 'function') throw type('The listener has no handleEvent function.'); apply(f, l.f, [event]); }
-    } catch (e) { reportTo(realmOf(l.f) ?? G, e); }
+    } catch (e) { thrown++; reportTo(realmOf(l.f) ?? G, e); }
     s.passive = false;
     currentEvent = before;
     if (fromHost === 1) H.checkpoint();
@@ -285,11 +285,15 @@ if (G.MediaQueryList) mix(MediaQueryList.prototype, {
   addListener(callback) { if (callback != null) this.addEventListener('change', callback); },
   removeListener(callback) { if (callback != null) this.removeEventListener('change', callback); },
 });
-function dispatch(target, event, override) {
+// How many listeners have thrown something.
+let thrown = 0;
+// `parents` are the things that an event of a database goes through on its way.
+function dispatch(target, event, override, parents) {
   const s = stateOf(event);
   s.dispatch = true;
   const isNode = is(target, 'Node'), related = s.related;
   const path = isNode ? H.path(target, s.composed, related, s.type === 'load') : [target, target, related, target === G ? 4 : 0];
+  if (parents) for (const p of parents) push.call(path, p, null, null, 0);
   let activation = null, before = 0;
   if (path !== null) {
     s.path = path;

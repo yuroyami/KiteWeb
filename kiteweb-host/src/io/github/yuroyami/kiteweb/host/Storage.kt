@@ -31,7 +31,16 @@ internal class SiteStore(val site: String, now: () -> Long) {
     var visited = now()
     var isForeign = true
     var isChanged = false
-    val bytes: Long get() = cookies.cookies.sumOf { it.name.length + it.value.length + 60L } + local.values.sumOf { m -> m.entries.sumOf { (it.key.length + it.value.length) * 2L } }
+    /** The databases of each origin that was in the page. */
+    private val bases = HashMap<String, Databases<KiteWebPage.Part>>()
+    var onDatabase: () -> Unit = {}
+    var isDatabaseChanged = false
+    fun databases(origin: String): Databases<KiteWebPage.Part> = bases.getOrPut(origin) { Databases(DATABASE_LIMIT, { isDatabaseChanged = true; onDatabase() }) { part, m -> part.runner?.send(m) } }
+    val isWriting: Boolean get() = bases.values.any { it.isBusy }
+    fun clearDatabases() { bases.clear(); isDatabaseChanged = false }
+    fun databaseBytes(): ByteArray = ByteWriter(4096).also { o -> o.int(1); o.list(bases.entries) { text(it.key); bytes(it.value.toBytes()) } }.toByteArray()
+    fun loadDatabases(data: ByteArray) { val r = ByteReader(data); if (r.int() != 1) throw ProtocolException("an unknown file"); for ((o, b) in r.list { text() to bytes() }) databases(o).load(b); isDatabaseChanged = false }
+    val bytes: Long get() = bases.values.sumOf { it.bytes } + cookies.cookies.sumOf { it.name.length + it.value.length + 60L } + local.values.sumOf { m -> m.entries.sumOf { (it.key.length + it.value.length) * 2L } }
 
     fun toBytes(now: Long): ByteArray = ByteWriter(1024).also { o ->
         o.int(1); o.text(site); o.long(visited); o.flag(isForeign)
@@ -61,13 +70,13 @@ internal class Sites(private val storage: KiteWebStorage, private val now: () ->
     fun list(): List<SiteData> { read(); return all.values.filter { it.bytes > 0 }.map { SiteData(it.site, it.bytes, it.visited, it.isForeign) }.sortedByDescending { it.visited } }
     fun visit(s: SiteStore, isForeign: Boolean) { s.visited = now(); s.isForeign = isForeign; if (s.bytes > 0) changed(s) }
     fun changed(s: SiteStore) { s.isChanged = true; onDirty() }
-    private fun watch(s: SiteStore) { s.cookies.onChange = { changed(s) } }
+    private fun watch(s: SiteStore) { s.cookies.onChange = { changed(s) }; s.onDatabase = { onDirty() } }
     fun clear(site: String?) {
         read()
-        for (s in all.values.toList()) if (site == null || s.site == site) { s.cookies.onChange = {}; s.cookies.clear(); s.local.clear(); watch(s); s.isChanged = false; all.remove(s.site); file(s.site)?.let { try { SystemFileSystem.delete(it, mustExist = false) } catch (e: Exception) { log("The data of ${s.site} is still on the disk: ${e.message}") } } }
+        for (s in all.values.toList()) if (site == null || s.site == site) { s.cookies.onChange = {}; s.cookies.clear(); s.local.clear(); s.clearDatabases(); watch(s); s.isChanged = false; all.remove(s.site); for (it in listOfNotNull(file(s.site), file(s.site, DATABASES))) try { SystemFileSystem.delete(it, mustExist = false) } catch (e: Exception) { log("The data of ${s.site} is still on the disk: ${e.message}") } }
     }
 
-    private fun file(site: String): Path? = storage.folder?.let { Path(it, "sites", KiteUrl.percentEncode(site, { c -> !(c in 'a'.code..'z'.code || c in '0'.code..'9'.code || c == '.'.code || c == '-'.code) }).take(200) + ".kws") }
+    private fun file(site: String, ending: String = ".kws"): Path? = storage.folder?.let { Path(it, "sites", KiteUrl.percentEncode(site, { c -> !(c in 'a'.code..'z'.code || c in '0'.code..'9'.code || c == '.'.code || c == '-'.code) }).take(200) + ending) }
     private fun read() {
         if (isRead) return
         isRead = true
@@ -79,7 +88,11 @@ internal class Sites(private val storage: KiteWebStorage, private val now: () ->
                 try {
                     val s = SiteStore.of(SystemFileSystem.source(f).buffered().use { it.readByteArray() }, now)
                     // A foreign site that nobody visited for thirty days goes away.
-                    if (s.isForeign && now() - s.visited > MONTH || s.isForeign && !storage.keepsForeignSites) SystemFileSystem.delete(f) else { all[s.site] = s; watch(s) }
+                    if (s.isForeign && now() - s.visited > MONTH || s.isForeign && !storage.keepsForeignSites) { SystemFileSystem.delete(f); SystemFileSystem.delete(file(s.site, DATABASES)!!, mustExist = false) } else {
+                        all[s.site] = s; watch(s)
+                        val d = file(s.site, DATABASES)!!
+                        if (SystemFileSystem.exists(d)) try { s.loadDatabases(SystemFileSystem.source(d).buffered().use { it.readByteArray() }) } catch (e: ProtocolException) { s.clearDatabases(); log("The damaged databases of ${s.site} were removed."); SystemFileSystem.delete(d) }
+                    }
                 } catch (e: ProtocolException) { log("A damaged file with the data of a site was removed."); SystemFileSystem.delete(f) }
             }
         } catch (e: Exception) { log("The data of sites cannot be read: ${e.message}") }
@@ -88,19 +101,24 @@ internal class Sites(private val storage: KiteWebStorage, private val now: () ->
     fun save() {
         val dir = storage.folder?.let { Path(it, "sites") }
         for (s in all.values) {
-            if (!s.isChanged) continue
-            s.isChanged = false
+            // A database waits until no transaction writes in it. The end of that one calls again.
+            val hasBases = s.isDatabaseChanged && !s.isWriting
+            if (!s.isChanged && !hasBases) continue
+            s.isChanged = false; if (hasBases) s.isDatabaseChanged = false
             if (dir == null || s.isForeign && !storage.keepsForeignSites) continue
             try {
                 SystemFileSystem.createDirectories(dir)
-                val to = file(s.site)!!; val part = Path(dir, to.name + ".part")
-                SystemFileSystem.sink(part).buffered().use { it.write(s.toBytes(now())) }
-                SystemFileSystem.atomicMove(part, to)
+                fun write(to: Path, bytes: ByteArray) { val part = Path(dir, to.name + ".part"); SystemFileSystem.sink(part).buffered().use { it.write(bytes) }; SystemFileSystem.atomicMove(part, to) }
+                // The databases are read together with the file of the site, so that file must be there as well.
+                write(file(s.site)!!, s.toBytes(now()))
+                if (hasBases) write(file(s.site, DATABASES)!!, s.databaseBytes())
             } catch (e: Exception) { log("The data of ${s.site} cannot be written: ${e.message}") }
         }
     }
-    private companion object { const val MONTH = 30L * 24 * 3600 * 1000 }
+    private companion object { const val DATABASES = ".kwd"; const val MONTH = 30L * 24 * 3600 * 1000 }
 }
 
+/** How many bytes the databases of one origin can hold. They are in memory while the engine runs. */
+internal const val DATABASE_LIMIT: Long = 64L shl 20
 /** How many characters one origin can keep in its local storage, as in other browsers. */
 internal const val LOCAL_LIMIT: Int = 5 * 1024 * 1024

@@ -357,6 +357,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
             is ToPage.Slot -> loop.post { slotSize(message) }
             is ToPage.Snapshot -> loop.post { snapshot(message) }
             is ToPage.Worker -> workers.receive(message)
+            is ToPage.Database -> workers.answered(message)
             is ToPage.Broadcast -> loop.post { workers.heard(message, null) }
         }
     }

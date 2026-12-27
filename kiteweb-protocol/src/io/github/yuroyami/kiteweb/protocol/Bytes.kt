@@ -41,6 +41,7 @@ public class ByteWriter(capacity: Int = 256) {
     public fun ints(v: IntArray) { int(v.size); for (x in v) int(x) }
     public fun floats(v: FloatArray) { int(v.size); for (x in v) float(x) }
     public fun pairs(v: List<Pair<String, String>>) { list(v) { text(it.first); text(it.second) } }
+    public fun texts(v: List<String>) { list(v) { text(it) } }
     public fun toByteArray(): ByteArray = bytes.copyOf(size)
 }
 
@@ -84,4 +85,5 @@ public class ByteReader(private val bytes: ByteArray) {
     public fun ints(): IntArray = IntArray(count()) { int() }
     public fun floats(): FloatArray = FloatArray(count(4)) { float() }
     public fun pairs(): List<Pair<String, String>> = list { text() to text() }
+    public fun texts(): List<String> = list { text() }
 }

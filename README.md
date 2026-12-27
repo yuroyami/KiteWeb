@@ -38,9 +38,9 @@ fun Shop() {
 | `kiteweb-layout` | boxes, lines, flex, grid, tables, columns and fonts: styled elements become boxes with a size and a place |
 | `kiteweb-paint` | drawing: display lists, SVG, form controls, filters, hit tests, and a rasterizer in plain Kotlin |
 | `kiteweb-testkit` | what the tests share, such as the fonts of the system; JVM only so far |
-| `kiteweb-engine` | a page without a view: scripts, style sheets, events, timers, fetch, forms, custom elements, frames, pictures, network fonts, animations, Canvas 2D, and the sizes that scripts read |
+| `kiteweb-engine` | a page without a view: scripts, style sheets, events, timers, fetch, forms, custom elements, frames, pictures, network fonts, animations, Canvas 2D, workers, IndexedDB, and the sizes that scripts read |
 | `kiteweb-hyphenation` | where words may be cut, for 71 languages; an app ships only those it names |
-| `kiteweb-host` | the app's side: which pages are its own, network rules, CORS, cookies, cache, storage, history, downloads, dialogs and typed calls between a page and Kotlin |
+| `kiteweb-host` | the app's side: which pages are its own, network rules, CORS, cookies, cache, storage, databases, history, downloads, dialogs and typed calls between a page and Kotlin |
 | `kiteweb-net` | loading over the network with Ktor |
 | `kiteweb-compose` | the view for Compose Multiplatform: drawing, scrolling, zoom, touch, mouse, keyboard, selection, popups and the bar of foreign pages |
 | `kiteweb-core` | the engine, the host, scripts and the network in one dependency, for programs without a view |

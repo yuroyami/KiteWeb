@@ -201,6 +201,30 @@ class PageTest {
         val e = engine(net, storage = KiteWebStorage.onDisk(dir)).privateSession(); assertEquals("1c=1", e.open("https://s.example/").state.first { it.title.isNotEmpty() }.title); e.close()
     }
 
+    @Test fun databasesComeBackAfterARestart() = test {
+        val dir = Files.createTempDirectory("kiteweb").toString()
+        val net = Servers { html("""<script>
+            const r = indexedDB.open('d', 1);
+            r.onupgradeneeded = () => r.result.createObjectStore('s', { autoIncrement: true }).createIndex('n', 'name', { unique: true });
+            r.onsuccess = () => { const t = r.result.transaction('s', 'readwrite'), s = t.objectStore('s'); s.add({ name: 'v' + Math.random(), bytes: new Uint8Array([1, 2, 3]) });
+                s.getAll().onsuccess = e => t.oncomplete = () => { document.title = e.target.result.map(x => x.bytes.join('')).join() } };
+            </script>""") }
+        for (want in listOf("123", "123,123", "123,123,123")) {
+            val e = engine(net, storage = KiteWebStorage.onDisk(dir)); val p = e.open("https://s.example/")
+            assertEquals(want, p.state.first { it.title.isNotEmpty() }.title)
+            assertTrue(e.sites().single().bytes > 100); p.close(); e.close(); e.job.join()
+        }
+        val e = engine(net, storage = KiteWebStorage.onDisk(dir)); e.clear("https://s.example/"); assertEquals("123", e.open("https://s.example/").state.first { it.title.isNotEmpty() }.title); e.close()
+    }
+
+    @Test fun databasesAreSharedByThePagesOfAnOrigin() = test {
+        val e = engine(null) { app("shop", "/index.html") { "<title>Shop</title>".encodeToByteArray() } }
+        val p = e.newPage(); p.load("app://shop/"); p.awaitLoaded(); val q = e.newPage(); q.load("app://shop/"); q.awaitLoaded(); val r = p.on("app://shop"); val s = q.on("app://shop")
+        assertEquals("1", r.evaluateJson("new Promise(d => { const o = indexedDB.open('d', 1); o.onsuccess = () => { window.db = o.result; db.onversionchange = () => db.close(); d(db.version) } })"))
+        assertEquals("2", s.evaluateJson("new Promise(d => { const o = indexedDB.open('d', 2); o.onsuccess = () => d(o.result.version) })"))
+        e.close()
+    }
+
     @Test fun slowScriptsCanBeStopped() = test {
         val e = engine(Servers { html("<title>s</title><script>while (true);</script>") }); val p = e.newPage(); p.load("https://s.example/")
         (p.questions.first { it.isNotEmpty() }[0] as KiteWebQuestion.TooSlow).stopScripts()

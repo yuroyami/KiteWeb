@@ -97,8 +97,8 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     private var at = -1
     private var navigation: Job? = null
     /** What a page half has open: the page itself, or one of its workers. */
-    private class Part { var runner: Runner? = null; val loads = HashMap<Int, Job>(); val sockets = HashMap<Int, Channel<suspend (LoadSocket) -> Unit>>(); var frame: Job? = null
-        fun drop() { runner?.close(); runner = null; frame?.cancel(); for (j in loads.values.toList()) j.cancel(); loads.clear(); for (s in sockets.values) s.close(); sockets.clear() } }
+    internal class Part { var runner: Runner? = null; var databases: Databases<Part>? = null; val loads = HashMap<Int, Job>(); val sockets = HashMap<Int, Channel<suspend (LoadSocket) -> Unit>>(); var frame: Job? = null
+        fun drop() { runner?.close(); runner = null; databases?.gone(this); databases = null; frame?.cancel(); for (j in loads.values.toList()) j.cancel(); loads.clear(); for (s in sockets.values) s.close(); sockets.clear() } }
     private var main = Part()
     private var workers: WorkerHub<Part>? = null
     /** The body of the document, which the page half asks for first. */
@@ -357,7 +357,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     private fun ended(number: Int, failure: Throwable?) {
         if (number != document || failure == null) return
         config.log("The page ${documentUrl.href()} ended with an error: ${failure.stackTraceToString()}")
-        runner = null; workers?.workers?.toList()?.forEach { it.drop() }; workers = null
+        runner = null; workers?.workers?.toList()?.forEach { it.drop() }; workers = null; main.databases?.gone(main); main.databases = null
         mutable.update { it.copy(isLoading = false, hasCrashed = true) }; stages.value = document to 2
     }
     /** Looks whether the page still pauses now and then. */
@@ -437,7 +437,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
             is FromPage.Request -> if (m.destination != "document") request(m, part)
             is FromPage.WantFrame -> part.frame = lane.launch { delay(16); part.runner?.let { it.send(ToPage.Frame(it.clock())) } }
             is FromPage.ScriptsEnded -> { refuse(documentUrl.href(), "The scripts of a worker ended: ${m.reason}", null); workers?.take(part, FromPage.Worker(0, "closed", "", null), "", "") }
-            is FromPage.Cancel, is FromPage.Console, is FromPage.Uncaught, is FromPage.SocketConnect, is FromPage.SocketSend, is FromPage.SocketClose, is FromPage.Worker, is FromPage.Broadcast, is FromPage.Feature -> receive(m, part)
+            is FromPage.Cancel, is FromPage.Console, is FromPage.Uncaught, is FromPage.SocketConnect, is FromPage.SocketSend, is FromPage.SocketClose, is FromPage.Worker, is FromPage.Broadcast, is FromPage.Database, is FromPage.Feature -> receive(m, part)
             else -> {}
         }
     }
@@ -455,6 +455,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
             is FromPage.Cancel -> loads.remove(m.id)?.cancel()
             is FromPage.Worker -> workers?.take(part, m, "", documentUrl.href(true))
             is FromPage.Broadcast -> broadcast(m, part)
+            is FromPage.Database -> if (!origin.isOpaque) store!!.databases(origin.toString()).let { part.databases = it; it.take(part, m) }
             is FromPage.Title -> { val t = m.text.take(1000); history.getOrNull(at)?.title = t; mutable.update { it.copy(title = t) } }
             is FromPage.Icon -> mutable.update { it.copy(icon = m.url) }
             is FromPage.Address -> address(m)

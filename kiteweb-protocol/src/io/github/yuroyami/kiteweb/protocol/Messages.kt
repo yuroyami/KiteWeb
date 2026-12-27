@@ -400,6 +400,18 @@ public sealed interface ToPage : Message {
         }
     }
 
+    /** An answer of a database of the origin, or news about one. */
+    @InternalKiteWebApi
+    public class Database(public val id: Int, public val kind: String, public val words: List<String>, public val bytes: ByteArray?) : ToPage {
+        override fun encode(to: ByteWriter) {
+            to.byte(34)
+            to.int(id)
+            to.text(kind)
+            to.texts(words)
+            to.flag(bytes != null); if (bytes != null) to.bytes(bytes)
+        }
+    }
+
     @InternalKiteWebApi
     public companion object {
         /** Reads one message. Throws [ProtocolException] for anything else. */
@@ -440,6 +452,7 @@ public sealed interface ToPage : Message {
                 31 -> Ended(from.int())
                 32 -> Worker(from.int(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))
                 33 -> Broadcast(from.text(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))
+                34 -> Database(from.int(), from.text(), from.texts(), (if (from.flag()) from.bytes() else null))
                 else -> throw ProtocolException("no message $number")
             }
             if (!from.isAtEnd) throw ProtocolException("a message is too long")
@@ -946,6 +959,18 @@ public sealed interface FromPage : Message {
         }
     }
 
+    /** What a script asks of the databases of its origin. */
+    @InternalKiteWebApi
+    public class Database(public val id: Int, public val kind: String, public val words: List<String>, public val bytes: ByteArray?) : FromPage {
+        override fun encode(to: ByteWriter) {
+            to.byte(46)
+            to.int(id)
+            to.text(kind)
+            to.texts(words)
+            to.flag(bytes != null); if (bytes != null) to.bytes(bytes)
+        }
+    }
+
     @InternalKiteWebApi
     public companion object {
         /** Reads one message. Throws [ProtocolException] for anything else. */
@@ -998,6 +1023,7 @@ public sealed interface FromPage : Message {
                 43 -> Feature(from.text())
                 44 -> Worker(from.int(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))
                 45 -> Broadcast(from.text(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))
+                46 -> Database(from.int(), from.text(), from.texts(), (if (from.flag()) from.bytes() else null))
                 else -> throw ProtocolException("no message $number")
             }
             if (!from.isAtEnd) throw ProtocolException("a message is too long")
