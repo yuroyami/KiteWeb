@@ -913,6 +913,15 @@ public abstract interface class io/github/yuroyami/kiteweb/protocol/ToPage : io/
 	public static final field Companion Lio/github/yuroyami/kiteweb/protocol/ToPage$Companion;
 }
 
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$Act : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getId ()I
+	public final fun getKind ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
 public final class io/github/yuroyami/kiteweb/protocol/ToPage$Broadcast : io/github/yuroyami/kiteweb/protocol/ToPage {
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[B)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V

@@ -20,6 +20,9 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.pointer.*
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import io.github.yuroyami.kiteweb.base.InternalKiteWebApi
@@ -32,13 +35,20 @@ import kotlin.test.*
 
 class ViewTest {
     private object Js : KiteWebScripts
+    /** What an effect goes on with belongs to the thread of the screen, which is the one of the test. */
+    private class Hand : kotlinx.coroutines.CoroutineDispatcher() {
+        private val all = java.util.concurrent.ConcurrentLinkedQueue<Runnable>()
+        override fun dispatch(context: kotlin.coroutines.CoroutineContext, block: Runnable) { all.add(block) }
+        fun run() { while (true) (all.poll() ?: return).run() }
+    }
     private inner class Screen(html: String, val width: Int = 400, val height: Int = 300, density: Float = 1f, content: KiteWebContent.() -> Unit = {}, around: @Composable (@Composable () -> Unit) -> Unit = { it() }) : AutoCloseable {
         val web = KiteWebEngine(KiteWebStorage.inMemory(), KiteWebConfig(Foreign.Off).apply { scripts(Js); maker = EnginePages(SystemFonts); app("t") { p -> if (p.endsWith("two.html")) "<title>two</title>two".encodeToByteArray() else html.encodeToByteArray() } })
         val state = KiteWebViewState(web.newPage().also { it.load("app://t/index.html") })
         val page get() = state.page
-        val scene = ImageComposeScene((width * density).toInt(), (height * density).toInt(), Density(density)) { around { KiteWebView(state, Modifier.fillMaxWidth(), content = content) } }
+        private val hand = Hand()
+        val scene = ImageComposeScene((width * density).toInt(), (height * density).toInt(), Density(density), coroutineContext = hand) { around { KiteWebView(state, Modifier.fillMaxWidth(), content = content) } }
         var time = 0L
-        fun pass(ms: Long) { val end = System.nanoTime() + ms * 1_000_000; do { scene.render(time).close(); time += 16_000_000; Thread.sleep(8) } while (System.nanoTime() < end) }
+        fun pass(ms: Long) { val end = System.nanoTime() + ms * 1_000_000; do { hand.run(); scene.render(time).close(); time += 16_000_000; Thread.sleep(8) } while (System.nanoTime() < end) }
         fun until(what: String, limit: Long = 10_000, f: () -> Boolean) { val end = System.nanoTime() + limit * 1_000_000; while (!f()) { if (System.nanoTime() > end) { shot("failed"); fail("not in time: $what. ${page.state.value} ${js("document.body?.outerHTML?.slice(0, 300)")}") }; pass(16) } }
         fun js(code: String): String? { var r: Result<String?>? = null; val t = Thread { r = runCatching { runBlocking { page.on("app://t").evaluateJson(code) } } }.also { it.start() }; val end = System.nanoTime() + 10_000_000_000; while (r == null && System.nanoTime() < end) pass(16); t.join(100); return r!!.getOrThrow() }
         fun shot(name: String) { System.getenv("KITEWEB_OUT")?.let { save(scene.render(time).toComposeImageBitmap(), File(it, "view-$name.png")) } }
@@ -91,10 +101,10 @@ class ViewTest {
         fun <T> wait(f: suspend () -> T): T = runBlocking { f() }
         val web = KiteWebEngine(KiteWebStorage.inMemory(), KiteWebConfig(Foreign.Off).apply { for (n in listOf("one", "two")) site("https://$n.example", scripts = false) })
         for (n in listOf("one", "two")) assertTrue(wait { web.setCookie("https://$n.example/", "a=1") })
-        var closed = 0
-        val scene = ImageComposeScene(500, 600, Density(1f)) { KiteWebSitesPopup(web, withOwn = true) { closed++ } }
+        var closed = 0; val hand = Hand()
+        val scene = ImageComposeScene(500, 600, Density(1f), coroutineContext = hand) { KiteWebSitesPopup(web, withOwn = true) { closed++ } }
         var time = 0L
-        fun pass(ms: Long) { val end = System.nanoTime() + ms * 1_000_000; do { androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications(); scene.render(time).close(); time += 16_000_000; Thread.sleep(8) } while (System.nanoTime() < end) }
+        fun pass(ms: Long) { val end = System.nanoTime() + ms * 1_000_000; do { hand.run(); androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications(); scene.render(time).close(); time += 16_000_000; Thread.sleep(8) } while (System.nanoTime() < end) }
         fun walk(n: androidx.compose.ui.semantics.SemanticsNode): List<androidx.compose.ui.semantics.SemanticsNode> = listOf(n) + n.children.flatMap { walk(it) }
         fun nodes() = scene.semanticsOwners.flatMap { walk(it.rootSemanticsNode) }
         fun until(what: String, f: () -> Boolean) { val end = System.nanoTime() + 10_000_000_000; while (!f()) { if (System.nanoTime() > end) fail("not in time: $what"); pass(20) } }
@@ -128,6 +138,31 @@ class ViewTest {
             s.js("map.id = 'x'"); s.pass(100); assertNotEquals(blue, s.pixel(200, 40)); s.js("x.id = 'map'"); s.until("the map is back") { s.pixel(200, 40) == blue }
             assertEquals(2, made)
         }
+    }
+
+    @Test fun screenReaders() = Screen("""<!doctype html><html lang=en><body style='margin:0;font:16px Arial'><nav aria-label=Main><a href='#x'>Home <b>page</b></a></nav><h2>A <i>title</i></h2><p>Some <b>bold</b> text<span aria-hidden=true>!</span></p><p style='display:none'>gone</p>
+        <img src='data:,' alt='A cat' width=20 height=20><img src='data:,' alt='' width=20 height=20><button id=b onclick='n++; this.textContent="Again"; out.textContent="Saved"'>Buy</button><label><input id=c type=checkbox> Agree</label><label>Name <input id=i></label><input id=r type=range aria-label=Loud max=10 value=3>
+        <select id=q aria-label=Size><option>S<option selected>M</select><button aria-expanded=false disabled>More</button><div id=out role=status>Ready</div><div style='height:3000px'></div><p>The end</p><script>var n = 0</script>""").use { s ->
+        fun walk(n: SemanticsNode): List<SemanticsNode> = listOf(n) + n.children.flatMap { walk(it) }
+        fun nodes() = s.scene.semanticsOwners.flatMap { walk(it.rootSemanticsNode) }
+        fun SemanticsNode.name() = config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString() ?: config.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }
+        fun find(name: String) = nodes().firstOrNull { it.name() == name }
+        fun node(name: String): SemanticsNode { s.until("'$name' can be read. ${nodes().map { it.name() }}") { find(name) != null }; return find(name)!! }
+        node("Ready")
+        assertEquals(listOf("Home page", "A title", "Some bold text", "A cat", "Buy", "Agree", "Name", "Loud", "Size", "More", "Ready"), nodes().mapNotNull { it.name() })
+        assertTrue(SemanticsProperties.Heading in node("A title").config); assertEquals(Role.Image, node("A cat").config[SemanticsProperties.Role]); assertTrue(node("Home page").config[SemanticsProperties.Text][0].hasLinkAnnotations(0, 9))
+        assertTrue(SemanticsProperties.Disabled in node("More").config); assertEquals("M", node("Size").config[SemanticsProperties.StateDescription]); assertEquals(LiveRegionMode.Polite, node("Ready").config[SemanticsProperties.LiveRegion])
+        // It stands where the page draws it.
+        val b = node("Buy").boundsInRoot; assertEquals(s.js("Math.round(b.getBoundingClientRect().left) + ' ' + Math.round(b.getBoundingClientRect().top)"), "\"${b.left.toInt()} ${b.top.toInt()}\"")
+        node("Buy").config[SemanticsActions.OnClick].action!!(); node("Again"); node("Saved"); assertEquals("1", s.js("n"))
+        assertEquals(ToggleableState.Off, node("Agree").config[SemanticsProperties.ToggleableState]); node("Agree").config[SemanticsActions.OnClick].action!!()
+        s.until("the mark") { node("Agree").config[SemanticsProperties.ToggleableState] == ToggleableState.On }; assertEquals("true", s.js("c.checked"))
+        node("Name").config[SemanticsActions.SetText].action!!(AnnotatedString("Ada")); s.until("the text") { node("Name").config[SemanticsProperties.EditableText].text == "Ada" }; assertEquals("\"Ada\"", s.js("i.value"))
+        node("Loud").config[SemanticsActions.SetProgress].action!!(7f); s.until("the value") { node("Loud").config[SemanticsProperties.ProgressBarRangeInfo].current == 7f }
+        // The page scrolls for a screen reader, which then finds the rest.
+        assertNull(find("The end"))
+        val page = nodes().first { SemanticsActions.ScrollBy in it.config }; val range = page.config[SemanticsProperties.VerticalScrollAxisRange]; assertTrue(range.maxValue() > 2000)
+        page.config[SemanticsActions.ScrollBy].action!!(0f, 2800f); node("The end"); assertTrue(range.value() > 2000); assertNull(find("Again"))
     }
 
     @Test fun showsAndScrolls() = Screen(long).use { s ->

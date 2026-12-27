@@ -43,7 +43,7 @@ fun Shop() {
 | `kiteweb-hyphenation` | where words may be cut, for 71 languages; an app ships only those it names |
 | `kiteweb-host` | the app's side: which pages are its own, network rules, CORS, cookies, cache, storage, databases, history, downloads, dialogs and typed calls between a page and Kotlin |
 | `kiteweb-net` | loading over the network with Ktor |
-| `kiteweb-compose` | the view for Compose Multiplatform: drawing, scrolling, zoom, touch, mouse, keyboard, selection, popups and the bar of foreign pages |
+| `kiteweb-compose` | the view for Compose Multiplatform: drawing, scrolling, zoom, touch, mouse, keyboard, selection, popups, the bar of foreign pages, and names, roles and actions for screen readers |
 | `kiteweb-core` | the engine, the host, scripts and the network in one dependency, for programs without a view |
 | `kiteweb` | the same with the Compose view, for the targets of Compose |
 

@@ -14,6 +14,8 @@ internal class Sender(private val page: Page) {
     /** Grows when a script scrolls, so that the view goes there too. */
     var scrolls = 0
     private var last: PaintFrame? = null
+    /** The last picture, which is another one after each change that can be seen. */
+    val shown: Any? get() = last
     private var hasPainted = false
     private var from = 0.0; private var to = 0.0
     private var toldScrolls = -1

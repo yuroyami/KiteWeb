@@ -1,0 +1,29 @@
+# accname of the Web Platform Tests: 470 of 483 tests in 17 files pass. 14 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+accname/aria-owns.html 9/9
+accname/basic.html 2/2
+accname/name/comp_embedded_control.html 29/29
+accname/name/comp_hidden_not_referenced.html 8/8
+accname/name/comp_host_language_label.html 88/88
+accname/name/comp_label.html 131/131
+accname/name/comp_labeledby_non_standard.html 3/3
+accname/name/comp_labelledby.html 10/10
+accname/name/comp_labelledby_hidden_nodes.html 27/27
+accname/name/comp_name_from_content.html 72/79
+  - button with alt counter on ::before: assert_equals: <button data-expectedlabel="5051 label" data-testname="button with alt counter on ::before" class="ex alt-counter">label</button> expected "5051 label" but got "label"
+  - heading with alt counter on ::before: assert_equals: <h3 data-expectedlabel="5051 label" data-testname="heading with alt counter on ::before" class="ex alt-counter">label</h3> expected "5051 label" but got "label"
+  - link with alt counter on ::before: assert_equals: <a href="#" data-expectedlabel="5051 label" data-testname="link with alt counter on ::before" class="ex alt-counter">label</a> expected "5051 label" but got "label"
+  - and 4 more
+accname/name/comp_name_from_content_alt_counter_invalidation.html 0/3
+  - button with alt counter on ::before: assert_equals: <button data-expectedlabel="228 label" data-testname="button with alt counter on ::before" class="ex alt-counter">label</button> expected "228 label" but got "label"
+  - heading with alt counter on ::before: assert_equals: <h3 data-expectedlabel="228 label" data-testname="heading with alt counter on ::before" class="ex alt-counter">label</h3> expected "228 label" but got "label"
+  - link with alt counter on ::before: assert_equals: <a href="#" data-expectedlabel="228 label" data-testname="link with alt counter on ::before" class="ex alt-counter">label</a> expected "228 label" but got "label"
+accname/name/comp_name_from_content_alt_counter_multi_instance.html 0/3
+  - first button: assert_equals: <button data-expectedlabel="1 label" data-testname="first button" class="ex alt-counter">label</button> expected "1 label" but got "label"
+  - heading: assert_equals: <h3 data-expectedlabel="2 label" data-testname="heading" class="ex alt-counter">label</h3> expected "2 label" but got "label"
+  - link: assert_equals: <a href="#" data-expectedlabel="3 label" data-testname="link" class="ex alt-counter">label</a> expected "3 label" but got "label"
+accname/name/comp_name_from_content_display_contents.html 13/13
+accname/name/comp_text_node.html 50/50
+accname/name/comp_tooltip.html 22/22
+accname/name/shadowdom/basic.html 2/2
+accname/name/shadowdom/slot.html 4/4

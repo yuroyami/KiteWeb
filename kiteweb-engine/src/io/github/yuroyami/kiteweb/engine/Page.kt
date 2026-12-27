@@ -67,6 +67,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     internal val editor = Editor(this)
     internal val scenes = Scenes(this)
     internal val painter = Sender(this)
+    internal val reading = Reading(this)
     /** The view shows the page, so frames go to the host. */
     internal var paints = false
     /** Whether a page opened this one and may talk to it. */
@@ -367,7 +368,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
             is ToPage.Open -> open(message)
             is ToPage.Close -> close()
             is ToPage.ResponseStart, is ToPage.ResponseData, is ToPage.ResponseEnd -> loads.receive(message)
-            is ToPage.Viewport -> { val density = viewport.density; viewport = message; if (density != message.density) images.densityChanged(); isDark = "\"dark\":true" in message.settings; isTouch = "\"touch\":true" in message.settings; reducesMotion = "\"calm\":true" in message.settings; showsWholeHeight = "\"whole\":true" in message.settings; top?.let { w -> w.geometry.layout.showsWholeHeight = showsWholeHeight; if (showsWholeHeight) w.geometry.scroll(null, w.geometry.ready().scrolled(null).first, 0.0) }; safeArea = SAFE.find(message.settings)?.let { m -> List(4) { m.groupValues[it + 1].toDoubleOrNull() ?: 0.0 } } ?: NONE; windows.forEach { it.styles.viewportChanged() }; loop.wantFrame() }
+            is ToPage.Viewport -> { val density = viewport.density; viewport = message; if (density != message.density) images.densityChanged(); isDark = "\"dark\":true" in message.settings; isTouch = "\"touch\":true" in message.settings; reading.isWanted = "\"reads\":true" in message.settings; reducesMotion = "\"calm\":true" in message.settings; showsWholeHeight = "\"whole\":true" in message.settings; top?.let { w -> w.geometry.layout.showsWholeHeight = showsWholeHeight; if (showsWholeHeight) w.geometry.scroll(null, w.geometry.ready().scrolled(null).first, 0.0) }; safeArea = SAFE.find(message.settings)?.let { m -> List(4) { m.groupValues[it + 1].toDoubleOrNull() ?: 0.0 } } ?: NONE; windows.forEach { it.styles.viewportChanged() }; loop.wantFrame() }
             is ToPage.Frame -> loop.frame(message.time)
             is ToPage.Evaluate -> loop.post { evaluate(message) }
             is ToPage.Expose -> top?.expose(message.name)
@@ -387,6 +388,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
             is ToPage.Key -> loop.post { input.key(message) }
             is ToPage.Text -> loop.post { editor.text(message) }
             is ToPage.Edit -> loop.post { editor.edit(message) }
+            is ToPage.Act -> loop.post { reading.act(message) }
             is ToPage.Bytes -> input.file(message)
             is ToPage.Ended -> loop.post { input.filesEnded(message.id) }
             is ToPage.Scroll -> scrolled(message)

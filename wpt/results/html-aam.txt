@@ -1,0 +1,34 @@
+# html-aam of the Web Platform Tests: 771 of 776 tests in 27 files pass. 23 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+html-aam/accname-computation-by-element/a.html 6/6
+html-aam/accname-computation-by-element/area.html 5/7
+  - area expecting name from title: assert_equals: <area id="el-6" class="ex-label" data-testname="area expecting name from title" href="#" alt="Mapped image alt attribute value" shape="rect" coords="0,0,20,20" title="area title attribu
+  - area expecting name to be empty: assert_equals: <area id="el-7" class="ex-label" data-testname="area expecting name to be empty" href="#" alt="Mapped image alt attribute value" shape="rect" coords="0,0,20,20" data-expectedlabel=""> e
+html-aam/accname-computation-by-element/button.html 9/9
+html-aam/accname-computation-by-element/fieldset.html 6/6
+html-aam/accname-computation-by-element/figure.html 5/5
+html-aam/accname-computation-by-element/iframe.html 5/5
+html-aam/accname-computation-by-element/img.html 7/8
+  - img expecting name from ancestor figure figcaption: assert_equals: <img id="el-7" class="ex-label" data-testname="img expecting name from ancestor figure figcaption" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAP1BMVEWqAKo
+html-aam/accname-computation-by-element/input-button-submit-reset.html 23/23
+html-aam/accname-computation-by-element/input-image.html 8/9
+  - input[type="image"] expecting name from empty alt: assert_equals: <input type="image" id="el-8" class="ex-label" data-testname="input[type=&quot;image&quot;] expecting name from empty alt" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAM
+html-aam/accname-computation-by-element/inputs-with-placeholders.html 80/80
+html-aam/accname-computation-by-element/other-form-elements.html 83/83
+html-aam/accname-computation-by-element/output.html 7/7
+html-aam/accname-computation-by-element/phrasing-elements.html 135/135
+html-aam/accname-computation-by-element/section-and-grouping-elements.html 100/100
+html-aam/accname-computation-by-element/summary.html 5/5
+html-aam/accname-computation-by-element/table.html 6/6
+html-aam/area-role.html 2/2
+html-aam/aside-in-prefixed-article.html 1/1
+html-aam/heading/invalid-nesting.html 16/16
+html-aam/hidden-names.html 5/5
+html-aam/names.html 128/128
+html-aam/roles-contextual.html 38/38
+html-aam/roles-dynamic-switch.window.html 6/7
+  - Disconnected <input type=checkbox switch>: assert_equals: expected "" but got "no element"
+html-aam/roles-generic.html 12/12
+html-aam/roles.html 63/63
+html-aam/summary.html 3/3
+html-aam/table-roles.html 7/7

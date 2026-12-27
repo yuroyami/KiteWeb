@@ -124,7 +124,7 @@ internal class Editor(private val page: Page) {
     // ---- Commands ----
 
     fun edit(m: ToPage.Edit) {
-        if (m.command == "repaint") { page.painter.again(); page.slots.repeat(); page.saidTag = false; return }
+        if (m.command == "repaint") { page.painter.again(); page.slots.repeat(); page.reading.again(); page.saidTag = false; return }
         val w = page.input.keyWindow ?: return
         when (m.command) {
             "pick" -> { val id = m.text.substringBefore(' ').toIntOrNull() ?: return; page.input.picked(id, m.text.substringAfter(' ', "").takeIf { ' ' in m.text }); return }

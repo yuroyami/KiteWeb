@@ -1,0 +1,24 @@
+# wai-aria of the Web Platform Tests: 403 of 404 tests in 21 files pass. 20 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+wai-aria/heading/invalid-nesting.html 14/14
+wai-aria/idlharness.window.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/wai-aria.idl."
+wai-aria/role/abstract-roles.html 12/12
+wai-aria/role/basic.html 2/2
+wai-aria/role/button-roles.html 10/10
+wai-aria/role/contextual-roles.html 2/2
+wai-aria/role/fallback-roles.html 22/22
+wai-aria/role/form-roles.html 2/2
+wai-aria/role/generic-roles.html 1/1
+wai-aria/role/grid-roles.html 10/10
+wai-aria/role/invalid-roles.html 76/76
+wai-aria/role/list-roles.html 3/3
+wai-aria/role/listbox-roles.html 6/6
+wai-aria/role/menu-roles.html 12/12
+wai-aria/role/region-roles.html 2/2
+wai-aria/role/role_none_conflict_resolution.html 7/7
+wai-aria/role/roles.html 162/162
+wai-aria/role/synonym-roles.html 7/7
+wai-aria/role/tab-roles.html 37/37
+wai-aria/role/table-roles.html 9/9
+wai-aria/role/tree-roles.html 7/7

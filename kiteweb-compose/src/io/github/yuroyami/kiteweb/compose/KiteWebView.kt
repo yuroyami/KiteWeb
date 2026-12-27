@@ -32,6 +32,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -164,15 +165,15 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
     LaunchedEffect(stage) { for (w in stage.wants) { withFrameNanos { }; stage.page.frame() } }
 
     // What the platform prefers.
-    val isDark = isSystemInDarkTheme(); val isCalm = platformPrefersReducedMotion(); val direction = LocalLayoutDirection.current
+    val isDark = isSystemInDarkTheme(); val isCalm = platformPrefersReducedMotion(); val isRead = platformReadsScreen(); val direction = LocalLayoutDirection.current
     val safe = WindowInsets.safeDrawing
     val window = LocalWindowInfo.current.containerSize
-    val settings = remember(isDark, isCalm, density) { { w: IntSize, bounds: Rect, isWhole: Boolean ->
+    val settings = remember(isDark, isCalm, isRead, density) { { w: IntSize, bounds: Rect, isWhole: Boolean ->
         // Only what covers the view itself counts.
         val l = max(0f, safe.getLeft(density, direction) - bounds.left); val t = max(0f, safe.getTop(density) - bounds.top)
         val r = max(0f, safe.getRight(density, direction) - (w.width - bounds.right)); val b = max(0f, safe.getBottom(density) - (w.height - bounds.bottom))
         val s = if (w.width <= 0 || bounds == Rect.Zero) "0,0,0,0" else listOf(t, r, b, l).joinToString(",") { (it / density.density).roundToInt().toString() }
-        "{\"dark\":$isDark,\"touch\":$isPhone,\"calm\":$isCalm,\"whole\":$isWhole,\"safe\":[$s]}"
+        "{\"dark\":$isDark,\"touch\":$isPhone,\"calm\":$isCalm,\"reads\":$isRead,\"whole\":$isWhole,\"safe\":[$s]}"
     } }
 
     PageBack(options.takesBack && state.state.canGoBack) { stage.page.back() }
@@ -186,7 +187,7 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
 
     var bounds by remember { mutableStateOf(Rect.Zero) }
     Layout(
-        modifier = modifier.clipToBounds()
+        modifier = modifier.clipToBounds().semantics { pageSemantics(stage) }
             .onFocusChanged { if (it.hasFocus != hasFocus) { hasFocus = it.hasFocus; stage.page.send(ToPage.Focus(it.hasFocus)) } }
             .onPreviewKeyEvent { e ->
                 if (focusedFill != null) return@onPreviewKeyEvent false
@@ -236,6 +237,7 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
                     if (n < cuts.size) drawIntoCanvas { c -> c.save(); s.painter.draw(c, s.frame.scene, stage.matrix, Rect(Offset.Zero, size), stage::place, cuts, n + 1); c.restore() }
                 })
             }
+            if (isRead) Readings(stage)
             if (hasSoftKeyboard) SystemField(input, typing, fieldFocus)
             Caret(stage, hasFocus)
             if (hands.isFinger) Handles(stage)

@@ -96,7 +96,8 @@ internal class EventLoop(private val page: Page) {
         }
         // A page that nobody sees draws little, and its name can change all the same.
         if (page.now() - named > 100) { named = page.now(); page.tellName() }
-        val next = timers.values.minOfOrNull { it.due }
+        val look = page.reading.rest()
+        val next = listOfNotNull(timers.values.minOfOrNull { it.due }, look).minOrNull()
         if (next != null && next != told) { told = next; page.host.send(FromPage.Wake(next)) }
         return false
     }

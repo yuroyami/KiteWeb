@@ -16,3 +16,7 @@ internal expect val hasSoftKeyboard: Boolean
 /** Calls [onBack] for the back gesture of the system while [isOn]. */
 @Composable
 internal expect fun PageBack(isOn: Boolean, onBack: () -> Unit)
+
+/** Whether something reads the screen aloud or uses it for the person. Where nobody tells, the answer is yes. */
+@Composable
+internal expect fun platformReadsScreen(): Boolean

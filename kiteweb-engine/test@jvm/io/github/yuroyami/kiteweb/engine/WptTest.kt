@@ -22,6 +22,18 @@ class WptTest {
         add_completion_callback((tests, status) => { const s = kite.postMessage; s({status: status.status, message: status.message ?? null, tests: tests.map(t => t.name.replace(/[\n\r]/g, ' ') + '\u0001' + t.status + '\u0001' + (t.message ?? '').replace(/[\n\r]/g, ' '))}); });
     """.trimIndent()
 
+    /** What a screen reader hears. The element gets a mark, by which Kotlin finds it. */
+    private val driver = """
+        (() => { let n = 0; const i = test_driver_internal; i.in_automation = true;
+          const ask = async (e, what) => { const k = String(++n); e.setAttribute('data-kite-asked', k); try { return await kite.read([k, what]); } finally { e.removeAttribute('data-kite-asked'); } };
+          i.get_computed_role = e => ask(e, 'role'); i.get_computed_label = e => ask(e, 'name'); })();
+    """.trimIndent()
+    private fun read(page: Page, json: String): String {
+        val (n, what) = Regex("\"([^\"]*)\"").findAll(json).map { it.groupValues[1] }.toList()
+        for (w in page.windows) forEachShadowIncluding(w.document) { if (it is io.github.yuroyami.kiteweb.dom.KiteElement && it.getAttribute("data-kite-asked") == n) return Names(w).let { a -> if (what == "role") a.role(it) else a.name(it) } }
+        return "no element"
+    }
+
     private fun wrapper(file: File, path: String): String? {
         val meta = file.readLines().filter { it.startsWith("// META:") }.map { it.removePrefix("// META:").trim() }
         val global = meta.firstOrNull { it.startsWith("global=") }?.substringAfter('=')?.split(',')
@@ -40,6 +52,7 @@ class WptTest {
         val path = java.net.URLDecoder.decode(url.removePrefix(HOST).substringBefore('?').substringBefore('#').replace("+", "%2B"), "UTF-8").removePrefix("/")
         if (!url.startsWith(HOST)) return null
         if (path == "resources/testharnessreport.js") return report
+        if (path == "resources/testdriver-vendor.js") return driver
         val f = File(root, path)
         if (f.isFile) {
             // The headers that the test server would send: from a file beside it, and from the address.
@@ -56,8 +69,10 @@ class WptTest {
     private fun run(path: String): Result {
         val p = TestPage(options = PageOptions(scriptMemory = 256 shl 20, scriptTime = 20_000.0, fonts = io.github.yuroyami.kiteweb.testkit.SystemFonts), find = ::find)
         try {
+            p.onCall = { c -> ToPage.ExposedResult(c.id, json(read(p.page, c.json)), null) }
             p.send(ToPage.Viewport(800f, 600f, 1f, 800f, 600f, "{}"))
             p.send(ToPage.Open(HOST + "/" + path, null, "", "", true, "{\"app\":true}"))
+            p.send(ToPage.Expose("read"));
             p.settle(12_000.0) { p.messages.lastOrNull() is FromPage.Post }
             val m = p.messages.firstOrNull { it is FromPage.Post } as? FromPage.Post
                 ?: return Result(path, 0, 0, "no result" + (p.page.scriptsEnded?.let { ", the engine ended: $it at ${p.page.scriptFailure?.stackTrace?.firstOrNull { "kiteweb.engine" in it.className }}" } ?: "") + (p.log.firstOrNull()?.let { ", $it" } ?: ""), emptyList())

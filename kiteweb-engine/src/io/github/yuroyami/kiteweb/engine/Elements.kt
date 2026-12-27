@@ -28,6 +28,8 @@ internal class ElementState {
     var value: String? = null
     var checked: Boolean? = null
     var indeterminate = false
+    /** The number by which the view knows the element for screen readers. */
+    var reading = 0
     var customError = ""
     var isEdited = false
     /** What a field held before a person changed it. */

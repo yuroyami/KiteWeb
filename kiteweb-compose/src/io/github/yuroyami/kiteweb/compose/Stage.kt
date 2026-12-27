@@ -48,6 +48,7 @@ internal class Stage(val page: KiteWebPage) : PageView {
     var marks by mutableStateOf<Marks?>(null)
     var input by mutableStateOf<FromPage.Input?>(null)
     var menu by mutableStateOf<FromPage.Menu?>(null)
+    var heard by mutableStateOf<Heard?>(null)
     var cursor by mutableStateOf("default")
     /** The elements that the app fills, with the number of what it shows there. */
     var fills by mutableStateOf(emptyList<Fill>()); private set
@@ -77,7 +78,7 @@ internal class Stage(val page: KiteWebPage) : PageView {
     private fun later(f: () -> Unit) { inbox.trySend(f) }
 
     override fun reset() = later {
-        assets = Assets(); offsets.clear(); lastScrolls = -1; marks = null; input = null; menu = null; fills = emptyList(); cursor = "default"; tag = null; isStart = true; look = Offset.Zero
+        assets = Assets(); offsets.clear(); lastScrolls = -1; marks = null; input = null; menu = null; heard = null; fills = emptyList(); cursor = "default"; tag = null; isStart = true; look = Offset.Zero
     }
     override fun receive(message: FromPage) {
         // What takes long happens here, on the thread of the engine.
@@ -90,6 +91,7 @@ internal class Stage(val page: KiteWebPage) : PageView {
             is FromPage.Touched -> later { onTouched(message.id, message.isTaken) }
             is FromPage.Selected -> { val m = marks(message); later { marks = m?.let { Marks(it.text, it.boxes, it.isCaret, it.isEditable, it.color, offsetOf(0)) } } }
             is FromPage.Input -> later { input = message }
+            is FromPage.Reading -> { val h = Heard.of(message.json); later { heard = h } }
             is FromPage.Menu -> later { menu = message }
             is FromPage.Slots -> { val l = runCatching { Json.parseToJsonElement(message.json).jsonArray.map { it.jsonArray.let { p -> if (p.size < 6) Fill(p[0].jsonPrimitive.int, p[1].jsonPrimitive.int, p.getOrNull(2)?.jsonPrimitive?.int ?: 0) else Fill(p[0].jsonPrimitive.int, -1, p[2].jsonPrimitive.int, p[3].jsonPrimitive.int != 0, p[4].jsonPrimitive.int != 0, p[5].jsonPrimitive.content) } } }.getOrNull().orEmpty()
                 later { val old = fills; fills = l.map { n -> old.firstOrNull { it.isSame(n) } ?: n }; moves++ } }
@@ -217,6 +219,8 @@ internal class Stage(val page: KiteWebPage) : PageView {
 
     /** Whether the scroll of the window ends here even when nothing is left, because the page says so. */
     val keepsScroll: Boolean get() = (window?.flags ?: 0) and 1 != 0
+    /** How far down the window can go, in CSS pixels. */
+    val highest: Float get() = window?.maxY ?: 0f
     private val window: SceneSpace.Scroll? get() = shown?.frame?.scene?.spaces?.firstOrNull { it is SceneSpace.Scroll && it.id == 0 } as? SceneSpace.Scroll
 
     /** Moves the content of the boxes in [chain] by [by] pixels, and gives back what it used. Down and right are positive, as a finger goes. */

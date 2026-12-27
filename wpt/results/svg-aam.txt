@@ -1,0 +1,7 @@
+# svg-aam of the Web Platform Tests: 44 of 44 tests in 5 files pass. 5 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+svg-aam/name/comp_host_language_label.html 18/18
+svg-aam/name/comp_label.html 4/4
+svg-aam/name/comp_labelledby.html 9/9
+svg-aam/role/roles-generic.html 9/9
+svg-aam/role/roles.html 4/4

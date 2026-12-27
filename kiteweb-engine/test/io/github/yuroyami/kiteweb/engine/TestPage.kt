@@ -27,6 +27,8 @@ class TestPage(
     val messages = ArrayList<FromPage>()
     val requests = ArrayList<FromPage.Request>()
     val log = ArrayList<String>()
+    /** Answers a call of `window.kite`. */
+    var onCall: ((FromPage.Call) -> ToPage)? = null
     private var wake: Double? = null
     private val inbox = ArrayDeque<ToPage>()
 
@@ -48,6 +50,7 @@ class TestPage(
                     inbox.add(ToPage.ResponseEnd(message.id, null))
                 }
             }
+            is FromPage.Call -> onCall?.let { inbox.add(it(message)) }
             is FromPage.Wake -> wake = message.time
             is FromPage.WantFrame -> frame = maxOf(lastFrame + 1000.0 / 60, if (lastFrame < 0) 0.0 else page.now())
             is FromPage.Console -> root.log.add(message.text)

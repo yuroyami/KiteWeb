@@ -269,6 +269,17 @@ internal class Input(private val page: Page) {
         if (e.isConnected) click(w, e, m, s.x, s.y)
         if (m.clicks == 2 && e.isConnected) mouseEvent(w, e, "dblclick", up, s.x, s.y)
     }
+    /** A whole click of a screen reader, which has no place of its own. */
+    fun press(w: Window, e: KiteElement, down: ToPage.Pointer, up: ToPage.Pointer, x: Double, y: Double) {
+        touchedAt = page.now()
+        val s = Spot(w, e, x, y)
+        pointerLike(w, e, "pointerdown", down, x, y)
+        val free = mouseEvent(w, e, "mousedown", down, x, y)
+        if (free && e.isConnected) { focusAt(w, e); if (field(e) != null) begin(s, 1, false) }
+        if (e.isConnected) pointerLike(w, e, "pointerup", up, x, y)
+        if (e.isConnected) mouseEvent(w, e, "mouseup", up, x, y)
+        if (e.isConnected) click(w, e, up, x, y)
+    }
     private inline fun around(e: KiteElement, fits: (KiteElement) -> Boolean): KiteElement? { var x: KiteElement? = e; while (x != null) { if (fits(x)) return x; x = x.parentElement ?: (x.root as? KiteShadowRoot)?.host }; return null }
     private fun focusAt(w: Window, e: KiteElement) {
         w.styles.states.showsFocus = false

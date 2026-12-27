@@ -12,6 +12,7 @@ Wheel(x: Float, y: Float, deltaX: Float, deltaY: Float, modifiers: Int) # A whee
 Key(isDown: Boolean, key: String, code: String, keyCode: Int, modifiers: Int, isRepeat: Boolean, text: String) # A key went down or up. The text is what it types, or empty.
 Text(text: String, isComposing: Boolean, start: Int, end: Int) # Text from an input method. While composing it replaces what was composed before.
 Edit(command: String, text: String) # Copy, cut, paste, undo and the like. The text is the clipboard.
+Act(id: Int, kind: String, text: String) # A screen reader uses what Reading told: click, focus, value with a number, or text for a whole field.
 Scroll(node: Int, x: Float, y: Float) # The host has scrolled a box. The page takes the position over.
 Focus(isFocused: Boolean) # The view got or lost the focus.
 Visible(isVisible: Boolean) # The view is on the screen or not.
