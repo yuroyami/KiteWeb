@@ -26,6 +26,7 @@ internal class Scenes(private val page: Page) {
     private val letters = LinkedHashMap<FontFace, LinkedHashSet<Int>>()
     /** The number of each box that scrolls. A window stands for itself with its layout, and the first one is 0. */
     val scrollers = HashMap<Any, Int>()
+    fun forget() { fonts.clear(); pictures.clear(); letters.clear() }
     fun scroller(id: Int): Any? = scrollers.entries.firstOrNull { it.value == id }?.key
     private var scrollerCount = 0
     val slots = HashMap<Int, KiteElement>()

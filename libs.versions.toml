@@ -5,6 +5,10 @@ kitefont = "0.1.0"
 archivekodec = "0.2.0"
 imagekodec = "0.5.0"
 kitecanvas = "0.4.0"
+kotlinxCoroutines = "1.12.0-rc01"
+kotlinxIo = "0.9.3"
+ktor = "3.6.3"
+skiko = "0.156.1"
 
 [libraries]
 kitecanvas-vector = { module = "io.github.yuroyami:kitecanvas-vector", version.ref = "kitecanvas" }
@@ -12,3 +16,19 @@ imagekodec = { module = "io.github.yuroyami:imagekodec", version.ref = "imagekod
 archivekodec = { module = "io.github.yuroyami:archivekodec", version.ref = "archivekodec" }
 kitefont = { module = "io.github.yuroyami:kitefont", version.ref = "kitefont" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
+kotlinx-io-core = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "kotlinxIo" }
+kitecanvas-pixels-compose = { module = "io.github.yuroyami:kitecanvas-pixels-compose", version.ref = "kitecanvas" }
+ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+ktor-client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }
+ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
+ktor-client-darwin = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor" }
+ktor-client-curl = { module = "io.ktor:ktor-client-curl", version.ref = "ktor" }
+ktor-client-winhttp = { module = "io.ktor:ktor-client-winhttp", version.ref = "ktor" }
+ktor-client-js = { module = "io.ktor:ktor-client-js", version.ref = "ktor" }
+skiko-awt-runtime-linux-x64 = { module = "org.jetbrains.skiko:skiko-awt-runtime-linux-x64", version.ref = "skiko" }
+skiko-awt-runtime-linux-arm64 = { module = "org.jetbrains.skiko:skiko-awt-runtime-linux-arm64", version.ref = "skiko" }
+skiko-awt-runtime-macos-x64 = { module = "org.jetbrains.skiko:skiko-awt-runtime-macos-x64", version.ref = "skiko" }
+skiko-awt-runtime-macos-arm64 = { module = "org.jetbrains.skiko:skiko-awt-runtime-macos-arm64", version.ref = "skiko" }
+skiko-awt-runtime-windows-x64 = { module = "org.jetbrains.skiko:skiko-awt-runtime-windows-x64", version.ref = "skiko" }
+skiko-awt-runtime-windows-arm64 = { module = "org.jetbrains.skiko:skiko-awt-runtime-windows-arm64", version.ref = "skiko" }

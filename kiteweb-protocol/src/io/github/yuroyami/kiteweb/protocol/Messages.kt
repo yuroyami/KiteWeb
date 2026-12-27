@@ -310,11 +310,21 @@ public sealed interface ToPage : Message {
         }
     }
 
+    /** Scrolls the window as soon as the page is large enough, for a return to an earlier entry. */
+    @InternalKiteWebApi
+    public class GoTo(public val x: Float, public val y: Float) : ToPage {
+        override fun encode(to: ByteWriter) {
+            to.byte(26)
+            to.float(x)
+            to.float(y)
+        }
+    }
+
     /** The size of a composable that stands in the page, or -1 when it has none. */
     @InternalKiteWebApi
     public class Slot(public val id: Int, public val width: Float, public val height: Float) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(26)
+            to.byte(27)
             to.int(id)
             to.float(width)
             to.float(height)
@@ -325,7 +335,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Snapshot(public val id: Int, public val width: Float, public val height: Float) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(27)
+            to.byte(28)
             to.int(id)
             to.float(width)
             to.float(height)
@@ -336,7 +346,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Bytes(public val id: Int, public val name: String, public val kind: String, public val bytes: ByteArray) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(28)
+            to.byte(29)
             to.int(id)
             to.text(name)
             to.text(kind)
@@ -348,7 +358,7 @@ public sealed interface ToPage : Message {
     @InternalKiteWebApi
     public class Ended(public val id: Int) : ToPage {
         override fun encode(to: ByteWriter) {
-            to.byte(29)
+            to.byte(30)
             to.int(id)
         }
     }
@@ -385,10 +395,11 @@ public sealed interface ToPage : Message {
                 23 -> SocketMessage(from.int(), from.textOrNull(), (if (from.flag()) from.bytes() else null))
                 24 -> SocketClosed(from.int(), from.int(), from.text(), from.flag())
                 25 -> Traverse(from.int())
-                26 -> Slot(from.int(), from.float(), from.float())
-                27 -> Snapshot(from.int(), from.float(), from.float())
-                28 -> Bytes(from.int(), from.text(), from.text(), from.bytes())
-                29 -> Ended(from.int())
+                26 -> GoTo(from.float(), from.float())
+                27 -> Slot(from.int(), from.float(), from.float())
+                28 -> Snapshot(from.int(), from.float(), from.float())
+                29 -> Bytes(from.int(), from.text(), from.text(), from.bytes())
+                30 -> Ended(from.int())
                 else -> throw ProtocolException("no message $number")
             }
             if (!from.isAtEnd) throw ProtocolException("a message is too long")

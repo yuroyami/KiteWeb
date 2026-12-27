@@ -12,6 +12,7 @@ modules:
   - kiteweb-layout
   - kiteweb-testkit
   - kiteweb-paint
+  - kiteweb-host
 
 plugins:
   - //build-plugins/abi-check

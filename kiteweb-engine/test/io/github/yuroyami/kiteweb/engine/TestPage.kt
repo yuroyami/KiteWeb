@@ -69,7 +69,7 @@ class TestPage(
     fun send(message: ToPage) { inbox.add(message) }
 
     fun open(html: String, url: String = "https://test.example/", limit: Double = 5000.0): TestPage {
-        send(ToPage.Open(url, html, "", "", true, "{}"))
+        send(ToPage.Open(url, html, "", "", true, "{\"app\":true}"))
         settle(limit)
         return this
     }

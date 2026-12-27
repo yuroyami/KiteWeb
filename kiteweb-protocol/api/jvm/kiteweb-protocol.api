@@ -474,9 +474,30 @@ public final class io/github/yuroyami/kiteweb/protocol/Message$DefaultImpls {
 	public static fun toBytes (Lio/github/yuroyami/kiteweb/protocol/Message;)[B
 }
 
+public abstract interface class io/github/yuroyami/kiteweb/protocol/PageHalf {
+	public abstract fun close ()V
+	public abstract fun receive (Lio/github/yuroyami/kiteweb/protocol/ToPage;)V
+	public abstract fun run (D)Z
+	public abstract fun stopScripts ()V
+}
+
+public abstract interface class io/github/yuroyami/kiteweb/protocol/PageHalfMaker {
+	public abstract fun make (Lio/github/yuroyami/kiteweb/protocol/PageHost;Lkotlin/jvm/functions/Function0;Lio/github/yuroyami/kiteweb/protocol/PageSettings;)Lio/github/yuroyami/kiteweb/protocol/PageHalf;
+}
+
 public abstract interface class io/github/yuroyami/kiteweb/protocol/PageHost {
 	public abstract fun ask (Lio/github/yuroyami/kiteweb/protocol/Question;)Lio/github/yuroyami/kiteweb/protocol/Answer;
 	public abstract fun send (Lio/github/yuroyami/kiteweb/protocol/FromPage;)V
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/PageSettings {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;ZIIJ)V
+	public final fun getLanguages ()Ljava/util/List;
+	public final fun getMemory ()J
+	public final fun getRunsScripts ()Z
+	public final fun getScriptMemory ()I
+	public final fun getScriptStack ()I
+	public final fun getUserAgent ()Ljava/lang/String;
 }
 
 public final class io/github/yuroyami/kiteweb/protocol/ProtocolException : java/lang/RuntimeException {
@@ -909,6 +930,14 @@ public final class io/github/yuroyami/kiteweb/protocol/ToPage$Frame : io/github/
 	public fun <init> (D)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
 	public final fun getTime ()D
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ToPage$GoTo : io/github/yuroyami/kiteweb/protocol/ToPage {
+	public fun <init> (FF)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getX ()F
+	public final fun getY ()F
 	public fun toBytes ()[B
 }
 

@@ -1,0 +1,620 @@
+package io.github.yuroyami.kiteweb.host
+
+import io.github.yuroyami.kiteweb.base.*
+import io.github.yuroyami.kiteweb.protocol.*
+import kotlinx.coroutines.*
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.*
+import kotlinx.serialization.*
+import kotlinx.serialization.json.*
+import kotlin.concurrent.Volatile
+
+/** What draws a page and brings what the person does. */
+@InternalKiteWebApi
+public interface PageView {
+    /** A message for the view. It comes on a thread of the engine, in the order in which the page sent it. */
+    public fun receive(message: FromPage)
+    /** A new page comes, so all pictures and letters of the old one are over. */
+    public fun reset()
+}
+
+/** What an app gives to the pages of one address, and what it can ask them. It does nothing on any other page. */
+public class PageRights internal constructor(internal val page: KiteWebPage, internal val address: Address) {
+    @PublishedApi internal val json: Json = Json { ignoreUnknownKeys = true }
+
+    /**
+     * Gives the page the function `kite.[name]()`, which returns a promise. Its one argument is read as [In], and what
+     * [answer] returns is written as [Out], both with `kotlinx.serialization`. An exception reaches the script as an `Error`.
+     */
+    public inline fun <reified In, reified Out> expose(name: String, noinline answer: suspend (In) -> Out) {
+        exposeJson(name) { text -> val r = answer(json.decodeFromString<In>(text)); if (r is Unit) "null" else json.encodeToString<Out>(r) }
+    }
+    /** The same with JSON as text on both sides. */
+    public fun exposeJson(name: String, answer: suspend (json: String) -> String) {
+        require(name.isNotEmpty() && (name[0].isLetter() || name[0] == '_' || name[0] == '$') && name.all { it.isLetterOrDigit() || it == '_' || it == '$' }) { "'$name' is no name for a function." }
+        page.expose(address, name, answer)
+    }
+    /** Runs [code] in the page and reads what it gives as [T]. A promise is waited for. Fails when another page is open. */
+    public suspend inline fun <reified T> evaluate(code: String): T {
+        val r = evaluateJson(code)
+        if (T::class == Unit::class) return Unit as T
+        return json.decodeFromString<T>(r ?: "null")
+    }
+    /** The same with JSON as the result, or null for `undefined`. */
+    public suspend fun evaluateJson(code: String): String? = page.evaluate(address, code)
+    /** Gets what the page gives to `kite.postMessage()`, as JSON. */
+    public fun onMessage(take: (json: String) -> Unit) { page.listeners.add(address to take) }
+    /** Sends [json] to the page, which gets it as a `message` event of the window. */
+    public fun postMessage(json: String) { Json.parseToJsonElement(json); page.post(address, json) }
+}
+
+/** An exception for `evaluate`. */
+public class KiteWebScriptException(message: String) : Exception(message)
+
+/**
+ * One tab: a page, the pages before and after it, and what the app gives them. It belongs to its [KiteWebEngine] and
+ * lives until [close]. A view shows it. Without one it runs all the same.
+ */
+public class KiteWebPage internal constructor(public val engine: KiteWebEngine) : AutoCloseable {
+    private class Entry(val url: String, var document: Int, var inner: Int, /** The page went on from here by itself, before anybody touched it. A way back passes it. */ var isSkipped: Boolean = false) { var x = 0f; var y = 0f; var title = ""; var html: String? = null }
+
+    private val lane get() = engine.scope
+    private val config get() = engine.config
+    private val mutable = MutableStateFlow(PageState())
+    /** The address, the title and the rest. */
+    public val state: StateFlow<PageState> = mutable.asStateFlow()
+    private val asked = MutableStateFlow<List<KiteWebQuestion>>(emptyList())
+    /** What waits for an answer of the person, the oldest first. */
+    public val questions: StateFlow<List<KiteWebQuestion>> = asked.asStateFlow()
+    private val refused = MutableSharedFlow<Refusal>(extraBufferCapacity = 64)
+    /** What was not allowed. */
+    public val refusals: SharedFlow<Refusal> = refused.asSharedFlow()
+    private val lines = MutableSharedFlow<String>(extraBufferCapacity = 256)
+    /** What the page writes to its console, errors included. */
+    public val console: SharedFlow<String> = lines.asSharedFlow()
+    private val opened = MutableSharedFlow<KiteWebPage>(extraBufferCapacity = 8)
+    /** Pages that this one opened in a window of their own, after a tap. */
+    public val windows: SharedFlow<KiteWebPage> = opened.asSharedFlow()
+
+    /** Decides about each address that the page or the app wants to open. It runs on a thread of the engine. */
+    public var onNavigate: (NavigationRequest) -> Navigation = { Navigation.Default }
+    /** Opens an address outside of KiteWeb. A view sets it. */
+    public var openOutside: (url: String) -> Unit = { config.log("Nothing opens $it, because the page has no view.") }
+
+    private val gifts = ArrayList<Triple<Address, String, suspend (String) -> String>>()
+    internal val listeners = ArrayList<Pair<Address, (String) -> Unit>>()
+
+    // Only the lane of the host changes what follows.
+    private var runner: Runner? = null
+    private var document = 0
+    private var documentUrl: KiteUrl = KiteUrl.parse("about:blank")!!
+    private var origin = KiteOrigin.opaque()
+    private var store: SiteStore? = null
+    private var site = "null"
+    private var isForeign = false
+    private var scriptsRun = false
+    private val history = ArrayList<Entry>()
+    private var at = -1
+    private var navigation: Job? = null
+    private val loads = HashMap<Int, Job>()
+    private val sockets = HashMap<Int, Channel<suspend (LoadSocket) -> Unit>>()
+    /** The body of the document, which the page half asks for first. */
+    private var waiting: Waiting? = null
+    private val session = HashMap<String, LinkedHashMap<String, String>>()
+    private val evaluations = HashMap<Int, CompletableDeferred<String?>>()
+    private var evaluated = 0
+    private var touchedAt = Long.MIN_VALUE / 2
+    private var isClosed = false
+    /** Whether somebody has touched the document that is open now. */
+    private var isUsed = false
+    private var loadedStage = -1
+    private val stages = MutableStateFlow(0 to -1)
+    private var viewport = ToPage.Viewport(412f, 915f, 1f, 412f, 915f, "{}")
+    private var view: PageView? = null
+    private var slow: KiteWebQuestion.TooSlow? = null
+    private var hasFocus = false
+    private var frameJob: Job? = null
+    internal var opener: KiteWebPage? = null
+
+    internal val isLive: Boolean get() = runner != null
+    internal val hasScripts: Boolean get() = scriptsRun
+    @Volatile internal var isShown = false
+    internal var shownAt = 0L
+    internal var wasTyped = false
+    /** A page that is pinned stays when there are too many pages with scripts. */
+    public var isPinned: Boolean = false
+
+    private class Waiting(val head: Head) { val parts = Channel<ByteArray>(Channel.UNLIMITED); var error: String? = null; var job: Job? = null }
+
+    // ---- What the app can do ----
+
+    /** The rights of the pages at [address], such as `app://shop` or `https://help.example.com/chat`. The app has to name the address in the engine first. */
+    public fun on(address: String): PageRights = rights(address)
+    /** The same with a block, for a set of calls. */
+    public fun on(address: String, give: PageRights.() -> Unit) { rights(address).give() }
+    private fun rights(address: String): PageRights {
+        val a = Address.of(address)
+        require(engine.isOwn(KiteUrl.parse(address)!!)) { "$address is not a page of the app. Name it in the engine with site(\"$address\", scripts = true) or app(...)." }
+        return PageRights(this, a)
+    }
+
+    /** Opens [url]. It returns at once, and [state] tells the rest. */
+    public fun load(url: String) {
+        val u = KiteUrl.parse(url) ?: KiteUrl.parse("https://$url")
+        require(u != null) { "'$url' is not an address." }
+        require(u.scheme != "javascript") { "load() opens addresses. Use on(address).evaluate() for code." }
+        lane.launch { go(u, Way.NEW, null, byPerson = true) }
+    }
+    /** Shows a document that the app has, such as a mail. It runs no scripts and has an origin of its own. Relative addresses in it start from [baseUrl]. */
+    public fun loadHtml(html: String, baseUrl: String = "about:blank") { val u = requireNotNull(KiteUrl.parse(baseUrl)) { "'$baseUrl' is not an address." }; lane.launch { if (isClosed) return@launch; navigation?.cancel(); commitHtml(u, html, Way.NEW) } }
+    public fun reload() { lane.launch { val e = history.getOrNull(at) ?: return@launch; restart(e, Way.STAY, "no-cache") } }
+    /** Stops what loads. */
+    public fun stop() { lane.launch { navigation?.cancel(); for (j in loads.values.toList()) j.cancel(); mutable.update { it.copy(isLoading = false) } } }
+    /** Goes to the page before. It passes over entries that a script made without a tap. False when there is none. */
+    public fun back(): Boolean { if (!state.value.canGoBack) return false; lane.launch { backTarget()?.let { traverse(it) } }; return true }
+    public fun forward(): Boolean { if (!state.value.canGoForward) return false; lane.launch { if (at + 1 < history.size) traverse(at + 1) }; return true }
+    /** Waits until everything of the page has loaded. Throws a [LoadException] when it does not come. */
+    public suspend fun awaitLoaded() {
+        yield()
+        withContext(engine.lane) { }
+        state.first { !it.isLoading }
+        state.value.error?.let { throw LoadException(it.message, it.reason) }
+    }
+    override fun close() { lane.launch { end() } }
+
+    // ---- For views ----
+
+    @InternalKiteWebApi
+    public fun attach(v: PageView) { lane.launch { view = v; isShown = true; shownAt = engine.now(); v.reset(); frameJob?.cancel(); frameJob = null; val e = history.getOrNull(at); if (runner == null && e != null && !isClosed) restart(e, Way.STAY, "default") else { runner?.pause = 0; runner?.send(ToPage.Visible(true)); if (runner != null) again() } } }
+    @InternalKiteWebApi
+    public fun detach(v: PageView) { lane.launch { if (view !== v) return@launch; view = null; isShown = false; runner?.send(ToPage.Visible(false)); runner?.pause = 200 } }
+    /** Asks the page for all it has drawn once more, for a view that comes to a running page. */
+    private fun again() { runner?.send(viewport); runner?.send(ToPage.Edit("repaint", "")); runner?.let { it.send(ToPage.Frame(it.clock())) } }
+    @InternalKiteWebApi
+    public fun send(m: ToPage) {
+        when (m) {
+            is ToPage.Viewport -> lane.launch { viewport = m; runner?.send(m) }
+            is ToPage.Scroll -> { runner?.send(m); if (m.node == 0) lane.launch { history.getOrNull(at)?.let { it.x = m.x; it.y = m.y } } }
+            is ToPage.Focus -> { hasFocus = m.isFocused; runner?.send(m) }
+            else -> {
+                if (m is ToPage.Pointer && (m.kind == "up" || m.kind == "down" && m.device != "touch") || m is ToPage.Key && m.isDown || m is ToPage.Text) { touchedAt = engine.now(); val typed = m is ToPage.Text || m is ToPage.Key; lane.launch { isUsed = true; for (e in history) if (e.document == document) e.isSkipped = false; if (typed) wasTyped = true; tellHistory() } }
+                runner?.send(m)
+            }
+        }
+    }
+    /** A picture is due. */
+    @InternalKiteWebApi
+    public fun frame() { runner?.let { it.send(ToPage.Frame(it.clock())) } }
+
+    // ---- Navigation ----
+
+    private enum class Way { NEW, REPLACE, STAY }
+    private fun isActive() = engine.now() - touchedAt < 5000
+
+    private fun refuse(url: String, why: String, setting: String?) {
+        refused.tryEmit(Refusal(url, why, setting))
+        config.log("$why ($url)" + (setting?.let { " Change it with $it." } ?: ""))
+    }
+    private fun ask(q: KiteWebQuestion) { q.whenOver { x -> asked.update { it - x } }; asked.update { it + q } }
+
+    private fun asker(target: KiteUrl?): Asker {
+        // A tap on a link comes from the page. An address of the app comes from nobody.
+        val s = store ?: engine.sites.of(site)
+        return Asker(origin, documentUrl.href(true), documentUrl, isForeign, s, listOf(origin), site)
+    }
+
+    /** Opens an address for the app, for a link or for a script. */
+    private fun go(url: KiteUrl, way: Way, from: FromPage.Navigate?, byPerson: Boolean, isSecondWindow: Boolean = false, cache: String = "default", restores: Entry? = null) {
+        if (isClosed) return
+        val target = url.href(); val foreign = !engine.isOwn(url) && url.scheme != "about"
+        val w = if (restores != null) Navigation.Default else onNavigate(NavigationRequest(target, if (from != null) documentUrl.href() else null, byPerson, isSecondWindow, foreign))
+        if (w == Navigation.Refuse) return
+        if (w == Navigation.Browser) { openOutside(target); return }
+        when (url.scheme) {
+            "http", "https", "app" -> {}
+            "about" -> { if (from == null || url.pathname == "blank") commitHtml(url, "", way); return }
+            "data", "blob", "file", "javascript", "filesystem", "view-source" -> { refuse(target, "A page cannot open an address with ${url.scheme}:.", null); return }
+            else -> {
+                // Another app. A page of the app may call and write mail after a tap. A stranger has to ask.
+                if (from != null && !byPerson && !isActive()) { refuse(target, "A page wanted to open another app without a tap.", null); return }
+                if (from == null || !isForeign && url.scheme in setOf("tel", "mailto", "sms")) openOutside(target)
+                else ask(KiteWebQuestion.OtherApp(documentUrl.hostname, target) { if (it) openOutside(target) })
+                return
+            }
+        }
+        if (url.scheme == "app" && from != null && isForeign) { refuse(target, "A foreign page cannot open pages of the app.", null); return }
+        navigation?.cancel()
+        mutable.update { it.copy(isLoading = true, error = null) }
+        val sender = if (from != null) asker(url) else Asker(KiteOrigin.of(url), "", null, false, engine.sites.of(siteOf(url)), emptyList(), siteOf(url))
+        navigation = lane.launch { fetchDocument(url, way, from, sender, byPerson, cache, restores) }
+    }
+
+    private suspend fun fetchDocument(url: KiteUrl, way: Way, from: FromPage.Navigate?, by: Asker, byPerson: Boolean, cache: String, restores: Entry?) {
+        val me = currentCoroutineContext()[Job]!!
+        val method = from?.method?.ifEmpty { "GET" } ?: "GET"
+        var w: Waiting? = null
+        val headers = if (from != null && from.contentType.isNotEmpty()) listOf("Content-Type" to from.contentType) else emptyList()
+        // The cookies and the cache are those of the site that opens, not of the one that asked.
+        val into = Asker(by.origin, by.referrer, by.topUrl, by.isForeign, engine.sites.of(siteOf(url)), by.chain, siteOf(url))
+        val body = CompletableDeferred<Head?>()
+        val load = lane.launch {
+            try {
+                engine.network.fetch(Fetch(url, method, headers, from?.body, "document", "navigate", "include", cache, "follow", isNavigation = true, byPerson = byPerson), into,
+                    head = { h -> w = Waiting(h); body.complete(h) }, data = { w!!.parts.send(it) })
+                body.complete(null)
+            } catch (e: CancellationException) { w?.error = "The load was stopped."; throw e }
+            catch (e: FetchError) { if (!body.completeExceptionally(e)) w?.error = e.message }
+            catch (e: Exception) { val f = FetchError(e.message ?: "Nothing answered."); if (!body.completeExceptionally(f)) w?.error = f.message }
+            finally { w?.parts?.close() }
+        }
+        val head = try { body.await() } catch (e: FetchError) {
+            if (e.isHttpsFailure && e.url != null && e.reason != LoadException.Reason.CERTIFICATE) {
+                // The person decides whether a page may come without encryption.
+                val yes = CompletableDeferred<Boolean>()
+                val q = KiteWebQuestion.NoEncryption(url.hostname, url.href()) { yes.complete(it) }
+                ask(q)
+                if (try { yes.await() } finally { q.refuse() }) { engine.allowHttp(url); fetchDocument(url, way, from, by, byPerson, cache, restores); return }
+            }
+            if (e.reason == LoadException.Reason.PRIVATE || e.setting != null) refuse(e.url?.href() ?: url.href(), e.message!!, e.setting)
+            mutable.update { it.copy(isLoading = false, error = PageError(url.href(), e.message!!, e.reason)) }
+            stages.value = document to 2
+            return
+        } catch (e: CancellationException) { load.cancel(); throw e }
+        if (!me.isActive) { load.cancel(); return }
+        val got = w
+        if (head == null || got == null || head.status == 204 || head.status == 205) { load.cancel(); mutable.update { it.copy(isLoading = false) }; return }
+        got.job = load
+        val type = head.header("content-type")?.let { MimeType.parse(it)?.essence } ?: "text/html"
+        val disposition = head.header("content-disposition").orEmpty()
+        if (disposition.trim().startsWith("attachment", true) || !isShown(type)) {
+            mutable.update { it.copy(isLoading = false) }
+            offer(head.url, nameOf(head.url, disposition, null), head.header("content-length")?.toLongOrNull(), type, got)
+            return
+        }
+        commit(head.url, got, null, way, restores, from?.referrer.orEmpty().let { r -> KiteUrl.parse(r)?.let { if (KiteOrigin.of(it) == KiteOrigin.of(head.url)) r else KiteOrigin.of(it).toString() + "/" } ?: "" }, from != null && !isUsed)
+    }
+    private fun isShown(type: String) = type.startsWith("text/") && type != "text/calendar" && type != "text/csv" && type != "text/vcard" || type.endsWith("+xml") || type.endsWith("/xml") || type.endsWith("json") || type.startsWith("image/") || type == "application/javascript"
+
+    private fun commitHtml(url: KiteUrl, html: String, way: Way, restores: Entry? = null) { mutable.update { it.copy(isLoading = true, error = null) }; commit(url, null, html, way, restores) }
+
+    /** The old page ends and the new one begins. */
+    private fun commit(url: KiteUrl, body: Waiting?, html: String?, way: Way, restores: Entry?, referrer: String = "", goesOn: Boolean = false) {
+        drop()
+        document++
+        documentUrl = url; isUsed = false
+        val own = html == null && engine.isOwn(url)
+        isForeign = html == null && !own
+        origin = if (html == null) KiteOrigin.of(url) else KiteOrigin.opaque()
+        site = if (html == null) siteOf(url) else "null"
+        store = if (html == null) engine.sites.of(site).also { engine.sites.visit(it, isForeign) } else SiteStore("null", engine::now)
+        scriptsRun = html == null && engine.runsScripts(url)
+        waiting = body
+        loadedStage = -1; stages.value = document to -1
+        wasTyped = false
+        // The entry of the history.
+        val e = if (way == Way.STAY && restores != null) restores.also { it.document = document; it.inner = 0 } else Entry(url.href(), document, 0)
+        e.html = html
+        when {
+            way == Way.STAY && restores != null -> {}
+            way == Way.REPLACE && at >= 0 -> history[at] = e
+            else -> { if (goesOn) history.getOrNull(at)?.isSkipped = true; while (history.size > at + 1) history.removeAt(history.size - 1); history.add(e); at = history.size - 1; if (history.size > 50) { history.removeAt(0); at-- } }
+        }
+        val maker = config.maker ?: throw IllegalStateException("The engine has nothing that shows pages. Make it with KiteWebEngine(...) of the module kiteweb.")
+        if (scriptsRun) engine.makeRoom(this)
+        val number = document
+        val r = Runner(maker, PageSettings(engine.userAgent(url), config.languages, scriptsRun, config.scriptMemory, scriptStack, config.pageMemory), Host(number)) { failure -> lane.launch { ended(number, failure) } }
+        runner = r
+        view?.reset()
+        r.send(viewport)
+        if (scriptsRun && !origin.isOpaque) {
+            store!!.local[origin.toString()]?.let { m -> r.send(ToPage.Storage(0, origin.toString(), m.entries.map { it.key to it.value })) }
+            session["$site $origin"]?.let { m -> r.send(ToPage.Storage(1, origin.toString(), m.entries.map { it.key to it.value })) }
+        }
+        val options = buildJsonObject { put("paints", true); put("app", own); engine.siteCss(url)?.let { put("css", it) } }.toString()
+        r.send(ToPage.Open(url.href(), html, referrer, "", scriptsRun, options))
+        if (own) for ((a, n, _) in gifts) if (a.covers(url)) r.send(ToPage.Expose(n))
+        if (restores != null && (restores.x != 0f || restores.y != 0f)) r.send(ToPage.GoTo(restores.x, restores.y))
+        r.send(ToPage.Visible(isShown || view == null)); if (hasFocus) r.send(ToPage.Focus(true))
+        mutable.update { PageState(url.href(), "", null, true, false, false, isForeign, url.hostname, body?.head?.isEncrypted ?: (url.scheme == "app"), scriptsRun) }
+        tellHistory()
+        watch(r)
+    }
+
+    private fun restart(e: Entry, way: Way, cache: String) { val h = e.html; if (h != null) commitHtml(KiteUrl.parse(e.url)!!, h, way, e) else go(KiteUrl.parse(e.url)!!, way, null, false, cache = cache, restores = e) }
+    private fun traverse(to: Int) {
+        val e = history.getOrNull(to) ?: return
+        at = to
+        if (e.document == document && runner != null) { runner?.send(ToPage.Traverse(e.inner)); tellHistory() } else restart(e, Way.STAY, "force-cache")
+    }
+    /** Entries that a script made while nobody touched the page are no place to go back to. */
+    private fun backTarget(): Int? { var i = at - 1; while (i >= 0 && history[i].isSkipped) i--; return i.takeIf { it >= 0 } }
+    private fun tellHistory() { mutable.update { it.copy(canGoBack = backTarget() != null, canGoForward = at < history.size - 1) } }
+
+    private fun drop() {
+        runner?.close(); runner = null
+        waiting?.job?.cancel(); waiting = null
+        frameJob?.cancel(); frameJob = null
+        for (j in loads.values.toList()) j.cancel(); loads.clear()
+        for (s in sockets.values) s.close(); sockets.clear()
+        for (e in evaluations.values) e.completeExceptionally(KiteWebScriptException("The page is gone.")); evaluations.clear()
+        for (q in asked.value) if (q !is KiteWebQuestion.Download) q.refuse()
+    }
+    /** Ends the page but keeps its address, so that it can come back. */
+    internal fun sleep() { drop(); mutable.update { it.copy(isLoading = false) } }
+    internal fun end() {
+        if (isClosed) return
+        isClosed = true; navigation?.cancel(); drop(); for (q in asked.value) q.refuse(); engine.pages.remove(this)
+    }
+    private fun ended(number: Int, failure: Throwable?) {
+        if (number != document || failure == null) return
+        config.log("The page ${documentUrl.href()} ended with an error: ${failure.stackTraceToString()}")
+        runner = null
+        mutable.update { it.copy(isLoading = false, hasCrashed = true) }; stages.value = document to 2
+    }
+    /** Looks whether the page still pauses now and then. */
+    private fun watch(r: Runner) {
+        lane.launch {
+            while (runner === r) {
+                delay(1000)
+                val b = r.busySince
+                val isStuck = b >= 0 && r.clock() - b > 5000
+                if (isStuck && slow == null && runner === r) {
+                    if (!isShown && view == null && opener == null && shownAt > 0) { refuse(documentUrl.href(), "The scripts of a hidden page did not end, so they were stopped.", null); r.stopScripts(); continue }
+                    var until = 0L
+                    val q = KiteWebQuestion.TooSlow(documentUrl.hostname, stop = { r.stopScripts() }, wait = { until = 1 })
+                    slow = q; ask(q)
+                    while (runner === r && !q.isOver) { delay(500); if (r.busySince.let { it < 0 || r.clock() - it < 1000 }) q.gone() }
+                    slow = null
+                    if (until > 0) delay(10_000)
+                }
+            }
+        }
+    }
+
+    // ---- Downloads ----
+
+    private fun nameOf(url: KiteUrl, disposition: String, wish: String?): String {
+        val star = Regex("filename\\*\\s*=\\s*(?:UTF-8|utf-8)''([^;]+)").find(disposition)?.groupValues?.get(1)?.let { KiteUrl.utf8Decode(KiteUrl.percentDecode(it)) }
+        val plain = Regex("filename\\s*=\\s*(?:\"((?:[^\"\\\\]|\\\\.)*)\"|([^;]+))").find(disposition)?.let { m -> m.groupValues[1].replace(Regex("\\\\(.)"), "$1").ifEmpty { m.groupValues[2].trim() } }
+        val n = star ?: plain ?: wish?.ifEmpty { null } ?: KiteUrl.utf8Decode(KiteUrl.percentDecode(url.path.lastOrNull().orEmpty()))
+        // Only a name, never a way through folders.
+        return n.substringAfterLast('/').substringAfterLast('\\').filter { it >= ' ' && it !in "<>:\"|?*\u202E\u202D" }.trim().trimStart('.').take(200).ifEmpty { "download" }
+    }
+    private fun offer(url: KiteUrl, name: String, size: Long?, type: String, w: Waiting) {
+        ask(KiteWebQuestion.Download(url.hostname.ifEmpty { documentUrl.hostname }, url.href(), name, size, type, take = { save ->
+            lane.launch {
+                try { save { w.parts.receiveCatching().getOrNull() ?: w.error?.let { throw LoadException(it) } } } catch (e: LoadException) { config.log("The file $name did not come whole: ${e.message}") } finally { w.job?.cancel() }
+            }
+        }, no = { w.job?.cancel() }))
+    }
+
+    // ---- Answers to the page half ----
+
+    /** Takes the messages of one page half. Nothing it says is believed. */
+    private inner class Host(private val number: Int) : PageHost {
+        private val queue = Channel<FromPage>(Channel.UNLIMITED)
+        init { lane.launch { for (m in queue) { if (number != document) break; try { receive(m) } catch (e: ProtocolException) { refuse(documentUrl.href(), "A page sent a wrong message: ${e.message}", null) } } } }
+        override fun send(message: FromPage) { queue.trySend(message) }
+        override fun ask(question: Question): Answer = try {
+            block { withContext(if (isPageAlone) currentCoroutineContext() else engine.lane) { answer(question) } }
+        } catch (e: IllegalStateException) { if (question is Question.Fetch) Answer.Response(question.url, 0, "", emptyList(), ByteArray(0), "The page cannot wait here.") else Answer.Text(null) }
+        private suspend fun answer(q: Question): Answer {
+            if (number != document) return Answer.Text(null)
+            return when (q) {
+                is Question.Cookie -> Answer.Text(own(q.url)?.let { store!!.cookies.header(it, forScript = true) } ?: "")
+                is Question.Dialog -> {
+                    val done = CompletableDeferred<String?>()
+                    val kind = when (q.kind) { "alert" -> KiteWebQuestion.Dialog.Kind.Alert; "confirm" -> KiteWebQuestion.Dialog.Kind.Confirm; else -> KiteWebQuestion.Dialog.Kind.Prompt }
+                    if (view == null) { lines.tryEmit("${q.kind}: ${q.text}") }
+                    val d = KiteWebQuestion.Dialog(documentUrl.hostname, kind, q.text.take(10_000), q.value.take(10_000)) { done.complete(it) }
+                    this@KiteWebPage.ask(d); Answer.Text(done.await())
+                }
+                is Question.Fetch -> {
+                    val u = KiteUrl.parse(q.url) ?: return Answer.Response(q.url, 0, "", emptyList(), ByteArray(0), "No address.")
+                    var head: Head? = null; val parts = ArrayList<ByteArray>()
+                    try { engine.network.fetch(Fetch(u, q.method, q.headers, q.body, "", "cors"), asker(u), { head = it }, { parts.add(it) }) } catch (e: FetchError) { return Answer.Response(q.url, 0, "", emptyList(), ByteArray(0), e.message) }
+                    val all = ByteArray(parts.sumOf { it.size }); var i = 0; for (p in parts) { p.copyInto(all, i); i += p.size }
+                    head!!.let { Answer.Response(it.url.href(), it.status, it.statusText, it.headers, all, null) }
+                }
+            }
+        }
+    }
+    /** An address of the origin of this page, or null. */
+    private fun own(url: String): KiteUrl? = KiteUrl.parse(url)?.takeIf { !origin.isOpaque && KiteOrigin.of(it) == origin }
+
+    private fun receive(m: FromPage) {
+        when (m) {
+            is FromPage.Request -> request(m)
+            is FromPage.Cancel -> loads.remove(m.id)?.cancel()
+            is FromPage.Title -> { val t = m.text.take(1000); history.getOrNull(at)?.title = t; mutable.update { it.copy(title = t) } }
+            is FromPage.Icon -> mutable.update { it.copy(icon = m.url) }
+            is FromPage.Address -> address(m)
+            is FromPage.Loading -> { if (m.state > loadedStage) loadedStage = m.state; stages.value = document to loadedStage; if (m.state == 2) mutable.update { it.copy(isLoading = navigation?.isActive == true) } }
+            is FromPage.Navigate -> KiteUrl.parse(m.url)?.let { u -> if (m.target == "_self" || m.target.isEmpty() || m.target == "_top" || m.target == "_parent") go(u, if (m.isReplacing) Way.REPLACE else Way.NEW, m, isActive()) else window(u, m) }
+            is FromPage.OpenWindow -> KiteUrl.parse(m.url)?.let { window(it, FromPage.Navigate(m.url, m.name, "GET", null, "", false, true, documentUrl.href(true))) }
+            is FromPage.Traverse -> traverse((at + m.delta).coerceIn(0, maxOf(0, history.size - 1)))
+            is FromPage.CloseWindow -> if (opener != null) end()
+            is FromPage.Console -> lines.tryEmit("${m.level}: ${m.text}")
+            is FromPage.Uncaught -> lines.tryEmit("error: ${m.message}" + if (m.url.isNotEmpty()) " (${m.url}:${m.line})" else "")
+            is FromPage.Evaluated -> evaluations.remove(m.id)?.let { d -> if (m.error != null) d.completeExceptionally(KiteWebScriptException(m.error!!)) else d.complete(m.json) }
+            is FromPage.Call -> call(m)
+            is FromPage.Post -> if (!isForeign) for ((a, f) in listeners.toList()) if (a.covers(documentUrl)) f(m.json)
+            is FromPage.StorageWrite -> storage(m)
+            is FromPage.CookieWrite -> own(m.url)?.let { store!!.cookies.set(it, m.text, fromScript = true, isCrossSite = false) }
+            is FromPage.SocketConnect -> connect(m)
+            is FromPage.SocketSend -> sockets[m.id]?.trySend { s -> m.text?.let { s.send(it) }; m.bytes?.let { s.send(it) } }
+            is FromPage.SocketClose -> sockets[m.id]?.trySend { s -> s.close(m.code, m.reason) }
+            is FromPage.Picker -> pick(m)
+            is FromPage.Download -> KiteUrl.parse(m.url)?.let { download(it, m) }
+            is FromPage.WantFrame -> { val v = view; if (v != null) v.receive(m) else frameJob = lane.launch { delay(16); frame() } }
+            is FromPage.ScriptsEnded -> { scriptsRun = false; refuse(documentUrl.href(), "The scripts of the page ended: ${m.reason}", null); mutable.update { it.copy(runsScripts = false) }; if (loadedStage < 2) mutable.update { it.copy(isLoading = false) } }
+            is FromPage.Feature -> config.log("${documentUrl.href()} asked for ${m.name}, which KiteWeb does not have.")
+            is FromPage.Fullscreen, is FromPage.Snapshot, is FromPage.Wake -> view?.receive(m)
+            is FromPage.Clipboard -> if (isActive()) view?.receive(m) else refuse(documentUrl.href(), "A page wanted to write to the clipboard without a tap.", null)
+            else -> view?.receive(m)
+        }
+    }
+
+    private fun request(m: FromPage.Request) {
+        val r = runner ?: return
+        val url = KiteUrl.parse(m.url)
+        if (url == null) { r.send(ToPage.ResponseEnd(m.id, "'${m.url}' is not an address.")); return }
+        // The document that this page was made for has already begun to come.
+        val w = waiting
+        if (m.destination == "document" && w != null && url.href(true) == documentUrl.href(true)) {
+            waiting = null
+            loads[m.id] = lane.launch {
+                r.send(ToPage.ResponseStart(m.id, w.head.url.href(), w.head.status, w.head.statusText, w.head.headers.filter { !it.first.equals("set-cookie", true) }, "basic"))
+                try { for (b in w.parts) pieces(b) { r.send(ToPage.ResponseData(m.id, it)) }; r.send(ToPage.ResponseEnd(m.id, w.error)) } finally { w.job?.cancel(); loads.remove(m.id) }
+            }
+            return
+        }
+        if (loads.size > 2000) { r.send(ToPage.ResponseEnd(m.id, "The page has too many requests at once.")); return }
+        loads[m.id] = lane.launch(start = CoroutineStart.UNDISPATCHED) {
+            try {
+                engine.network.fetch(Fetch(url, m.method, m.headers, m.body, m.destination, if (m.destination == "document") "same-origin" else m.mode, m.credentials, m.cache, m.redirect), asker(url),
+                    head = { h -> r.send(ToPage.ResponseStart(m.id, h.url.href(), h.status, h.statusText, h.headers, h.kind)) }, data = { b -> pieces(b) { r.send(ToPage.ResponseData(m.id, it)) } })
+                r.send(ToPage.ResponseEnd(m.id, null))
+            } catch (e: FetchError) {
+                if (e.reason == LoadException.Reason.PRIVATE || e.setting != null) refuse(m.url, e.message!!, e.setting)
+                r.send(ToPage.ResponseEnd(m.id, e.message))
+            } catch (e: CancellationException) { throw e } catch (e: Exception) { r.send(ToPage.ResponseEnd(m.id, e.message ?: "Nothing answered.")) }
+            finally { loads.remove(m.id) }
+        }
+    }
+    private inline fun pieces(b: ByteArray, use: (ByteArray) -> Unit) { if (b.size <= 65536) use(b) else for (i in b.indices step 65536) use(b.copyOfRange(i, minOf(b.size, i + 65536))) }
+
+    /** The page changed its own address. It can do that only inside of its origin. */
+    private fun address(m: FromPage.Address) {
+        val u = KiteUrl.parse(m.url) ?: return
+        if (KiteOrigin.of(u) != origin && u.href(true) != documentUrl.href(true)) { refuse(m.url, "A page claimed an address that is not its own.", null); return }
+        documentUrl = u
+        val old = history.getOrNull(at) ?: return
+        if (m.isNew) {
+            while (history.size > at + 1) history.removeAt(history.size - 1)
+            if (!isUsed) old.isSkipped = true
+            history.add(Entry(m.url, document, m.index).also { it.html = old.html; it.title = old.title }); at = history.size - 1
+            if (history.size > 50) { history.removeAt(0); at-- }
+        } else {
+            val i = history.indices.firstOrNull { history[it].document == document && history[it].inner == m.index } ?: at
+            at = i; val e = history[i]
+            if (e.url != m.url) history[i] = Entry(m.url, document, m.index, e.isSkipped).also { it.x = e.x; it.y = e.y; it.html = e.html }
+        }
+        mutable.update { it.copy(url = m.url) }; tellHistory()
+    }
+
+    private fun window(u: KiteUrl, m: FromPage.Navigate) {
+        if (!isActive()) { refuse(u.href(), "A page wanted to open a window without a tap.", null); return }
+        touchedAt = Long.MIN_VALUE / 2
+        if (u.scheme != "http" && u.scheme != "https" && u.scheme != "app" && u.scheme != "about") { go(u, Way.NEW, m, true, true); return }
+        val w = onNavigate(NavigationRequest(u.href(), documentUrl.href(), true, true, !engine.isOwn(u)))
+        if (w == Navigation.Refuse) return
+        if (w == Navigation.Browser) { openOutside(u.href()); return }
+        if (opened.subscriptionCount.value == 0) { go(u, Way.NEW, m, true); return }
+        val p = engine.newPage(); p.opener = this; p.onNavigate = onNavigate; p.openOutside = openOutside; p.viewport = viewport
+        if (u.scheme == "app" && isForeign) { refuse(u.href(), "A foreign page cannot open pages of the app.", null); return }
+        if (u.scheme != "about") { val by = asker(u); p.mutable.update { it.copy(isLoading = true) }; p.navigation = lane.launch { p.fetchDocument(u, Way.NEW, m, by, true, "default", null) } }
+        opened.tryEmit(p)
+    }
+
+    private fun download(u: KiteUrl, m: FromPage.Download) {
+        if (!isActive()) { refuse(m.url, "A page wanted to give a file without a tap.", null); return }
+        val by = asker(u); val bytes = m.bytes
+        lane.launch {
+            if (bytes != null) { val w = Waiting(Head(u, 200, "", emptyList(), "basic", true)); w.parts.send(bytes); w.parts.close(); offer(u, nameOf(u, "", m.name), bytes.size.toLong(), "", w); return@launch }
+            var w: Waiting? = null
+            val j = lane.launch {
+                try { engine.network.fetch(Fetch(u, isNavigation = true, credentials = "include", mode = "navigate", destination = "document"), by, { h -> w = Waiting(h).also { it.job = coroutineContext[Job] }; val x = w!!; offer(h.url, nameOf(h.url, h.header("content-disposition").orEmpty(), m.name), h.header("content-length")?.toLongOrNull(), h.header("content-type").orEmpty(), x) }, { w!!.parts.send(it) }) }
+                catch (e: FetchError) { if (w == null) refuse(m.url, e.message!!, e.setting) else w!!.error = e.message } finally { w?.parts?.close() }
+            }
+            j.join()
+        }
+    }
+
+    private fun pick(m: FromPage.Picker) {
+        val r = runner ?: return
+        if (view == null) return
+        val host = documentUrl.hostname
+        if (m.kind == "file") {
+            ask(KiteWebQuestion.Files(host, m.accept.split(',').map { it.trim() }.filter { it.isNotEmpty() }, m.isMultiple) { files ->
+                if (files == null) r.send(ToPage.Edit("pick", "${m.id}")) else { for (f in files) r.send(ToPage.Bytes(m.id, f.name, f.type, f.bytes)); r.send(ToPage.Ended(m.id)) }
+            }); return
+        }
+        val list = try { Json.parseToJsonElement(m.options).jsonArray.map { it.jsonObject.let { o -> KiteWebQuestion.Pick.Entry(o.getValue("index").jsonPrimitive.int, o.getValue("text").jsonPrimitive.content, o["group"]?.jsonPrimitive?.contentOrNull, o.getValue("isDisabled").jsonPrimitive.boolean, o.getValue("isSelected").jsonPrimitive.boolean) } } } catch (e: IllegalArgumentException) { throw ProtocolException("a list that is none") } catch (e: NoSuchElementException) { throw ProtocolException("a list that is none") }
+        ask(KiteWebQuestion.Pick(host, m.kind, m.value, list) { v -> r.send(ToPage.Edit("pick", if (v == null) "${m.id}" else "${m.id} $v")) })
+    }
+
+    private fun storage(m: FromPage.StorageWrite) {
+        if (origin.isOpaque || m.origin != origin.toString()) return
+        val map = if (m.area == 0) store!!.local.getOrPut(m.origin) { LinkedHashMap() } else session.getOrPut("$site ${m.origin}") { LinkedHashMap() }
+        val k = m.key; val v = m.value
+        if (k == null) map.clear() else if (v == null) map.remove(k) else { if (map.entries.sumOf { it.key.length + it.value.length } + k.length + v.length > LOCAL_LIMIT) return; map[k] = v }
+        if (m.area == 0) {
+            engine.sites.changed(store!!)
+            for (p in engine.pages) if (p !== this && p.store === store && p.origin == origin) p.runner?.send(ToPage.StorageChanged(m.origin, k, v, documentUrl.href()))
+        }
+    }
+
+    private fun connect(m: FromPage.SocketConnect) {
+        val r = runner ?: return
+        fun failed() = r.send(ToPage.SocketClosed(m.id, 1006, "", false))
+        val u = KiteUrl.parse(m.url)
+        if (u == null || u.scheme != "ws" && u.scheme != "wss" || sockets.size >= 255) { failed(); return }
+        val loader = config.loader
+        val target = KiteOrigin.of(u)
+        if (u.scheme == "ws" && documentUrl.scheme != "http" && !target.isTrustworthy && !config.isInsecure(u)) { refuse(m.url, "A page with HTTPS cannot open a socket without it.", null); failed(); return }
+        if (isForeign && isPrivateAddress(u.hostname) && !config.isAllowedPrivate(u)) { refuse(m.url, "A foreign page wanted to reach the private address ${u.hostname}.", "insecure(\"$target\")"); failed(); return }
+        if (loader == null || config.requestFilter?.invoke(PageRequest(m.url, "GET", "websocket", site, isForeign)) == false) { refuse(m.url, "The socket to ${u.hostname} was refused.", if (loader == null) "loader(...)" else "requests"); failed(); return }
+        val out = Channel<suspend (LoadSocket) -> Unit>(Channel.UNLIMITED); sockets[m.id] = out
+        // Cookies of a socket are those of the same host with https.
+        val twin = KiteUrl.parse(u.href())!!.also { it.scheme = if (u.scheme == "wss") "https" else "http" }
+        val cross = !KiteOrigin.of(twin).isSameSite(origin)
+        val headers = arrayListOf("User-Agent" to engine.userAgent(twin), "Origin" to origin.toString())
+        store!!.cookies.header(twin, isCrossSite = cross).let { if (it.isNotEmpty()) headers.add("Cookie" to it) }
+        val j = lane.launch {
+            var isTold = false
+            try {
+                loader.connect(LoadRequest(u.href(true), headers = headers, refusesPrivateAddresses = isForeign && !config.isAllowedPrivate(u)), m.protocols.split(',').map { it.trim() }.filter { it.isNotEmpty() }) { s ->
+                    r.send(ToPage.SocketOpen(m.id, s.protocol, ""))
+                    coroutineScope {
+                        val sends = launch { for (f in out) f(s) }
+                        while (true) when (val x = s.receive()) { null -> break; is String -> r.send(ToPage.SocketMessage(m.id, x, null)); is ByteArray -> r.send(ToPage.SocketMessage(m.id, null, x)) }
+                        sends.cancel()
+                    }
+                    isTold = true; r.send(ToPage.SocketClosed(m.id, s.closeCode, s.closeReason, true))
+                }
+            } catch (e: CancellationException) { throw e } catch (e: Exception) { config.log("The socket to ${m.url} ended: ${e.message}") }
+            finally { sockets.remove(m.id); if (!isTold) failed() }
+        }
+        out.invokeOnClose { j.cancel() }
+    }
+
+    // ---- The bridge ----
+
+    internal fun expose(a: Address, name: String, answer: suspend (String) -> String) {
+        lane.launch { gifts.removeAll { it.first.toString() == a.toString() && it.second == name }; gifts.add(Triple(a, name, answer)); if (!isForeign && runner != null && a.covers(documentUrl)) runner?.send(ToPage.Expose(name)) }
+    }
+    private fun call(m: FromPage.Call) {
+        val r = runner ?: return
+        val g = if (isForeign) null else gifts.lastOrNull { it.second == m.name && it.first.covers(documentUrl) }
+        if (g == null) { r.send(ToPage.ExposedResult(m.id, null, "The app gives this page no function ${m.name}.")); refuse(documentUrl.href(), "A page called ${m.name}, which it has no right to.", null); return }
+        engine.scope.launch(Dispatchers.Default) {
+            try { r.send(ToPage.ExposedResult(m.id, g.third(m.json), null)) } catch (e: CancellationException) { throw e } catch (e: Exception) { r.send(ToPage.ExposedResult(m.id, null, e.message ?: "The app could not answer.")) }
+        }
+    }
+    internal suspend fun evaluate(a: Address, code: String): String? {
+        val d = CompletableDeferred<String?>()
+        withContext(engine.lane) {
+            val r = runner
+            if (r == null || isForeign || !a.covers(documentUrl)) throw KiteWebScriptException("evaluate() is for $a, but the page is ${documentUrl.href()}.")
+            if (!scriptsRun) throw KiteWebScriptException("The page ${documentUrl.href()} runs no scripts. Allow them with site(address, scripts = true) and scripts(...).")
+            val id = ++evaluated; evaluations[id] = d
+            r.send(ToPage.Evaluate(id, code, a.origin.toString()))
+        }
+        return d.await()
+    }
+    internal fun post(a: Address, json: String) { lane.launch { if (!isForeign && a.covers(documentUrl)) runner?.send(ToPage.Post(json, "app://")) } }
+}
+
+/** On one thread a question is answered where it stands. */
+internal expect val isPageAlone: Boolean

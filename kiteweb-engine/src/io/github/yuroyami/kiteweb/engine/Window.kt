@@ -290,6 +290,7 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
             setReady("complete")
             fire(this, "load")
             fire(this, "pageshow", "PageTransitionEvent", "{\"persisted\":false}")
+            page.tellName()
             tell(FromPage.Loading(2))
             page.loop.wantFrame()
             frame?.let { f -> parent?.takeIf { !isClosed }?.fire(f, "load") }

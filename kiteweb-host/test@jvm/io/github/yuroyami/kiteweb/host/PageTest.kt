@@ -1,0 +1,186 @@
+@file:OptIn(InternalKiteWebApi::class)
+
+package io.github.yuroyami.kiteweb.host
+
+import io.github.yuroyami.kiteweb.base.*
+import io.github.yuroyami.kiteweb.engine.EnginePages
+import io.github.yuroyami.kiteweb.protocol.*
+import io.github.yuroyami.kiteweb.testkit.SystemFonts
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.*
+import java.nio.file.Files
+import java.util.concurrent.CopyOnWriteArrayList
+import kotlin.test.*
+
+private object Scripts : KiteWebScripts
+
+/** A network of a few servers. */
+private class Servers(val answer: (LoadRequest) -> Reply?) : KiteWebLoader {
+    class Reply(val status: Int, val body: String, vararg val headers: Pair<String, String>)
+    val seen = CopyOnWriteArrayList<LoadRequest>()
+    fun of(part: String) = seen.filter { part in it.url }
+    override suspend fun <T> load(request: LoadRequest, take: suspend (LoadResponse) -> T): T {
+        seen.add(request)
+        val r = answer(request) ?: throw LoadException("Nothing is at ${request.url}.", LoadException.Reason.REFUSED)
+        return take(object : LoadResponse {
+            override val status = r.status; override val headers = r.headers.toList(); var isRead = false
+            override suspend fun read(): ByteArray? = if (isRead) null else { isRead = true; r.body.encodeToByteArray() }
+        })
+    }
+}
+private fun html(body: String, vararg h: Pair<String, String>) = Servers.Reply(200, body, "Content-Type" to "text/html", *h)
+private fun LoadRequest.header(n: String) = headers.firstOrNull { it.first.equals(n, true) }?.second
+
+class PageTest {
+    private fun engine(loader: KiteWebLoader?, foreign: Foreign = Foreign.Full, storage: KiteWebStorage = KiteWebStorage.inMemory(), more: KiteWebConfig.() -> Unit = {}): KiteWebEngine =
+        KiteWebEngine(storage, KiteWebConfig(foreign).apply { maker = EnginePages(SystemFonts); scripts(Scripts); loader?.let { loader(it) }; log { println(it) }; more() })
+    private fun test(run: suspend CoroutineScope.() -> Unit): Unit = runBlocking { withTimeout(40_000) { run() } }
+
+    @Test fun pageOfTheApp() = test {
+        val e = engine(null) { app("shop", "/index.html") { p -> when (p) { "/index.html" -> "<title>Shop</title><script src=/a.js></script><body>".encodeToByteArray(); "/a.js" -> "window.x = 41 + 1".encodeToByteArray(); else -> null } } }
+        val p = e.newPage()
+        p.on("app://shop").expose<String, Int>("length") { it.length }
+        p.load("app://shop/cart/7"); p.awaitLoaded()
+        assertEquals("Shop", p.state.first { it.title.isNotEmpty() }.title)
+        assertFalse(p.state.value.isForeign)
+        assertEquals(42, p.on("app://shop").evaluate<Int>("x"))
+        assertEquals(5, p.on("app://shop").evaluate<Int>("kite.length('hello')"))
+        assertFailsWith<IllegalArgumentException> { p.on("https://other.example") }
+        assertFailsWith<IllegalArgumentException> { p.load("javascript:alert(1)") }
+        e.close()
+    }
+
+    /** What the app gives belongs to an address. A redirect to a stranger leaves nothing of it. */
+    @Test fun giftsStayAtHome() = test {
+        val net = Servers { r -> when { r.url == "https://own.example/out" -> Servers.Reply(302, "", "Location" to "https://evil.example/"); r.url.startsWith("https://own.example/") -> html("own"); r.url == "https://evil.example/" -> html("<title>evil</title><script>document.title = typeof kite + ' ' + Object.keys(window).includes('kite')</script>"); else -> null } }
+        val e = engine(net) { site("https://own.example", scripts = true) }
+        val p = e.newPage(); var calls = 0
+        p.on("https://own.example").expose<Int, Int>("secret") { calls++; it }
+        p.load("https://own.example/"); p.awaitLoaded()
+        assertEquals("function", p.on("https://own.example").evaluate<String>("typeof kite.secret"))
+        p.load("https://own.example/out"); p.state.first { it.url == "https://evil.example/" }; p.awaitLoaded()
+        assertTrue(p.state.value.isForeign)
+        assertEquals("undefined false", p.state.first { it.title.startsWith("undef") }.title)
+        assertFailsWith<KiteWebScriptException> { p.on("https://own.example").evaluate<String>("document.title") }
+        assertEquals(0, calls)
+        e.close()
+    }
+
+    /** One tracker in the frames and pictures of two sites gets two different cookies. */
+    @Test fun trackersAreDivided() = test {
+        var n = 0
+        val net = Servers { r -> when { "tracker" in r.url -> Servers.Reply(200, "x", "Content-Type" to "image/png", "Set-Cookie" to "id=${++n}; Secure; SameSite=None; Max-Age=9999", "Cache-Control" to "no-store"); else -> html("<img src=https://tracker.example/p.png>", "Set-Cookie" to "own=1") } }
+        val e = engine(net)
+        for (u in listOf("https://a.example/", "https://b.example/", "https://a.example/2")) e.open(u).close()
+        assertEquals(listOf(null, null, "id=1"), net.of("tracker").map { it.header("Cookie") })
+        assertEquals(listOf(null, null, "own=1"), net.seen.filter { "tracker" !in it.url }.map { it.header("Cookie") })
+        assertEquals(setOf("https://a.example", "https://b.example"), e.sites().map { it.site }.toSet())
+        e.clear("https://a.example"); assertEquals(1, e.sites().size)
+        e.close()
+    }
+
+    @Test fun privateAddressesAreClosed() = test {
+        val net = Servers { r -> if ("evil" in r.url) html("<script>Promise.all(['https://192.168.0.1/', 'http://localhost:8080/', 'https://[::ffff:10.0.0.1]/'].map(u => fetch(u, {mode: 'no-cors'}).then(() => 'open', () => 'closed'))).then(r => document.title = r.join())</script>") else html("secret") }
+        val e = engine(net); val p = e.newPage()
+        val told = async { p.refusals.take(3).toList() }; yield()
+        p.load("https://evil.example/")
+        assertEquals("closed,closed,closed", p.state.first { it.title.isNotEmpty() }.title)
+        assertEquals(3, told.await().size)
+        assertEquals(1, net.seen.size)
+        e.close()
+    }
+
+    @Test fun answersOfOthersNeedTheirWord() = test {
+        val net = Servers { r -> when {
+            "page" in r.url -> html("""<script>(async () => { const o = [];
+                for (const [u, i] of [['open', {}], ['closed', {}], ['open', {headers: {'x-a': '1'}}], ['strict', {method: 'PUT', headers: {'x-a': '1'}}], ['strict', {method: 'DELETE'}], ['open', {credentials: 'include'}]])
+                    o.push(await fetch('https://api.example/' + u, i).then(r => r.text(), () => 'no'));
+                document.title = o.join() })()</script>""")
+            r.method == "OPTIONS" -> if ("strict" in r.url) Servers.Reply(204, "", "Access-Control-Allow-Origin" to "https://page.example", "Access-Control-Allow-Methods" to "PUT", "Access-Control-Allow-Headers" to "X-A") else Servers.Reply(204, "")
+            "open" in r.url -> Servers.Reply(200, "yes", "Access-Control-Allow-Origin" to "*")
+            "strict" in r.url -> Servers.Reply(200, "put", "Access-Control-Allow-Origin" to "https://page.example")
+            else -> Servers.Reply(200, "secret")
+        } }
+        val e = engine(net); val p = e.newPage(); p.load("https://page.example/")
+        assertEquals("yes,no,no,put,no,no", p.state.first { it.title.isNotEmpty() }.title)
+        assertEquals("https://page.example", net.of("api").first().header("Origin"))
+        assertEquals("cross-site", net.of("api").first().header("Sec-Fetch-Site"))
+        assertTrue("KiteWeb/" in net.seen[0].header("User-Agent")!!)
+        e.close()
+    }
+
+    @Test fun historyGoesBackAndForward() = test {
+        val net = Servers { r -> html("<title>${r.url.substringAfterLast('/')}</title><script>if (location.pathname == '/2') { history.pushState(1, '', '/2b'); document.title = '2b'; onpopstate = () => document.title = 'popped' + location.pathname }</script>") }
+        val e = engine(net); val p = e.newPage()
+        p.load("https://s.example/1"); p.awaitLoaded(); assertFalse(p.state.value.canGoBack)
+        p.load("https://s.example/2"); p.awaitLoaded(); p.state.first { it.url.endsWith("/2b") && it.title == "2b" }
+        // The entry that the script made without a tap is passed over.
+        assertTrue(p.back()); p.state.first { it.url.endsWith("/1") && !it.isLoading }
+        assertTrue(p.state.value.canGoForward)
+        p.forward(); p.state.first { it.url.endsWith("/2b") }
+        e.close()
+    }
+
+    @Test fun foreignPagesCanBeOff() = test {
+        val net = Servers { html("x") }
+        val e = engine(net, Foreign.Off); val p = e.newPage(); p.load("https://s.example/")
+        assertFailsWith<LoadException> { p.awaitLoaded() }; assertEquals(0, net.seen.size); e.close()
+        val e2 = engine(Servers { html("<title>a</title><script>document.title = 'b'</script>") }, Foreign.NoScripts)
+        val q = e2.open("https://s.example/"); assertEquals("a", q.state.first { it.title.isNotEmpty() }.title); assertFalse(q.state.value.runsScripts); e2.close()
+    }
+
+    @Test fun pagesWithoutEncryptionNeedAYes() = test {
+        val net = Servers { r -> if (r.url.startsWith("https")) null else html("<title>old</title>") }
+        val e = engine(net); val p = e.newPage(); p.load("http://old.example/")
+        val q = p.questions.first { it.isNotEmpty() }[0]; assertIs<KiteWebQuestion.NoEncryption>(q); q.accept()
+        assertEquals("old", p.state.first { it.title.isNotEmpty() }.title); assertFalse(p.state.value.isEncrypted)
+        e.close()
+    }
+
+    @Test fun dialogsWaitForThePerson() = test {
+        val e = engine(Servers { html("<script>document.title = confirm('Sure?') + ' ' + prompt('Name?', 'x')</script>") }); val p = e.newPage(); p.load("https://s.example/")
+        (p.questions.first { it.isNotEmpty() }[0] as KiteWebQuestion.Dialog).also { assertEquals("Sure?", it.text); assertEquals("s.example", it.host) }.accept()
+        (p.questions.first { l -> l.any { (it as KiteWebQuestion.Dialog).kind == KiteWebQuestion.Dialog.Kind.Prompt } }[0] as KiteWebQuestion.Dialog).accept("Ann")
+        assertEquals("true Ann", p.state.first { it.title.isNotEmpty() }.title)
+        e.close()
+    }
+
+    @Test fun filesAreAsked() = test {
+        val e = engine(Servers { Servers.Reply(200, "hello", "Content-Type" to "application/zip", "Content-Disposition" to "attachment; filename=\"../../a b.zip\"") }); val p = e.newPage(); p.load("https://s.example/x")
+        val d = p.questions.first { it.isNotEmpty() }[0] as KiteWebQuestion.Download; assertEquals("a b.zip", d.name)
+        val got = CompletableDeferred<String>()
+        d.accept { read -> var t = ""; while (true) t += (read() ?: break).decodeToString(); got.complete(t) }
+        assertEquals("hello", got.await()); e.close()
+    }
+
+    @Test fun storageComesBackAfterARestart() = test {
+        val dir = Files.createTempDirectory("kiteweb").toString()
+        val net = Servers { html("<script>localStorage.n = (+localStorage.n || 0) + 1; document.cookie = 'c=' + localStorage.n + '; max-age=1000'; document.title = localStorage.n + document.cookie</script>") }
+        repeat(2) { i ->
+            val e = engine(net, storage = KiteWebStorage.onDisk(dir)); val p = e.open("https://s.example/")
+            assertEquals("${i + 1}c=${i + 1}", p.state.first { it.title.isNotEmpty() }.title); p.close(); e.close(); e.job.join()
+        }
+        assertEquals("c=1", net.seen[1].header("Cookie"))
+        val e = engine(net, storage = KiteWebStorage.onDisk(dir)).privateSession(); assertEquals("1c=1", e.open("https://s.example/").state.first { it.title.isNotEmpty() }.title); e.close()
+    }
+
+    @Test fun slowScriptsCanBeStopped() = test {
+        val e = engine(Servers { html("<title>s</title><script>while (true);</script>") }); val p = e.newPage(); p.load("https://s.example/")
+        (p.questions.first { it.isNotEmpty() }[0] as KiteWebQuestion.TooSlow).stopScripts()
+        assertFalse(p.state.first { !it.runsScripts && it.url.startsWith("https") }.runsScripts)
+        e.close()
+    }
+
+    @Test fun answersAreKept() = test {
+        val net = Servers { r -> if ("a.js" in r.url) (if (r.header("If-None-Match") == "\"1\"") Servers.Reply(304, "") else Servers.Reply(200, "document.title += 'x'", "Content-Type" to "text/javascript", "ETag" to "\"1\"")) else if ("b.js" in r.url) Servers.Reply(200, "document.title += 'y'", "Cache-Control" to "max-age=100") else html("<script src=a.js></script><script src=b.js></script>") }
+        val e = engine(net); repeat(2) { assertEquals("xy", e.open("https://s.example/").state.first { it.title.length == 2 }.title) }
+        assertEquals(2, net.of("a.js").size); assertEquals(1, net.of("b.js").size); e.close()
+    }
+
+    @Test fun redirectsAndHeaders() = test {
+        val net = Servers { r -> when { r.url.endsWith("/go") -> Servers.Reply(301, "", "Location" to "/end#x"); r.url.endsWith("loop") -> Servers.Reply(302, "", "Location" to "loop"); else -> html("<title>${r.method}</title>") } }
+        val e = engine(net); assertEquals("https://s.example/end#x", e.open("https://s.example/go").state.value.url)
+        assertFailsWith<LoadException> { e.open("https://s.example/loop") }
+        assertEquals("none", net.seen[0].header("Sec-Fetch-Site")); assertEquals("document", net.seen[0].header("Sec-Fetch-Dest")); e.close()
+    }
+}

@@ -33,7 +33,7 @@ class RefTest {
         val p = TestPage(options = PageOptions(scriptMemory = 128 shl 20, scriptTime = 10_000.0, fonts = io.github.yuroyami.kiteweb.testkit.SystemFonts), find = ::find)
         try {
             p.send(ToPage.Viewport(W.toFloat(), H.toFloat(), 1f, W.toFloat(), H.toFloat(), "{}"))
-            p.send(ToPage.Open(HOST + "/" + path, null, "", "", true, "{}"))
+            p.send(ToPage.Open(HOST + "/" + path, null, "", "", true, "{\"app\":true}"))
             p.settle(3000.0)
             fun waits() = p.page.top?.document?.documentElement?.attribute("class")?.split(' ')?.contains("reftest-wait") == true
             // The tests are told when the first picture is there, and change the page then.

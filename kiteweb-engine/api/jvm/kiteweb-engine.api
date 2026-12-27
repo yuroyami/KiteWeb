@@ -1,7 +1,12 @@
-public final class io/github/yuroyami/kiteweb/engine/Page : io/github/yuroyami/kiteweb/script/ScriptHost {
+public final class io/github/yuroyami/kiteweb/engine/EnginePages : io/github/yuroyami/kiteweb/protocol/PageHalfMaker {
+	public fun <init> (Lio/github/yuroyami/kiteweb/layout/FontSource;)V
+	public fun make (Lio/github/yuroyami/kiteweb/protocol/PageHost;Lkotlin/jvm/functions/Function0;Lio/github/yuroyami/kiteweb/protocol/PageSettings;)Lio/github/yuroyami/kiteweb/protocol/PageHalf;
+}
+
+public final class io/github/yuroyami/kiteweb/engine/Page : io/github/yuroyami/kiteweb/protocol/PageHalf, io/github/yuroyami/kiteweb/script/ScriptHost {
 	public fun <init> (Lio/github/yuroyami/kiteweb/protocol/PageHost;Lkotlin/jvm/functions/Function0;Lio/github/yuroyami/kiteweb/engine/PageOptions;)V
 	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/protocol/PageHost;Lkotlin/jvm/functions/Function0;Lio/github/yuroyami/kiteweb/engine/PageOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun close ()V
+	public fun close ()V
 	public final fun collect ()V
 	public fun dynamicImport (IILjava/lang/String;Ljava/lang/String;Lio/github/yuroyami/kiteweb/script/ScriptHandle;)V
 	public fun finalized (I)V
@@ -13,11 +18,11 @@ public final class io/github/yuroyami/kiteweb/engine/Page : io/github/yuroyami/k
 	public final fun getScriptsEnded ()Ljava/lang/String;
 	public fun interrupted ()Z
 	public fun member (ILio/github/yuroyami/kiteweb/script/CallFrame;)V
-	public final fun receive (Lio/github/yuroyami/kiteweb/protocol/ToPage;)V
+	public fun receive (Lio/github/yuroyami/kiteweb/protocol/ToPage;)V
 	public fun rejection (ILio/github/yuroyami/kiteweb/script/ScriptHandle;Lio/github/yuroyami/kiteweb/script/ScriptHandle;Z)V
 	public fun resolveModule (ILjava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-	public final fun run (D)Z
-	public static synthetic fun run$default (Lio/github/yuroyami/kiteweb/engine/Page;DILjava/lang/Object;)Z
+	public fun run (D)Z
+	public fun stopScripts ()V
 	public fun timeZoneOffset (J)I
 	public fun treeGone (I)V
 }

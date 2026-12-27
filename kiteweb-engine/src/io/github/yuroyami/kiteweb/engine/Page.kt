@@ -30,7 +30,7 @@ public class PageOptions(
  * [clock] tells milliseconds that only go up.
  */
 @InternalKiteWebApi
-public class Page(internal val host: PageHost, private val clock: () -> Double, public val options: PageOptions = PageOptions()) : ScriptHost {
+public class Page(internal val host: PageHost, private val clock: () -> Double, public val options: PageOptions = PageOptions()) : ScriptHost, PageHalf {
     internal val bindings = Bindings.shared
     internal val start = clock()
     internal val account = MemoryAccount(options.memory)
@@ -235,6 +235,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     internal fun <T> script(window: Window, run: (ScriptEngine) -> T): T? {
         val e = engine ?: return null
         if (e.ended != null || window.realm < 0) return null
+        if (isStopped) { engineEnded("They were stopped."); return null }
         val outer = scriptEnd
         if (outer == Double.MAX_VALUE) scriptEnd = clock() + options.scriptTime
         if (loop.depth == 0) entry = window
@@ -289,7 +290,9 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     /** What went wrong at the border of the engine, for tests. */
     public val scriptFailure: Throwable? get() = engine?.failure
 
-    override fun interrupted(): Boolean = clock() > scriptEnd
+    override fun interrupted(): Boolean = isStopped || clock() > scriptEnd
+    @kotlin.concurrent.Volatile private var isStopped = false
+    override fun stopScripts() { isStopped = true }
     override fun rejection(realm: Int, promise: ScriptHandle, reason: ScriptHandle, handled: Boolean): Unit = scripts.rejection(realm, promise, reason, handled)
     override fun dynamicImport(realm: Int, token: Int, base: String, specifier: String, attributes: ScriptHandle): Unit = scripts.dynamicImport(realm, token, base, specifier, attributes)
     override fun resolveModule(realm: Int, base: String, specifier: String): String = scripts.resolveModule(realm, base, specifier)
@@ -315,7 +318,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     // ---- Messages ----
 
     /** Takes a message of the host. What it starts runs in [run]. */
-    public fun receive(message: ToPage) {
+    override fun receive(message: ToPage) {
         when (message) {
             is ToPage.Open -> open(message)
             is ToPage.Close -> close()
@@ -343,6 +346,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
             is ToPage.Bytes -> input.file(message)
             is ToPage.Ended -> loop.post { input.filesEnded(message.id) }
             is ToPage.Scroll -> scrolled(message)
+            is ToPage.GoTo -> { goTo = message; loop.wantFrame() }
             is ToPage.Slot -> loop.post { slotSize(message) }
             is ToPage.Snapshot -> loop.post { snapshot(message) }
         }
@@ -357,6 +361,17 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
         }
         w.geometry.scrolledByView(e, m.x.toDouble(), m.y.toDouble())
     }
+    private var title = ""; private var icon: String? = null
+    /** Tells the name and the icon of the page when they have changed. */
+    internal fun tellName() {
+        val d = top?.takeIf { !it.isClosed }?.document ?: return
+        val t = d.title
+        if (t != title) { title = t; host.send(FromPage.Title(t)) }
+        val i = (d.head?.children ?: return).filterIsInstance<KiteElement>().lastOrNull { e -> e.isHtml("link") && e.attribute("href") != null && e.attribute("rel").orEmpty().lowercase().split(' ').let { "icon" in it } }?.let { resolve(d, it.attribute("href")!!) }
+        if (i != icon && i != null) { icon = i; host.send(FromPage.Icon(i)) }
+    }
+    /** Where an earlier visit was, until the page is as large again. */
+    internal var goTo: ToPage.GoTo? = null
     private fun slotSize(m: ToPage.Slot) = Unit
     private fun snapshot(m: ToPage.Snapshot) = Unit
 
@@ -371,6 +386,8 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
         top = window
         windows.add(window)
         window.start()
+        if (scriptsAllowed && "\"app\":true" in m.options) window.call("bridge")
+        Regex("\"css\":(\"(?:[^\"\\\\]|\\\\.)*\")").find(m.options)?.let { window.styles.tree.setUserSheets(listOf(io.github.yuroyami.kiteweb.css.StyleSheet.parse(jsonList("[${it.groupValues[1]}]").first()))) }
         window.load(m.url, m.html)
     }
 
@@ -383,10 +400,10 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     }
 
     /** Runs what is due, for about [budget] milliseconds, and tells the host when to come back. True when more is due at once. */
-    public fun run(budget: Double = 8.0): Boolean = loop.run(budget)
+    override fun run(budget: Double): Boolean = loop.run(budget)
 
     /** Ends the page and gives its memory back. */
-    public fun close() {
+    override fun close() {
         loop.clear()
         engine?.close()
         account.close()

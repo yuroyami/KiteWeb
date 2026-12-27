@@ -24,6 +24,7 @@ a page will be named `KiteWebView`.
 | `kiteweb-paint` | drawing: display lists, SVG, form controls, filters, hit tests, and a rasterizer in plain Kotlin |
 | `kiteweb-testkit` | what the tests share, such as the fonts of the system; JVM only so far |
 | `kiteweb-engine` | a page without a view: scripts, style sheets, events, timers, fetch, forms, custom elements, frames, pictures, network fonts, and the sizes that scripts read |
+| `kiteweb-host` | the app's side: which pages are its own, network rules, CORS, cookies, cache, storage, history, downloads, dialogs and typed calls between a page and Kotlin |
 
 The tree works alone, without a view and without scripts:
 

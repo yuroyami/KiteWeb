@@ -949,12 +949,12 @@ mix(proto('Navigator'), { get languages() { return languages; }, sendBeacon(url,
 // ---- The app ----
 
 const calls = new Map(), bridge = {};
-defineProperty(G, 'kite', { value: bridge, writable: true, configurable: true });
 defineProperty(bridge, 'postMessage', { value(m) { H.post(JSON.stringify(m) ?? 'null'); }, enumerable: true });
 
 assign(out, {
   responseStart(id, ...a) { loads.get(id)?.start(...a); }, responseData(id, b) { loads.get(id)?.data(b); }, responseEnd(id, e) { loads.get(id)?.end(e); },
   socketOpen(id, ...a) { sockets.get(id)?.open(...a); }, socketMessage(id, d) { sockets.get(id)?.message(d); }, socketClosed(id, ...a) { sockets.get(id)?.closed(...a); },
+  bridge() { defineProperty(G, 'kite', { value: bridge, writable: true, configurable: true }); },
   expose(name) { defineProperty(bridge, name, { value: (...args) => new Promise((resolve, reject) => { calls.set(H.exposed(name, JSON.stringify(args.length > 1 ? args : args[0]) ?? 'null'), [resolve, reject]); }), configurable: true, enumerable: true }); },
   exposedResult(id, json, error) { const c = calls.get(id); if (!c) return; calls.delete(id); if (error !== null) c[1](new Error(error)); else c[0](json === null ? undefined : JSON.parse(json)); },
   appMessage(json, origin) { fireAt(G, new MessageEvent('message', { data: JSON.parse(json), origin })); },

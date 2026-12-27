@@ -21,6 +21,7 @@ internal class EventLoop(private val page: Page) {
     private class Idle(val window: Window, val id: Int, val due: Double)
     private val idles = ArrayList<Idle>()
     private var told = Double.MAX_VALUE
+    private var named = -1000.0
 
     fun post(task: () -> Unit) { tasks.addLast(task) }
     fun clear() { tasks.clear(); timers.clear(); idles.clear() }
@@ -63,6 +64,7 @@ internal class EventLoop(private val page: Page) {
             for (w in all) if (!w.isClosed) page.script(w) { w.call("frame", frameTime) }
             for (w in all) if (!w.isClosed) w.render()
             page.painter.send()
+            page.tellName()
             return true
         }
         val timer = timers.values.filter { it.due <= now }.minWithOrNull(compareBy({ it.due }, { it.order }))
@@ -87,6 +89,8 @@ internal class EventLoop(private val page: Page) {
             if (depth == 0) { page.checkpoint(); page.recycle() }
             if (page.now() >= end) return true
         }
+        // A page that nobody sees draws little, and its name can change all the same.
+        if (page.now() - named > 100) { named = page.now(); page.tellName() }
         val next = timers.values.minOfOrNull { it.due }
         if (next != null && next != told) { told = next; page.host.send(FromPage.Wake(next)) }
         return false

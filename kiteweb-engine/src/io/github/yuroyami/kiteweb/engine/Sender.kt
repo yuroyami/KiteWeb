@@ -21,10 +21,14 @@ internal class Sender(private val page: Page) {
     /** The elements with listeners that can stop the finger or the wheel. */
     val blocking = HashSet<KiteNode>()
 
+    /** Sends everything once more, for a view that has nothing yet. */
+    fun again() { last = null; size = -1.0 to -1.0; page.scenes.forget(); page.loop.wantFrame() }
+
     fun send() {
         if (!page.paints) return
         val w = page.top ?: return
         if (w.isClosed) return
+        page.goTo?.let { g -> val r = w.geometry.ready().scrollRange(null); if (r.bottom / 64.0 >= g.y && r.right / 64.0 >= g.x || w.readyState == "complete") { page.goTo = null; w.geometry.scroll(null, g.x.toDouble(), g.y.toDouble()) } }
         page.input.lookAgain()
         val f = w.painting.frame()
         val l = w.geometry.ready()

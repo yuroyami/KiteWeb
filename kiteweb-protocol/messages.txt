@@ -25,6 +25,7 @@ SocketOpen(id: Int, protocol: String, extensions: String) # A WebSocket is open.
 SocketMessage(id: Int, text: String?, bytes: Bytes?) # A message of a WebSocket.
 SocketClosed(id: Int, code: Int, reason: String, wasClean: Boolean) # A WebSocket has closed.
 Traverse(state: Int) # Goes to an entry of the history of this document.
+GoTo(x: Float, y: Float) # Scrolls the window as soon as the page is large enough, for a return to an earlier entry.
 Slot(id: Int, width: Float, height: Float) # The size of a composable that stands in the page, or -1 when it has none.
 Snapshot(id: Int, width: Float, height: Float) # Asks for a display list of the whole page.
 Bytes(id: Int, name: String, kind: String, bytes: ByteArray) # A file that a person chose, or other data the page asked for.

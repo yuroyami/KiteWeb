@@ -44,7 +44,7 @@ class WptTest {
         val p = TestPage(options = PageOptions(scriptMemory = 256 shl 20, scriptTime = 20_000.0, fonts = io.github.yuroyami.kiteweb.testkit.SystemFonts), find = ::find)
         try {
             p.send(ToPage.Viewport(800f, 600f, 1f, 800f, 600f, "{}"))
-            p.send(ToPage.Open(HOST + "/" + path, null, "", "", true, "{}"))
+            p.send(ToPage.Open(HOST + "/" + path, null, "", "", true, "{\"app\":true}"))
             p.settle(12_000.0) { p.messages.lastOrNull() is FromPage.Post }
             val m = p.messages.firstOrNull { it is FromPage.Post } as? FromPage.Post
                 ?: return Result(path, 0, 0, "no result" + (p.page.scriptsEnded?.let { ", the engine ended: $it at ${p.page.scriptFailure?.stackTrace?.firstOrNull { "kiteweb.engine" in it.className }}" } ?: "") + (p.log.firstOrNull()?.let { ", $it" } ?: ""), emptyList())
