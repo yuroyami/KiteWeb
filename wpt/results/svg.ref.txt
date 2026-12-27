@@ -1,0 +1,27 @@
+# svg, reference tests: 22 of 25 look the same as their reference.
+# Made by RefTest.
+ok   svg/geometry/reftests/circle-001.svg
+ok   svg/geometry/reftests/circle-002.svg
+ok   svg/geometry/reftests/circle-003.svg
+ok   svg/geometry/reftests/circle-004.svg
+FAIL svg/geometry/reftests/circle-005.svg [13056 pixels differ, by 255 at most]
+ok   svg/geometry/reftests/circle-006.svg
+ok   svg/geometry/reftests/circle-calc-dynamic-viewport.html
+ok   svg/geometry/reftests/ellipse-001.svg
+ok   svg/geometry/reftests/ellipse-002.svg
+ok   svg/geometry/reftests/ellipse-003.svg
+ok   svg/geometry/reftests/ellipse-004.svg
+FAIL svg/geometry/reftests/ellipse-005.svg [13056 pixels differ, by 255 at most]
+FAIL svg/geometry/reftests/ellipse-006.svg [13056 pixels differ, by 255 at most]
+ok   svg/geometry/reftests/ellipse-007.svg
+ok   svg/geometry/reftests/ellipse-calc-dynamic-viewport.html
+ok   svg/geometry/reftests/percentage-attribute.svg
+ok   svg/geometry/reftests/percentage.svg
+ok   svg/geometry/reftests/rect-001.svg
+ok   svg/geometry/reftests/rect-002.svg
+ok   svg/geometry/reftests/rect-003.svg
+ok   svg/geometry/reftests/rect-004.svg
+ok   svg/geometry/reftests/rect-005.svg
+ok   svg/geometry/reftests/rect-006.svg
+ok   svg/geometry/reftests/rect-007.svg
+ok   svg/geometry/reftests/rect-calc-dynamic-viewport.html

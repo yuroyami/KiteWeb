@@ -1,0 +1,187 @@
+# css/css-tables, reference tests: 133 of 185 look the same as their reference.
+# Made by RefTest.
+ok   css/css-tables/absolute-tables-006.html
+ok   css/css-tables/absolute-tables-007.html
+ok   css/css-tables/absolute-tables-012.html
+ok   css/css-tables/absolute-tables-013.html
+ok   css/css-tables/absolute-tables-014.html
+ok   css/css-tables/absolute-tables-015.html
+ok   css/css-tables/absolute-tables-016.html
+ok   css/css-tables/abspos-container-change-dynamic-001.html
+ok   css/css-tables/anonymous-table-cell-margin-collapsing.html
+FAIL css/css-tables/anonymous-table-ws-001.html [49 pixels differ, by 4 at most]
+FAIL css/css-tables/background-clip-001.html [3000 pixels differ, by 255 at most]
+FAIL css/css-tables/baseline-empty-cell-001.html [882 pixels differ, by 255 at most]
+ok   css/css-tables/baseline-vertical.html
+ok   css/css-tables/border-collapse-double-border.html
+ok   css/css-tables/border-collapse-dynamic-col-001.html
+ok   css/css-tables/border-collapse-dynamic-oof.html
+ok   css/css-tables/border-collapse-dynamic-section.html
+ok   css/css-tables/border-collapse-empty-cell.html
+ok   css/css-tables/border-collapse-rowspan-cell.html
+ok   css/css-tables/border-conflict-resolution.html
+FAIL css/css-tables/box-shadow-001.html [3200 pixels differ, by 255 at most]
+FAIL css/css-tables/calc-percent-plus-0px-auto.html [661 pixels differ, by 253 at most]
+FAIL css/css-tables/calc-percent-plus-0px-fixed.html [377 pixels differ, by 255 at most]
+ok   css/css-tables/caption-relative-positioning.html
+FAIL css/css-tables/col-definite-max-size-001.html [3222 pixels differ, by 255 at most]
+FAIL css/css-tables/col-definite-min-size-001.html [378 pixels differ, by 171 at most]
+FAIL css/css-tables/col-definite-size-001.html [378 pixels differ, by 171 at most]
+ok   css/css-tables/collapsed-border-background-inset-spanning-and-missing-cells.html
+FAIL css/css-tables/collapsed-border-background-inset.html [looks like collapsed-border-background-inset-notref.html]
+ok   css/css-tables/collapsed-border-color-change-with-compositing.html
+ok   css/css-tables/collapsed-border-large-rowgroup-001.html
+ok   css/css-tables/collapsed-border-large-rowgroup-002.html
+ok   css/css-tables/collapsed-border-overflow-001.html
+ok   css/css-tables/collapsed-border-overflow-002.html
+ok   css/css-tables/collapsed-border-overflow-003.html
+ok   css/css-tables/collapsed-border-overflow-004.html
+ok   css/css-tables/collapsed-border-overflow-005.html
+ok   css/css-tables/collapsed-border-overflow-006.html
+ok   css/css-tables/collapsed-border-overflow-007.html
+FAIL css/css-tables/collapsed-border-paint-phase-001.html [2500 pixels differ, by 255 at most]
+FAIL css/css-tables/collapsed-border-paint-phase-002.html [10000 pixels differ, by 255 at most]
+ok   css/css-tables/collapsed-border-partial-invalidation-001.html
+ok   css/css-tables/collapsed-border-partial-invalidation-002.html
+ok   css/css-tables/collapsed-border-partial-invalidation-003.html
+FAIL css/css-tables/collapsed-border-positioned-tr-td.html [357 pixels differ, by 255 at most]
+ok   css/css-tables/collapsed-border-remove-cell.html
+ok   css/css-tables/collapsed-border-remove-row-group-first.html
+ok   css/css-tables/collapsed-border-remove-row-group-last.html
+ok   css/css-tables/collapsed-border-remove-row-group-middle.html
+ok   css/css-tables/collapsed-border-remove-row-group-no-cells.html
+ok   css/css-tables/collapsed-border-remove-row-group-only.html
+ok   css/css-tables/collapsed-border-remove-row-group-rowspan.html
+ok   css/css-tables/collapsed-border-remove-row-group-separate.html
+ok   css/css-tables/collapsed-border-remove-row-group-tfoot.html
+ok   css/css-tables/collapsed-border-remove-row-group-thead.html
+ok   css/css-tables/collapsed-border-remove-row-group.html
+ok   css/css-tables/collapsed-border-sideways-rl-rtl-overflow.html
+ok   css/css-tables/collapsed-border-vertical-lr-rtl-overflow.html
+ok   css/css-tables/collapsed-border-vertical-rtl-overflow.html
+ok   css/css-tables/colspan-004.html
+ok   css/css-tables/display-contents-001.html
+ok   css/css-tables/display-contents-002.html
+ok   css/css-tables/display-contents-003.html
+ok   css/css-tables/dynamic-table-cell-block-size-vertical-rl.html
+ok   css/css-tables/dynamic-table-cell-height.html
+ok   css/css-tables/empty-table-height.html
+FAIL css/css-tables/fixed-table-layout-collapsed-border-rtl-001.html [2500 pixels differ, by 255 at most]
+ok   css/css-tables/fixed-table-layout-collapsed-border-rtl-002.html
+ok   css/css-tables/fixup-dynamic-anonymous-inline-table-001.html
+ok   css/css-tables/fixup-dynamic-anonymous-inline-table-002.html
+ok   css/css-tables/fixup-dynamic-anonymous-inline-table-003.html
+ok   css/css-tables/fixup-dynamic-anonymous-table-001.html
+ok   css/css-tables/fixup-dynamic-anonymous-table-002.html
+ok   css/css-tables/height-distribution/extra-height-given-to-all-row-groups-001.html
+ok   css/css-tables/height-distribution/extra-height-given-to-all-row-groups-002.html
+ok   css/css-tables/height-distribution/extra-height-given-to-all-row-groups-005.html
+FAIL css/css-tables/height-distribution/percentage-sizing-of-table-cell-007.html [10000 pixels differ, by 255 at most]
+ok   css/css-tables/height-distribution/percentage-sizing-of-table-cell-children-002.html
+ok   css/css-tables/height-distribution/percentage-sizing-of-table-cell-children-003.html
+ok   css/css-tables/height-distribution/percentage-sizing-of-table-cell-children-004.html
+ok   css/css-tables/height-distribution/percentage-sizing-of-table-cell-children-005.html
+ok   css/css-tables/height-distribution/percentage-sizing-of-table-cell-children-006.html
+ok   css/css-tables/height-distribution/percentage-sizing-of-table-cell-replaced-children-001.html
+ok   css/css-tables/height-distribution/td-different-subpixel-padding-in-same-row-vertical-rl.html
+ok   css/css-tables/height-distribution/td-different-subpixel-padding-in-same-row.html
+ok   css/css-tables/html-display-table.html
+ok   css/css-tables/iframe-display-table-content-insertion.html
+ok   css/css-tables/insert-after-col.html
+ok   css/css-tables/insert-after-colgroup.html
+ok   css/css-tables/internal-containing-block-001.html
+ok   css/css-tables/max-height-table.html
+ok   css/css-tables/min-height-table-2.html
+ok   css/css-tables/min-height-table.html
+ok   css/css-tables/min-max-size-table-content-box.html
+ok   css/css-tables/out-of-order-elements-collapsed-border.html
+ok   css/css-tables/paint/col-change-span-bg-invalidation-001.html
+ok   css/css-tables/paint/col-change-span-bg-invalidation-002.html
+ok   css/css-tables/paint/col-paint-htb-rtl.html
+ok   css/css-tables/paint/col-paint-vrl-rtl.html
+ok   css/css-tables/paint/row-background-paint-remove-last-cell.html
+ok   css/css-tables/paint/table-border-paint-caption-change.html
+FAIL css/css-tables/percent-height-replaced-in-percent-cell-002.html [30000 pixels differ, by 255 at most]
+FAIL css/css-tables/percent-height-replaced-in-percent-cell-003.html [81184 pixels differ, by 255 at most]
+FAIL css/css-tables/percent-height-replaced-in-percent-cell-004.html [81184 pixels differ, by 255 at most]
+ok   css/css-tables/percent-height-table-cell-child.html
+ok   css/css-tables/percent-width-cell-dynamic.html
+FAIL css/css-tables/percentages-grandchildren-quirks-mode-001.html [10000 pixels differ, by 255 at most]
+ok   css/css-tables/percentages-grandchildren-quirks-mode-002.html
+ok   css/css-tables/remove-caption-from-anon-table.html
+ok   css/css-tables/remove-colgroup-from-anon-table.html
+ok   css/css-tables/row-fixed-height-percent-cell-001.html
+ok   css/css-tables/row-group-margin-border-padding.html
+ok   css/css-tables/row-group-order.html
+ok   css/css-tables/row-margin-border-padding.html
+ok   css/css-tables/rowspan-cell-border-after-color.html
+ok   css/css-tables/rules-groups.html
+ok   css/css-tables/subpixel-collapsed-borders-001.html
+ok   css/css-tables/subpixel-collapsed-borders-002.html
+ok   css/css-tables/subpixel-collapsed-borders-003.html
+ok   css/css-tables/subpixel-table-cell-height-001.html
+ok   css/css-tables/subpixel-table-cell-width-001.html
+ok   css/css-tables/subpixel-table-cell-width-002.html
+ok   css/css-tables/subpixel-table-width-001.html
+ok   css/css-tables/table-as-item-cell-percentage-001.html
+ok   css/css-tables/table-as-item-cell-percentage-002.html
+ok   css/css-tables/table-as-item-cell-percentage-003.html
+ok   css/css-tables/table-as-item-cell-percentage-004.html
+FAIL css/css-tables/table-cell-baseline-static-position.html [10000 pixels differ, by 255 at most]
+FAIL css/css-tables/table-cell-child-overflow-measure.html [10000 pixels differ, by 255 at most]
+ok   css/css-tables/table-cell-inline-size-box-sizing-quirks.html
+ok   css/css-tables/table-cell-overflow-auto-scrolled.html
+FAIL css/css-tables/table-cell-overflow-auto.html [2000 pixels differ, by 255 at most]
+ok   css/css-tables/table-cell-overflow-explicit-height-001.html
+FAIL css/css-tables/table-cell-overflow-explicit-height-002.html [42639 pixels differ, by 255 at most]
+ok   css/css-tables/table-cell-tiny-width-excess-width-distribution.html
+ok   css/css-tables/table-cell-width-0-excess-width-distribution.html
+FAIL css/css-tables/table-cell-width-0.html [8639 pixels differ, by 255 at most]
+ok   css/css-tables/table-colspan-percent-auto.html
+ok   css/css-tables/table-has-box-sizing-border-box-001.html
+ok   css/css-tables/table-has-box-sizing-border-box-002.html
+ok   css/css-tables/table-height-distribution-with-border-spacing.html
+FAIL css/css-tables/table-intrinsic-size-001.html [2000 pixels differ, by 255 at most]
+FAIL css/css-tables/table-intrinsic-size-002.html [2000 pixels differ, by 255 at most]
+ok   css/css-tables/table-intrinsic-size-003.html
+ok   css/css-tables/table-intrinsic-size-004.html
+ok   css/css-tables/table-opacity-caption.html
+ok   css/css-tables/table-row-group-color-inheritance-001.html
+FAIL css/css-tables/table-row-group-nested-anonymous-001.html [1295 pixels differ, by 255 at most]
+FAIL css/css-tables/table_grid_size_col_colspan.html [1800 pixels differ, by 255 at most]
+ok   css/css-tables/tentative/border-collapse-spanning-cells-001.html
+ok   css/css-tables/tentative/border-collapse-spanning-cells-002.html
+ok   css/css-tables/tentative/border-collapse-spanning-cells-003.html
+ok   css/css-tables/tentative/border-collapse-spanning-cells-004.html
+FAIL css/css-tables/tentative/collapsed-borders-painting-order-001.html [5000 pixels differ, by 255 at most]
+FAIL css/css-tables/tentative/collapsed-borders-painting-order-002.html [5000 pixels differ, by 255 at most]
+FAIL css/css-tables/tentative/collapsed-borders-painting-order-003.html [5000 pixels differ, by 255 at most]
+FAIL css/css-tables/tentative/collapsed-borders-painting-order-004.html [15000 pixels differ, by 255 at most]
+FAIL css/css-tables/tentative/collapsed-borders-painting-order-005.html [5000 pixels differ, by 255 at most]
+FAIL css/css-tables/tentative/collapsed-borders-painting-order-006.html [5000 pixels differ, by 255 at most]
+FAIL css/css-tables/tentative/collapsed-borders-painting-order-007.html [5000 pixels differ, by 255 at most]
+FAIL css/css-tables/tentative/collapsed-borders-painting-order-008.html [5000 pixels differ, by 255 at most]
+FAIL css/css-tables/tentative/collapsed-borders-painting-order-009.html [5000 pixels differ, by 255 at most]
+FAIL css/css-tables/tentative/collapsed-borders-painting-order-010.html [5000 pixels differ, by 255 at most]
+FAIL css/css-tables/tentative/collapsed-borders-painting-order-011.html [5000 pixels differ, by 255 at most]
+FAIL css/css-tables/tentative/collapsed-borders-painting-order-012.html [5000 pixels differ, by 255 at most]
+FAIL css/css-tables/tentative/collapsed-borders-painting-order-013.html [5000 pixels differ, by 255 at most]
+FAIL css/css-tables/tentative/padding-percentage.html [6575 pixels differ, by 255 at most]
+FAIL css/css-tables/tentative/paint/background-image-column-collapsed.html [34500 pixels differ, by 255 at most]
+FAIL css/css-tables/tentative/paint/background-image-column.html [5712 pixels differ, by 111 at most]
+FAIL css/css-tables/tentative/paint/background-image-row-collapsed.html [8909 pixels differ, by 255 at most]
+FAIL css/css-tables/tentative/paint/background-image-row.html [6600 pixels differ, by 111 at most]
+FAIL css/css-tables/tentative/paint/collapsed-border-large-cell.html [3652 pixels differ, by 255 at most]
+FAIL css/css-tables/tentative/paint/overflow-hidden-table.html [2700 pixels differ, by 255 at most]
+ok   css/css-tables/tentative/section-no-tbody-fixed-distribution.html
+ok   css/css-tables/tentative/section-no-tbody-percent-distribution.html
+ok   css/css-tables/th-text-align.html
+ok   css/css-tables/toggle-row-display-property-001.html
+FAIL css/css-tables/visibility-collapse-border-spacing-001.html [1800 pixels differ, by 255 at most]
+FAIL css/css-tables/visibility-collapse-border-spacing-002.html [30000 pixels differ, by 255 at most]
+FAIL css/css-tables/visibility-collapse-colspan-003.html [669 pixels differ, by 255 at most]
+FAIL css/css-tables/visibility-collapse-rowspan-005.html [1009 pixels differ, by 255 at most]
+ok   css/css-tables/visibility-hidden-collapsed-borders.html
+ok   css/css-tables/whitespace-001.html
+ok   css/css-tables/zero-rowspan-001.html
+ok   css/css-tables/zero-rowspan-002.html

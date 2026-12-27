@@ -1,0 +1,62 @@
+# css/compositing, reference tests: 32 of 60 look the same as their reference.
+# Made by RefTest.
+ok   css/compositing/background-blending/background-blend-mode-gradient-image.html
+FAIL css/compositing/background-blending/background-blend-mode-plus-lighter.html [50000 pixels differ, by 255 at most]
+ok   css/compositing/isolation/isolation-establishes-stacking-context.html
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-animation.html [10000 pixels differ, by 15 at most]
+ok   css/compositing/mix-blend-mode/mix-blend-mode-blended-element-interposed.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-blended-element-overflow-hidden-and-border-radius.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-blended-element-overflow-scroll.html
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-blended-element-with-transparent-pixels.html [4400 pixels differ, by 255 at most]
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-blended-with-3D-transform.html [23920 pixels differ, by 255 at most]
+ok   css/compositing/mix-blend-mode/mix-blend-mode-blended-with-transform-and-perspective.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-blending-with-sibling.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-border-image.html
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-both-parent-and-blended-with-3D-transform.html [22880 pixels differ, by 255 at most]
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-canvas-parent.html [10000 pixels differ, by 255 at most]
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-canvas-sibling.html [10000 pixels differ, by 255 at most]
+ok   css/compositing/mix-blend-mode/mix-blend-mode-filter.html
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-iframe-parent.html [10000 pixels differ, by 255 at most]
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-iframe-sibling.html [10000 pixels differ, by 255 at most]
+ok   css/compositing/mix-blend-mode/mix-blend-mode-image.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-intermediate-element-overflow-hidden-and-border-radius.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-mask.html
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-overflowing-child-of-blended-element.html [4400 pixels differ, by 255 at most]
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-overflowing-child.html [7500 pixels differ, by 211 at most]
+ok   css/compositing/mix-blend-mode/mix-blend-mode-paragraph-background-image.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-paragraph.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-parent-element-overflow-hidden-and-border-radius-2.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-parent-element-overflow-hidden-and-border-radius.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-parent-element-overflow-scroll-blended-position-fixed.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-parent-element-overflow-scroll.html
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-parent-with-3D-transform.html [24160 pixels differ, by 255 at most]
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-parent-with-border-radius.html [2356 pixels differ, by 211 at most]
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-parent-with-text.html [9895 pixels differ, by 211 at most]
+ok   css/compositing/mix-blend-mode/mix-blend-mode-plus-lighter-basic.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-plus-lighter-svg-basic.html
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-plus-lighter-svg.html [10000 pixels differ, by 1 at most]
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-plus-lighter.html [10000 pixels differ, by 1 at most]
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-root-element-group.html [40000 pixels differ, by 128 at most]
+ok   css/compositing/mix-blend-mode/mix-blend-mode-rotated-clip.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-script.html
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-sibling-with-3D-transform.html [12125 pixels differ, by 255 at most]
+ok   css/compositing/mix-blend-mode/mix-blend-mode-simple.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-stacking-context-001.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-stacking-context-002.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-stacking-context-creates-isolation.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-svg.html
+ok   css/compositing/mix-blend-mode/mix-blend-mode-video-sibling.html
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-video.html [looks like mix-blend-mode-video-notref.html]
+FAIL css/compositing/mix-blend-mode/mix-blend-mode-with-transform-and-preserve-3D.html [8798 pixels differ, by 255 at most]
+FAIL css/compositing/root-element-background-image-transparency-001.html [244800 pixels differ, by 128 at most]
+FAIL css/compositing/root-element-background-image-transparency-002.html [244800 pixels differ, by 128 at most]
+FAIL css/compositing/root-element-background-image-transparency-003.html [244800 pixels differ, by 128 at most]
+FAIL css/compositing/root-element-background-image-transparency-004.html [244800 pixels differ, by 128 at most]
+FAIL css/compositing/root-element-background-margin-opacity.html [10000 pixels differ, by 128 at most]
+ok   css/compositing/root-element-background-transparency.html
+ok   css/compositing/root-element-blend-mode.html
+FAIL css/compositing/root-element-filter.html [477500 pixels differ, by 255 at most]
+ok   css/compositing/root-element-opacity-change.html
+FAIL css/compositing/root-element-opacity.html [480000 pixels differ, by 34 at most]
+FAIL css/compositing/svg/mix-blend-mode-in-svg-image.html [10000 pixels differ, by 255 at most]
+ok   css/compositing/svg/mix-blend-mode-svg-rectangle.html

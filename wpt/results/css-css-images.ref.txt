@@ -1,0 +1,497 @@
+# css/css-images, reference tests: 218 of 495 look the same as their reference.
+# Made by RefTest.
+ok   css/css-images/color-stop-color-mix-currentcolor-invalidation.html
+FAIL css/css-images/color-stop-color-mix-variadic-currentcolor-invalidation.html [5000 pixels differ, by 255 at most]
+FAIL css/css-images/color-stop-color-mix-variadic.html [2500 pixels differ, by 255 at most]
+FAIL css/css-images/color-stop-contrast-color-currentcolor-invalidation.html [9216 pixels differ, by 255 at most]
+ok   css/css-images/color-stop-currentcolor-invalidation.html
+ok   css/css-images/color-stop-currentcolor.html
+ok   css/css-images/color-stop-light-dark-currentcolor-invalidation.html
+ok   css/css-images/color-stop-relative-color-currentcolor-invalidation.html
+ok   css/css-images/conic-gradient-angle-negative.html
+ok   css/css-images/conic-gradient-angle.html
+ok   css/css-images/conic-gradient-calc-angle-percentage.html
+ok   css/css-images/conic-gradient-center.html
+FAIL css/css-images/conic-gradient-color-with-sibling-index.html [10000 pixels differ, by 255 at most]
+FAIL css/css-images/conic-gradient-line-height-relative-units-001.html [7161 pixels differ, by 255 at most]
+FAIL css/css-images/conic-gradient-line-height-relative-units-002.html [2856 pixels differ, by 255 at most]
+FAIL css/css-images/conic-gradient-line-height-relative-units-003.html [7161 pixels differ, by 255 at most]
+FAIL css/css-images/conic-gradient-line-height-relative-units-004.html [2856 pixels differ, by 255 at most]
+ok   css/css-images/conic-gradient-math-function-percentage.html
+FAIL css/css-images/cross-fade-basic.html [7500 pixels differ, by 255 at most]
+FAIL css/css-images/cross-fade-natural-size-gradients.html [20000 pixels differ, by 255 at most]
+FAIL css/css-images/cross-fade-natural-size-image-and-gradient.html [10000 pixels differ, by 255 at most]
+FAIL css/css-images/cross-fade-natural-size.html [42591 pixels differ, by 255 at most]
+FAIL css/css-images/cross-fade-premultiplied-alpha.html [40000 pixels differ, by 128 at most]
+FAIL css/css-images/cross-fade-svg-view-fragment.html [20000 pixels differ, by 255 at most]
+FAIL css/css-images/cross-fade-target-alpha.html [250000 pixels differ, by 137 at most]
+FAIL css/css-images/css-image-fallbacks-and-annotations.html [40000 pixels differ, by 255 at most]
+FAIL css/css-images/css-image-fallbacks-and-annotations002.html [40000 pixels differ, by 255 at most]
+FAIL css/css-images/css-image-fallbacks-and-annotations003.html [40000 pixels differ, by 255 at most]
+FAIL css/css-images/css-image-fallbacks-and-annotations004.html [40000 pixels differ, by 255 at most]
+FAIL css/css-images/css-image-fallbacks-and-annotations005.html [41526 pixels differ, by 255 at most]
+ok   css/css-images/gradient-border-box.html
+ok   css/css-images/gradient-button.html
+ok   css/css-images/gradient-content-box.html
+ok   css/css-images/gradient-move-stops.html
+ok   css/css-images/gradient-refcrash.html
+FAIL css/css-images/gradient/color-mix-variadic-gradient.html [12000 pixels differ, by 254 at most]
+ok   css/css-images/gradient/color-scheme-dependent-color-stops.html
+ok   css/css-images/gradient/conic-gradient-001.html
+FAIL css/css-images/gradient/css-color-4-colors-default-to-oklab-gradient.html [11300 pixels differ, by 15 at most]
+FAIL css/css-images/gradient/css-color-4-colors-with-calc-default-to-oklab-gradient.html [24000 pixels differ, by 255 at most]
+ok   css/css-images/gradient/display-p3-linear-gradient.html
+ok   css/css-images/gradient/gradient-analogous-missing-components-001.html
+ok   css/css-images/gradient/gradient-analogous-missing-components-002.html
+ok   css/css-images/gradient/gradient-analogous-missing-components-003.html
+FAIL css/css-images/gradient/gradient-analogous-missing-components-004.html [19912 pixels differ, by 97 at most]
+FAIL css/css-images/gradient/gradient-decreasing-hue-hsl.html [18000 pixels differ, by 14 at most]
+FAIL css/css-images/gradient/gradient-decreasing-hue-lch.html [33600 pixels differ, by 48 at most]
+ok   css/css-images/gradient/gradient-display-p3-repeat-001.html
+ok   css/css-images/gradient/gradient-display-p3-repeat-002.html
+ok   css/css-images/gradient/gradient-display-p3-repeat-003.html
+ok   css/css-images/gradient/gradient-display-p3-repeat-004.html
+ok   css/css-images/gradient/gradient-display-p3-repeat-005.html
+ok   css/css-images/gradient/gradient-display-p3-repeat-006.html
+FAIL css/css-images/gradient/gradient-display-p3-repeat-007.html [2880 pixels differ, by 255 at most]
+ok   css/css-images/gradient/gradient-display-p3-repeat-008.html
+ok   css/css-images/gradient/gradient-display-p3-repeat-009.html
+ok   css/css-images/gradient/gradient-display-p3-repeat-010.html
+ok   css/css-images/gradient/gradient-eval-001.html
+ok   css/css-images/gradient/gradient-eval-002.html
+ok   css/css-images/gradient/gradient-eval-003.html
+FAIL css/css-images/gradient/gradient-eval-004.html [10000 pixels differ, by 28 at most]
+ok   css/css-images/gradient/gradient-eval-005.html
+ok   css/css-images/gradient/gradient-eval-006.html
+ok   css/css-images/gradient/gradient-eval-007.html
+ok   css/css-images/gradient/gradient-eval-008.html
+ok   css/css-images/gradient/gradient-eval-009.html
+ok   css/css-images/gradient/gradient-eval-predefined-color-spaces.html
+ok   css/css-images/gradient/gradient-hue-direction.html
+FAIL css/css-images/gradient/gradient-increasing-hue-hsl.html [17500 pixels differ, by 14 at most]
+FAIL css/css-images/gradient/gradient-increasing-hue-lch.html [34000 pixels differ, by 48 at most]
+ok   css/css-images/gradient/gradient-infinity-001.html
+ok   css/css-images/gradient/gradient-infinity-002.html
+FAIL css/css-images/gradient/gradient-infinity-003.html [11891 pixels differ, by 255 at most]
+FAIL css/css-images/gradient/gradient-longer-hue-hsl-001.html [800 pixels differ, by 1 at most]
+FAIL css/css-images/gradient/gradient-longer-hue-hsl-002.html [320 pixels differ, by 1 at most]
+ok   css/css-images/gradient/gradient-longer-hue-hsl-003.html
+ok   css/css-images/gradient/gradient-longer-hue-hsl-004.html
+ok   css/css-images/gradient/gradient-longer-hue-hsl-005.html
+FAIL css/css-images/gradient/gradient-longer-hue-hsl-006.html [320 pixels differ, by 1 at most]
+ok   css/css-images/gradient/gradient-longer-hue-hsl-007.html
+ok   css/css-images/gradient/gradient-longer-hue-hsl-008.html
+ok   css/css-images/gradient/gradient-longer-hue-hsl-009.html
+ok   css/css-images/gradient/gradient-longer-hue-hsl-010.html
+ok   css/css-images/gradient/gradient-longer-hue-hsl-011.html
+ok   css/css-images/gradient/gradient-longer-hue-hsl-012.html
+ok   css/css-images/gradient/gradient-longer-hue-hsl-013.html
+FAIL css/css-images/gradient/gradient-longer-hue-lch-001.html [2240 pixels differ, by 8 at most]
+FAIL css/css-images/gradient/gradient-longer-hue-lch-002.html [1160 pixels differ, by 9 at most]
+ok   css/css-images/gradient/gradient-longer-hue-lch-003.html
+ok   css/css-images/gradient/gradient-longer-hue-lch-004.html
+ok   css/css-images/gradient/gradient-longer-hue-lch-005.html
+FAIL css/css-images/gradient/gradient-longer-hue-lch-006.html [1160 pixels differ, by 9 at most]
+ok   css/css-images/gradient/gradient-longer-hue-lch-007.html
+ok   css/css-images/gradient/gradient-longer-hue-lch-008.html
+ok   css/css-images/gradient/gradient-longer-hue-lch-009.html
+ok   css/css-images/gradient/gradient-longer-hue-lch-010.html
+ok   css/css-images/gradient/gradient-longer-hue-lch-011.html
+ok   css/css-images/gradient/gradient-longer-hue-lch-012.html
+FAIL css/css-images/gradient/gradient-none-interpolation.html [100900 pixels differ, by 255 at most]
+ok   css/css-images/gradient/gradient-powerless-hue-hsl.html
+ok   css/css-images/gradient/gradient-powerless-hue-hwb.html
+ok   css/css-images/gradient/gradient-powerless-hue-lch.html
+ok   css/css-images/gradient/gradient-powerless-hue-oklch.html
+ok   css/css-images/gradient/gradient-single-stop-001.html
+ok   css/css-images/gradient/gradient-single-stop-002.html
+ok   css/css-images/gradient/gradient-single-stop-003.html
+ok   css/css-images/gradient/gradient-single-stop-004.html
+ok   css/css-images/gradient/gradient-single-stop-005.html
+ok   css/css-images/gradient/gradient-single-stop-006.html
+ok   css/css-images/gradient/gradient-single-stop-007.html
+ok   css/css-images/gradient/gradient-single-stop-008.html
+ok   css/css-images/gradient/gradient-single-stop-decreasing-hue-hsl.html
+ok   css/css-images/gradient/gradient-single-stop-decreasing-hue-oklch.html
+ok   css/css-images/gradient/gradient-single-stop-increasing-hue-hsl.html
+ok   css/css-images/gradient/gradient-single-stop-increasing-hue-oklch.html
+ok   css/css-images/gradient/gradient-single-stop-longer-hue-hsl-002.html
+ok   css/css-images/gradient/gradient-single-stop-longer-hue-hsl.html
+ok   css/css-images/gradient/gradient-single-stop-longer-hue-oklch.html
+ok   css/css-images/gradient/gradient-single-stop-none-interpolation.html
+ok   css/css-images/gradient/gradient-to-transparent.html
+ok   css/css-images/gradient/legacy-color-gradient.html
+FAIL css/css-images/gradient/legacy-color-with-calc-gradient.html [96000 pixels differ, by 255 at most]
+ok   css/css-images/gradient/linear-gradient-relative-currentcolor-stop.html
+FAIL css/css-images/gradient/oklab-gradient.html [11300 pixels differ, by 15 at most]
+ok   css/css-images/gradient/relative-color-default-to-oklab-gradient.html
+ok   css/css-images/gradient/repeating-gradient-hsl-and-oklch.html
+ok   css/css-images/gradient/srgb-gradient.html
+ok   css/css-images/gradient/srgb-linear-gradient.html
+ok   css/css-images/gradient/xyz-gradient.html
+ok   css/css-images/gradients-with-border.html
+ok   css/css-images/gradients-with-transparent.html
+FAIL css/css-images/image-color-background-combined.html [14800 pixels differ, by 255 at most]
+FAIL css/css-images/image-color-background-position.html [10000 pixels differ, by 255 at most]
+FAIL css/css-images/image-color-background-repeat.html [90000 pixels differ, by 255 at most]
+FAIL css/css-images/image-color-background-size.html [42500 pixels differ, by 255 at most]
+FAIL css/css-images/image-color-basic.html [40000 pixels differ, by 255 at most]
+FAIL css/css-images/image-color-cross-fade.html [20000 pixels differ, by 255 at most]
+FAIL css/css-images/image-color-currentcolor.html [10000 pixels differ, by 255 at most]
+FAIL css/css-images/image-color-layered.html [20000 pixels differ, by 255 at most]
+FAIL css/css-images/image-light-dark.html [40000 pixels differ, by 255 at most]
+FAIL css/css-images/image-orientation/image-orientation-background-image.html [5022 pixels differ, by 255 at most]
+ok   css/css-images/image-orientation/image-orientation-background-position.html
+ok   css/css-images/image-orientation/image-orientation-background-properties-border-radius.html
+ok   css/css-images/image-orientation/image-orientation-background-properties.html
+FAIL css/css-images/image-orientation/image-orientation-border-image.html [3400 pixels differ, by 255 at most]
+ok   css/css-images/image-orientation/image-orientation-default.html
+FAIL css/css-images/image-orientation/image-orientation-exif-png-2.html [22427 pixels differ, by 255 at most]
+FAIL css/css-images/image-orientation/image-orientation-exif-png-3.html [22427 pixels differ, by 255 at most]
+FAIL css/css-images/image-orientation/image-orientation-exif-png.html [22427 pixels differ, by 255 at most]
+ok   css/css-images/image-orientation/image-orientation-from-image-composited-dynamic1.html
+FAIL css/css-images/image-orientation/image-orientation-from-image-composited-dynamic2.html [55019 pixels differ, by 255 at most]
+ok   css/css-images/image-orientation/image-orientation-from-image-composited.html
+ok   css/css-images/image-orientation/image-orientation-from-image-content-images.html
+ok   css/css-images/image-orientation/image-orientation-from-image-dynamic1.html
+FAIL css/css-images/image-orientation/image-orientation-from-image-dynamic2.html [55019 pixels differ, by 255 at most]
+FAIL css/css-images/image-orientation/image-orientation-from-image-embedded-content.html [23933 pixels differ, by 255 at most]
+ok   css/css-images/image-orientation/image-orientation-from-image.html
+ok   css/css-images/image-orientation/image-orientation-iframe.html
+ok   css/css-images/image-orientation/image-orientation-img-object-fit.html
+FAIL css/css-images/image-orientation/image-orientation-list-style-image.html [5022 pixels differ, by 255 at most]
+FAIL css/css-images/image-orientation/image-orientation-mask-image.html [5012 pixels differ, by 145 at most]
+FAIL css/css-images/image-orientation/image-orientation-none-background-repeat.html [73274 pixels differ, by 255 at most]
+FAIL css/css-images/image-orientation/image-orientation-none-border-image-repeat.html [47139 pixels differ, by 255 at most]
+FAIL css/css-images/image-orientation/image-orientation-none-content-images.html [51119 pixels differ, by 255 at most]
+FAIL css/css-images/image-orientation/image-orientation-none-cross-origin-canvas-bitmaprenderer.html [still waits]
+ok   css/css-images/image-orientation/image-orientation-none-cross-origin-canvas-pattern.html
+ok   css/css-images/image-orientation/image-orientation-none-cross-origin-canvas.html
+FAIL css/css-images/image-orientation/image-orientation-none-cross-origin-svg.html [still waits]
+FAIL css/css-images/image-orientation/image-orientation-none-cross-origin.html [still waits]
+FAIL css/css-images/image-orientation/image-orientation-none-image-document.html [43106 pixels differ, by 255 at most]
+FAIL css/css-images/image-orientation/image-orientation-none.html [55019 pixels differ, by 255 at most]
+ok   css/css-images/image-orientation/svg-image-orientation-aspect-ratio.html
+FAIL css/css-images/image-orientation/svg-image-orientation-none.html [42543 pixels differ, by 255 at most]
+ok   css/css-images/image-orientation/svg-image-orientation.html
+ok   css/css-images/image-rendering-border-image.html
+ok   css/css-images/image-rendering-mixed-scaled.html
+ok   css/css-images/image-set/image-set-all-options-invalid.html
+ok   css/css-images/image-set/image-set-calc-x-rendering-2.html
+ok   css/css-images/image-set/image-set-calc-x-rendering.html
+FAIL css/css-images/image-set/image-set-conic-gradient-rendering.html [10000 pixels differ, by 255 at most]
+ok   css/css-images/image-set/image-set-content-rendering.html
+ok   css/css-images/image-set/image-set-dpcm-rendering.html
+ok   css/css-images/image-set/image-set-dpi-rendering-2.html
+ok   css/css-images/image-set/image-set-dpi-rendering.html
+ok   css/css-images/image-set/image-set-dppx-rendering.html
+ok   css/css-images/image-set/image-set-empty-url-rendering.html
+ok   css/css-images/image-set/image-set-first-match-rendering.html
+FAIL css/css-images/image-set/image-set-linear-gradient-rendering.html [10000 pixels differ, by 254 at most]
+ok   css/css-images/image-set/image-set-negative-resolution-rendering-2.html
+FAIL css/css-images/image-set/image-set-negative-resolution-rendering-3.html [10000 pixels differ, by 255 at most]
+ok   css/css-images/image-set/image-set-negative-resolution-rendering.html
+ok   css/css-images/image-set/image-set-no-res-rendering-2.html
+ok   css/css-images/image-set/image-set-no-res-rendering.html
+ok   css/css-images/image-set/image-set-no-url-rendering.html
+FAIL css/css-images/image-set/image-set-radial-gradient-rendering.html [10000 pixels differ, by 254 at most]
+ok   css/css-images/image-set/image-set-rendering-2.html
+ok   css/css-images/image-set/image-set-rendering.html
+FAIL css/css-images/image-set/image-set-repeating-conic-gradient-rendering.html [10000 pixels differ, by 255 at most]
+FAIL css/css-images/image-set/image-set-repeating-linear-gradient-rendering.html [10000 pixels differ, by 255 at most]
+FAIL css/css-images/image-set/image-set-repeating-radial-gradient-rendering.html [10000 pixels differ, by 255 at most]
+FAIL css/css-images/image-set/image-set-resolution-001.html [20000 pixels differ, by 255 at most]
+ok   css/css-images/image-set/image-set-resolution-002.html
+FAIL css/css-images/image-set/image-set-resolution-003.html [20000 pixels differ, by 255 at most]
+FAIL css/css-images/image-set/image-set-resolution-svg-background-border.html [4248 pixels differ, by 255 at most]
+FAIL css/css-images/image-set/image-set-resolution-svg.html [60000 pixels differ, by 255 at most]
+FAIL css/css-images/image-set/image-set-type-first-match-rendering.html [10000 pixels differ, by 255 at most]
+ok   css/css-images/image-set/image-set-type-rendering-2.html
+ok   css/css-images/image-set/image-set-type-rendering-3.html
+ok   css/css-images/image-set/image-set-type-rendering.html
+FAIL css/css-images/image-set/image-set-type-skip-unsupported-rendering.html [10000 pixels differ, by 255 at most]
+FAIL css/css-images/image-set/image-set-type-unsupported-rendering-2.html [10000 pixels differ, by 255 at most]
+FAIL css/css-images/image-set/image-set-type-unsupported-rendering.html [10000 pixels differ, by 255 at most]
+ok   css/css-images/image-set/image-set-unordered-res-rendering.html
+FAIL css/css-images/image-set/image-set-zero-resolution-rendering-2.html [10000 pixels differ, by 255 at most]
+FAIL css/css-images/image-set/image-set-zero-resolution-rendering.html [10000 pixels differ, by 255 at most]
+ok   css/css-images/infinite-radial-gradient-refcrash.html
+ok   css/css-images/linear-gradient-1.html
+ok   css/css-images/linear-gradient-2.html
+ok   css/css-images/linear-gradient-body-sibling-index.html
+ok   css/css-images/linear-gradient-calc-em-units.html
+ok   css/css-images/linear-gradient-non-square.html
+ok   css/css-images/linear-gradient-sibling-index.html
+ok   css/css-images/linear-gradient-viewport-units-invalidation.html
+ok   css/css-images/multiple-position-color-stop-conic-2.html
+ok   css/css-images/multiple-position-color-stop-conic.html
+ok   css/css-images/multiple-position-color-stop-linear-2.html
+ok   css/css-images/multiple-position-color-stop-linear.html
+ok   css/css-images/multiple-position-color-stop-radial-2.html
+ok   css/css-images/multiple-position-color-stop-radial.html
+ok   css/css-images/normalization-conic-2.html
+FAIL css/css-images/normalization-conic-degenerate.html [5000 pixels differ, by 255 at most]
+ok   css/css-images/normalization-conic.html
+ok   css/css-images/normalization-linear-2.html
+ok   css/css-images/normalization-linear-degenerate.html
+ok   css/css-images/normalization-linear.html
+ok   css/css-images/normalization-radial-2.html
+ok   css/css-images/normalization-radial-3.html
+ok   css/css-images/normalization-radial-4.html
+ok   css/css-images/normalization-radial-degenerate.html
+ok   css/css-images/normalization-radial.html
+FAIL css/css-images/object-fit-change-svg-001o.html [5128 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-contain-png-001c.html [still waits]
+FAIL css/css-images/object-fit-contain-png-001e.html [11784 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-contain-png-001i.html
+FAIL css/css-images/object-fit-contain-png-001o.html [11784 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-contain-png-001p.html [11784 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-contain-png-002c.html [still waits]
+FAIL css/css-images/object-fit-contain-png-002e.html [11696 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-contain-png-002i.html
+FAIL css/css-images/object-fit-contain-png-002o.html [11696 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-contain-png-002p.html [11696 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-contain-svg-001e.html [11784 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-contain-svg-001i.html
+FAIL css/css-images/object-fit-contain-svg-001o.html [11784 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-contain-svg-001p.html [11784 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-contain-svg-002e.html [11696 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-contain-svg-002i.html
+FAIL css/css-images/object-fit-contain-svg-002o.html [11696 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-contain-svg-002p.html [11696 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-contain-svg-003e.html [11784 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-contain-svg-003i.html
+FAIL css/css-images/object-fit-contain-svg-003o.html [11784 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-contain-svg-003p.html [11784 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-contain-svg-004e.html [11696 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-contain-svg-004i.html
+FAIL css/css-images/object-fit-contain-svg-004o.html [11696 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-contain-svg-004p.html [11696 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-contain-svg-005e.html [11784 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-contain-svg-005i.html
+FAIL css/css-images/object-fit-contain-svg-005o.html [11784 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-contain-svg-005p.html [11784 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-contain-svg-006e.html [11696 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-contain-svg-006i.html
+FAIL css/css-images/object-fit-contain-svg-006o.html [11696 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-contain-svg-006p.html [11696 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-contain-svg-zero-height.html [5000 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-cover-png-001c.html [still waits]
+FAIL css/css-images/object-fit-cover-png-001e.html [21430 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-cover-png-001i.html
+FAIL css/css-images/object-fit-cover-png-001o.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-cover-png-001p.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-cover-png-002c.html [still waits]
+FAIL css/css-images/object-fit-cover-png-002e.html [21430 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-cover-png-002i.html
+FAIL css/css-images/object-fit-cover-png-002o.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-cover-png-002p.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-cover-svg-001e.html [21430 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-cover-svg-001i.html
+FAIL css/css-images/object-fit-cover-svg-001o.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-cover-svg-001p.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-cover-svg-002e.html [21430 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-cover-svg-002i.html
+FAIL css/css-images/object-fit-cover-svg-002o.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-cover-svg-002p.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-cover-svg-003e.html [21430 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-cover-svg-003i.html
+FAIL css/css-images/object-fit-cover-svg-003o.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-cover-svg-003p.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-cover-svg-004e.html [21430 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-cover-svg-004i.html
+FAIL css/css-images/object-fit-cover-svg-004o.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-cover-svg-004p.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-cover-svg-005e.html [21430 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-cover-svg-005i.html
+FAIL css/css-images/object-fit-cover-svg-005o.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-cover-svg-005p.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-cover-svg-006e.html [21430 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-cover-svg-006i.html
+FAIL css/css-images/object-fit-cover-svg-006o.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-cover-svg-006p.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-dyn-aspect-ratio-001.html [5696 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-dyn-aspect-ratio-002.html [5696 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-embedded-svg-dynamic-change.html [still waits]
+FAIL css/css-images/object-fit-embedded-svg-root-will-change-dynamic-change.html [still waits]
+FAIL css/css-images/object-fit-embedded-svg-root-will-change.html [2816 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-embedded-svg-will-change.html [2176 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-fill-png-001c.html [still waits]
+FAIL css/css-images/object-fit-fill-png-001e.html [21430 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-fill-png-001i.html
+FAIL css/css-images/object-fit-fill-png-001o.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-fill-png-001p.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-fill-png-002c.html [still waits]
+FAIL css/css-images/object-fit-fill-png-002e.html [21430 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-fill-png-002i.html
+FAIL css/css-images/object-fit-fill-png-002o.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-fill-png-002p.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-fill-svg-001e.html [21430 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-fill-svg-001i.html
+FAIL css/css-images/object-fit-fill-svg-001o.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-fill-svg-001p.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-fill-svg-002e.html [21430 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-fill-svg-002i.html
+FAIL css/css-images/object-fit-fill-svg-002o.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-fill-svg-002p.html [21430 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-fill-svg-003e.html [11776 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-fill-svg-003i.html
+FAIL css/css-images/object-fit-fill-svg-003o.html [11776 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-fill-svg-003p.html [11776 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-fill-svg-004e.html [11696 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-fill-svg-004i.html
+FAIL css/css-images/object-fit-fill-svg-004o.html [11696 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-fill-svg-004p.html [11696 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-fill-svg-005e.html [11776 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-fill-svg-005i.html
+FAIL css/css-images/object-fit-fill-svg-005o.html [11776 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-fill-svg-005p.html [11776 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-fill-svg-006e.html [11696 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-fill-svg-006i.html
+FAIL css/css-images/object-fit-fill-svg-006o.html [11696 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-fill-svg-006p.html [11696 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-fill-svg-with-natural-size-and-viewbox.html
+FAIL css/css-images/object-fit-none-png-001c.html [still waits]
+FAIL css/css-images/object-fit-none-png-001e.html [2194 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-none-png-001i.html
+FAIL css/css-images/object-fit-none-png-001o.html [2194 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-none-png-001p.html [2194 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-none-png-002c.html [still waits]
+FAIL css/css-images/object-fit-none-png-002e.html [2194 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-none-png-002i.html
+FAIL css/css-images/object-fit-none-png-002o.html [2194 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-none-png-002p.html [2194 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-none-svg-001e.html [2194 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-none-svg-001i.html
+FAIL css/css-images/object-fit-none-svg-001o.html [2194 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-none-svg-001p.html [2194 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-none-svg-002e.html [2194 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-none-svg-002i.html
+FAIL css/css-images/object-fit-none-svg-002o.html [2194 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-none-svg-002p.html [2194 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-none-svg-003e.html [11784 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-none-svg-003i.html
+FAIL css/css-images/object-fit-none-svg-003o.html [11784 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-none-svg-003p.html [11784 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-none-svg-004e.html [11696 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-none-svg-004i.html
+FAIL css/css-images/object-fit-none-svg-004o.html [11696 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-none-svg-004p.html [11696 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-none-svg-005e.html [2194 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-none-svg-005i.html
+FAIL css/css-images/object-fit-none-svg-005o.html [2194 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-none-svg-005p.html [2194 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-none-svg-006e.html [2194 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-none-svg-006i.html
+FAIL css/css-images/object-fit-none-svg-006o.html [2194 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-none-svg-006p.html [2194 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-none-svg-width-only.html
+FAIL css/css-images/object-fit-scale-down-png-001c.html [still waits]
+FAIL css/css-images/object-fit-scale-down-png-001e.html [2008 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-scale-down-png-001i.html
+FAIL css/css-images/object-fit-scale-down-png-001o.html [2008 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-scale-down-png-001p.html [2008 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-scale-down-png-002c.html [still waits]
+FAIL css/css-images/object-fit-scale-down-png-002e.html [2000 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-scale-down-png-002i.html
+FAIL css/css-images/object-fit-scale-down-png-002o.html [2000 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-scale-down-png-002p.html [2000 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-scale-down-svg-001e.html [2008 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-scale-down-svg-001i.html
+FAIL css/css-images/object-fit-scale-down-svg-001o.html [2008 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-scale-down-svg-001p.html [2008 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-scale-down-svg-002e.html [2000 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-scale-down-svg-002i.html
+FAIL css/css-images/object-fit-scale-down-svg-002o.html [2000 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-scale-down-svg-002p.html [2000 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-scale-down-svg-003e.html [11784 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-scale-down-svg-003i.html
+FAIL css/css-images/object-fit-scale-down-svg-003o.html [11784 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-scale-down-svg-003p.html [11784 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-scale-down-svg-004e.html [11696 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-scale-down-svg-004i.html
+FAIL css/css-images/object-fit-scale-down-svg-004o.html [11696 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-scale-down-svg-004p.html [11696 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-scale-down-svg-005e.html [2008 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-scale-down-svg-005i.html
+FAIL css/css-images/object-fit-scale-down-svg-005o.html [2008 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-scale-down-svg-005p.html [2008 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-scale-down-svg-006e.html [2000 pixels differ, by 255 at most]
+ok   css/css-images/object-fit-scale-down-svg-006i.html
+FAIL css/css-images/object-fit-scale-down-svg-006o.html [2000 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-scale-down-svg-006p.html [2000 pixels differ, by 255 at most]
+FAIL css/css-images/object-fit-stale-image-while-revalidating.html [still waits]
+ok   css/css-images/object-fit-svg-no-natural-dimensions.html
+FAIL css/css-images/object-position-png-001c.html [still waits]
+FAIL css/css-images/object-position-png-001e.html [1360 pixels differ, by 211 at most]
+FAIL css/css-images/object-position-png-001i.html [20 pixels differ, by 26 at most]
+FAIL css/css-images/object-position-png-001o.html [1360 pixels differ, by 211 at most]
+FAIL css/css-images/object-position-png-001p.html [1360 pixels differ, by 211 at most]
+FAIL css/css-images/object-position-png-002c.html [still waits]
+FAIL css/css-images/object-position-png-002e.html [1360 pixels differ, by 211 at most]
+FAIL css/css-images/object-position-png-002i.html [20 pixels differ, by 21 at most]
+FAIL css/css-images/object-position-png-002o.html [1360 pixels differ, by 211 at most]
+FAIL css/css-images/object-position-png-002p.html [1360 pixels differ, by 211 at most]
+FAIL css/css-images/object-position-svg-001e.html [1360 pixels differ, by 211 at most]
+FAIL css/css-images/object-position-svg-001i.html [220 pixels differ, by 181 at most]
+FAIL css/css-images/object-position-svg-001o.html [1360 pixels differ, by 211 at most]
+FAIL css/css-images/object-position-svg-001p.html [1360 pixels differ, by 211 at most]
+FAIL css/css-images/object-position-svg-002e.html [1360 pixels differ, by 211 at most]
+FAIL css/css-images/object-position-svg-002i.html [220 pixels differ, by 138 at most]
+FAIL css/css-images/object-position-svg-002o.html [1360 pixels differ, by 211 at most]
+FAIL css/css-images/object-position-svg-002p.html [1360 pixels differ, by 211 at most]
+FAIL css/css-images/object-view-box-auto-size-relayout.html [still waits]
+FAIL css/css-images/object-view-box-contain-intrinsic-size.html [3603 pixels differ, by 255 at most]
+FAIL css/css-images/object-view-box-embedded-svg-dynamic-change.html [still waits]
+ok   css/css-images/object-view-box-empty-bounds.html
+ok   css/css-images/object-view-box-fit-contain-canvas.html
+FAIL css/css-images/object-view-box-fit-contain-img.html [20646 pixels differ, by 255 at most]
+FAIL css/css-images/object-view-box-fit-contain-svg-object.html [30255 pixels differ, by 127 at most]
+FAIL css/css-images/object-view-box-fit-contain-svg.html [20625 pixels differ, by 255 at most]
+ok   css/css-images/object-view-box-fit-contain-video.html
+ok   css/css-images/object-view-box-fit-cover-canvas.html
+FAIL css/css-images/object-view-box-fit-cover-img.html [5235 pixels differ, by 255 at most]
+ok   css/css-images/object-view-box-fit-cover-svg-object.html
+FAIL css/css-images/object-view-box-fit-cover-svg.html [5100 pixels differ, by 255 at most]
+ok   css/css-images/object-view-box-fit-cover-video.html
+FAIL css/css-images/object-view-box-fit-fill-canvas.html [225075 pixels differ, by 127 at most]
+FAIL css/css-images/object-view-box-fit-fill-img.html [31947 pixels differ, by 255 at most]
+FAIL css/css-images/object-view-box-fit-fill-svg-object.html [29230 pixels differ, by 127 at most]
+FAIL css/css-images/object-view-box-fit-fill-svg.html [31921 pixels differ, by 255 at most]
+FAIL css/css-images/object-view-box-fit-fill-video.html [31225 pixels differ, by 127 at most]
+ok   css/css-images/object-view-box-fit-none-canvas.html
+FAIL css/css-images/object-view-box-fit-none-img.html [6521 pixels differ, by 255 at most]
+FAIL css/css-images/object-view-box-fit-none-svg-object.html [9930 pixels differ, by 127 at most]
+FAIL css/css-images/object-view-box-fit-none-svg.html [6500 pixels differ, by 255 at most]
+ok   css/css-images/object-view-box-fit-none-video.html
+ok   css/css-images/object-view-box-iframe.html
+ok   css/css-images/object-view-box-negative-bounds.html
+FAIL css/css-images/object-view-box-property-changed.html [5000 pixels differ, by 255 at most]
+ok   css/css-images/object-view-box-rect-auto.html
+FAIL css/css-images/object-view-box-rect-percentage.html [5000 pixels differ, by 255 at most]
+FAIL css/css-images/object-view-box-rect.html [5000 pixels differ, by 255 at most]
+ok   css/css-images/object-view-box-same-size.html
+FAIL css/css-images/object-view-box-size-containment.html [2464 pixels differ, by 255 at most]
+ok   css/css-images/object-view-box-svg-img-no-size.html
+FAIL css/css-images/object-view-box-writing-mode-canvas.html [45000 pixels differ, by 255 at most]
+FAIL css/css-images/object-view-box-writing-mode-img.html [2521 pixels differ, by 255 at most]
+FAIL css/css-images/object-view-box-writing-mode-svg.html [2500 pixels differ, by 255 at most]
+ok   css/css-images/object-view-box-writing-mode-video.html
+FAIL css/css-images/object-view-box-xywh-percentage.html [5000 pixels differ, by 255 at most]
+FAIL css/css-images/object-view-box-xywh.html [5000 pixels differ, by 255 at most]
+FAIL css/css-images/object-view-box-zoom.html [6400 pixels differ, by 255 at most]
+ok   css/css-images/out-of-range-color-stop-conic.html
+FAIL css/css-images/radial-gradient-container-relative-units-001.html [7820 pixels differ, by 251 at most]
+FAIL css/css-images/radial-gradient-container-relative-units-002.html [7820 pixels differ, by 251 at most]
+FAIL css/css-images/radial-gradient-container-relative-units-003.html [9644 pixels differ, by 221 at most]
+FAIL css/css-images/radial-gradient-container-relative-units-004.html [9596 pixels differ, by 210 at most]
+FAIL css/css-images/radial-gradient-line-height-relative-units-001.html [1824 pixels differ, by 255 at most]
+FAIL css/css-images/radial-gradient-line-height-relative-units-002.html [1824 pixels differ, by 255 at most]
+FAIL css/css-images/radial-gradient-line-height-relative-units-003.html [1824 pixels differ, by 255 at most]
+FAIL css/css-images/radial-gradient-line-height-relative-units-004.html [1824 pixels differ, by 255 at most]
+ok   css/css-images/repeating-conic-gradient.html
+ok   css/css-images/svg-images-are-ignored.html
+ok   css/css-images/svg-script-is-ignored.html
+ok   css/css-images/tiled-conic-gradients.html
+ok   css/css-images/tiled-gradients.html
+ok   css/css-images/tiled-radial-gradients.html

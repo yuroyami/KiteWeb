@@ -1,0 +1,271 @@
+# web-animations of the Web Platform Tests: 3652 of 3865 tests in 137 files pass. 73 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+web-animations/animation-model/animation-types/accumulation-per-property-001.html 346/357
+  - background-color supports animating as color of rgb() with overflowed  from and to values: assert_equals: The value should be rgb(255, 128, 255) at 500ms expected "rgb(255, 128, 255)" but got "rgb(192, 128, 192)"
+  - border-bottom-color supports animating as color of rgb() with overflowed  from and to values: assert_equals: The value should be rgb(255, 128, 255) at 500ms expected "rgb(255, 128, 255)" but got "rgb(192, 128, 192)"
+  - border-left-color supports animating as color of rgb() with overflowed  from and to values: assert_equals: The value should be rgb(255, 128, 255) at 500ms expected "rgb(255, 128, 255)" but got "rgb(192, 128, 192)"
+  - and 8 more
+web-animations/animation-model/animation-types/accumulation-per-property-002.html 349/370
+  - lighting-color supports animating as color of rgb() with overflowed  from and to values: assert_equals: The value should be rgb(255, 128, 255) at 500ms expected "rgb(255, 128, 255)" but got "rgb(192, 128, 192)"
+  - list-style: "outside url("http://localhost/test-2") square" onto "inside url("http://localhost/test-1") circle": assert_equals: The value should be outside url("http://localhost/test-2") square at 0ms expected "outside url(\"http://localhost/test-2\") square" but got "url(\"http://localhost/test-2\") square"
+  - math-depth: integer: assert_equals: The value should be -3 at 0ms expected "-3" but got "-2"
+  - and 18 more
+web-animations/animation-model/animation-types/addition-per-property-001.html 346/357
+  - background-color supports animating as color of rgb() with overflowed  from and to values: assert_equals: The value should be rgb(255, 128, 255) at 500ms expected "rgb(255, 128, 255)" but got "rgb(192, 128, 192)"
+  - border-bottom-color supports animating as color of rgb() with overflowed  from and to values: assert_equals: The value should be rgb(255, 128, 255) at 500ms expected "rgb(255, 128, 255)" but got "rgb(192, 128, 192)"
+  - border-left-color supports animating as color of rgb() with overflowed  from and to values: assert_equals: The value should be rgb(255, 128, 255) at 500ms expected "rgb(255, 128, 255)" but got "rgb(192, 128, 192)"
+  - and 8 more
+web-animations/animation-model/animation-types/addition-per-property-002.html 348/366
+  - lighting-color supports animating as color of rgb() with overflowed  from and to values: assert_equals: The value should be rgb(255, 128, 255) at 500ms expected "rgb(255, 128, 255)" but got "rgb(192, 128, 192)"
+  - list-style: "outside url("http://localhost/test-2") square" onto "inside url("http://localhost/test-1") circle": assert_equals: The value should be outside url("http://localhost/test-2") square at 0ms expected "outside url(\"http://localhost/test-2\") square" but got "url(\"http://localhost/test-2\") square"
+  - math-depth: integer: assert_equals: The value should be -3 at 0ms expected "-3" but got "-2"
+  - and 15 more
+web-animations/animation-model/animation-types/discrete.html 5/5
+web-animations/animation-model/animation-types/interpolation-per-property-001.html 442/445
+  - filter: hue-rotate function with different unit(deg -> rad): assert_equals: The value should be hue-rotate(2869.79deg) at 500ms expected "hue-rotate(2869.79deg)" but got "hue-rotate(2869.788976deg)"
+  - font-variation-settings supports animation as float with multiple tags: assert_array_equals: The computed values should be "wdth" 2,"wght" 1.2 at 250ms expected property 0 to be "\"wdth\" 2" but got "\"wdth\" 1" (expected array ["\"wdth\" 2", "\"wght\" 1.2"] got ["\"wdth\
+  - font-variation-settings supports animation as float with multiple duplicate tags: assert_array_equals: The computed values should be "wdth" 2,"wght" 1.2 at 250ms expected property 0 to be "\"wdth\" 2" but got "\"wdth\" 1" (expected array ["\"wdth\" 2", "\"wght\" 1.2"] got ["\"wdth\
+web-animations/animation-model/animation-types/interpolation-per-property-002.html 431/451
+  - list-style uses discrete animation when animating between "inside url("http://localhost/test-1") circle" and "outside url("http://localhost/test-2") s: assert_equals: The value should be outside url("http://localhost/test-2") square at 500ms expected "outside url(\"http://localhost/test-2\") square" but got "url(\"http://localhost/test-2\") square"
+  - list-style uses discrete animation when animating between "inside url("http://localhost/test-1") circle" and "outside url("http://localhost/test-2") s: assert_equals: The value should be outside url("http://localhost/test-2") square at 960ms expected "outside url(\"http://localhost/test-2\") square" but got "url(\"http://localhost/test-2\") square"
+  - list-style uses discrete animation when animating between "inside url("http://localhost/test-1") circle" and "outside url("http://localhost/test-2") s: assert_equals: The value should be outside url("http://localhost/test-2") square at 960ms expected "outside url(\"http://localhost/test-2\") square" but got "url(\"http://localhost/test-2\") square"
+  - and 17 more
+web-animations/animation-model/animation-types/scrollbar-interpolation.html 0/1
+  - Verify scrollbar-color-interpolation: assert_equals: black white to lime darkgreen expected "rgb(0, 128, 0) rgb(128, 178, 128)" but got "rgb(0, 0, 0)"
+web-animations/animation-model/animation-types/visibility.html 2/2
+web-animations/animation-model/combining-effects/applying-interpolated-transform.html 1/1
+web-animations/animation-model/combining-effects/applying-the-composited-result.html 1/1
+web-animations/animation-model/combining-effects/effect-composition.html 17/17
+web-animations/animation-model/keyframe-effects/background-shorthand.html 0/1
+  - Shorthand properties expand to longhand counterparts in computed keyframes.: assert_equals: background-position-y @0% progress expected "0%" but got "calc(0% + 0px)"
+web-animations/animation-model/keyframe-effects/computed-keyframes-shorthands.html 0/1
+  - It should be possible to animate the all shorthand: assert_approx_equals: Should be half way through an opacity animation expected 0.5 +/- 0.0001 but got 0
+web-animations/animation-model/keyframe-effects/effect-value-context-filling.html 11/14
+  - Filling effect values reflect changes to font-size on parent element: assert_equals: Effect value after updating font-size on parent element expected "400px" but got "200px"
+  - Filling effect values reflect changes to variables on parent element: assert_equals: Effect value after updating variable expected "400px" but got "200px"
+  - Filling effect values reflect changes to underlying animations via a a parent element: assert_equals: Effect value after updating parent font-size expected "400px" but got "300px"
+web-animations/animation-model/keyframe-effects/effect-value-context.html 4/5
+  - Effect values reflect changes to font-size on parent element: assert_equals: Effect value after updating font-size on parent element expected "300px" but got "150px"
+web-animations/animation-model/keyframe-effects/effect-value-easing-on-keyframe-without-property.html 2/2
+web-animations/animation-model/keyframe-effects/effect-value-interval-distance.html 1/1
+web-animations/animation-model/keyframe-effects/effect-value-iteration-composite-operation.html 34/38
+  - iteration composition of transform list animation whose order is mismatched: assert_approx_equals: expected matrix(6.5, 0, 0, 6.5, 135, 0) but got matrix(6.5, 0, 0, 6.5, 75, 0): Animated transform list at 50s of the third iteration expected 135 +/- 0.0001 but got 75
+  - iteration composition of transform list animation whose order is mismatched because of missing functions: assert_approx_equals: expected matrix(3.5, 0, 0, 3.5, 80, 0) but got matrix(3.5, 0, 0, 3.5, 50, 0): Animated transform list at 50s of the third iteration expected 80 +/- 0.0001 but got 50
+  - iteration composition of incompatible calc-size() bases (accumulation skipped at 0%, allowed at 50%): assert_not_equals: Animated width at 0s vs 50s of the first iteration got disallowed value "784px"
+  - and 1 more
+web-animations/animation-model/keyframe-effects/effect-value-overlapping-keyframes.html 2/2
+web-animations/animation-model/keyframe-effects/effect-value-replaced-animations.html 5/5
+web-animations/animation-model/keyframe-effects/effect-value-step-easing-reversed-direction.html 2/2
+web-animations/animation-model/keyframe-effects/effect-value-transformed-distance.html 28/28
+web-animations/animation-model/keyframe-effects/keyframe-exceptions.html 3/3
+web-animations/idlharness.window.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/web-animations.idl."
+web-animations/interfaces/Animatable/animate-no-browsing-context.html 1/4
+  - Element.animate() creates an animation with the correct timeline when called on an element in a document without a browsing context: assert_not_equals: Animation timeline should NOT be the same timeline as the default document timeline for the current document got disallowed value object "[object DocumentTimeline]"
+  - The timeline associated with an animation trigger on an element in a document without a browsing context is inactive: assert_equals: Document timeline time should be null expected (object) null but got (number) 50.092
+  - Replacing the timeline of an animation targetting an element in a document without a browsing context leaves it in the pending state: assert_true: The animation should still be pending after replacing the document timeline expected true got false
+web-animations/interfaces/Animatable/animate.html 150/153
+  - Element.animate() creates an Animation object in the relevant realm of the target element: assert_equals: The prototype of the created Animation is that defined on the relevant global for the target element expected object "[object Animation]" but got object "[object Animation]"
+  - Element.animate() creates an Animation object with a KeyframeEffect that is created in the relevant realm of the target element: assert_equals: The prototype of the created KeyframeEffect is that defined on the relevant global for the target element expected object "[object KeyframeEffect]" but got object "[object KeyframeEffec
+  - Element.animate() accepts a single keyframe sequence with a single calc() offset: The provided double value is non-finite.
+web-animations/interfaces/Animatable/getAnimations-iframe.html 0/2
+  - Calling Element.getAnimations updates layout of parent frame if needed: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 128, 0)"
+  - Calling Document.getAnimations updates layout of parent frame if needed: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 128, 0)"
+web-animations/interfaces/Animatable/getAnimations-pseudoElement-option-on-view-transition.html 0/1
+  - Returns view transition animations with pseudoElement option: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+web-animations/interfaces/Animatable/getAnimations.html 31/34
+  - Returns animations on functional pseudo-element when it is specified: assert_equals: Returns one animation when the pseudo-element is specified expected 1 but got 0
+  - Returns no animation when non-animatable pseudo-element is specified: assert_equals: Returns no animation when non-animatable pseudo-element is specified expected 0 but got 1
+  - Does NOT cross shadow-tree boundaries when subtree: true is specified: assert_equals: Returns no animations with subtree:true when called on the host expected 0 but got 1
+web-animations/interfaces/Animation/animation-range-invalid.html 0/11
+  - range with font-relative units via string: assert_throws_js: function "() => {       target.animate({ width: "200px" }, options);     }" did not throw
+  - range with font-relative units via string in calc: assert_throws_js: function "() => {       target.animate({ width: "200px" }, options);     }" did not throw
+  - Range with font-relative units via typed CSSOM with range names: not a function
+  - and 8 more
+web-animations/interfaces/Animation/cancel-event-on-element-removal.html 1/1
+web-animations/interfaces/Animation/cancel.html 3/4 [timeout]
+  - Animation.finished promise should not be rejected by cancel method once it is resolved with inside finish method: Test timed out
+web-animations/interfaces/Animation/commitStyles.html 30/36
+  - Throws if the target effect is display:none: assert_throws_dom: function "() => {     animation.commitStyles();   }" did not throw
+  - Commits value after the active interval: assert_approx_equals: expected 0 +/- 0.0001 but got 1
+  - Does not commit the value of the replacing animation when committing a canceled animation with a removed replace state: assert_approx_equals: expected 0.1 +/- 0.0001 but got 0.3
+  - and 3 more
+web-animations/interfaces/Animation/constructor.html 9/9
+web-animations/interfaces/Animation/effect.html 2/2
+web-animations/interfaces/Animation/finished.html 21/22
+  - Test synchronous finished promise resolved even if asynchronous finished promise happens just before synchronous promise: assert_true: Animation.finished should be resolved soon after finish() is called even if there are other asynchronous promises just before it expected true got false
+web-animations/interfaces/Animation/id.html 2/2
+web-animations/interfaces/Animation/oncancel.html 1/1
+web-animations/interfaces/Animation/onfinish.html 7/7
+web-animations/interfaces/Animation/onremove.html 0/2
+  - onremove event is fired when replaced animation is removed.: assert_true: finished event fired expected true got false
+  - onremove events are fired in the correct order: assert_equals: expected "ABC" but got "CBA"
+web-animations/interfaces/Animation/overallProgress.html 6/6
+web-animations/interfaces/Animation/pause.html 5/5
+web-animations/interfaces/Animation/pending.html 3/4
+  - reports true -> true when paused without a timeline: assert_true: expected true got false
+web-animations/interfaces/Animation/persist.html 2/2
+web-animations/interfaces/Animation/play.html 1/1
+web-animations/interfaces/Animation/ready.html 4/4
+web-animations/interfaces/Animation/startTime.html 6/6
+web-animations/interfaces/Animation/style-change-events.html 23/25
+  - All property keys are recognized: assert_in_array: Test property 'rangeStart' should be one of the properties on  Animation value "rangeStart" not in array ["id", "effect", "timeline", "startTime", "currentTime", "playbackRate", "play
+  - Animation.commitStyles produces expected style change events: assert_true: A transition should have been triggered expected true got false
+web-animations/interfaces/AnimationEffect/getComputedTiming.html 41/41
+web-animations/interfaces/AnimationEffect/updateTiming.html 68/68
+web-animations/interfaces/AnimationPlaybackEvent/constructor.html 2/2
+web-animations/interfaces/Document/timeline.html 1/1
+web-animations/interfaces/DocumentOrShadowRoot/getAnimations.html 8/11
+  - Document.getAnimations() returns animations on elements inside same-origin iframes: assert_equals: expected 0 but got 1
+  - iframe.contentDocument.getAnimations() returns animations on elements inside same-origin Document: assert_equals: expected 0 but got 1
+  - Document.getAnimations() does NOT return animations in shadow trees: assert_array_equals: getAnimations() called on Document does not return animations from shadow trees lengths differ, expected array [] length 0, got [object "[object Animation]"] length 1
+web-animations/interfaces/DocumentTimeline/constructor.html 4/4
+web-animations/interfaces/DocumentTimeline/style-change-events.html 2/2
+web-animations/interfaces/KeyframeEffect/composite.html 4/4
+web-animations/interfaces/KeyframeEffect/constructor.html 173/175
+  - A KeyframeEffect can be constructed with a single keyframe sequence with a single calc() offset: The provided double value is non-finite.
+  - A KeyframeEffect constructed with a single keyframe sequence with a single calc() offset roundtrips: The provided double value is non-finite.
+web-animations/interfaces/KeyframeEffect/copy-constructor-revert-layer.html 0/2
+  - revert-layer in a keyframe follows the author value as it changes: assert_equals: revert-layer resolves to the author value (100px) expected "150px" but got "200px"
+  - revert-layer in a keyframe stays dynamic through the KeyframeEffect copy constructor: assert_equals: source effect resolves revert-layer to the author value expected "150px" but got "200px"
+web-animations/interfaces/KeyframeEffect/copy-constructor.html 7/7
+web-animations/interfaces/KeyframeEffect/getKeyframes.html 1/1
+web-animations/interfaces/KeyframeEffect/iterationComposite.html 1/1
+web-animations/interfaces/KeyframeEffect/processing-a-keyframes-argument-001.html 73/73
+web-animations/interfaces/KeyframeEffect/processing-a-keyframes-argument-002.html 7/7
+web-animations/interfaces/KeyframeEffect/setKeyframes.html 82/83
+  - Keyframes can be replaced with a single keyframe sequence with a single calc() offset: The provided double value is non-finite.
+web-animations/interfaces/KeyframeEffect/style-change-events.html 10/12
+  - KeyframeEffect.getKeyframes does NOT trigger a style change event: assert_false: A transition should NOT have been triggered expected false got true
+  - KeyframeEffect.KeyframeEffect copy constructor does NOT trigger a style change event: assert_false: A transition should NOT have been triggered expected false got true
+web-animations/interfaces/KeyframeEffect/target.html 26/28
+  - Changing pseudoElement to ::view-transition-old(camelCase) preserves custom-ident case as ::view-transition-old(camelCase): '::view-transition-old(camelCase)' is not a valid pseudo-element.
+  - Changing pseudoElement to ::VIEW-TRANSITION-OLD(camelCase) preserves custom-ident case as ::view-transition-old(camelCase): '::VIEW-TRANSITION-OLD(camelCase)' is not a valid pseudo-element.
+web-animations/interfaces/TimelineTrigger/constructor.html 0/9
+  - Empty ranges when no list is supplied.: TimelineTrigger is not defined
+  - Empty ranges when empty list is supplied.: TimelineTrigger is not defined
+  - Default values when an empty property bag is supplied.: TimelineTrigger is not defined
+  - and 6 more
+web-animations/responsive/animation-on-pseudo-to-display-none.html 0/1
+  - display:none via a CSS animation on a pseudo-element does not cancel the animation.: assert_equals: display: none on the base style cancels the animation expected 0 but got 1
+web-animations/responsive/assorted-lengths.html 10/10
+web-animations/responsive/background-position-responsive.html 1/2
+  - Animating from a neutral keyframe when the underlying style is inherited from the parent: assert_equals: backgroundPosition at 0.25 expected "40px 70px" but got "calc(0% + 25px) calc(0% + 25px)"
+web-animations/responsive/backgroundPosition.html 1/1
+web-animations/responsive/backgroundSize.html 1/1
+web-animations/responsive/baselineShift.html 1/2
+  - baselineShift responsive to inherited changes: assert_equals: expected "sub" but got "5px"
+web-animations/responsive/borderImageWidth.html 1/1
+web-animations/responsive/borderRadius.html 2/2
+web-animations/responsive/borderWidth.html 2/2
+web-animations/responsive/box-shadow-responsive.html 0/2
+  - Animating to inherit responsive to change in style: assert_equals: boxShadow at 0.25 expected "rgb(64, 160, 0) 40px 40px 40px 40px" but got "rgb(0, 96, 64) 15px 15px 15px 15px"
+  - Animating from inherit responsive to change in style: assert_equals: boxShadow at 0.25 expected "rgb(0, 32, 191) 5px 5px 5px 5px, rgba(255, 255, 0, 0.75) 75px 75px 75px 75px" but got "rgba(0, 128, 0, 0.25) 5px 5px 5px 5px"
+web-animations/responsive/boxShadow.html 1/1
+web-animations/responsive/clip.html 0/2
+  - clip responsive to inherited clip changes: assert_equals: expected "rect(10px, 20px, 330px, 340px)" but got "rect(10px, 20px, 30px, 40px)"
+  - clip responsive to inherited clip changes from auto: assert_equals: expected "auto" but got "rect(10px, 20px, 430px, 440px)"
+web-animations/responsive/columnCount.html 0/1
+  - column-count responsive to inherited column-count changes: assert_equals: expected "3" but got "auto"
+web-animations/responsive/columnGap.html 2/3
+  - column-gap responsive to inherited changes: assert_equals: expected "80px" but got "normal"
+web-animations/responsive/d.html 1/1
+web-animations/responsive/fill-forwards-viewport-units.html 1/1
+web-animations/responsive/font-size-adjust.html 0/1
+  - font-size-adjust responsive to inherited font-size-adjust changes: assert_equals: expected "3" but got "none"
+web-animations/responsive/fontSize.html 1/4
+  - Relative font size larger responsive to style changes: assert_not_equals: got disallowed value "15.6px"
+  - Font size medium responsive to style changes: assert_not_equals: got disallowed value "16px"
+  - Font size initial responsive to style changes: assert_not_equals: got disallowed value "13px"
+web-animations/responsive/fontWeight.html 0/2
+  - Relative font weight bolder responsive to style changes: assert_not_equals: got disallowed value "400"
+  - Relative font weight lighter responsive to style changes: assert_not_equals: got disallowed value "700"
+web-animations/responsive/lineHeight.html 2/5
+  - lineHeight responsive to inherited changes from keyword: assert_equals: expected "80px" but got "normal"
+  - lineHeight responsive to inherited changes from number: assert_equals: expected "80px" but got "40px"
+  - lineHeight responsive to inherited changes from length: assert_equals: expected "97px" but got "50px"
+web-animations/responsive/minHeight.html 2/2
+web-animations/responsive/offset-path.html 1/1
+web-animations/responsive/offsetDistance.html 2/3
+  - offsetDistance responsive to inherited offsetDistance changes: assert_equals: expected "300px" but got "100px"
+web-animations/responsive/offsetRotate.html 0/1
+  - offsetRotate responsive to inherited offsetRotate changes: assert_equals: expected "auto 200deg" but got "auto 150deg"
+web-animations/responsive/opacity.html 0/6
+  - fillOpacity responsive to inherited changes: assert_equals: expected "0.375" but got "0.75"
+  - floodOpacity responsive to inherited changes: assert_equals: expected "0.375" but got "0.75"
+  - opacity responsive to inherited changes: assert_equals: expected "0.375" but got "0.75"
+  - and 3 more
+web-animations/responsive/perspective.html 2/3
+  - perspective responsive to inherited changes: assert_equals: expected "80px" but got "none"
+web-animations/responsive/rotate.html 1/1
+web-animations/responsive/rowGap.html 2/3
+  - row-gap responsive to inherited changes: assert_equals: expected "80px" but got "normal"
+web-animations/responsive/shapeMargin.html 1/1
+web-animations/responsive/shapeOutside.html 1/3
+  - shapeOutside responsive to style changes: assert_not_equals: got disallowed value "circle(100px at 50% 50%)"
+  - shapeOutside responsive to inherited shapeOutside changes: assert_equals: expected "circle(150px at 50% 50%)" but got "circle(200px at 50% 50%)"
+web-animations/responsive/strokeDasharray.html 0/1
+  - strokeDasharray responsive to style changes: assert_not_equals: got disallowed value "100px 100px"
+web-animations/responsive/text-size-adjust.html 0/1
+  - text-size-adjust responsive to inherited text-size-adjust changes: assert_equals: expected "90%" but got "100%"
+web-animations/responsive/textIndent.html 0/2
+  - textIndent responsive to style changes: assert_not_equals: got disallowed value "100px hanging"
+  - textIndent responsive to inherited textIndent changes: assert_equals: expected "150px hanging each-line" but got "200px hanging each-line"
+web-animations/responsive/to-color-change.html 10/13
+  - Color responsive to parent currentColor changes: assert_equals: expected "rgb(34, 51, 34)" but got "rgb(0, 51, 51)"
+  - Color responsive to repeated parent currentColor changes: assert_equals: expected "rgb(0, 34, 102)" but got "rgb(68, 34, 68)"
+  - Color animations respond to inherited changes: assert_equals: expected "rgb(120, 70, 120)" but got "rgb(40, 40, 90)"
+web-animations/responsive/to-inherited-change.html 1/3
+  - Font size responsive to inherited changes at end: assert_equals: expected "55px" but got "40px"
+  - Font size responsive to inherited changes: assert_equals: expected "80px" but got "60px"
+web-animations/responsive/to-style-change.html 3/3
+web-animations/responsive/transform.html 1/1
+web-animations/responsive/translate.html 1/1
+web-animations/responsive/verticalAlign.html 1/1
+web-animations/responsive/width.html 2/4
+  - width responsive to inherited changes from keyword: assert_equals: expected "80px" but got "100px"
+  - width responsive to inherited changes from length: assert_equals: expected "140px" but got "125px"
+web-animations/timing-model/animation-effects/active-time.html 14/14
+web-animations/timing-model/animation-effects/current-iteration.html 51/51
+web-animations/timing-model/animation-effects/local-time.html 2/2
+web-animations/timing-model/animation-effects/phases-and-states.html 11/11
+web-animations/timing-model/animation-effects/progress-at-end-of-multiple-iterations.html 12/12
+web-animations/timing-model/animation-effects/simple-iteration-progress.html 49/49
+web-animations/timing-model/animations/canceling-an-animation.html 8/8
+web-animations/timing-model/animations/finish-promise-after-reverse-delay.html 1/1
+web-animations/timing-model/animations/finishing-an-animation.html 21/21
+web-animations/timing-model/animations/invalidating-animation-before-start-time-synced.html 1/1
+web-animations/timing-model/animations/pausing-an-animation.html 6/6
+web-animations/timing-model/animations/play-states.html 16/16
+web-animations/timing-model/animations/playing-an-animation.html 13/13
+web-animations/timing-model/animations/reversing-an-animation.html 17/18
+  - Reversing when when playbackRate == 0 should preserve the current time and playback rate: assert_equals: reverse() should preserve playbackRate if the playbackRate == 0 expected 0 but got -0
+web-animations/timing-model/animations/seamlessly-updating-the-playback-rate-of-an-animation.html 11/12
+  - Updating the negative playback rate with the unresolved current time and a positive infinite associated effect end should not throw an exception: assert_equals: We apply the pending playback rate immediately if the current time is unresolved expected -1 but got 1
+web-animations/timing-model/animations/setting-the-current-time-of-an-animation.html 9/10
+  - Validate different value types that can be used to set current time: assert_throws_js: function "() => {     animation.currentTime = CSSNumericValue.parse("30%");   }" threw object "ReferenceError: CSSNumericValue is not defined" ("ReferenceError") expected instance of
+web-animations/timing-model/animations/setting-the-playback-rate-of-an-animation.html 8/8
+web-animations/timing-model/animations/setting-the-start-time-of-an-animation.html 12/13
+  - Validate different value types that can be used to set start time: assert_throws_js: function "() => {     animation.startTime = CSSNumericValue.parse("30%");   }" threw object "ReferenceError: CSSNumericValue is not defined" ("ReferenceError") expected instance of f
+web-animations/timing-model/animations/setting-the-target-effect-of-an-animation.html 7/7
+web-animations/timing-model/animations/setting-the-timeline-of-an-animation.html 16/16
+web-animations/timing-model/animations/start-time-compat.html 0/1 [error: Unhandled rejection: assert_approx_equals: during the second page rendering update expected 140.83866666666668 +/- 0.001 but got 157.50633333333332]
+  - Checking the start time of animations started at various times between two page rendering updates: Test timed out
+web-animations/timing-model/animations/the-current-time-of-an-animation.html 5/5
+web-animations/timing-model/animations/updating-the-finished-state.html 26/27
+  - Updating the finished state when seeking a reversed animation exactly to zero: assert_equals: Hold time is set so current time should NOT change expected 0 but got -0
+web-animations/timing-model/time-transformations/transformed-progress.html 33/33
+web-animations/timing-model/timelines/document-timelines.html 3/3
+web-animations/timing-model/timelines/sibling-iframe-timeline.html 0/1 [timeout]
+  - animation tied to another frame's timeline runs properly: Test timed out
+web-animations/timing-model/timelines/timelines.html 5/5
+web-animations/timing-model/timelines/update-and-send-events-replacement.html 35/42 [timeout]
+  - Removes an animation after updating another animation's timeline: assert_equals: expected "removed" but got "active"
+  - Removes an animation after updating its timeline: assert_equals: expected "removed" but got "active"
+  - Removes an animation by another animation using logical properties after updating the context: assert_equals: expected "removed" but got "active"
+  - and 4 more
+web-animations/timing-model/timelines/update-and-send-events.html 4/9
+  - Sorts finish events by composite order: assert_array_equals: finish events for various animation type should be sorted by composite order expected property 0 to be "CSSTransition:finish" but got "ScriptAnimation:finish" (expected array ["CS
+  - Sorts finish events by scheduled event time: assert_array_equals: finish events should be sorted by scheduled event time expected property 0 to be "animB" but got "animA" (expected array ["animB", "animA"] got ["animA", "animB"])
+  - Sorts cancel events by composite order: assert_array_equals: cancel events should be sorted by composite order expected property 0 to be "CSSTransition:cancel" but got "transitioncancel" (expected array ["CSSTransition:cancel", "CSSAnimatio
+  - and 2 more

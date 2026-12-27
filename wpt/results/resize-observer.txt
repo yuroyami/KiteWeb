@@ -21,7 +21,7 @@ resize-observer/observe-002.html 1/1
 resize-observer/observe-003.html 1/1
 resize-observer/observe-004.html 1/1
 resize-observer/observe-005.html 1/1
-resize-observer/observe-006.html 0/0 [no result]
+resize-observer/observe-006.html 0/0 [no result, A script ran too long and was stopped.]
 resize-observer/observe-007.html 1/1
 resize-observer/observe-008.html 1/1
 resize-observer/observe-009.html 1/1

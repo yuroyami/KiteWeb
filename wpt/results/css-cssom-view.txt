@@ -1,8 +1,6 @@
-# css/cssom-view of the Web Platform Tests: 1498 of 2238 tests in 238 files pass. 99 files are clean, 3 gave no result.
+# css/cssom-view of the Web Platform Tests: 1602 of 2238 tests in 238 files pass. 127 files are clean, 2 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
-css/cssom-view/CaretPosition-001.html 0/2
-  - Element at (400, 100): not a function
-  - Element at (400, 900): not a function
+css/cssom-view/CaretPosition-001.html 2/2
 css/cssom-view/DOMRectList.html 2/2
 css/cssom-view/Element-currentCSSZoom.html 1/2
   - Element.currentCSSZoom basic test: assert_equals: Non-rendered elements return 1 for currentCSSZoom expected 1 but got 4
@@ -37,11 +35,11 @@ css/cssom-view/MediaQueryListEvent.html 5/6
   - argument of addListener: promise_test: Unhandled rejection with value: object "TypeError: not a function"
 css/cssom-view/Screen-pixelDepth-Screen-colorDepth001.html 2/2
 css/cssom-view/background-change-during-smooth-scroll.html 1/1
-css/cssom-view/checkVisibility.html 15/21
+css/cssom-view/checkVisibility.html 16/21
   - checkVisibility on content-visibility:hidden element.: assert_false: expected false got true
   - checkVisibility on element slotted in content-visibility: hidden shadow host.: assert_false: expected false got true
   - checkVisibility on content-visibility:auto element which is outside the viewport.: assert_false: contentVisibilityAuto: true expected false got true
-  - and 3 more
+  - and 2 more
 css/cssom-view/client-props-inline-list-item.html 0/1
   - client* returns the same for non-replaced inlines regardless of list-item-ness: assert_equals: clientWidth should match expected 25 but got 0
 css/cssom-view/client-props-input.html 0/1
@@ -128,125 +126,73 @@ css/cssom-view/element-scroll-arguments.html 9/12
   - scrollTo with an invalid ScrollToOptions argument: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'then' of undefined"
   - scroll with an invalid ScrollToOptions argument: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'then' of undefined"
   - scrollBy with an invalid ScrollToOptions argument: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'then' of undefined"
-css/cssom-view/element-scroll-promise-after-removal.html 0/5 [error: TypeError: not a function]
-  - Element.scrollTo promise after scroller removal: 
-  - Element.scrollBy promise after scroller removal: 
-  - Element.scrollIntoView promise after outer scroller removal: 
+css/cssom-view/element-scroll-promise-after-removal.html 0/5
+  - Element.scrollTo promise after scroller removal: assert_unreached: unresolved scroll_promise Reached unreachable code
+  - Element.scrollBy promise after scroller removal: assert_unreached: unresolved scroll_promise Reached unreachable code
+  - Element.scrollIntoView promise after outer scroller removal: assert_unreached: unresolved scroll_promise Reached unreachable code
   - and 2 more
-css/cssom-view/element-scroll-promise-interruption.html 0/14 [error: TypeError: not a function]
-  - Element.scrollTo interrupted by a non-promise scroll: 
-  - Element.scrollTo uninterrupted by an unrelated non-promise scroll: 
-  - Element.scrollBy interrupted by a non-promise scroll: 
+css/cssom-view/element-scroll-promise-interruption.html 0/14
+  - Element.scrollTo interrupted by a non-promise scroll: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
+  - Element.scrollTo uninterrupted by an unrelated non-promise scroll: assert_not_equals: Position before promise wait got disallowed value 5000
+  - Element.scrollBy interrupted by a non-promise scroll: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
   - and 11 more
-css/cssom-view/element-scroll-promises.html 0/24 [error: TypeError: not a function]
-  - Element.scroll(auto): return type: 
-  - Element.scroll(auto): promise behavior: 
-  - Element.scroll(instant): return type: 
+css/cssom-view/element-scroll-promises.html 0/24
+  - Element.scroll(auto): return type: assert_true: expected true got false
+  - Element.scroll(auto): promise behavior: assert_equals: expected "object" but got "undefined"
+  - Element.scroll(instant): return type: assert_true: expected true got false
   - and 21 more
-css/cssom-view/elementFromPoint-001.html 0/0 [error: Uncaught TypeError: not a function]
-css/cssom-view/elementFromPoint-002.html 0/1
-  - Checking whether dynamic changes to visibility interact correctly with   table anonymous boxes: not a function
-css/cssom-view/elementFromPoint-003.html 0/1
-  - Checking whether dynamic changes to visibility interact correctly with   table anonymous boxes: not a function
-css/cssom-view/elementFromPoint-dynamic-anon-box.html 0/1
-  - Link should be clickable after hiding a scrollbox with an anonymous table inside: not a function
-css/cssom-view/elementFromPoint-ellipsis-in-inline-box.html 0/3
-  - elementFromPoint-ellipsis-in-inline-box: not a function
-  - elementFromPoint-ellipsis-in-inline-box 1: not a function
-  - elementFromPoint-ellipsis-in-inline-box 2: not a function
-css/cssom-view/elementFromPoint-float-in-relative.html 0/1
-  - elementFromPoint-float-in-relative: not a function
-css/cssom-view/elementFromPoint-float-in-table.html 0/2
-  - float-in-div: not a function
-  - float-in-table: not a function
-css/cssom-view/elementFromPoint-list-001.html 0/10
-  - <li>Outside 1</li>: not a function
-  - <li>Outside 2</li>: not a function
-  - <li>Outside 3</li>: not a function
-  - and 7 more
-css/cssom-view/elementFromPoint-mixed-font-sizes.html 0/1
-  - document.elementFromPoint finds container SPAN in the empty region above a child SPAN with a smaller font size: not a function
-css/cssom-view/elementFromPoint-negative-z-index-inline-overflow-clip.html 0/1
-  - Hit testing respects single-axis overflow clipping with negative z-index children: not a function
-css/cssom-view/elementFromPoint-negative-z-index-inline.html 0/8
-  - Negative z-index input inside a stacking context is hit: not a function
-  - Negative z-index inline-block inside a stacking context is hit: not a function
-  - A negative z-index child with pointer-events:none falls through to its stacking context: not a function
-  - and 5 more
+css/cssom-view/elementFromPoint-001.html 1/1
+css/cssom-view/elementFromPoint-002.html 1/1
+css/cssom-view/elementFromPoint-003.html 1/1
+css/cssom-view/elementFromPoint-dynamic-anon-box.html 1/1
+css/cssom-view/elementFromPoint-ellipsis-in-inline-box.html 3/3
+css/cssom-view/elementFromPoint-float-in-relative.html 1/1
+css/cssom-view/elementFromPoint-float-in-table.html 2/2
+css/cssom-view/elementFromPoint-list-001.html 10/10
+css/cssom-view/elementFromPoint-mixed-font-sizes.html 1/1
+css/cssom-view/elementFromPoint-negative-z-index-inline-overflow-clip.html 1/1
+css/cssom-view/elementFromPoint-negative-z-index-inline.html 7/8
+  - A first-line background stays above negative z-index children: assert_equals: expected Element node <div class="stacking-context first-line"><span class="neg... but got Element node <span class="negative box"></span>
 css/cssom-view/elementFromPoint-parameters.html 4/4
-css/cssom-view/elementFromPoint-subpixel.html 0/4
-  - Hit test top left corner of box: not a function
-  - Hit test top right corner of box: not a function
-  - Hit test bottom left corner of box: not a function
-  - and 1 more
-css/cssom-view/elementFromPoint-visibility-hidden-resizer.html 0/1
-  - elementFromPoint on resizer area of an element with visibility:hidden: not a function
-css/cssom-view/elementFromPoint.html 0/11
-  - Negative co-ordinates: not a function
-  - co-ordinates larger than the viewport: not a function
-  - co-ordinates larger than the viewport from in iframe: not a function
-  - and 8 more
-css/cssom-view/elementFromPosition.html 0/16
-  - document.elementFromPoint: assert_inherits: property "elementFromPoint" not found in prototype chain
-  - document.elementFromPoint is a Function: assert_true: expected true got false
-  - test some point of the element: top left corner: not a function
-  - and 13 more
+css/cssom-view/elementFromPoint-subpixel.html 4/4
+css/cssom-view/elementFromPoint-visibility-hidden-resizer.html 1/1
+css/cssom-view/elementFromPoint.html 9/11
+  - transformed element at x,y: assert_equals: Should have returned SVG with Hello WPT! that has a transform expected Element node <rect x="50" y="50" height="60" width="60" style="stroke:... but got Element node <div style="positio
+  - Image Maps: assert_equals: Should have returned the area element expected Element node <area id="rectG" shape="rect" coords="0,0,90,100" href="#... but got Element node <img id="dinos" src="/images/blue-area.png"
+css/cssom-view/elementFromPosition.html 11/16
+  - test some point of the element: top right corner: assert_equals: expected true but got false
+  - test some point of the element: right line: assert_equals: expected true but got false
+  - test some point of the element: bottom left corner: assert_equals: expected true but got false
+  - and 2 more
 css/cssom-view/elementScroll-002.html 4/4
 css/cssom-view/elementScroll.html 8/8
-css/cssom-view/elementsFromPoint-iframes.html 0/2
-  - elementsFromPoint on the root document for points in iframe elements: not a function
-  - elementsFromPoint on inner documents: not a function
-css/cssom-view/elementsFromPoint-inline-htb-ltr.html 0/1
-  - elementsFromPoint should return all elements under a point: not a function
-css/cssom-view/elementsFromPoint-inline-htb-rtl.html 0/1
-  - elementsFromPoint should return all elements under a point: not a function
-css/cssom-view/elementsFromPoint-inline-nested.html 0/1
-  - elementsFromPoint should return all elements under a point, including nested inline elements: not a function
-css/cssom-view/elementsFromPoint-inline-self-painting.html 0/4
-  - elementsFromPoint includes an inline whose only child is position: relative: not a function
-  - elementsFromPoint includes nested inline ancestors of a position: relative inline: not a function
-  - elementsFromPoint includes an inline whose position: relative child is followed by text: not a function
-  - and 1 more
-css/cssom-view/elementsFromPoint-inline-vlr-ltr.html 0/1
-  - elementsFromPoint should return all elements under a point: not a function
-css/cssom-view/elementsFromPoint-inline-vlr-rtl.html 0/1
-  - elementsFromPoint should return all elements under a point: not a function
-css/cssom-view/elementsFromPoint-inline-vrl-ltr.html 0/1
-  - elementsFromPoint should return all elements under a point: not a function
-css/cssom-view/elementsFromPoint-inline-vrl-rtl.html 0/1
-  - elementsFromPoint should return all elements under a point: not a function
-css/cssom-view/elementsFromPoint-invalid-cases.html 0/3
-  - The root element is the last element returned for otherwise empty queries within the viewport: not a function
-  - The root element is the last element returned for valid queries: not a function
-  - An empty sequence is returned for queries outside the viewport: not a function
-css/cssom-view/elementsFromPoint-shadowroot.html 1/3
-  - elementsFromPoint on the document root should not return elements in shadow trees: not a function
-  - elementsFromPoint on a shadow root should include elements in that shadow tree: not a function
-css/cssom-view/elementsFromPoint-simple.html 0/6
-  - elementsFromPoint for each corner of a simple div: not a function
-  - elementsFromPoint for each corner of a div that has a pseudo-element: not a function
-  - elementsFromPoint for each corner of a div that is between another div and its pseudo-element: not a function
-  - and 3 more
-css/cssom-view/elementsFromPoint-svg-text.html 0/4
-  - elementsFromPoint for a point inside a <text>: not a function
-  - elementsFromPoint for a point inside a <tspan> nested in a <text> without content: not a function
-  - elementsFromPoint for a point inside a <textPath> nested in a <text> without content: not a function
-  - and 1 more
-css/cssom-view/elementsFromPoint-svg.html 0/6
-  - elementsFromPoint for a point inside two rects: not a function
-  - elementsFromPoint for a point inside two rects that are inside an svg element with pointer-events: bounding-box: not a function
-  - elementsFromPoint for a point inside two rects that are inside a <g>: not a function
-  - and 3 more
+css/cssom-view/elementsFromPoint-iframes.html 2/2
+css/cssom-view/elementsFromPoint-inline-htb-ltr.html 1/1
+css/cssom-view/elementsFromPoint-inline-htb-rtl.html 1/1
+css/cssom-view/elementsFromPoint-inline-nested.html 1/1
+css/cssom-view/elementsFromPoint-inline-self-painting.html 4/4
+css/cssom-view/elementsFromPoint-inline-vlr-ltr.html 1/1
+css/cssom-view/elementsFromPoint-inline-vlr-rtl.html 1/1
+css/cssom-view/elementsFromPoint-inline-vrl-ltr.html 1/1
+css/cssom-view/elementsFromPoint-inline-vrl-rtl.html 1/1
+css/cssom-view/elementsFromPoint-invalid-cases.html 3/3
+css/cssom-view/elementsFromPoint-shadowroot.html 3/3
+css/cssom-view/elementsFromPoint-simple.html 4/6
+  - elementsFromPoint for each corner of a div that has a pseudo-element: assert_equals: document.elementsFromPoint(149,149) expected "DIV#divWithPseudo, DIV#divBetweenPseudo, DIV#divWithPseudo, DIV#simpleDiv, BODY, HTML" but got "DIV#divWithPseudo, DIV#divBetweenPseudo, DI
+  - elementsFromPoint for each corner of a div that is between another div and its pseudo-element: assert_equals: document.elementsFromPoint(101,101) expected "DIV#divWithPseudo, DIV#divBetweenPseudo, DIV#divWithPseudo, DIV#simpleDiv, BODY, HTML" but got "DIV#divWithPseudo, DIV#divBetweenPseudo, DI
+css/cssom-view/elementsFromPoint-svg-text.html 4/4
+css/cssom-view/elementsFromPoint-svg.html 1/6
+  - elementsFromPoint for a point inside two rects that are inside an svg element with pointer-events: bounding-box: assert_equals: document.elementsFromPoint(325,125) expected "rect#topRightRect2, rect#topRightRect1, svg#topRightSvg, svg#svg, DIV#sandbox, BODY, HTML" but got "rect#topRightRect2, rect#topRightRect1,
+  - elementsFromPoint for a point inside two rects that are inside a <g>: assert_equals: document.elementsFromPoint(225,225) expected "rect#middleRect2, rect#middleRect1, g#middleG2, g#middleG1, svg#svg, DIV#sandbox, BODY, HTML" but got "rect#middleRect2, rect#middleRect1, 
+  - elementsFromPoint for a point inside two images: assert_equals: document.elementsFromPoint(125,325) expected "image#bottomLeftImage2, image#bottomLeftImage1, g#bottomLeftG, svg#svg, DIV#sandbox, BODY, HTML" but got "svg#svg, DIV#sandbox, BODY, HTML"
+  - and 2 more
 css/cssom-view/elementsFromPoint-table.html 0/4
-  - elementsFromPoint for points inside table cells: not a function
-  - elementsFromPoint for points between table cells: not a function
-  - elementsFromPoint for points inside cells in a right-to-left table: not a function
+  - elementsFromPoint for points inside table cells: assert_equals: document.elementsFromPoint(125,125) expected "TD#td11, TABLE#testtable, DIV#sandbox, BODY, HTML" but got "TD#td11, TR#tr1, TBODY, TABLE#testtable, DIV#sandbox, BODY, HTML"
+  - elementsFromPoint for points between table cells: assert_equals: document.elementsFromPoint(199,199) expected "TABLE#testtable, DIV#sandbox, BODY, HTML" but got "TBODY, TABLE#testtable, DIV#sandbox, BODY, HTML"
+  - elementsFromPoint for points inside cells in a right-to-left table: assert_equals: document.elementsFromPoint(125,125) expected "TD#td14, TABLE#testtable, DIV#sandbox, BODY, HTML" but got "TD#td14, TR#tr1, TBODY, TABLE#testtable, DIV#sandbox, BODY, HTML"
   - and 1 more
-css/cssom-view/elementsFromPoint.html 0/9
-  - Negative co-ordinates: not a function
-  - co-ordinates larger than the viewport: not a function
-  - co-ordinates larger than the viewport from in iframe: not a function
-  - and 6 more
+css/cssom-view/elementsFromPoint.html 8/9
+  - no hit target at x,y: assert_array_equals: Should have returned the sequence [html] lengths differ, expected array [] length 0, got [Element node <html><head><style>   html, body { padding:9px; border:1p...] length 1
 css/cssom-view/focused-text-field-resize-does-not-scroll-viewport.html 1/2
   - Changing the document direction while a text field is focused does not scroll the viewport to reveal it: assert_equals: scrollX right after scrollTo expected -240 but got 0
 css/cssom-view/getBoundingClientRect-content-visibility-hidden.html 4/4
@@ -283,18 +229,18 @@ css/cssom-view/image-x-y-zoom.html 0/2
   - x and y properties for image elements with css zoom: assert_equals: image with css zoom in a no zoom container x expected 8 but got 0
   - x and y properties for image elements with css zoom 1: assert_equals: x2 zoom image no zoom container x expected 8 but got 0
 css/cssom-view/inheritance.html 2/2
-css/cssom-view/interrupt-hidden-smooth-scroll.html 1/2
-  - Make sure the page is ready for animation.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+css/cssom-view/interrupt-hidden-smooth-scroll.html 2/2
 css/cssom-view/matchMedia-display-none-iframe.html 1/2
   - matchMedia should assume a 0x0 viewport in display: none iframes: assert_true: expected true got false
 css/cssom-view/matchMedia.html 9/10
   - iframe.matchMedia("(max-width: 199px), all and (min-width: 200px)") is serialized w/o "all": assert_equals: expected "(max-width: 199px), (min-width: 200px)" but got "(max-width: 199px), all and (min-width: 200px)"
-css/cssom-view/mouseEvent-offsetXY-svg.html 0/0 [no result, Uncaught (in promise) Error: element click intercepted error]
+css/cssom-view/mouseEvent-offsetXY-svg.html 0/2 [error: Unhandled rejection: element click intercepted error]
+  - rect offsetX/Y is relative to the root svg: Test timed out
+  - tspan offsetX/Y is relative to the root svg: Test timed out
 css/cssom-view/mouseEvent.html 2/3
   - MouseEvent's offsetX/offsetY attributes should be the same value as its pageX/pageY attributes.: assert_equals: expected 5020 but got 20
-css/cssom-view/negativeMargins.html 0/2
-  - cssom-view - elementFromPoint and elementsFromPoint dealing with negative margins: not a function
-  - cssom-view - elementFromPoint and elementsFromPoint dealing with negative margins 1: not a function
+css/cssom-view/negativeMargins.html 1/2
+  - cssom-view - elementFromPoint and elementsFromPoint dealing with negative margins 1: assert_array_equals: elementsFromPoint should get sequence [inner, outer, body, html] expected property 0 to be Element node <div id="inner" style="width:100px; height:100px; margin-... but got Elemen
 css/cssom-view/offsetParent-block-in-inline.html 1/1
 css/cssom-view/offsetParent-body-and-html.html 4/6
   - The offsetParent of a <body> element which is a child of a non-root <html> is also null: assert_equals: expected null but got Element node <html><body><body></body></body></html>
@@ -337,49 +283,43 @@ css/cssom-view/screen-detached-frame.html 0/1
   - Window.screen on detached frame: assert_equals: width expected 0 but got 800
 css/cssom-view/screenLeftTop.html 2/2
 css/cssom-view/scroll-back-to-initial-position.html 2/2
-css/cssom-view/scroll-behavior-default-css.html 1/3
-  - Make sure the page is ready for animation.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+css/cssom-view/scroll-behavior-default-css.html 2/3
   - Smooth scrolling of an element with default scroll-behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-css/cssom-view/scroll-behavior-element.html 20/39
-  - Make sure the page is ready for animation.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+css/cssom-view/scroll-behavior-element.html 21/39
   - Element with auto scroll-behavior ; scroll() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
   - Element with smooth scroll-behavior ; scroll() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - and 16 more
-css/cssom-view/scroll-behavior-main-frame-root.html 21/40
-  - Make sure the page is ready for animation.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Element with smooth scroll-behavior ; scroll() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
+  - and 15 more
+css/cssom-view/scroll-behavior-main-frame-root.html 22/40
   - Main frame with auto scroll-behavior ; scroll() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
   - Main frame with smooth scroll-behavior ; scroll() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - and 16 more
-css/cssom-view/scroll-behavior-main-frame-window.html 15/28
-  - Make sure the page is ready for animation.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Main frame with smooth scroll-behavior ; scroll() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
+  - and 15 more
+css/cssom-view/scroll-behavior-main-frame-window.html 16/28
   - Main frame with auto scroll-behavior ; scroll() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
   - Main frame with smooth scroll-behavior ; scroll() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
-  - and 10 more
-css/cssom-view/scroll-behavior-scrollintoview-nested.html 0/2
-  - Make sure the page is ready for animation.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Main frame with smooth scroll-behavior ; scroll() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 2430 but got 2430
+  - and 9 more
+css/cssom-view/scroll-behavior-scrollintoview-nested.html 1/2
   - scrollIntoView with nested elements with different scroll-behavior: assert_less_than: Element with smooth behavior should not scroll immediately expected a number less than 500 but got 500
-css/cssom-view/scroll-behavior-smooth-after-hiding-iframe.html 0/1
-  - Smooth scroll finishes correctly after hiding a tab with an iframe: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-css/cssom-view/scroll-behavior-smooth-navigation.html 0/3
-  - Make sure the page is ready for animation.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+css/cssom-view/scroll-behavior-smooth-after-hiding-iframe.html 1/1
+css/cssom-view/scroll-behavior-smooth-navigation.html 1/3
   - Instant scrolling while doing history navigation.: assert_not_equals: Shouldn't be scrolled to top anymore. got disallowed value 0
   - Smooth scrolling while doing history navigation.: assert_not_equals: Shouldn't be scrolled to top anymore. got disallowed value 0
-css/cssom-view/scroll-behavior-smooth-positions.html 22/23
-  - Make sure the page is ready for animation.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-css/cssom-view/scroll-behavior-smooth.html 0/3 [error: TypeError: not a function]
-  - scroll-behavior: smooth on DIV element: 
-  - HTML element scroll-behavior should propagate to viewport: 
-  - BODY element scroll-behavior should not propagate to viewport: 
-css/cssom-view/scroll-behavior-subframe-root.html 21/40
-  - Make sure the page is ready for animation.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+css/cssom-view/scroll-behavior-smooth-positions.html 23/23
+css/cssom-view/scroll-behavior-smooth.html 1/3
+  - scroll-behavior: smooth on DIV element: assert_less_than: scroll-behavior:smooth should not scroll instantly expected a number less than 5000 but got 5000
+  - HTML element scroll-behavior should propagate to viewport: assert_less_than: scroll-behavior:smooth should not scroll instantly expected a number less than 5000 but got 5000
+css/cssom-view/scroll-behavior-subframe-root.html 22/40
   - Subframe with auto scroll-behavior ; scroll() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
   - Subframe with smooth scroll-behavior ; scroll() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - and 16 more
-css/cssom-view/scroll-behavior-subframe-window.html 15/28
-  - Make sure the page is ready for animation.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Subframe with smooth scroll-behavior ; scroll() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
+  - and 15 more
+css/cssom-view/scroll-behavior-subframe-window.html 16/28
   - Main frame with auto scroll-behavior ; scroll() with smooth behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
   - Main frame with smooth scroll-behavior ; scroll() with default behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
-  - and 10 more
+  - Main frame with smooth scroll-behavior ; scroll() with auto behavior: assert_less_than: Should not set scrollLeft immediately expected a number less than 500 but got 500
+  - and 9 more
 css/cssom-view/scroll-clamp-after-transform-shrinks-overflow.html 0/1
   - Scroll offset is clamped when a transform animation shrinks scrollable overflow: assert_equals: precondition: transform extends scrollable overflow to 2H expected 480 but got 240
 css/cssom-view/scroll-no-layout-box.html 1/1
@@ -459,7 +399,7 @@ css/cssom-view/scrollIntoView-svg-shape.html 0/3
   - scrollIntoView on an SVG shape element, translated: assert_not_equals: x before scroll got disallowed value 0
   - scrollIntoView on an SVG shape element, rotated: assert_not_equals: x before scroll got disallowed value 0
 css/cssom-view/scrollIntoView-then-scrollBy.html 0/1
-  - scrollIntoView() followed by a deferred scrollBy() preserves the scroll correction: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - scrollIntoView() followed by a deferred scrollBy() preserves the scroll correction: assert_equals: #a should rest OFFSET below the top after the deferred scrollBy() expected 80 but got 80.4375
 css/cssom-view/scrollIntoView-vertical-lr-writing-mode-and-rtl-direction.html 1/9
   - scrollIntoView({"block":"start","inline":"start"}): assert_approx_equals: scrollY expected -200 +/- 0.5 but got -100
   - scrollIntoView({"block":"start","inline":"center"}): assert_approx_equals: scrollX expected 200 +/- 0.5 but got 150
@@ -549,9 +489,7 @@ css/cssom-view/table-scroll-props.html 11/16
 css/cssom-view/table-with-border-client-width-height.html 0/1
   - Table's clientWidth/Height and OffsetWidth/Height should be the same: assert_equals: expected 41 but got 25
 css/cssom-view/ttwf-js-cssomview-getclientrects-length.html 3/3
-css/cssom-view/user-scroll-interrupts-smooth-scroll.html 1/3
-  - Aborting a smooth scroll with a keyboard event that causes another scroll: promise_test: Unhandled rejection with value: object "Error: document.elementsFromPoint unsupported"
-  - Aborting a smooth scroll with a keyboard event that does not cause another scroll: promise_test: Unhandled rejection with value: object "Error: document.elementsFromPoint unsupported"
+css/cssom-view/user-scroll-interrupts-smooth-scroll.html 0/0 [no result]
 css/cssom-view/visual-scrollIntoView-001.html 0/1
   - Element.scrollIntoView scrolls visually: promise_test: Unhandled rejection with value: object "ReferenceError: visualViewport is not defined"
 css/cssom-view/visual-scrollIntoView-002.html 0/1
@@ -566,13 +504,13 @@ css/cssom-view/window-scroll-arguments.html 9/12
   - scrollTo with an invalid ScrollToOptions argument: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'then' of undefined"
   - scroll with an invalid ScrollToOptions argument: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'then' of undefined"
   - scrollBy with an invalid ScrollToOptions argument: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'then' of undefined"
-css/cssom-view/window-scroll-promise-interruption.html 0/4 [error: TypeError: not a function]
-  - Window.scrollTo: interruption by auto scroll call: 
-  - Window.scrollBy: interruption by auto scroll call: 
-  - Window.scrollTo: interruption by smooth scroll call: 
+css/cssom-view/window-scroll-promise-interruption.html 0/4
+  - Window.scrollTo: interruption by auto scroll call: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
+  - Window.scrollBy: interruption by auto scroll call: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
+  - Window.scrollTo: interruption by smooth scroll call: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'interrupted' of undefined"
   - and 1 more
-css/cssom-view/window-scroll-promises.html 0/18 [error: TypeError: not a function]
-  - Window.scroll(auto): return type: 
-  - Window.scroll(auto): promise behavior: 
-  - Window.scroll(instant): return type: 
+css/cssom-view/window-scroll-promises.html 0/18
+  - Window.scroll(auto): return type: assert_true: expected true got false
+  - Window.scroll(auto): promise behavior: assert_equals: expected "object" but got "undefined"
+  - Window.scroll(instant): return type: assert_true: expected true got false
   - and 15 more

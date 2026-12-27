@@ -1,4 +1,4 @@
-# css/css-cascade of the Web Platform Tests: 481 of 657 tests in 99 files pass. 44 files are clean, 4 gave no result.
+# css/css-cascade of the Web Platform Tests: 501 of 658 tests in 99 files pass. 48 files are clean, 3 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/css-cascade/all-prop-initial-xml.html 3/3
 css/css-cascade/all-prop-revert-layer-noop.html 0/0 [error: Uncaught ReferenceError: HTML5_ELEMENTS is not defined]
@@ -32,26 +32,23 @@ css/css-cascade/important-vs-inline-003.html 1/1
 css/css-cascade/inherit-initial.html 4/4
 css/css-cascade/inline-style-background.html 1/1
 css/css-cascade/layer-basic.html 34/34
-css/css-cascade/layer-counter-style-override.html 4/4
+css/css-cascade/layer-counter-style-override.html 1/4
+  - @counter-style unlayered overrides layered: assert_equals: expected "31.3125px" but got "23.484375px"
+  - @counter-style override between layers: assert_equals: expected "31.3125px" but got "23.484375px"
+  - @counter-style override update with appended sheet 1: assert_equals: expected "31.3125px" but got "23.484375px"
 css/css-cascade/layer-cssom-insert-after-style.html 12/12
 css/css-cascade/layer-cssom-order-reverse-at-property.html 0/2
   - Insert layer invalidates @property: assert_equals: expected "rgb(0, 128, 0)" but got "red"
   - Delete layer invalidates @property: assert_equals: expected "rgb(0, 128, 0)" but got "green"
-css/css-cascade/layer-cssom-order-reverse.html 2/4
-  - Insert layer invalidates @font-face: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'load' of undefined"
-  - Delete layer invalidates @font-face: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'load' of undefined"
-css/css-cascade/layer-font-face-override.html 0/4
-  - @font-face unlayered overrides layered: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'load' of undefined"
-  - @font-face override between layers: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'load' of undefined"
-  - @font-face override update with appended sheet 1: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'load' of undefined"
-  - and 1 more
+css/css-cascade/layer-cssom-order-reverse.html 3/4
+  - Insert layer invalidates @font-face: assert_equals: expected "220px" but got "123.9375px"
+css/css-cascade/layer-font-face-override.html 1/4
+  - @font-face unlayered overrides layered: assert_equals: expected "80px" but got "38.515625px"
+  - @font-face override between layers: assert_equals: expected "80px" but got "38.515625px"
+  - @font-face override update with appended sheet 1: assert_equals: expected "80px" but got "38.515625px"
 css/css-cascade/layer-import.html 24/24
 css/css-cascade/layer-important.html 9/9
-css/css-cascade/layer-keyframes-override.html 0/4
-  - @keyframes unlayered overrides layered: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
-  - @keyframes override between layers: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
-  - @keyframes override update with appended sheet 1: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
-  - and 1 more
+css/css-cascade/layer-keyframes-override.html 4/4
 css/css-cascade/layer-media-query.html 0/8
   - A1 Basic: assert_equals: A1 Basic expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
   - A2 Basic: assert_equals: A2 Basic expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
@@ -78,13 +75,12 @@ css/css-cascade/parsing/layer-import-parsing.html 13/13
 css/css-cascade/parsing/layer.html 11/11
 css/css-cascade/parsing/supports-import-parsing.html 24/24
 css/css-cascade/presentational-hints-cascade.html 3/3
-css/css-cascade/presentational-hints-rollback.html 0/16
-  - #tests > * 1: assert_equals:  <img class="revert-1" src="/css/support/60x60-green.png" width="44" data-expected-client-width="60" height="33" data-expected-client-height="60"> clientWidth expected (number) 60 but g
-  - #tests > * 2: assert_equals:  <img class="revert-2" src="/css/support/60x60-green.png" width="44" data-expected-client-width="60" height="33" data-expected-client-height="60"> clientWidth expected (number) 60 but g
-  - #tests > * 3: assert_equals:  <img class="revert-3" src="/css/support/60x60-green.png" width="44" data-expected-client-width="60" height="33" data-expected-client-height="60"> clientWidth expected (number) 60 but g
-  - and 13 more
-css/css-cascade/revert-layer-008.html 0/1
-  - 'revert-layer' should revert font-size to 20px and trigger a smooth transition: assert_equals: expected "15px" but got "20px"
+css/css-cascade/presentational-hints-rollback.html 12/16
+  - #tests > * 9: assert_equals:  <iframe class="revert-1" src="/css/support/60x60-green.png" width="44" data-expected-client-width="300" height="33" data-expected-client-height="150"></iframe> clientWidth expected 300
+  - #tests > * 10: assert_equals:  <iframe class="revert-2" src="/css/support/60x60-green.png" width="44" data-expected-client-width="300" height="33" data-expected-client-height="150"></iframe> clientWidth expected 300
+  - #tests > * 11: assert_equals:  <iframe class="revert-3" src="/css/support/60x60-green.png" width="44" data-expected-client-width="300" height="33" data-expected-client-height="150"></iframe> clientWidth expected 300
+  - and 1 more
+css/css-cascade/revert-layer-008.html 1/1
 css/css-cascade/revert-rule-basic.html 4/4
 css/css-cascade/revert-rule-custom-property.html 1/1
 css/css-cascade/revert-rule-important.html 3/3
@@ -101,11 +97,11 @@ css/css-cascade/revert-val-006.html 0/1
 css/css-cascade/revert-val-007.html 0/1
   - A @keyframe animation with revert works when applied to multiple identical elements: assert_equals: expected "21.44px" but got "0px"
 css/css-cascade/revert-val-008.html 0/1
-  - The revert keyword works in the final frame of a web animation: not a function
+  - The revert keyword works in the final frame of a web animation: assert_between_exclusive: expected a number greater than 21 and less than 42 but got 15
 css/css-cascade/revert-val-009.html 0/1
-  - The revert keyword works in implicit keyframes: not a function
+  - The revert keyword works in implicit keyframes: assert_between_exclusive: expected a number greater than 21 and less than 42 but got 21
 css/css-cascade/revert-val-010.html 0/1
-  - The revert works when appearing in setKeyframes: not a function
+  - The revert works when appearing in setKeyframes: assert_equals: expected 42 but got 31
 css/css-cascade/revert-val-011.html 3/3
 css/css-cascade/scope-container.html 0/1
   - Style rules within @container are scoped: assert_equals: expected "1" but got "auto"
@@ -118,10 +114,10 @@ css/css-cascade/scope-evaluation.html 22/26
   - The scoping limit is not in scope: assert_equals: expected "rgb(0, 0, 0)" but got "rgb(0, 128, 0)"
   - Simulated inclusive scoping limit: assert_equals: expected "rgb(0, 0, 0)" but got "rgb(0, 128, 0)"
   - and 1 more
-css/css-cascade/scope-focus.html 0/4
-  - :focus via :scope in subject: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-  - :focus via :scope in non-subject: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-  - :focus in limit, :scope in subject: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+css/css-cascade/scope-focus.html 0/4 [timeout]
+  - :focus via :scope in subject: Test timed out
+  - :focus via :scope in non-subject: 
+  - :focus in limit, :scope in subject: 
   - and 1 more
 css/css-cascade/scope-hover.html 0/4
   - :hover via :scope in subject: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
@@ -167,9 +163,7 @@ css/css-cascade/scope-invalidation.html 14/31
   - and 14 more
 css/css-cascade/scope-layer.html 1/1
 css/css-cascade/scope-media.html 1/1
-css/css-cascade/scope-name-defining-rules.html 2/4
-  - @keyframes is unaffected by @scope: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
-  - @keyframes is unaffected by non-matching @scope: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
+css/css-cascade/scope-name-defining-rules.html 4/4
 css/css-cascade/scope-nesting.html 16/24
   - Nesting-selector in <scope-end>: assert_equals: expected "1" but got "42"
   - Implicit :scope in <scope-end>: assert_equals: expected "1" but got "42"
@@ -181,7 +175,7 @@ css/css-cascade/scope-proximity.html 5/5
 css/css-cascade/scope-pseudo-element-matching.html 2/4
   - Failed ::before match in inner @scope activation does not match ::marker: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 128, 0)"
   - Failed @scope activation does not generate ::before: assert_equals: expected "none" but got "normal"
-css/css-cascade/scope-rule-attr-with-colons.html 0/0 [no result]
+css/css-cascade/scope-rule-attr-with-colons.html 1/1
 css/css-cascade/scope-shadow-host-outer-and-inner-scope.html 1/2
   - Shadow root @scope rule applies to a host that no document @scope rule is scoped to: assert_equals: expected "1" but got "auto"
 css/css-cascade/scope-shadow.html 0/9
@@ -194,8 +188,7 @@ css/css-cascade/scope-specificity.html 9/11
   - @scope (#main) { & .b {  } } and :where(#main) .b: assert_equals: unscoped + scoped expected "2" but got "1"
   - @scope { & .b {  } } and :where(:scope) .b: assert_equals: unscoped + scoped expected "2" but got "1"
 css/css-cascade/scope-start-mixed-case-type-selector.html 2/2
-css/css-cascade/scope-starting-style.html 0/1
-  - Style rules within @starting-style are scoped: assert_equals: expected "150px" but got "200px"
+css/css-cascade/scope-starting-style.html 1/1
 css/css-cascade/scope-style-sharing-001.html 11/13
   - @scope with sibling style sharing, first sibling has implicit scope: assert_equals: expected "1" but got "auto"
   - @scope with sibling style sharing, second sibling has implicit scope: assert_equals: expected "1" but got "auto"

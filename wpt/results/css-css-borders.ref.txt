@@ -1,0 +1,281 @@
+# css/css-borders, reference tests: 145 of 279 look the same as their reference.
+# Made by RefTest.
+ok   css/css-borders/border-bottom-left-radius-001.xht
+ok   css/css-borders/border-bottom-left-radius-004.xht
+ok   css/css-borders/border-bottom-left-radius-005.xht
+ok   css/css-borders/border-bottom-left-radius-010.xht
+ok   css/css-borders/border-bottom-left-radius-011.xht
+ok   css/css-borders/border-bottom-left-radius-014.xht
+ok   css/css-borders/border-bottom-right-radius-001.xht
+ok   css/css-borders/border-bottom-right-radius-004.xht
+ok   css/css-borders/border-bottom-right-radius-005.xht
+ok   css/css-borders/border-bottom-right-radius-010.xht
+ok   css/css-borders/border-bottom-right-radius-011.xht
+ok   css/css-borders/border-bottom-right-radius-014.xht
+ok   css/css-borders/border-bottom-width-medium.html
+ok   css/css-borders/border-bottom-width-thick.html
+ok   css/css-borders/border-bottom-width-thin.html
+FAIL css/css-borders/border-image-002.html [3152 pixels differ, by 124 at most]
+ok   css/css-borders/border-image-003.html
+FAIL css/css-borders/border-image-004.html [3152 pixels differ, by 124 at most]
+ok   css/css-borders/border-image-006.html
+ok   css/css-borders/border-image-007.html
+ok   css/css-borders/border-image-011.html
+ok   css/css-borders/border-image-012.html
+ok   css/css-borders/border-image-013.html
+FAIL css/css-borders/border-image-017.xht [4645 pixels differ, by 255 at most]
+FAIL css/css-borders/border-image-018.xht [4645 pixels differ, by 255 at most]
+FAIL css/css-borders/border-image-019.xht [4645 pixels differ, by 255 at most]
+FAIL css/css-borders/border-image-020.xht [4645 pixels differ, by 255 at most]
+ok   css/css-borders/border-image-021.html
+ok   css/css-borders/border-image-calc.html
+FAIL css/css-borders/border-image-color-scheme.html [10000 pixels differ, by 128 at most]
+ok   css/css-borders/border-image-displayed-with-transparent-border-color.html
+ok   css/css-borders/border-image-image-type-001.htm
+FAIL css/css-borders/border-image-image-type-002.htm [1384 pixels differ, by 112 at most]
+ok   css/css-borders/border-image-image-type-003.htm
+FAIL css/css-borders/border-image-image-type-004.htm [494 pixels differ, by 112 at most]
+FAIL css/css-borders/border-image-image-type-005.htm [494 pixels differ, by 112 at most]
+ok   css/css-borders/border-image-outset-003.html
+ok   css/css-borders/border-image-outset-004.html
+FAIL css/css-borders/border-image-repeat-002.htm [264 pixels differ, by 42 at most]
+FAIL css/css-borders/border-image-repeat-004.htm [200 pixels differ, by 93 at most]
+ok   css/css-borders/border-image-repeat-005.html
+ok   css/css-borders/border-image-repeat-1.html
+FAIL css/css-borders/border-image-repeat-repeat-001.html [168491 pixels differ, by 255 at most]
+FAIL css/css-borders/border-image-repeat-round-003.html [80768 pixels differ, by 255 at most]
+ok   css/css-borders/border-image-repeat-round-1.html
+ok   css/css-borders/border-image-repeat-round-2.html
+FAIL css/css-borders/border-image-repeat-round-stretch-001.html [69632 pixels differ, by 255 at most]
+ok   css/css-borders/border-image-repeat-round.html
+FAIL css/css-borders/border-image-repeat-space-011.html [3180 pixels differ, by 112 at most]
+ok   css/css-borders/border-image-repeat-space-1.html
+ok   css/css-borders/border-image-repeat-space-10.html
+ok   css/css-borders/border-image-repeat-space-2.html
+ok   css/css-borders/border-image-repeat-space-3.html
+ok   css/css-borders/border-image-repeat-space-4-ref-1.html
+ok   css/css-borders/border-image-repeat-space-4.html
+ok   css/css-borders/border-image-repeat-space-5-ref-1.html
+ok   css/css-borders/border-image-repeat-space-5.html
+ok   css/css-borders/border-image-repeat-space-6.html
+ok   css/css-borders/border-image-repeat-space-7.html
+ok   css/css-borders/border-image-repeat-space-8.html
+ok   css/css-borders/border-image-repeat-space-9.html
+FAIL css/css-borders/border-image-repeat-stretch-round-001.html [51200 pixels differ, by 255 at most]
+ok   css/css-borders/border-image-round-and-stretch.html
+ok   css/css-borders/border-image-shorthand-001.htm
+ok   css/css-borders/border-image-shorthand-002.htm
+ok   css/css-borders/border-image-shorthand-003.htm
+FAIL css/css-borders/border-image-slice-001.xht [4645 pixels differ, by 255 at most]
+FAIL css/css-borders/border-image-slice-002.xht [4645 pixels differ, by 255 at most]
+ok   css/css-borders/border-image-slice-003.xht
+FAIL css/css-borders/border-image-slice-004.htm [200 pixels differ, by 42 at most]
+ok   css/css-borders/border-image-slice-005.htm
+ok   css/css-borders/border-image-slice-006.htm
+ok   css/css-borders/border-image-slice-007.htm
+FAIL css/css-borders/border-image-slice-fill-001.html [67326 pixels differ, by 255 at most]
+FAIL css/css-borders/border-image-slice-fill-002.html [97709 pixels differ, by 255 at most]
+FAIL css/css-borders/border-image-slice-fill-003.html [10000 pixels differ, by 255 at most]
+ok   css/css-borders/border-image-slice-percentage.html
+ok   css/css-borders/border-image-space-001.html
+ok   css/css-borders/border-image-width-001.htm
+FAIL css/css-borders/border-image-width-005.xht [21 pixels differ, by 46 at most]
+FAIL css/css-borders/border-image-width-006.xht [21 pixels differ, by 46 at most]
+FAIL css/css-borders/border-image-width-007.xht [21 pixels differ, by 46 at most]
+ok   css/css-borders/border-image-width-008.html
+ok   css/css-borders/border-image-width-009.html
+ok   css/css-borders/border-image-width-should-extend-to-padding.html
+ok   css/css-borders/border-left-width-medium.html
+ok   css/css-borders/border-left-width-thick.html
+ok   css/css-borders/border-left-width-thin.html
+ok   css/css-borders/border-radius-001.xht
+ok   css/css-borders/border-radius-002.xht
+ok   css/css-borders/border-radius-003.xht
+ok   css/css-borders/border-radius-004.xht
+ok   css/css-borders/border-radius-005.xht
+ok   css/css-borders/border-radius-006.xht
+ok   css/css-borders/border-radius-007.xht
+ok   css/css-borders/border-radius-008.xht
+ok   css/css-borders/border-radius-009.xht
+ok   css/css-borders/border-radius-010.xht
+ok   css/css-borders/border-radius-011.xht
+ok   css/css-borders/border-radius-012.html
+ok   css/css-borders/border-radius-013.html
+ok   css/css-borders/border-radius-clip-001.html
+ok   css/css-borders/border-radius-clip-002.htm
+ok   css/css-borders/border-radius-clipping-002.html
+ok   css/css-borders/border-radius-clipping-with-transform-001.html
+ok   css/css-borders/border-radius-currentcolor.html
+ok   css/css-borders/border-radius-dynamic-from-no-radius.html
+FAIL css/css-borders/border-radius-greater-than-width.html [109 pixels differ, by 1 at most]
+ok   css/css-borders/border-radius-horizontal-value-is-zero.html
+ok   css/css-borders/border-radius-shorthand-002.html
+ok   css/css-borders/border-right-width-medium.html
+ok   css/css-borders/border-right-width-thick.html
+ok   css/css-borders/border-right-width-thin.html
+FAIL css/css-borders/border-shape/border-shape-backdrop-filter.html [19600 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-background-clip.html [5484 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-background-extents.html [89570 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-background-origin-border-box.html [24484 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-background-origin.html [202293 pixels differ, by 147 at most]
+FAIL css/css-borders/border-shape/border-shape-background-repeat.html [205345 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-border-style.html [15365 pixels differ, by 255 at most]
+ok   css/css-borders/border-shape/border-shape-circle-extent-keywords.html
+FAIL css/css-borders/border-shape/border-shape-clips-background.html [5080 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-collapsed-shape-clips-background.html [78804 pixels differ, by 255 at most]
+ok   css/css-borders/border-shape/border-shape-combined-shadow.html
+ok   css/css-borders/border-shape/border-shape-double-shape-default.html
+ok   css/css-borders/border-shape/border-shape-dynamic-color.html
+ok   css/css-borders/border-shape/border-shape-ellipse-extent-keywords.html
+ok   css/css-borders/border-shape/border-shape-filter-drop-shadow.html
+FAIL css/css-borders/border-shape/border-shape-geometry-box.html [31200 pixels differ, by 170 at most]
+ok   css/css-borders/border-shape/border-shape-half-border-box-default.html
+FAIL css/css-borders/border-shape/border-shape-ignore-radius.html [9772 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-inner-outer.html [8768 pixels differ, by 255 at most]
+ok   css/css-borders/border-shape/border-shape-inset-shadow-blur.html
+ok   css/css-borders/border-shape/border-shape-inset-shadow-negative-spread.html
+FAIL css/css-borders/border-shape/border-shape-inset-shadow.html [31368 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-auto-forms.html [1256 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-auto-with-border.html [6020 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-auto.html [3092 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-dashed.html [4661 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-dotted.html [4437 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-double-path-opaque-border.html [8628 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-double-path.html [8628 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-double-shape-with-thin-rounded-inset.html [26778 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-double-shape.html [6756 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-double.html [4876 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-groove.html [4400 pixels differ, by 95 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-inset.html [4400 pixels differ, by 95 at most]
+ok   css/css-borders/border-shape/border-shape-outline-invalidation.html
+FAIL css/css-borders/border-shape/border-shape-outline-offset.html [4580 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-outset.html [4400 pixels differ, by 95 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-ridge.html [4400 pixels differ, by 95 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-with-border-double-ellipse.html [23040 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-with-border-ellipse.html [41100 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-with-border.html [6756 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-outline-with-thin-rounded-inset.html [26778 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-outline.html [3692 pixels differ, by 255 at most]
+ok   css/css-borders/border-shape/border-shape-overflow-child-clip.html
+FAIL css/css-borders/border-shape/border-shape-overflow-composited-descendant.html [5132 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-overflow-replaced-canvas.html [10000 pixels differ, by 255 at most]
+ok   css/css-borders/border-shape/border-shape-overflow-replaced-iframe.html
+ok   css/css-borders/border-shape/border-shape-overflow-replaced-img.html
+ok   css/css-borders/border-shape/border-shape-overflow-replaced-self.html
+FAIL css/css-borders/border-shape/border-shape-overflow-solid-background.html [2358 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-overflow.html [5044 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-polygon-miter-limit.html [77428 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-shadow-blur.html [6996 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-shadow-circle.html [6680 pixels differ, by 117 at most]
+FAIL css/css-borders/border-shape/border-shape-shadow-ellipse.html [10288 pixels differ, by 117 at most]
+FAIL css/css-borders/border-shape/border-shape-shadow-inset-blur.html [5388 pixels differ, by 255 at most]
+ok   css/css-borders/border-shape/border-shape-shadow-negative-spread.html
+ok   css/css-borders/border-shape/border-shape-shadow-semitransparent.html
+FAIL css/css-borders/border-shape/border-shape-shadow-transparent.html [6844 pixels differ, by 255 at most]
+ok   css/css-borders/border-shape/border-shape-shadow.html
+FAIL css/css-borders/border-shape/border-shape-shape-arc-miter-limit.html [5728 pixels differ, by 255 at most]
+FAIL css/css-borders/border-shape/border-shape-stroke-from-border.html [120170 pixels differ, by 255 at most]
+ok   css/css-borders/border-shape/border-shape-stroke-invalidation.html
+FAIL css/css-borders/border-shape/border-shape-two-shapes-shadow.html [37841 pixels differ, by 255 at most]
+ok   css/css-borders/border-top-left-radius-001.xht
+ok   css/css-borders/border-top-left-radius-004.xht
+ok   css/css-borders/border-top-left-radius-005.xht
+ok   css/css-borders/border-top-left-radius-010.xht
+ok   css/css-borders/border-top-left-radius-011.xht
+ok   css/css-borders/border-top-left-radius-014.xht
+ok   css/css-borders/border-top-right-radius-001.xht
+ok   css/css-borders/border-top-right-radius-004.xht
+ok   css/css-borders/border-top-right-radius-005.xht
+ok   css/css-borders/border-top-right-radius-010.xht
+ok   css/css-borders/border-top-right-radius-011.xht
+ok   css/css-borders/border-top-right-radius-014.xht
+ok   css/css-borders/border-top-width-medium.html
+ok   css/css-borders/border-top-width-thick.html
+ok   css/css-borders/border-top-width-thin.html
+ok   css/css-borders/border-width-pixel-snapping-001-a.html
+ok   css/css-borders/border-width-pixel-snapping-001-b.html
+ok   css/css-borders/border-width-small-values-001-a.html
+ok   css/css-borders/border-width-small-values-001-b.html
+ok   css/css-borders/border-width-small-values-001-c.html
+ok   css/css-borders/border-width-small-values-001-d.html
+ok   css/css-borders/border-width-small-values-001-e.html
+ok   css/css-borders/borders-on-sub-unit-sized-elements.html
+ok   css/css-borders/color-mix-currentcolor-border-repaint-parent.html
+ok   css/css-borders/color-mix-currentcolor-border-repaint.html
+ok   css/css-borders/corner-shape/corner-shape-ancestor-clip-dynamic.html
+ok   css/css-borders/corner-shape/corner-shape-backdrop-filter-overflow.html
+FAIL css/css-borders/corner-shape/corner-shape-backdrop-filter-video-overflow.html [still waits]
+FAIL css/css-borders/corner-shape/corner-shape-backdrop-filter.html [592 pixels differ, by 32 at most]
+FAIL css/css-borders/corner-shape/corner-shape-bevel-overflow-composite.html [3824 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-bevel-overflow.html [3116 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-bevel-round-scoop-square-outset.html [5759 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-bevel.html [1464 pixels differ, by 255 at most]
+ok   css/css-borders/corner-shape/corner-shape-border-side-colors.html
+FAIL css/css-borders/corner-shape/corner-shape-box-shadow-spread-bevel.html [964 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-box-shadow-spread-elliptical.html [583 pixels differ, by 255 at most]
+ok   css/css-borders/corner-shape/corner-shape-clip-path-border-box.html
+FAIL css/css-borders/corner-shape/corner-shape-fill.html [3116 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-iframe-border.html [6436 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-img-border.html [1356 pixels differ, by 64 at most]
+ok   css/css-borders/corner-shape/corner-shape-img.html
+FAIL css/css-borders/corner-shape/corner-shape-inset-shadow.html [440 pixels differ, by 94 at most]
+ok   css/css-borders/corner-shape/corner-shape-noop-keyframe.html
+FAIL css/css-borders/corner-shape/corner-shape-notch-mixed.html [2940 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-notch-squircle-outset.html [7640 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-notch.html [2940 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-offset-path-coord-box-001.html [16031 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-offset-path-coord-box-002.html [16031 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-opposite-scale-convex-inert.html [14494 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-opposite-scale-elliptical.html [27020 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-opposite-scale-mixed.html [28928 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-opposite-scale-notch.html [14716 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-opposite-scale-scoop.html [25932 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-opposite-scale-superellipse.html [20532 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-outline-auto-001.html [1572 pixels differ, by 128 at most]
+FAIL css/css-borders/corner-shape/corner-shape-outline-auto-002.html [1732 pixels differ, by 128 at most]
+FAIL css/css-borders/corner-shape/corner-shape-outline-auto-003.html [1726 pixels differ, by 128 at most]
+FAIL css/css-borders/corner-shape/corner-shape-outline-negative-offset-bevel.html [6461 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-outline-negative-offset-notch001.html [11945 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-outline-negative-offset-notch002.html [14708 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-outline-negative-offset-notch003.html [11964 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-outline-negative-offset-square.html [3759 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-outline-offset-bevel.html [1820 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-outline-offset-elliptical.html [957 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-overflow-clip-margin.html [184 pixels differ, by 64 at most]
+ok   css/css-borders/corner-shape/corner-shape-overflow-clip-one-axis-composited.html
+FAIL css/css-borders/corner-shape/corner-shape-scoop.html [2260 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-square-notch-mixed.html [1974 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-square-notch-superellipse.html [1974 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-square.html [669 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-squircle.html [980 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-superellipse-bevel.html [1464 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-superellipse-concave-outset.html [8534 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-superellipse-concave.html [2605 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-superellipse-convex-outset.html [4633 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-superellipse-convex.html [887 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-superellipse-negative-100.html [2940 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-superellipse-negative-inf.html [2940 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-superellipse-scoop.html [2260 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-superellipse-squircle.html [980 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shape-svg-border.html [1356 pixels differ, by 64 at most]
+FAIL css/css-borders/corner-shape/corner-shape-video-border.html [21124 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/corner-shorthand-rendering.html [768 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/inner-corner-collapse001.html [7960 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/inner-corner-collapse002.html [12964 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/inner-corner-collapse003.html [3972 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/inner-corner-intersection001.html [118184 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/inner-corner-intersection002.html [130795 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/inner-corner-intersection003.html [156458 pixels differ, by 255 at most]
+FAIL css/css-borders/corner-shape/inner-corner-intersection004.html [54387 pixels differ, by 255 at most]
+ok   css/css-borders/corner-shape/render-corner-shape.html
+ok   css/css-borders/css-border-radius-001.html
+ok   css/css-borders/css3-border-image-repeat-repeat.html
+FAIL css/css-borders/css3-border-image-repeat-stretch.html [48 pixels differ, by 93 at most]
+ok   css/css-borders/css3-border-image-source.html
+ok   css/css-borders/currentcolor-border-repaint-parent.html
+ok   css/css-borders/inner-border-non-renderable.html
+ok   css/css-borders/subpixel-borders-with-child-border-box-sizing.html
+ok   css/css-borders/subpixel-borders-with-child.html
+FAIL css/css-borders/tentative/border-radius-side-shorthands/border-radius-side-shorthands-001.html [6668 pixels differ, by 255 at most]
+FAIL css/css-borders/tentative/border-radius-side-shorthands/border-radius-side-shorthands-002.html [6668 pixels differ, by 255 at most]
+ok   css/css-borders/ttwf-reftest-borderRadius.html

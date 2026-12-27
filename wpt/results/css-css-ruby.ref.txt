@@ -1,0 +1,145 @@
+# css/css-ruby, reference tests: 35 of 143 look the same as their reference.
+# Made by RefTest.
+ok   css/css-ruby/abs-in-ruby-base-container.html
+ok   css/css-ruby/abs-in-ruby-base.html
+ok   css/css-ruby/abs-in-ruby-container.html
+FAIL css/css-ruby/block-ruby-001.html [7223 pixels differ, by 255 at most]
+FAIL css/css-ruby/block-ruby-002.html [55941 pixels differ, by 255 at most]
+ok   css/css-ruby/block-ruby-003.html
+ok   css/css-ruby/block-ruby-004.html
+FAIL css/css-ruby/block-ruby-005.html [3498 pixels differ, by 255 at most]
+FAIL css/css-ruby/break-within-bases/basic.html [106400 pixels differ, by 255 at most]
+FAIL css/css-ruby/break-within-bases/no-break-opportunity-at-end.html [729 pixels differ, by 242 at most]
+FAIL css/css-ruby/break-within-bases/nowrap.html [6328 pixels differ, by 255 at most]
+FAIL css/css-ruby/collapse-trailing-whitespace.html [1400 pixels differ, by 255 at most]
+FAIL css/css-ruby/empty-ruby-base-container.html [856 pixels differ, by 255 at most]
+ok   css/css-ruby/empty-ruby-text-container-abs.html
+ok   css/css-ruby/empty-ruby-text-container-float.html
+ok   css/css-ruby/empty-ruby-text-container.html
+ok   css/css-ruby/improperly-contained-annotation-001.html
+ok   css/css-ruby/interlinear-block-margin-box.html
+FAIL css/css-ruby/intra-base-white-space-001.html [3565 pixels differ, by 255 at most]
+FAIL css/css-ruby/nested-ruby-pairing-001.html [3544 pixels differ, by 255 at most]
+FAIL css/css-ruby/pseudo-first-letter.html [77 pixels differ, by 128 at most]
+FAIL css/css-ruby/pseudo-first-line.html [451 pixels differ, by 255 at most]
+FAIL css/css-ruby/rb-display-001.html [1987 pixels differ, by 230 at most]
+FAIL css/css-ruby/rbc-rtc-basic-001.html [16024 pixels differ, by 255 at most]
+ok   css/css-ruby/root-block-ruby.xhtml
+ok   css/css-ruby/root-ruby.xhtml
+FAIL css/css-ruby/rt-display-001.html [1987 pixels differ, by 230 at most]
+ok   css/css-ruby/rt-text-indent-001.html
+FAIL css/css-ruby/ruby-align-001.html [1904 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-align-001a.html [1904 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-align-002.html [2448 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-align-002a.html [2448 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-align-space-around.html [4896 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-annotation-pairing-001.html [28800 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-annotation-with-margin.html [3500 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-autohide-001.html [134 pixels differ, by 198 at most]
+FAIL css/css-ruby/ruby-autohide-002.html [268 pixels differ, by 198 at most]
+FAIL css/css-ruby/ruby-autohide-003.html [1215 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-autohide-004.html [681 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-base-container-abs.html [856 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-base-container-float.html [856 pixels differ, by 255 at most]
+ok   css/css-ruby/ruby-base-different-size.html
+FAIL css/css-ruby/ruby-bidi-001.html [408 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-bidi-002.html [4996 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-bidi-003.html [1389 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-bidi-004.html [2356 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-box-generation-001.html [8644 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-box-generation-002.html [8715 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-box-generation-003.html [8642 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-box-generation-004.html [8616 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-box-generation-005.html [6953 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-box-model-001.html [61221 pixels differ, by 255 at most]
+ok   css/css-ruby/ruby-dynamic-insertion-001.html
+ok   css/css-ruby/ruby-dynamic-insertion-002.html
+ok   css/css-ruby/ruby-dynamic-insertion-003.html
+ok   css/css-ruby/ruby-dynamic-insertion-004.html
+ok   css/css-ruby/ruby-dynamic-insertion-005.html
+ok   css/css-ruby/ruby-dynamic-removal-001.html
+ok   css/css-ruby/ruby-dynamic-removal-002.html
+FAIL css/css-ruby/ruby-dynamic-removal-003.html [86 pixels differ, by 2 at most]
+FAIL css/css-ruby/ruby-float-handling-001.html [5859 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-inlinize-blocks-001.html [6064 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-inlinize-blocks-002.html [30003 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-inlinize-blocks-003.html [2968 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-inlinize-blocks-004.html [6064 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-inlinize-blocks-005.html [11705 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-inlinize-recursive-simple.html [1993 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-intra-level-whitespace-001.html [74 pixels differ, by 165 at most]
+ok   css/css-ruby/ruby-intra-level-whitespace-002.html
+FAIL css/css-ruby/ruby-intra-level-whitespace-003.html [241 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-intrinsic-isize-001.html [4393 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-intrinsic-isize-002.html [1965 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-intrinsic-isize-003.html [7018 pixels differ, by 255 at most]
+ok   css/css-ruby/ruby-justification-001.html
+FAIL css/css-ruby/ruby-justification-002.html [245 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-lang-specific-style-001.html [1380 pixels differ, by 255 at most]
+ok   css/css-ruby/ruby-layout-internal-boxes.html
+FAIL css/css-ruby/ruby-line-break-suppression-001.html [604 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-line-break-suppression-002.html [6215 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-line-break-suppression-003.html [611 pixels differ, by 255 at most]
+ok   css/css-ruby/ruby-line-break-suppression-004.html
+ok   css/css-ruby/ruby-line-break-suppression-005.html
+FAIL css/css-ruby/ruby-line-breaking-001.html [411 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-line-breaking-002.html [657 pixels differ, by 255 at most]
+ok   css/css-ruby/ruby-line-breaking-003.html
+FAIL css/css-ruby/ruby-no-transform.html [190 pixels differ, by 216 at most]
+FAIL css/css-ruby/ruby-overhang-dynamic.html [544 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-none.html [1632 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-001.html [1789 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-002.html [25708 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-003.html [2780 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-004.html [1529 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-005.html [1577 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-006.html [8283 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-007.html [9103 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-008.html [1390 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-009.html [3573 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-010.html [505 pixels differ, by 244 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-011.html [8766 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-012.html [10764 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-013.html [1234 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-014.html [4864 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-015.html [7472 pixels differ, by 245 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-016.html [4253 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-017.html [2262 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-018.html [2029 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-019.html [1523 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-020.html [26314 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-021.html [1817 pixels differ, by 255 at most]
+ok   css/css-ruby/ruby-overhang-spaces-022.html
+FAIL css/css-ruby/ruby-overhang-spaces-align-001.html [1119 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-align-002.html [882 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-align-003.html [694 pixels differ, by 239 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-align-004.html [1207 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-align-005.html [1117 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-non-bmp-001.html [1668 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-non-bmp-002.html [1561 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-text-spacing-trim-001.html [25708 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-text-spacing-trim-002.html [10472 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-vertical-001.html [3867 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-vertical-002.html [3975 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-vertical-003.html [4912 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-vertical-004.html [38860 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-vertical-005.html [3318 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-overhang-spaces-vertical-006.html [39561 pixels differ, by 255 at most]
+ok   css/css-ruby/ruby-reflow-001-opaqueruby.html
+ok   css/css-ruby/ruby-reflow-001-transparentruby.html
+FAIL css/css-ruby/ruby-span-001.html [204 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-tab-in-base-001.html [1588 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-tab-in-base-002.html [2928 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-tab-in-base-003.html [1900 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-text-collapse.html [146 pixels differ, by 232 at most]
+FAIL css/css-ruby/ruby-text-combine-upright-001a.html [2847 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-text-combine-upright-001b.html [2847 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-text-combine-upright-002a.html [535 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-text-combine-upright-002b.html [535 pixels differ, by 255 at most]
+ok   css/css-ruby/ruby-text-dynamic-style.html
+FAIL css/css-ruby/ruby-whitespace-001.html [2869 pixels differ, by 255 at most]
+FAIL css/css-ruby/ruby-whitespace-002.html [1307 pixels differ, by 255 at most]
+ok   css/css-ruby/ruby-with-floats-001.html
+ok   css/css-ruby/ruby-with-floats-002.html
+ok   css/css-ruby/ruby-with-floats-003.html
+ok   css/css-ruby/whitespace-ruby-beside-float.html

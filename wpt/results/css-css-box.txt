@@ -1,55 +1,15 @@
-# css/css-box of the Web Platform Tests: 311 of 982 tests in 53 files pass. 29 files are clean, 0 gave no result.
+# css/css-box of the Web Platform Tests: 930 of 982 tests in 53 files pass. 39 files are clean, 0 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
-css/css-box/animation/margin-bottom-composition.html 0/50
-  - Compositing CSS Animations: property <margin-bottom> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <margin-bottom> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <margin-bottom> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 47 more
-css/css-box/animation/margin-interpolation.html 15/144
-  - CSS Transitions: property <margin> from neutral to [20px] at (-0.3) should be [33px]: assert_equals: expected "33px " but got "20px "
-  - CSS Transitions: property <margin> from neutral to [20px] at (0) should be [30px]: assert_equals: expected "30px " but got "20px "
-  - CSS Transitions: property <margin> from neutral to [20px] at (0.3) should be [27px]: assert_equals: expected "27px " but got "20px "
-  - and 126 more
-css/css-box/animation/margin-left-composition.html 0/50
-  - Compositing CSS Animations: property <margin-left> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <margin-left> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <margin-left> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 47 more
-css/css-box/animation/margin-right-composition.html 0/50
-  - Compositing CSS Animations: property <margin-right> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <margin-right> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <margin-right> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 47 more
-css/css-box/animation/margin-top-composition.html 0/50
-  - Compositing CSS Animations: property <margin-top> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <margin-top> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <margin-top> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 47 more
-css/css-box/animation/padding-bottom-composition.html 0/40
-  - Compositing CSS Animations: property <padding-bottom> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <padding-bottom> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <padding-bottom> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 37 more
-css/css-box/animation/padding-interpolation.html 14/144
-  - CSS Transitions: property <padding> from neutral to [20px] at (-0.3) should be [7px]: assert_equals: expected "7px " but got "20px "
-  - CSS Transitions: property <padding> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
-  - CSS Transitions: property <padding> from neutral to [20px] at (0.3) should be [13px]: assert_equals: expected "13px " but got "20px "
-  - and 127 more
-css/css-box/animation/padding-left-composition.html 0/40
-  - Compositing CSS Animations: property <padding-left> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <padding-left> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <padding-left> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 37 more
-css/css-box/animation/padding-right-composition.html 0/40
-  - Compositing CSS Animations: property <padding-right> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <padding-right> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <padding-right> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 37 more
-css/css-box/animation/padding-top-composition.html 0/40
-  - Compositing CSS Animations: property <padding-top> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <padding-top> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <padding-top> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 37 more
+css/css-box/animation/margin-bottom-composition.html 50/50
+css/css-box/animation/margin-interpolation.html 144/144
+css/css-box/animation/margin-left-composition.html 50/50
+css/css-box/animation/margin-right-composition.html 50/50
+css/css-box/animation/margin-top-composition.html 50/50
+css/css-box/animation/padding-bottom-composition.html 40/40
+css/css-box/animation/padding-interpolation.html 144/144
+css/css-box/animation/padding-left-composition.html 40/40
+css/css-box/animation/padding-right-composition.html 40/40
+css/css-box/animation/padding-top-composition.html 40/40
 css/css-box/box-chrome-crash-001.html 1/1
 css/css-box/inheritance.html 22/24
   - Property margin-trim has initial value none: assert_true: margin-trim doesn't seem to be supported in the computed style expected true got false

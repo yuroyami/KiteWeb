@@ -1,0 +1,1176 @@
+# css/css-writing-modes, reference tests: 579 of 1174 look the same as their reference.
+# Made by RefTest.
+ok   css/css-writing-modes/abs-pos-border-offset-001.html
+ok   css/css-writing-modes/abs-pos-border-offset-002.html
+ok   css/css-writing-modes/abs-pos-border-offset-003.html
+ok   css/css-writing-modes/abs-pos-non-replaced-icb-vlr-003.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-icb-vlr-005.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vlr-007.xht [18425 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vlr-009.xht [18389 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-icb-vlr-011.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-icb-vlr-013.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vlr-015.xht [18389 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vlr-017.xht [18389 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vlr-019.xht [18425 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vlr-021.xht [18425 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vlr-023.xht [18389 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vlr-025.xht [18389 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vlr-027.xht [18389 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vlr-029.xht [18389 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vlr-031.xht [18389 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vlr-033.xht [18389 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-icb-vrl-002.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-icb-vrl-004.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vrl-006.xht [18425 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vrl-008.xht [18389 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-icb-vrl-010.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-icb-vrl-012.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vrl-014.xht [18389 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vrl-016.xht [18389 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vrl-018.xht [18425 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vrl-020.xht [18425 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vrl-022.xht [18389 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vrl-024.xht [18389 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vrl-026.xht [18389 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vrl-028.xht [18389 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vrl-030.xht [18389 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-icb-vrl-032.xht [18389 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-003.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-005.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-007.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-009.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-011.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-013.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-015.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-017.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-019.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-021.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-023.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-025.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-027.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-029.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-031.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-033.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-035.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-037.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-039.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-041.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-043.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-045.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-047.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-049.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-051.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-053.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-055.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-057.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-059.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-061.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-063.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-065.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-067.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-069.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-071.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-073.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-075.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-077.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-079.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-081.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-083.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-085.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-087.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-089.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-091.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-093.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-095.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-097.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-103.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-105.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-107.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-109.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-111.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-113.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-115.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-117.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-119.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-121.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-123.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-125.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-127.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-129.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-131.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-133.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-135.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-137.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-139.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-141.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-143.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-145.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-147.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-149.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-151.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-153.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-155.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-157.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-159.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-161.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-163.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-165.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-167.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-169.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-171.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-173.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-175.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-177.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-179.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-181.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-183.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-185.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-187.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-189.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-191.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-193.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-195.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-197.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-199.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-201.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-203.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-205.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-207.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-209.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-211.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-213.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-215.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-217.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-219.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-221.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-223.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-225.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vlr-227.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vlr-229.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-002.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-004.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-006.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-008.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-010.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-012.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-014.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-016.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-018.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-020.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-022.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-024.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-026.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-028.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-030.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-032.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-034.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-036.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-038.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-040.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-042.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-044.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-046.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-048.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-050.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-052.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-054.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-056.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-058.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-060.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-062.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-064.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-066.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-068.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-070.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-072.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-074.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-076.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-078.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-080.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-082.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-084.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-086.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-088.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-090.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-092.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-094.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-096.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-102.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-104.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-106.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-108.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-110.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-112.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-114.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-116.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-118.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-120.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-122.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-124.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-126.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-128.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-130.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-132.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-134.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-136.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-138.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-140.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-142.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-144.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-146.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-148.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-150.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-152.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-154.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-156.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-158.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-160.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-162.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-164.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-166.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-168.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-170.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-172.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-174.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-176.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-178.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-180.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-182.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-184.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-186.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-188.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-190.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-192.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-194.xht
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-196.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-198.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-200.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-202.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-204.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-206.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-208.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-210.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-212.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-214.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-216.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-218.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-220.xht
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-222.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-224.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/abs-pos-non-replaced-vrl-226.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/abs-pos-non-replaced-vrl-228.xht
+ok   css/css-writing-modes/abs-pos-replaced-vrl-001.html
+ok   css/css-writing-modes/abs-pos-vlr-border-001.html
+ok   css/css-writing-modes/abs-pos-vlr-padding-001.html
+FAIL css/css-writing-modes/abs-pos-with-replaced-child.html [9900 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/astral-bidi/adlam-anti-ref.html [looks like adlam.html]
+ok   css/css-writing-modes/astral-bidi/adlam.html
+FAIL css/css-writing-modes/astral-bidi/cypriot-anti-ref.html [looks like cypriot.html]
+ok   css/css-writing-modes/astral-bidi/cypriot.html
+FAIL css/css-writing-modes/available-size-001.html [576 pixels differ, by 255 at most]
+ok   css/css-writing-modes/available-size-002.html
+FAIL css/css-writing-modes/available-size-003.html [576 pixels differ, by 255 at most]
+ok   css/css-writing-modes/available-size-004.html
+FAIL css/css-writing-modes/available-size-005.html [288 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/available-size-006.html [20 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/available-size-007.html [20 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/available-size-008.html [20 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/available-size-009.html [20 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/available-size-010.html [20 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/available-size-011.html [480 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/available-size-012.html [576 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/available-size-013.html [576 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/available-size-014.html [288 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/available-size-015.html [20 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/available-size-016.html [20 pixels differ, by 255 at most]
+ok   css/css-writing-modes/available-size-017.html
+FAIL css/css-writing-modes/available-size-018.html [576 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/available-size-019.html [20 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/available-size-020.html [14763 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/available-size-021.html [14763 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/available-size-022.html [11941 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/available-size-023.html [11941 pixels differ, by 255 at most]
+ok   css/css-writing-modes/background-position-vrl-018.xht
+ok   css/css-writing-modes/background-position-vrl-020.xht
+ok   css/css-writing-modes/background-position-vrl-022.xht
+ok   css/css-writing-modes/background-size-document-root-vrl-002.html
+ok   css/css-writing-modes/background-size-document-root-vrl-004.html
+ok   css/css-writing-modes/background-size-document-root-vrl-006.html
+ok   css/css-writing-modes/background-size-document-root-vrl-008.html
+FAIL css/css-writing-modes/baseline-inline-non-replaced-002.xht [1500 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/baseline-inline-non-replaced-003.xht [3000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/baseline-inline-non-replaced-004.xht [3000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/baseline-inline-non-replaced-005.xht [3000 pixels differ, by 255 at most]
+ok   css/css-writing-modes/baseline-inline-replaced-002.xht
+ok   css/css-writing-modes/baseline-inline-replaced-003.xht
+ok   css/css-writing-modes/baseline-with-orthogonal-flow-001.html
+ok   css/css-writing-modes/bidi-dynamic-iframe-001.html
+FAIL css/css-writing-modes/bidi-embed-001.html [274 pixels differ, by 6 at most]
+FAIL css/css-writing-modes/bidi-embed-002.html [276 pixels differ, by 6 at most]
+FAIL css/css-writing-modes/bidi-embed-003.html [354 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-embed-004.html [348 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-embed-005.html [780 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-embed-006.html [576 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-embed-007.html [96 pixels differ, by 3 at most]
+FAIL css/css-writing-modes/bidi-embed-008.html [133 pixels differ, by 4 at most]
+FAIL css/css-writing-modes/bidi-embed-009.html [74 pixels differ, by 1 at most]
+ok   css/css-writing-modes/bidi-embed-010.html
+FAIL css/css-writing-modes/bidi-embed-011.html [508 pixels differ, by 10 at most]
+FAIL css/css-writing-modes/bidi-isolate-001.html [274 pixels differ, by 6 at most]
+FAIL css/css-writing-modes/bidi-isolate-002.html [276 pixels differ, by 6 at most]
+FAIL css/css-writing-modes/bidi-isolate-003.html [354 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-isolate-004.html [348 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-isolate-005.html [608 pixels differ, by 4 at most]
+FAIL css/css-writing-modes/bidi-isolate-006.html [596 pixels differ, by 5 at most]
+FAIL css/css-writing-modes/bidi-isolate-007.html [40 pixels differ, by 1 at most]
+FAIL css/css-writing-modes/bidi-isolate-008.html [116 pixels differ, by 4 at most]
+FAIL css/css-writing-modes/bidi-isolate-009.html [120 pixels differ, by 4 at most]
+FAIL css/css-writing-modes/bidi-isolate-010.html [64 pixels differ, by 3 at most]
+FAIL css/css-writing-modes/bidi-isolate-011.html [508 pixels differ, by 10 at most]
+FAIL css/css-writing-modes/bidi-isolate-override-001.html [543 pixels differ, by 5 at most]
+FAIL css/css-writing-modes/bidi-isolate-override-002.html [548 pixels differ, by 5 at most]
+FAIL css/css-writing-modes/bidi-isolate-override-003.html [561 pixels differ, by 4 at most]
+FAIL css/css-writing-modes/bidi-isolate-override-004.html [564 pixels differ, by 4 at most]
+FAIL css/css-writing-modes/bidi-isolate-override-005.html [575 pixels differ, by 4 at most]
+FAIL css/css-writing-modes/bidi-isolate-override-006.html [585 pixels differ, by 5 at most]
+ok   css/css-writing-modes/bidi-isolate-override-007.html
+FAIL css/css-writing-modes/bidi-isolate-override-008.html [269 pixels differ, by 4 at most]
+FAIL css/css-writing-modes/bidi-isolate-override-009.html [103 pixels differ, by 4 at most]
+FAIL css/css-writing-modes/bidi-isolate-override-010.html [57 pixels differ, by 2 at most]
+FAIL css/css-writing-modes/bidi-isolate-override-011.html [609 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-isolate-override-012.html [550 pixels differ, by 5 at most]
+ok   css/css-writing-modes/bidi-nested-inline-padding-001.html
+ok   css/css-writing-modes/bidi-nested-inline-padding-002.html
+FAIL css/css-writing-modes/bidi-normal-001.html [276 pixels differ, by 6 at most]
+FAIL css/css-writing-modes/bidi-normal-002.html [272 pixels differ, by 6 at most]
+FAIL css/css-writing-modes/bidi-normal-003.html [353 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-normal-004.html [347 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-normal-005.html [741 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-normal-006.html [582 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-normal-007.html [96 pixels differ, by 3 at most]
+FAIL css/css-writing-modes/bidi-normal-008.html [133 pixels differ, by 4 at most]
+FAIL css/css-writing-modes/bidi-normal-009.html [74 pixels differ, by 1 at most]
+ok   css/css-writing-modes/bidi-normal-010.html
+FAIL css/css-writing-modes/bidi-normal-011.html [491 pixels differ, by 6 at most]
+FAIL css/css-writing-modes/bidi-override-001.html [543 pixels differ, by 5 at most]
+FAIL css/css-writing-modes/bidi-override-002.html [548 pixels differ, by 5 at most]
+FAIL css/css-writing-modes/bidi-override-003.html [561 pixels differ, by 4 at most]
+FAIL css/css-writing-modes/bidi-override-004.html [564 pixels differ, by 4 at most]
+FAIL css/css-writing-modes/bidi-override-005.html [751 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-override-006.html [577 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-override-007.html [259 pixels differ, by 3 at most]
+ok   css/css-writing-modes/bidi-override-008.html
+ok   css/css-writing-modes/bidi-override-009.html
+FAIL css/css-writing-modes/bidi-override-010.html [226 pixels differ, by 2 at most]
+FAIL css/css-writing-modes/bidi-override-011.html [609 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-override-012.html [550 pixels differ, by 5 at most]
+FAIL css/css-writing-modes/bidi-plaintext-001.html [413 pixels differ, by 9 at most]
+FAIL css/css-writing-modes/bidi-plaintext-002.html [478 pixels differ, by 11 at most]
+FAIL css/css-writing-modes/bidi-plaintext-003.html [423 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-plaintext-004.html [397 pixels differ, by 7 at most]
+FAIL css/css-writing-modes/bidi-plaintext-005.html [608 pixels differ, by 4 at most]
+FAIL css/css-writing-modes/bidi-plaintext-006.html [596 pixels differ, by 5 at most]
+FAIL css/css-writing-modes/bidi-plaintext-007.html [40 pixels differ, by 1 at most]
+FAIL css/css-writing-modes/bidi-plaintext-008.html [116 pixels differ, by 4 at most]
+FAIL css/css-writing-modes/bidi-plaintext-009.html [120 pixels differ, by 4 at most]
+FAIL css/css-writing-modes/bidi-plaintext-010.html [64 pixels differ, by 3 at most]
+FAIL css/css-writing-modes/bidi-plaintext-011.html [200 pixels differ, by 4 at most]
+FAIL css/css-writing-modes/bidi-plaintext-br-001.html [4655 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/bidi-plaintext-br-002.html [480 pixels differ, by 255 at most]
+ok   css/css-writing-modes/bidi-table-001.html
+FAIL css/css-writing-modes/bidi-unset-001.html [276 pixels differ, by 6 at most]
+FAIL css/css-writing-modes/bidi-unset-002.html [272 pixels differ, by 6 at most]
+FAIL css/css-writing-modes/bidi-unset-003.html [353 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-unset-004.html [347 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-unset-005.html [741 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-unset-006.html [582 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/bidi-unset-007.html [96 pixels differ, by 3 at most]
+FAIL css/css-writing-modes/bidi-unset-008.html [133 pixels differ, by 4 at most]
+FAIL css/css-writing-modes/bidi-unset-009.html [74 pixels differ, by 1 at most]
+ok   css/css-writing-modes/bidi-unset-010.html
+FAIL css/css-writing-modes/block-embed-001.html [326 pixels differ, by 8 at most]
+FAIL css/css-writing-modes/block-embed-002.html [198 pixels differ, by 3 at most]
+FAIL css/css-writing-modes/block-embed-003.html [652 pixels differ, by 8 at most]
+ok   css/css-writing-modes/block-flow-direction-004.xht
+ok   css/css-writing-modes/block-flow-direction-htb-001.xht
+ok   css/css-writing-modes/block-flow-direction-slr-043.xht
+ok   css/css-writing-modes/block-flow-direction-slr-047.xht
+ok   css/css-writing-modes/block-flow-direction-slr-048.xht
+ok   css/css-writing-modes/block-flow-direction-slr-050.xht
+ok   css/css-writing-modes/block-flow-direction-slr-054.xht
+ok   css/css-writing-modes/block-flow-direction-slr-055.xht
+ok   css/css-writing-modes/block-flow-direction-slr-056.xht
+ok   css/css-writing-modes/block-flow-direction-slr-058.xht
+ok   css/css-writing-modes/block-flow-direction-slr-060.xht
+ok   css/css-writing-modes/block-flow-direction-slr-062.xht
+ok   css/css-writing-modes/block-flow-direction-slr-063.xht
+ok   css/css-writing-modes/block-flow-direction-slr-066.xht
+ok   css/css-writing-modes/block-flow-direction-srl-042.xht
+ok   css/css-writing-modes/block-flow-direction-srl-045.xht
+ok   css/css-writing-modes/block-flow-direction-srl-046.xht
+ok   css/css-writing-modes/block-flow-direction-srl-049.xht
+ok   css/css-writing-modes/block-flow-direction-srl-051.xht
+ok   css/css-writing-modes/block-flow-direction-srl-052.xht
+ok   css/css-writing-modes/block-flow-direction-srl-053.xht
+ok   css/css-writing-modes/block-flow-direction-srl-057.xht
+ok   css/css-writing-modes/block-flow-direction-srl-059.xht
+ok   css/css-writing-modes/block-flow-direction-srl-061.xht
+ok   css/css-writing-modes/block-flow-direction-srl-064.xht
+ok   css/css-writing-modes/block-flow-direction-srl-065.xht
+FAIL css/css-writing-modes/block-flow-direction-vlr-003.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vlr-007.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vlr-008.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vlr-010.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vlr-014.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vlr-015.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vlr-016.xht [6480 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vlr-018.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vlr-020.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vlr-022.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vlr-023.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vrl-002.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vrl-005.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vrl-006.xht [6480 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vrl-009.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vrl-011.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vrl-012.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vrl-013.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vrl-017.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vrl-019.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vrl-021.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-flow-direction-vrl-024.xht [8400 pixels differ, by 255 at most]
+ok   css/css-writing-modes/block-flow-direction-vrl-025.xht
+FAIL css/css-writing-modes/block-flow-direction-vrl-026.xht [1440 pixels differ, by 255 at most]
+ok   css/css-writing-modes/block-override-001.html
+ok   css/css-writing-modes/block-override-002.html
+ok   css/css-writing-modes/block-override-003.html
+FAIL css/css-writing-modes/block-override-004.html [2147 pixels differ, by 255 at most]
+ok   css/css-writing-modes/block-override-isolate-001.html
+ok   css/css-writing-modes/block-override-isolate-002.html
+ok   css/css-writing-modes/block-override-isolate-003.html
+FAIL css/css-writing-modes/block-override-isolate-004.html [2147 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-plaintext-001.html [1193 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-plaintext-002.html [1113 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-plaintext-003.html [1786 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-plaintext-004.html [1589 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-plaintext-006.html [1589 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/block-plaintext-paragraph-after-block-level-box.html [296 pixels differ, by 255 at most]
+ok   css/css-writing-modes/border-conflict-element-vlr-003.xht
+ok   css/css-writing-modes/border-conflict-element-vlr-005.xht
+FAIL css/css-writing-modes/border-conflict-element-vlr-007.xht [2000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/border-conflict-element-vlr-009.xht [4000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/border-conflict-element-vlr-011.xht [2000 pixels differ, by 255 at most]
+ok   css/css-writing-modes/border-conflict-element-vlr-013.xht
+ok   css/css-writing-modes/border-conflict-element-vrl-002.xht
+ok   css/css-writing-modes/border-conflict-element-vrl-004.xht
+FAIL css/css-writing-modes/border-conflict-element-vrl-006.xht [2000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/border-conflict-element-vrl-008.xht [4000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/border-conflict-element-vrl-010.xht [2000 pixels differ, by 255 at most]
+ok   css/css-writing-modes/border-conflict-element-vrl-012.xht
+ok   css/css-writing-modes/border-slice-001.html
+ok   css/css-writing-modes/border-spacing-vlr-003.xht
+ok   css/css-writing-modes/border-spacing-vlr-005.xht
+ok   css/css-writing-modes/border-spacing-vrl-002.xht
+ok   css/css-writing-modes/border-spacing-vrl-004.xht
+ok   css/css-writing-modes/border-vlr-007.xht
+ok   css/css-writing-modes/border-vrl-006.xht
+ok   css/css-writing-modes/box-offsets-rel-pos-vlr-003.xht
+ok   css/css-writing-modes/box-offsets-rel-pos-vlr-005.xht
+ok   css/css-writing-modes/box-offsets-rel-pos-vrl-002.xht
+ok   css/css-writing-modes/box-offsets-rel-pos-vrl-004.xht
+FAIL css/css-writing-modes/caption-side-vlr-003.xht [1500 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/caption-side-vlr-005.xht [3000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/caption-side-vrl-002.xht [3000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/caption-side-vrl-004.xht [1500 pixels differ, by 255 at most]
+ok   css/css-writing-modes/central-baseline-alignment-002.xht
+ok   css/css-writing-modes/central-baseline-alignment-003.xht
+FAIL css/css-writing-modes/ch-units-vrl-001.html [5000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/ch-units-vrl-002.html [5000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/ch-units-vrl-003.html [5000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/ch-units-vrl-004.html [5000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/ch-units-vrl-005.html [2500 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/ch-units-vrl-006.html [2500 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/ch-units-vrl-007.html [2500 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/ch-units-vrl-008.html [2500 pixels differ, by 255 at most]
+ok   css/css-writing-modes/clearance-calculations-vrl-002.xht
+ok   css/css-writing-modes/clearance-calculations-vrl-004.xht
+ok   css/css-writing-modes/clearance-calculations-vrl-006.xht
+ok   css/css-writing-modes/clearance-calculations-vrl-008.xht
+ok   css/css-writing-modes/clip-rect-vlr-003.xht
+ok   css/css-writing-modes/clip-rect-vlr-005.xht
+ok   css/css-writing-modes/clip-rect-vlr-007.xht
+ok   css/css-writing-modes/clip-rect-vlr-009.xht
+ok   css/css-writing-modes/clip-rect-vlr-011.xht
+ok   css/css-writing-modes/clip-rect-vlr-013.xht
+ok   css/css-writing-modes/clip-rect-vlr-015.xht
+ok   css/css-writing-modes/clip-rect-vlr-017.xht
+ok   css/css-writing-modes/clip-rect-vrl-002.xht
+ok   css/css-writing-modes/clip-rect-vrl-004.xht
+ok   css/css-writing-modes/clip-rect-vrl-006.xht
+ok   css/css-writing-modes/clip-rect-vrl-008.xht
+ok   css/css-writing-modes/clip-rect-vrl-010.xht
+ok   css/css-writing-modes/clip-rect-vrl-012.xht
+ok   css/css-writing-modes/clip-rect-vrl-014.xht
+ok   css/css-writing-modes/clip-rect-vrl-016.xht
+ok   css/css-writing-modes/contiguous-floated-table-vlr-003.xht
+ok   css/css-writing-modes/contiguous-floated-table-vlr-005.xht
+ok   css/css-writing-modes/contiguous-floated-table-vlr-007.xht
+ok   css/css-writing-modes/contiguous-floated-table-vlr-009.xht
+ok   css/css-writing-modes/contiguous-floated-table-vrl-002.xht
+ok   css/css-writing-modes/contiguous-floated-table-vrl-004.xht
+ok   css/css-writing-modes/contiguous-floated-table-vrl-006.xht
+ok   css/css-writing-modes/contiguous-floated-table-vrl-008.xht
+FAIL css/css-writing-modes/different-block-flow-dir-001.xht [14915 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/different-block-flow-dir-002.xht [14891 pixels differ, by 255 at most]
+ok   css/css-writing-modes/direction-propagation-body-contain-root.html
+FAIL css/css-writing-modes/direction-upright-001.html [6433 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/direction-upright-002.html [6696 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/direction-vlr-003.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/direction-vlr-005.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/direction-vrl-002.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/direction-vrl-004.xht [6000 pixels differ, by 255 at most]
+ok   css/css-writing-modes/dynamic-min-content-001.html
+ok   css/css-writing-modes/dynamic-min-content-002.html
+ok   css/css-writing-modes/dynamic-min-content-003.html
+ok   css/css-writing-modes/dynamic-min-content-004.html
+ok   css/css-writing-modes/dynamic-min-content-005.html
+ok   css/css-writing-modes/dynamic-offset-rtl-001.html
+ok   css/css-writing-modes/dynamic-offset-rtl-002.html
+ok   css/css-writing-modes/dynamic-offset-vrl-001.html
+ok   css/css-writing-modes/dynamic-offset-vrl-002.html
+ok   css/css-writing-modes/dynamic-offset-vrl-rtl-001.html
+ok   css/css-writing-modes/dynamic-offset-vrl-rtl-002.html
+ok   css/css-writing-modes/flexbox_align-items-stretch-writing-modes.html
+ok   css/css-writing-modes/float-clear-vlr-003.xht
+ok   css/css-writing-modes/float-clear-vlr-005.xht
+ok   css/css-writing-modes/float-clear-vlr-007.xht
+ok   css/css-writing-modes/float-clear-vlr-009.xht
+ok   css/css-writing-modes/float-clear-vrl-002.xht
+ok   css/css-writing-modes/float-clear-vrl-004.xht
+ok   css/css-writing-modes/float-clear-vrl-006.xht
+ok   css/css-writing-modes/float-clear-vrl-008.xht
+ok   css/css-writing-modes/float-contiguous-vlr-003.xht
+ok   css/css-writing-modes/float-contiguous-vlr-005.xht
+ok   css/css-writing-modes/float-contiguous-vlr-007.xht
+ok   css/css-writing-modes/float-contiguous-vlr-009.xht
+FAIL css/css-writing-modes/float-contiguous-vlr-011.xht [1200 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/float-contiguous-vlr-013.xht [1200 pixels differ, by 255 at most]
+ok   css/css-writing-modes/float-contiguous-vrl-002.xht
+ok   css/css-writing-modes/float-contiguous-vrl-004.xht
+ok   css/css-writing-modes/float-contiguous-vrl-006.xht
+ok   css/css-writing-modes/float-contiguous-vrl-008.xht
+FAIL css/css-writing-modes/float-contiguous-vrl-010.xht [1200 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/float-contiguous-vrl-012.xht [1200 pixels differ, by 255 at most]
+ok   css/css-writing-modes/float-in-htb-in-vrl.html
+ok   css/css-writing-modes/float-lft-orthog-htb-in-vlr-002.xht
+ok   css/css-writing-modes/float-lft-orthog-htb-in-vrl-002.xht
+ok   css/css-writing-modes/float-lft-orthog-vlr-in-htb-002.xht
+ok   css/css-writing-modes/float-lft-orthog-vrl-in-htb-002.xht
+ok   css/css-writing-modes/float-rgt-orthog-htb-in-vlr-003.xht
+ok   css/css-writing-modes/float-rgt-orthog-htb-in-vrl-003.xht
+ok   css/css-writing-modes/float-rgt-orthog-vlr-in-htb-003.xht
+ok   css/css-writing-modes/float-rgt-orthog-vrl-in-htb-003.xht
+ok   css/css-writing-modes/float-shrink-to-fit-vlr-003.xht
+ok   css/css-writing-modes/float-shrink-to-fit-vlr-005.xht
+ok   css/css-writing-modes/float-shrink-to-fit-vlr-007.xht
+FAIL css/css-writing-modes/float-shrink-to-fit-vlr-009.xht [1500 pixels differ, by 255 at most]
+ok   css/css-writing-modes/float-shrink-to-fit-vrl-002.xht
+ok   css/css-writing-modes/float-shrink-to-fit-vrl-004.xht
+ok   css/css-writing-modes/float-shrink-to-fit-vrl-006.xht
+FAIL css/css-writing-modes/float-shrink-to-fit-vrl-008.xht [1500 pixels differ, by 255 at most]
+ok   css/css-writing-modes/float-shrink-to-fit-vrl-vlr-016.xht
+FAIL css/css-writing-modes/float-vlr-003.xht [750 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/float-vlr-005.xht [750 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/float-vlr-007.xht [735 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/float-vlr-009.xht [750 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/float-vlr-011.xht [2250 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/float-vlr-013.xht [2250 pixels differ, by 255 at most]
+ok   css/css-writing-modes/float-vlr-014.html
+FAIL css/css-writing-modes/float-vrl-002.xht [1500 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/float-vrl-004.xht [1500 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/float-vrl-006.xht [1436 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/float-vrl-008.xht [1500 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/float-vrl-010.xht [2250 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/float-vrl-012.xht [2250 pixels differ, by 255 at most]
+ok   css/css-writing-modes/forms/button-appearance-native-horizontal.optional.html
+ok   css/css-writing-modes/forms/button-appearance-native-vertical.optional.html
+ok   css/css-writing-modes/forms/button-appearance-none-horizontal.optional.html
+ok   css/css-writing-modes/forms/button-appearance-none-vertical.optional.html
+ok   css/css-writing-modes/forms/checkbox-appearance-native-vertical-lr-baseline.optional.html
+ok   css/css-writing-modes/forms/checkbox-appearance-native-vertical-rl-baseline.optional.html
+FAIL css/css-writing-modes/forms/color-input-appearance-native-horizontal.optional.html [looks like color-input-appearance-native-vertical.optional.html]
+FAIL css/css-writing-modes/forms/color-input-appearance-native-vertical.optional.html [looks like color-input-appearance-native-horizontal.optional.html]
+FAIL css/css-writing-modes/forms/color-input-appearance-none-horizontal.optional.html [looks like color-input-appearance-none-vertical.optional.html]
+FAIL css/css-writing-modes/forms/color-input-appearance-none-vertical.optional.html [looks like color-input-appearance-none-horizontal.optional.html]
+ok   css/css-writing-modes/forms/date-input-appearance-native-horizontal.optional.html
+ok   css/css-writing-modes/forms/date-input-appearance-native-vertical.optional.html
+ok   css/css-writing-modes/forms/date-input-appearance-none-horizontal.optional.html
+ok   css/css-writing-modes/forms/date-input-appearance-none-vertical.optional.html
+ok   css/css-writing-modes/forms/file-input-horizontal.optional.html
+ok   css/css-writing-modes/forms/file-input-vertical-rtl.optional.html
+ok   css/css-writing-modes/forms/file-input-vertical.optional.html
+ok   css/css-writing-modes/forms/input-range-zero-inline-size.html
+FAIL css/css-writing-modes/forms/meter-appearance-native-horizontal-rtl.optional.html [looks like meter-appearance-native-vertical-rtl.optional.html]
+FAIL css/css-writing-modes/forms/meter-appearance-native-horizontal.optional.html [looks like meter-appearance-native-vertical.optional.html]
+FAIL css/css-writing-modes/forms/meter-appearance-native-sideways-lr-rtl.optional.html [looks like meter-appearance-native-sideways-lr-ref.html]
+FAIL css/css-writing-modes/forms/meter-appearance-native-sideways-lr.optional.html [looks like meter-appearance-native-sideways-lr-rtl-ref.html]
+FAIL css/css-writing-modes/forms/meter-appearance-native-vertical-rtl.optional.html [looks like meter-appearance-native-horizontal-rtl.optional.html]
+FAIL css/css-writing-modes/forms/meter-appearance-native-vertical.optional.html [looks like meter-appearance-native-horizontal.optional.html]
+ok   css/css-writing-modes/forms/number-input-vertical-overflow.html
+ok   css/css-writing-modes/forms/progress-appearance-native-horizontal-rtl.optional.html
+FAIL css/css-writing-modes/forms/progress-appearance-native-horizontal.optional.html [looks like progress-appearance-native-vertical.optional.html]
+FAIL css/css-writing-modes/forms/progress-appearance-native-sideways-lr-rtl.optional.html [looks like progress-appearance-native-sideways-lr-ref.html]
+FAIL css/css-writing-modes/forms/progress-appearance-native-sideways-lr.optional.html [looks like progress-appearance-native-sideways-lr-rtl-ref.html]
+ok   css/css-writing-modes/forms/progress-appearance-native-vertical-rtl.optional.html
+FAIL css/css-writing-modes/forms/progress-appearance-native-vertical.optional.html [looks like progress-appearance-native-horizontal.optional.html]
+FAIL css/css-writing-modes/forms/progress-appearance-none-horizontal-rtl.optional.html [looks like progress-appearance-none-horizontal.optional.html]
+FAIL css/css-writing-modes/forms/progress-appearance-none-horizontal.optional.html [looks like progress-appearance-none-horizontal-rtl.optional.html]
+FAIL css/css-writing-modes/forms/progress-appearance-none-sideways-lr-rtl.optional.html [looks like progress-appearance-none-sideways-lr-ref.html]
+FAIL css/css-writing-modes/forms/progress-appearance-none-sideways-lr.optional.html [looks like progress-appearance-none-sideways-lr-rtl-ref.html]
+FAIL css/css-writing-modes/forms/progress-appearance-none-vertical-rtl.optional.html [looks like progress-appearance-none-vertical.optional.html]
+FAIL css/css-writing-modes/forms/progress-appearance-none-vertical.optional.html [looks like progress-appearance-none-horizontal.optional.html]
+ok   css/css-writing-modes/forms/radio-appearance-native-vertical-lr-baseline.optional.html
+ok   css/css-writing-modes/forms/radio-appearance-native-vertical-rl-baseline.optional.html
+ok   css/css-writing-modes/forms/range-input-appearance-native-horizontal-rtl.optional.html
+FAIL css/css-writing-modes/forms/range-input-appearance-native-horizontal.optional.html [looks like range-input-appearance-native-vertical.optional.html]
+FAIL css/css-writing-modes/forms/range-input-appearance-native-sideways-lr-rtl.optional.html [looks like range-input-appearance-native-sideways-lr-ref.html]
+FAIL css/css-writing-modes/forms/range-input-appearance-native-sideways-lr.optional.html [looks like range-input-appearance-native-sideways-lr-rtl-ref.html]
+FAIL css/css-writing-modes/forms/range-input-appearance-native-vertical-rtl.optional.html [looks like range-input-appearance-native-horizontal-rtl.optional.html]
+FAIL css/css-writing-modes/forms/range-input-appearance-native-vertical.optional.html [looks like range-input-appearance-native-horizontal.optional.html]
+FAIL css/css-writing-modes/forms/range-input-appearance-none-horizontal-rtl.optional.html [looks like range-input-appearance-none-horizontal.optional.html]
+FAIL css/css-writing-modes/forms/range-input-appearance-none-horizontal.optional.html [looks like range-input-appearance-none-vertical.optional.html]
+FAIL css/css-writing-modes/forms/range-input-appearance-none-sideways-lr-rtl.optional.html [looks like range-input-appearance-none-sideways-lr-ref.html]
+FAIL css/css-writing-modes/forms/range-input-appearance-none-sideways-lr.optional.html [looks like range-input-appearance-none-sideways-lr-rtl-ref.html]
+FAIL css/css-writing-modes/forms/range-input-appearance-none-vertical-rtl.optional.html [looks like range-input-appearance-none-vertical.optional.html]
+FAIL css/css-writing-modes/forms/range-input-appearance-none-vertical.optional.html [looks like range-input-appearance-none-horizontal.optional.html]
+ok   css/css-writing-modes/forms/range-input-vertical-ltr-painting.html
+ok   css/css-writing-modes/forms/range-input-vertical-rtl-painting.html
+ok   css/css-writing-modes/forms/select-appearance-native-horizontal.optional.html
+ok   css/css-writing-modes/forms/select-appearance-native-vertical.optional.html
+ok   css/css-writing-modes/forms/select-appearance-none-horizontal.optional.html
+ok   css/css-writing-modes/forms/select-appearance-none-vertical-lr.optional.html
+ok   css/css-writing-modes/forms/select-appearance-none-vertical-rl.optional.html
+ok   css/css-writing-modes/forms/select-multiple-appearance-native-horizontal.optional.html
+ok   css/css-writing-modes/forms/select-multiple-appearance-native-vlr.optional.html
+ok   css/css-writing-modes/forms/select-multiple-appearance-native-vrl.optional.html
+ok   css/css-writing-modes/forms/select-multiple-appearance-none-horizontal.optional.html
+ok   css/css-writing-modes/forms/select-multiple-appearance-none-vlr.optional.html
+ok   css/css-writing-modes/forms/select-multiple-appearance-none-vrl.optional.html
+ok   css/css-writing-modes/forms/textarea-appearance-native-horizontal.optional.html
+ok   css/css-writing-modes/forms/textarea-appearance-native-vlr.optional.html
+ok   css/css-writing-modes/forms/textarea-appearance-native-vrl.optional.html
+ok   css/css-writing-modes/forms/textarea-appearance-none-horizontal.optional.html
+ok   css/css-writing-modes/forms/textarea-appearance-none-vlr.optional.html
+ok   css/css-writing-modes/forms/textarea-appearance-none-vrl.optional.html
+ok   css/css-writing-modes/full-width-001.html
+FAIL css/css-writing-modes/full-width-002.html [looks like full-width-002-notcu-notref.html]
+FAIL css/css-writing-modes/full-width-003.html [looks like full-width-002-notcu-notref.html]
+FAIL css/css-writing-modes/height-width-inline-non-replaced-vlr-003.xht [3000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/height-width-inline-non-replaced-vrl-002.xht [3000 pixels differ, by 255 at most]
+ok   css/css-writing-modes/horizontal-rule-vlr-003.xht
+ok   css/css-writing-modes/horizontal-rule-vlr-005.xht
+ok   css/css-writing-modes/horizontal-rule-vrl-002.xht
+ok   css/css-writing-modes/horizontal-rule-vrl-004.xht
+ok   css/css-writing-modes/img-intrinsic-size-contribution-001.html
+ok   css/css-writing-modes/img-intrinsic-size-contribution-002.html
+FAIL css/css-writing-modes/inline-block-alignment-002.xht [15660 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/inline-block-alignment-003.xht [15660 pixels differ, by 255 at most]
+ok   css/css-writing-modes/inline-block-alignment-004.xht
+ok   css/css-writing-modes/inline-block-alignment-005.xht
+ok   css/css-writing-modes/inline-block-alignment-006.xht
+FAIL css/css-writing-modes/inline-block-alignment-007.xht [5760 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/inline-block-alignment-orthogonal-vlr-003.xht [2430 pixels differ, by 255 at most]
+ok   css/css-writing-modes/inline-block-alignment-orthogonal-vlr-005.xht
+FAIL css/css-writing-modes/inline-block-alignment-orthogonal-vrl-002.xht [2430 pixels differ, by 255 at most]
+ok   css/css-writing-modes/inline-block-alignment-orthogonal-vrl-004.xht
+ok   css/css-writing-modes/inline-block-alignment-slr-009.xht
+ok   css/css-writing-modes/inline-block-alignment-srl-008.xht
+ok   css/css-writing-modes/inline-box-border-vlr-001.html
+ok   css/css-writing-modes/inline-box-orthogonal-child-with-margins.html
+ok   css/css-writing-modes/inline-replaced-vlr-003.xht
+ok   css/css-writing-modes/inline-replaced-vlr-005.xht
+ok   css/css-writing-modes/inline-replaced-vrl-002.xht
+ok   css/css-writing-modes/inline-replaced-vrl-004.xht
+FAIL css/css-writing-modes/inline-table-alignment-002.xht [15660 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/inline-table-alignment-003.xht [15660 pixels differ, by 255 at most]
+ok   css/css-writing-modes/inline-table-alignment-004.xht
+ok   css/css-writing-modes/inline-table-alignment-005.xht
+ok   css/css-writing-modes/line-box-direction-htb-001.xht
+ok   css/css-writing-modes/line-box-direction-slr-043.xht
+ok   css/css-writing-modes/line-box-direction-slr-047.xht
+ok   css/css-writing-modes/line-box-direction-slr-048.xht
+ok   css/css-writing-modes/line-box-direction-slr-050.xht
+ok   css/css-writing-modes/line-box-direction-slr-053.xht
+ok   css/css-writing-modes/line-box-direction-slr-054.xht
+ok   css/css-writing-modes/line-box-direction-slr-056.xht
+ok   css/css-writing-modes/line-box-direction-slr-058.xht
+ok   css/css-writing-modes/line-box-direction-slr-060.xht
+ok   css/css-writing-modes/line-box-direction-srl-042.xht
+ok   css/css-writing-modes/line-box-direction-srl-045.xht
+ok   css/css-writing-modes/line-box-direction-srl-046.xht
+ok   css/css-writing-modes/line-box-direction-srl-049.xht
+ok   css/css-writing-modes/line-box-direction-srl-051.xht
+ok   css/css-writing-modes/line-box-direction-srl-052.xht
+ok   css/css-writing-modes/line-box-direction-srl-055.xht
+ok   css/css-writing-modes/line-box-direction-srl-057.xht
+ok   css/css-writing-modes/line-box-direction-srl-059.xht
+FAIL css/css-writing-modes/line-box-direction-vlr-003.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-direction-vlr-007.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-direction-vlr-008.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-direction-vlr-010.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-direction-vlr-013.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-direction-vlr-014.xht [6480 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-direction-vlr-016.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-direction-vlr-018.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-direction-vlr-020.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-direction-vrl-002.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-direction-vrl-005.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-direction-vrl-006.xht [6480 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-direction-vrl-009.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-direction-vrl-011.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-direction-vrl-012.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-direction-vrl-015.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-direction-vrl-017.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-direction-vrl-019.xht [8400 pixels differ, by 255 at most]
+ok   css/css-writing-modes/line-box-height-vlr-003.xht
+ok   css/css-writing-modes/line-box-height-vlr-005.xht
+ok   css/css-writing-modes/line-box-height-vlr-007.xht
+ok   css/css-writing-modes/line-box-height-vlr-009.xht
+ok   css/css-writing-modes/line-box-height-vlr-011.xht
+ok   css/css-writing-modes/line-box-height-vlr-013.xht
+FAIL css/css-writing-modes/line-box-height-vlr-021.xht [1602 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/line-box-height-vlr-023.xht [1602 pixels differ, by 255 at most]
+ok   css/css-writing-modes/line-box-height-vrl-002.xht
+ok   css/css-writing-modes/line-box-height-vrl-004.xht
+ok   css/css-writing-modes/line-box-height-vrl-006.xht
+ok   css/css-writing-modes/line-box-height-vrl-008.xht
+ok   css/css-writing-modes/line-box-height-vrl-010.xht
+ok   css/css-writing-modes/line-box-height-vrl-012.xht
+ok   css/css-writing-modes/logical-physical-mapping-001.html
+ok   css/css-writing-modes/logical-props-001.html
+ok   css/css-writing-modes/logical-props-002.html
+ok   css/css-writing-modes/logical-props-003.html
+ok   css/css-writing-modes/logical-props-004.html
+ok   css/css-writing-modes/margin-collapse-vlr-003.xht
+ok   css/css-writing-modes/margin-collapse-vlr-009.xht
+ok   css/css-writing-modes/margin-collapse-vlr-011.xht
+ok   css/css-writing-modes/margin-collapse-vlr-015.xht
+ok   css/css-writing-modes/margin-collapse-vlr-017.xht
+ok   css/css-writing-modes/margin-collapse-vlr-023.xht
+ok   css/css-writing-modes/margin-collapse-vlr-025.xht
+ok   css/css-writing-modes/margin-collapse-vlr-031.xht
+ok   css/css-writing-modes/margin-collapse-vlr-035.xht
+ok   css/css-writing-modes/margin-collapse-vlr-037.xht
+ok   css/css-writing-modes/margin-collapse-vrl-002.xht
+ok   css/css-writing-modes/margin-collapse-vrl-008.xht
+ok   css/css-writing-modes/margin-collapse-vrl-010.xht
+ok   css/css-writing-modes/margin-collapse-vrl-014.xht
+ok   css/css-writing-modes/margin-collapse-vrl-016.xht
+ok   css/css-writing-modes/margin-collapse-vrl-022.xht
+ok   css/css-writing-modes/margin-collapse-vrl-024.xht
+ok   css/css-writing-modes/margin-collapse-vrl-030.xht
+ok   css/css-writing-modes/margin-collapse-vrl-034.xht
+ok   css/css-writing-modes/margin-collapse-vrl-036.xht
+ok   css/css-writing-modes/margin-vlr-003.xht
+ok   css/css-writing-modes/margin-vrl-002.xht
+FAIL css/css-writing-modes/mongolian-orientation-001.html [4414 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/mongolian-orientation-002.html [2048 pixels differ, by 255 at most]
+ok   css/css-writing-modes/mongolian-span-001.html
+ok   css/css-writing-modes/nested-orthogonal-001.html
+ok   css/css-writing-modes/normal-flow-overconstrained-vlr-003.xht
+ok   css/css-writing-modes/normal-flow-overconstrained-vlr-005.xht
+ok   css/css-writing-modes/normal-flow-overconstrained-vrl-002.xht
+ok   css/css-writing-modes/normal-flow-overconstrained-vrl-004.xht
+ok   css/css-writing-modes/ortho-htb-alongside-vrl-floats-002.xht
+ok   css/css-writing-modes/ortho-htb-alongside-vrl-floats-006.xht
+ok   css/css-writing-modes/ortho-htb-alongside-vrl-floats-010.xht
+ok   css/css-writing-modes/ortho-htb-alongside-vrl-floats-014.xht
+ok   css/css-writing-modes/orthogonal-cell-001.html
+FAIL css/css-writing-modes/orthogonal-cell-rowspan-001.html [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/orthogonal-cell-rowspan-002.html [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/orthogonal-cell-rowspan-003.html [14820 pixels differ, by 255 at most]
+ok   css/css-writing-modes/orthogonal-cell-rowspan-004.html
+ok   css/css-writing-modes/orthogonal-child-with-border.html
+ok   css/css-writing-modes/orthogonal-child-with-padding.html
+FAIL css/css-writing-modes/orthogonal-container-query-in-shrink-to-fit-flex.html [10000 pixels differ, by 255 at most]
+ok   css/css-writing-modes/orthogonal-containing-block-height-changes.html
+ok   css/css-writing-modes/orthogonal-dynamic-size-001.html
+FAIL css/css-writing-modes/orthogonal-root-resize-icb-001.html [10000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/orthogonal-root-resize-icb-002.html [10000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/orthogonal-root-resize-icb-003.html [10000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/orthogonal-root-resize-icb-004.html [10000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/orthogonal-root-resize-icb-005.html [10000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/orthogonal-root-resize-icb-006.html [10000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/orthogonal-root-resize-icb-007.html [10000 pixels differ, by 255 at most]
+ok   css/css-writing-modes/orthogonal-static-position-margin.html
+FAIL css/css-writing-modes/outline-inline-block-vrl-006.html [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/outline-inline-vlr-006.html [2800 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/outline-inline-vrl-006.html [2800 pixels differ, by 255 at most]
+ok   css/css-writing-modes/overconstrained-rel-pos-ltr-left-right-vlr-005.xht
+FAIL css/css-writing-modes/overconstrained-rel-pos-ltr-left-right-vrl-004.xht [12800 pixels differ, by 255 at most]
+ok   css/css-writing-modes/overconstrained-rel-pos-ltr-top-bottom-vlr-003.xht
+ok   css/css-writing-modes/overconstrained-rel-pos-ltr-top-bottom-vrl-002.xht
+ok   css/css-writing-modes/overconstrained-rel-pos-rtl-left-right-vlr-009.xht
+FAIL css/css-writing-modes/overconstrained-rel-pos-rtl-left-right-vrl-008.xht [12800 pixels differ, by 255 at most]
+ok   css/css-writing-modes/overconstrained-rel-pos-rtl-top-bottom-vlr-007.xht
+ok   css/css-writing-modes/overconstrained-rel-pos-rtl-top-bottom-vrl-006.xht
+ok   css/css-writing-modes/padding-vlr-005.xht
+ok   css/css-writing-modes/padding-vrl-004.xht
+ok   css/css-writing-modes/percent-margin-vlr-003.xht
+ok   css/css-writing-modes/percent-margin-vlr-005.xht
+ok   css/css-writing-modes/percent-margin-vlr-007.xht
+ok   css/css-writing-modes/percent-margin-vrl-002.xht
+ok   css/css-writing-modes/percent-margin-vrl-004.xht
+ok   css/css-writing-modes/percent-margin-vrl-006.xht
+FAIL css/css-writing-modes/percent-padding-vlr-003.xht [43092 pixels differ, by 255 at most]
+ok   css/css-writing-modes/percent-padding-vlr-005.xht
+FAIL css/css-writing-modes/percent-padding-vlr-007.xht [73500 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/percent-padding-vrl-002.xht [43092 pixels differ, by 255 at most]
+ok   css/css-writing-modes/percent-padding-vrl-004.xht
+FAIL css/css-writing-modes/percent-padding-vrl-006.xht [73500 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/percentage-padding-in-shrink-to-fit.html [435600 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/relpos-inline-overflowing-block-vrl.html [72 pixels differ, by 255 at most]
+ok   css/css-writing-modes/replaced-content-image-004.html
+ok   css/css-writing-modes/row-progression-slr-023.xht
+ok   css/css-writing-modes/row-progression-slr-029.xht
+ok   css/css-writing-modes/row-progression-srl-022.xht
+ok   css/css-writing-modes/row-progression-srl-028.xht
+FAIL css/css-writing-modes/row-progression-vlr-003.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/row-progression-vlr-005.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/row-progression-vlr-007.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/row-progression-vlr-009.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/row-progression-vrl-002.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/row-progression-vrl-004.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/row-progression-vrl-006.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/row-progression-vrl-008.xht [8400 pixels differ, by 255 at most]
+ok   css/css-writing-modes/scrollbar-vertical-rl.html
+FAIL css/css-writing-modes/sideways-inline-001.html [3960 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/sideways-inline-002.html [18283 pixels differ, by 255 at most]
+ok   css/css-writing-modes/sideways-inline-003.html
+ok   css/css-writing-modes/sideways-inline-004.html
+ok   css/css-writing-modes/sideways-lr-main-axis.html
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-001.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-003.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-004.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-006.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-007.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-008.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-009.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-010.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-011.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-012.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-013.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-015.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-016.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-018.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-019.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-020.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-021.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-022.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-023.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vlr-024.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-001.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-003.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-004.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-006.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-007.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-008.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-009.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-010.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-011.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-012.xht
+FAIL css/css-writing-modes/sizing-orthog-htb-in-vrl-013.xht [18221 pixels differ, by 255 at most]
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-015.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-016.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-018.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-019.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-020.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-021.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-022.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-023.xht
+ok   css/css-writing-modes/sizing-orthog-htb-in-vrl-024.xht
+ok   css/css-writing-modes/sizing-orthog-prct-htb-in-vlr-001.xht
+ok   css/css-writing-modes/sizing-orthog-prct-htb-in-vlr-002.xht
+ok   css/css-writing-modes/sizing-orthog-prct-htb-in-vlr-003.xht
+ok   css/css-writing-modes/sizing-orthog-prct-htb-in-vlr-004.xht
+ok   css/css-writing-modes/sizing-orthog-prct-htb-in-vlr-005.xht
+ok   css/css-writing-modes/sizing-orthog-prct-htb-in-vlr-006.xht
+ok   css/css-writing-modes/sizing-orthog-prct-htb-in-vlr-007.xht
+ok   css/css-writing-modes/sizing-orthog-prct-htb-in-vlr-008.xht
+ok   css/css-writing-modes/sizing-orthog-prct-htb-in-vrl-001.xht
+ok   css/css-writing-modes/sizing-orthog-prct-htb-in-vrl-002.xht
+ok   css/css-writing-modes/sizing-orthog-prct-htb-in-vrl-003.xht
+ok   css/css-writing-modes/sizing-orthog-prct-htb-in-vrl-004.xht
+ok   css/css-writing-modes/sizing-orthog-prct-htb-in-vrl-005.xht
+ok   css/css-writing-modes/sizing-orthog-prct-htb-in-vrl-006.xht
+ok   css/css-writing-modes/sizing-orthog-prct-htb-in-vrl-007.xht
+ok   css/css-writing-modes/sizing-orthog-prct-htb-in-vrl-008.xht
+ok   css/css-writing-modes/sizing-orthog-prct-vlr-in-htb-001.xht
+ok   css/css-writing-modes/sizing-orthog-prct-vlr-in-htb-002.xht
+ok   css/css-writing-modes/sizing-orthog-prct-vlr-in-htb-003.xht
+ok   css/css-writing-modes/sizing-orthog-prct-vlr-in-htb-004.xht
+ok   css/css-writing-modes/sizing-orthog-prct-vlr-in-htb-005.xht
+ok   css/css-writing-modes/sizing-orthog-prct-vlr-in-htb-006.xht
+ok   css/css-writing-modes/sizing-orthog-prct-vlr-in-htb-007.xht
+ok   css/css-writing-modes/sizing-orthog-prct-vlr-in-htb-008.xht
+ok   css/css-writing-modes/sizing-orthog-prct-vrl-in-htb-001.xht
+ok   css/css-writing-modes/sizing-orthog-prct-vrl-in-htb-002.xht
+ok   css/css-writing-modes/sizing-orthog-prct-vrl-in-htb-003.xht
+ok   css/css-writing-modes/sizing-orthog-prct-vrl-in-htb-004.xht
+ok   css/css-writing-modes/sizing-orthog-prct-vrl-in-htb-005.xht
+ok   css/css-writing-modes/sizing-orthog-prct-vrl-in-htb-006.xht
+ok   css/css-writing-modes/sizing-orthog-prct-vrl-in-htb-007.xht
+ok   css/css-writing-modes/sizing-orthog-prct-vrl-in-htb-008.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-001.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-003.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-004.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-006.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-007.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-008.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-009.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-010.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-011.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-012.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-013.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-015.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-016.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-018.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-019.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-020.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-021.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-022.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-023.xht
+ok   css/css-writing-modes/sizing-orthog-vlr-in-htb-024.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-001.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-003.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-004.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-006.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-007.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-008.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-009.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-010.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-011.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-012.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-013.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-015.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-016.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-018.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-019.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-020.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-021.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-022.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-023.xht
+ok   css/css-writing-modes/sizing-orthog-vrl-in-htb-024.xht
+FAIL css/css-writing-modes/sizing-orthogonal-percentage-margin-001.html [12050 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/sizing-orthogonal-percentage-margin-002.html [13500 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/sizing-orthogonal-percentage-margin-003.html [21500 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/sizing-orthogonal-percentage-margin-004.html [50500 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/sizing-orthogonal-percentage-margin-005.html [21500 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/sizing-orthogonal-percentage-margin-006.html [21500 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/sizing-orthogonal-percentage-margin-007.html [12250 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/sizing-orthogonal-percentage-margin-008.html [12875 pixels differ, by 255 at most]
+ok   css/css-writing-modes/sizing-percentages-replaced-orthogonal-001.html
+FAIL css/css-writing-modes/slr-alongside-vlr-floats.html [58400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/srl-alongside-vrl-floats.html [58400 pixels differ, by 255 at most]
+ok   css/css-writing-modes/svg-aliasing-001.html
+ok   css/css-writing-modes/svg-aliasing-002.html
+ok   css/css-writing-modes/table-cell-001.html
+FAIL css/css-writing-modes/table-cell-002.html [1500 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-cell-align-001.html [1200 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-cell-align-002.html [1200 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-cell-align-003.html [1200 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-cell-align-004.html [1200 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-cell-align-005.html [21040 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-cell-align-006.html [20160 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-cell-valign-001.html [15006 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-cell-valign-002.html [15006 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-cell-valign-003.html [13506 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-cell-valign-004.html [22406 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-column-order-002.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-column-order-003.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-column-order-004.xht [8400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-column-order-005.xht [8400 pixels differ, by 255 at most]
+ok   css/css-writing-modes/table-column-order-slr-007.xht
+ok   css/css-writing-modes/table-column-order-srl-006.xht
+FAIL css/css-writing-modes/table-progression-htb-001.html [18696 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-progression-htb-002.html [5184 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-progression-slr-001.html [8946 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-progression-slr-002.html [2592 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-progression-srl-001.html [10812 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-progression-srl-002.html [2592 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-progression-vlr-001.html [15963 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-progression-vlr-002.html [2592 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-progression-vlr-003.html [6768 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-progression-vlr-004.html [2592 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-progression-vrl-001.html [15564 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-progression-vrl-002.html [2592 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-progression-vrl-003.html [6768 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/table-progression-vrl-004.html [2592 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/tcy-white-space-processing-001.html [1022 pixels differ, by 255 at most]
+ok   css/css-writing-modes/tcy-white-space-processing-002.html
+FAIL css/css-writing-modes/tcy-white-space-processing-003.html [1151 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vlr-003.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vlr-005.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vlr-007.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vlr-009.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vlr-011.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vlr-013.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vlr-015.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vlr-017.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vlr-019.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vrl-002.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vrl-004.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vrl-006.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vrl-008.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vrl-010.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vrl-012.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vrl-014.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vrl-016.xht [6000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-align-vrl-018.xht [6000 pixels differ, by 255 at most]
+ok   css/css-writing-modes/text-baseline-slr-009.xht
+ok   css/css-writing-modes/text-baseline-srl-008.xht
+FAIL css/css-writing-modes/text-baseline-vlr-003.xht [11340 pixels differ, by 255 at most]
+ok   css/css-writing-modes/text-baseline-vlr-005.xht
+FAIL css/css-writing-modes/text-baseline-vlr-007.xht [5760 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-baseline-vrl-002.xht [11340 pixels differ, by 255 at most]
+ok   css/css-writing-modes/text-baseline-vrl-004.xht
+ok   css/css-writing-modes/text-baseline-vrl-006.xht
+FAIL css/css-writing-modes/text-combine-upright-break-inside-001.html [989 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-combine-upright-break-inside-001a.html [989 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-combine-upright-compression-001.html [1491 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-combine-upright-compression-002.html [5072 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-combine-upright-compression-003.html [5653 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-combine-upright-compression-004.html [6680 pixels differ, by 255 at most]
+ok   css/css-writing-modes/text-combine-upright-compression-005.html
+ok   css/css-writing-modes/text-combine-upright-compression-005a.html
+FAIL css/css-writing-modes/text-combine-upright-compression-006.html [6142 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-combine-upright-compression-006a.html [6142 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-combine-upright-compression-007.html [966 pixels differ, by 255 at most]
+ok   css/css-writing-modes/text-combine-upright-decorations-001.html
+ok   css/css-writing-modes/text-combine-upright-gen-con-001.html
+ok   css/css-writing-modes/text-combine-upright-generated-content-001.html
+ok   css/css-writing-modes/text-combine-upright-inherit-all-001.html
+ok   css/css-writing-modes/text-combine-upright-inherit-all-002.html
+FAIL css/css-writing-modes/text-combine-upright-layout-rules-001.html [5000 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-combine-upright-letter-spacing-001.html [441 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-combine-upright-line-breaking-rules-001.html [21024 pixels differ, by 255 at most]
+ok   css/css-writing-modes/text-combine-upright-rtl-001.html
+ok   css/css-writing-modes/text-combine-upright-rtl-002.html
+FAIL css/css-writing-modes/text-combine-upright-shadow.html [1960 pixels differ, by 255 at most]
+ok   css/css-writing-modes/text-combine-upright-sideways-001.html
+ok   css/css-writing-modes/text-combine-upright-sideways-002.html
+FAIL css/css-writing-modes/text-combine-upright-value-all-001.html [2142 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-combine-upright-value-all-002.html [12800 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-combine-upright-value-all-003.html [25600 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-combine-upright-value-digits2-001.html [2142 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-combine-upright-value-digits2-002.html [6400 pixels differ, by 255 at most]
+ok   css/css-writing-modes/text-combine-upright-value-digits2-003.html
+FAIL css/css-writing-modes/text-combine-upright-value-digits3-001.html [6400 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-combine-upright-value-digits3-002.html [12800 pixels differ, by 255 at most]
+ok   css/css-writing-modes/text-combine-upright-value-digits3-003.html
+FAIL css/css-writing-modes/text-combine-upright-value-digits4-001.html [12800 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-combine-upright-value-digits4-002.html [19200 pixels differ, by 255 at most]
+ok   css/css-writing-modes/text-combine-upright-value-digits4-003.html
+ok   css/css-writing-modes/text-combine-upright-value-none-001.html
+FAIL css/css-writing-modes/text-indent-vlr-003.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-indent-vlr-005.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-indent-vlr-007.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-indent-vlr-009.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-indent-vlr-011.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-indent-vlr-013.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-indent-vlr-015.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-indent-vlr-017.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-indent-vrl-002.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-indent-vrl-004.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-indent-vrl-006.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-indent-vrl-008.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-indent-vrl-010.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-indent-vrl-012.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-indent-vrl-014.xht [3840 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-indent-vrl-016.xht [3840 pixels differ, by 255 at most]
+ok   css/css-writing-modes/text-orientation-016.xht
+ok   css/css-writing-modes/text-orientation-020.html
+ok   css/css-writing-modes/text-orientation-021.html
+ok   css/css-writing-modes/text-orientation-initial.html
+ok   css/css-writing-modes/text-orientation-mixed-srl-016.xht
+FAIL css/css-writing-modes/text-orientation-mixed-vlr-100.html [11616 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/text-orientation-mixed-vrl-100.html [11826 pixels differ, by 255 at most]
+ok   css/css-writing-modes/text-orientation-sideways-vlr-100.html
+ok   css/css-writing-modes/text-orientation-sideways-vrl-100.html
+ok   css/css-writing-modes/text-orientation-upright-directionality-001.html
+ok   css/css-writing-modes/text-orientation-upright-srl-018.xht
+ok   css/css-writing-modes/text-orientation-upright-vlr-100.html
+ok   css/css-writing-modes/text-orientation-upright-vrl-100.html
+ok   css/css-writing-modes/text-shadow-orientation-upright-001.html
+FAIL css/css-writing-modes/text-shadow-sideways-001.html [320 pixels differ, by 255 at most]
+ok   css/css-writing-modes/three-levels-of-orthogonal-flows.html
+FAIL css/css-writing-modes/two-levels-of-orthogonal-flows-fixed.html [912 pixels differ, by 255 at most]
+ok   css/css-writing-modes/two-levels-of-orthogonal-flows-percentage.html
+ok   css/css-writing-modes/two-levels-of-orthogonal-flows.html
+FAIL css/css-writing-modes/vertical-alignment-002.xht [2160 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/vertical-alignment-003.xht [3150 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/vertical-alignment-004.xht [2700 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/vertical-alignment-005.xht [3960 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/vertical-alignment-006.xht [2700 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/vertical-alignment-007.xht [3420 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/vertical-alignment-008.xht [2430 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/vertical-alignment-009.xht [3690 pixels differ, by 255 at most]
+ok   css/css-writing-modes/vertical-alignment-slr-029.xht
+ok   css/css-writing-modes/vertical-alignment-slr-031.xht
+ok   css/css-writing-modes/vertical-alignment-slr-033.xht
+ok   css/css-writing-modes/vertical-alignment-slr-035.xht
+ok   css/css-writing-modes/vertical-alignment-slr-041.xht
+ok   css/css-writing-modes/vertical-alignment-srl-028.xht
+ok   css/css-writing-modes/vertical-alignment-srl-030.xht
+ok   css/css-writing-modes/vertical-alignment-srl-032.xht
+ok   css/css-writing-modes/vertical-alignment-srl-034.xht
+ok   css/css-writing-modes/vertical-alignment-srl-040.xht
+FAIL css/css-writing-modes/vertical-alignment-vlr-023.xht [800 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/vertical-alignment-vlr-025.xht [6800 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/vertical-alignment-vlr-027.xht [3200 pixels differ, by 255 at most]
+ok   css/css-writing-modes/vertical-alignment-vrl-022.xht
+FAIL css/css-writing-modes/vertical-alignment-vrl-024.xht [6240 pixels differ, by 255 at most]
+ok   css/css-writing-modes/vertical-alignment-vrl-026.xht
+ok   css/css-writing-modes/vertical-containing-block-width-changes.html
+FAIL css/css-writing-modes/vertical-space-glyph-001.html [712 pixels differ, by 255 at most]
+ok   css/css-writing-modes/vlr-text-orientation-sideways-alongside-vlr-floats.html
+FAIL css/css-writing-modes/vrl-inline-paint-invalidation.html [6000 pixels differ, by 255 at most]
+ok   css/css-writing-modes/vrl-text-orientation-sideways-alongside-vrl-floats.html
+FAIL css/css-writing-modes/wm-propagation-001.html [3702 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-002.html [2079 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-032.html [26305 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-033.html [7904 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-034.html [26305 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-035.html [27358 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-036.html [26305 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-037.html [7904 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-038.html [26305 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-039.html [27358 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-040.html [26686 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-041.html [26686 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-042.html [5306 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-043.html [26425 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-044.html [12966 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-045.html [26288 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-046.html [26288 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-047.html [5056 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-048.html [26686 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-049.html [3052 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-050.html [26686 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-051.html [26425 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-052.html [27904 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-053.html [26288 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-054.html [3093 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-055.html [26288 pixels differ, by 255 at most]
+ok   css/css-writing-modes/wm-propagation-body-contain-root.html
+FAIL css/css-writing-modes/wm-propagation-body-dynamic-change-001.html [26305 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/wm-propagation-body-dynamic-change-002.html [25176 pixels differ, by 255 at most]
+ok   css/css-writing-modes/wm-propagation-body-dynamic-change-003.html
+FAIL css/css-writing-modes/wm-propagation-svg-root-scrollbar.svg [looks like blank.html]
+ok   css/css-writing-modes/writing-mode-horizontal-001l.html
+ok   css/css-writing-modes/writing-mode-horizontal-001r.html
+ok   css/css-writing-modes/writing-mode-initial.html
+FAIL css/css-writing-modes/writing-mode-vertical-lr-002.xht [2880 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/writing-mode-vertical-rl-001.xht [2880 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/writing-mode-vertical-rl-002.xht [2160 pixels differ, by 255 at most]
+FAIL css/css-writing-modes/writing-mode-vertical-rl-003.htm [3120 pixels differ, by 255 at most]

@@ -1,50 +1,24 @@
-# css/css-position of the Web Platform Tests: 733 of 1606 tests in 125 files pass. 81 files are clean, 3 gave no result.
+# css/css-position of the Web Platform Tests: 1355 of 1607 tests in 125 files pass. 87 files are clean, 2 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
-css/css-position/animations/bottom-composition.html 0/50
-  - Compositing CSS Animations: property <bottom> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <bottom> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <bottom> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 47 more
-css/css-position/animations/bottom-interpolation.html 52/144
-  - CSS Transitions: property <bottom> from neutral to [20px] at (-0.3) should be [7px]: assert_equals: expected "7px " but got "20px "
-  - CSS Transitions: property <bottom> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
-  - CSS Transitions: property <bottom> from neutral to [20px] at (0.5) should be [15px]: assert_equals: expected "15px " but got "20px "
-  - and 89 more
-css/css-position/animations/left-composition.html 0/60
-  - Compositing CSS Animations: property <left> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <left> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <left> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 57 more
-css/css-position/animations/left-interpolation.html 52/144
-  - CSS Transitions: property <left> from neutral to [20px] at (-0.3) should be [7px]: assert_equals: expected "7px " but got "20px "
-  - CSS Transitions: property <left> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
-  - CSS Transitions: property <left> from neutral to [20px] at (0.5) should be [15px]: assert_equals: expected "15px " but got "20px "
-  - and 89 more
-css/css-position/animations/position-interpolation.html 44/97
-  - CSS Transitions with transition-behavior:allow-discrete: property <position> from [absolute] to [static] at (-0.3) should be [absolute]: assert_equals: expected "absolute " but got "static "
-  - CSS Transitions with transition-behavior:allow-discrete: property <position> from [absolute] to [static] at (0) should be [absolute]: assert_equals: expected "absolute " but got "static "
-  - CSS Transitions with transition-behavior:allow-discrete: property <position> from [absolute] to [static] at (0.3) should be [absolute]: assert_equals: expected "absolute " but got "static "
-  - and 50 more
-css/css-position/animations/right-composition.html 0/50
-  - Compositing CSS Animations: property <right> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <right> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <right> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 47 more
-css/css-position/animations/right-interpolation.html 52/144
-  - CSS Transitions: property <right> from neutral to [20px] at (-0.3) should be [7px]: assert_equals: expected "7px " but got "20px "
-  - CSS Transitions: property <right> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
-  - CSS Transitions: property <right> from neutral to [20px] at (0.5) should be [15px]: assert_equals: expected "15px " but got "20px "
-  - and 89 more
-css/css-position/animations/top-composition.html 0/50
-  - Compositing CSS Animations: property <top> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <top> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <top> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 47 more
-css/css-position/animations/top-interpolation.html 52/144
-  - CSS Transitions: property <top> from neutral to [20px] at (-0.3) should be [7px]: assert_equals: expected "7px " but got "20px "
-  - CSS Transitions: property <top> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
-  - CSS Transitions: property <top> from neutral to [20px] at (0.5) should be [15px]: assert_equals: expected "15px " but got "20px "
-  - and 89 more
+css/css-position/animations/bottom-composition.html 48/50
+  - Compositing CSS Animations: property <bottom> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+  - Compositing Web Animations: property <bottom> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+css/css-position/animations/bottom-interpolation.html 144/144
+css/css-position/animations/left-composition.html 56/60
+  - Compositing CSS Animations: property <left> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+  - Compositing Web Animations: property <left> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+  - Compositing CSS Animations: property <left> underlying [10%] from add [100px] to add [-10%] at (1) should be [0%]: assert_equals: expected "0 % " but got "calc ( 0 % + 0px ) "
+  - and 1 more
+css/css-position/animations/left-interpolation.html 144/144
+css/css-position/animations/position-interpolation.html 97/97
+css/css-position/animations/right-composition.html 48/50
+  - Compositing CSS Animations: property <right> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+  - Compositing Web Animations: property <right> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+css/css-position/animations/right-interpolation.html 144/144
+css/css-position/animations/top-composition.html 48/50
+  - Compositing CSS Animations: property <top> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+  - Compositing Web Animations: property <top> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+css/css-position/animations/top-interpolation.html 144/144
 css/css-position/backdrop-inherit-computed.html 0/0 [error: TypeError: not a function]
 css/css-position/backdrop-tree-abiding-slotted.html 0/0 [error: Uncaught TypeError: not a function]
 css/css-position/backdrop-ua-style.html 1/1
@@ -107,7 +81,7 @@ css/css-position/position-absolute-crash-chrome-001.html 1/1
 css/css-position/position-absolute-crash-chrome-002.html 1/1
 css/css-position/position-absolute-crash-chrome-003.html 1/1
 css/css-position/position-absolute-crash-chrome-004.html 1/1
-css/css-position/position-absolute-crash-chrome-005.html 0/0 [no result]
+css/css-position/position-absolute-crash-chrome-005.html 1/1
 css/css-position/position-absolute-crash-chrome-006.html 1/1
 css/css-position/position-absolute-crash-chrome-007.html 1/1
 css/css-position/position-absolute-crash-chrome-008.html 1/1
@@ -232,5 +206,5 @@ css/css-position/sticky/position-sticky-top-and-bottom.html 2/2
 css/css-position/sticky/position-sticky-top.html 3/3
 css/css-position/sticky/position-sticky-transforms-translate.html 3/3
 css/css-position/sticky/position-sticky-transforms.html 3/3
-css/css-position/sticky/sticky-after-input.html 0/1
-  - Sticky positioned element should reset the scroll position to unshifted position: document.elementsFromPoint unsupported
+css/css-position/sticky/sticky-after-input.html 0/1 [timeout]
+  - Sticky positioned element should reset the scroll position to unshifted position: Test timed out

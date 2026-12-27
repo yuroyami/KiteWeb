@@ -1,0 +1,40 @@
+# css/css-animations, reference tests: 29 of 38 look the same as their reference.
+# Made by RefTest.
+FAIL css/css-animations/animate-bg-color-with-change-during-delay.html [30000 pixels differ, by 255 at most]
+ok   css/css-animations/animate-font-size-with-margin-override.html
+ok   css/css-animations/animate-with-background-color-hsla-to-legacy-rgb.html
+ok   css/css-animations/animate-with-background-color-oklch-001.html
+ok   css/css-animations/animation-append-stylesheet-reverse.html
+ok   css/css-animations/animation-delay-008.html
+ok   css/css-animations/animation-delay-009.html
+ok   css/css-animations/animation-delay-010.html
+ok   css/css-animations/animation-delay-011.html
+ok   css/css-animations/animation-delay-012.html
+ok   css/css-animations/animation-duration-infinite.html
+FAIL css/css-animations/animation-important-002.html [326 pixels differ, by 255 at most]
+ok   css/css-animations/animation-name-in-nested-shadow.html
+ok   css/css-animations/animation-name-in-shadow-part-inner-match.html
+FAIL css/css-animations/animation-name-in-shadow-part-outer-match.html [10000 pixels differ, by 255 at most]
+ok   css/css-animations/animation-name-in-shadow-part.html
+ok   css/css-animations/animation-offscreen-to-onscreen.html
+ok   css/css-animations/animation-opacity-pause-and-set-time.html
+ok   css/css-animations/animation-pseudo-dynamic-001.html
+ok   css/css-animations/animation-transform-pause-and-set-time.html
+ok   css/css-animations/cancel-animation-shadow-slot-invalidation.html
+ok   css/css-animations/display-none-to-display-block.html
+ok   css/css-animations/flip-running-animation-via-variable.html
+ok   css/css-animations/inheritance-pseudo-element.html
+FAIL css/css-animations/inherited-animation-opacity.html [10000 pixels differ, by 124 at most]
+ok   css/css-animations/inherited-animation-transform.html
+ok   css/css-animations/jump-start-animation-before-phase.html
+FAIL css/css-animations/keyframes-tree-scoped-property-with-var.html [20000 pixels differ, by 255 at most]
+ok   css/css-animations/nested-scale-animations.html
+ok   css/css-animations/parent-after-change-style-pseudo-element-flicker.html
+FAIL css/css-animations/parsing/animation-name-edge-cases.html [15000 pixels differ, by 255 at most]
+FAIL css/css-animations/svg-transform-animation-zoom.html [20000 pixels differ, by 255 at most]
+ok   css/css-animations/svg-transform-animation.html
+ok   css/css-animations/svg-use-transform-keyframes-custom-property-override.html
+ok   css/css-animations/transform-animation-under-large-scale.html
+FAIL css/css-animations/transform-animation-update-rotated-clip.html [7618 pixels differ, by 255 at most]
+ok   css/css-animations/translation-animation-on-important-property.html
+FAIL css/css-animations/translation-animation-subpixel-offset.html [400 pixels differ, by 100 at most]

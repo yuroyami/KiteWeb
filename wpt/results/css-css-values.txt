@@ -1,18 +1,18 @@
-# css/css-values of the Web Platform Tests: 4945 of 9574 tests in 267 files pass. 98 files are clean, 8 gave no result.
+# css/css-values of the Web Platform Tests: 6042 of 9694 tests in 267 files pass. 139 files are clean, 0 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/css-values/absolute-length-units-001.html 7/7
 css/css-values/acos-asin-atan-atan2-computed.html 52/52
 css/css-values/acos-asin-atan-atan2-invalid.html 63/63
 css/css-values/acos-asin-atan-atan2-serialize.html 62/62
-css/css-values/animations/calc-interpolation.html 7/140
-  - CSS Transitions: property <left> from [0px] to [calc(infinity * 1px)] at (-0.25) should be [-8388608px]: assert_equals: expected "- 8388608px " but got "33554432px "
-  - CSS Transitions: property <left> from [0px] to [calc(infinity * 1px)] at (0) should be [0px]: assert_equals: expected "0px " but got "33554432px "
-  - CSS Transitions: property <left> from [0px] to [calc(infinity * 1px)] at (0.25) should be [8388608px]: assert_equals: expected "8388608px " but got "33554432px "
-  - and 130 more
+css/css-values/animations/calc-interpolation.html 125/140
+  - CSS Animations: property <left> from [0px] to [calc(infinity * 1px)] at (-0.25) should be [-33554432px]: assert_equals: expected "- 33554432px " but got "- 8388608px "
+  - CSS Animations: property <left> from [0px] to [calc(infinity * 1px)] at (0.25) should be [33554432px]: assert_equals: expected "33554432px " but got "8388608px "
+  - CSS Animations: property <left> from [0px] to [calc(infinity * 1px)] at (0.5) should be [33554432px]: assert_equals: expected "33554432px " but got "16777216px "
+  - and 12 more
 css/css-values/animations/line-height-lh-transition.html 1/1
 css/css-values/attr-IACVT.html 1/1
 css/css-values/attr-all-types.html 163/175
-  - CSS Values and Units Test: attr 72: assert_equals: Value 'attr(data-foo type(<length>))', where 'data-foo=var(--length, 3px)' should be valid for the property 'width'. expected "10px" but got "auto"
+  - CSS Values and Units Test: attr 72: assert_equals: Value 'attr(data-foo type(<length>))', where 'data-foo=var(--length, 3px)' should be valid for the property 'width'. expected "10px" but got "784px"
   - CSS Values and Units Test: attr 73: assert_equals: Value 'attr(data-foo type(*))', where 'data-foo=var(--x, 3)' should be valid for the property '--y'. expected "3" but got "var(--x, 3)"
   - CSS Values and Units Test: attr 74: assert_equals: Value 'attr(data-foo type(*))', where 'data-foo=attr(data-bar, 11)' should be valid for the property '--y'. expected "\"3\"" but got "attr(data-bar, 11)"
   - and 9 more
@@ -55,40 +55,41 @@ css/css-values/attr-pseudo-element-originating.html 1/6
   - ::part() attr() invalidation on host attribute change: assert_equals: ::part() attr() invalidates when host attribute changes expected "rgb(0, 0, 255)" but got "rgb(255, 0, 0)"
   - and 2 more
 css/css-values/attr-revert-rule.html 1/1
-css/css-values/attr-security-animation.html 0/14
-  - Non-interpolable string animation preserves attr taint: not a function
-  - Neutral start keyframe on registered <number> preserves attr taint: assert_equals: expected "none" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@397297d7\")"
-  - Neutral end keyframe on registered <number> preserves attr taint: assert_equals: expected "none" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@62f57209\")"
-  - and 11 more
-css/css-values/attr-security-if.html 5/22
+css/css-values/attr-security-animation.html 1/14
+  - Non-interpolable string animation preserves attr taint: assert_equals: expected "none" but got "image-set(\"https://does-not-exist.test/404.png\")"
+  - Neutral start keyframe on registered <number> preserves attr taint: assert_equals: expected "none" but got "url(\"https://does-not-exist.test/404.png\")"
+  - Keyframe value with attr() on registered <number> preserves attr taint: assert_equals: expected "none" but got "url(\"https://does-not-exist.test/404.png\")"
+  - and 10 more
+css/css-values/attr-security-if.html 7/22
   - 'background-image: image-set(if(style(--true): attr(data-foo);))' with data-foo="https://does-not-exist.test/404.png": assert_equals: expected "none" but got "image-set(\"https://does-not-exist.test/404.png\")"
-  - 'background-image: image-set(                 if(style(--true): url(https://does-not-exist-2.test/404.png);                    else: attr(data-foo);)): assert_equals: expected "image-set(url(\"https://does-not-exist-2.test/404.png\") 1dppx)" but got "image-set(url(\"io.github.yuroyami.kiteweb.base.KiteUrl@4ff617bd\"))"
-  - 'background-image: image-set(                 if(style(--some-string): url(https://does-not-exist.test/404.png);))' with data-foo="https://does-not-ex: assert_equals: expected "none" but got "image-set(url(\"io.github.yuroyami.kiteweb.base.KiteUrl@98e3da7\"))"
-  - and 14 more
-css/css-values/attr-security-image-set.html 0/16
-  - 'background-image: image-set(url(https://does-not-exist.test/404.png) attr(data-foo type(<resolution>)), url(https://does-not-exist-2.test/404.png) 2x: assert_equals: expected "none" but got "image-set(url(\"io.github.yuroyami.kiteweb.base.KiteUrl@71997982\") 1dppx, url(\"io.github.yuroyami.kiteweb.base.KiteUrl@4c00135e\") 2dppx)"
-  - 'background-image: image-set(url(https://does-not-exist.test/404.png) calc((attr(data-foo type(<number>)) + 1000) * 1dppx), url(https://does-not-exist: assert_equals: expected "none" but got "image-set(url(\"io.github.yuroyami.kiteweb.base.KiteUrl@4d283658\") 1007dppx, url(\"io.github.yuroyami.kiteweb.base.KiteUrl@4ef285f0\") 1008dppx)"
-  - 'background-image: image-set(url(https://does-not-exist.test/404.png) type(attr(data-foo)) 1x, url(https://does-not-exist-2.test/404.png) 2x)' with da: assert_equals: expected "none" but got "image-set(url(\"io.github.yuroyami.kiteweb.base.KiteUrl@741da0c5\") 1dppx type(\"image/png\"), url(\"io.github.yuroyami.kiteweb.base.KiteUrl@384bd7fb\") 2dppx)"
-  - and 13 more
+  - 'background-image: image-set(                 if(style(--true): url(https://does-not-exist-2.test/404.png);                    else: attr(data-foo);)): assert_equals: expected "image-set(url(\"https://does-not-exist-2.test/404.png\") 1dppx)" but got "image-set(url(\"https://does-not-exist-2.test/404.png\"))"
+  - 'background-image: image-set(                 if(style(--some-string): url(https://does-not-exist.test/404.png);))' with data-foo="https://does-not-ex: assert_equals: expected "none" but got "image-set(url(\"https://does-not-exist.test/404.png\"))"
+  - and 12 more
+css/css-values/attr-security-image-set.html 3/16
+  - 'background-image: image-set(url(https://does-not-exist.test/404.png) attr(data-foo type(<resolution>)), url(https://does-not-exist-2.test/404.png) 2x: assert_equals: expected "none" but got "image-set(url(\"https://does-not-exist.test/404.png\") 1dppx, url(\"https://does-not-exist-2.test/404.png\") 2dppx)"
+  - 'background-image: image-set(url(https://does-not-exist.test/404.png) calc((attr(data-foo type(<number>)) + 1000) * 1dppx), url(https://does-not-exist: assert_equals: expected "none" but got "image-set(url(\"https://does-not-exist.test/404.png\") 1007dppx, url(\"https://does-not-exist-2.test/404.png\") 1008dppx)"
+  - 'background-image: image-set(url(https://does-not-exist.test/404.png) type(attr(data-foo)) 1x, url(https://does-not-exist-2.test/404.png) 2x)' with da: assert_equals: expected "none" but got "image-set(url(\"https://does-not-exist.test/404.png\") 1dppx type(\"image/png\"), url(\"https://does-not-exist-2.test/404.png\") 2dppx)"
+  - and 10 more
 css/css-values/attr-security-transition-2.html 0/1
-  - CSS Values and Units Test: attr() tainted value from a transition: assert_equals: expected "none" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@694530fc\")"
-css/css-values/attr-security-transition-discrete.html 3/6
-  - Discrete <string> transition from direct @starting-style attr() preserves taint: assert_equals: expected "none" but got "image-set(\"https://does-not-exist.test/end.png\")"
-  - Discrete <string> transition triggered during animated var() must not lose attr() taint: assert_equals: expected "none" but got "image-set(\"https://does-not-exist.test/safe.png\")"
-  - Discrete <string> transition triggered during transitioning var() must not lose attr() taint: assert_equals: expected "none" but got "image-set(\"https://does-not-exist.test/secret.png\")"
+  - CSS Values and Units Test: attr() tainted value from a transition: assert_equals: expected "none" but got "url(\"http://web-platform.test:8000/css/css-values/private\")"
+css/css-values/attr-security-transition-discrete.html 2/6
+  - Discrete <string> transition from direct @starting-style attr() preserves taint: assert_equals: expected "none" but got "image-set(\"https://does-not-exist.test/secret.png\")"
+  - Discrete <string> transition triggered during animated var() must not lose attr() taint: assert_equals: expected "none" but got "image-set(\"https://does-not-exist.test/secret.png\")"
+  - Discrete <string> transition with attr()-tainted base style masked by animation preserves taint: assert_false: attr()-tainted base value masked by animation must not leak via discrete transition expected false got true
+  - and 1 more
 css/css-values/attr-security-transition-interpolated.html 0/3
-  - Transitioning <number> from attr() should remain attr-tainted in if(style()): assert_equals: expected "none" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@65998e0a\")"
-  - Transitioning <number> from attr() should remain attr-tainted in if(style()) range query: assert_equals: expected "none" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@c6aaa50\")"
-  - Transitioning <length> from attr() should remain attr-tainted in if(style()): assert_equals: expected "none" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@4fe429be\")"
+  - Transitioning <number> from attr() should remain attr-tainted in if(style()): assert_equals: expected "none" but got "url(\"https://does-not-exist.test/404.png\")"
+  - Transitioning <number> from attr() should remain attr-tainted in if(style()) range query: assert_equals: expected "none" but got "url(\"https://does-not-exist.test/404.png\")"
+  - Transitioning <length> from attr() should remain attr-tainted in if(style()): assert_equals: expected "none" but got "url(\"https://does-not-exist.test/404.png\")"
 css/css-values/attr-security-transition-retarget-taint.html 0/1
-  - A taint-only destination change must rebuild an active registered-property transition: assert_equals: expected "none" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@17a3bfe9\")"
+  - A taint-only destination change must rebuild an active registered-property transition: assert_equals: expected "none" but got "url(\"https://does-not-exist.test/404.png\")"
 css/css-values/attr-security-transition.html 0/1
   - background-image value should be attr-tainted: assert_equals: expected "none" but got "image-set(\"https://does-not-exist.test/404.png\")"
-css/css-values/attr-security.html 16/32
+css/css-values/attr-security.html 19/32
   - 'background-image: image-set(attr(data-foo))' with data-foo="https://does-not-exist.test/404.png": assert_equals: expected "none" but got "image-set(\"https://does-not-exist.test/404.png\")"
   - 'background: image-set(attr(data-foo))' with data-foo="https://does-not-exist.test/404.png": assert_equals: expected "none" but got "image-set(\"https://does-not-exist.test/404.png\")"
   - 'background-image: image-set("https://does-not-exist.test/404.png")' with data-foo="https://does-not-exist.test/404.png": assert_equals: expected "image-set(url(\"https://does-not-exist.test/404.png\") 1dppx)" but got "image-set(\"https://does-not-exist.test/404.png\")"
-  - and 13 more
+  - and 10 more
 css/css-values/attr-serialization.html 1/1
 css/css-values/attr-universal-selector.html 0/1
   - CSS Values and Units Test: attr() security limitations in universal selector : assert_equals: 'background-image: attr(data-foo)' with data-foo='https://does-not-exist.test/404.png' expected "none" but got "image-set(\"https://does-not-exist.test/404.png\")"
@@ -104,16 +105,12 @@ css/css-values/calc-complex-unresolved-serialize.html 6/12
 css/css-values/calc-dimension-serialization-order.html 44/44
 css/css-values/calc-in-color-001.html 1/1
 css/css-values/calc-in-font-feature-settings.html 1/1
-css/css-values/calc-in-media-queries-with-mixed-units.html 1/12
-  - box should be orange if the calc between px-em in @media was correct: assert_equals: expected "rgb(255, 165, 0)" but got "rgb(0, 0, 255)"
-  - box should be orange if the calc between vh+em in @media was correct: assert_equals: expected "rgb(255, 165, 0)" but got "rgb(0, 0, 255)"
-  - box should be orange if the calc between vw-em in @media was correct: assert_equals: expected "rgb(255, 165, 0)" but got "rgb(0, 0, 255)"
-  - and 8 more
-css/css-values/calc-infinity-nan-computed.html 50/85
-  - Property width value 'calc(NaN * 1%)': assert_equals: expected "0px" but got "0%"
-  - Property width value 'min(50%, NaN * 1px)': assert_equals: expected "0px" but got "min(50%, NaN * 1px)"
-  - Property width value 'min(NaN * 1px, 50%)': assert_equals: expected "0px" but got "min(NaN * 1px, 50%)"
-  - and 32 more
+css/css-values/calc-in-media-queries-with-mixed-units.html 12/12
+css/css-values/calc-infinity-nan-computed.html 75/85
+  - Property rotate(calc(infinity * 1deg)) value expected same with rotate(0deg) in +/-0.0001: assert_array_approx_equals: property 0, expected 1 +/- 0.0001, expected 1 but got -0.641892
+  - Property rotate(calc(-infinity * 1deg)) value expected same with rotate(0deg) in +/-0.0001: assert_array_approx_equals: property 0, expected 1 +/- 0.0001, expected 1 but got -0.641892
+  - Property rotate(calc(infinity * 1turn)) value expected same with rotate(0deg) in +/-0.0001: assert_array_approx_equals: property 0, expected 1 +/- 0.0001, expected 1 but got -0.641892
+  - and 7 more
 css/css-values/calc-infinity-nan-serialize-angle.html 30/30
 css/css-values/calc-infinity-nan-serialize-length.html 39/41
   - 'calc(1 * min(NaN * 2px, NaN * 4em))' as a specified value should serialize as 'calc(1 * min(NaN * 1px, NaN * 1em))'.: assert_equals: 'calc(1 * min(NaN * 1px, NaN * 1em))' should round-trip exactly in specified values. expected "calc(1 * min(NaN * 1px, NaN * 1em))" but got "min(NaN * 1px, NaN * 1em)"
@@ -130,15 +127,10 @@ css/css-values/calc-nesting-002.html 6/12
   - testing calc(calc(300px - (0% + 100px) * 1)): assert_equals: expected "calc(0% + 200px)" but got "calc(300px - (0% + 100px))"
   - testing calc(calc(300px - (0% + 100px) * -1)): assert_equals: expected "calc(0% + 400px)" but got "calc(300px - (0% - 100px))"
   - and 3 more
-css/css-values/calc-nesting.html 7/8
-  - Nested calcs should work with layout: assert_equals: expected "100px" but got "calc(60% - 20px)"
+css/css-values/calc-nesting.html 8/8
 css/css-values/calc-numbers.html 12/12
 css/css-values/calc-parentheses.html 6/6
-css/css-values/calc-percentage-in-number-functions.html 0/21
-  - calc(100% / round(100% / 100px)) should be used-value-equivalent to 100px: assert_equals: calc(100% / round(100% / 100px)) and 100px serialize to the same thing in used values. expected "100px" but got "calc(100% / round(100% / 100px))"
-  - calc(100% / round(up, 100% / 90px)) should be used-value-equivalent to 80px: assert_equals: calc(100% / round(up, 100% / 90px)) and 80px serialize to the same thing in used values. expected "80px" but got "calc(100% / round(up, 100% / 90px))"
-  - calc(100% / round(down, 100% / 90px)) should be used-value-equivalent to 100px: assert_equals: calc(100% / round(down, 100% / 90px)) and 100px serialize to the same thing in used values. expected "100px" but got "calc(100% / round(down, 100% / 90px))"
-  - and 18 more
+css/css-values/calc-percentage-in-number-functions.html 21/21
 css/css-values/calc-percentage-position.html 8/8
 css/css-values/calc-rgb-percent-001.html 1/1
 css/css-values/calc-rounds-to-integer.html 112/112
@@ -160,162 +152,171 @@ css/css-values/calc-size/animation/calc-size-width-interpolation.html 0/732
   - CSS Transitions: property <width> from [calc-size(auto, size)] to [calc-size(auto, size * 2)] at (0) should be [200px]: assert_true: 'from' value should be supported expected true got false
   - CSS Transitions: property <width> from [calc-size(auto, size)] to [calc-size(auto, size * 2)] at (0.25) should be [250px]: assert_true: 'from' value should be supported expected true got false
   - and 729 more
-css/css-values/calc-size/animation/interpolate-size-height-composition.html 0/20
-  - Compositing CSS Animations: property <height> underlying [fit-content] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "fit - content "
-  - Compositing CSS Animations: property <height> underlying [fit-content] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "fit - content "
-  - Compositing CSS Animations: property <height> underlying [fit-content] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "fit - content "
-  - and 17 more
-css/css-values/calc-size/animation/interpolate-size-height-interpolation.html 80/318
+css/css-values/calc-size/animation/interpolate-size-height-composition.html 4/20
+  - Compositing CSS Animations: property <height> underlying [fit-content] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "69.98px "
+  - Compositing CSS Animations: property <height> underlying [fit-content] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "100px "
+  - Compositing CSS Animations: property <height> underlying [fit-content] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "150px "
+  - and 13 more
+css/css-values/calc-size/animation/interpolate-size-height-interpolation.html 176/318
   - CSS Transitions: property <height> from [initial] to [90px] at (-0.3) should be [38px]: assert_equals: expected "38px " but got "90px "
   - CSS Transitions: property <height> from [initial] to [90px] at (0) should be [50px]: assert_equals: expected "50px " but got "90px "
   - CSS Transitions: property <height> from [initial] to [90px] at (0.3) should be [62px]: assert_equals: expected "62px " but got "90px "
-  - and 235 more
-css/css-values/calc-size/animation/interpolate-size-interpolation.html 70/84
-  - Web Animations: property <interpolate-size> from [numeric-only] to [allow-keywords] at (-0.3) should be [numeric-only]: assert_true: Web Animations should be supported expected true got false
-  - Web Animations: property <interpolate-size> from [numeric-only] to [allow-keywords] at (0) should be [numeric-only]: assert_true: Web Animations should be supported expected true got false
-  - Web Animations: property <interpolate-size> from [numeric-only] to [allow-keywords] at (0.3) should be [numeric-only]: assert_true: Web Animations should be supported expected true got false
-  - and 11 more
-css/css-values/calc-size/animation/interpolate-size-logical-properties-interpolation.html 29/144
+  - and 139 more
+css/css-values/calc-size/animation/interpolate-size-interpolation.html 58/84
+  - CSS Transitions with transition-behavior:allow-discrete: property <interpolate-size> from [numeric-only] to [allow-keywords] at (-0.3) should be [allo: assert_equals: expected "allow - keywords " but got "numeric - only "
+  - CSS Transitions with transition-behavior:allow-discrete: property <interpolate-size> from [numeric-only] to [allow-keywords] at (0) should be [allow-k: assert_equals: expected "allow - keywords " but got "numeric - only "
+  - CSS Transitions with transition-behavior:allow-discrete: property <interpolate-size> from [numeric-only] to [allow-keywords] at (0.3) should be [allow: assert_equals: expected "allow - keywords " but got "numeric - only "
+  - and 23 more
+css/css-values/calc-size/animation/interpolate-size-logical-properties-interpolation.html 24/144
   - CSS Transitions: property <block-size> from [max-content] to [25px] at (-0.3) should be [90px]: assert_equals: expected "90px " but got "25px "
   - CSS Transitions: property <block-size> from [max-content] to [25px] at (0) should be [75px]: assert_equals: expected "75px " but got "25px "
   - CSS Transitions: property <block-size> from [max-content] to [25px] at (0.3) should be [60px]: assert_equals: expected "60px " but got "25px "
-  - and 112 more
-css/css-values/calc-size/animation/interpolate-size-max-height-composition.html 0/20
-  - Compositing CSS Animations: property <max-height> underlying [fit-content] from add [100px] to add [200px] at (-0.3) should be [calc-size(fit-content,: assert_equals: expected "none " but got "fit - content "
-  - Compositing CSS Animations: property <max-height> underlying [fit-content] from add [100px] to add [200px] at (0) should be [calc-size(fit-content, (1: assert_equals: expected "none " but got "fit - content "
-  - Compositing CSS Animations: property <max-height> underlying [fit-content] from add [100px] to add [200px] at (0.5) should be [calc-size(fit-content, : assert_equals: expected "none " but got "fit - content "
-  - and 17 more
-css/css-values/calc-size/animation/interpolate-size-max-height-interpolation.html 140/282
-  - CSS Transitions with transition-behavior:allow-discrete: property <max-height> from [initial] to [20px] at (-0.3) should be [initial]: assert_equals: expected "none " but got "20px "
-  - CSS Transitions with transition-behavior:allow-discrete: property <max-height> from [initial] to [20px] at (0) should be [initial]: assert_equals: expected "none " but got "20px "
-  - CSS Transitions with transition-behavior:allow-discrete: property <max-height> from [initial] to [20px] at (0.3) should be [initial]: assert_equals: expected "none " but got "20px "
-  - and 139 more
-css/css-values/calc-size/animation/interpolate-size-max-width-composition.html 0/30
-  - Compositing CSS Animations: property <max-width> underlying [100px] from add [100px] to add [fit-content] at (-0.3) should be [calc-size(fit-content, : assert_equals: expected "none " but got "100px "
-  - Compositing CSS Animations: property <max-width> underlying [100px] from add [100px] to add [fit-content] at (0) should be [calc-size(fit-content, 200: assert_equals: expected "none " but got "100px "
-  - Compositing CSS Animations: property <max-width> underlying [100px] from add [100px] to add [fit-content] at (0.5) should be [calc-size(fit-content, 1: assert_equals: expected "none " but got "100px "
-  - and 27 more
-css/css-values/calc-size/animation/interpolate-size-max-width-interpolation.html 140/282
-  - CSS Transitions with transition-behavior:allow-discrete: property <max-width> from [initial] to [20px] at (-0.3) should be [initial]: assert_equals: expected "none " but got "20px "
-  - CSS Transitions with transition-behavior:allow-discrete: property <max-width> from [initial] to [20px] at (0) should be [initial]: assert_equals: expected "none " but got "20px "
-  - CSS Transitions with transition-behavior:allow-discrete: property <max-width> from [initial] to [20px] at (0.3) should be [initial]: assert_equals: expected "none " but got "20px "
-  - and 139 more
-css/css-values/calc-size/animation/interpolate-size-min-height-composition.html 0/20
-  - Compositing CSS Animations: property <min-height> underlying [fit-content] from add [100px] to add [200px] at (-0.3) should be [calc-size(fit-content,: assert_equals: expected "auto " but got "fit - content "
-  - Compositing CSS Animations: property <min-height> underlying [fit-content] from add [100px] to add [200px] at (0) should be [calc-size(fit-content, (1: assert_equals: expected "auto " but got "fit - content "
-  - Compositing CSS Animations: property <min-height> underlying [fit-content] from add [100px] to add [200px] at (0.5) should be [calc-size(fit-content, : assert_equals: expected "auto " but got "fit - content "
-  - and 17 more
-css/css-values/calc-size/animation/interpolate-size-min-height-interpolation.html 92/228
+  - and 117 more
+css/css-values/calc-size/animation/interpolate-size-max-height-composition.html 4/20
+  - Compositing CSS Animations: property <max-height> underlying [fit-content] from add [100px] to add [200px] at (-0.3) should be [calc-size(fit-content,: assert_equals: expected "none " but got "70px "
+  - Compositing CSS Animations: property <max-height> underlying [fit-content] from add [100px] to add [200px] at (0) should be [calc-size(fit-content, (1: assert_equals: expected "none " but got "100px "
+  - Compositing CSS Animations: property <max-height> underlying [fit-content] from add [100px] to add [200px] at (0.5) should be [calc-size(fit-content, : assert_equals: expected "none " but got "150px "
+  - and 13 more
+css/css-values/calc-size/animation/interpolate-size-max-height-interpolation.html 234/282
+  - CSS Transitions: property <max-height> from [150px] to [min-content] at (-0.3) should be [calc-size(min-content, 195px + size * -0.3)]: assert_equals: expected "100px " but got "min - content "
+  - CSS Transitions: property <max-height> from [150px] to [min-content] at (0) should be [calc-size(min-content, 150px + size * 0)]: assert_equals: expected "100px " but got "min - content "
+  - CSS Transitions: property <max-height> from [150px] to [min-content] at (0.3) should be [calc-size(min-content, 105px + size * 0.3)]: assert_equals: expected "100px " but got "min - content "
+  - and 45 more
+css/css-values/calc-size/animation/interpolate-size-max-width-composition.html 6/30
+  - Compositing CSS Animations: property <max-width> underlying [100px] from add [100px] to add [fit-content] at (-0.3) should be [calc-size(fit-content, : assert_equals: expected "none " but got "200px "
+  - Compositing CSS Animations: property <max-width> underlying [100px] from add [100px] to add [fit-content] at (0) should be [calc-size(fit-content, 200: assert_equals: expected "none " but got "200px "
+  - Compositing CSS Animations: property <max-width> underlying [100px] from add [100px] to add [fit-content] at (0.5) should be [calc-size(fit-content, 1: assert_equals: expected "none " but got "fit - content "
+  - and 21 more
+css/css-values/calc-size/animation/interpolate-size-max-width-interpolation.html 234/282
+  - CSS Transitions: property <max-width> from [fit-content] to [50px] at (-0.3) should be [calc-size(fit-content, -15px + size * 1.3)]: assert_equals: expected "150px " but got "50px "
+  - CSS Transitions: property <max-width> from [fit-content] to [50px] at (0) should be [calc-size(fit-content, 0px + size * 1)]: assert_equals: expected "150px " but got "50px "
+  - CSS Transitions: property <max-width> from [fit-content] to [50px] at (0.3) should be [calc-size(fit-content, 15px + size * 0.7)]: assert_equals: expected "150px " but got "50px "
+  - and 45 more
+css/css-values/calc-size/animation/interpolate-size-min-height-composition.html 6/20
+  - Compositing CSS Animations: property <min-height> underlying [fit-content] from add [100px] to add [200px] at (-0.3) should be [calc-size(fit-content,: assert_equals: expected "0px " but got "70px "
+  - Compositing CSS Animations: property <min-height> underlying [fit-content] from add [100px] to add [200px] at (0) should be [calc-size(fit-content, (1: assert_equals: expected "0px " but got "100px "
+  - Compositing CSS Animations: property <min-height> underlying [fit-content] from add [100px] to add [200px] at (0.5) should be [calc-size(fit-content, : assert_equals: expected "0px " but got "150px "
+  - and 11 more
+css/css-values/calc-size/animation/interpolate-size-min-height-interpolation.html 108/228
   - CSS Transitions: property <min-height> from [initial] to [20px] at (-0.3) should be [calc-size(auto, -6px + size * 1.3)]: assert_equals: expected "10px " but got "20px "
   - CSS Transitions: property <min-height> from [initial] to [20px] at (0) should be [calc-size(auto, 0px + size * 1)]: assert_equals: expected "10px " but got "20px "
   - CSS Transitions: property <min-height> from [initial] to [20px] at (0.3) should be [calc-size(auto, 6px + size * 0.7)]: assert_equals: expected "10px " but got "20px "
-  - and 133 more
-css/css-values/calc-size/animation/interpolate-size-min-width-composition.html 0/30
-  - Compositing CSS Animations: property <min-width> underlying [100px] from add [max-content] to add [100px] at (-0.3) should be [calc-size(max-content, : assert_equals: expected "auto " but got "100px "
-  - Compositing CSS Animations: property <min-width> underlying [100px] from add [max-content] to add [100px] at (0) should be [calc-size(max-content, (10: assert_equals: expected "auto " but got "100px "
-  - Compositing CSS Animations: property <min-width> underlying [100px] from add [max-content] to add [100px] at (0.5) should be [calc-size(max-content, (: assert_equals: expected "auto " but got "100px "
-  - and 27 more
-css/css-values/calc-size/animation/interpolate-size-min-width-interpolation.html 92/228
+  - and 117 more
+css/css-values/calc-size/animation/interpolate-size-min-width-composition.html 16/30
+  - Compositing CSS Animations: property <min-width> underlying [100px] from add [max-content] to add [100px] at (-0.3) should be [calc-size(max-content, : assert_equals: expected "0px " but got "max - content "
+  - Compositing CSS Animations: property <min-width> underlying [100px] from add [max-content] to add [100px] at (0) should be [calc-size(max-content, (10: assert_equals: expected "0px " but got "max - content "
+  - Compositing CSS Animations: property <min-width> underlying [100px] from add [max-content] to add [100px] at (0.5) should be [calc-size(max-content, (: assert_equals: expected "0px " but got "200px "
+  - and 11 more
+css/css-values/calc-size/animation/interpolate-size-min-width-interpolation.html 108/228
   - CSS Transitions: property <min-width> from [initial] to [20px] at (-0.3) should be [calc-size(auto, -6px + size * 1.3)]: assert_equals: expected "10px " but got "20px "
   - CSS Transitions: property <min-width> from [initial] to [20px] at (0) should be [calc-size(auto, 0px + size * 1)]: assert_equals: expected "10px " but got "20px "
   - CSS Transitions: property <min-width> from [initial] to [20px] at (0.3) should be [calc-size(auto, 6px + size * 0.7)]: assert_equals: expected "10px " but got "20px "
-  - and 133 more
-css/css-values/calc-size/animation/interpolate-size-which-value.html 0/8
-  - Use the after-change value of interpolate-size: numeric-only when starting CSS transition from 100px to min-content: assert_equals: width after change expected "0px" but got "min-content"
-  - Use the non-animation value of interpolate-size: numeric-only when starting CSS animation from 100px to min-content: assert_equals: width with animation expected "100px" but got "auto"
-  - Use the after-change value of interpolate-size: numeric-only when starting CSS transition from min-content to 100px: assert_equals: width before change expected "0px" but got "min-content"
-  - and 5 more
-css/css-values/calc-size/animation/interpolate-size-width-composition.html 0/30
-  - Compositing CSS Animations: property <width> underlying [100px] from add [100px] to add [auto] at (-0.3) should be [170px]: assert_equals: expected "170px " but got "100px "
-  - Compositing CSS Animations: property <width> underlying [100px] from add [100px] to add [auto] at (0) should be [200px]: assert_equals: expected "200px " but got "100px "
-  - Compositing CSS Animations: property <width> underlying [100px] from add [100px] to add [auto] at (0.5) should be [250px]: assert_equals: expected "250px " but got "100px "
-  - and 27 more
-css/css-values/calc-size/animation/interpolate-size-width-interpolation.html 80/270
+  - and 117 more
+css/css-values/calc-size/animation/interpolate-size-which-value.html 4/8
+  - Use the after-change value of interpolate-size: allow-keywords when starting CSS transition from 100px to min-content: assert_equals: width after change expected "100px" but got "0px"
+  - Use the non-animation value of interpolate-size: allow-keywords when starting CSS animation from 100px to min-content: assert_equals: width with animation expected "90px" but got "100px"
+  - Use the after-change value of interpolate-size: allow-keywords when starting CSS transition from min-content to 100px: assert_equals: width after change expected "0px" but got "100px"
+  - and 1 more
+css/css-values/calc-size/animation/interpolate-size-width-composition.html 8/30
+  - Compositing CSS Animations: property <width> underlying [100px] from add [100px] to add [auto] at (-0.3) should be [170px]: assert_equals: expected "170px " but got "200px "
+  - Compositing CSS Animations: property <width> underlying [100px] from add [100px] to add [auto] at (0.5) should be [250px]: assert_equals: expected "250px " but got "200px "
+  - Compositing CSS Animations: property <width> underlying [100px] from add [100px] to add [auto] at (1) should be [300px]: assert_equals: expected "300px " but got "200px "
+  - and 19 more
+css/css-values/calc-size/animation/interpolate-size-width-interpolation.html 162/270
   - CSS Transitions: property <width> from [initial] to [50px] at (-0.3) should be [180px]: assert_equals: expected "180px " but got "50px "
   - CSS Transitions: property <width> from [initial] to [50px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
   - CSS Transitions: property <width> from [initial] to [50px] at (0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - and 187 more
-css/css-values/calc-size/calc-size-aspect-ratio-percentage-height-001.html 0/2
-  - .box 1: assert_equals:  <div class="box" style="width: calc-size(auto, size)" data-expected-width="30"><div class="percentage-height"></div><div class="fixed-width"></div></div> width expected (number) 30 but
-  - .box 2: assert_equals:  <div class="box" style="width: max-content" data-expected-width="30"><div class="percentage-height"></div><div class="fixed-width"></div></div> width expected (number) 30 but got (unde
+  - and 105 more
+css/css-values/calc-size/calc-size-aspect-ratio-percentage-height-001.html 2/2
 css/css-values/calc-size/calc-size-flex-010.html 0/4
-  - min-width: calc-size(auto, size + 20px) on a scroll container row flex item: assert_equals: expected (number) 20 but got (undefined) undefined
-  - min-height: calc-size(auto, size + 20px) on a scroll container column flex item: assert_equals: expected (number) 20 but got (undefined) undefined
-  - min-width: calc-size(auto, size + 20px) on a non-scroll-container row flex item: assert_equals: expected (number) 70 but got (undefined) undefined
+  - min-width: calc-size(auto, size + 20px) on a scroll container row flex item: assert_equals: expected 20 but got 0
+  - min-height: calc-size(auto, size + 20px) on a scroll container column flex item: assert_equals: expected 20 but got 0
+  - min-width: calc-size(auto, size + 20px) on a non-scroll-container row flex item: assert_equals: expected 70 but got 50
   - and 1 more
-css/css-values/calc-size/calc-size-flex-basis-on-column.html 0/0 [error: Uncaught TypeError: cannot read property 'ready' of undefined]
-css/css-values/calc-size/calc-size-flex-basis-on-row.html 0/0 [error: Uncaught TypeError: cannot read property 'ready' of undefined]
-css/css-values/calc-size/calc-size-height-box-sizing.html 0/15
-  - resolved height with styles {"height":"auto"}: assert_equals: getComputedStyle(target).height expected "7px" but got "auto"
-  - resolved height with styles {"height":"auto","box-sizing":"border-box"}: assert_equals: getComputedStyle(target).height expected "19px" but got "auto"
-  - resolved height with styles {"height":"calc-size(auto, size)"}: assert_equals: getComputedStyle(target).height expected "7px" but got "auto"
-  - and 12 more
-css/css-values/calc-size/calc-size-height.html 0/37
-  - resolved height for height in auto height container: calc-size(any, 357px): assert_equals: expected "357px" but got "auto"
-  - resolved height for height in definite height container: calc-size(any, 357px): assert_equals: expected "357px" but got "auto"
-  - resolved height for height in auto height container: calc-size(any, 31%): assert_equals: expected "0px" but got "auto"
-  - and 34 more
-css/css-values/calc-size/calc-size-list-box.html 0/10
-  - shrink-to-fit parent of a list box with width: calc-size(max-content, size): not a function
-  - shrink-to-fit parent of a list box with width: calc-size(max-content, size * 2): not a function
-  - shrink-to-fit parent of a list box with width: calc-size(max-content, size + 25px): not a function
-  - and 7 more
+css/css-values/calc-size/calc-size-flex-basis-on-column.html 7/33
+  - resolved value for height resulting from flex-basis: calc-size(any, 357px): assert_not_equals: flex-basis value is accepted got disallowed value ""
+  - resolved value for height resulting from flex-basis: calc-size(any, 220%): assert_not_equals: flex-basis value is accepted got disallowed value ""
+  - resolved value for height resulting from flex-basis: calc-size(max-content, 350%): assert_not_equals: flex-basis value is accepted got disallowed value ""
+  - and 23 more
+css/css-values/calc-size/calc-size-flex-basis-on-row.html 7/33
+  - resolved value for width resulting from flex-basis: calc-size(any, 357px): assert_not_equals: flex-basis value is accepted got disallowed value ""
+  - resolved value for width resulting from flex-basis: calc-size(any, 31%): assert_not_equals: flex-basis value is accepted got disallowed value ""
+  - resolved value for width resulting from flex-basis: calc-size(max-content, 31%): assert_not_equals: flex-basis value is accepted got disallowed value ""
+  - and 23 more
+css/css-values/calc-size/calc-size-height-box-sizing.html 4/15
+  - resolved height with styles {"height":"calc-size(auto, size * 2)"}: assert_equals: getComputedStyle(target).height expected "14px" but got "7px"
+  - resolved height with styles {"height":"calc-size(auto, size * 2)","box-sizing":"content-box"}: assert_equals: getComputedStyle(target).height expected "14px" but got "7px"
+  - resolved height with styles {"height":"calc-size(auto, size * 2)","box-sizing":"border-box"}: assert_equals: getComputedStyle(target).height expected "38px" but got "19px"
+  - and 8 more
+css/css-values/calc-size/calc-size-height.html 4/37
+  - resolved height for height in auto height container: calc-size(any, 357px): assert_equals: expected "357px" but got "10px"
+  - resolved height for height in definite height container: calc-size(any, 357px): assert_equals: expected "357px" but got "10px"
+  - resolved height for height in auto height container: calc-size(any, 31%): assert_equals: expected "0px" but got "10px"
+  - and 30 more
+css/css-values/calc-size/calc-size-list-box.html 4/10
+  - shrink-to-fit parent of a list box with width: calc-size(max-content, size * 2): assert_equals: against a max-content reference of 80.15625px expected 160.3125 but got 80.15625
+  - shrink-to-fit parent of a list box with width: calc-size(max-content, size + 25px): assert_equals: against a max-content reference of 80.15625px expected 105.15625 but got 80.15625
+  - shrink-to-fit parent of a list box with width: calc-size(min-content, size + 25px): assert_equals: against a min-content reference of 80.15625px expected 105.15625 but got 80.15625
+  - and 3 more
 css/css-values/calc-size/calc-size-min-max-sizes-007.html 0/10
-  - min-width: calc-size(auto, size + 20px) on a block: assert_equals: expected (number) 20 but got (undefined) undefined
-  - min-height: calc-size(auto, size + 20px) on a block: assert_equals: expected (number) 20 but got (undefined) undefined
-  - min-width: calc-size(auto, size + 20px) on a scroll container block: assert_equals: expected (number) 20 but got (undefined) undefined
+  - min-width: calc-size(auto, size + 20px) on a block: assert_equals: expected 20 but got 0
+  - min-height: calc-size(auto, size + 20px) on a block: assert_equals: expected 20 but got 0
+  - min-width: calc-size(auto, size + 20px) on a scroll container block: assert_equals: expected 20 but got 0
   - and 7 more
-css/css-values/calc-size/calc-size-out-of-flow.html 0/12
-  - used width, width: max-content — keyword on its own, for comparison: not a function
-  - used width, width: calc-size(max-content, size) — identity: not a function
-  - used width, width: calc-size(max-content, size + 20px): not a function
-  - and 9 more
+css/css-values/calc-size/calc-size-out-of-flow.html 4/12
+  - used width, width: calc-size(max-content, size + 20px): assert_equals: expected 120 but got 100
+  - used width, width: calc-size(min-content, size * 2): assert_equals: expected 200 but got 100
+  - used width, width: calc-size(fit-content, size + 10px): assert_equals: expected 110 but got 100
+  - and 5 more
 css/css-values/calc-size/calc-size-parsing.html 56/94
   - e.style['width'] = "calc-size(auto, size)" should set the property value: assert_not_equals: property should be set got disallowed value ""
   - e.style['min-width'] = "calc-size(auto, size)" should set the property value: assert_not_equals: property should be set got disallowed value ""
   - e.style['height'] = "calc-size(auto, size)" should set the property value: assert_not_equals: property should be set got disallowed value ""
   - and 35 more
-css/css-values/calc-size/calc-size-replaced-element.html 0/33
-  - used width, width: max-content — keyword on its own, for comparison: not a function
-  - shrink-to-fit parent, width: max-content — keyword on its own, for comparison: not a function
-  - used width, width: calc-size(max-content, size) — identity: not a function
-  - and 30 more
-css/css-values/calc-size/calc-size-table.html 0/6
-  - shrink-to-fit parent of a table with width: calc-size(max-content, size): not a function
-  - shrink-to-fit parent of a table with width: calc-size(max-content, size * 2): not a function
-  - shrink-to-fit parent of a table with width: calc-size(max-content, size + 25px): not a function
-  - and 3 more
+css/css-values/calc-size/calc-size-replaced-element.html 9/33
+  - used width, width: calc-size(max-content, size * 2): assert_equals: expected 120 but got 60
+  - shrink-to-fit parent, width: calc-size(max-content, size * 2): assert_equals: expected 120 but got 60
+  - used width, width: calc-size(min-content, size / 2): assert_equals: expected 30 but got 60
+  - and 21 more
+css/css-values/calc-size/calc-size-table.html 1/6
+  - shrink-to-fit parent of a table with width: calc-size(max-content, size * 2): assert_equals: against a max-content reference of 60px expected 120 but got 60
+  - shrink-to-fit parent of a table with width: calc-size(max-content, size + 25px): assert_equals: against a max-content reference of 60px expected 85 but got 60
+  - shrink-to-fit parent of a table with width: calc-size(min-content, size): assert_equals: against a min-content reference of 0px expected 0 but got 60
+  - and 2 more
 css/css-values/calc-size/calc-size-typed-om.html 0/19
   - computedStyleMap serialization of width: calc-size(auto, size): not a function
   - computedStyleMap serialization of width: calc-size(fit-content, size): not a function
   - computedStyleMap serialization of height: calc-size(min-content, size * 2): not a function
   - and 16 more
-css/css-values/calc-size/calc-size-width-box-sizing.html 0/15
-  - resolved width with styles {"width":"auto"}: assert_equals: getComputedStyle(target).width expected "7px" but got "auto"
-  - resolved width with styles {"width":"auto","box-sizing":"border-box"}: assert_equals: getComputedStyle(target).width expected "19px" but got "auto"
-  - resolved width with styles {"width":"calc-size(auto, size)"}: assert_equals: getComputedStyle(target).width expected "7px" but got "auto"
-  - and 12 more
-css/css-values/calc-size/calc-size-width.html 0/0 [error: Uncaught TypeError: cannot read property 'ready' of undefined]
+css/css-values/calc-size/calc-size-width-box-sizing.html 4/15
+  - resolved width with styles {"width":"calc-size(auto, size * 2)"}: assert_equals: getComputedStyle(target).width expected "14px" but got "7px"
+  - resolved width with styles {"width":"calc-size(auto, size * 2)","box-sizing":"content-box"}: assert_equals: getComputedStyle(target).width expected "14px" but got "7px"
+  - resolved width with styles {"width":"calc-size(auto, size * 2)","box-sizing":"border-box"}: assert_equals: getComputedStyle(target).width expected "38px" but got "19px"
+  - and 8 more
+css/css-values/calc-size/calc-size-width.html 1/20
+  - resolved width for width: calc-size(any, 357px): assert_equals: expected "357px" but got "500px"
+  - resolved width for width: calc-size(any, 31%): assert_equals: expected "155px" but got "500px"
+  - resolved width for width: calc-size(max-content, 31%): assert_equals: expected "155px" but got "500px"
+  - and 16 more
 css/css-values/calc-size/interpolate-size-computed.html 2/2
 css/css-values/calc-size/interpolate-size-parsing.html 5/5
 css/css-values/calc-time-values.html 10/10
 css/css-values/calc-unit-analysis.html 10/10
 css/css-values/calc-z-index-fractions-001.html 6/6
-css/css-values/cap-invalidation.html 0/1
-  - CSS Values and Units Test: cap invalidation: Uncaught TypeError: cannot read property 'ready' of undefined
-css/css-values/ch-empty-pseudo-recalc-on-font-load.html 0/3 [error: Uncaught ReferenceError: FontFace is not defined]
-  - ch in pseudo-element ::before should be recalculated after loading a web font: Test timed out
-  - ch in pseudo-element ::after should be recalculated after loading a web font: Test timed out
-  - ch in pseudo-element ::backdrop should be recalculated after loading a web font: Test timed out
-css/css-values/ch-pseudo-recalc-on-font-load.html 0/5 [error: Uncaught ReferenceError: FontFace is not defined]
-  - ch in pseudo-element ::before should be recalculated after loading a web font: Test timed out
-  - ch in pseudo-element ::after should be recalculated after loading a web font: Test timed out
-  - ch in pseudo-element ::first-letter should be recalculated after loading a web font: Test timed out
+css/css-values/cap-invalidation.html 1/1
+css/css-values/ch-empty-pseudo-recalc-on-font-load.html 0/3
+  - ch in pseudo-element ::before should be recalculated after loading a web font: assert_unreached: Failed to load font Reached unreachable code
+  - ch in pseudo-element ::after should be recalculated after loading a web font: assert_unreached: Failed to load font Reached unreachable code
+  - ch in pseudo-element ::backdrop should be recalculated after loading a web font: assert_unreached: Failed to load font Reached unreachable code
+css/css-values/ch-pseudo-recalc-on-font-load.html 0/5
+  - ch in pseudo-element ::before should be recalculated after loading a web font: assert_unreached: Failed to load font Reached unreachable code
+  - ch in pseudo-element ::after should be recalculated after loading a web font: assert_unreached: Failed to load font Reached unreachable code
+  - ch in pseudo-element ::first-letter should be recalculated after loading a web font: assert_unreached: Failed to load font Reached unreachable code
   - and 2 more
-css/css-values/ch-recalc-on-font-load.html 0/3 [error: Uncaught ReferenceError: FontFace is not defined]
-  - ch in a normal div should be recalculated after loading a web font: Test timed out
-  - ch in display:contents should be recalculated after loading a web font: Test timed out
-  - ch in display:none should be recalculated after loading a web font: Test timed out
+css/css-values/ch-recalc-on-font-load.html 0/3
+  - ch in a normal div should be recalculated after loading a web font: assert_unreached: Failed to load font Reached unreachable code
+  - ch in display:contents should be recalculated after loading a web font: assert_unreached: Failed to load font Reached unreachable code
+  - ch in display:none should be recalculated after loading a web font: assert_unreached: Failed to load font Reached unreachable code
 css/css-values/clamp-color-computed.html 15/15
 css/css-values/clamp-color-invalid.html 14/14
 css/css-values/clamp-integer-computed.html 6/6
@@ -324,8 +325,7 @@ css/css-values/clamp-length-computed.html 24/24
 css/css-values/clamp-length-invalid.html 23/23
 css/css-values/clamp-length-serialize.html 52/52
 css/css-values/clamp-none-whitespace.html 3/3
-css/css-values/dynamic-viewport-units-rule-cache.html 0/1 [timeout]
-  - dynamic-viewport-units-rule-cache: Test timed out
+css/css-values/dynamic-viewport-units-rule-cache.html 1/1
 css/css-values/exp-log-compute.html 54/59
   - log(2, 1) should be used-value-equivalent to calc(NaN): assert_equals: log(2, 1) and calc(NaN) serialize to the same thing in used values. expected "0" but got "340000000000000000000002880604240206488"
   - calc(-1 * log(2, 1)) should be used-value-equivalent to calc(NaN): assert_equals: calc(-1 * log(2, 1)) and calc(NaN) serialize to the same thing in used values. expected "0" but got "-340000000000000000000002880604240206488"
@@ -337,22 +337,16 @@ css/css-values/font-relative-length.html 5/5
 css/css-values/getComputedStyle-border-radius-001.html 5/5
 css/css-values/getComputedStyle-border-radius-002.html 8/8
 css/css-values/getComputedStyle-border-radius-003.html 1/1
-css/css-values/getComputedStyle-calc-mixed-units-001.html 2/3
-  - testing height: calc(60% - 50% + 3em): assert_equals: expected "105px" but got "calc(10% + 48px)"
-css/css-values/getComputedStyle-calc-mixed-units-002.html 3/8
-  - testing width: calc(10% + 2em): assert_equals: expected "84px" but got "calc(10% + 32px)"
-  - testing width: calc(5% + 4rem): assert_equals: expected "146px" but got "calc(5% + 120px)"
-  - testing height: calc(10% + 6pt): assert_equals: expected "58px" but got "calc(10% + 8px)"
-  - and 2 more
-css/css-values/getComputedStyle-calc-mixed-units-003.html 4/7
-  - testing width: calc(20% * 0.5em / 1px): assert_equals: expected "832px" but got "calc(20% * 8px / 1px)"
-  - testing width: calc(20% / 0.5em * 1px): assert_equals: expected "13px" but got "calc(20% * 1px / 8px)"
-  - testing width: calc(52px * 1px / 10%): assert_equals: expected "1px" but got "calc(52px * 1px / 10%)"
-css/css-values/hypot-pow-sqrt-computed.html 120/134
+css/css-values/getComputedStyle-calc-mixed-units-001.html 3/3
+css/css-values/getComputedStyle-calc-mixed-units-002.html 6/8
+  - testing width: calc(4em + 2.6458333cm): assert_equals: expected "164px" but got "163.984375px"
+  - testing height: calc(5em + 26.458333mm): assert_equals: expected "180px" but got "179.984375px"
+css/css-values/getComputedStyle-calc-mixed-units-003.html 7/7
+css/css-values/hypot-pow-sqrt-computed.html 124/134
   - hypot(3e+9px, 4e+9px) should be used-value-equivalent to 5e+9px: assert_equals: hypot(3e+9px, 4e+9px) and 5e+9px serialize to the same thing in used values. expected "5000000000px" but got "33554432px"
-  - hypot(0% + 3px, 0% + 4px) should be used-value-equivalent to 5px: assert_equals: hypot(0% + 3px, 0% + 4px) and 5px serialize to the same thing in used values. expected "5px" but got "hypot(0% + 3px, 0% + 4px)"
-  - hypot(0% + 772.333px) should be used-value-equivalent to calc(0% + 772.333px): assert_equals: hypot(0% + 772.333px) and calc(0% + 772.333px) serialize to the same thing in used values. expected "calc(0% + 772.333px)" but got "hypot(0% + 772.333px)"
-  - and 11 more
+  - pow(NaN, 0) should be used-value-equivalent to calc(NaN): assert_equals: pow(NaN, 0) and calc(NaN) serialize to the same thing in used values. expected "0" but got "1"
+  - calc(-1 * pow(NaN, 0)) should be used-value-equivalent to calc(NaN): assert_equals: calc(-1 * pow(NaN, 0)) and calc(NaN) serialize to the same thing in used values. expected "0" but got "-1"
+  - and 7 more
 css/css-values/hypot-pow-sqrt-invalid.html 49/49
 css/css-values/hypot-pow-sqrt-serialize.html 25/25
 css/css-values/ident-function-computed.html 0/15
@@ -375,7 +369,8 @@ css/css-values/ident-function-substitution.html 4/14
   - attr() in the ident() argument: assert_equals: expected "mymyname" but got "ident(\"my\" myname)"
   - ident() in the ident() argument: assert_equals: expected "myname" but got "ident(ident(\"my\") ident(\"name\"))"
   - and 7 more
-css/css-values/ident-function-taint-animation.html 0/0 [error: Uncaught TypeError: not a function]
+css/css-values/ident-function-taint-animation.html 2/3
+  - ident() constructs an identifier from an animation-tainted custom property: assert_equals: expected "foo" but got "ident(foo)"
 css/css-values/if-conditionals.html 195/203
   - CSS Values and Units Test: CSS inline if() function 1: assert_equals: "if( style( --x : 3 ) : true_value )" should be substituted to "true_value ". expected "true_value " but got "true_value"
   - CSS Values and Units Test: CSS inline if() function 115: assert_equals: "if(style(0 = 0%): true_value; else: false_value)" should be substituted to "false_value". expected "false_value" but got "true_value"
@@ -405,50 +400,35 @@ css/css-values/inherit-function-fallback-braces.html 0/7
 css/css-values/inherit-function-invalidation.html 6/6
 css/css-values/inherit-function-parsing.html 8/8
 css/css-values/inherit-function-rule-recovery.html 6/6
-css/css-values/integer_interpolation_round_half_001.html 0/1
-  - Integer interpolation should be rounded towards positive infinity: assert_equals: Interpolation result for order should be rounded towards positive infinity expected -1 but got 0
-css/css-values/integer_interpolation_round_half_002.html 0/1
-  - Integer interpolation should be rounded towards positive infinity: assert_equals: Interpolation result for z-index should be rounded towards positive infinity expected -1 but got NaN
-css/css-values/integer_interpolation_round_half_towards_positive_infinity_order.html 0/1
-  - Integer interpolation should be rounded towards positive infinity: assert_equals: Interpolation result for order should be rounded towards positive infinity expected -1 but got 0
-css/css-values/integer_interpolation_round_half_towards_positive_infinity_z_index.html 0/1
-  - Integer interpolation should be rounded towards positive infinity: assert_equals: Interpolation result for z-index should be rounded towards positive infinity expected -1 but got NaN
-css/css-values/lh-rlh-on-root-001.html 4/8
-  - lh in font-size on root: assert_approx_equals: the lh unit on the root element's font-size property uses font metrics corresponding to the initial values of the font or line-height properties expected NaN +/- 1 but got 19.2
-  - rlh in font-size on root: assert_approx_equals: the rlh unit on the root element's font-size property uses font metrics corresponding to the initial values of the font or line-height properties expected NaN +/- 1 but got 19.2
-  - 2lh in font-size on root: assert_approx_equals: the lh unit on the root element's font-size property actually works as a unit and doesn't merely cause a fallback that doesn't take the number of units into account expected NaN 
-  - and 1 more
-css/css-values/lh-rlh-percentage-line-height-with-zoom.html 0/6
-  - 1lh in outside: not a function
-  - 1lh in zoomed: not a function
-  - 1lh in inside: not a function
-  - and 3 more
+css/css-values/integer_interpolation_round_half_001.html 1/1
+css/css-values/integer_interpolation_round_half_002.html 1/1
+css/css-values/integer_interpolation_round_half_towards_positive_infinity_order.html 1/1
+css/css-values/integer_interpolation_round_half_towards_positive_infinity_z_index.html 1/1
+css/css-values/lh-rlh-on-root-001.html 6/8
+  - rlh in line-height on root: assert_approx_equals: the rlh unit on the root element's line-height property uses font metrics corresponding to the initial values of the font or line-height properties expected 18 +/- 1 but got 170.
+  - 2rlh in line-height on root: assert_approx_equals: the rlh unit on the root element's line-height property actually works as a unit and doesn't merely cause a fallback that doesn't take the number of units into account expected 3
+css/css-values/lh-rlh-percentage-line-height-with-zoom.html 4/6
+  - 1rlh in zoomed: assert_approx_equals: rlh in zoomed (got 60) expected 120 +/- 1 but got 60
+  - 1rlh in inside: assert_approx_equals: rlh in inside (got 60) expected 120 +/- 1 but got 60
 css/css-values/lh-unit-003.html 1/2
-  - Line-height and lh after @font-face loaded: promise_test: Unhandled rejection with value: object "ReferenceError: FontFace is not defined"
-css/css-values/lh-unit-004.html 0/0 [no result]
+  - Line-height and lh after @font-face loaded: promise_test: Unhandled rejection with value: object "SyntaxError: Failed to set the 'src' property on 'FontFace': The value provided ('url(/css/css-fonts/support/fonts/Rochester.otf)') could not be p
+css/css-values/lh-unit-004.html 0/1
+  - lh must be relative to computed line-height before select element fixup: assert_equals: expected "500px" but got "75px"
 css/css-values/lh-unit-005.html 1/1
-css/css-values/line-break-ch-unit.html 0/194
-  - 3ch should fit: assert_approx_equals: expected a number but got a "undefined"
-  - 4ch should fit: assert_approx_equals: expected a number but got a "undefined"
-  - 5ch should fit: assert_approx_equals: expected a number but got a "undefined"
-  - and 191 more
+css/css-values/line-break-ch-unit.html 103/194
+  - 3ch should fit: assert_approx_equals: expected 10 +/- 1 but got 20
+  - 4ch should fit: assert_approx_equals: expected 10 +/- 1 but got 20
+  - 5ch should fit: assert_approx_equals: expected 10 +/- 1 but got 20
+  - and 88 more
 css/css-values/minmax-angle-computed.html 32/32
 css/css-values/minmax-angle-invalid.html 52/52
 css/css-values/minmax-angle-serialize.html 38/38
 css/css-values/minmax-integer-computed.html 10/10
 css/css-values/minmax-length-computed.html 80/80
 css/css-values/minmax-length-invalid.html 48/48
-css/css-values/minmax-length-percent-computed.html 30/50
-  - min(20px, 10%) should be used-value-equivalent to 20px: assert_equals: min(20px, 10%) and 20px serialize to the same thing in used values. expected "20px" but got "min(20px, 10%)"
-  - min(1em, 10%) should be used-value-equivalent to 20px: assert_equals: min(1em, 10%) and 20px serialize to the same thing in used values. expected "20px" but got "min(20px, 10%)"
-  - max(20px, 10%) should be used-value-equivalent to 40px: assert_equals: max(20px, 10%) and 40px serialize to the same thing in used values. expected "40px" but got "max(20px, 10%)"
-  - and 17 more
+css/css-values/minmax-length-percent-computed.html 50/50
 css/css-values/minmax-length-percent-invalid.html 20/20
-css/css-values/minmax-length-percent-serialize.html 41/57
-  - 'min(1% + 1px)' as a used value should serialize as '2px'.: assert_equals: 'min(1% + 1px)' and '2px' should serialize the same in used values. expected "2px" but got "calc(1% + 1px)"
-  - 'min(1px + 1%)' as a used value should serialize as '2px'.: assert_equals: 'min(1px + 1%)' and '2px' should serialize the same in used values. expected "2px" but got "calc(1% + 1px)"
-  - 'max(1px + 1%)' as a used value should serialize as '2px'.: assert_equals: 'max(1px + 1%)' and '2px' should serialize the same in used values. expected "2px" but got "calc(1% + 1px)"
-  - and 13 more
+css/css-values/minmax-length-percent-serialize.html 57/57
 css/css-values/minmax-length-serialize.html 29/30
   - 'calc(10px - min(1em + 1px))' as a specified value should serialize as 'calc(-1em + 9px)'.: assert_equals: 'calc(10px - min(1em + 1px))' and 'calc(-1em + 9px)' should serialize the same in specified values. expected "calc(-1em + 9px)" but got "calc(10px - (1em + 1px))"
 css/css-values/minmax-number-computed.html 14/14
@@ -456,43 +436,44 @@ css/css-values/minmax-number-invalid.html 48/48
 css/css-values/minmax-number-serialize.html 40/40
 css/css-values/minmax-percentage-computed.html 14/14
 css/css-values/minmax-percentage-invalid.html 48/48
-css/css-values/minmax-percentage-serialize.html 4/35
-  - 'min(1%)' as a used value should serialize as '1px'.: assert_equals: 'min(1%)' and '1px' should serialize the same in used values. expected "1px" but got "1%"
-  - 'max(1%)' as a used value should serialize as '1px'.: assert_equals: 'max(1%)' and '1px' should serialize the same in used values. expected "1px" but got "1%"
+css/css-values/minmax-percentage-serialize.html 15/35
   - 'min(1%, 2%, 3%)' as a specified value should serialize as 'min(1%, 2%, 3%)'.: assert_equals: 'min(1%, 2%, 3%)' should round-trip exactly in specified values. expected "min(1%, 2%, 3%)" but got "calc(1%)"
-  - and 28 more
+  - 'min(1%, 2%, 3%)' as a computed value should serialize as 'min(1%, 2%, 3%)'.: assert_equals: 'min(1%, 2%, 3%)' should round-trip exactly in computed values. expected "min(1%, 2%, 3%)" but got "1%"
+  - 'min(3%, 2%, 1%)' as a specified value should serialize as 'min(3%, 2%, 1%)'.: assert_equals: 'min(3%, 2%, 1%)' should round-trip exactly in specified values. expected "min(3%, 2%, 1%)" but got "calc(1%)"
+  - and 17 more
 css/css-values/minmax-time-computed.html 24/24
 css/css-values/minmax-time-invalid.html 52/52
 css/css-values/minmax-time-serialize.html 22/22
 css/css-values/percentage-without-context.html 12/12
-css/css-values/progress-computed.html 15/36
+css/css-values/progress-computed.html 17/36
   - progress(sign(-10px) * 10px, (10px - 10px), 10px * progress(1deg, 0deg, 1deg)) should be used-value-equivalent to 0: assert_equals: progress(sign(-10px) * 10px, (10px - 10px), 10px * progress(1deg, 0deg, 1deg)) and 0 serialize to the same thing in used values. expected "0" but got "-1"
   - calc(progress(100px, 0px, 50px) * 10px + 100px) should be used-value-equivalent to 110px: assert_equals: calc(progress(100px, 0px, 50px) * 10px + 100px) and 110px serialize to the same thing in used values. expected "110px" but got "120px"
   - calc(progress(100, 0, sign(50px))) should be used-value-equivalent to 1: assert_equals: calc(progress(100, 0, sign(50px))) and 1 serialize to the same thing in used values. expected "1" but got "100"
-  - and 18 more
+  - and 16 more
 css/css-values/progress-invalid.html 34/35
   - e.style['opacity'] = "progress(10px * 10px, 10px * 10px, 10px * 10px)" should not set the property value: assert_equals: expected "" but got "progress(10px * 10px, 10px * 10px, 10px * 10px)"
-css/css-values/progress-serialize.html 29/68
+css/css-values/progress-serialize.html 30/68
   - 'progress(1%, (10% - 10%), 100%)' as a specified value should serialize as 'calc(0.01)'.: assert_not_equals: 'progress(1%, (10% - 10%), 100%)' should be valid in opacity. got disallowed value ""
   - 'scale(progress(1%, (10% - 10%), 100%))' as a specified value should serialize as 'scale(calc(0.01))'.: assert_not_equals: 'scale(progress(1%, (10% - 10%), 100%))' should be valid in transform. got disallowed value ""
   - 'progress(1%, (10% - 10%), 100%)' as a computed value should serialize as '0.01'.: assert_equals: 'progress(1%, (10% - 10%), 100%)' and '0.01' should serialize the same in computed values. expected "0.01" but got "1"
-  - and 36 more
+  - and 35 more
 css/css-values/random-in-ident.html 0/5
   - random() in ident() is indexed across all the ident() functions in a property: assert_regexp_match: expected object "/^a[0-9]+, b[0-9]+$/" but got "none"
   - random() in ident() is indexed across all the ident() functions in a shorthand: assert_regexp_match: expected object "/^a[0-9]+$/" but got "auto"
   - random() in ident() is indexed separately from the other random() functions in a property: assert_regexp_match: expected object "/^[0-9]+ a[0-9]+$/" but got "auto"
   - and 2 more
-css/css-values/random-in-keyframe.html 1/1
+css/css-values/random-in-keyframe.html 0/1
+  - random() is not ignored in keyframe: assert_not_equals: got disallowed value "0px"
 css/css-values/random-in-shorthand.html 0/7
   - random() functions in a shorthand are indexed before the shorthand is expanded: assert_true: padding-top and padding-left should not always be equal expected true got false
   - random() in a longhand is not shared with random() in its shorthand: assert_true: padding-bottom and padding-top should not always be equal expected true got false
   - random(property-scoped) in a longhand is not shared with random(property-scoped) in its shorthand: assert_true: padding-bottom and padding-top should not always be equal expected true got false
   - and 4 more
-css/css-values/random-item-computed.html 3/37
+css/css-values/random-item-computed.html 5/37
   - Property color value 'random-item(fixed 0, rgb(1, 0, 0), rgb(0, 1, 0), rgb(0, 0, 1))': assert_true: 'random-item(fixed 0, rgb(1, 0, 0), rgb(0, 1, 0), rgb(0, 0, 1))' is a supported value for color. expected true got false
   - Property color value 'random-item(fixed 0.5, rgb(1, 0, 0), rgb(0, 1, 0), rgb(0, 0, 1))': assert_true: 'random-item(fixed 0.5, rgb(1, 0, 0), rgb(0, 1, 0), rgb(0, 0, 1))' is a supported value for color. expected true got false
   - Property color value 'random-item(fixed 0.999, rgb(1, 0, 0), rgb(0, 1, 0), rgb(0, 0, 1))': assert_true: 'random-item(fixed 0.999, rgb(1, 0, 0), rgb(0, 1, 0), rgb(0, 0, 1))' is a supported value for color. expected true got false
-  - and 31 more
+  - and 29 more
 css/css-values/random-item-in-keyframe.html 0/1
   - random-item() is not ignored in a keyframe: assert_equals: expected "rgb(1, 0, 0)" but got "rgb(0, 0, 0)"
 css/css-values/random-item-in-shorthand.html 0/8
@@ -511,7 +492,9 @@ css/css-values/random-item-serialize.html 1/15
   - e.style['font-family'] = "random-item(--x, serif, sans-serif)" should set the property value: assert_not_equals: property should be set got disallowed value ""
   - e.style['font-family'] = "random-item(element-scoped, serif, sans-serif)" should set the property value: assert_not_equals: property should be set got disallowed value ""
   - and 11 more
-css/css-values/random-item-taint-animation.html 0/0 [error: Uncaught TypeError: not a function]
+css/css-values/random-item-taint-animation.html 2/4
+  - random-item() selects an item from an animation-tainted custom property: assert_equals: expected "foo" but got "random-item(fixed 0, foo, bar)"
+  - random-item() resolves a <random-key> from an animation-tainted custom property: assert_equals: expected "foo" but got "random-item(fixed 0, foo, bar)"
 css/css-values/random-item-unresolvable-argument.html 1/3
   - Selecting a resolvable item produces a value even when other items are unresolvable: assert_equals: expected "rgb(1, 2, 3)" but got "rgb(0, 0, 0)"
   - A var() fallback inside the selected item is used: assert_equals: expected "rgb(4, 5, 6)" but got "rgb(0, 0, 0)"
@@ -526,36 +509,33 @@ css/css-values/random-ua-ident-custom-property.html 0/4
   - ua---c-1 names the 1st random() in --c when its syntax has several types: assert_true: --d matches --c expected true got false
   - and 1 more
 css/css-values/rcap-invalidation.html 0/1
-  - CSS Values and Units Test: rcap invalidation: Uncaught TypeError: cannot read property 'ready' of undefined
+  - CSS Values and Units Test: rcap invalidation: Unhandled rejection: assert_not_equals: expect the capital height of Ahem and sans-serif to be different got disallowed value 320
 css/css-values/rch-invalidation.html 0/1
-  - CSS Values and Units Test: rch invalidation: Uncaught TypeError: cannot read property 'ready' of undefined
+  - CSS Values and Units Test: rch invalidation: Unhandled rejection: assert_not_equals: expect the width of zero of Ahem and sans-serif to be different got disallowed value 400
 css/css-values/rem-unit-root-element.html 4/4
 css/css-values/rex-invalidation.html 0/1
-  - CSS Values and Units Test: rex invalidation: Uncaught TypeError: cannot read property 'ready' of undefined
+  - CSS Values and Units Test: rex invalidation: Unhandled rejection: assert_not_equals: expect the x-height of Ahem and sans-serif to be different got disallowed value 320
 css/css-values/rgba-011.html 1/1
 css/css-values/ric-invalidation.html 0/1
-  - CSS Values and Units Test: ric invalidation: Uncaught TypeError: cannot read property 'ready' of undefined
+  - CSS Values and Units Test: ric invalidation: Unhandled rejection: assert_not_equals: expect update of ric units with font size change got disallowed value 400
 css/css-values/rlh-invalidation.html 0/1
-  - CSS Values and Units Test: rlh invalidation: Uncaught TypeError: cannot read property 'ready' of undefined
+  - CSS Values and Units Test: rlh invalidation: Unhandled rejection: assert_not_equals: expect rlh units to update on line-height update got disallowed value 800
 css/css-values/rlh-on-root-lengths.html 0/1
   - Non font or line-height properties on :root should resolve rlh against :root line-height: assert_equals: expected "146px" but got "38.4px"
 css/css-values/round-function.html 219/219
-css/css-values/round-mod-rem-computed.html 225/243
-  - round(10%,1px) should be used-value-equivalent to 8px: assert_equals: round(10%,1px) and 8px serialize to the same thing in used values. expected "8px" but got "round(10%, 1px)"
-  - round(10%,5px) should be used-value-equivalent to 10px: assert_equals: round(10%,5px) and 10px serialize to the same thing in used values. expected "10px" but got "round(10%, 5px)"
-  - mod(10%,1px) should be used-value-equivalent to 0.5px: assert_equals: mod(10%,1px) and 0.5px serialize to the same thing in used values. expected "0.5px" but got "mod(10%, 1px)"
-  - and 15 more
+css/css-values/round-mod-rem-computed.html 243/243
 css/css-values/round-mod-rem-invalid.html 108/108
 css/css-values/round-mod-rem-serialize.html 24/24
-css/css-values/sign-in-keyframes-with-relative-units.html 0/0 [no result]
+css/css-values/sign-in-keyframes-with-relative-units.html 0/2
+  - Initially, the font-size is 8px for #target, so the result is 0.75: assert_equals: expected "palette-mix(in oklab, palette-mix(in lch, --MyFirstPalette 0.5%, --MySecondPalette 99.5%), palette-mix(in lch, --MyFirstPalette 1%, --MySecondPalette 99%))" but got "normal"
+  - Changing the font-size of #target changes the start point, so the result should be 1.75: assert_equals: expected "palette-mix(in oklab, palette-mix(in lch, --MyFirstPalette 2.5%, --MySecondPalette 97.5%), palette-mix(in lch, --MyFirstPalette 1%, --MySecondPalette 99%))" but got "normal"
 css/css-values/signed-zero.html 160/162
   - clamp(-1, 1 / sign(mod(-1,  1)), 1) should be used-value-equivalent to 1: assert_equals: clamp(-1, 1 / sign(mod(-1,  1)), 1) and 1 serialize to the same thing in used values. expected "1" but got "-1"
   - clamp(-1, 1 / sign(mod( 1, -1)), 1) should be used-value-equivalent to -1: assert_equals: clamp(-1, 1 / sign(mod( 1, -1)), 1) and -1 serialize to the same thing in used values. expected "-1" but got "1"
-css/css-values/signs-abs-computed.html 228/239
-  - abs(10%) should be used-value-equivalent to 10px: assert_equals: abs(10%) and 10px serialize to the same thing in used values. expected "10px" but got "abs(10%)"
-  - abs(10px + 10%) should be used-value-equivalent to 20px: assert_equals: abs(10px + 10%) and 20px serialize to the same thing in used values. expected "20px" but got "abs(10% + 10px)"
-  - calc(10px + abs(10%)) should be used-value-equivalent to 20px: assert_equals: calc(10px + abs(10%)) and 20px serialize to the same thing in used values. expected "20px" but got "calc(10px + abs(10%))"
-  - and 8 more
+css/css-values/signs-abs-computed.html 236/239
+  - calc(100dpi + 20dpi * sign(42px - 2em)) should be used-value-equivalent to 120dpi: assert_not_equals: calc(100dpi + 20dpi * sign(42px - 2em)) isn't valid in 'image-resolution'; got the default value instead. got disallowed value undefined
+  - calc(100dpi + 20dpi * sign(40px - 2em)) should be used-value-equivalent to 100dpi: assert_not_equals: calc(100dpi + 20dpi * sign(40px - 2em)) isn't valid in 'image-resolution'; got the default value instead. got disallowed value undefined
+  - calc(100dpi + 20dpi * sign(38px - 2em)) should be used-value-equivalent to 80dpi: assert_not_equals: calc(100dpi + 20dpi * sign(38px - 2em)) isn't valid in 'image-resolution'; got the default value instead. got disallowed value undefined
 css/css-values/signs-abs-invalid.html 53/53
 css/css-values/signs-abs-serialize.html 16/16
 css/css-values/sin-cos-tan-computed.html 32/32
@@ -584,43 +564,25 @@ css/css-values/tree-counting/sibling-function-container-query.html 0/6
 css/css-values/tree-counting/sibling-function-if-style-query.html 2/4
   - sibling-index() in an if() style() comparison: assert_array_equals: expected property 1 to be "yes" but got "no" (expected array ["no", "yes", "no"] got ["no", "no", "no"])
   - sibling-count() in an if() style() comparison: assert_array_equals: expected property 0 to be "yes" but got "no" (expected array ["yes", "yes", "yes"] got ["no", "no", "no"])
-css/css-values/tree-counting/sibling-function-invalidation.html 8/12
-  - Initially 6th sibling: assert_equals: expected (number) 60 but got (undefined) undefined
-  - 5th sibling after removal: assert_equals: expected (number) 50 but got (undefined) undefined
-  - Initially 6 siblings: assert_equals: expected (number) 60 but got (undefined) undefined
-  - and 1 more
-css/css-values/tree-counting/sibling-index-keyframe-font-style-dynamic.html 0/2
-  - Initially, the sibling-index() is 3 for #target: assert_equals: expected "oblique 15deg" but got "normal"
-  - Removing a preceding sibling of #target reduces the sibling-index(): assert_equals: expected "oblique 10deg" but got "normal"
+css/css-values/tree-counting/sibling-function-invalidation.html 12/12
+css/css-values/tree-counting/sibling-index-keyframe-font-style-dynamic.html 2/2
 css/css-values/tree-counting/sibling-index-keyframe-font-variation-settings-dynamic.html 0/2
   - Initially, the sibling-index() is 3 for #target: assert_equals: expected "\"wght\" 3" but got "normal"
   - Removing a preceding sibling of #target reduces the sibling-index(): assert_equals: expected "\"wght\" 2" but got "normal"
-css/css-values/tree-counting/sibling-index-keyframe-font-weight-dynamic.html 0/2
-  - Initially, the sibling-index() is 3 for #target: assert_equals: expected "300" but got "400"
-  - Removing a preceding sibling of #target reduces the sibling-index(): assert_equals: expected "200" but got "400"
-css/css-values/tree-counting/sibling-index-keyframe-length-value-dynamic.html 0/2
-  - Initially, the sibling-index() is 2 for #target: assert_equals: expected "200px" but got "13px"
-  - Removing a preceding sibling of #target reduces the sibling-index(): assert_equals: expected "100px" but got "13px"
+css/css-values/tree-counting/sibling-index-keyframe-font-weight-dynamic.html 2/2
+css/css-values/tree-counting/sibling-index-keyframe-length-value-dynamic.html 2/2
 css/css-values/tree-counting/sibling-index-keyframe-palette-mix-dynamic.html 0/2
   - Initially, the sibling-index() is 4 for #target: assert_equals: expected "palette-mix(in lch, --MyFirstPalette 20%, --MySecondPalette 80%)" but got "normal"
   - Removing a preceding sibling of #target reduces the sibling-index(): assert_equals: expected "palette-mix(in lch, --MyFirstPalette 15%, --MySecondPalette 80%)" but got "normal"
-css/css-values/tree-counting/sibling-index-keyframe-percent-dynamic.html 0/2
-  - Initially, the sibling-index() is 3 for #target: assert_equals: expected "150%" but got "auto"
-  - Removing a preceding sibling of #target reduces the sibling-index(): assert_equals: expected "100%" but got "auto"
-css/css-values/tree-counting/sibling-index-keyframe-registered-properties-dynamic.html 0/20
-  - Initially, the sibling-index() is 3 for --time: assert_equals: expected "6s" but got "0s"
-  - Initially, the sibling-index() is 3 for --angle: assert_equals: expected "90deg" but got "0deg"
-  - Initially, the sibling-index() is 3 for --resolution: assert_equals: expected "3dppx" but got "1dppx"
-  - and 17 more
-css/css-values/tree-counting/sibling-index-keyframe-rotate-dynamic.html 0/2
-  - Initially, the sibling-index() is 3 for #target: assert_equals: expected "x 30deg" but got "none"
-  - Removing a preceding sibling of #target reduces the sibling-index(): assert_equals: expected "x 20deg" but got "none"
-css/css-values/tree-counting/sibling-index-keyframe-scale-dynamic.html 0/2
-  - Initially, the sibling-index() is 3 for #target: assert_equals: expected "0.7 0.6" but got "none"
-  - Removing a preceding sibling of #target reduces the sibling-index(): assert_equals: expected "0.7 0.4" but got "none"
-css/css-values/tree-counting/sibling-index-keyframe-transform-dynamic.html 0/2
-  - Initially, the sibling-index() is 3 for #target: assert_equals: expected "matrix(1, 0, 0, 1, 30, 0)" but got "none"
-  - Removing a preceding sibling of #target reduces the sibling-index(): assert_equals: expected "matrix(1, 0, 0, 1, 20, 0)" but got "none"
+css/css-values/tree-counting/sibling-index-keyframe-percent-dynamic.html 2/2
+css/css-values/tree-counting/sibling-index-keyframe-registered-properties-dynamic.html 12/20
+  - Initially, the sibling-index() is 3 for --number: assert_equals: expected "3" but got "0"
+  - Initially, the sibling-index() is 3 for --integer: assert_equals: expected "3" but got "0"
+  - Initially, the sibling-index() is 3 for --color: assert_equals: expected "color(srgb 0 0.6 0)" but got "rgb(0, 0, 0)"
+  - and 5 more
+css/css-values/tree-counting/sibling-index-keyframe-rotate-dynamic.html 2/2
+css/css-values/tree-counting/sibling-index-keyframe-scale-dynamic.html 2/2
+css/css-values/tree-counting/sibling-index-keyframe-transform-dynamic.html 2/2
 css/css-values/tree-counting/sibling-index-keyframe-value-dynamic.html 0/2
   - Initially, the sibling-index() is 3 for #target: assert_equals: expected "3" but got "auto"
   - Removing a preceding sibling of #target reduces the sibling-index(): assert_equals: expected "2" but got "auto"
@@ -633,16 +595,12 @@ css/css-values/tree-counting/tree-scoped-sibling-function.html 0/2
   - sibling-index() and sibling-count() evaluate as normal from inner tree: assert_equals: :host is the third sibling expected "3" but got "auto"
 css/css-values/tree-counting/trig-functions-in-gradient-position.html 1/1
 css/css-values/tree-counting/trig-functions-with-runtime-angle-arguments.html 4/4
-css/css-values/typed-arithmetic-negated-product.html 1/6
-  - calc((0px * 0px - 2px * 3px) / 1px) should be used-value-equivalent to -6px: assert_equals: calc((0px * 0px - 2px * 3px) / 1px) and -6px serialize to the same thing in used values. expected "-6px" but got "calc(((0px * 0px) - (2px * 3px)) / 1px)"
-  - calc((1px * 1px - 2px * 3px) / 1px) should be used-value-equivalent to -5px: assert_equals: calc((1px * 1px - 2px * 3px) / 1px) and -5px serialize to the same thing in used values. expected "-5px" but got "calc(((1px * 1px) - (2px * 3px)) / 1px)"
-  - calc((0px * 0px - 2em * 3px) / 1px) should be used-value-equivalent to -60px: assert_equals: calc((0px * 0px - 2em * 3px) / 1px) and -60px serialize to the same thing in used values. expected "-60px" but got "calc(((0px * 0px) - (20px * 3px)) / 1px)"
-  - and 2 more
-css/css-values/typed_arithmetic.html 29/41
-  - max(1em + 2%, 110px / 10px * 1px) should be used-value-equivalent to 12px: assert_equals: max(1em + 2%, 110px / 10px * 1px) and 12px serialize to the same thing in used values. expected "12px" but got "max(2% + 10px, 11px)"
-  - clamp(110px / 10px * 1px, 1em + 200%, 200% * 1% / 1em) should be used-value-equivalent to 20px: assert_equals: clamp(110px / 10px * 1px, 1em + 200%, 200% * 1% / 1em) and 20px serialize to the same thing in used values. expected "20px" but got "clamp(11px, 200% + 10px, 200% * 1% / 10px)"
+css/css-values/typed-arithmetic-negated-product.html 6/6
+css/css-values/typed_arithmetic.html 36/41
   - calc(10% / 1px) should be used-value-equivalent to 1: assert_not_equals: calc(10% / 1px) isn't valid in 'line-height'; got the default value instead. got disallowed value "20px"
-  - and 9 more
+  - calc(10% / 10%) should be used-value-equivalent to 1: assert_not_equals: calc(10% / 10%) isn't valid in 'line-height'; got the default value instead. got disallowed value "20px"
+  - calc(10% * 10% / 1px * 10deg / 1deg / 10px) should be used-value-equivalent to 1: assert_not_equals: calc(10% * 10% / 1px * 10deg / 1deg / 10px) isn't valid in 'line-height'; got the default value instead. got disallowed value "20px"
+  - and 2 more
 css/css-values/typed_arithmetic_cycle.html 0/1
   - CSS Values: typed arithmetic with custom property and cycle tests: assert_equals: expected "228px" but got "20px"
 css/css-values/update-subpixel-rem-unit.html 0/1
@@ -659,10 +617,7 @@ css/css-values/urls/fragment-only.html 0/5
   - and 2 more
 css/css-values/urls/referrer-policy/no-referrer/url-import-referrer-policy.html 0/1
   - referrer-policy(no-referrer) sends no referrer for @import: assert_equals: @import with referrer-policy(no-referrer) should apply green style expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-css/css-values/urls/resolve-relative-to-stylesheet.html 0/3
-  - stylesheet-relative URL: stylesheet-relative-image: assert_equals: expected "url(\"http://web-platform.test:8000/css/css-values/urls/support/images/test.png\")" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@60885806\")"
-  - stylesheet-relative URL: stylesheet-relative-variable-image: assert_equals: expected "url(\"http://web-platform.test:8000/css/css-values/urls/support/images/test.png\")" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@3ca06723\")"
-  - stylesheet-relative URL: stylesheet-relative-document-variable-image: assert_equals: expected "url(\"http://web-platform.test:8000/css/css-values/urls/support/images/test.png\")" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@6d110f3c\")"
+css/css-values/urls/resolve-relative-to-stylesheet.html 3/3
 css/css-values/urls/url-request-modifiers-font-face-parsing.html 5/7
   - duplicate cross-origin in @font-face src: assert_equals: should be invalid expected "" but got "url(\"fonts/Ahem.ttf\" cross-origin(anonymous) cross-origin(anonymous))"
   - unknown modifier in @font-face src: assert_equals: should be invalid expected "" but got "url(\"fonts/Ahem.ttf\" foobar(baz))"
@@ -673,61 +628,30 @@ css/css-values/using-font-relative-units-in-font-properties.html 1/9
   - and 5 more
 css/css-values/various-values-important.html 3/4
   - CSS Values: !important flag parsing 3: assert_equals: expected (string) "cls" but got (undefined) undefined
-css/css-values/viewport-relative-lengths-scaled-viewport.html 0/1
-  - viewport relative units in scaled viewport: not a function
-css/css-values/viewport-units-after-font-load.html 0/1
-  - Viewport units are correctly updated after resize even if a font load has happened before: assert_equals: Should fill the viewport expected "1280px" but got "300px"
-css/css-values/viewport-units-compute.html 0/34
-  - 100vw computes to 200px: assert_equals: expected "200px" but got "300px"
-  - 100vi computes to 200px: assert_equals: expected "200px" but got "300px"
-  - 100vmax computes to 200px: assert_equals: expected "200px" but got "300px"
-  - and 31 more
-css/css-values/viewport-units-css2-001.html 80/160
-  - vw length applied to width: assert_equals: expected NaN but got 128
-  - vw length applied to height: assert_equals: expected NaN but got 128
-  - vw length applied to min-width: assert_equals: expected NaN but got 128
-  - and 77 more
-css/css-values/viewport-units-extreme-scale.html 0/4
-  - 100vw computes to 640px: assert_equals: expected "640px" but got "300px"
-  - 100vh computes to 480px: assert_equals: expected "480px" but got "150px"
-  - calc((1vw - 6.3999px) * 10000000) computes to 1000px: assert_equals: expected "1000px" but got "0px"
-  - and 1 more
-css/css-values/viewport-units-gutter-001.html 0/1
-  - #test-div 1: assert_equals:  <div style="width: 100vw; height: 100px; background: orange; box-sizing: border-box; border-left: 3px solid blue; border-right: 3px solid blue;" id="test-div" data-expected-width="NaN"
-css/css-values/viewport-units-gutter-002.html 0/1
-  - #test-div 1: assert_equals:  <div style="width: 100vw; height: 100px; background: orange; box-sizing: border-box; border-left: 3px solid blue; border-right: 3px solid blue;" id="test-div" data-expected-width="NaN"
-css/css-values/viewport-units-gutter-003.html 0/1
-  - #test-div 1: assert_equals:  <div style="width: 100vw; height: 100px; background: orange; box-sizing: border-box; border-left: 3px solid blue; border-right: 3px solid blue;" id="test-div" data-expected-width="NaN"
-css/css-values/viewport-units-gutter-004.html 0/1
-  - #test-div 1: assert_equals:  <div style="width: 100vw; height: 100px; background: orange; box-sizing: border-box; border-left: 3px solid blue; border-right: 3px solid blue;" id="test-div" data-expected-width="NaN"
-css/css-values/viewport-units-gutter-005.html 0/1
-  - #test-div 1: assert_equals:  <div style="width: 100vw; height: 100px; background: orange; box-sizing: border-box; border-left: 3px solid blue; border-right: 3px solid blue;" id="test-div" data-expected-width="NaN"
-css/css-values/viewport-units-gutter-006.html 0/1
-  - #test-div 1: assert_equals:  <div style="width: 100vw; height: 100px; background: orange; box-sizing: border-box; border-left: 3px solid blue; border-right: 3px solid blue;" id="test-div" data-expected-width="1280
-css/css-values/viewport-units-gutter-007.html 0/1
-  - #test-div 1: assert_equals:  <div style="height: 100vh; width: 100px; background: orange; box-sizing: border-box; border-top: 3px solid blue; border-bottom: 3px solid blue;" id="test-div" data-expected-height="NaN
-css/css-values/viewport-units-gutter-008.html 0/1
-  - #test-div 1: assert_equals:  <div style="height: 100vh; width: 100px; background: orange; box-sizing: border-box; border-top: 3px solid blue; border-bottom: 3px solid blue;" id="test-div" data-expected-height="NaN
-css/css-values/viewport-units-invalidation.html 0/24
-  - 100vw computes to 400px after frame resize: assert_equals: expected "200px" but got "300px"
-  - 100vi computes to 400px after frame resize: assert_equals: expected "200px" but got "300px"
-  - 100vmax computes to 400px after frame resize: assert_equals: expected "200px" but got "300px"
-  - and 21 more
-css/css-values/viewport-units-keyframes.html 0/0 [error: Uncaught TypeError: not a function]
+css/css-values/viewport-relative-lengths-scaled-viewport.html 1/1
+css/css-values/viewport-units-after-font-load.html 1/1
+css/css-values/viewport-units-compute.html 34/34
+css/css-values/viewport-units-css2-001.html 160/160
+css/css-values/viewport-units-extreme-scale.html 4/4
+css/css-values/viewport-units-gutter-001.html 1/1
+css/css-values/viewport-units-gutter-002.html 1/1
+css/css-values/viewport-units-gutter-003.html 1/1
+css/css-values/viewport-units-gutter-004.html 1/1
+css/css-values/viewport-units-gutter-005.html 1/1
+css/css-values/viewport-units-gutter-006.html 1/1
+css/css-values/viewport-units-gutter-007.html 1/1
+css/css-values/viewport-units-gutter-008.html 1/1
+css/css-values/viewport-units-invalidation.html 24/24
+css/css-values/viewport-units-keyframes.html 24/24
 css/css-values/viewport-units-media-queries.html 26/26
 css/css-values/viewport-units-modify.html 1/1
 css/css-values/viewport-units-parsing.html 24/24
 css/css-values/viewport-units-scrollbars-compute.html 0/34
-  - 100vw computes to 185px: assert_equals: expected "185px" but got "300px"
-  - 100vi computes to 185px: assert_equals: expected "185px" but got "300px"
-  - 100vmax computes to 185px: assert_equals: expected "185px" but got "300px"
+  - 100vw computes to 185px: assert_equals: expected "185px" but got "200px"
+  - 100vi computes to 185px: assert_equals: expected "185px" but got "200px"
+  - 100vmax computes to 185px: assert_equals: expected "185px" but got "200px"
   - and 31 more
-css/css-values/viewport-units-scrollbars-mq-001.html 0/1
-  - #square 1: assert_equals:  <div id="square" data-expected-height="100"></div> height expected (number) 100 but got (undefined) undefined
+css/css-values/viewport-units-scrollbars-mq-001.html 1/1
 css/css-values/viewport-units-scrollbars-root-properties-001.html 0/1
-  - vw has had the overflow-y scrollbar width removed: not a function
-css/css-values/viewport-units-writing-mode.html 0/8
-  - 100vi computes to 100px with vertical writing-mode: assert_equals: expected "200px" but got "300px"
-  - 100svi computes to 100px with vertical writing-mode: assert_equals: expected "200px" but got "300px"
-  - 100lvi computes to 100px with vertical writing-mode: assert_equals: expected "200px" but got "300px"
-  - and 5 more
+  - vw has had the overflow-y scrollbar width removed: assert_less_than: expected a number less than 80 but got 80
+css/css-values/viewport-units-writing-mode.html 8/8

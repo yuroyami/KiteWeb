@@ -1,0 +1,401 @@
+# css/filter-effects, reference tests: 205 of 399 look the same as their reference.
+# Made by RefTest.
+ok   css/filter-effects/animation/css-backdrop-filters-animation-blur.html
+ok   css/filter-effects/animation/css-backdrop-filters-animation-brightness.html
+ok   css/filter-effects/animation/css-backdrop-filters-animation-combined.html
+ok   css/filter-effects/animation/css-backdrop-filters-animation-contrast.html
+FAIL css/filter-effects/animation/css-backdrop-filters-animation-displacement.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/animation/css-backdrop-filters-animation-drop-shadow.html
+ok   css/filter-effects/animation/css-backdrop-filters-animation-grayscale.html
+ok   css/filter-effects/animation/css-backdrop-filters-animation-hue-rotate.html
+ok   css/filter-effects/animation/css-backdrop-filters-animation-invert.html
+ok   css/filter-effects/animation/css-backdrop-filters-animation-opacity.html
+ok   css/filter-effects/animation/css-backdrop-filters-animation-saturate.html
+ok   css/filter-effects/animation/css-backdrop-filters-animation-sepia.html
+ok   css/filter-effects/animation/css-filters-animation-blur.html
+ok   css/filter-effects/animation/css-filters-animation-brightness.html
+ok   css/filter-effects/animation/css-filters-animation-combined-001.html
+ok   css/filter-effects/animation/css-filters-animation-contrast.html
+ok   css/filter-effects/animation/css-filters-animation-drop-shadow.html
+ok   css/filter-effects/animation/css-filters-animation-grayscale.html
+ok   css/filter-effects/animation/css-filters-animation-hue-rotate.html
+ok   css/filter-effects/animation/css-filters-animation-invert.html
+ok   css/filter-effects/animation/css-filters-animation-opacity.html
+ok   css/filter-effects/animation/css-filters-animation-saturate.html
+ok   css/filter-effects/animation/css-filters-animation-sepia.html
+ok   css/filter-effects/azimuth-and-elevation.html
+FAIL css/filter-effects/backdrop-filter-3d-transform-perspective.html [7608 pixels differ, by 255 at most]
+ok   css/filter-effects/backdrop-filter-backdrop-root-animation-in-effect.html
+FAIL css/filter-effects/backdrop-filter-backdrop-root-backdrop-filter.html [2304 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-backdrop-root-clip-path-2.html [43400 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-backdrop-root-clip-path.html [2304 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-backdrop-root-filter.html [2304 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-backdrop-root-mask.html [4608 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-backdrop-root-mix-blend-mode.html [2304 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-backdrop-root-opacity.html [2304 pixels differ, by 255 at most]
+ok   css/filter-effects/backdrop-filter-basic-blur.html
+FAIL css/filter-effects/backdrop-filter-basic-opacity-2.html [10000 pixels differ, by 128 at most]
+ok   css/filter-effects/backdrop-filter-basic-opacity.html
+FAIL css/filter-effects/backdrop-filter-basic.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-blur-large-value.html [80000 pixels differ, by 128 at most]
+ok   css/filter-effects/backdrop-filter-border-radius-change.html
+FAIL css/filter-effects/backdrop-filter-boundary.html [72000 pixels differ, by 192 at most]
+ok   css/filter-effects/backdrop-filter-box-shadow.html
+ok   css/filter-effects/backdrop-filter-clip-radius-zoom.html
+FAIL css/filter-effects/backdrop-filter-clip-rect-2.html [28314 pixels differ, by 255 at most]
+ok   css/filter-effects/backdrop-filter-clip-rect-zoom.html
+ok   css/filter-effects/backdrop-filter-clip-rect.html
+FAIL css/filter-effects/backdrop-filter-clip-rounded-clip.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-clipped.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/backdrop-filter-containing-block.html
+ok   css/filter-effects/backdrop-filter-corner-shape-change.html
+ok   css/filter-effects/backdrop-filter-edge-behavior.html
+FAIL css/filter-effects/backdrop-filter-edge-clipping-2.html [2880 pixels differ, by 213 at most]
+FAIL css/filter-effects/backdrop-filter-edge-clipping.html [9656 pixels differ, by 183 at most]
+FAIL css/filter-effects/backdrop-filter-edge-mirror.html [7500 pixels differ, by 237 at most]
+FAIL css/filter-effects/backdrop-filter-edge-pixels-2.html [16635 pixels differ, by 198 at most]
+ok   css/filter-effects/backdrop-filter-edge-pixels.html
+ok   css/filter-effects/backdrop-filter-fixed-clip.html
+ok   css/filter-effects/backdrop-filter-image-size-filter-size-mismatch.html
+FAIL css/filter-effects/backdrop-filter-in-backface-hidden-transform.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-in-transform-clip-surface-content.html [6000 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-in-transform-clip-surface.html [6000 pixels differ, by 255 at most]
+ok   css/filter-effects/backdrop-filter-inline-positioning.html
+FAIL css/filter-effects/backdrop-filter-invalid.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/backdrop-filter-isolation-fixed.html
+ok   css/filter-effects/backdrop-filter-isolation-isolate.html
+FAIL css/filter-effects/backdrop-filter-nested-3d-transform-perspective.html [7578 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-nested-border-radius-clip-2.html [19564 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-nested-border-radius-clip-3.html [19540 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-nested-border-radius-clip-4.html [12643 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-nested-border-radius-clip.html [19540 pixels differ, by 255 at most]
+ok   css/filter-effects/backdrop-filter-on-transformed-layer.html
+ok   css/filter-effects/backdrop-filter-opacity-rounded-clip.html
+FAIL css/filter-effects/backdrop-filter-over-earlier-backdrop-filter.html [110000 pixels differ, by 255 at most]
+ok   css/filter-effects/backdrop-filter-paint-order.html
+ok   css/filter-effects/backdrop-filter-plus-filter-2.html
+FAIL css/filter-effects/backdrop-filter-plus-filter.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-plus-mask-large.html [185306 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-plus-mask.html [27024 pixels differ, by 255 at most]
+ok   css/filter-effects/backdrop-filter-plus-opacity.html
+FAIL css/filter-effects/backdrop-filter-plus-will-change-opacity.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-reference-filter-mutated.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-reference-filter.html [10000 pixels differ, by 102 at most]
+FAIL css/filter-effects/backdrop-filter-root-element.html [27199 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-scale-transform.html [47524 pixels differ, by 255 at most]
+ok   css/filter-effects/backdrop-filter-svg-background-image-blur.html
+FAIL css/filter-effects/backdrop-filter-svg-blur.html [2386 pixels differ, by 47 at most]
+FAIL css/filter-effects/backdrop-filter-svg-displacement.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-svg-foreignObject.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/backdrop-filter-svg.html
+FAIL css/filter-effects/backdrop-filter-transform.html [10152 pixels differ, by 255 at most]
+FAIL css/filter-effects/backdrop-filter-update.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/backdrop-filter-with-background-clip-content-box.html
+ok   css/filter-effects/backdrop-filter-with-background-clip-padding-box.html
+FAIL css/filter-effects/backdrop-filter-with-mix-blend-mode-same-element.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/backdrop-filter-zero-size.html
+ok   css/filter-effects/backdrop-filters-blur-large.html
+ok   css/filter-effects/backdrop-filters-brightness.html
+ok   css/filter-effects/backdrop-filters-contrast.html
+ok   css/filter-effects/backdrop-filters-grayscale-001.html
+FAIL css/filter-effects/backdrop-filters-grayscale-002.html [2500 pixels differ, by 172 at most]
+FAIL css/filter-effects/backdrop-filters-grayscale-003.html [2500 pixels differ, by 172 at most]
+ok   css/filter-effects/backdrop-filters-hue-rotate.html
+ok   css/filter-effects/backdrop-filters-invert.html
+ok   css/filter-effects/backdrop-filters-opacity.html
+ok   css/filter-effects/backdrop-filters-saturate.html
+ok   css/filter-effects/backdrop-filters-sepia.html
+ok   css/filter-effects/background-image-blur-repaint.html
+ok   css/filter-effects/blur-clip-border-radius.html
+ok   css/filter-effects/blur-clip-stacking-context-001.html
+ok   css/filter-effects/blur-clip-stacking-context-002.html
+FAIL css/filter-effects/blur-text.html [133657 pixels differ, by 199 at most]
+ok   css/filter-effects/clip-under-filter-001.html
+ok   css/filter-effects/clip-under-filter-002.html
+ok   css/filter-effects/clip-under-filter-003.html
+ok   css/filter-effects/css-backdrop-filter-transform-clip.html
+ok   css/filter-effects/css-reference-large-svg-filter.html
+ok   css/filter-effects/drop-shadow-clipped-001.html
+ok   css/filter-effects/drop-shadow-currentcolor-dynamic-001.html
+FAIL css/filter-effects/drop-shadow-currentcolor-dynamic-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/drop-shadow-currentcolor-dynamic-003.html [5000 pixels differ, by 250 at most]
+FAIL css/filter-effects/drop-shadow-outsets-sample-composited-child-preserve-3d.html [9200 pixels differ, by 255 at most]
+FAIL css/filter-effects/drop-shadow-outsets-sample-composited-child.html [9200 pixels differ, by 255 at most]
+ok   css/filter-effects/drop-shadow-perspective-rotation.html
+FAIL css/filter-effects/drop-shadow-perspective-scale.html [4200 pixels differ, by 255 at most]
+ok   css/filter-effects/drop-shadow-perspective.html
+ok   css/filter-effects/drop-shadow-scale.html
+ok   css/filter-effects/drop-shadow-transform-in-opacity-overlap.html
+ok   css/filter-effects/drop-shadow-transform.html
+FAIL css/filter-effects/drop-shadow-with-3d-transform.html [7399 pixels differ, by 111 at most]
+ok   css/filter-effects/dynamic-filter-changes-001.html
+ok   css/filter-effects/effect-reference-add-hw-001.html
+ok   css/filter-effects/effect-reference-after-001.html
+ok   css/filter-effects/effect-reference-delete.html
+ok   css/filter-effects/effect-reference-displacement-negative-scale-001.html
+FAIL css/filter-effects/effect-reference-feimage-001.html [14300 pixels differ, by 255 at most]
+FAIL css/filter-effects/effect-reference-feimage-002.html [14300 pixels differ, by 255 at most]
+FAIL css/filter-effects/effect-reference-feimage-003.html [14300 pixels differ, by 255 at most]
+FAIL css/filter-effects/effect-reference-feimage-004.html [14300 pixels differ, by 255 at most]
+ok   css/filter-effects/effect-reference-local-url-with-base-001.html
+ok   css/filter-effects/effect-reference-obb-dimensions.html
+ok   css/filter-effects/effect-reference-on-span.html
+FAIL css/filter-effects/effect-reference-on-transparent-element.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/effect-reference-rename-001.html
+ok   css/filter-effects/effect-reference-rename-002.html
+ok   css/filter-effects/effect-reference-source-alpha-001.html
+ok   css/filter-effects/effect-reference-source-alpha-002.html
+FAIL css/filter-effects/empty-element-with-filter-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/empty-element-with-filter-003.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/empty-element-with-filter-004.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/empty-element-with-filter.html [38399 pixels differ, by 197 at most]
+FAIL css/filter-effects/feComposite-intersection-feTile-input-svg.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/feComposite-intersection-feTile-input.html
+ok   css/filter-effects/feDropShadow-negative-deviation.svg
+FAIL css/filter-effects/feGaussianBlur-edgeMode-duplicate.svg [9456 pixels differ, by 188 at most]
+ok   css/filter-effects/feGaussianBlur-negative-deviation.svg
+ok   css/filter-effects/feGaussianBlur-stdDeviation-axis-zero.html
+FAIL css/filter-effects/feImage-external.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/feImage-with-hidden-container-defs.html
+ok   css/filter-effects/feImage-with-hidden-container-filter.html
+ok   css/filter-effects/feImage-with-hidden-container-linearGradient.html
+ok   css/filter-effects/feImage-with-hidden-container-mask.html
+ok   css/filter-effects/feImage-with-hidden-container-pattern.html
+ok   css/filter-effects/feImage-with-hidden-container-radialGradient.html
+ok   css/filter-effects/feImage-with-text-viewport-dependence.html
+FAIL css/filter-effects/feTile-01.html [2500 pixels differ, by 255 at most]
+FAIL css/filter-effects/fecolormatrix-display-p3.html [still waits]
+ok   css/filter-effects/fecolormatrix-negative.html
+FAIL css/filter-effects/fecolormatrix-special-value.html [still waits]
+ok   css/filter-effects/fecolormatrix-type.html
+FAIL css/filter-effects/fecomponenttransfer-display-p3.html [still waits]
+ok   css/filter-effects/fecomposite-non-zero-inoffset-001.html
+FAIL css/filter-effects/feconvolve-divisor.html [4 pixels differ, by 14 at most]
+FAIL css/filter-effects/feconvolve-region-001.html [30004 pixels differ, by 115 at most]
+FAIL css/filter-effects/feconvolve-region-002.html [30004 pixels differ, by 115 at most]
+ok   css/filter-effects/feconvolvematrix-order-removal.html
+ok   css/filter-effects/fedisplacementmap-non-uniform-transform-001.html
+FAIL css/filter-effects/feflood-with-filter-reference.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/feimage-element-ref-geometry.html [85116 pixels differ, by 255 at most]
+FAIL css/filter-effects/feimage-huge-subregion.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/feimage-subregion-beyond-filter-region.html [5000 pixels differ, by 255 at most]
+FAIL css/filter-effects/feimage-svg-fragment.html [7500 pixels differ, by 255 at most]
+ok   css/filter-effects/feimage-svg-preserveaspectratio-slice.html
+FAIL css/filter-effects/feimage-svg-resolution.html [5001 pixels differ, by 255 at most]
+FAIL css/filter-effects/feimage-svg-root-preserveaspectratio.html [8750 pixels differ, by 255 at most]
+FAIL css/filter-effects/fespecularlighting-alpha-max-component.html [396 pixels differ, by 30 at most]
+ok   css/filter-effects/fespecularlighting-lighting-color-black.html
+ok   css/filter-effects/fespecularlighting-specularconstant-clamped.html
+ok   css/filter-effects/fespecularlighting-specularconstant-near-zero.html
+ok   css/filter-effects/fespecularlighting-specularconstant-zero.html
+FAIL css/filter-effects/fespecularlighting-white-highlight-opaque.html [396 pixels differ, by 30 at most]
+ok   css/filter-effects/feturbulence-seed-clamped-boundary.html
+ok   css/filter-effects/feturbulence-seed-clamped.html
+ok   css/filter-effects/feturbulence-seed-differs.html
+ok   css/filter-effects/feturbulence-seed-fraction-toward-zero.html
+ok   css/filter-effects/feturbulence-seed-initial-value.html
+ok   css/filter-effects/feturbulence-seed-negative.html
+ok   css/filter-effects/feturbulence-seed-truncate-negative.html
+ok   css/filter-effects/feturbulence-seed-truncate-positive.html
+ok   css/filter-effects/feturbulence-seed-zero.html
+ok   css/filter-effects/filter-3d-child-behind-eye-plane.html
+ok   css/filter-effects/filter-3d-child-in-3d-filtered-layer.html
+ok   css/filter-effects/filter-3d-child-spanning-eye-plane.html
+ok   css/filter-effects/filter-3d-children-crossing-eye-plane.html
+ok   css/filter-effects/filter-ancestor-border-radius-overflow-hidden-border.html
+ok   css/filter-effects/filter-cb-abspos-inline-001.html
+ok   css/filter-effects/filter-cb-abspos-inline-002.html
+ok   css/filter-effects/filter-cb-abspos-inline-003.html
+ok   css/filter-effects/filter-cb-dynamic-1a.html
+ok   css/filter-effects/filter-cb-dynamic-1b.html
+ok   css/filter-effects/filter-chained-url-url-001.html
+ok   css/filter-effects/filter-change-to-reference-filter.html
+ok   css/filter-effects/filter-contrast-001.html
+ok   css/filter-effects/filter-contrast-002.html
+ok   css/filter-effects/filter-contrast-003.html
+ok   css/filter-effects/filter-degenerate-layer-plane-backdrop.html
+ok   css/filter-effects/filter-degenerate-layer-plane.html
+ok   css/filter-effects/filter-effect-remove-unattached.html
+ok   css/filter-effects/filter-external-001-test.html
+FAIL css/filter-effects/filter-external-002-test.html [40000 pixels differ, by 255 at most]
+FAIL css/filter-effects/filter-function/filter-function-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/filter-function/filter-function-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/filter-function/filter-function-003.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/filter-function/filter-function-004.html
+FAIL css/filter-effects/filter-function/filter-function-005.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/filter-function/filter-function-006.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/filter-function/filter-function-007.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/filter-function/filter-function-008.html
+FAIL css/filter-effects/filter-function/filter-function-conic-gradient.html [159829 pixels differ, by 255 at most]
+FAIL css/filter-effects/filter-function/filter-function-linear-gradient.html [159826 pixels differ, by 255 at most]
+FAIL css/filter-effects/filter-function/filter-function-radial-gradient.html [159832 pixels differ, by 255 at most]
+FAIL css/filter-effects/filter-function/filter-function-repeating-conic-gradient.html [80292 pixels differ, by 255 at most]
+FAIL css/filter-effects/filter-function/filter-function-repeating-linear-gradient.html [79903 pixels differ, by 255 at most]
+FAIL css/filter-effects/filter-function/filter-function-repeating-radial-gradient.html [79492 pixels differ, by 255 at most]
+ok   css/filter-effects/filter-grayscale-001.html
+ok   css/filter-effects/filter-grayscale-002.html
+ok   css/filter-effects/filter-grayscale-003.html
+ok   css/filter-effects/filter-grayscale-004.html
+ok   css/filter-effects/filter-grayscale-005.html
+ok   css/filter-effects/filter-hue_rotate-001-test.html
+ok   css/filter-effects/filter-hue_rotate-002-test.html
+ok   css/filter-effects/filter-in-3d-transformed-ancestor-child-crossing-eye-plane.html
+FAIL css/filter-effects/filter-in-3d-transformed-ancestor-child-near-eye-plane.html [12526 pixels differ, by 153 at most]
+ok   css/filter-effects/filter-in-3d-transformed-ancestor.html
+FAIL css/filter-effects/filter-invalid.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/filter-invert-001-test.html
+ok   css/filter-effects/filter-invert-002-test.html
+FAIL css/filter-effects/filter-outsets-clipped-by-document-edge.html [64896 pixels differ, by 226 at most]
+ok   css/filter-effects/filter-outsets-do-not-escape-ancestor-clip.html
+ok   css/filter-effects/filter-overflow-transformed-child-001.html
+FAIL css/filter-effects/filter-region-calc-001.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/filter-region-negative-positioned-child-001.html
+FAIL css/filter-effects/filter-region-transformed-child-001.html [4950 pixels differ, by 255 at most]
+FAIL css/filter-effects/filter-region-transformed-composited-child-001.html [2500 pixels differ, by 255 at most]
+FAIL css/filter-effects/filter-region-units-001.html [6000 pixels differ, by 255 at most]
+ok   css/filter-effects/filter-saturate-001-test.html
+ok   css/filter-effects/filter-scale-001.html
+ok   css/filter-effects/filter-scaling-001.html
+ok   css/filter-effects/filter-subregion-01.html
+ok   css/filter-effects/filter-svg-background-image-blur.html
+ok   css/filter-effects/filter-target-offscreen-below-viewport-001.html
+ok   css/filter-effects/filter-target-offscreen-below-viewport-002.html
+ok   css/filter-effects/filter-target-offscreen-below-viewport-003.html
+FAIL css/filter-effects/filter-turbulence-invalid-001.html [28558 pixels differ, by 255 at most]
+ok   css/filter-effects/filter-unbounded-child-in-layer-plane.html
+ok   css/filter-effects/filter-url-same-origin-iframe-001.html
+ok   css/filter-effects/filter-url-to-non-existent-filter-001.html
+ok   css/filter-effects/filter-with-mix-blend-mode.html
+ok   css/filter-effects/filtered-block-is-container.html
+FAIL css/filter-effects/filtered-html-is-not-container.html [20000 pixels differ, by 144 at most]
+FAIL css/filter-effects/filtered-inline-applies-to-block.html [3980 pixels differ, by 167 at most]
+FAIL css/filter-effects/filtered-inline-applies-to-float.html [3980 pixels differ, by 167 at most]
+ok   css/filter-effects/filtered-inline-is-container-with-block-content.html
+ok   css/filter-effects/filtered-inline-is-container.html
+ok   css/filter-effects/filters-drop-shadow-001.html
+ok   css/filter-effects/filters-drop-shadow-002.html
+FAIL css/filter-effects/filters-drop-shadow-003.html [90000 pixels differ, by 255 at most]
+ok   css/filter-effects/filters-grayscale-001-test.html
+ok   css/filter-effects/filters-opacity-001-test.html
+ok   css/filter-effects/filters-opacity-002-test.html
+ok   css/filter-effects/filters-sepia-001-test.html
+ok   css/filter-effects/filters-test-brightness-001.html
+ok   css/filter-effects/filters-test-brightness-002.html
+ok   css/filter-effects/filters-test-brightness-003.html
+FAIL css/filter-effects/fixed-pos-filter-clip-001.html [9024 pixels differ, by 226 at most]
+FAIL css/filter-effects/fixed-pos-filter-clip-002.html [64896 pixels differ, by 226 at most]
+ok   css/filter-effects/grayscale-clip-border-radius.html
+FAIL css/filter-effects/hidpi-invert-filter-background.html [480000 pixels differ, by 255 at most]
+ok   css/filter-effects/invalidation-css-dropshadow-002.html
+ok   css/filter-effects/invert-scale.html
+ok   css/filter-effects/kernel-unit-length-001.html
+ok   css/filter-effects/kernel-unit-length-002.html
+FAIL css/filter-effects/lighting-region.html [2500 pixels differ, by 119 at most]
+ok   css/filter-effects/limiting-cone-angle.html
+FAIL css/filter-effects/morphology-mirrored.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/reference-filter-geometry-001.html
+FAIL css/filter-effects/reference-filter-geometry-002.html [65000 pixels differ, by 255 at most]
+FAIL css/filter-effects/reference-filter-geometry-003.html [70000 pixels differ, by 255 at most]
+ok   css/filter-effects/reference-filter-geometry-004.html
+FAIL css/filter-effects/reference-filter-geometry-005.html [57500 pixels differ, by 128 at most]
+FAIL css/filter-effects/reference-filter-geometry-006.html [9600 pixels differ, by 255 at most]
+FAIL css/filter-effects/reference-filter-geometry-007.html [4800 pixels differ, by 255 at most]
+ok   css/filter-effects/reference-filter-geometry-008.html
+ok   css/filter-effects/reference-filter-geometry-009.html
+ok   css/filter-effects/reference-filter-geometry-010.html
+ok   css/filter-effects/reference-filter-update-on-attribute-change-001.html
+ok   css/filter-effects/remove-filter-repaint.html
+FAIL css/filter-effects/repaint-added-backdrop-filter.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/root-element-with-opacity-filter-001.html
+FAIL css/filter-effects/svg-data-uri-filter-resource.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-empty-container-with-filter-content-added.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/svg-empty-element-with-filter-001.html
+FAIL css/filter-effects/svg-empty-hidden-foreignobject-with-filter-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-external-filter-resource.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/svg-feflood-001.html
+ok   css/filter-effects/svg-feimage-001.html
+ok   css/filter-effects/svg-feimage-002.html
+FAIL css/filter-effects/svg-feimage-003.html [44700 pixels differ, by 255 at most]
+ok   css/filter-effects/svg-feimage-004.html
+FAIL css/filter-effects/svg-feimage-005.html [5200 pixels differ, by 255 at most]
+ok   css/filter-effects/svg-feoffset-001.html
+ok   css/filter-effects/svg-filter-filter-units-user-space.html
+ok   css/filter-effects/svg-filter-gradient-interpolation.html
+ok   css/filter-effects/svg-filter-primitive-units-user-space.html
+ok   css/filter-effects/svg-filter-user-space-viewport-change.html
+FAIL css/filter-effects/svg-filter-vs-clip-path.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-filter-vs-mask.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-image-root-filter.html [400 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-multiple-filter-functions.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-mutation-drop-shadow-color.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-mutation-drop-shadow-offset.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/svg-mutation-fedropshadow-stddeviation.html
+FAIL css/filter-effects/svg-mutation-filter-used-by-mask.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-mutation-function-to-url.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-mutation-group-position-changed.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-mutation-group-size-changed.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-mutation-group-transform-changed.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-mutation-object-position-changed.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-mutation-object-size-changed.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-mutation-object-transform-changed.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-mutation-single-to-multiple-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-mutation-single-to-multiple-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-mutation-url-to-function.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/svg-relative-urls-001.html
+ok   css/filter-effects/svg-relative-urls-002.html
+FAIL css/filter-effects/svg-shorthand-drop-shadow-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-shorthand-hue-rotate-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-sourcegraphic-currentcolor-dynamic-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-sourcegraphic-invalidation-001.html [10000 pixels differ, by 255 at most]
+ok   css/filter-effects/svg-unknown-input-001.html
+ok   css/filter-effects/svg-unknown-input-002.html
+FAIL css/filter-effects/svg-visibility-hidden-element-with-filter-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-visibility-hidden-element-with-filter-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/svg-visibility-hidden-element-with-filter-003.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-css-dropshadow-001.html [4000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-css-dropshadow-currentcolor.html [10100 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-feblend-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-feblend-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fecomponenttransfer-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fecomponenttransfer-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fecomposite-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fecomposite-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-feconvolvematrix-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-feconvolvematrix-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fediffuselighting-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fediffuselighting-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fediffuselighting-003.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fediffuselighting-004.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fediffuselighting-dynamic-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fediffuselighting-dynamic-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fedisplacementmap-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fedisplacementmap-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fedropshadow-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fedropshadow-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fedropshadow-003.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fedropshadow-004.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-feflood-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-feflood-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-feflood-003.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-feflood-004.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-feflood-005.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-feflood-006.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-feflood-007.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-feflood-008.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-feflood-009.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-feflood-dynamic-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-feflood-dynamic-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fegaussianblur-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fegaussianblur-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-femorphology-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-femorphology-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-feoffset-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-feoffset-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fespecularlighting-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fespecularlighting-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fespecularlighting-003.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fespecularlighting-004.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fetile-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/tainting-fetile-002.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/visibility-hidden-element-with-filter-001.html [10000 pixels differ, by 255 at most]
+FAIL css/filter-effects/will-change-blur-filter-under-clip.html [2944 pixels differ, by 115 at most]

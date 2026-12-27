@@ -1,4 +1,4 @@
-# css/cssom of the Web Platform Tests: 2855 of 3904 tests in 268 files pass. 173 files are clean, 2 gave no result.
+# css/cssom of the Web Platform Tests: 3516 of 3934 tests in 268 files pass. 190 files are clean, 0 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/cssom/CSS-escape-numeric-id.html 2/2
 css/cssom/CSS-namespace-object-class-string.html 4/4
@@ -53,9 +53,7 @@ css/cssom/CSSStyleRule-set-selectorText.html 79/82
   - CSSStyleRule: selectorText value: |:lang(zh-CN)| isMatch: true: assert_equals: expected ":lang(zh-CN)" but got ":lang(zh-cn)"
   - CSSStyleRule: selectorText value: |:lang(tr-AZ)| isMatch: false: assert_equals: expected ":lang(tr-AZ)" but got ":lang(tr-az)"
 css/cssom/CSSStyleRule.html 10/10
-css/cssom/CSSStyleSheet-constructable-baseURL.html 1/3
-  - Constructing sheet with custom base URL ueses that URL for CSS rules: assert_equals: expected "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@32854621\")" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@7350703\")"
-  - Constructing sheet with relative URL adds to the constructor document's base URL: assert_equals: expected "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@767ca671\")" but got "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@59deaf56\")"
+css/cssom/CSSStyleSheet-constructable-baseURL.html 3/3
 css/cssom/CSSStyleSheet-constructable-cssRules.html 1/1
 css/cssom/CSSStyleSheet-constructable-disabled-regular-sheet-insertion.html 1/1
 css/cssom/CSSStyleSheet-constructable-duplicate.html 4/4
@@ -64,11 +62,11 @@ css/cssom/CSSStyleSheet-constructable-replace-cssRules.html 2/2
 css/cssom/CSSStyleSheet-constructable-replace-on-regular-sheet.html 3/3
 css/cssom/CSSStyleSheet-constructable-replace-thenable.html 1/1
 css/cssom/CSSStyleSheet-constructable-replaceSync-detached.html 5/5
-css/cssom/CSSStyleSheet-constructable.html 25/32
+css/cssom/CSSStyleSheet-constructable.html 26/32
   - new CSSStyleSheet produces empty CSSStyleSheet: assert_equals: expected null but got Document node with 2 children
   - CSSStyleSheet.replace produces Promise<CSSStyleSheet>: assert_equals: expected null but got Document node with 2 children
   - Constructed stylesheet can be used and modified in multiple TreeScopes: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"
-  - and 4 more
+  - and 3 more
 css/cssom/CSSStyleSheet-insertRule-computed.html 1/1
 css/cssom/CSSStyleSheet-modify-after-removal.html 2/2
 css/cssom/CSSStyleSheet-replace-detach-old-rules.html 0/4
@@ -114,9 +112,9 @@ css/cssom/adoptedstylesheets-observablearray.html 3/5
 css/cssom/at-namespace.html 0/1
   - CSS Test: @namespace in CSSOM is not severely broken: assert_throws_dom: function "function() {     s.sheet.insertRule("myhtml|div { color: red !important }", 0);   }" did not throw
 css/cssom/base-uri.html 0/3
-  - setProperty: assert_true: url("io.github.yuroyami.kiteweb.base.KiteUrl@5d2684b9") expected true got false
-  - KeyframeEffect constructor: promise_test: Unhandled rejection with value: object "ReferenceError: KeyframeEffect is not defined"
-  - KeyframeEffect.setKeyframes: promise_test: Unhandled rejection with value: object "ReferenceError: KeyframeEffect is not defined"
+  - setProperty: assert_true: url("http://web-platform.test:8000/css/cssom/something.png") expected true got false
+  - KeyframeEffect constructor: assert_true: url("http://web-platform.test:8000/css/cssom/something.png") expected true got false
+  - KeyframeEffect.setKeyframes: assert_true: url("http://web-platform.test:8000/css/cssom/something.png") expected true got false
 css/cssom/border-shorthand-serialization.html 3/3
 css/cssom/caretPositionFromPoint-audioVideo.html 0/2
   - document.caretPositionFromPoint() should return a CaretPosition over audio elements: not a function
@@ -126,8 +124,8 @@ css/cssom/caretPositionFromPoint-in-flex-container.html 0/3
   - caretPositionFromPoint well inside a tall flex child resolves to that child: not a function
   - caretPositionFromPoint inside the short flex child resolves correctly: not a function
 css/cssom/caretPositionFromPoint-svg-text-scaled.html 0/2
-  - Point on the first glyph of a scaled SVG text resolves to that glyph: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'ready' of undefined"
-  - Point on the second glyph of a scaled SVG text resolves to that glyph: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'ready' of undefined"
+  - Point on the first glyph of a scaled SVG text resolves to that glyph: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Point on the second glyph of a scaled SVG text resolves to that glyph: promise_test: Unhandled rejection with value: object "TypeError: not a function"
 css/cssom/caretPositionFromPoint-textarea.html 0/4
   - Point in blank space below the text of a textarea resolves to the end of the value: not a function
   - Point at the start of the first line of a textarea resolves to offset 0: not a function
@@ -140,27 +138,17 @@ css/cssom/caretPositionFromPoint.html 1/7
   - document.caretPositionFromPoint() should return null if given coordinates outside of the viewport: not a function
   - document.caretPositionFromPoint() should return a CaretPosition at the specified location: not a function
   - and 3 more
-css/cssom/computed-style-001.html 3/4
-  - relative_property_values: assert_equals: expected "100px" but got "50%"
-css/cssom/computed-style-002.html 0/1
-  - Check that a percent width in an iframe is resolved against iframe width for getComputedStyle.: assert_equals: expected "100px" but got "100%"
-css/cssom/computed-style-003.html 0/1
-  - Check that a percent width in an iframe is the resolved width when the iframe is displayed.: assert_equals: expected "100px" but got "100%"
-css/cssom/computed-style-004.html 0/2
-  - Check that the initial width is 100px.: assert_equals: expected "100px" but got "100%"
-  - Check that the resolved width of the inner div is affected by changing the width of outer iframe.: assert_equals: expected "200px" but got "100%"
-css/cssom/computed-style-005.html 1/4
-  - absolute_computed_margins: assert_equals: expected "10px" but got "auto"
-  - relative_computed_margins: assert_equals: expected "10px" but got "auto"
-  - relative_computed_left_and_right: assert_equals: expected "0px" but got "auto"
-css/cssom/computed-style-in-subframe-reflects-owner-document.html 0/2
-  - Hiding an ancestor of the frame is reflected in a resolved value read from inside it: assert_not_equals: a displayed frame should report a used value got disallowed value "auto"
-  - Displaying an ancestor of the frame is reflected in a resolved value read from inside it: assert_not_equals: a displayed frame should report a used value got disallowed value "auto"
+css/cssom/computed-style-001.html 4/4
+css/cssom/computed-style-002.html 1/1
+css/cssom/computed-style-003.html 1/1
+css/cssom/computed-style-004.html 2/2
+css/cssom/computed-style-005.html 4/4
+css/cssom/computed-style-in-subframe-reflects-owner-document.html 2/2
 css/cssom/computed-style-set-property.html 5/5
 css/cssom/css-rule-selector-text.html 1/2
   - Each cssRule: assert_equals: selectorText matches expected "svg|a" but got "a"
 css/cssom/css-style-attr-decl-block.html 6/7
-  - Changes to CSS declaration block after a base URL change: assert_equals: getComputedStyle(elem).backgroundImage after setting background-color expected "url(\"io.github.yuroyami.kiteweb.base.KiteUrl@5a18e02a\")" but got "url(\"io.github.yuroyami.kiteweb.base
+  - Changes to CSS declaration block after a base URL change: assert_not_equals: getComputedStyle(elem).backgroundImage after setting background-image got disallowed value "url(\"http://web-platform.test:8000/css/cssom/\")"
 css/cssom/css-style-attribute-modifications.html 1/1
 css/cssom/css-style-declaration-modifications.html 4/4
 css/cssom/css-style-reparse.html 2/2
@@ -228,19 +216,18 @@ css/cssom/delete-namespace-rule-when-layer-statement-exists.html 2/2
 css/cssom/escape.html 10/10
 css/cssom/flex-serialization.html 4/5
   - Single value flex with non-CSS-wide value should serialize correctly.: assert_in_array: value "flex: 0 1 0%;" not in array ["flex: 0px;", "flex: 0 1 0px;"]
-css/cssom/font-family-serialization-001.html 0/3 [error: Uncaught ReferenceError: kNonGenericFontFamilyKeywords is not defined]
-  - Serialization of <generic-family>: kGenericFontFamilyKeywords is not defined
-  - Serialization of quoted "<generic-family>": kGenericFontFamilyKeywords is not defined
-  - Serialization of prefixed -webkit-<generic-family>: kGenericFontFamilyKeywords is not defined
+css/cssom/font-family-serialization-001.html 18/27
+  - Serialization of <generic-family>: assert_equals: expected "generic(fangsong)" but got "serif"
+  - Specified: multi-word family name serializes unquoted: assert_equals: expected "Twisty Tie" but got "\"Twisty Tie\""
+  - Specified: quoted multi-word name normalizes to unquoted: assert_equals: expected "Twisty Tie" but got "\"Twisty Tie\""
+  - and 6 more
 css/cssom/font-shorthand-serialization.html 1/1
 css/cssom/font-variant-shorthand-serialization.html 6/7
   - font: menu serialization: assert_equals: font-variant-ligatures was set expected "" but got "normal"
 css/cssom/functional-values-comma.html 7/7
-css/cssom/getComputedStyle-animations-replaced-into-ib-split.html 0/1
-  - getComputedStyle() should return animation styles for nodes just inserted into the document, even if they're in an IB-split: not a function
+css/cssom/getComputedStyle-animations-replaced-into-ib-split.html 1/1
 css/cssom/getComputedStyle-basic.html 4/4
-css/cssom/getComputedStyle-calc.html 4/5
-  - getComputedStyle() returns computed value for calc(100% - 40px): assert_not_equals: Does not match specified value got disallowed value "calc(100% - 40px)"
+css/cssom/getComputedStyle-calc.html 5/5
 css/cssom/getComputedStyle-detached-subtree.html 4/6
   - getComputedStyle returns no style for element in non-rendered iframe (display: none): assert_true: expected true got false
   - getComputedStyle returns no style for element in non-rendered iframe (display: none) from iframe's window: assert_true: expected true got false
@@ -249,57 +236,41 @@ css/cssom/getComputedStyle-display-none-002.html 1/1
 css/cssom/getComputedStyle-display-none-003.html 1/1
 css/cssom/getComputedStyle-display-none-shadow-invalidation.html 2/2
 css/cssom/getComputedStyle-dynamic-subdoc.html 0/1
-  - getComputedStyle cross-doc properly reflects media query changes: assert_equals: Initial color should be red expected "rgb(255, 0, 0)" but got "rgb(0, 128, 0)"
+  - getComputedStyle cross-doc properly reflects media query changes: assert_equals: style should have been updated to account for media query changes expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
 css/cssom/getComputedStyle-important.html 2/2
-css/cssom/getComputedStyle-inset-inline-containing-block-vertical.html 0/0 [error: Uncaught TypeError: not a function]
+css/cssom/getComputedStyle-inset-inline-containing-block-vertical.html 0/2
+  - Resolved right measures the inline containing block's physical width: assert_equals: expected 22 but got 20
+  - Resolved bottom measures the inline containing block's physical height: assert_equals: expected 11.84375 but got 190
 css/cssom/getComputedStyle-insets-absolute-roundtrip.html 4/4
-css/cssom/getComputedStyle-insets-absolute.html 108/324
-  - horizontal-tb ltr inside horizontal-tb ltr - Percentages are absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "10%"
-  - horizontal-tb ltr inside horizontal-tb ltr - calc() is absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "calc(10% - 1px)"
-  - horizontal-tb ltr inside horizontal-tb ltr - Percentages absolutize the computed value when overconstrained: assert_equals: 'top' expected "undefinedpx" but got "100%"
-  - and 213 more
-css/cssom/getComputedStyle-insets-fixed.html 108/324
-  - horizontal-tb ltr inside horizontal-tb ltr - Percentages are absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "10%"
-  - horizontal-tb ltr inside horizontal-tb ltr - calc() is absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "calc(10% - 1px)"
-  - horizontal-tb ltr inside horizontal-tb ltr - Percentages absolutize the computed value when overconstrained: assert_equals: 'top' expected "undefinedpx" but got "100%"
-  - and 213 more
+css/cssom/getComputedStyle-insets-absolute.html 324/324
+css/cssom/getComputedStyle-insets-fixed.html 324/324
 css/cssom/getComputedStyle-insets-grid.html 0/5
-  - Position absolute getComputedStyle insets for display: grid (ltr): assert_equals: ltr left expected "0px" but got "auto"
-  - Position absolute getComputedStyle insets for display: grid (rtl): assert_equals: rtl left expected "40px" but got "auto"
-  - Position absolute getComputedStyle insets for display: grid (vlr): assert_equals: vlr left expected "0px" but got "auto"
+  - Position absolute getComputedStyle insets for display: grid (ltr): assert_equals: ltr right expected "40px" but got "140px"
+  - Position absolute getComputedStyle insets for display: grid (rtl): assert_equals: rtl left expected "40px" but got "140px"
+  - Position absolute getComputedStyle insets for display: grid (vlr): assert_equals: vlr right expected "40px" but got "140px"
   - and 2 more
 css/cssom/getComputedStyle-insets-nobox.html 216/216
-css/cssom/getComputedStyle-insets-relative.html 72/252
-  - horizontal-tb ltr inside horizontal-tb ltr - Percentages are absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "10%"
-  - horizontal-tb ltr inside horizontal-tb ltr - calc() is absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "calc(10% - 1px)"
-  - horizontal-tb ltr inside horizontal-tb ltr - If start side is 'auto' and end side is not, 'auto' resolves to used value: assert_equals: 'top' expected "-3px" but got "auto"
-  - and 177 more
-css/cssom/getComputedStyle-insets-relpos-block-in-inline.html 0/4
-  - top: assert_equals: expected "50px" but got "50%"
-  - bottom: assert_equals: expected "-50px" but got "auto"
-  - left: assert_equals: expected "75px" but got "75%"
+css/cssom/getComputedStyle-insets-relative.html 252/252
+css/cssom/getComputedStyle-insets-relpos-block-in-inline.html 4/4
+css/cssom/getComputedStyle-insets-relpos-inline-002.html 4/4
+css/cssom/getComputedStyle-insets-relpos-inline.html 0/4
+  - OOF with left fixed right auto in relpos inline container: assert_equals: expected "140px" but got "300px"
+  - OOF with left auto right fixed in relpos inline container: assert_equals: expected "140px" but got "260px"
+  - OOF with left fixed right auto in relpos inline container with mixed directions: assert_equals: expected "140px" but got "300px"
   - and 1 more
-css/cssom/getComputedStyle-insets-relpos-inline-002.html 0/4
-  - top: assert_equals: expected "50px" but got "50%"
-  - bottom: assert_equals: expected "-50px" but got "auto"
-  - left: assert_equals: expected "75px" but got "75%"
-  - and 1 more
-css/cssom/getComputedStyle-insets-relpos-inline.html 0/0 [error: Uncaught TypeError: cannot read property 'ready' of undefined]
 css/cssom/getComputedStyle-insets-static.html 216/216
 css/cssom/getComputedStyle-insets-sticky-container-for-abspos.html 180/252
-  - horizontal-tb ltr inside horizontal-tb ltr - Percentages are absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "10%"
-  - horizontal-tb ltr inside horizontal-tb ltr - calc() is absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "calc(10% - 1px)"
-  - horizontal-tb ltr inside horizontal-tb rtl - Percentages are absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "10%"
+  - horizontal-tb ltr inside horizontal-tb ltr - Percentages are absolutized into pixels: assert_equals: 'top' expected "20px" but got "10%"
+  - horizontal-tb ltr inside horizontal-tb ltr - calc() is absolutized into pixels: assert_equals: 'top' expected "19px" but got "calc(10% - 1px)"
+  - horizontal-tb ltr inside horizontal-tb rtl - Percentages are absolutized into pixels: assert_equals: 'top' expected "20px" but got "10%"
   - and 69 more
 css/cssom/getComputedStyle-insets-sticky.html 180/252
-  - horizontal-tb ltr inside horizontal-tb ltr - Percentages are absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "10%"
-  - horizontal-tb ltr inside horizontal-tb ltr - calc() is absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "calc(10% - 1px)"
-  - horizontal-tb ltr inside horizontal-tb rtl - Percentages are absolutized into pixels: assert_equals: 'top' expected "NaNpx" but got "10%"
+  - horizontal-tb ltr inside horizontal-tb ltr - Percentages are absolutized into pixels: assert_equals: 'top' expected "10px" but got "10%"
+  - horizontal-tb ltr inside horizontal-tb ltr - calc() is absolutized into pixels: assert_equals: 'top' expected "9px" but got "calc(10% - 1px)"
+  - horizontal-tb ltr inside horizontal-tb rtl - Percentages are absolutized into pixels: assert_equals: 'top' expected "10px" but got "10%"
   - and 69 more
-css/cssom/getComputedStyle-layout-dependent-removed-ib-sibling.html 0/1
-  - getComputedStyle() should return the correct used value for nodes that have had an IB-split sibling removed: assert_true: Should return the used value for width expected true got false
-css/cssom/getComputedStyle-layout-dependent-replaced-into-ib-split.html 0/1
-  - getComputedStyle() should return used value correctly for nodes just inserted into the document, even if they're in an IB-split: not a function
+css/cssom/getComputedStyle-layout-dependent-removed-ib-sibling.html 1/1
+css/cssom/getComputedStyle-layout-dependent-replaced-into-ib-split.html 1/1
 css/cssom/getComputedStyle-line-height.html 4/4
 css/cssom/getComputedStyle-live.html 1/1
 css/cssom/getComputedStyle-logical-enumeration.html 0/1
@@ -321,11 +292,11 @@ css/cssom/getComputedStyle-pseudo-picker.html 7/9
 css/cssom/getComputedStyle-pseudo-shadow.html 2/2
 css/cssom/getComputedStyle-pseudo-with-argument.html 21/22
   - This pseudo-element should not parse: :highlight(name): assert_equals: expected 0 but got 371
-css/cssom/getComputedStyle-pseudo.html 13/28
-  - Resolution of width is correct when pseudo-element argument is invalid (due to a trailing token): assert_equals: :before  expected "" but got "50%"
-  - Resolution of width is correct for ::before and ::after pseudo-elements (single-colon): assert_equals: expected "50px" but got "50%"
-  - Resolution of width is correct for ::before and ::after pseudo-elements (double-colon): assert_equals: expected "50px" but got "50%"
-  - and 12 more
+css/cssom/getComputedStyle-pseudo.html 17/28
+  - Resolution of width is correct when pseudo-element argument is invalid (due to a trailing token): assert_equals: :before  expected "" but got "50px"
+  - Item-based blockification of nonexistent pseudo-elements: assert_equals: Pseudo-styles of display: flex elements should get blockified expected "block" but got "inline"
+  - Unknown pseudo-element with a known identifier: backdrop: assert_true: Should return an empty style for :backdrop expected true got false
+  - and 8 more
 css/cssom/getComputedStyle-realm.html 0/4 [timeout]
   - getComputedStyle.call creates CSSStyleDeclaration in the receiver Window's realm: assert_equals: expected object "[object CSSStyleDeclaration]" but got object "[object CSSStyleProperties]"
   - getComputedStyle on a detached iframe Window preserves the receiver realm: assert_equals: expected object "[object CSSStyleDeclaration]" but got object "[object CSSStyleProperties]"
@@ -333,15 +304,14 @@ css/cssom/getComputedStyle-realm.html 0/4 [timeout]
   - and 1 more
 css/cssom/getComputedStyle-resolved-colors.html 13/13
 css/cssom/getComputedStyle-resolved-min-max-clamping.html 1/1
-css/cssom/getComputedStyle-resolved-min-size-auto.html 9/16
-  - Resolved value of min-width & min-height 'auto' keyword behaves as expected on element with id="block-box": assert_equals: block-box: 'min-width:auto' should be converted to 0px in getComputedStyle (as initial value) expected "0px" but got "auto"
-  - Resolved value of min-width & min-height 'auto' keyword behaves as expected on element with id="inline-box": assert_equals: inline-box: 'min-width:auto' should be converted to 0px in getComputedStyle (as initial value) expected "0px" but got "auto"
-  - Resolved value of min-width & min-height 'auto' keyword behaves as expected on element with id="display-none": assert_equals: display-none: 'min-width:auto' should be converted to 0px in getComputedStyle (as initial value) expected "0px" but got "auto"
-  - and 4 more
+css/cssom/getComputedStyle-resolved-min-size-auto.html 10/16
+  - Resolved value of min-width & min-height 'auto' keyword behaves as expected on element with id="block-with-valid-aspect-ratio": assert_equals: block-with-valid-aspect-ratio: 'min-width:auto' should round-trip through getComputedStyle (as initial value) expected "auto" but got "0px"
+  - Resolved value of min-width & min-height 'auto' keyword behaves as expected on element with id="block-with-degenerate-aspect-ratio": assert_equals: block-with-degenerate-aspect-ratio: 'min-width:auto' should round-trip through getComputedStyle (as initial value) expected "auto" but got "0px"
+  - Resolved value of min-width & min-height 'auto' keyword behaves as expected on element with id="block-with-two-part-valid-aspect-ratio": assert_equals: block-with-two-part-valid-aspect-ratio: 'min-width:auto' should round-trip through getComputedStyle (as initial value) expected "auto" but got "0px"
+  - and 3 more
 css/cssom/getComputedStyle-root-variables.html 1/1
 css/cssom/getComputedStyle-root.html 1/1
-css/cssom/getComputedStyle-ruby-width-height.html 4/5
-  - Resolved width of a block-level ruby is the used value: assert_not_equals: got disallowed value "10%"
+css/cssom/getComputedStyle-ruby-width-height.html 5/5
 css/cssom/getComputedStyle-shadow-host.html 1/1
 css/cssom/getComputedStyle-shadow-inherit.html 2/2
 css/cssom/getComputedStyle-sticky-pos-percent.html 0/1

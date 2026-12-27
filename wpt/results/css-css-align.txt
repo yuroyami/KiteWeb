@@ -1,4 +1,4 @@
-# css/css-align of the Web Platform Tests: 4061 of 5479 tests in 265 files pass. 124 files are clean, 2 gave no result.
+# css/css-align of the Web Platform Tests: 4486 of 5479 tests in 265 files pass. 140 files are clean, 2 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/css-align/abspos/align-self-default-overflow-htb-ltr-htb.html 8/14
   - .item 3: assert_equals:  <div class="container">   <div class="item" style="top: 20px; bottom: 10px;" data-offset-y="5">     <div class="inner" style="height: 95px;"></div>   </div> </div> offsetTop expected 5
@@ -333,36 +333,12 @@ css/css-align/abspos/table-justify-self-stretch.html 4/8
   - .item 3: assert_equals:  <div class="container">   <div class="item vrl" data-expected-width="30" data-expected-height="20"></div> </div> width expected 30 but got 10
   - .item 5: assert_equals:  <div class="item" data-expected-width="10" data-expected-height="30"></div> height expected 30 but got 20
   - and 1 more
-css/css-align/animation/align-no-interpolation.html 75/126
-  - CSS Transitions with transition-behavior:allow-discrete: property <align-content> from [initial] to [center] at (-0.3) should be [initial]: assert_equals: expected "normal " but got "center "
-  - CSS Transitions with transition-behavior:allow-discrete: property <align-content> from [initial] to [center] at (0) should be [initial]: assert_equals: expected "normal " but got "center "
-  - CSS Transitions with transition-behavior:allow-discrete: property <align-content> from [initial] to [center] at (0.3) should be [initial]: assert_equals: expected "normal " but got "center "
-  - and 48 more
-css/css-align/animation/column-gap-composition.html 0/40
-  - Compositing CSS Animations: property <column-gap> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <column-gap> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <column-gap> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 37 more
-css/css-align/animation/column-gap-interpolation.html 73/198
-  - CSS Transitions: property <column-gap> from neutral to [40px] at (-0.3) should be [1px]: assert_equals: expected "1px " but got "40px "
-  - CSS Transitions: property <column-gap> from neutral to [40px] at (0) should be [10px]: assert_equals: expected "10px " but got "40px "
-  - CSS Transitions: property <column-gap> from neutral to [40px] at (0.3) should be [19px]: assert_equals: expected "19px " but got "40px "
-  - and 122 more
-css/css-align/animation/justify-no-interpolation.html 50/84
-  - CSS Transitions with transition-behavior:allow-discrete: property <justify-items> from [initial] to [baseline] at (-0.3) should be [initial]: assert_equals: expected "normal " but got "baseline "
-  - CSS Transitions with transition-behavior:allow-discrete: property <justify-items> from [initial] to [baseline] at (0) should be [initial]: assert_equals: expected "normal " but got "baseline "
-  - CSS Transitions with transition-behavior:allow-discrete: property <justify-items> from [initial] to [baseline] at (0.3) should be [initial]: assert_equals: expected "normal " but got "baseline "
-  - and 31 more
-css/css-align/animation/row-gap-composition.html 0/40
-  - Compositing CSS Animations: property <row-gap> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <row-gap> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <row-gap> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 37 more
-css/css-align/animation/row-gap-interpolation.html 73/198
-  - CSS Transitions: property <row-gap> from neutral to [40px] at (-0.3) should be [1px]: assert_equals: expected "1px " but got "40px "
-  - CSS Transitions: property <row-gap> from neutral to [40px] at (0) should be [10px]: assert_equals: expected "10px " but got "40px "
-  - CSS Transitions: property <row-gap> from neutral to [40px] at (0.3) should be [19px]: assert_equals: expected "19px " but got "40px "
-  - and 122 more
+css/css-align/animation/align-no-interpolation.html 126/126
+css/css-align/animation/column-gap-composition.html 40/40
+css/css-align/animation/column-gap-interpolation.html 198/198
+css/css-align/animation/justify-no-interpolation.html 84/84
+css/css-align/animation/row-gap-composition.html 40/40
+css/css-align/animation/row-gap-interpolation.html 198/198
 css/css-align/baseline-of-overflow-clip.html 4/4
 css/css-align/baseline-of-scrollable-004.html 1/3
   - .test 2: assert_equals:  <div class="test" style="display: flex" data-offset-y="22">X</div> offsetTop expected 22 but got 0
@@ -575,21 +551,14 @@ css/css-align/default-alignment/place-items-shorthand-005.html 2/2
 css/css-align/default-alignment/place-items-shorthand-006.html 168/168
 css/css-align/default-alignment/shorthand-serialization-001.html 17/17
 css/css-align/flow-start-and-end-serialization.html 9/9
-css/css-align/gaps/column-gap-animation-001.html 0/1
-  - column-gap is interpolable: assert_equals: expected "50px" but got "normal"
-css/css-align/gaps/column-gap-animation-002.html 0/1
-  - column-gap: normal is not interpolable: assert_equals: expected "100px" but got "normal"
-css/css-align/gaps/column-gap-animation-003.html 0/1
-  - Default column-gap is not interpolable: assert_equals: expected "100px" but got "normal"
+css/css-align/gaps/column-gap-animation-001.html 1/1
+css/css-align/gaps/column-gap-animation-002.html 1/1
+css/css-align/gaps/column-gap-animation-003.html 1/1
 css/css-align/gaps/column-gap-parsing-001.html 18/18
-css/css-align/gaps/gap-animation-001.html 0/1
-  - gap is interpolable: assert_equals: expected "50px" but got "normal"
-css/css-align/gaps/gap-animation-002.html 0/1
-  - gap: normal is not interpolable: assert_equals: expected "100px" but got "normal"
-css/css-align/gaps/gap-animation-003.html 0/1
-  - Default gap is not interpolable: assert_equals: expected "100px" but got "normal"
-css/css-align/gaps/gap-animation-004.html 0/1
-  - gap is interpolable: assert_equals: expected "150px 300px" but got "normal"
+css/css-align/gaps/gap-animation-001.html 1/1
+css/css-align/gaps/gap-animation-002.html 1/1
+css/css-align/gaps/gap-animation-003.html 1/1
+css/css-align/gaps/gap-animation-004.html 1/1
 css/css-align/gaps/gap-normal-computed-001.html 6/6
 css/css-align/gaps/gap-parsing-001.html 26/26
 css/css-align/gaps/gap-parsing-002.html 16/16
@@ -598,12 +567,9 @@ css/css-align/gaps/grid-column-gap-parsing-001.html 18/18
 css/css-align/gaps/grid-gap-parsing-001.html 26/26
 css/css-align/gaps/grid-row-gap-parsing-001.html 18/18
 css/css-align/gaps/legacy-gap-aliases-001.html 3/3
-css/css-align/gaps/row-gap-animation-001.html 0/1
-  - row-gap is interpolable: assert_equals: expected "50px" but got "normal"
-css/css-align/gaps/row-gap-animation-002.html 0/1
-  - row-gap: normal is not interpolable: assert_equals: expected "100px" but got "normal"
-css/css-align/gaps/row-gap-animation-003.html 0/1
-  - Default row-gap is not interpolable: assert_equals: expected "100px" but got "normal"
+css/css-align/gaps/row-gap-animation-001.html 1/1
+css/css-align/gaps/row-gap-animation-002.html 1/1
+css/css-align/gaps/row-gap-animation-003.html 1/1
 css/css-align/gaps/row-gap-parsing-001.html 18/18
 css/css-align/inheritance.html 16/16
 css/css-align/multicol/align-content-multicol.html 14/32

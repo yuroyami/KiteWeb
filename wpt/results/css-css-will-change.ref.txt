@@ -1,0 +1,49 @@
+# css/css-will-change, reference tests: 34 of 47 look the same as their reference.
+# Made by RefTest.
+FAIL css/css-will-change/will-change-abspos-cb-001.html [800 pixels differ, by 255 at most]
+ok   css/css-will-change/will-change-abspos-cb-002.html
+ok   css/css-will-change/will-change-abspos-cb-003.html
+FAIL css/css-will-change/will-change-abspos-cb-dynamic-001.html [800 pixels differ, by 255 at most]
+ok   css/css-will-change/will-change-fixedpos-cb-001.html
+ok   css/css-will-change/will-change-fixedpos-cb-002.html
+FAIL css/css-will-change/will-change-fixedpos-cb-003.html [20000 pixels differ, by 255 at most]
+ok   css/css-will-change/will-change-fixedpos-cb-004.html
+ok   css/css-will-change/will-change-fixedpos-cb-005.html
+FAIL css/css-will-change/will-change-fixedpos-cb-006.html [20000 pixels differ, by 255 at most]
+ok   css/css-will-change/will-change-fixpos-cb-contain-1.html
+ok   css/css-will-change/will-change-fixpos-cb-filter-1.html
+ok   css/css-will-change/will-change-fixpos-cb-height-1.html
+FAIL css/css-will-change/will-change-fixpos-cb-offset-path-1.html [20000 pixels differ, by 255 at most]
+ok   css/css-will-change/will-change-fixpos-cb-perspective-1.html
+FAIL css/css-will-change/will-change-fixpos-cb-position-1.html [10000 pixels differ, by 255 at most]
+ok   css/css-will-change/will-change-fixpos-cb-transform-1.html
+FAIL css/css-will-change/will-change-fixpos-cb-transform-style-1.html [20000 pixels differ, by 255 at most]
+ok   css/css-will-change/will-change-fixpos-cb-translate-1.html
+FAIL css/css-will-change/will-change-fixpos-cb-webkit-perspective-1.html [20000 pixels differ, by 255 at most]
+ok   css/css-will-change/will-change-stacking-context-backdrop-filter-1.html
+ok   css/css-will-change/will-change-stacking-context-clip-path-1.html
+ok   css/css-will-change/will-change-stacking-context-filter-1.html
+ok   css/css-will-change/will-change-stacking-context-height-1.html
+ok   css/css-will-change/will-change-stacking-context-isolation-1.html
+ok   css/css-will-change/will-change-stacking-context-mask-1.html
+ok   css/css-will-change/will-change-stacking-context-mask-image-1.html
+ok   css/css-will-change/will-change-stacking-context-mix-blend-mode-1.html
+FAIL css/css-will-change/will-change-stacking-context-offset-path-1.html [10000 pixels differ, by 255 at most]
+ok   css/css-will-change/will-change-stacking-context-opacity-1.html
+FAIL css/css-will-change/will-change-stacking-context-opacity-2.html [10000 pixels differ, by 255 at most]
+ok   css/css-will-change/will-change-stacking-context-perspective-1.html
+ok   css/css-will-change/will-change-stacking-context-position-1.html
+ok   css/css-will-change/will-change-stacking-context-transform-1.html
+FAIL css/css-will-change/will-change-stacking-context-transform-style-1.html [10000 pixels differ, by 255 at most]
+ok   css/css-will-change/will-change-stacking-context-translate-1.html
+ok   css/css-will-change/will-change-stacking-context-view-transition-name-1.html
+ok   css/css-will-change/will-change-stacking-context-z-index-1.html
+ok   css/css-will-change/will-change-stacking-context-z-index-2.html
+ok   css/css-will-change/will-change-stacking-context-z-index-3.html
+FAIL css/css-will-change/will-change-stacking-context-z-index-4.html [10000 pixels differ, by 255 at most]
+ok   css/css-will-change/will-change-transform-add-content.html
+ok   css/css-will-change/will-change-transform-huge-offset-scrolled.html
+ok   css/css-will-change/will-change-transform-image.html
+FAIL css/css-will-change/will-change-transform-inline.html [80000 pixels differ, by 255 at most]
+ok   css/css-will-change/will-change-transform-zero-size-child-overflow-visible.html
+ok   css/css-will-change/will-change-will-change-1.html

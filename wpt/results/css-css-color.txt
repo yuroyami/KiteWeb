@@ -1,20 +1,12 @@
-# css/css-color of the Web Platform Tests: 10886 of 12765 tests in 70 files pass. 31 files are clean, 1 gave no result.
+# css/css-color of the Web Platform Tests: 11165 of 12765 tests in 70 files pass. 33 files are clean, 1 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
-css/css-color/animation/color-composition.html 2/20
-  - Compositing CSS Animations: property <color> underlying [rgb(50, 50, 50)] from add [rgb(10, 10, 10)] to replace [rgb(30, 30, 30)] at (0) should be [rg: assert_equals: expected "rgb ( 60 , 60 , 60 ) " but got "rgb ( 50 , 50 , 50 ) "
-  - Compositing CSS Animations: property <color> underlying [rgb(50, 50, 50)] from add [rgb(10, 10, 10)] to replace [rgb(30, 30, 30)] at (0.2) should be [: assert_equals: expected "rgb ( 54 , 54 , 54 ) " but got "rgb ( 50 , 50 , 50 ) "
-  - Compositing CSS Animations: property <color> underlying [rgb(50, 50, 50)] from add [rgb(10, 10, 10)] to replace [rgb(30, 30, 30)] at (1) should be [rg: assert_equals: expected "rgb ( 30 , 30 , 30 ) " but got "rgb ( 50 , 50 , 50 ) "
-  - and 15 more
-css/css-color/animation/color-interpolation.html 12/192
-  - CSS Transitions: property <color> from neutral to [green] at (-0.3) should be [rgb(255, 255, 0)]: assert_equals: expected "rgb ( 255 , 255 , 0 ) " but got "rgb ( 0 , 128 , 0 ) "
-  - CSS Transitions: property <color> from neutral to [green] at (0) should be [rgb(255, 255, 0)]: assert_equals: expected "rgb ( 255 , 255 , 0 ) " but got "rgb ( 0 , 128 , 0 ) "
-  - CSS Transitions: property <color> from neutral to [green] at (0.3) should be [rgb(179, 217, 0)]: assert_equals: expected "rgb ( 179 , 217 , 0 ) " but got "rgb ( 0 , 128 , 0 ) "
-  - and 177 more
-css/css-color/animation/opacity-interpolation.html 13/120
-  - CSS Transitions: property <opacity> from neutral to [0.2] at (-0.3) should be [0.07]: assert_equals: expected "0.07 " but got "0.2 "
-  - CSS Transitions: property <opacity> from neutral to [0.2] at (0) should be [0.1]: assert_equals: expected "0.1 " but got "0.2 "
-  - CSS Transitions: property <opacity> from neutral to [0.2] at (0.3) should be [0.13]: assert_equals: expected "0.13 " but got "0.2 "
-  - and 104 more
+css/css-color/animation/color-composition.html 20/20
+css/css-color/animation/color-interpolation.html 166/192
+  - Web Animations: property <color> from [black] to [orange] at (0.3) should be [rgb(77, 50, 0)]: assert_equals: expected "rgb ( 77 , 50 , 0 ) " but got "rgb ( 76 , 49 , 0 ) "
+  - Web Animations: property <color> from [black] to [orange] at (1.5) should be [rgb(255, 248, 0)]: assert_equals: expected "rgb ( 255 , 248 , 0 ) " but got "rgb ( 255 , 247 , 0 ) "
+  - CSS Transitions: property <color> from [rgb(0 0 0)] to [color(srgb 1 1 1)] at (-0.3) should be [oklab(0 0 0)]: assert_equals: expected "oklab ( 0 0 0 ) " but got "oklab ( - 0.3 0 0 ) "
+  - and 23 more
+css/css-color/animation/opacity-interpolation.html 120/120
 css/css-color/canvas-display-p3-gamut-mapping.html 0/17
   - control: in-gamut color(display-p3 0.8 0.4 0.2) is unchanged on a display-p3 canvas: not a function
   - oklch(90% 0.3 240) painted on a display-p3 canvas: not a function

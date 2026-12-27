@@ -1,17 +1,11 @@
-# css/css-display of the Web Platform Tests: 298 of 505 tests in 46 files pass. 19 files are clean, 2 gave no result.
+# css/css-display of the Web Platform Tests: 333 of 505 tests in 46 files pass. 20 files are clean, 2 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/css-display/accessibility/display-contents-role-and-label.html 0/0 [error: Uncaught ReferenceError: AriaUtils is not defined]
 css/css-display/accessibility/display-contents-widget-container-roles.html 0/0 [error: Uncaught TypeError: not a function]
-css/css-display/animations/display-interpolation-none.html 8/25
-  - CSS Transitions: property <display> from [flex] to [none] at (-1) should be [flex]: assert_equals: expected "flex " but got "none "
-  - CSS Transitions: property <display> from [flex] to [none] at (0) should be [flex]: assert_equals: expected "flex " but got "none "
-  - CSS Transitions: property <display> from [flex] to [none] at (0.3) should be [flex]: assert_equals: expected "flex " but got "none "
-  - and 14 more
-css/css-display/animations/display-interpolation.html 22/42
-  - CSS Transitions with transition-behavior:allow-discrete: property <display> from [grid] to [flex] at (-0.3) should be [grid]: assert_equals: expected "grid " but got "flex "
-  - CSS Transitions with transition-behavior:allow-discrete: property <display> from [grid] to [flex] at (0) should be [grid]: assert_equals: expected "grid " but got "flex "
-  - CSS Transitions with transition-behavior:allow-discrete: property <display> from [grid] to [flex] at (0.3) should be [grid]: assert_equals: expected "grid " but got "flex "
-  - and 17 more
+css/css-display/animations/display-interpolation-none.html 23/25
+  - CSS Transitions: property <display> from [none] to [flex] at (-0.3) should be [flex]: assert_equals: expected "flex " but got "none "
+  - CSS Transitions: property <display> from [none] to [flex] at (0) should be [flex]: assert_equals: expected "flex " but got "none "
+css/css-display/animations/display-interpolation.html 42/42
 css/css-display/display-contents-blockify-dynamic.html 0/3
   - Dynamic changes to `display` causing blockification of children are handled correctly: assert_equals: Grid grand-child with display: contents parent should get blockified expected "block" but got "inline"
   - Dynamic changes to `display` from `grid` to `block` should cause children to get de-blockified despite being children of `display: contents` elements: assert_equals: Item should have been blockified expected "block" but got "inline-block"
@@ -19,8 +13,8 @@ css/css-display/display-contents-blockify-dynamic.html 0/3
 css/css-display/display-contents-computed-style.html 5/5
 css/css-display/display-contents-focusable-001.html 1/1
 css/css-display/display-contents-parsing-001.html 1/1
-css/css-display/display-contents-pseudo-click-target.html 0/1
-  - Clicking a display: contents pseudo-element targets that element: promise_test: Unhandled rejection with value: object "Error: document.elementsFromPoint unsupported"
+css/css-display/display-contents-pseudo-click-target.html 0/1 [timeout]
+  - Clicking a display: contents pseudo-element targets that element: Test timed out
 css/css-display/display-contents-slot-reassignment.html 0/2
   - Re-slotting display:contents between block, flex, and grid updates child blockification: assert_equals: expected "block" but got "inline"
   - Re-slotting display:contents and display:inline between block and ruby updates child inlinification: assert_equals: expected "inline-block" but got "block"

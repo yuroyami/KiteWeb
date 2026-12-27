@@ -1,0 +1,246 @@
+# css/css-position, reference tests: 146 of 244 look the same as their reference.
+# Made by RefTest.
+ok   css/css-position/absolute-pos-box-inside-fixed-pos-box-with-changing-height.html
+ok   css/css-position/backdrop-inherit-rendered.html
+ok   css/css-position/block-axis-constraint-changes-for-out-of-flow-box.html
+ok   css/css-position/change-insets-inside-strict-containment-nested.html
+ok   css/css-position/containing-block-change-button.html
+ok   css/css-position/containing-block-change-scrollframe.html
+ok   css/css-position/fixed-z-index-blend.html
+ok   css/css-position/hypothetical-box-scroll-parent.html
+ok   css/css-position/hypothetical-box-scroll-viewport.html
+ok   css/css-position/hypothetical-dynamic-change-001.html
+ok   css/css-position/hypothetical-dynamic-change-002.html
+ok   css/css-position/hypothetical-dynamic-change-003.html
+ok   css/css-position/invalidate-opacity-negative-z-index.html
+FAIL css/css-position/multicol/static-position/vlr-ltr-ltr-in-multicol.html [2196 pixels differ, by 255 at most]
+FAIL css/css-position/multicol/static-position/vlr-rtl-rtl-in-multicol.html [2796 pixels differ, by 255 at most]
+FAIL css/css-position/multicol/static-position/vrl-ltr-ltr-in-multicol.html [3048 pixels differ, by 255 at most]
+FAIL css/css-position/multicol/static-position/vrl-rtl-rtl-in-multicol.html [3440 pixels differ, by 255 at most]
+FAIL css/css-position/multicol/vlr-ltr-ltr-in-multicols.html [9076 pixels differ, by 255 at most]
+FAIL css/css-position/multicol/vlr-rtl-rtl-in-multicols.html [9076 pixels differ, by 255 at most]
+FAIL css/css-position/multicol/vrl-ltr-ltr-in-multicols.html [10200 pixels differ, by 255 at most]
+FAIL css/css-position/multicol/vrl-rtl-rtl-in-multicols.html [10200 pixels differ, by 255 at most]
+FAIL css/css-position/nested-inline-abspos-child-with-siblings.html [10800 pixels differ, by 255 at most]
+FAIL css/css-position/nested-inline-abspos-child.html [10800 pixels differ, by 255 at most]
+FAIL css/css-position/overlay/author-overlay-top-layer-removal.html [1531 pixels differ, by 255 at most]
+ok   css/css-position/overlay/backdrop-outside-top-layer.html
+ok   css/css-position/overlay/overlay-button-appearance.html
+ok   css/css-position/overlay/overlay-transition-backdrop-entry.html
+FAIL css/css-position/overlay/overlay-transition-backdrop.html [480000 pixels differ, by 255 at most]
+FAIL css/css-position/overlay/overlay-transition-dialog.html [still waits]
+FAIL css/css-position/overlay/overlay-transition-finished.html [still waits]
+FAIL css/css-position/overlay/overlay-transition-in-rendering.html [480000 pixels differ, by 255 at most]
+ok   css/css-position/overlay/overlay-transition-out-rendering.html
+ok   css/css-position/position-absolute-center-001.html
+ok   css/css-position/position-absolute-center-002.html
+ok   css/css-position/position-absolute-center-003.html
+ok   css/css-position/position-absolute-center-004.html
+ok   css/css-position/position-absolute-center-006.html
+ok   css/css-position/position-absolute-center-007.html
+ok   css/css-position/position-absolute-dynamic-auto-overflow.html
+ok   css/css-position/position-absolute-dynamic-list-marker.html
+ok   css/css-position/position-absolute-dynamic-overflow-001.html
+ok   css/css-position/position-absolute-dynamic-overflow-002.html
+ok   css/css-position/position-absolute-dynamic-relayout-001.html
+ok   css/css-position/position-absolute-dynamic-relayout-002.html
+ok   css/css-position/position-absolute-dynamic-relayout-003.html
+ok   css/css-position/position-absolute-dynamic-relayout-004.html
+FAIL css/css-position/position-absolute-dynamic-relayout-005.html [54000 pixels differ, by 255 at most]
+FAIL css/css-position/position-absolute-dynamic-relayout-006.html [54000 pixels differ, by 255 at most]
+ok   css/css-position/position-absolute-dynamic-relayout-007.html
+ok   css/css-position/position-absolute-dynamic-static-position-flex.html
+FAIL css/css-position/position-absolute-dynamic-static-position-floats-001.html [3200 pixels differ, by 255 at most]
+FAIL css/css-position/position-absolute-dynamic-static-position-floats-002.html [1600 pixels differ, by 255 at most]
+FAIL css/css-position/position-absolute-dynamic-static-position-floats-003.html [1600 pixels differ, by 255 at most]
+FAIL css/css-position/position-absolute-dynamic-static-position-floats-004.html [3200 pixels differ, by 255 at most]
+ok   css/css-position/position-absolute-dynamic-static-position-inline.html
+ok   css/css-position/position-absolute-dynamic-static-position-margin-001.html
+ok   css/css-position/position-absolute-dynamic-static-position-margin-002.html
+ok   css/css-position/position-absolute-dynamic-static-position-table-cell.html
+ok   css/css-position/position-absolute-dynamic-static-position.html
+ok   css/css-position/position-absolute-fieldset.html
+FAIL css/css-position/position-absolute-fit-content.html [10000 pixels differ, by 255 at most]
+ok   css/css-position/position-absolute-in-inline-003.html
+ok   css/css-position/position-absolute-in-inline-004.html
+FAIL css/css-position/position-absolute-in-inline-005.html [6000 pixels differ, by 255 at most]
+FAIL css/css-position/position-absolute-in-inline-006.html [4080 pixels differ, by 255 at most]
+FAIL css/css-position/position-absolute-in-inline-007a.html [12000 pixels differ, by 255 at most]
+FAIL css/css-position/position-absolute-in-inline-007b.html [12000 pixels differ, by 255 at most]
+FAIL css/css-position/position-absolute-in-inline-008a.html [17280 pixels differ, by 255 at most]
+FAIL css/css-position/position-absolute-in-inline-008b.html [19080 pixels differ, by 255 at most]
+FAIL css/css-position/position-absolute-in-inline-009.html [10400 pixels differ, by 128 at most]
+FAIL css/css-position/position-absolute-in-inline-010.html [10720 pixels differ, by 255 at most]
+FAIL css/css-position/position-absolute-in-inline-011.html [13600 pixels differ, by 255 at most]
+FAIL css/css-position/position-absolute-in-inline-012.html [15280 pixels differ, by 255 at most]
+ok   css/css-position/position-absolute-in-inline-margin-top.html
+ok   css/css-position/position-absolute-large-negative-inset.html
+ok   css/css-position/position-absolute-multicol-001.html
+ok   css/css-position/position-absolute-negative-sized-imcb-fit-content.html
+ok   css/css-position/position-absolute-negative-sized-imcb-static-position-opposite-direction.html
+ok   css/css-position/position-absolute-replaced-with-display-table.html
+ok   css/css-position/position-absolute-root-element-dynamic-height.html
+ok   css/css-position/position-absolute-root-element-flex.html
+ok   css/css-position/position-absolute-root-element-grid.html
+FAIL css/css-position/position-absolute-scrollable-overflow-zero.html [10000 pixels differ, by 255 at most]
+FAIL css/css-position/position-absolute-semi-replaced-stretch-button.html [13546 pixels differ, by 255 at most]
+FAIL css/css-position/position-absolute-semi-replaced-stretch-input.html [74158 pixels differ, by 255 at most]
+FAIL css/css-position/position-absolute-semi-replaced-stretch-other.html [37888 pixels differ, by 255 at most]
+ok   css/css-position/position-absolute-under-non-containing-stacking-context.html
+ok   css/css-position/position-change-after-display-change.html
+ok   css/css-position/position-change-after-width-change.html
+ok   css/css-position/position-change-in-nested-containing-blocks.html
+ok   css/css-position/position-change.html
+ok   css/css-position/position-fixed-dynamic-transformed-sibling.html
+ok   css/css-position/position-fixed-root-element-flex.html
+ok   css/css-position/position-fixed-root-element-grid.html
+ok   css/css-position/position-fixed-scroll-nested-fixed-z-order.html
+ok   css/css-position/position-fixed-scroll-nested-fixed.html
+ok   css/css-position/position-fixed-scroll-overlap.html
+FAIL css/css-position/position-relative-001.html [10400 pixels differ, by 255 at most]
+FAIL css/css-position/position-relative-002.html [10400 pixels differ, by 255 at most]
+ok   css/css-position/position-relative-003.html
+ok   css/css-position/position-relative-004.html
+ok   css/css-position/position-relative-005.html
+ok   css/css-position/position-relative-006.html
+ok   css/css-position/position-relative-007.html
+ok   css/css-position/position-relative-008.html
+ok   css/css-position/position-relative-009.html
+ok   css/css-position/position-relative-010.html
+FAIL css/css-position/position-relative-011.html [18000 pixels differ, by 255 at most]
+FAIL css/css-position/position-relative-012.html [18000 pixels differ, by 255 at most]
+FAIL css/css-position/position-relative-013.html [18000 pixels differ, by 255 at most]
+ok   css/css-position/position-relative-014.html
+FAIL css/css-position/position-relative-empty-inline.html [10000 pixels differ, by 255 at most]
+ok   css/css-position/position-relative-root-percentage-top.html
+ok   css/css-position/position-relative-table-caption.html
+FAIL css/css-position/position-relative-table-tbody-left-absolute-child.html [5576 pixels differ, by 255 at most]
+FAIL css/css-position/position-relative-table-tbody-left.html [3208 pixels differ, by 255 at most]
+FAIL css/css-position/position-relative-table-tbody-top-absolute-child.html [5576 pixels differ, by 255 at most]
+FAIL css/css-position/position-relative-table-tbody-top.html [3208 pixels differ, by 255 at most]
+ok   css/css-position/position-relative-table-td-left.html
+ok   css/css-position/position-relative-table-td-top.html
+FAIL css/css-position/position-relative-table-tfoot-left-absolute-child.html [5576 pixels differ, by 255 at most]
+FAIL css/css-position/position-relative-table-tfoot-left.html [3208 pixels differ, by 255 at most]
+FAIL css/css-position/position-relative-table-tfoot-top-absolute-child.html [3208 pixels differ, by 255 at most]
+FAIL css/css-position/position-relative-table-tfoot-top.html [3208 pixels differ, by 255 at most]
+FAIL css/css-position/position-relative-table-thead-left-absolute-child.html [5576 pixels differ, by 255 at most]
+FAIL css/css-position/position-relative-table-thead-left.html [3208 pixels differ, by 255 at most]
+FAIL css/css-position/position-relative-table-thead-top-absolute-child.html [3208 pixels differ, by 255 at most]
+FAIL css/css-position/position-relative-table-thead-top.html [3208 pixels differ, by 255 at most]
+FAIL css/css-position/position-relative-table-tr-left-absolute-child.html [3208 pixels differ, by 255 at most]
+ok   css/css-position/position-relative-table-tr-left.html
+FAIL css/css-position/position-relative-table-tr-top-absolute-child.html [3208 pixels differ, by 255 at most]
+ok   css/css-position/position-relative-table-tr-top.html
+ok   css/css-position/position-static-001.html
+FAIL css/css-position/replaced-object-backdrop.html [480000 pixels differ, by 255 at most]
+ok   css/css-position/static-position/block-level-absolute-after-static-position-change.html
+FAIL css/css-position/static-position/htb-ltr-ltr.html [2400 pixels differ, by 39 at most]
+FAIL css/css-position/static-position/htb-rtl-rtl.html [9600 pixels differ, by 255 at most]
+FAIL css/css-position/static-position/inline-level-absolute-in-block-level-context-001.html [2500 pixels differ, by 255 at most]
+FAIL css/css-position/static-position/inline-level-absolute-in-block-level-context-002.html [2900 pixels differ, by 255 at most]
+FAIL css/css-position/static-position/inline-level-absolute-in-block-level-context-003.html [2900 pixels differ, by 255 at most]
+ok   css/css-position/static-position/inline-level-absolute-in-block-level-context-004.html
+FAIL css/css-position/static-position/inline-level-absolute-in-block-level-context-005.html [1650 pixels differ, by 255 at most]
+FAIL css/css-position/static-position/inline-level-absolute-in-block-level-context-006.html [2900 pixels differ, by 255 at most]
+ok   css/css-position/static-position/inline-level-absolute-in-block-level-context-007.html
+FAIL css/css-position/static-position/inline-level-absolute-in-block-level-context-008.html [2500 pixels differ, by 255 at most]
+FAIL css/css-position/static-position/inline-level-absolute-in-block-level-context-009.html [5000 pixels differ, by 255 at most]
+FAIL css/css-position/static-position/inline-level-absolute-in-block-level-context-010.html [2500 pixels differ, by 255 at most]
+FAIL css/css-position/static-position/inline-level-absolute-in-block-level-context-011.html [3750 pixels differ, by 255 at most]
+FAIL css/css-position/static-position/inline-level-absolute-in-block-level-context-012.html [5000 pixels differ, by 255 at most]
+ok   css/css-position/static-position/inline-level-absolute-in-block-level-context-013.html
+ok   css/css-position/static-position/inline-level-absolute-in-block-level-context-014.html
+ok   css/css-position/static-position/inline-level-absolute-left-after-static-position-change.html
+ok   css/css-position/static-position/inline-level-absolute-top-after-static-position-change-vertical-rl.html
+ok   css/css-position/static-position/inline-level-absolute-top-after-static-position-change.html
+FAIL css/css-position/static-position/top-layer-box-uses-icb-htb-ltr.html [still waits]
+FAIL css/css-position/static-position/top-layer-box-uses-icb-htb-rtl.html [still waits]
+FAIL css/css-position/static-position/top-layer-box-uses-icb-slr-ltr.html [still waits]
+FAIL css/css-position/static-position/top-layer-box-uses-icb-slr-rtl.html [still waits]
+FAIL css/css-position/static-position/top-layer-box-uses-icb-srl-ltr.html [still waits]
+FAIL css/css-position/static-position/top-layer-box-uses-icb-srl-rtl.html [still waits]
+FAIL css/css-position/static-position/top-layer-box-uses-icb-vlr-ltr.html [still waits]
+FAIL css/css-position/static-position/top-layer-box-uses-icb-vlr-rtl.html [still waits]
+FAIL css/css-position/static-position/top-layer-box-uses-icb-vrl-ltr.html [still waits]
+FAIL css/css-position/static-position/top-layer-box-uses-icb-vrl-rtl.html [still waits]
+FAIL css/css-position/static-position/vlr-ltr-ltr.html [6584 pixels differ, by 255 at most]
+FAIL css/css-position/static-position/vlr-rtl-rtl.html [12300 pixels differ, by 255 at most]
+FAIL css/css-position/static-position/vrl-ltr-ltr.html [6040 pixels differ, by 255 at most]
+FAIL css/css-position/static-position/vrl-rtl-rtl.html [11872 pixels differ, by 255 at most]
+ok   css/css-position/sticky/position-sticky-bottom-002.html
+ok   css/css-position/sticky/position-sticky-bottom-003.html
+ok   css/css-position/sticky/position-sticky-bottom-004.html
+ok   css/css-position/sticky/position-sticky-bottom-005.html
+ok   css/css-position/sticky/position-sticky-bottom-006.html
+ok   css/css-position/sticky/position-sticky-bottom-007.html
+ok   css/css-position/sticky/position-sticky-change-top.html
+FAIL css/css-position/sticky/position-sticky-child-multicolumn.html [8600 pixels differ, by 255 at most]
+FAIL css/css-position/sticky/position-sticky-column-reverse-flex.html [2500 pixels differ, by 255 at most]
+ok   css/css-position/sticky/position-sticky-contained-by-display-table.html
+ok   css/css-position/sticky/position-sticky-escape-scroller-001.html
+ok   css/css-position/sticky/position-sticky-escape-scroller-002.html
+ok   css/css-position/sticky/position-sticky-escape-scroller-003.html
+ok   css/css-position/sticky/position-sticky-escape-scroller-004.html
+ok   css/css-position/sticky/position-sticky-fixed-ancestor-002.html
+ok   css/css-position/sticky/position-sticky-fixed-ancestor-003.html
+ok   css/css-position/sticky/position-sticky-fixed-ancestor-004.html
+ok   css/css-position/sticky/position-sticky-fixed-ancestor-005.html
+ok   css/css-position/sticky/position-sticky-fixed-ancestor-iframe.html
+ok   css/css-position/sticky/position-sticky-fixed-ancestor.html
+ok   css/css-position/sticky/position-sticky-flex-item-001.html
+ok   css/css-position/sticky/position-sticky-flex-item-002.html
+ok   css/css-position/sticky/position-sticky-flex-item-003.html
+ok   css/css-position/sticky/position-sticky-flex-item-004.html
+ok   css/css-position/sticky/position-sticky-flexbox.html
+FAIL css/css-position/sticky/position-sticky-fractional-offset.html [300 pixels differ, by 119 at most]
+ok   css/css-position/sticky/position-sticky-grid.html
+FAIL css/css-position/sticky/position-sticky-hyperlink.html [202 pixels differ, by 255 at most]
+ok   css/css-position/sticky/position-sticky-in-fixed-container.html
+FAIL css/css-position/sticky/position-sticky-inline.html [5625 pixels differ, by 255 at most]
+ok   css/css-position/sticky/position-sticky-left-002.html
+ok   css/css-position/sticky/position-sticky-left-003.html
+ok   css/css-position/sticky/position-sticky-left-004.html
+ok   css/css-position/sticky/position-sticky-left-005.html
+ok   css/css-position/sticky/position-sticky-left-006.html
+ok   css/css-position/sticky/position-sticky-margins-002.html
+ok   css/css-position/sticky/position-sticky-margins-003.html
+FAIL css/css-position/sticky/position-sticky-nested-inline.html [6125 pixels differ, by 255 at most]
+ok   css/css-position/sticky/position-sticky-nested-table.html
+ok   css/css-position/sticky/position-sticky-nested-thead-th.html
+ok   css/css-position/sticky/position-sticky-on-minimum-scale.html
+ok   css/css-position/sticky/position-sticky-overflow-clip-container.html
+FAIL css/css-position/sticky/position-sticky-padding-001.html [42000 pixels differ, by 221 at most]
+FAIL css/css-position/sticky/position-sticky-padding-002.html [42000 pixels differ, by 221 at most]
+ok   css/css-position/sticky/position-sticky-rendering.html
+ok   css/css-position/sticky/position-sticky-right-002.html
+ok   css/css-position/sticky/position-sticky-right-003.html
+ok   css/css-position/sticky/position-sticky-rtl.html
+ok   css/css-position/sticky/position-sticky-scroll-reposition.html
+ok   css/css-position/sticky/position-sticky-scroll-with-clip-and-abspos.html
+ok   css/css-position/sticky/position-sticky-scrolled-remove-sibling-002.html
+ok   css/css-position/sticky/position-sticky-stacking-context-002.html
+ok   css/css-position/sticky/position-sticky-stacking-context.html
+ok   css/css-position/sticky/position-sticky-table-parts.html
+FAIL css/css-position/sticky/position-sticky-table-pixel-rounding.html [281 pixels differ, by 25 at most]
+FAIL css/css-position/sticky/position-sticky-table-td-bottom.html [6250 pixels differ, by 255 at most]
+ok   css/css-position/sticky/position-sticky-table-td-left.html
+ok   css/css-position/sticky/position-sticky-table-td-right.html
+ok   css/css-position/sticky/position-sticky-table-td-subpixel-zoom.html
+FAIL css/css-position/sticky/position-sticky-table-td-top.html [6250 pixels differ, by 255 at most]
+ok   css/css-position/sticky/position-sticky-table-tfoot-bottom.html
+FAIL css/css-position/sticky/position-sticky-table-th-bottom.html [5000 pixels differ, by 255 at most]
+ok   css/css-position/sticky/position-sticky-table-th-left.html
+ok   css/css-position/sticky/position-sticky-table-th-right.html
+FAIL css/css-position/sticky/position-sticky-table-th-top.html [6250 pixels differ, by 255 at most]
+ok   css/css-position/sticky/position-sticky-table-thead-top.html
+ok   css/css-position/sticky/position-sticky-table-tr-bottom.html
+ok   css/css-position/sticky/position-sticky-table-tr-top.html
+ok   css/css-position/sticky/position-sticky-top-002.html
+ok   css/css-position/sticky/position-sticky-top-003.html
+ok   css/css-position/sticky/position-sticky-top-004.html
+ok   css/css-position/sticky/position-sticky-top-005.html
+ok   css/css-position/sticky/position-sticky-top-006.html
+FAIL css/css-position/sticky/position-sticky-top-and-bottom-003.html [10000 pixels differ, by 255 at most]
+FAIL css/css-position/sticky/position-sticky-writing-modes.html [7780 pixels differ, by 255 at most]
+ok   css/css-position/z-index-blend-will-change-overlapping-layers.html

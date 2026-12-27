@@ -1,14 +1,15 @@
-# compat of the Web Platform Tests: 69 of 77 tests in 14 files pass. 9 files are clean, 2 gave no result.
+# compat of the Web Platform Tests: 106 of 115 tests in 14 files pass. 10 files are clean, 0 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 compat/css-style-declaration-alias-enumeration.html 51/51
 compat/historical.html 3/3
 compat/idlharness.window.html 0/1
   - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/compat.idl."
-compat/webkit-box-item-shrink-001.html 0/0 [timeout]
-compat/webkit-box-item-shrink-002.html 0/0 [no result]
+compat/webkit-box-item-shrink-001.html 19/20
+  - .webkit-box 11: assert_equals:  <div class="webkit-box">     <!-- This is a special case: <fieldset> is not compressible          in blink, webkit, or gecko. -->     <fieldset data-expected-width="140">XXXXXXX</field
+compat/webkit-box-item-shrink-002.html 17/18
+  - .webkit-box 11: assert_equals:  <div class="webkit-box">     <!-- This is a special case: <fieldset> is not compressible          in blink, webkit, or gecko. -->     <fieldset data-expected-height="140">XXXXXXX</fiel
 compat/webkit-box-removing-triggering-anonymous-merge.html 1/1
-compat/webkit-box-vertically-centered.html 0/1
-  - Child in vertically centered webkit-box is centered: assert_greater_than: expected a number but got a "undefined"
+compat/webkit-box-vertically-centered.html 1/1
 compat/webkit-device-pixel-ratio-serialization.html 5/5
 compat/webkit-gradient-comma.html 2/2
 compat/webkit-gradient-sign.html 2/2

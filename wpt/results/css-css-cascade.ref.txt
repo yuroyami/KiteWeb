@@ -1,0 +1,47 @@
+# css/css-cascade, reference tests: 37 of 45 look the same as their reference.
+# Made by RefTest.
+ok   css/css-cascade/all-prop-001.html
+ok   css/css-cascade/all-prop-002.html
+ok   css/css-cascade/all-prop-inherit-color.html
+ok   css/css-cascade/all-prop-initial-color.html
+FAIL css/css-cascade/all-prop-initial-visited.html [830 pixels differ, by 128 at most]
+ok   css/css-cascade/all-prop-revert-color.html
+ok   css/css-cascade/all-prop-revert-visited.html
+ok   css/css-cascade/all-prop-unset-color.html
+ok   css/css-cascade/all-prop-unset-visited.html
+ok   css/css-cascade/import-conditional-001.html
+ok   css/css-cascade/import-conditional-002.html
+ok   css/css-cascade/import-removal.html
+FAIL css/css-cascade/important-prop.html [3600 pixels differ, by 255 at most]
+ok   css/css-cascade/initial-background-color.html
+ok   css/css-cascade/initial-color-background-001.html
+ok   css/css-cascade/layer-media-toggle.html
+ok   css/css-cascade/layer-slotted-rule.html
+ok   css/css-cascade/layer-stylesheet-sharing-important.html
+ok   css/css-cascade/layer-stylesheet-sharing.html
+ok   css/css-cascade/revert-layer-001.html
+ok   css/css-cascade/revert-layer-002.html
+FAIL css/css-cascade/revert-layer-003.html [10000 pixels differ, by 255 at most]
+ok   css/css-cascade/revert-layer-004.html
+FAIL css/css-cascade/revert-layer-005.html [10000 pixels differ, by 255 at most]
+ok   css/css-cascade/revert-layer-006.html
+ok   css/css-cascade/revert-layer-007.html
+ok   css/css-cascade/revert-layer-009.html
+ok   css/css-cascade/revert-layer-010.html
+ok   css/css-cascade/revert-layer-011.html
+ok   css/css-cascade/revert-layer-012.html
+ok   css/css-cascade/revert-layer-013.html
+ok   css/css-cascade/revert-layer-014.html
+ok   css/css-cascade/revert-layer-015.html
+ok   css/css-cascade/revert-val-001.html
+ok   css/css-cascade/revert-val-002.html
+ok   css/css-cascade/scope-featureless.html
+FAIL css/css-cascade/scope-part.html [440800 pixels differ, by 255 at most]
+FAIL css/css-cascade/scope-placeholder.html [311 pixels differ, by 255 at most]
+ok   css/css-cascade/scope-pseudo-element.html
+FAIL css/css-cascade/scope-shadow-sharing.html [18960 pixels differ, by 255 at most]
+ok   css/css-cascade/scope-slotted.html
+ok   css/css-cascade/scope-ua-shadow-host.html
+FAIL css/css-cascade/scope-visited.html [3145 pixels differ, by 238 at most]
+ok   css/css-cascade/unset-val-001.html
+ok   css/css-cascade/unset-val-002.html

@@ -1,0 +1,207 @@
+# css/css-lists, reference tests: 114 of 205 look the same as their reference.
+# Made by RefTest.
+ok   css/css-lists/add-inline-child-after-marker-001.html
+ok   css/css-lists/add-inline-child-after-marker-002.html
+ok   css/css-lists/change-list-descendant-display.html
+ok   css/css-lists/change-list-style-position-001.html
+ok   css/css-lists/change-list-style-position-002.html
+ok   css/css-lists/change-list-style-position-003.html
+ok   css/css-lists/change-list-style-type-001.html
+ok   css/css-lists/change-list-style-type-002.html
+ok   css/css-lists/content-property/marker-text-matches-armenian.html
+ok   css/css-lists/content-property/marker-text-matches-circle.html
+ok   css/css-lists/content-property/marker-text-matches-decimal-leading-zero.html
+ok   css/css-lists/content-property/marker-text-matches-decimal.html
+ok   css/css-lists/content-property/marker-text-matches-disc.html
+ok   css/css-lists/content-property/marker-text-matches-georgian.html
+FAIL css/css-lists/content-property/marker-text-matches-lower-greek.html [257 pixels differ, by 2 at most]
+FAIL css/css-lists/content-property/marker-text-matches-lower-latin.html [278 pixels differ, by 2 at most]
+FAIL css/css-lists/content-property/marker-text-matches-lower-roman.html [251 pixels differ, by 2 at most]
+ok   css/css-lists/content-property/marker-text-matches-square.html
+FAIL css/css-lists/content-property/marker-text-matches-upper-latin.html [256 pixels differ, by 2 at most]
+ok   css/css-lists/content-property/marker-text-matches-upper-roman.html
+ok   css/css-lists/counter-001.html
+ok   css/css-lists/counter-002.html
+ok   css/css-lists/counter-003.html
+ok   css/css-lists/counter-004.html
+FAIL css/css-lists/counter-increment-box-generated-before-counter.html [46 pixels differ, by 255 at most]
+ok   css/css-lists/counter-increment-box-generated-update.html
+ok   css/css-lists/counter-increment-inside-display-contents.html
+ok   css/css-lists/counter-invalid.htm
+ok   css/css-lists/counter-list-item-2.html
+ok   css/css-lists/counter-list-item-3.html
+ok   css/css-lists/counter-list-item-slot-order.html
+FAIL css/css-lists/counter-list-item.html [3896 pixels differ, by 255 at most]
+FAIL css/css-lists/counter-order-display-contents.html [121 pixels differ, by 254 at most]
+FAIL css/css-lists/counter-reset-increment-overflow-underflow.html [2289 pixels differ, by 255 at most]
+FAIL css/css-lists/counter-reset-increment-set-display-contents.html [176 pixels differ, by 255 at most]
+ok   css/css-lists/counter-reset-increment-set-display-none.html
+ok   css/css-lists/counter-reset-inside-display-contents.html
+FAIL css/css-lists/counter-reset-reversed-display-none.html [186 pixels differ, by 255 at most]
+FAIL css/css-lists/counter-reset-reversed-list-item-start.html [101 pixels differ, by 255 at most]
+FAIL css/css-lists/counter-reset-reversed-list-item.html [50 pixels differ, by 245 at most]
+FAIL css/css-lists/counter-reset-reversed-multiple.html [412 pixels differ, by 255 at most]
+FAIL css/css-lists/counter-reset-reversed-nested.html [1589 pixels differ, by 255 at most]
+ok   css/css-lists/counter-reset-reversed-not-list-item-start.html
+FAIL css/css-lists/counter-reset-reversed-not-list-item.html [139 pixels differ, by 255 at most]
+FAIL css/css-lists/counter-reset-reversed-pseudo-001.html [558 pixels differ, by 255 at most]
+FAIL css/css-lists/counter-reset-reversed-pseudo-002.html [94 pixels differ, by 255 at most]
+FAIL css/css-lists/counter-reset-reversed-pseudo-003.html [310 pixels differ, by 255 at most]
+FAIL css/css-lists/counter-reset-reversed-siblings-001a.html [190 pixels differ, by 255 at most]
+FAIL css/css-lists/counter-reset-reversed-siblings-001b.html [190 pixels differ, by 255 at most]
+FAIL css/css-lists/counter-reset-reversed-siblings-002.html [183 pixels differ, by 255 at most]
+FAIL css/css-lists/counter-reset-reversed-siblings-003.html [190 pixels differ, by 255 at most]
+FAIL css/css-lists/counter-reset-reversed-siblings-004.html [979 pixels differ, by 255 at most]
+FAIL css/css-lists/counter-reset-reversed-with-regular.html [179 pixels differ, by 255 at most]
+ok   css/css-lists/counter-set-001.html
+FAIL css/css-lists/counter-set-002.html [7721 pixels differ, by 255 at most]
+FAIL css/css-lists/counter-slot-order-scoping.html [328 pixels differ, by 255 at most]
+FAIL css/css-lists/counter-slot-order.html [121 pixels differ, by 254 at most]
+ok   css/css-lists/counters-001.html
+ok   css/css-lists/counters-002.html
+ok   css/css-lists/counters-003.html
+ok   css/css-lists/counters-004.html
+ok   css/css-lists/counters-005.html
+ok   css/css-lists/counters-006.html
+ok   css/css-lists/counters-scope-001.html
+FAIL css/css-lists/counters-scope-002.html [1983 pixels differ, by 255 at most]
+FAIL css/css-lists/counters-scope-003.html [418 pixels differ, by 255 at most]
+ok   css/css-lists/counters-scope-004.html
+ok   css/css-lists/deep-pseudo-element-remove-update.html
+ok   css/css-lists/details-open.html
+FAIL css/css-lists/foo-counter-reversed-006a.html [1941 pixels differ, by 252 at most]
+FAIL css/css-lists/foo-counter-reversed-006b.html [1941 pixels differ, by 252 at most]
+FAIL css/css-lists/foo-counter-reversed-006c.html [1941 pixels differ, by 252 at most]
+FAIL css/css-lists/foo-counter-reversed-006d.html [1941 pixels differ, by 252 at most]
+FAIL css/css-lists/foo-counter-reversed-006e.html [1941 pixels differ, by 252 at most]
+FAIL css/css-lists/foo-counter-reversed-007a.html [5322 pixels differ, by 254 at most]
+FAIL css/css-lists/foo-counter-reversed-007b.html [5322 pixels differ, by 254 at most]
+FAIL css/css-lists/foo-counter-reversed-008a.html [1135 pixels differ, by 251 at most]
+FAIL css/css-lists/foo-counter-reversed-008b.html [1135 pixels differ, by 251 at most]
+FAIL css/css-lists/foo-counter-reversed-009a.html [2476 pixels differ, by 253 at most]
+FAIL css/css-lists/foo-counter-reversed-009b.html [2476 pixels differ, by 253 at most]
+ok   css/css-lists/implicit-and-explicit-list-item-counters.html
+FAIL css/css-lists/inline-block-list-marker.html [19244 pixels differ, by 255 at most]
+FAIL css/css-lists/inline-block-list.html [19034 pixels differ, by 255 at most]
+FAIL css/css-lists/inline-list-marker.html [29376 pixels differ, by 255 at most]
+FAIL css/css-lists/inline-list-with-table-child.html [34201 pixels differ, by 255 at most]
+FAIL css/css-lists/inline-list.html [25375 pixels differ, by 255 at most]
+ok   css/css-lists/inside-marker-with-block-in-inline.html
+FAIL css/css-lists/li-insert-child.html [388 pixels differ, by 2 at most]
+ok   css/css-lists/li-list-item-counter-001.html
+ok   css/css-lists/li-list-item-counter-002.html
+ok   css/css-lists/li-list-item-counter-003.html
+ok   css/css-lists/li-list-item-counter-004.html
+ok   css/css-lists/li-list-item-counter-005.html
+ok   css/css-lists/li-value-counter-reset-001.html
+ok   css/css-lists/li-value-counter-reset-002.html
+FAIL css/css-lists/li-value-reversed-001.html [120 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-002.html [337 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-003.html [264 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-004.html [138 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-005.html [154 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-006a.html [1778 pixels differ, by 251 at most]
+FAIL css/css-lists/li-value-reversed-006b.html [1940 pixels differ, by 252 at most]
+FAIL css/css-lists/li-value-reversed-006c.html [1778 pixels differ, by 251 at most]
+FAIL css/css-lists/li-value-reversed-006d.html [1896 pixels differ, by 251 at most]
+FAIL css/css-lists/li-value-reversed-006e.html [1896 pixels differ, by 251 at most]
+FAIL css/css-lists/li-value-reversed-007a.html [5177 pixels differ, by 254 at most]
+FAIL css/css-lists/li-value-reversed-007b.html [5177 pixels differ, by 254 at most]
+FAIL css/css-lists/li-value-reversed-008a.html [756 pixels differ, by 245 at most]
+FAIL css/css-lists/li-value-reversed-008b.html [756 pixels differ, by 245 at most]
+FAIL css/css-lists/li-value-reversed-009a.html [1884 pixels differ, by 253 at most]
+FAIL css/css-lists/li-value-reversed-009b.html [1884 pixels differ, by 253 at most]
+FAIL css/css-lists/li-value-reversed-010.html [197 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-011.html [179 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-012.html [182 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-013.html [70 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-014.html [262 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-015.html [231 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-016.html [77 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-017.html [70 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-018.html [140 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-019.html [208 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-020.html [148 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-021.html [134 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-022.html [219 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-023.html [130 pixels differ, by 255 at most]
+ok   css/css-lists/li-value-reversed-024.html
+ok   css/css-lists/li-value-reversed-025.html
+FAIL css/css-lists/li-value-reversed-026.html [130 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-027.html [179 pixels differ, by 255 at most]
+FAIL css/css-lists/li-value-reversed-028.html [130 pixels differ, by 255 at most]
+ok   css/css-lists/li-value-reversed-029.html
+ok   css/css-lists/li-value-reversed-030.html
+ok   css/css-lists/li-with-height-001.html
+ok   css/css-lists/li-with-overflow-hidden-change-list-style-position-001.html
+ok   css/css-lists/list-and-block-in-inline.html
+ok   css/css-lists/list-and-flex-001.html
+ok   css/css-lists/list-and-grid-001.html
+ok   css/css-lists/list-item-definition.html
+ok   css/css-lists/list-item-dynamic-padding.html
+ok   css/css-lists/list-marker-alignment.html
+ok   css/css-lists/list-marker-counter-style-fallback-rtl.html
+FAIL css/css-lists/list-marker-counter-style-mutation.html [59 pixels differ, by 249 at most]
+ok   css/css-lists/list-marker-font-size-mutation.html
+FAIL css/css-lists/list-marker-paint-order.html [36 pixels differ, by 128 at most]
+ok   css/css-lists/list-marker-rtl-string-width.html
+ok   css/css-lists/list-marker-symbol-bidi.html
+ok   css/css-lists/list-marker-with-lineheight-and-overflow-hidden-001.html
+FAIL css/css-lists/list-style-image-gradients-dynamic.html [100 pixels differ, by 255 at most]
+FAIL css/css-lists/list-style-image-gradients.html [304 pixels differ, by 255 at most]
+ok   css/css-lists/list-style-image-zoom-dynamic.html
+ok   css/css-lists/list-style-position-001.html
+ok   css/css-lists/list-style-type-decimal-line-height.html
+ok   css/css-lists/list-style-type-decimal-vertical-lr.html
+ok   css/css-lists/list-style-type-decimal-vertical-rl.html
+ok   css/css-lists/list-style-type-string-001a.html
+ok   css/css-lists/list-style-type-string-001b.html
+ok   css/css-lists/list-style-type-string-002.html
+ok   css/css-lists/list-style-type-string-003.html
+ok   css/css-lists/list-style-type-string-004.html
+ok   css/css-lists/list-style-type-string-005a.html
+ok   css/css-lists/list-style-type-string-005b.html
+ok   css/css-lists/list-style-type-string-006.html
+ok   css/css-lists/list-style-type-string-007.html
+ok   css/css-lists/list-type-none-style-image.html
+ok   css/css-lists/list-with-image-display-changed-001.html
+FAIL css/css-lists/marker-counter.html [1331 pixels differ, by 255 at most]
+ok   css/css-lists/marker-direction-does-not-move-box.html
+FAIL css/css-lists/marker-dynamic-content-change.html [310 pixels differ, by 255 at most]
+FAIL css/css-lists/marker-quotes.html [217 pixels differ, by 255 at most]
+FAIL css/css-lists/marker-webkit-text-fill-color.html [220 pixels differ, by 255 at most]
+FAIL css/css-lists/nested-marker-dynamic.html [527 pixels differ, by 255 at most]
+FAIL css/css-lists/nested-marker-styling.html [6616 pixels differ, by 255 at most]
+FAIL css/css-lists/nested-marker.html [226 pixels differ, by 255 at most]
+ok   css/css-lists/ol-change-display-type.html
+ok   css/css-lists/outside-marker-added-to-multicol-list-item.html
+ok   css/css-lists/outside-marker-after-empty-writing-mode-root.html
+ok   css/css-lists/outside-marker-alignment-with-block-content.html
+ok   css/css-lists/outside-marker-container-becomes-boundary.html
+ok   css/css-lists/outside-marker-container-changed-by-float-style.html
+ok   css/css-lists/outside-marker-container-changed-by-inline-content.html
+ok   css/css-lists/outside-marker-container-changed-by-inserted-block.html
+ok   css/css-lists/outside-marker-container-changed-by-inserted-text.html
+ok   css/css-lists/outside-marker-container-changed-in-nested-block.html
+ok   css/css-lists/outside-marker-container-moves-deeper.html
+ok   css/css-lists/outside-marker-container-removed.html
+ok   css/css-lists/outside-marker-covered-by-relpos-block-link.html
+ok   css/css-lists/outside-marker-from-inside-position.html
+ok   css/css-lists/outside-marker-in-multicol-relpos-content.html
+ok   css/css-lists/outside-marker-list-item-becomes-multicol.html
+ok   css/css-lists/outside-marker-multicol-destroyed.html
+ok   css/css-lists/outside-marker-nested-align-content.html
+ok   css/css-lists/outside-marker-nested-line-root-padding.html
+ok   css/css-lists/outside-marker-nested-shared-container.html
+ok   css/css-lists/outside-marker-on-line-in-other-direction.html
+ok   css/css-lists/outside-marker-position-with-cached-line-content.html
+ok   css/css-lists/outside-marker-rtl.html
+ok   css/css-lists/outside-marker-skips-out-of-flow-first-child.html
+FAIL css/css-lists/outside-marker-taller-than-content.html [74720 pixels differ, by 255 at most]
+ok   css/css-lists/outside-marker-with-align-content.html
+ok   css/css-lists/outside-marker-with-block-in-nested-inline.html
+ok   css/css-lists/outside-marker-with-float-in-content.html
+ok   css/css-lists/outside-marker-with-hr-content.html
+ok   css/css-lists/outside-marker-with-relpos-block-content.html
+ok   css/css-lists/outside-marker-with-text-indent.html
+ok   css/css-lists/pseudo-element-remove-update.html

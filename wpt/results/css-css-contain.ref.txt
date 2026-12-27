@@ -1,0 +1,441 @@
+# css/css-contain, reference tests: 297 of 439 look the same as their reference.
+# Made by RefTest.
+FAIL css/css-contain/contain-animation-001.html [18125 pixels differ, by 255 at most]
+ok   css/css-contain/contain-body-bg-001.html
+ok   css/css-contain/contain-body-bg-002.html
+ok   css/css-contain/contain-body-bg-003.html
+ok   css/css-contain/contain-body-bg-004.html
+ok   css/css-contain/contain-body-dir-001.html
+ok   css/css-contain/contain-body-dir-002.html
+ok   css/css-contain/contain-body-dir-003.html
+ok   css/css-contain/contain-body-dir-004.html
+ok   css/css-contain/contain-body-overflow-001.html
+FAIL css/css-contain/contain-body-overflow-002.html [40000 pixels differ, by 255 at most]
+ok   css/css-contain/contain-body-overflow-003.html
+ok   css/css-contain/contain-body-overflow-004.html
+ok   css/css-contain/contain-body-t-o-001.html
+ok   css/css-contain/contain-body-t-o-002.html
+ok   css/css-contain/contain-body-t-o-003.html
+ok   css/css-contain/contain-body-t-o-004.html
+ok   css/css-contain/contain-body-w-m-001.html
+ok   css/css-contain/contain-body-w-m-002.html
+ok   css/css-contain/contain-body-w-m-003.html
+ok   css/css-contain/contain-body-w-m-004.html
+ok   css/css-contain/contain-content-001.html
+ok   css/css-contain/contain-content-002.html
+ok   css/css-contain/contain-content-003.html
+ok   css/css-contain/contain-content-004.html
+FAIL css/css-contain/contain-content-011.html [679 pixels differ, by 255 at most]
+ok   css/css-contain/contain-html-bg-001.html
+ok   css/css-contain/contain-html-bg-002.html
+ok   css/css-contain/contain-html-bg-003.html
+ok   css/css-contain/contain-html-bg-004.html
+ok   css/css-contain/contain-html-dir-001.html
+ok   css/css-contain/contain-html-dir-002.html
+ok   css/css-contain/contain-html-dir-003.html
+ok   css/css-contain/contain-html-dir-004.html
+ok   css/css-contain/contain-html-overflow-001.html
+ok   css/css-contain/contain-html-overflow-002.html
+ok   css/css-contain/contain-html-overflow-003.html
+ok   css/css-contain/contain-html-overflow-004.html
+ok   css/css-contain/contain-html-t-o-001.html
+ok   css/css-contain/contain-html-t-o-002.html
+ok   css/css-contain/contain-html-t-o-003.html
+ok   css/css-contain/contain-html-t-o-004.html
+ok   css/css-contain/contain-html-w-m-001.html
+ok   css/css-contain/contain-html-w-m-002.html
+ok   css/css-contain/contain-html-w-m-003.html
+ok   css/css-contain/contain-html-w-m-004.html
+FAIL css/css-contain/contain-inline-size-bfc-floats-001.html [8000 pixels differ, by 255 at most]
+ok   css/css-contain/contain-inline-size-bfc-floats-002.html
+ok   css/css-contain/contain-inline-size-fieldset.html
+ok   css/css-contain/contain-inline-size-flex.html
+ok   css/css-contain/contain-inline-size-flexitem.html
+ok   css/css-contain/contain-inline-size-grid-auto-fit.html
+ok   css/css-contain/contain-inline-size-grid-indefinite-height-min-height-flex-row.html
+ok   css/css-contain/contain-inline-size-grid-stretches-auto-rows.html
+ok   css/css-contain/contain-inline-size-grid.html
+FAIL css/css-contain/contain-inline-size-intrinsic.html [10000 pixels differ, by 255 at most]
+ok   css/css-contain/contain-inline-size-legend.html
+ok   css/css-contain/contain-inline-size-multicol.html
+ok   css/css-contain/contain-inline-size-regular-container.html
+ok   css/css-contain/contain-inline-size-removed.html
+ok   css/css-contain/contain-inline-size-table.html
+ok   css/css-contain/contain-inline-size-vertical-rl-.html
+ok   css/css-contain/contain-layout-001.html
+ok   css/css-contain/contain-layout-002.html
+ok   css/css-contain/contain-layout-003.html
+ok   css/css-contain/contain-layout-004.html
+ok   css/css-contain/contain-layout-005.html
+ok   css/css-contain/contain-layout-006.html
+ok   css/css-contain/contain-layout-007.html
+ok   css/css-contain/contain-layout-009.html
+ok   css/css-contain/contain-layout-010.html
+ok   css/css-contain/contain-layout-011.html
+ok   css/css-contain/contain-layout-012.html
+ok   css/css-contain/contain-layout-013.html
+ok   css/css-contain/contain-layout-014.html
+ok   css/css-contain/contain-layout-016.html
+FAIL css/css-contain/contain-layout-017.html [74 pixels differ, by 215 at most]
+FAIL css/css-contain/contain-layout-018.html [192 pixels differ, by 255 at most]
+ok   css/css-contain/contain-layout-019.html
+ok   css/css-contain/contain-layout-020.html
+ok   css/css-contain/contain-layout-021.html
+ok   css/css-contain/contain-layout-baseline-001.html
+ok   css/css-contain/contain-layout-baseline-002.html
+ok   css/css-contain/contain-layout-baseline-003.html
+FAIL css/css-contain/contain-layout-baseline-004.html [4000 pixels differ, by 255 at most]
+ok   css/css-contain/contain-layout-baseline-005.html
+FAIL css/css-contain/contain-layout-baseline-006.html [908 pixels differ, by 5 at most]
+ok   css/css-contain/contain-layout-breaks-001.html
+ok   css/css-contain/contain-layout-breaks-002.html
+ok   css/css-contain/contain-layout-cell-001.html
+ok   css/css-contain/contain-layout-cell-002.html
+ok   css/css-contain/contain-layout-containing-block-absolute-001.html
+FAIL css/css-contain/contain-layout-containing-block-absolute-002.html [10000 pixels differ, by 255 at most]
+ok   css/css-contain/contain-layout-containing-block-fixed-001.html
+ok   css/css-contain/contain-layout-dynamic-004.html
+ok   css/css-contain/contain-layout-dynamic-005.html
+ok   css/css-contain/contain-layout-flexbox-001.html
+ok   css/css-contain/contain-layout-formatting-context-float-001.html
+ok   css/css-contain/contain-layout-formatting-context-margin-001.html
+ok   css/css-contain/contain-layout-grid-001.html
+ok   css/css-contain/contain-layout-ifc-022.html
+ok   css/css-contain/contain-layout-ignored-cases-ib-split-001.html
+ok   css/css-contain/contain-layout-ignored-cases-no-principal-box-001.html
+ok   css/css-contain/contain-layout-ignored-cases-no-principal-box-002.html
+ok   css/css-contain/contain-layout-ignored-cases-no-principal-box-003.html
+ok   css/css-contain/contain-layout-independent-formatting-context-001.html
+ok   css/css-contain/contain-layout-independent-formatting-context-002.html
+ok   css/css-contain/contain-layout-independent-formatting-context-003.html
+FAIL css/css-contain/contain-layout-ink-overflow-013.html [5556 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-layout-ink-overflow-014.html [5544 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-layout-ink-overflow-015.html [5556 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-layout-ink-overflow-016.html [5544 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-layout-ink-overflow-017.html [5544 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-layout-ink-overflow-018.html [5544 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-layout-ink-overflow-019.html [10000 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-layout-ink-overflow-020.html [10000 pixels differ, by 255 at most]
+ok   css/css-contain/contain-layout-overflow-001.html
+ok   css/css-contain/contain-layout-overflow-002.html
+ok   css/css-contain/contain-layout-size-003.html
+ok   css/css-contain/contain-layout-stacking-context-001.html
+ok   css/css-contain/contain-layout-suppress-baseline-001.html
+ok   css/css-contain/contain-layout-suppress-baseline-002.html
+ok   css/css-contain/contain-paint-001.html
+ok   css/css-contain/contain-paint-002.html
+ok   css/css-contain/contain-paint-004.html
+ok   css/css-contain/contain-paint-005.html
+ok   css/css-contain/contain-paint-006.html
+ok   css/css-contain/contain-paint-007.html
+FAIL css/css-contain/contain-paint-008.html [524 pixels differ, by 255 at most]
+ok   css/css-contain/contain-paint-009.html
+ok   css/css-contain/contain-paint-010.html
+ok   css/css-contain/contain-paint-011.html
+ok   css/css-contain/contain-paint-012.html
+ok   css/css-contain/contain-paint-014.html
+ok   css/css-contain/contain-paint-015.html
+ok   css/css-contain/contain-paint-016.html
+ok   css/css-contain/contain-paint-017.html
+ok   css/css-contain/contain-paint-018.html
+ok   css/css-contain/contain-paint-019.html
+ok   css/css-contain/contain-paint-020.html
+ok   css/css-contain/contain-paint-021.html
+ok   css/css-contain/contain-paint-022.html
+ok   css/css-contain/contain-paint-023.html
+ok   css/css-contain/contain-paint-024.html
+ok   css/css-contain/contain-paint-025.html
+ok   css/css-contain/contain-paint-026.html
+ok   css/css-contain/contain-paint-047.html
+ok   css/css-contain/contain-paint-048.html
+ok   css/css-contain/contain-paint-050.html
+ok   css/css-contain/contain-paint-baseline-001.html
+ok   css/css-contain/contain-paint-cell-001.html
+ok   css/css-contain/contain-paint-cell-002.html
+ok   css/css-contain/contain-paint-change-opacity.html
+ok   css/css-contain/contain-paint-clip-001.html
+ok   css/css-contain/contain-paint-clip-002.html
+ok   css/css-contain/contain-paint-clip-003.html
+ok   css/css-contain/contain-paint-clip-004.html
+FAIL css/css-contain/contain-paint-clip-005.html [25 pixels differ, by 128 at most]
+ok   css/css-contain/contain-paint-clip-006.html
+ok   css/css-contain/contain-paint-clip-011.html
+ok   css/css-contain/contain-paint-clip-012.html
+ok   css/css-contain/contain-paint-clip-013.html
+ok   css/css-contain/contain-paint-clip-014.html
+ok   css/css-contain/contain-paint-clip-015.html
+ok   css/css-contain/contain-paint-clip-016.html
+ok   css/css-contain/contain-paint-clip-017.html
+ok   css/css-contain/contain-paint-clip-018.html
+ok   css/css-contain/contain-paint-clip-019.html
+ok   css/css-contain/contain-paint-containing-block-absolute-001.html
+ok   css/css-contain/contain-paint-containing-block-fixed-001.html
+ok   css/css-contain/contain-paint-dynamic-002.html
+ok   css/css-contain/contain-paint-dynamic-003.html
+ok   css/css-contain/contain-paint-dynamic-004.html
+ok   css/css-contain/contain-paint-dynamic-005.html
+ok   css/css-contain/contain-paint-formatting-context-float-001.html
+ok   css/css-contain/contain-paint-formatting-context-margin-001.html
+ok   css/css-contain/contain-paint-ifc-011.html
+ok   css/css-contain/contain-paint-ignored-cases-ib-split-001.html
+ok   css/css-contain/contain-paint-ignored-cases-internal-table-001a.html
+ok   css/css-contain/contain-paint-ignored-cases-internal-table-001b.html
+ok   css/css-contain/contain-paint-ignored-cases-no-principal-box-001.html
+ok   css/css-contain/contain-paint-ignored-cases-ruby-containing-block-001.html
+ok   css/css-contain/contain-paint-ignored-cases-ruby-stacking-and-clipping-001.html
+ok   css/css-contain/contain-paint-independent-formatting-context-001.html
+ok   css/css-contain/contain-paint-independent-formatting-context-002.html
+ok   css/css-contain/contain-paint-independent-formatting-context-003.html
+ok   css/css-contain/contain-paint-single-axis-overflow-clip.html
+ok   css/css-contain/contain-paint-size-001.html
+ok   css/css-contain/contain-paint-size-002.html
+ok   css/css-contain/contain-paint-size-003.html
+ok   css/css-contain/contain-paint-stacking-context-001a.html
+ok   css/css-contain/contain-paint-stacking-context-001b.html
+ok   css/css-contain/contain-paint-table-001.html
+FAIL css/css-contain/contain-paint-table-002.html [6511 pixels differ, by 255 at most]
+ok   css/css-contain/contain-size-001.html
+ok   css/css-contain/contain-size-002.html
+ok   css/css-contain/contain-size-003.html
+ok   css/css-contain/contain-size-004.html
+ok   css/css-contain/contain-size-005.html
+FAIL css/css-contain/contain-size-006.html [240 pixels differ, by 255 at most]
+ok   css/css-contain/contain-size-007.html
+ok   css/css-contain/contain-size-008.html
+ok   css/css-contain/contain-size-009.html
+ok   css/css-contain/contain-size-010.html
+ok   css/css-contain/contain-size-011.html
+ok   css/css-contain/contain-size-012.html
+ok   css/css-contain/contain-size-012b.html
+FAIL css/css-contain/contain-size-013.html [18100 pixels differ, by 255 at most]
+ok   css/css-contain/contain-size-014.html
+ok   css/css-contain/contain-size-021.html
+ok   css/css-contain/contain-size-023.html
+ok   css/css-contain/contain-size-025.html
+ok   css/css-contain/contain-size-027.html
+FAIL css/css-contain/contain-size-041.html [40400 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-042.html [40400 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-051.html [1620 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-052.html [1620 pixels differ, by 255 at most]
+ok   css/css-contain/contain-size-056.html
+ok   css/css-contain/contain-size-061.html
+ok   css/css-contain/contain-size-062.html
+ok   css/css-contain/contain-size-063.html
+FAIL css/css-contain/contain-size-064.html [1508 pixels differ, by 255 at most]
+ok   css/css-contain/contain-size-baseline-001.html
+ok   css/css-contain/contain-size-block-001.html
+ok   css/css-contain/contain-size-block-002.html
+ok   css/css-contain/contain-size-block-003.html
+ok   css/css-contain/contain-size-block-004.html
+ok   css/css-contain/contain-size-borders.html
+FAIL css/css-contain/contain-size-breaks-001.html [9600 pixels differ, by 255 at most]
+ok   css/css-contain/contain-size-button-001.html
+FAIL css/css-contain/contain-size-button-002.html [25524 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-fieldset-001.html [690 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-fieldset-002.html [94 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-fieldset-003.html [13346 pixels differ, by 255 at most]
+ok   css/css-contain/contain-size-fieldset-004.html
+FAIL css/css-contain/contain-size-flex-001.html [234176 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-flexbox-001.html [370 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-flexbox-002.html [8 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-grid-001.html [370 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-grid-002.html [10000 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-grid-005.html [234176 pixels differ, by 255 at most]
+ok   css/css-contain/contain-size-grid-indefinite-height-min-height-flex-row.html
+ok   css/css-contain/contain-size-grid-stretches-auto-rows.html
+ok   css/css-contain/contain-size-inline-block-001.html
+ok   css/css-contain/contain-size-inline-block-002.html
+ok   css/css-contain/contain-size-inline-block-003.html
+ok   css/css-contain/contain-size-inline-block-004.html
+FAIL css/css-contain/contain-size-inline-flex-001.html [15010 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-min-height-margin-001.html [10000 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-monolithic-001.html [4600 pixels differ, by 255 at most]
+ok   css/css-contain/contain-size-monolithic-002.html
+FAIL css/css-contain/contain-size-multicol-001.html [10000 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-multicol-002.html [140904 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-multicol-003.html [21449 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-multicol-004.html [30000 pixels differ, by 255 at most]
+ok   css/css-contain/contain-size-removed.html
+FAIL css/css-contain/contain-size-replaced-001.html [14150 pixels differ, by 255 at most]
+ok   css/css-contain/contain-size-replaced-002.html
+FAIL css/css-contain/contain-size-replaced-003a.html [26642 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-replaced-003b.html [26642 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-replaced-003c.html [26642 pixels differ, by 255 at most]
+ok   css/css-contain/contain-size-replaced-004.html
+ok   css/css-contain/contain-size-replaced-005.html
+ok   css/css-contain/contain-size-replaced-006.html
+ok   css/css-contain/contain-size-replaced-007.html
+ok   css/css-contain/contain-size-scrollbars-001.html
+FAIL css/css-contain/contain-size-scrollbars-002.html [180 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-size-scrollbars-003.html [180 pixels differ, by 255 at most]
+ok   css/css-contain/contain-size-scrollbars-004.html
+ok   css/css-contain/contain-size-select-001.html
+ok   css/css-contain/contain-size-select-002.html
+ok   css/css-contain/contain-size-select-elem-001.html
+ok   css/css-contain/contain-size-select-elem-002.html
+FAIL css/css-contain/contain-size-select-elem-003.html [1410 pixels differ, by 137 at most]
+FAIL css/css-contain/contain-size-select-elem-004.html [264 pixels differ, by 137 at most]
+FAIL css/css-contain/contain-size-select-elem-005.html [1080 pixels differ, by 137 at most]
+ok   css/css-contain/contain-size-table-caption-001.html
+ok   css/css-contain/contain-strict-001.html
+ok   css/css-contain/contain-strict-002.html
+ok   css/css-contain/contain-strict-003.html
+FAIL css/css-contain/contain-strict-011.html [791 pixels differ, by 255 at most]
+ok   css/css-contain/contain-style-baseline-001.html
+ok   css/css-contain/contain-style-breaks-001.html
+ok   css/css-contain/contain-style-breaks-002.html
+ok   css/css-contain/contain-style-breaks-003.html
+ok   css/css-contain/contain-style-breaks-004.html
+ok   css/css-contain/contain-style-breaks-005.html
+FAIL css/css-contain/contain-style-counters-001.html [722 pixels differ, by 255 at most]
+ok   css/css-contain/contain-style-counters-002.html
+FAIL css/css-contain/contain-style-counters-003.html [738 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-style-counters-004.html [410 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-style-counters-005.html [494 pixels differ, by 255 at most]
+ok   css/css-contain/contain-style-dynamic-002.html
+ok   css/css-contain/contain-style-ol-ordinal-li-container.html
+FAIL css/css-contain/contain-style-ol-ordinal-pseudo-reversed.html [2157 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-style-ol-ordinal-pseudo.html [1165 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-style-ol-ordinal-reversed.html [438 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-style-ol-ordinal-start-reversed.html [506 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-style-ol-ordinal-start.html [298 pixels differ, by 255 at most]
+FAIL css/css-contain/contain-style-ol-ordinal.html [266 pixels differ, by 255 at most]
+ok   css/css-contain/contain-subgrid-001.html
+ok   css/css-contain/container-iframe-resize-events.html
+FAIL css/css-contain/content-visibility/content-visibility-001.html [4561 pixels differ, by 230 at most]
+ok   css/css-contain/content-visibility/content-visibility-002.html
+FAIL css/css-contain/content-visibility/content-visibility-003.html [10000 pixels differ, by 255 at most]
+ok   css/css-contain/content-visibility/content-visibility-004.html
+FAIL css/css-contain/content-visibility/content-visibility-005.html [3993 pixels differ, by 230 at most]
+FAIL css/css-contain/content-visibility/content-visibility-006.html [3993 pixels differ, by 230 at most]
+FAIL css/css-contain/content-visibility/content-visibility-007.html [3993 pixels differ, by 230 at most]
+FAIL css/css-contain/content-visibility/content-visibility-008.html [3993 pixels differ, by 230 at most]
+FAIL css/css-contain/content-visibility/content-visibility-009.html [3993 pixels differ, by 230 at most]
+FAIL css/css-contain/content-visibility/content-visibility-010.html [3284 pixels differ, by 230 at most]
+FAIL css/css-contain/content-visibility/content-visibility-011.html [3386 pixels differ, by 230 at most]
+ok   css/css-contain/content-visibility/content-visibility-012.html
+ok   css/css-contain/content-visibility/content-visibility-013.html
+ok   css/css-contain/content-visibility/content-visibility-014.html
+FAIL css/css-contain/content-visibility/content-visibility-020.html [6912 pixels differ, by 255 at most]
+FAIL css/css-contain/content-visibility/content-visibility-021.html [146800 pixels differ, by 230 at most]
+FAIL css/css-contain/content-visibility/content-visibility-022.html [15888 pixels differ, by 230 at most]
+ok   css/css-contain/content-visibility/content-visibility-023.html
+ok   css/css-contain/content-visibility/content-visibility-024.html
+ok   css/css-contain/content-visibility/content-visibility-025.html
+ok   css/css-contain/content-visibility/content-visibility-027.html
+ok   css/css-contain/content-visibility/content-visibility-028.html
+FAIL css/css-contain/content-visibility/content-visibility-032.html [485 pixels differ, by 255 at most]
+FAIL css/css-contain/content-visibility/content-visibility-034.html [161 pixels differ, by 255 at most]
+FAIL css/css-contain/content-visibility/content-visibility-037.html [1055 pixels differ, by 230 at most]
+FAIL css/css-contain/content-visibility/content-visibility-040.html [10000 pixels differ, by 230 at most]
+FAIL css/css-contain/content-visibility/content-visibility-041.html [877 pixels differ, by 230 at most]
+ok   css/css-contain/content-visibility/content-visibility-042.html
+FAIL css/css-contain/content-visibility/content-visibility-043.html [200 pixels differ, by 230 at most]
+FAIL css/css-contain/content-visibility/content-visibility-045.html [3889 pixels differ, by 230 at most]
+ok   css/css-contain/content-visibility/content-visibility-046.html
+FAIL css/css-contain/content-visibility/content-visibility-049.html [24900 pixels differ, by 230 at most]
+FAIL css/css-contain/content-visibility/content-visibility-051.html [4057 pixels differ, by 230 at most]
+ok   css/css-contain/content-visibility/content-visibility-052.html
+FAIL css/css-contain/content-visibility/content-visibility-055.html [24900 pixels differ, by 230 at most]
+FAIL css/css-contain/content-visibility/content-visibility-056.html [25894 pixels differ, by 230 at most]
+ok   css/css-contain/content-visibility/content-visibility-057.html
+ok   css/css-contain/content-visibility/content-visibility-058.html
+ok   css/css-contain/content-visibility/content-visibility-060.html
+ok   css/css-contain/content-visibility/content-visibility-061.html
+ok   css/css-contain/content-visibility/content-visibility-062.html
+ok   css/css-contain/content-visibility/content-visibility-063.html
+ok   css/css-contain/content-visibility/content-visibility-064.html
+ok   css/css-contain/content-visibility/content-visibility-065.html
+ok   css/css-contain/content-visibility/content-visibility-066.html
+ok   css/css-contain/content-visibility/content-visibility-067.html
+ok   css/css-contain/content-visibility/content-visibility-073.html
+ok   css/css-contain/content-visibility/content-visibility-074.html
+ok   css/css-contain/content-visibility/content-visibility-075.html
+FAIL css/css-contain/content-visibility/content-visibility-076.html [2500 pixels differ, by 255 at most]
+FAIL css/css-contain/content-visibility/content-visibility-078.html [384 pixels differ, by 255 at most]
+ok   css/css-contain/content-visibility/content-visibility-079.html
+FAIL css/css-contain/content-visibility/content-visibility-082.html [2500 pixels differ, by 86 at most]
+ok   css/css-contain/content-visibility/content-visibility-083.html
+ok   css/css-contain/content-visibility/content-visibility-084.html
+ok   css/css-contain/content-visibility/content-visibility-085.html
+ok   css/css-contain/content-visibility/content-visibility-094.html
+ok   css/css-contain/content-visibility/content-visibility-095.html
+ok   css/css-contain/content-visibility/content-visibility-096.html
+ok   css/css-contain/content-visibility/content-visibility-097.html
+FAIL css/css-contain/content-visibility/content-visibility-098.html [1389 pixels differ, by 230 at most]
+ok   css/css-contain/content-visibility/content-visibility-099.html
+FAIL css/css-contain/content-visibility/content-visibility-animation-and-scroll.html [10000 pixels differ, by 255 at most]
+ok   css/css-contain/content-visibility/content-visibility-animation-becomes-visible.html
+ok   css/css-contain/content-visibility/content-visibility-auto-img-001.html
+ok   css/css-contain/content-visibility/content-visibility-auto-in-iframe.html
+ok   css/css-contain/content-visibility/content-visibility-auto-intrinsic-width.html
+ok   css/css-contain/content-visibility/content-visibility-auto-nested-scroll.html
+ok   css/css-contain/content-visibility/content-visibility-auto-nested.html
+ok   css/css-contain/content-visibility/content-visibility-auto-single-axis-overflow-clip.html
+ok   css/css-contain/content-visibility/content-visibility-auto-svg-image.html
+FAIL css/css-contain/content-visibility/content-visibility-auto-svg-text.html [10000 pixels differ, by 255 at most]
+FAIL css/css-contain/content-visibility/content-visibility-canvas.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-fieldset-size.html [21947 pixels differ, by 255 at most]
+FAIL css/css-contain/content-visibility/content-visibility-hidden-and-float-inside-skipped-subtree.html [2500 pixels differ, by 255 at most]
+ok   css/css-contain/content-visibility/content-visibility-hidden-and-innertext.html
+FAIL css/css-contain/content-visibility/content-visibility-hidden-backdrop.html [480000 pixels differ, by 255 at most]
+FAIL css/css-contain/content-visibility/content-visibility-hidden-grid-web-font-load.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-hidden-with-column-spanner.html [900 pixels differ, by 255 at most]
+ok   css/css-contain/content-visibility/content-visibility-intrinsic-size-001.html
+ok   css/css-contain/content-visibility/content-visibility-on-display-contents.html
+ok   css/css-contain/content-visibility/content-visibility-on-g.html
+ok   css/css-contain/content-visibility/content-visibility-on-root-svg.html
+ok   css/css-contain/content-visibility/content-visibility-on-ruby.html
+ok   css/css-contain/content-visibility/content-visibility-paint-containment-001.html
+ok   css/css-contain/content-visibility/content-visibility-paint-containment-002.html
+ok   css/css-contain/content-visibility/content-visibility-paint-containment-003.html
+FAIL css/css-contain/content-visibility/content-visibility-paint-containment-004.html [1095 pixels differ, by 255 at most]
+ok   css/css-contain/content-visibility/content-visibility-resize-observer-no-error.html
+FAIL css/css-contain/content-visibility/content-visibility-svg-forced-layout.html [197 pixels differ, by 255 at most]
+FAIL css/css-contain/content-visibility/content-visibility-svg-gradient-unlock.html [5000 pixels differ, by 255 at most]
+FAIL css/css-contain/content-visibility/content-visibility-svg-gradient.html [10000 pixels differ, by 255 at most]
+FAIL css/css-contain/content-visibility/content-visibility-svg-resources.html [2300 pixels differ, by 255 at most]
+ok   css/css-contain/content-visibility/content-visibility-transition-to-hidden.html
+FAIL css/css-contain/content-visibility/content-visibility-video.html [still waits]
+ok   css/css-contain/content-visibility/content-visibility-vs-scrollIntoView-001.html
+FAIL css/css-contain/content-visibility/content-visibility-vs-scrollIntoView-002.html [240 pixels differ, by 255 at most]
+FAIL css/css-contain/content-visibility/content-visibility-with-popover-top-layer-000.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-popover-top-layer-001.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-popover-top-layer-002.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-popover-top-layer-003.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-popover-top-layer-004.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-popover-top-layer-005.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-popover-top-layer-and-auto-descendant.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-popover-top-layer-hide-after-addition.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-popover-top-layer-hide-after-movebefore.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-popover-top-layer-hide-with-dirty-slots.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-top-layer-000.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-top-layer-001.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-top-layer-002.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-top-layer-003.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-top-layer-004.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-top-layer-005.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-top-layer-and-auto-descendant.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-top-layer-hide-after-addition.html [still waits]
+FAIL css/css-contain/content-visibility/content-visibility-with-top-layer-in-auto-subtree-removal.html [still waits]
+FAIL css/css-contain/content-visibility/dynamic-change-paint-fully-obscuring-child-001.html [10000 pixels differ, by 255 at most]
+ok   css/css-contain/content-visibility/dynamic-change-with-slotted-text.html
+ok   css/css-contain/content-visibility/element-reassigned-to-skipped-slot.html
+ok   css/css-contain/content-visibility/element-reassigned-to-slot-in-skipped-subtree.html
+FAIL css/css-contain/content-visibility/scrollIntoView-target-with-contents-hidden.html [192 pixels differ, by 238 at most]
+ok   css/css-contain/content-visibility/scrollIntoView-with-focus-target-with-contents-hidden.html
+FAIL css/css-contain/counter-scoping-001.html [117 pixels differ, by 255 at most]
+FAIL css/css-contain/counter-scoping-002.html [107 pixels differ, by 255 at most]
+FAIL css/css-contain/counter-scoping-003.html [250 pixels differ, by 255 at most]
+FAIL css/css-contain/counter-scoping-004.html [621 pixels differ, by 255 at most]
+FAIL css/css-contain/counter-scoping-005.html [118 pixels differ, by 255 at most]
+ok   css/css-contain/counter-scoping-006.html
+FAIL css/css-contain/quote-scoping-001.html [108 pixels differ, by 253 at most]
+FAIL css/css-contain/quote-scoping-002.html [93 pixels differ, by 255 at most]
+FAIL css/css-contain/quote-scoping-003.html [81 pixels differ, by 253 at most]
+FAIL css/css-contain/quote-scoping-004.html [57 pixels differ, by 255 at most]
+ok   css/css-contain/quote-scoping-empty-style-boundaries.html
+FAIL css/css-contain/quote-scoping-invalidation-001.html [114 pixels differ, by 255 at most]
+FAIL css/css-contain/quote-scoping-invalidation-002.html [4 pixels differ, by 2 at most]
+FAIL css/css-contain/quote-scoping-invalidation-003.html [149 pixels differ, by 255 at most]
+FAIL css/css-contain/quote-scoping-invalidation-004.html [272 pixels differ, by 255 at most]

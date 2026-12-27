@@ -1,4 +1,4 @@
-# css/css-flexbox of the Web Platform Tests: 3913 of 4823 tests in 388 files pass. 302 files are clean, 0 gave no result.
+# css/css-flexbox of the Web Platform Tests: 4562 of 4823 tests in 388 files pass. 315 files are clean, 0 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/css-flexbox/abspos/abspos-descendent-001.html 1/1
 css/css-flexbox/abspos/flex-abspos-staticpos-align-content-001.html 24/24
@@ -98,14 +98,9 @@ css/css-flexbox/alignment/flex-align-baseline-004.html 5/6
 css/css-flexbox/alignment/flex-align-baseline-005.html 3/3
 css/css-flexbox/alignment/flex-align-baseline-006.html 3/3
 css/css-flexbox/alignment/flex-align-baseline-007.html 3/3
-css/css-flexbox/alignment/flex-align-baseline-fieldset-001.html 2/4
-  - .target > * 1: assert_equals:  <div data-offset-y="20"><span></span></div> offsetTop expected 20 but got 10
-  - .target > * 3: assert_equals:  <div data-offset-y="40"><span></span></div> offsetTop expected 40 but got 50
-css/css-flexbox/alignment/flex-align-baseline-fieldset-002.html 3/4
-  - .target > * 1: assert_equals:  <div data-offset-x="35"><span></span></div> offsetLeft expected 35 but got 55
-css/css-flexbox/alignment/flex-align-baseline-fieldset-003.html 2/4
-  - .target > * 1: assert_equals:  <div data-offset-x="25"><span></span></div> offsetLeft expected 25 but got 15
-  - .target > * 3: assert_equals:  <div data-offset-x="45"><span></span></div> offsetLeft expected 45 but got 55
+css/css-flexbox/alignment/flex-align-baseline-fieldset-001.html 4/4
+css/css-flexbox/alignment/flex-align-baseline-fieldset-002.html 4/4
+css/css-flexbox/alignment/flex-align-baseline-fieldset-003.html 4/4
 css/css-flexbox/alignment/flex-align-baseline-flex-001.html 36/48
   - .target > * 3: assert_equals:  <div data-offset-y="35"><span></span></div> offsetTop expected 35 but got 15
   - .target > * 5: assert_equals:  <div data-offset-y="35"><span></span></div> offsetTop expected 35 but got 15
@@ -150,36 +145,14 @@ css/css-flexbox/alignment/multiline-align-self.html 28/48
   - .flexbox 8: assert_equals:  <div class="flexbox horizontal-tb rtl column wrap-reverse" style="height: 70px" data-expected-width="600" data-expected-height="70">     <div style="flex: 1 10px;width: 10px;align-self
   - .flexbox 15: assert_equals:  <div class="flexbox horizontal-tb rtl column-reverse wrap" style="height: 70px" data-expected-width="600" data-expected-height="70">     <div style="flex: 1 10px;width: 10px;align-self
   - and 17 more
-css/css-flexbox/animation/discrete-no-interpolation.html 50/84
-  - CSS Transitions with transition-behavior:allow-discrete: property <flex-direction> from [initial] to [column] at (-0.3) should be [initial]: assert_equals: expected "row " but got "column "
-  - CSS Transitions with transition-behavior:allow-discrete: property <flex-direction> from [initial] to [column] at (0) should be [initial]: assert_equals: expected "row " but got "column "
-  - CSS Transitions with transition-behavior:allow-discrete: property <flex-direction> from [initial] to [column] at (0.3) should be [initial]: assert_equals: expected "row " but got "column "
-  - and 31 more
-css/css-flexbox/animation/flex-basis-composition.html 0/50
-  - Compositing CSS Animations: property <flex-basis> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <flex-basis> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <flex-basis> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 47 more
-css/css-flexbox/animation/flex-basis-interpolation.html 53/180
-  - CSS Transitions: property <flex-basis> from neutral to [2%] at (-0.3) should be [0.7%]: assert_equals: expected "0.7 % " but got "2 % "
-  - CSS Transitions: property <flex-basis> from neutral to [2%] at (0) should be [1%]: assert_equals: expected "1 % " but got "2 % "
-  - CSS Transitions: property <flex-basis> from neutral to [2%] at (0.3) should be [1.3%]: assert_equals: expected "1.3 % " but got "2 % "
-  - and 124 more
-css/css-flexbox/animation/flex-grow-interpolation.html 15/152
-  - CSS Transitions: property <flex-grow> from neutral to [2] at (-0.3) should be [0.7]: assert_equals: expected "0.7 " but got "2 "
-  - CSS Transitions: property <flex-grow> from neutral to [2] at (0) should be [1]: assert_equals: expected "1 " but got "2 "
-  - CSS Transitions: property <flex-grow> from neutral to [2] at (0.3) should be [1.3]: assert_equals: expected "1.3 " but got "2 "
-  - and 134 more
-css/css-flexbox/animation/flex-shrink-interpolation.html 15/152
-  - CSS Transitions: property <flex-shrink> from neutral to [2] at (-0.3) should be [1.35]: assert_equals: expected "1.35 " but got "2 "
-  - CSS Transitions: property <flex-shrink> from neutral to [2] at (0) should be [1.5]: assert_equals: expected "1.5 " but got "2 "
-  - CSS Transitions: property <flex-shrink> from neutral to [2] at (0.3) should be [1.65]: assert_equals: expected "1.65 " but got "2 "
-  - and 134 more
-css/css-flexbox/animation/order-interpolation.html 14/168
-  - CSS Transitions: property <order> from neutral to [20] at (-3) should be [-20]: assert_equals: expected "- 20 " but got "20 "
-  - CSS Transitions: property <order> from neutral to [20] at (-0.5) should be [5]: assert_equals: expected "5 " but got "20 "
-  - CSS Transitions: property <order> from neutral to [20] at (0) should be [10]: assert_equals: expected "10 " but got "20 "
-  - and 151 more
+css/css-flexbox/animation/discrete-no-interpolation.html 84/84
+css/css-flexbox/animation/flex-basis-composition.html 48/50
+  - Compositing CSS Animations: property <flex-basis> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+  - Compositing Web Animations: property <flex-basis> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+css/css-flexbox/animation/flex-basis-interpolation.html 180/180
+css/css-flexbox/animation/flex-grow-interpolation.html 152/152
+css/css-flexbox/animation/flex-shrink-interpolation.html 152/152
+css/css-flexbox/animation/order-interpolation.html 168/168
 css/css-flexbox/balance/balance-negative-margin-002.html 1/4
   - #flex > div 2: assert_equals:  <div data-expected-width="10" style="width: 0px; max-width: 10px; margin-left: -50px; margin-right: -50px;"></div> width expected 10 but got 5
   - #flex > div 3: assert_equals:  <div data-expected-width="120" style="width: 0px;"></div> width expected 120 but got 5
@@ -398,10 +371,8 @@ css/css-flexbox/getcomputedstyle/flexbox_computedstyle_justify-content-flex-end.
 css/css-flexbox/getcomputedstyle/flexbox_computedstyle_justify-content-flex-start.html 1/1
 css/css-flexbox/getcomputedstyle/flexbox_computedstyle_justify-content-space-around.html 1/1
 css/css-flexbox/getcomputedstyle/flexbox_computedstyle_justify-content-space-between.html 1/1
-css/css-flexbox/getcomputedstyle/flexbox_computedstyle_min-auto-size-animated.html 0/3
+css/css-flexbox/getcomputedstyle/flexbox_computedstyle_min-auto-size-animated.html 2/3
   - Animated position: absolute child of flex container is not a flex item: assert_equals: expected "0px" but got "auto"
-  - Animated display: contents child of flex container is not a flex item: assert_equals: expected "0px" but got "auto"
-  - Animated display: none child of flex container is not a flex item: assert_equals: expected "0px" but got "auto"
 css/css-flexbox/getcomputedstyle/flexbox_computedstyle_min-auto-size.html 4/4
 css/css-flexbox/getcomputedstyle/flexbox_computedstyle_min-height-auto.html 1/1
 css/css-flexbox/getcomputedstyle/flexbox_computedstyle_min-width-auto.html 1/1
@@ -411,16 +382,11 @@ css/css-flexbox/getcomputedstyle/flexbox_computedstyle_order-invalid.html 1/1
 css/css-flexbox/getcomputedstyle/flexbox_computedstyle_order-negative.html 1/1
 css/css-flexbox/getcomputedstyle/flexbox_computedstyle_order.html 1/1
 css/css-flexbox/height-percentage-with-dynamic-container-size.html 3/3
-css/css-flexbox/hittest-anonymous-box.html 0/1
-  - Hit-testing within an anonymous flex-item should return the flexbox as the hittest result.: not a function
-css/css-flexbox/hittest-before-pseudo.html 0/1
-  - Hit-testing text within a pseudo-element flex-item should return the flexbox as the hittest result.: not a function
-css/css-flexbox/hittest-overlapping-margin.html 0/1
-  - Flexboxes should perform hit testing in reverse paint order for overlapping elements: negative margin case (crbug.com/844505): not a function
-css/css-flexbox/hittest-overlapping-order.html 0/1
-  - Flexboxes should perform hit testing in reverse paint order for overlapping elements: flex order case (crbug.com/844505): not a function
-css/css-flexbox/hittest-overlapping-relative.html 0/1
-  - Flexboxes should perform hit testing in reverse paint order for overlapping elements: relative case (crbug.com/844505): not a function
+css/css-flexbox/hittest-anonymous-box.html 1/1
+css/css-flexbox/hittest-before-pseudo.html 1/1
+css/css-flexbox/hittest-overlapping-margin.html 1/1
+css/css-flexbox/hittest-overlapping-order.html 1/1
+css/css-flexbox/hittest-overlapping-relative.html 1/1
 css/css-flexbox/image-as-flexitem-size-001.html 18/18
 css/css-flexbox/image-as-flexitem-size-001v.html 18/18
 css/css-flexbox/image-as-flexitem-size-002.html 18/18
@@ -577,9 +543,9 @@ css/css-flexbox/relayout-image-load.html 1/1
 css/css-flexbox/relayout-input.html 2/2
 css/css-flexbox/scrollbars-auto-min-content-sizing.html 1/1
 css/css-flexbox/select-as-flex-item-child-with-overflow.html 0/1
-  - select content (option) should not trigger scrollable overflow.: assert_less_than_equal: expected a number less than or equal to 100 but got 404
+  - select content (option) should not trigger scrollable overflow.: assert_less_than_equal: expected a number less than or equal to 100 but got 408
 css/css-flexbox/select-as-flex-item-with-overflow.html 0/1
-  - select content (option) should not trigger scrollable overflow.: assert_less_than_equal: expected a number less than or equal to 100 but got 201
+  - select content (option) should not trigger scrollable overflow.: assert_less_than_equal: expected a number less than or equal to 100 but got 205
 css/css-flexbox/shrinking-column-flexbox.html 1/1
 css/css-flexbox/stretch-after-sibling-size-change.html 1/1
 css/css-flexbox/stretched-child-shrink-on-relayout.html 6/6

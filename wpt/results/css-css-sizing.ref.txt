@@ -1,0 +1,582 @@
+# css/css-sizing, reference tests: 317 of 580 look the same as their reference.
+# Made by RefTest.
+ok   css/css-sizing/abspos-auto-sizing-fit-content-percentage-001.html
+ok   css/css-sizing/abspos-auto-sizing-fit-content-percentage-002.html
+ok   css/css-sizing/abspos-auto-sizing-fit-content-percentage-003.html
+ok   css/css-sizing/abspos-auto-sizing-fit-content-percentage-004.html
+ok   css/css-sizing/abspos-auto-sizing-fit-content-percentage-005.html
+ok   css/css-sizing/abspos-auto-sizing-fit-content-percentage-006.html
+ok   css/css-sizing/abspos-auto-sizing-fit-content-percentage-007.html
+ok   css/css-sizing/abspos-auto-sizing-fit-content-percentage-008.html
+ok   css/css-sizing/abspos-stretch-indefinite-cb.html
+ok   css/css-sizing/abspos-stretch-replaced-percentage-child.html
+ok   css/css-sizing/aspect-ratio/abspos-001.html
+ok   css/css-sizing/aspect-ratio/abspos-002.html
+ok   css/css-sizing/aspect-ratio/abspos-003.html
+FAIL css/css-sizing/aspect-ratio/abspos-004.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/abspos-005.html
+ok   css/css-sizing/aspect-ratio/abspos-006.html
+ok   css/css-sizing/aspect-ratio/abspos-007.html
+FAIL css/css-sizing/aspect-ratio/abspos-008.html [13600 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/abspos-009.html
+ok   css/css-sizing/aspect-ratio/abspos-010.html
+ok   css/css-sizing/aspect-ratio/abspos-011.html
+ok   css/css-sizing/aspect-ratio/abspos-012.html
+ok   css/css-sizing/aspect-ratio/abspos-013.html
+FAIL css/css-sizing/aspect-ratio/abspos-014.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/abspos-015.html
+ok   css/css-sizing/aspect-ratio/abspos-016.html
+ok   css/css-sizing/aspect-ratio/abspos-017.html
+ok   css/css-sizing/aspect-ratio/abspos-018.html
+ok   css/css-sizing/aspect-ratio/abspos-019.html
+ok   css/css-sizing/aspect-ratio/abspos-020.html
+FAIL css/css-sizing/aspect-ratio/abspos-021.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/aspect-ratio-percentage-height.html
+ok   css/css-sizing/aspect-ratio/auto-margins-001.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-001.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-002.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-003.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-004.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-005.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-006.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-007.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-008.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-009.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-010.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-011.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-012.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-013.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-014.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-015.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-016.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-017.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-018.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-019.html
+FAIL css/css-sizing/aspect-ratio/block-aspect-ratio-020.html [68400 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/block-aspect-ratio-021.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-022.html
+FAIL css/css-sizing/aspect-ratio/block-aspect-ratio-023.html [68400 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/block-aspect-ratio-024.html [5000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/block-aspect-ratio-025.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/block-aspect-ratio-026.html [68400 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/block-aspect-ratio-027.html [68400 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/block-aspect-ratio-028.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-030.html
+FAIL css/css-sizing/aspect-ratio/block-aspect-ratio-031.html [5000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/block-aspect-ratio-032.html [23800 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-033.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-034.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-035.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-036.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-037.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-038.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-039.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-040.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-041.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-042.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-043.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-044.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-045.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-046.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-047.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-048.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-049.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-050.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-052.html
+FAIL css/css-sizing/aspect-ratio/block-aspect-ratio-053.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-054.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-055.html
+FAIL css/css-sizing/aspect-ratio/block-aspect-ratio-056.html [5000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-058.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-shrink-to-fit-ancestor-relayout.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-with-margin-collapsing-001.html
+ok   css/css-sizing/aspect-ratio/block-aspect-ratio-with-margin-collapsing-002.html
+FAIL css/css-sizing/aspect-ratio/block-aspect-ratio-with-margin-collapsing-003.html [7500 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/block-aspect-ratio-with-margin-collapsing-004.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/fieldset-element-001.html
+ok   css/css-sizing/aspect-ratio/fieldset-element-002.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-001.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-002.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-003.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-004.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-005.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-006.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-007.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-008.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-009.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-010.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-011.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-012.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-013.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-014.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-015.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-016.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-017.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-018.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-019.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-020.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-021.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-022.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-023.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-024.html
+FAIL css/css-sizing/aspect-ratio/flex-aspect-ratio-025.html [19000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-026.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-027.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-028.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-029.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-030.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-031.html
+FAIL css/css-sizing/aspect-ratio/flex-aspect-ratio-032.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/flex-aspect-ratio-033.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-034.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-035.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-036.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-037.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-038.html
+FAIL css/css-sizing/aspect-ratio/flex-aspect-ratio-039.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/flex-aspect-ratio-040.html [5000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/flex-aspect-ratio-041.html [5000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-042.html
+FAIL css/css-sizing/aspect-ratio/flex-aspect-ratio-043.html [5000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/flex-aspect-ratio-044.html [5000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/flex-aspect-ratio-045.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/flex-aspect-ratio-046.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/flex-aspect-ratio-047.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/flex-aspect-ratio-048.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-049.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-050.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-051.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-052.html
+FAIL css/css-sizing/aspect-ratio/flex-aspect-ratio-053.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/flex-aspect-ratio-054.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-055.html
+ok   css/css-sizing/aspect-ratio/flex-aspect-ratio-056.html
+FAIL css/css-sizing/aspect-ratio/floats-aspect-ratio-001.html [42200 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-001.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-002.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-003.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-004.html
+FAIL css/css-sizing/aspect-ratio/grid-aspect-ratio-005.html [12000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-006.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-007.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-008.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-009.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-010.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-011.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-012.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-014.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-015.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-016.html
+FAIL css/css-sizing/aspect-ratio/grid-aspect-ratio-017.html [9400 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-018.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-019.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-020.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-021.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-022.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-023.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-024.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-025.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-026.html
+FAIL css/css-sizing/aspect-ratio/grid-aspect-ratio-027.html [20000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-028.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-029.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-030.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-031.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-032.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-033.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-034.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-035.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-036.html
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-037.html
+FAIL css/css-sizing/aspect-ratio/grid-aspect-ratio-038.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/grid-aspect-ratio-039.html [5000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-040.html
+FAIL css/css-sizing/aspect-ratio/grid-aspect-ratio-041.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/grid-aspect-ratio-042.html [5000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/grid-aspect-ratio-043.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/grid-aspect-ratio-align-items-center.html
+FAIL css/css-sizing/aspect-ratio/grid-aspect-ratio-automatic-minimum-in-definite-height-grid.html [40000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/intrinsic-size-001.html
+ok   css/css-sizing/aspect-ratio/intrinsic-size-002.html
+ok   css/css-sizing/aspect-ratio/intrinsic-size-003.html
+FAIL css/css-sizing/aspect-ratio/intrinsic-size-004.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/intrinsic-size-005.html
+FAIL css/css-sizing/aspect-ratio/intrinsic-size-006.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/intrinsic-size-007.html
+FAIL css/css-sizing/aspect-ratio/intrinsic-size-008.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/intrinsic-size-009.html
+FAIL css/css-sizing/aspect-ratio/intrinsic-size-010.html [3750 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/intrinsic-size-011.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/intrinsic-size-012.html [8500 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/intrinsic-size-013.html [8500 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/intrinsic-size-014.html
+ok   css/css-sizing/aspect-ratio/intrinsic-size-015.html
+ok   css/css-sizing/aspect-ratio/intrinsic-size-016.html
+FAIL css/css-sizing/aspect-ratio/intrinsic-size-017.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/intrinsic-size-018.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/intrinsic-size-019.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/intrinsic-size-020.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/intrinsic-size-021.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/intrinsic-size-022.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/intrinsic-size-023.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/intrinsic-size-024.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/intrinsic-size-025.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/percentage-resolution-001.html
+ok   css/css-sizing/aspect-ratio/percentage-resolution-002.html
+ok   css/css-sizing/aspect-ratio/percentage-resolution-003.html
+ok   css/css-sizing/aspect-ratio/percentage-resolution-004.html
+ok   css/css-sizing/aspect-ratio/percentage-resolution-005.html
+ok   css/css-sizing/aspect-ratio/replaced-element-001.html
+FAIL css/css-sizing/aspect-ratio/replaced-element-002.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/replaced-element-003.html
+FAIL css/css-sizing/aspect-ratio/replaced-element-004.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/replaced-element-005.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/replaced-element-006.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/replaced-element-007.html
+ok   css/css-sizing/aspect-ratio/replaced-element-008.html
+ok   css/css-sizing/aspect-ratio/replaced-element-009.html
+FAIL css/css-sizing/aspect-ratio/replaced-element-010.html [2000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/replaced-element-011.html
+ok   css/css-sizing/aspect-ratio/replaced-element-012.html
+ok   css/css-sizing/aspect-ratio/replaced-element-013.html
+ok   css/css-sizing/aspect-ratio/replaced-element-014.html
+FAIL css/css-sizing/aspect-ratio/replaced-element-015.html [8000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/replaced-element-016.html
+FAIL css/css-sizing/aspect-ratio/replaced-element-017.html [still waits]
+FAIL css/css-sizing/aspect-ratio/replaced-element-018.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/replaced-element-019.html [2000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/replaced-element-020.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/replaced-element-021.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/replaced-element-022.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/replaced-element-023.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/replaced-element-024.html
+ok   css/css-sizing/aspect-ratio/replaced-element-025.html
+FAIL css/css-sizing/aspect-ratio/replaced-element-026.html [4000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/replaced-element-027.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/replaced-element-029.html
+ok   css/css-sizing/aspect-ratio/replaced-element-030.html
+ok   css/css-sizing/aspect-ratio/replaced-element-031.html
+ok   css/css-sizing/aspect-ratio/replaced-element-032.html
+ok   css/css-sizing/aspect-ratio/replaced-element-033.html
+ok   css/css-sizing/aspect-ratio/replaced-element-034.html
+ok   css/css-sizing/aspect-ratio/replaced-element-035.html
+ok   css/css-sizing/aspect-ratio/replaced-element-037.html
+ok   css/css-sizing/aspect-ratio/replaced-element-039.html
+ok   css/css-sizing/aspect-ratio/replaced-element-040.html
+FAIL css/css-sizing/aspect-ratio/replaced-element-041.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/replaced-element-045.html [5100 pixels differ, by 255 at most]
+FAIL css/css-sizing/aspect-ratio/replaced-element-046.html [2100 pixels differ, by 255 at most]
+ok   css/css-sizing/aspect-ratio/replaced-element-049.html
+ok   css/css-sizing/aspect-ratio/replaced-element-dynamic-aspect-ratio.html
+ok   css/css-sizing/aspect-ratio/select-element-001.html
+ok   css/css-sizing/aspect-ratio/table-element-001.html
+ok   css/css-sizing/aspect-ratio/zero-or-infinity-001.html
+ok   css/css-sizing/aspect-ratio/zero-or-infinity-002.html
+ok   css/css-sizing/aspect-ratio/zero-or-infinity-003.html
+ok   css/css-sizing/aspect-ratio/zero-or-infinity-004.html
+ok   css/css-sizing/aspect-ratio/zero-or-infinity-005.html
+ok   css/css-sizing/aspect-ratio/zero-or-infinity-006.html
+ok   css/css-sizing/aspect-ratio/zero-or-infinity-007.html
+ok   css/css-sizing/aspect-ratio/zero-or-infinity-008.html
+ok   css/css-sizing/aspect-ratio/zero-or-infinity-009.html
+ok   css/css-sizing/aspect-ratio/zero-or-infinity-010.html
+ok   css/css-sizing/auto-scrollbar-inside-stf-abspos.html
+ok   css/css-sizing/block-fit-content-as-initial.html
+ok   css/css-sizing/block-image-percentage-max-height-inside-inline.html
+ok   css/css-sizing/block-size-with-min-or-max-content-1a.html
+ok   css/css-sizing/block-size-with-min-or-max-content-1b.html
+ok   css/css-sizing/block-size-with-min-or-max-content-2.html
+ok   css/css-sizing/block-size-with-min-or-max-content-3.html
+FAIL css/css-sizing/block-size-with-min-or-max-content-4.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/block-size-with-min-or-max-content-5.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/block-size-with-min-or-max-content-6.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/block-size-with-min-or-max-content-7.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/block-size-with-min-or-max-content-table-1a.html
+ok   css/css-sizing/block-size-with-min-or-max-content-table-1b.html
+ok   css/css-sizing/border-box-and-max-content-001.html
+FAIL css/css-sizing/border-box-and-max-content-002.html [231420 pixels differ, by 255 at most]
+ok   css/css-sizing/border-box-and-max-content-003.html
+ok   css/css-sizing/box-sizing-border-box-001.xht
+ok   css/css-sizing/box-sizing-border-box-002.xht
+ok   css/css-sizing/box-sizing-border-box-003.xht
+ok   css/css-sizing/box-sizing-border-box-004.xht
+ok   css/css-sizing/box-sizing-content-box-001.xht
+ok   css/css-sizing/box-sizing-content-box-002.xht
+ok   css/css-sizing/box-sizing-content-box-003.xht
+FAIL css/css-sizing/box-sizing-replaced-001.xht [63303 pixels differ, by 255 at most]
+FAIL css/css-sizing/box-sizing-replaced-002.xht [63855 pixels differ, by 255 at most]
+FAIL css/css-sizing/box-sizing-replaced-003.xht [52692 pixels differ, by 255 at most]
+ok   css/css-sizing/calc-margins-block.html
+ok   css/css-sizing/calc-margins-fieldset-content.html
+ok   css/css-sizing/calc-margins-fieldset-legend.html
+ok   css/css-sizing/calc-margins-flex.html
+ok   css/css-sizing/calc-margins-percent-flex.html
+ok   css/css-sizing/calc-margins-table-caption.html
+FAIL css/css-sizing/canvas-intrinsic-dynamic.html [35000 pixels differ, by 255 at most]
+ok   css/css-sizing/clone-intrinsic-size.html
+ok   css/css-sizing/clone-nowrap-intrinsic-size-bidi.html
+ok   css/css-sizing/clone-nowrap-intrinsic-size.html
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-001.html [174048 pixels differ, by 82 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-002.html [25309 pixels differ, by 255 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-003.html [11100 pixels differ, by 82 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-004.html [24642 pixels differ, by 82 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-005.html [24642 pixels differ, by 82 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-006.html [4702 pixels differ, by 82 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-007.html [4950 pixels differ, by 255 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-008.html [27945 pixels differ, by 255 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-010.html [9016 pixels differ, by 238 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-011.html [4704 pixels differ, by 238 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-012.html [33691 pixels differ, by 241 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-013.html [332 pixels differ, by 255 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-014.html [3420 pixels differ, by 255 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-015.html [3380 pixels differ, by 255 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-016.html [9016 pixels differ, by 238 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-017.html [33691 pixels differ, by 241 at most]
+ok   css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-018.html
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-019.html [24642 pixels differ, by 82 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-020.html [33691 pixels differ, by 241 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-021.html [9431 pixels differ, by 255 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-022.html [6536 pixels differ, by 255 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-023.html [6494 pixels differ, by 255 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-024.html [62631 pixels differ, by 255 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-025.html [19287 pixels differ, by 255 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-026.html [4558 pixels differ, by 255 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-027.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-logical-001.html [5000 pixels differ, by 255 at most]
+FAIL css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-logical-002.html [5000 pixels differ, by 255 at most]
+ok   css/css-sizing/dynamic-available-size-iframe.html
+ok   css/css-sizing/dynamic-change-inline-size-001.html
+ok   css/css-sizing/dynamic-change-inline-size-002.html
+ok   css/css-sizing/dynamic-change-inline-size-003.html
+ok   css/css-sizing/dynamic-change-inline-size-004.html
+ok   css/css-sizing/fit-content-block-size-abspos.html
+ok   css/css-sizing/fit-content-block-size-fixedpos.html
+ok   css/css-sizing/fit-content-contribution-001.html
+ok   css/css-sizing/fit-content-length-percentage-001.html
+ok   css/css-sizing/fit-content-length-percentage-002.html
+ok   css/css-sizing/fit-content-length-percentage-003.html
+ok   css/css-sizing/fit-content-length-percentage-004.html
+ok   css/css-sizing/fit-content-length-percentage-005.html
+ok   css/css-sizing/fit-content-length-percentage-006.html
+ok   css/css-sizing/fit-content-length-percentage-007.html
+ok   css/css-sizing/fit-content-length-percentage-008.html
+ok   css/css-sizing/fit-content-length-percentage-009.html
+ok   css/css-sizing/fit-content-length-percentage-010.html
+FAIL css/css-sizing/fit-content-length-percentage-011.html [2000 pixels differ, by 255 at most]
+FAIL css/css-sizing/fit-content-length-percentage-012.html [5000 pixels differ, by 255 at most]
+FAIL css/css-sizing/fit-content-length-percentage-013.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/fit-content-length-percentage-014.html [1200 pixels differ, by 255 at most]
+FAIL css/css-sizing/fit-content-length-percentage-015.html [5000 pixels differ, by 255 at most]
+FAIL css/css-sizing/fit-content-length-percentage-016.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/fit-content-length-percentage-abspos-001.html
+FAIL css/css-sizing/fit-content-length-percentage-box-sizing-001.html [1750 pixels differ, by 255 at most]
+FAIL css/css-sizing/fit-content-length-percentage-contribution-margins-001.html [3000 pixels differ, by 255 at most]
+FAIL css/css-sizing/fit-content-length-percentage-margins-001.html [1500 pixels differ, by 255 at most]
+FAIL css/css-sizing/fit-content-min-inline-size.html [9000 pixels differ, by 255 at most]
+ok   css/css-sizing/fit-content-negative-margin-inline.html
+FAIL css/css-sizing/float-clearance-with-margin-collapse-and-fit-content-and-padding-percentage-001.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/float-clearance-with-margin-collapse-and-fit-content-and-padding-percentage-002.html [7500 pixels differ, by 255 at most]
+FAIL css/css-sizing/float-clearance-with-margin-collapse-and-fit-content-and-padding-percentage-003.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/float-clearance-with-margin-collapse-and-fit-content-and-padding-percentage-004.html [7500 pixels differ, by 255 at most]
+FAIL css/css-sizing/float-clearance-with-margin-collapse-and-stretch-and-padding-percentage.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/grid-item-image-percentage-min-height-computes-as-0.html
+ok   css/css-sizing/hori-block-size-small-or-larger-than-container-with-min-or-max-content-1.html
+ok   css/css-sizing/hori-block-size-small-or-larger-than-container-with-min-or-max-content-2a.html
+ok   css/css-sizing/hori-block-size-small-or-larger-than-container-with-min-or-max-content-2b.html
+FAIL css/css-sizing/image-fractional-height-with-wide-aspect-ratio.html [992 pixels differ, by 255 at most]
+ok   css/css-sizing/image-max-width-and-height-behaves-as-auto.html
+FAIL css/css-sizing/image-min-max-content-intrinsic-size-change-001.html [880 pixels differ, by 255 at most]
+FAIL css/css-sizing/image-min-max-content-intrinsic-size-change-002.html [880 pixels differ, by 255 at most]
+FAIL css/css-sizing/image-min-max-content-intrinsic-size-change-003.html [790 pixels differ, by 255 at most]
+FAIL css/css-sizing/image-min-max-content-intrinsic-size-change-004.html [790 pixels differ, by 255 at most]
+FAIL css/css-sizing/image-min-max-content-intrinsic-size-change-005.html [880 pixels differ, by 255 at most]
+FAIL css/css-sizing/image-min-max-content-intrinsic-size-change-006.html [880 pixels differ, by 255 at most]
+FAIL css/css-sizing/image-min-max-content-intrinsic-size-change-007.html [790 pixels differ, by 255 at most]
+FAIL css/css-sizing/image-min-max-content-intrinsic-size-change-008.html [790 pixels differ, by 255 at most]
+ok   css/css-sizing/image-percentage-max-height-in-anonymous-block.html
+ok   css/css-sizing/inline-intrinsic-size-calc.html
+ok   css/css-sizing/intrinsic-fixed-width-with-max-content-height.html
+ok   css/css-sizing/intrinsic-fixed-width-with-min-content-height.html
+ok   css/css-sizing/intrinsic-height-abspos-percentage-child-002.html
+ok   css/css-sizing/intrinsic-height-abspos-percentage-child-003.html
+ok   css/css-sizing/intrinsic-height-abspos-percentage-child-004.html
+ok   css/css-sizing/intrinsic-height-abspos-percentage-child.html
+ok   css/css-sizing/intrinsic-height-abspos-stretch-percentage-child.html
+ok   css/css-sizing/intrinsic-height-fixedpos-percentage-child.html
+FAIL css/css-sizing/intrinsic-percent-non-replaced-001.html [1520 pixels differ, by 255 at most]
+ok   css/css-sizing/intrinsic-percent-non-replaced-002.html
+ok   css/css-sizing/intrinsic-percent-non-replaced-003.html
+FAIL css/css-sizing/intrinsic-percent-non-replaced-004.html [800 pixels differ, by 255 at most]
+ok   css/css-sizing/intrinsic-percent-non-replaced-005.html
+ok   css/css-sizing/intrinsic-percent-non-replaced-007.html
+ok   css/css-sizing/intrinsic-percent-non-replaced-008.html
+FAIL css/css-sizing/intrinsic-percent-replaced-001.html [9000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-002.html [9000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-003.html [9000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-004.html [9000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-005.html [9000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-006.html [9040 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-007.html [9000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-008.html [9000 pixels differ, by 255 at most]
+ok   css/css-sizing/intrinsic-percent-replaced-009.html
+ok   css/css-sizing/intrinsic-percent-replaced-010.html
+ok   css/css-sizing/intrinsic-percent-replaced-011.html
+FAIL css/css-sizing/intrinsic-percent-replaced-012.html [6000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-013.html [6000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-014.html [6000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-015.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-016.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-017.html [10800 pixels differ, by 255 at most]
+ok   css/css-sizing/intrinsic-percent-replaced-018.html
+FAIL css/css-sizing/intrinsic-percent-replaced-019.html [4000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-020.html [2400 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-021.html [15150 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-022.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-023.html [12694 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-024.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-025.html [9000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-026.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-027.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-031.html [9000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-032.html [20000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-034.html [9000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-035.html [9000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-036.html [30200 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-037.html [30000 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-dynamic-001.html [9900 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-dynamic-002.html [9900 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-dynamic-003.html [9900 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-dynamic-004.html [9900 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-dynamic-005.html [9900 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-dynamic-006.html [9900 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-dynamic-007.html [9900 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-dynamic-008.html [9900 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-dynamic-009.html [9900 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-dynamic-010.html [9900 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-dynamic-011.html [9900 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-percent-replaced-dynamic-012.html [9900 pixels differ, by 255 at most]
+FAIL css/css-sizing/intrinsic-ratio-replaced-box-sizing.html [16780 pixels differ, by 255 at most]
+ok   css/css-sizing/intrinsic-size-min-content-box-sizing.html
+ok   css/css-sizing/margin-collapse-with-indefinite-block-size-001.html
+ok   css/css-sizing/margin-collapse-with-indefinite-block-size-002.html
+ok   css/css-sizing/margin-collapse-with-indefinite-block-size-003.html
+ok   css/css-sizing/margin-collapse-with-indefinite-block-size-004.html
+ok   css/css-sizing/margin-collapse-with-indefinite-block-size-005.html
+FAIL css/css-sizing/max-content-input-001.html [13242 pixels differ, by 255 at most]
+ok   css/css-sizing/min-content-min-width-000.html
+FAIL css/css-sizing/nested-flexbox-image-percentage-max-height-computes-as-none.html [3600 pixels differ, by 255 at most]
+ok   css/css-sizing/ortho-writing-mode-001.html
+ok   css/css-sizing/orthogonal-writing-mode-float-in-inline.html
+FAIL css/css-sizing/range-percent-intrinsic-size-1.html [42271 pixels differ, by 255 at most]
+FAIL css/css-sizing/range-percent-intrinsic-size-2.html [13640 pixels differ, by 255 at most]
+FAIL css/css-sizing/range-percent-intrinsic-size-2a.html [5336 pixels differ, by 255 at most]
+FAIL css/css-sizing/replaced-aspect-ratio-intrinsic-size-001.html [9900 pixels differ, by 255 at most]
+ok   css/css-sizing/replaced-aspect-ratio-intrinsic-size-002.html
+FAIL css/css-sizing/replaced-aspect-ratio-stretch-fit-001.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/replaced-aspect-ratio-stretch-fit-002.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/replaced-aspect-ratio-stretch-fit-003.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/replaced-element-intrinsic-sizing-keywords.html [60000 pixels differ, by 255 at most]
+FAIL css/css-sizing/replaced-max-height-min-content.html [45000 pixels differ, by 255 at most]
+ok   css/css-sizing/replaced-max-size-saturation.html
+FAIL css/css-sizing/replaced-max-width-min-content.html [9000 pixels differ, by 255 at most]
+ok   css/css-sizing/replaced-max-width-with-height-fit-content.html
+ok   css/css-sizing/replaced-max-width-with-height-max-content.html
+ok   css/css-sizing/replaced-max-width-with-height-min-content.html
+FAIL css/css-sizing/replaced-min-height-min-content.html [9000 pixels differ, by 255 at most]
+FAIL css/css-sizing/replaced-min-width-min-content.html [9000 pixels differ, by 255 at most]
+ok   css/css-sizing/replaced-percent-min-width-max-content.html
+FAIL css/css-sizing/responsive-iframe/responsive-iframe-meta-after-head.html [1404 pixels differ, by 255 at most]
+FAIL css/css-sizing/responsive-iframe/responsive-iframe-meta-dynamic-append-after-body.html [904 pixels differ, by 255 at most]
+FAIL css/css-sizing/responsive-iframe/responsive-iframe-meta-dynamic-append-to-doc.html [1404 pixels differ, by 255 at most]
+FAIL css/css-sizing/responsive-iframe/responsive-iframe-meta-dynamic-append.html [1404 pixels differ, by 255 at most]
+FAIL css/css-sizing/responsive-iframe/responsive-iframe-meta-dynamic-name-change-after-body.html [904 pixels differ, by 255 at most]
+FAIL css/css-sizing/responsive-iframe/responsive-iframe-meta-dynamic-name-change.html [1404 pixels differ, by 255 at most]
+FAIL css/css-sizing/responsive-iframe/responsive-iframe-meta-dynamic-remove.html [1404 pixels differ, by 255 at most]
+FAIL css/css-sizing/responsive-iframe/responsive-iframe-meta-dynamic-write.html [1404 pixels differ, by 255 at most]
+FAIL css/css-sizing/responsive-iframe/responsive-iframe-meta-in-body.html [904 pixels differ, by 255 at most]
+FAIL css/css-sizing/responsive-iframe/responsive-iframe-no-match-element.html [904 pixels differ, by 255 at most]
+FAIL css/css-sizing/responsive-iframe/responsive-iframe-not-embedded-sized.html [904 pixels differ, by 255 at most]
+FAIL css/css-sizing/responsive-iframe/responsive-iframe-request-resize.html [1404 pixels differ, by 255 at most]
+FAIL css/css-sizing/responsive-iframe/responsive-iframe.html [1404 pixels differ, by 255 at most]
+ok   css/css-sizing/shrink-to-fit-sizing-max-width-min-content.html
+ok   css/css-sizing/slice-intrinsic-size.html
+ok   css/css-sizing/slice-nowrap-intrinsic-size-bidi.html
+ok   css/css-sizing/slice-nowrap-intrinsic-size.html
+FAIL css/css-sizing/stretch-function-abspos-001.html [9800 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-abspos-aspect-ratio-001.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-abspos-containing-block-001.html [18750 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-abspos-min-max-001.html [49800 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-abspos-percentage-child-001.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-block-size-001.html [9000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-block-size-indefinite-001.html [9000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-block-size-margins-001.html [7600 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-block-size-orthogonal-child-001.html [45000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-block-size-percentage-child-001.html [9750 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-block-size-stretch-child-001.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-block-size-vertical-001.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-contribution-001.html [7200 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-flex-container-001.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-flex-items-001.html [8750 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-flex-items-aspect-ratio-001.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-form-controls-001.html [6120 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-grid-auto-repeat-001.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-grid-auto-repeat-002.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-grid-items-001.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-inline-size-001.html [8000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-inline-size-margins-001.html [7000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-inline-size-orthogonal-001.html [10000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-inline-size-vertical-001.html [7000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-min-max-block-size-001.html [9500 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-min-max-contribution-001.html [27800 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-min-max-inline-size-001.html [7750 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-replaced-abspos-001.html [9900 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-replaced-aspect-ratio-contribution-001.html [9950 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-replaced-block-size-001.html [7000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-replaced-contribution-001.html [7360 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-replaced-inline-size-001.html [7500 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-replaced-min-max-001.html [39900 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-table-001.html [9200 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-table-cell-001.html [9000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-table-contribution-001.html [5000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch-function-table-percentage-001.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/stretch/abspos-1.html
+FAIL css/css-sizing/stretch/abspos-2.html [5000 pixels differ, by 255 at most]
+ok   css/css-sizing/stretch/bfc-next-to-float-1.html
+FAIL css/css-sizing/stretch/bfc-next-to-float-2.html [800 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch/block-height-003.html [964 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch/block-height-006.html [5000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch/block-height-009.html [5000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch/block-height-010.html [5000 pixels differ, by 255 at most]
+ok   css/css-sizing/stretch/cache-miss-001.html
+ok   css/css-sizing/stretch/cache-miss-002.html
+FAIL css/css-sizing/stretch/fixed-table-1.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/stretch/flexbox-auto-minimum-001.html
+ok   css/css-sizing/stretch/flexbox-auto-minimum-002.html
+ok   css/css-sizing/stretch/flexbox-flex-base-size-001.html
+ok   css/css-sizing/stretch/flexbox-flex-base-size-002.html
+ok   css/css-sizing/stretch/flexbox-stretch-minimum-001.html
+ok   css/css-sizing/stretch/flexbox-stretch-minimum-002.html
+ok   css/css-sizing/stretch/min-width-1.html
+FAIL css/css-sizing/stretch/positioned-non-replaced-1.html [5000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch/positioned-replaced-1.html [5000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch/positioned-replaced-2.html [5000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch/positioned-replaced-3.html [10000 pixels differ, by 255 at most]
+ok   css/css-sizing/stretch/replaced-next-to-float-1.html
+FAIL css/css-sizing/stretch/replaced-next-to-float-2.html [800 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch/stretch-anonymous-block-001.html [2440 pixels differ, by 255 at most]
+ok   css/css-sizing/stretch/stretch-float-replaced-next-to-float.html
+ok   css/css-sizing/stretch/stretch-float-with-sibling.html
+ok   css/css-sizing/stretch/stretch-float.html
+FAIL css/css-sizing/stretch/stretch-inline-block-next-to-float.html [13000 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch/stretch-quirk-001.html [121035 pixels differ, by 255 at most]
+FAIL css/css-sizing/stretch/stretch-quirk-002.html [6440 pixels differ, by 255 at most]
+ok   css/css-sizing/svg-intrinsic-size-005.html
+FAIL css/css-sizing/svg-intrinsic-size-006.html [98925 pixels differ, by 255 at most]
+FAIL css/css-sizing/svg-no-ar-max-height-min-content.html [45000 pixels differ, by 255 at most]
+FAIL css/css-sizing/svg-no-ar-min-height-min-content.html [9000 pixels differ, by 255 at most]
+ok   css/css-sizing/table-child-percentage-height-with-border-box.html
+ok   css/css-sizing/thin-element-render.html
+ok   css/css-sizing/vert-block-size-small-or-larger-than-container-with-min-or-max-content-1.html
+ok   css/css-sizing/vert-block-size-small-or-larger-than-container-with-min-or-max-content-2a.html
+ok   css/css-sizing/vert-block-size-small-or-larger-than-container-with-min-or-max-content-2b.html
+ok   css/css-sizing/whitespace-and-break.html

@@ -1,0 +1,585 @@
+# css/css-backgrounds, reference tests: 516 of 583 look the same as their reference.
+# Made by RefTest.
+ok   css/css-backgrounds/animations/background-color-animation-custom-property.html
+ok   css/css-backgrounds/animations/background-color-animation-custom-timing-function-reverse.html
+ok   css/css-backgrounds/animations/background-color-animation-custom-timing-function.html
+ok   css/css-backgrounds/animations/background-color-animation-element-not-visible-at-current-viewport.html
+ok   css/css-backgrounds/animations/background-color-animation-fallback-additive-keyframe.html
+FAIL css/css-backgrounds/animations/background-color-animation-fallback-missing-0-percent.html [10000 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/animations/background-color-animation-fallback-missing-100-percent.html [10000 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/animations/background-color-animation-fallback-replace.html [10000 pixels differ, by 255 at most]
+ok   css/css-backgrounds/animations/background-color-animation-fragmented.html
+ok   css/css-backgrounds/animations/background-color-animation-half-opaque.html
+ok   css/css-backgrounds/animations/background-color-animation-in-body.html
+ok   css/css-backgrounds/animations/background-color-animation-non-zero-size-element-change-to-zero.html
+FAIL css/css-backgrounds/animations/background-color-animation-offset-position-not-stuck.html [10000 pixels differ, by 255 at most]
+ok   css/css-backgrounds/animations/background-color-animation-pseudo-element.html
+FAIL css/css-backgrounds/animations/background-color-animation-set-currenttime-negative.html [10000 pixels differ, by 82 at most]
+FAIL css/css-backgrounds/animations/background-color-animation-single-keyframe.html [10000 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/animations/background-color-animation-three-keyframes1.html [10000 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/animations/background-color-animation-three-keyframes2.html [10000 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/animations/background-color-animation-three-keyframes3.html [10000 pixels differ, by 255 at most]
+ok   css/css-backgrounds/animations/background-color-animation-update-delay-to-before-phase.html
+ok   css/css-backgrounds/animations/background-color-animation-will-change-contents.html
+ok   css/css-backgrounds/animations/background-color-animation-with-blur.html
+ok   css/css-backgrounds/animations/background-color-animation-with-images.html
+ok   css/css-backgrounds/animations/background-color-animation-with-mask.html
+FAIL css/css-backgrounds/animations/background-color-animation-with-opacity-set-currenttime-negative.html [10000 pixels differ, by 173 at most]
+ok   css/css-backgrounds/animations/background-color-animation-with-table1.html
+ok   css/css-backgrounds/animations/background-color-animation-with-table2.html
+ok   css/css-backgrounds/animations/background-color-animation-with-table3.html
+ok   css/css-backgrounds/animations/background-color-animation-with-table4.html
+FAIL css/css-backgrounds/animations/background-color-animation-with-zero-playbackRate.html [10000 pixels differ, by 255 at most]
+ok   css/css-backgrounds/animations/background-color-animation-zero-size-element-change-to-non-zero.html
+ok   css/css-backgrounds/animations/background-color-animation-zero-size-element.html
+FAIL css/css-backgrounds/animations/background-color-animation.html [10000 pixels differ, by 255 at most]
+ok   css/css-backgrounds/animations/background-color-scroll-into-viewport.html
+ok   css/css-backgrounds/animations/background-color-transition-currentcolor.html
+FAIL css/css-backgrounds/animations/background-color-transition.html [10000 pixels differ, by 255 at most]
+ok   css/css-backgrounds/animations/background-color-transparent-animation-in-body.html
+ok   css/css-backgrounds/animations/invalidation/background-color-animation-with-zero-alpha.html
+ok   css/css-backgrounds/animations/invalidation/background-color-transition-obscured.html
+FAIL css/css-backgrounds/animations/invalidation/background-color-transition-with-delay.html [10000 pixels differ, by 255 at most]
+ok   css/css-backgrounds/animations/invalidation/background-color-transition-with-initially-transparent.html
+FAIL css/css-backgrounds/animations/two-background-color-animation-diff-length1.html [10000 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/animations/two-background-color-animation-diff-length2.html [10000 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/animations/two-background-color-animation-diff-length3.html [10000 pixels differ, by 255 at most]
+ok   css/css-backgrounds/background-334.html
+ok   css/css-backgrounds/background-attachment-350.html
+FAIL css/css-backgrounds/background-attachment-353.html [still waits]
+ok   css/css-backgrounds/background-attachment-fixed-block-002.html
+ok   css/css-backgrounds/background-attachment-fixed-border-radius-offset.html
+ok   css/css-backgrounds/background-attachment-fixed-inline-002.html
+ok   css/css-backgrounds/background-attachment-fixed-inline-scrolled.html
+ok   css/css-backgrounds/background-attachment-fixed-inside-transform-1.html
+ok   css/css-backgrounds/background-attachment-local-block-002.html
+ok   css/css-backgrounds/background-attachment-local-hidden.html
+ok   css/css-backgrounds/background-attachment-local-inline-002.html
+ok   css/css-backgrounds/background-attachment-local/attachment-local-clipping-color-1.html
+ok   css/css-backgrounds/background-attachment-local/attachment-local-clipping-color-2.html
+ok   css/css-backgrounds/background-attachment-local/attachment-local-clipping-color-3.html
+ok   css/css-backgrounds/background-attachment-local/attachment-local-clipping-color-4.html
+ok   css/css-backgrounds/background-attachment-local/attachment-local-clipping-color-5.html
+FAIL css/css-backgrounds/background-attachment-local/attachment-local-clipping-color-6.html [322 pixels differ, by 33 at most]
+ok   css/css-backgrounds/background-attachment-local/attachment-local-clipping-image-1.html
+ok   css/css-backgrounds/background-attachment-local/attachment-local-clipping-image-2.html
+ok   css/css-backgrounds/background-attachment-local/attachment-local-clipping-image-3.html
+ok   css/css-backgrounds/background-attachment-local/attachment-local-clipping-image-4.html
+ok   css/css-backgrounds/background-attachment-local/attachment-local-clipping-image-5.html
+FAIL css/css-backgrounds/background-attachment-local/attachment-local-clipping-image-6.html [323 pixels differ, by 64 at most]
+ok   css/css-backgrounds/background-attachment-local/attachment-local-positioning-2.html
+ok   css/css-backgrounds/background-attachment-local/attachment-local-positioning-3.html
+ok   css/css-backgrounds/background-attachment-local/attachment-local-positioning-4.html
+ok   css/css-backgrounds/background-attachment-local/attachment-local-positioning-5.html
+ok   css/css-backgrounds/background-attachment-local/attachment-scroll-positioning-1.html
+ok   css/css-backgrounds/background-attachment-margin-root-001.html
+ok   css/css-backgrounds/background-attachment-margin-root-002.html
+ok   css/css-backgrounds/background-clip-002.html
+ok   css/css-backgrounds/background-clip-003.html
+ok   css/css-backgrounds/background-clip-004.html
+ok   css/css-backgrounds/background-clip-005.html
+ok   css/css-backgrounds/background-clip-006.html
+ok   css/css-backgrounds/background-clip-007.html
+ok   css/css-backgrounds/background-clip-008.html
+ok   css/css-backgrounds/background-clip-009.html
+ok   css/css-backgrounds/background-clip-010.html
+FAIL css/css-backgrounds/background-clip-border-area-and-blend-mode.html [34610 pixels differ, by 255 at most]
+ok   css/css-backgrounds/background-clip-color-repaint.html
+ok   css/css-backgrounds/background-clip-color.html
+ok   css/css-backgrounds/background-clip-content-box-001.html
+ok   css/css-backgrounds/background-clip-content-box-002.html
+ok   css/css-backgrounds/background-clip-content-box-with-border-radius-002.html
+FAIL css/css-backgrounds/background-clip-content-box-with-border-radius-003.html [716 pixels differ, by 255 at most]
+ok   css/css-backgrounds/background-clip-padding-box-001.html
+ok   css/css-backgrounds/background-clip-padding-box-with-border-radius-002.html
+FAIL css/css-backgrounds/background-clip-padding-box-with-border-radius-003.html [357 pixels differ, by 255 at most]
+ok   css/css-backgrounds/background-clip-padding-box-with-border-radius.html
+FAIL css/css-backgrounds/background-clip-text-and-blend-mode.html [68922 pixels differ, by 255 at most]
+ok   css/css-backgrounds/background-clip/clip-border-area-background-geometry.html
+FAIL css/css-backgrounds/background-clip/clip-border-area-border-image.html [40000 pixels differ, by 255 at most]
+ok   css/css-backgrounds/background-clip/clip-border-area-border-on-top.html
+FAIL css/css-backgrounds/background-clip/clip-border-area-border-shape-background-position.html [11200 pixels differ, by 255 at most]
+ok   css/css-backgrounds/background-clip/clip-border-area-border-shape-overflow.html
+ok   css/css-backgrounds/background-clip/clip-border-area-border-shape.html
+FAIL css/css-backgrounds/background-clip/clip-border-area-box-decoration-break.html [2460 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/background-clip/clip-border-area-complex-color.html [10397 pixels differ, by 255 at most]
+ok   css/css-backgrounds/background-clip/clip-border-area-complex.html
+ok   css/css-backgrounds/background-clip/clip-border-area-corner-shape.html
+ok   css/css-backgrounds/background-clip/clip-border-area-double.html
+FAIL css/css-backgrounds/background-clip/clip-border-area-inset.html [200 pixels differ, by 64 at most]
+ok   css/css-backgrounds/background-clip/clip-border-area-missing-border.html
+ok   css/css-backgrounds/background-clip/clip-border-area-multiple-backgrounds.html
+ok   css/css-backgrounds/background-clip/clip-border-area-on-body-not-propagated-to-root.html
+ok   css/css-backgrounds/background-clip/clip-border-area-on-body-propagated-to-root.html
+ok   css/css-backgrounds/background-clip/clip-border-area-on-root.html
+ok   css/css-backgrounds/background-clip/clip-border-area-rounded.html
+ok   css/css-backgrounds/background-clip/clip-border-area-solid.html
+FAIL css/css-backgrounds/background-clip/clip-border-area-text-non-solid.html [105140 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/background-clip/clip-border-area-text.html [39250 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/background-clip/clip-border-shape-table-part-background.html [18320 pixels differ, by 255 at most]
+ok   css/css-backgrounds/background-clip/clip-rounded-corner.html
+ok   css/css-backgrounds/background-clip/clip-text-animated-text.html
+ok   css/css-backgrounds/background-clip/clip-text-background-table-cell.html
+FAIL css/css-backgrounds/background-clip/clip-text-blend-mode.html [468 pixels differ, by 64 at most]
+ok   css/css-backgrounds/background-clip/clip-text-composited-descendant-with-bg-color.html
+FAIL css/css-backgrounds/background-clip/clip-text-constrain-geometry.html [1858 pixels differ, by 64 at most]
+ok   css/css-backgrounds/background-clip/clip-text-descendants.html
+ok   css/css-backgrounds/background-clip/clip-text-dynamic-2.html
+ok   css/css-backgrounds/background-clip/clip-text-dynamic-text-change.html
+FAIL css/css-backgrounds/background-clip/clip-text-ellipsis.html [6795 pixels differ, by 255 at most]
+ok   css/css-backgrounds/background-clip/clip-text-flex.html
+ok   css/css-backgrounds/background-clip/clip-text-fragmentation.html
+ok   css/css-backgrounds/background-clip/clip-text-inline-block-child.html
+FAIL css/css-backgrounds/background-clip/clip-text-inline.html [753 pixels differ, by 3 at most]
+ok   css/css-backgrounds/background-clip/clip-text-multi-line.html
+FAIL css/css-backgrounds/background-clip/clip-text-multiline-background-image.html [7 pixels differ, by 30 at most]
+ok   css/css-backgrounds/background-clip/clip-text-multiline-linebreak.html
+ok   css/css-backgrounds/background-clip/clip-text-on-body-not-propagated-to-root.html
+ok   css/css-backgrounds/background-clip/clip-text-on-body-propagated-to-root.html
+ok   css/css-backgrounds/background-clip/clip-text-on-body-scroll.html
+ok   css/css-backgrounds/background-clip/clip-text-on-root.html
+ok   css/css-backgrounds/background-clip/clip-text-out-of-flow-child.html
+ok   css/css-backgrounds/background-clip/clip-text-relative-child.html
+ok   css/css-backgrounds/background-clip/clip-text-scaled.html
+ok   css/css-backgrounds/background-clip/clip-text-stacking-context-child-002.html
+ok   css/css-backgrounds/background-clip/clip-text-stacking-context-child.html
+ok   css/css-backgrounds/background-clip/clip-text-text-align.html
+ok   css/css-backgrounds/background-clip/clip-text-text-decorations.html
+ok   css/css-backgrounds/background-clip/clip-text-text-emphasis.html
+ok   css/css-backgrounds/background-clip/clip-text-transform.html
+ok   css/css-backgrounds/background-clip_padding-box.html
+ok   css/css-backgrounds/background-color-body-propagation-001.html
+ok   css/css-backgrounds/background-color-body-propagation-002.html
+ok   css/css-backgrounds/background-color-body-propagation-003.html
+ok   css/css-backgrounds/background-color-body-propagation-004.html
+ok   css/css-backgrounds/background-color-body-propagation-005.html
+ok   css/css-backgrounds/background-color-body-propagation-006.html
+ok   css/css-backgrounds/background-color-body-propagation-007.html
+ok   css/css-backgrounds/background-color-body-propagation-008.html
+ok   css/css-backgrounds/background-color-body-propagation-009.html
+ok   css/css-backgrounds/background-color-body-propagation-010.html
+ok   css/css-backgrounds/background-color-clip.html
+ok   css/css-backgrounds/background-color-root-propagation-001.html
+ok   css/css-backgrounds/background-color-root-propagation-002.html
+ok   css/css-backgrounds/background-color-root-propagation-003.html
+ok   css/css-backgrounds/background-gradient-interpolation-001.html
+ok   css/css-backgrounds/background-gradient-interpolation-002.html
+ok   css/css-backgrounds/background-gradient-interpolation-003.html
+ok   css/css-backgrounds/background-gradient-subpixel-fills-area.html
+ok   css/css-backgrounds/background-image-001.html
+ok   css/css-backgrounds/background-image-002.html
+ok   css/css-backgrounds/background-image-003.html
+ok   css/css-backgrounds/background-image-004.html
+ok   css/css-backgrounds/background-image-005.html
+ok   css/css-backgrounds/background-image-006.html
+FAIL css/css-backgrounds/background-image-007.html [10000 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/background-image-centered-with-border-radius.html [28 pixels differ, by 64 at most]
+ok   css/css-backgrounds/background-image-centered.html
+ok   css/css-backgrounds/background-image-cover-zoomed-1.html
+FAIL css/css-backgrounds/background-image-first-letter.html [still waits]
+FAIL css/css-backgrounds/background-image-first-line.html [still waits]
+ok   css/css-backgrounds/background-image-gradient-currentcolor-conic-repaint.html
+ok   css/css-backgrounds/background-image-gradient-currentcolor-linear-repaint.html
+ok   css/css-backgrounds/background-image-gradient-currentcolor-radial-repaint.html
+ok   css/css-backgrounds/background-image-gradient-currentcolor-self-repaint.html
+FAIL css/css-backgrounds/background-image-gradient-currentcolor-visited.html [10000 pixels differ, by 255 at most]
+ok   css/css-backgrounds/background-image-gradient-interpolation-repaint.html
+ok   css/css-backgrounds/background-image-large-with-auto.html
+ok   css/css-backgrounds/background-image-no-repeat-does-not-wrap.html
+ok   css/css-backgrounds/background-image-none-gradient-repaint.html
+ok   css/css-backgrounds/background-image-shared-stylesheet.html
+ok   css/css-backgrounds/background-image-table-cells-straddling-no-repeat.html
+ok   css/css-backgrounds/background-image-table-cells-zoomed.html
+ok   css/css-backgrounds/background-image-with-border-radius-fidelity.html
+ok   css/css-backgrounds/background-margin-iframe-root.html
+ok   css/css-backgrounds/background-margin-root.html
+ok   css/css-backgrounds/background-margin-transformed-root.html
+ok   css/css-backgrounds/background-margin-will-change-root.html
+ok   css/css-backgrounds/background-multiple-layers-table-cell.html
+ok   css/css-backgrounds/background-none-none-and-color.html
+ok   css/css-backgrounds/background-origin-002.html
+ok   css/css-backgrounds/background-origin-003.html
+ok   css/css-backgrounds/background-origin-004.html
+ok   css/css-backgrounds/background-origin-005.html
+ok   css/css-backgrounds/background-origin-006.html
+ok   css/css-backgrounds/background-origin-007.html
+ok   css/css-backgrounds/background-origin-008.html
+ok   css/css-backgrounds/background-origin/origin-border-box.html
+ok   css/css-backgrounds/background-origin/origin-border-box_with_position.html
+ok   css/css-backgrounds/background-origin/origin-border-box_with_radius.html
+ok   css/css-backgrounds/background-origin/origin-border-box_with_size.html
+ok   css/css-backgrounds/background-origin/origin-content-box.html
+ok   css/css-backgrounds/background-origin/origin-content-box_with_position.html
+ok   css/css-backgrounds/background-origin/origin-content-box_with_radius.html
+ok   css/css-backgrounds/background-origin/origin-content-box_with_size.html
+ok   css/css-backgrounds/background-origin/origin-padding-box.html
+ok   css/css-backgrounds/background-origin/origin-padding-box_with_position.html
+FAIL css/css-backgrounds/background-origin/origin-padding-box_with_radius.html [10 pixels differ, by 255 at most]
+ok   css/css-backgrounds/background-origin/origin-padding-box_with_size.html
+ok   css/css-backgrounds/background-paint-order-001.html
+FAIL css/css-backgrounds/background-position-calc-minmax-001.html [10000 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/background-position-negative-percentage-comparison-002.html [803 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/background-position-negative-percentage-comparison.html [803 pixels differ, by 255 at most]
+ok   css/css-backgrounds/background-position-three-four-values.html
+ok   css/css-backgrounds/background-position-xy-three-four-values-passthru.html
+ok   css/css-backgrounds/background-position/background-position-bottom-right-repeat-round.html
+ok   css/css-backgrounds/background-position/background-position-right-in-body.html
+ok   css/css-backgrounds/background-repeat-round-1a.html
+ok   css/css-backgrounds/background-repeat-round-1b.html
+ok   css/css-backgrounds/background-repeat-round-1c.html
+ok   css/css-backgrounds/background-repeat-round-1d.html
+ok   css/css-backgrounds/background-repeat-round-1e.html
+ok   css/css-backgrounds/background-repeat-round-2.html
+ok   css/css-backgrounds/background-repeat-round-3.html
+ok   css/css-backgrounds/background-repeat-round-4.html
+ok   css/css-backgrounds/background-repeat-space-10.html
+ok   css/css-backgrounds/background-repeat-space-1a.html
+ok   css/css-backgrounds/background-repeat-space-1b.html
+ok   css/css-backgrounds/background-repeat-space-1c.html
+ok   css/css-backgrounds/background-repeat-space-2.html
+ok   css/css-backgrounds/background-repeat-space-3.html
+ok   css/css-backgrounds/background-repeat-space-4.html
+ok   css/css-backgrounds/background-repeat-space-5.html
+ok   css/css-backgrounds/background-repeat-space-6.html
+ok   css/css-backgrounds/background-repeat-space-7.html
+ok   css/css-backgrounds/background-repeat-space-8.html
+ok   css/css-backgrounds/background-repeat-space-9.html
+ok   css/css-backgrounds/background-repeat/background-repeat-no-repeat.xht
+ok   css/css-backgrounds/background-repeat/background-repeat-repeat-x.xht
+ok   css/css-backgrounds/background-repeat/background-repeat-repeat-y.xht
+ok   css/css-backgrounds/background-repeat/background-repeat-round-roundup.xht
+ok   css/css-backgrounds/background-repeat/background-repeat-round.xht
+ok   css/css-backgrounds/background-repeat/background-repeat-space.xht
+ok   css/css-backgrounds/background-repeat/gradient-repeat-spaced-with-borders.html
+ok   css/css-backgrounds/background-rounded-image-clip-001.html
+ok   css/css-backgrounds/background-rounded-image-clip-002.html
+ok   css/css-backgrounds/background-size-002.html
+ok   css/css-backgrounds/background-size-005.html
+ok   css/css-backgrounds/background-size-006.html
+ok   css/css-backgrounds/background-size-007.html
+ok   css/css-backgrounds/background-size-008.html
+ok   css/css-backgrounds/background-size-009.html
+ok   css/css-backgrounds/background-size-010.html
+ok   css/css-backgrounds/background-size-011.html
+ok   css/css-backgrounds/background-size-012.html
+ok   css/css-backgrounds/background-size-013.html
+ok   css/css-backgrounds/background-size-014.html
+ok   css/css-backgrounds/background-size-015.html
+ok   css/css-backgrounds/background-size-016.html
+ok   css/css-backgrounds/background-size-017.html
+ok   css/css-backgrounds/background-size-018.html
+ok   css/css-backgrounds/background-size-019.html
+ok   css/css-backgrounds/background-size-020.html
+ok   css/css-backgrounds/background-size-021.html
+ok   css/css-backgrounds/background-size-025.html
+ok   css/css-backgrounds/background-size-026.html
+ok   css/css-backgrounds/background-size-027.html
+ok   css/css-backgrounds/background-size-028.html
+ok   css/css-backgrounds/background-size-029.html
+ok   css/css-backgrounds/background-size-030.html
+ok   css/css-backgrounds/background-size-031.html
+ok   css/css-backgrounds/background-size-034.html
+ok   css/css-backgrounds/background-size-041.html
+ok   css/css-backgrounds/background-size-042.html
+ok   css/css-backgrounds/background-size-043.html
+ok   css/css-backgrounds/background-size-044.html
+ok   css/css-backgrounds/background-size-045.html
+ok   css/css-backgrounds/background-size-046.html
+ok   css/css-backgrounds/background-size-contain-001.html
+ok   css/css-backgrounds/background-size-contain-002.html
+ok   css/css-backgrounds/background-size-cover-001.html
+ok   css/css-backgrounds/background-size-cover-002.html
+ok   css/css-backgrounds/background-size-cover-003.html
+ok   css/css-backgrounds/background-size-one-value-1x1-image.html
+ok   css/css-backgrounds/background-size-percentage-root.html
+ok   css/css-backgrounds/background-size-with-negative-value.html
+ok   css/css-backgrounds/background-size/background-size-contain-svg-view.html
+ok   css/css-backgrounds/background-size/background-size-contain.xht
+ok   css/css-backgrounds/background-size/background-size-cover-contain-001.xht
+ok   css/css-backgrounds/background-size/background-size-cover-contain-002.xht
+ok   css/css-backgrounds/background-size/background-size-cover-svg-view.html
+ok   css/css-backgrounds/background-size/background-size-cover-svg.html
+ok   css/css-backgrounds/background-size/background-size-cover.xht
+ok   css/css-backgrounds/background-size/background-size-near-zero-color.html
+ok   css/css-backgrounds/background-size/background-size-near-zero-gradient.html
+ok   css/css-backgrounds/background-size/background-size-near-zero-png.html
+ok   css/css-backgrounds/background-size/background-size-near-zero-svg.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-001.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-002.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-003.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-004.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-005.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-006.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-007.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-008.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-009.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-010.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-011.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-012.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-013.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-014.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-015.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-016.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-017.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-018.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-019.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-020.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-021.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-022.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-023.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-024.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-025.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-026.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-027.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-028.html
+ok   css/css-backgrounds/background-size/vector/background-size-vector-029.html
+ok   css/css-backgrounds/background-size/vector/diagonal-percentage-vector-background.html
+ok   css/css-backgrounds/background-size/vector/tall--auto--omitted-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--auto--percent-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--auto--percent-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--auto--percent-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--auto--percent-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/tall--auto--percent-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--auto--percent-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--nonpercent-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--nonpercent-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--nonpercent-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--nonpercent-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--nonpercent-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--nonpercent-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--omitted-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--omitted-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--omitted-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--omitted-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--omitted-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--omitted-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--percent-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--percent-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--percent-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--percent-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--percent-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--auto-32px--percent-width-percent-height.html
+FAIL css/css-backgrounds/background-size/vector/tall--contain--height.html [256 pixels differ, by 255 at most]
+ok   css/css-backgrounds/background-size/vector/tall--contain--nonpercent-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--contain--nonpercent-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--contain--nonpercent-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--contain--nonpercent-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/tall--contain--nonpercent-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--contain--nonpercent-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--contain--omitted-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--contain--omitted-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--contain--omitted-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--contain--omitted-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/tall--contain--omitted-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--contain--omitted-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--contain--percent-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--contain--percent-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--contain--percent-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--contain--percent-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/tall--contain--percent-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--contain--percent-width-percent-height.html
+FAIL css/css-backgrounds/background-size/vector/tall--contain--width.html [591 pixels differ, by 255 at most]
+ok   css/css-backgrounds/background-size/vector/tall--cover--height.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--nonpercent-width-nonpercent-height--crisp.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--nonpercent-width-nonpercent-height-viewbox--crisp.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--nonpercent-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--nonpercent-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--nonpercent-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--nonpercent-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--nonpercent-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--nonpercent-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--omitted-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--omitted-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--omitted-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--omitted-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--omitted-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--omitted-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--percent-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--percent-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--percent-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--percent-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--percent-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--percent-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/tall--cover--width.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--nonpercent-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--nonpercent-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--nonpercent-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--nonpercent-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--nonpercent-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--nonpercent-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--omitted-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--omitted-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--omitted-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--omitted-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--omitted-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--omitted-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--percent-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--percent-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--percent-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--percent-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--percent-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--12px-auto--percent-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--nonpercent-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--nonpercent-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--nonpercent-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--nonpercent-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--nonpercent-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--nonpercent-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--omitted-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--omitted-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--omitted-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--omitted-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--omitted-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--omitted-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--percent-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--percent-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--percent-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--percent-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--percent-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto--percent-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--nonpercent-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--nonpercent-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--nonpercent-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--nonpercent-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--nonpercent-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--nonpercent-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--omitted-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--omitted-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--omitted-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--omitted-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--omitted-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--omitted-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--percent-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--percent-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--percent-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--percent-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--percent-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--auto-32px--percent-width-percent-height.html
+FAIL css/css-backgrounds/background-size/vector/wide--contain--height.html [768 pixels differ, by 255 at most]
+ok   css/css-backgrounds/background-size/vector/wide--contain--nonpercent-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--contain--nonpercent-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--contain--nonpercent-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--contain--nonpercent-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/wide--contain--nonpercent-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--contain--nonpercent-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--contain--omitted-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--contain--omitted-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--contain--omitted-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--contain--omitted-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/wide--contain--omitted-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--contain--omitted-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--contain--percent-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--contain--percent-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--contain--percent-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--contain--percent-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/wide--contain--percent-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--contain--percent-width-percent-height.html
+FAIL css/css-backgrounds/background-size/vector/wide--contain--width.html [256 pixels differ, by 255 at most]
+ok   css/css-backgrounds/background-size/vector/wide--cover--height.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--nonpercent-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--nonpercent-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--nonpercent-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--nonpercent-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--nonpercent-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--nonpercent-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--omitted-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--omitted-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--omitted-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--omitted-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--omitted-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--omitted-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--percent-width-nonpercent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--percent-width-nonpercent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--percent-width-omitted-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--percent-width-omitted-height.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--percent-width-percent-height-viewbox.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--percent-width-percent-height.html
+ok   css/css-backgrounds/background-size/vector/wide--cover--width.html
+ok   css/css-backgrounds/background-size/vector/zero-height-ratio-5px-auto.html
+ok   css/css-backgrounds/background-size/vector/zero-height-ratio-auto-5px.html
+ok   css/css-backgrounds/background-size/vector/zero-height-ratio-auto-auto.html
+ok   css/css-backgrounds/background-size/vector/zero-height-ratio-contain.html
+ok   css/css-backgrounds/background-size/vector/zero-height-ratio-cover.html
+ok   css/css-backgrounds/background-size/vector/zero-ratio-no-dimensions-5px-auto.html
+ok   css/css-backgrounds/background-size/vector/zero-ratio-no-dimensions-auto-5px.html
+ok   css/css-backgrounds/background-size/vector/zero-ratio-no-dimensions-auto-auto.html
+ok   css/css-backgrounds/background-size/vector/zero-ratio-no-dimensions-contain.html
+ok   css/css-backgrounds/background-size/vector/zero-ratio-no-dimensions-cover.html
+ok   css/css-backgrounds/background-size/vector/zero-width-ratio-5px-auto.html
+ok   css/css-backgrounds/background-size/vector/zero-width-ratio-auto-5px.html
+ok   css/css-backgrounds/background-size/vector/zero-width-ratio-auto-auto.html
+ok   css/css-backgrounds/background-size/vector/zero-width-ratio-contain.html
+ok   css/css-backgrounds/background-size/vector/zero-width-ratio-cover.html
+FAIL css/css-backgrounds/bg-color-with-gradient.html [10000 pixels differ, by 255 at most]
+ok   css/css-backgrounds/box-shadow-005.html
+ok   css/css-backgrounds/box-shadow-029.html
+ok   css/css-backgrounds/box-shadow-039.html
+ok   css/css-backgrounds/box-shadow-040.html
+ok   css/css-backgrounds/box-shadow-041.html
+ok   css/css-backgrounds/box-shadow-042.html
+ok   css/css-backgrounds/box-shadow-body.html
+FAIL css/css-backgrounds/box-shadow-border-radius-001.html [looks like box-shadow-border-radius-001-notref.html]
+ok   css/css-backgrounds/box-shadow-calc.html
+ok   css/css-backgrounds/box-shadow-currentcolor.html
+FAIL css/css-backgrounds/box-shadow-inset-without-border-radius.html [40 pixels differ, by 64 at most]
+ok   css/css-backgrounds/box-shadow-invalid-001.html
+FAIL css/css-backgrounds/box-shadow-multiple-001.html [2500 pixels differ, by 1 at most]
+FAIL css/css-backgrounds/box-shadow-outset-without-border-radius-001.html [40 pixels differ, by 64 at most]
+ok   css/css-backgrounds/box-shadow-overlapping-001.html
+ok   css/css-backgrounds/box-shadow-overlapping-002.html
+ok   css/css-backgrounds/box-shadow-overlapping-003.html
+ok   css/css-backgrounds/box-shadow-overlapping-004.html
+ok   css/css-backgrounds/box-shadow-radius-000.html
+FAIL css/css-backgrounds/box-shadow-radius-001.html [67 pixels differ, by 64 at most]
+ok   css/css-backgrounds/box-shadow-radius-002.html
+ok   css/css-backgrounds/box-shadow-radius-generated.html
+ok   css/css-backgrounds/box-shadow-svg-root-fixed-position.html
+ok   css/css-backgrounds/box-shadow-table-border-collapse-001.html
+FAIL css/css-backgrounds/box-shadow-table-row-display.html [98741 pixels differ, by 131 at most]
+ok   css/css-backgrounds/box-shadow/block-in-inline-fragmentation-001.html
+FAIL css/css-backgrounds/box-shadow/box-shadow-table-row-display.html [98741 pixels differ, by 131 at most]
+ok   css/css-backgrounds/box-shadow/inset-shadow-large-spread-clipped-to-padding-box.html
+ok   css/css-backgrounds/box-shadow/inset-shadow-large-spread-cloned-inline.html
+ok   css/css-backgrounds/box-shadow/inset-shadow-large-spread-fragmented-inline.html
+FAIL css/css-backgrounds/box-shadow/slice-block-fragmentation-001.html [1055 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/box-shadow/slice-block-fragmentation-002.html [1055 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/box-shadow/slice-block-fragmentation-003.html [4852 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/box-shadow/slice-inline-fragmentation-001.html [359 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/box-shadow/slice-inline-fragmentation-002.html [215 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/box-shadow/slice-inline-fragmentation-003.html [1636 pixels differ, by 255 at most]
+ok   css/css-backgrounds/child-move-reveals-parent-background.html
+ok   css/css-backgrounds/color-mix-currentcolor-background-repaint-parent.html
+ok   css/css-backgrounds/color-mix-currentcolor-background-repaint.html
+ok   css/css-backgrounds/color-mix-currentcolor-outline-repaint-parent.html
+ok   css/css-backgrounds/color-mix-currentcolor-outline-repaint.html
+ok   css/css-backgrounds/css-box-shadow-001.html
+ok   css/css-backgrounds/css3-background-clip-border-box.html
+ok   css/css-backgrounds/css3-background-clip-content-box.html
+ok   css/css-backgrounds/css3-background-clip-padding-box.html
+ok   css/css-backgrounds/css3-background-clip.html
+ok   css/css-backgrounds/css3-background-origin-border-box.html
+ok   css/css-backgrounds/css3-background-origin-content-box.html
+ok   css/css-backgrounds/css3-background-origin-padding-box.html
+ok   css/css-backgrounds/css3-background-size-001.html
+ok   css/css-backgrounds/css3-background-size-contain.html
+ok   css/css-backgrounds/css3-background-size.html
+ok   css/css-backgrounds/css3-box-shadow.html
+ok   css/css-backgrounds/document-canvas-remove-body.html
+ok   css/css-backgrounds/fieldset-inset-shadow.html
+FAIL css/css-backgrounds/first-letter-space-not-selected.html [7101 pixels differ, by 255 at most]
+FAIL css/css-backgrounds/hidpi/simple-bg-color.html [65000 pixels differ, by 255 at most]
+ok   css/css-backgrounds/inline-background-rtl-001.html
+ok   css/css-backgrounds/inset-box-shadow-scroll.html
+ok   css/css-backgrounds/inset-box-shadow-stacking-context-scroll.html
+FAIL css/css-backgrounds/linear-gradient-currentcolor-first-line.html [663 pixels differ, by 255 at most]
+ok   css/css-backgrounds/local-attachment-content-box-scroll.html
+ok   css/css-backgrounds/local-attachment-flex-column-reverse-scroll.html
+ok   css/css-backgrounds/local-attachment-flex-row-reverse-scroll.html
+ok   css/css-backgrounds/local-attachment-rtl-and-flex-row-reverse-scroll.html
+ok   css/css-backgrounds/local-attachment-rtl-scroll.html
+ok   css/css-backgrounds/order-of-images.htm
+ok   css/css-backgrounds/scroll-positioned-multiple-background-images.html
+ok   css/css-backgrounds/subpixel-repeat-no-repeat-mix.html
+ok   css/css-backgrounds/table-cell-background-local-002.html
+ok   css/css-backgrounds/table-cell-background-local-003.html
+ok   css/css-backgrounds/table-cell-background-local.html

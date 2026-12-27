@@ -1,0 +1,425 @@
+# css/css-counter-styles, reference tests: 231 of 423 look the same as their reference.
+# Made by RefTest.
+ok   css/css-counter-styles/arabic-indic/css3-counter-styles-101.html
+ok   css/css-counter-styles/arabic-indic/css3-counter-styles-102.html
+ok   css/css-counter-styles/arabic-indic/css3-counter-styles-103.html
+ok   css/css-counter-styles/armenian/counter-armenian-range.html
+ok   css/css-counter-styles/armenian/css3-counter-styles-006.html
+ok   css/css-counter-styles/armenian/css3-counter-styles-007.html
+ok   css/css-counter-styles/armenian/css3-counter-styles-008.html
+ok   css/css-counter-styles/armenian/css3-counter-styles-009.html
+ok   css/css-counter-styles/bengali/css3-counter-styles-116.html
+ok   css/css-counter-styles/bengali/css3-counter-styles-117.html
+ok   css/css-counter-styles/bengali/css3-counter-styles-118.html
+ok   css/css-counter-styles/cambodian/css3-counter-styles-158.html
+ok   css/css-counter-styles/cambodian/css3-counter-styles-159.html
+ok   css/css-counter-styles/cambodian/css3-counter-styles-160.html
+ok   css/css-counter-styles/cjk-decimal/counter-cjk-decimal-range.html
+ok   css/css-counter-styles/cjk-decimal/counter-cjk-decimal.html
+ok   css/css-counter-styles/cjk-decimal/css3-counter-styles-001.html
+ok   css/css-counter-styles/cjk-decimal/css3-counter-styles-004.html
+ok   css/css-counter-styles/cjk-decimal/css3-counter-styles-005.html
+ok   css/css-counter-styles/cjk-earthly-branch/css3-counter-styles-201.html
+ok   css/css-counter-styles/cjk-earthly-branch/css3-counter-styles-202.html
+ok   css/css-counter-styles/cjk-earthly-branch/css3-counter-styles-203.html
+ok   css/css-counter-styles/cjk-heavenly-stem/css3-counter-styles-204.html
+ok   css/css-counter-styles/cjk-heavenly-stem/css3-counter-styles-205.html
+ok   css/css-counter-styles/cjk-heavenly-stem/css3-counter-styles-206.html
+FAIL css/css-counter-styles/cjk-ideographic/counter-cjk-ideographic-extended-range.optional.html [14745 pixels differ, by 247 at most]
+ok   css/css-counter-styles/cjk-ideographic/counter-cjk-ideographic.html
+ok   css/css-counter-styles/counter-name-case-sensitive.html
+ok   css/css-counter-styles/counter-style-at-rule/access-from-shadow-dom.html
+FAIL css/css-counter-styles/counter-style-at-rule/broken-symbols.html [163 pixels differ, by 252 at most]
+ok   css/css-counter-styles/counter-style-at-rule/cascade-atomic.html
+ok   css/css-counter-styles/counter-style-at-rule/dependent-builtin.html
+FAIL css/css-counter-styles/counter-style-at-rule/descriptor-calc.html [1856 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/counter-style-at-rule/descriptor-duplicate-and-unknown.html [1939 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/counter-style-at-rule/descriptor-fallback-invalid.html [72 pixels differ, by 255 at most]
+ok   css/css-counter-styles/counter-style-at-rule/descriptor-fallback.html
+FAIL css/css-counter-styles/counter-style-at-rule/descriptor-negative-invalid.html [214 pixels differ, by 255 at most]
+ok   css/css-counter-styles/counter-style-at-rule/descriptor-negative.html
+FAIL css/css-counter-styles/counter-style-at-rule/descriptor-pad-invalid.html [970 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/counter-style-at-rule/descriptor-pad.html [658 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/counter-style-at-rule/descriptor-prefix-invalid.html [435 pixels differ, by 255 at most]
+ok   css/css-counter-styles/counter-style-at-rule/descriptor-prefix.html
+FAIL css/css-counter-styles/counter-style-at-rule/descriptor-range-invalid.html [143 pixels differ, by 255 at most]
+ok   css/css-counter-styles/counter-style-at-rule/descriptor-range.html
+FAIL css/css-counter-styles/counter-style-at-rule/descriptor-suffix-invalid.html [370 pixels differ, by 255 at most]
+ok   css/css-counter-styles/counter-style-at-rule/descriptor-suffix.html
+FAIL css/css-counter-styles/counter-style-at-rule/descriptor-symbols-invalid.html [633 pixels differ, by 255 at most]
+ok   css/css-counter-styles/counter-style-at-rule/descriptor-symbols.html
+FAIL css/css-counter-styles/counter-style-at-rule/disclosure-closed-extends-direction-001.html [looks like disclosure-closed-extends-direction-001-notref.html]
+FAIL css/css-counter-styles/counter-style-at-rule/disclosure-closed-extends-direction-002.html [looks like disclosure-closed-extends-direction-002-notref.html]
+FAIL css/css-counter-styles/counter-style-at-rule/disclosure-closed-extends-direction-003.html [looks like disclosure-closed-extends-direction-003-notref.html]
+ok   css/css-counter-styles/counter-style-at-rule/disclosure-line-height.html
+ok   css/css-counter-styles/counter-style-at-rule/disclosure-open-vs-closed-001.html
+ok   css/css-counter-styles/counter-style-at-rule/disclosure-open-vs-closed-002.html
+FAIL css/css-counter-styles/counter-style-at-rule/disclosure-styles.html [8335 pixels differ, by 255 at most]
+ok   css/css-counter-styles/counter-style-at-rule/empty-string-symbol.html
+ok   css/css-counter-styles/counter-style-at-rule/fallback-prefix-suffix.html
+FAIL css/css-counter-styles/counter-style-at-rule/fallbacks-in-shadow-dom.html [262 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/counter-style-at-rule/name-case-sensitivity.html [2307 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/counter-style-at-rule/override-in-shadow-dom.html [486 pixels differ, by 255 at most]
+ok   css/css-counter-styles/counter-style-at-rule/redefine-attr-mapping.html
+ok   css/css-counter-styles/counter-style-at-rule/redefine-builtin.html
+ok   css/css-counter-styles/counter-style-at-rule/shadow-dom-part.html
+ok   css/css-counter-styles/counter-style-at-rule/system-additive-invalid.html
+ok   css/css-counter-styles/counter-style-at-rule/system-additive.html
+FAIL css/css-counter-styles/counter-style-at-rule/system-alphabetic-invalid.html [850 pixels differ, by 255 at most]
+ok   css/css-counter-styles/counter-style-at-rule/system-alphabetic.html
+ok   css/css-counter-styles/counter-style-at-rule/system-cyclic-invalid.html
+ok   css/css-counter-styles/counter-style-at-rule/system-cyclic-negative.html
+ok   css/css-counter-styles/counter-style-at-rule/system-cyclic.html
+FAIL css/css-counter-styles/counter-style-at-rule/system-extends-fixed.html [420 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/counter-style-at-rule/system-extends-invalid.html [440 pixels differ, by 255 at most]
+ok   css/css-counter-styles/counter-style-at-rule/system-extends-symbolic-glyph.html
+ok   css/css-counter-styles/counter-style-at-rule/system-extends.html
+ok   css/css-counter-styles/counter-style-at-rule/system-fixed-invalid.html
+ok   css/css-counter-styles/counter-style-at-rule/system-fixed.html
+FAIL css/css-counter-styles/counter-style-at-rule/system-numeric-invalid.html [850 pixels differ, by 255 at most]
+ok   css/css-counter-styles/counter-style-at-rule/system-numeric.html
+ok   css/css-counter-styles/counter-style-at-rule/system-symbolic-invalid.html
+ok   css/css-counter-styles/counter-style-at-rule/system-symbolic.html
+ok   css/css-counter-styles/counter-suffix.html
+ok   css/css-counter-styles/cssom/cssom-additive-symbols-setter-invalid.html
+FAIL css/css-counter-styles/cssom/cssom-additive-symbols-setter.html [272 pixels differ, by 255 at most]
+ok   css/css-counter-styles/cssom/cssom-fallback-setter-invalid.html
+FAIL css/css-counter-styles/cssom/cssom-fallback-setter.html [111 pixels differ, by 255 at most]
+ok   css/css-counter-styles/cssom/cssom-name-setter-invalid.html
+FAIL css/css-counter-styles/cssom/cssom-name-setter.html [545 pixels differ, by 255 at most]
+ok   css/css-counter-styles/cssom/cssom-negative-setter-invalid.html
+FAIL css/css-counter-styles/cssom/cssom-negative-setter.html [285 pixels differ, by 255 at most]
+ok   css/css-counter-styles/cssom/cssom-pad-setter-invalid.html
+FAIL css/css-counter-styles/cssom/cssom-pad-setter.html [574 pixels differ, by 255 at most]
+ok   css/css-counter-styles/cssom/cssom-prefix-suffix-setter-invalid.html
+FAIL css/css-counter-styles/cssom/cssom-prefix-suffix-setter.html [520 pixels differ, by 255 at most]
+ok   css/css-counter-styles/cssom/cssom-range-setter-invalid.html
+FAIL css/css-counter-styles/cssom/cssom-range-setter.html [101 pixels differ, by 255 at most]
+ok   css/css-counter-styles/cssom/cssom-symbols-setter-invalid.html
+FAIL css/css-counter-styles/cssom/cssom-symbols-setter.html [283 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/cssom/cssom-system-setter-1.html [293 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/cssom/cssom-system-setter-2.html [286 pixels differ, by 255 at most]
+ok   css/css-counter-styles/cssom/cssom-system-setter-3.html
+ok   css/css-counter-styles/cssom/cssom-system-setter-4.html
+ok   css/css-counter-styles/cssom/cssom-system-setter-invalid.html
+ok   css/css-counter-styles/decimal-leading-zero/counter-decimal-leading-zero.html
+ok   css/css-counter-styles/decimal/counter-decimal.html
+ok   css/css-counter-styles/devanagari/css3-counter-styles-119.html
+ok   css/css-counter-styles/devanagari/css3-counter-styles-120.html
+ok   css/css-counter-styles/devanagari/css3-counter-styles-121.html
+FAIL css/css-counter-styles/ethiopic-numeric/counter-ethiopic-numeric-extends-non-positive.html [279 pixels differ, by 255 at most]
+ok   css/css-counter-styles/ethiopic-numeric/counter-ethiopic-numeric-range.html
+ok   css/css-counter-styles/ethiopic-numeric/counter-ethiopic-numeric.html
+ok   css/css-counter-styles/georgian/counter-georgian-range.html
+ok   css/css-counter-styles/georgian/css3-counter-styles-010.html
+ok   css/css-counter-styles/georgian/css3-counter-styles-011.html
+ok   css/css-counter-styles/georgian/css3-counter-styles-012.html
+ok   css/css-counter-styles/georgian/css3-counter-styles-014.html
+ok   css/css-counter-styles/gujarati/css3-counter-styles-122.html
+ok   css/css-counter-styles/gujarati/css3-counter-styles-123.html
+ok   css/css-counter-styles/gujarati/css3-counter-styles-124.html
+ok   css/css-counter-styles/gurmukhi/css3-counter-styles-125.html
+ok   css/css-counter-styles/gurmukhi/css3-counter-styles-126.html
+ok   css/css-counter-styles/gurmukhi/css3-counter-styles-127.html
+FAIL css/css-counter-styles/hebrew/counter-hebrew-nested.html [4424 pixels differ, by 255 at most]
+ok   css/css-counter-styles/hebrew/counter-hebrew-range.html
+ok   css/css-counter-styles/hebrew/css3-counter-styles-015.html
+ok   css/css-counter-styles/hebrew/css3-counter-styles-016.html
+ok   css/css-counter-styles/hebrew/css3-counter-styles-016a.html
+ok   css/css-counter-styles/hebrew/css3-counter-styles-017.html
+ok   css/css-counter-styles/hiragana-iroha/css3-counter-styles-033.html
+ok   css/css-counter-styles/hiragana-iroha/css3-counter-styles-034.html
+ok   css/css-counter-styles/hiragana-iroha/css3-counter-styles-035.html
+ok   css/css-counter-styles/hiragana/css3-counter-styles-030.html
+ok   css/css-counter-styles/hiragana/css3-counter-styles-031.html
+ok   css/css-counter-styles/hiragana/css3-counter-styles-032.html
+FAIL css/css-counter-styles/japanese-formal/counter-japanese-formal-extended-range.optional.html [18639 pixels differ, by 253 at most]
+FAIL css/css-counter-styles/japanese-formal/counter-japanese-formal-extended.html [34200 pixels differ, by 255 at most]
+ok   css/css-counter-styles/japanese-formal/counter-japanese-formal.html
+ok   css/css-counter-styles/japanese-formal/css3-counter-styles-047.html
+ok   css/css-counter-styles/japanese-formal/css3-counter-styles-048.html
+ok   css/css-counter-styles/japanese-formal/css3-counter-styles-049.html
+ok   css/css-counter-styles/japanese-formal/css3-counter-styles-050.html
+ok   css/css-counter-styles/japanese-formal/css3-counter-styles-051.html
+FAIL css/css-counter-styles/japanese-informal/counter-japanese-informal-extended-range.optional.html [14182 pixels differ, by 253 at most]
+FAIL css/css-counter-styles/japanese-informal/counter-japanese-informal-extended.html [27569 pixels differ, by 255 at most]
+ok   css/css-counter-styles/japanese-informal/counter-japanese-informal.html
+ok   css/css-counter-styles/japanese-informal/css3-counter-styles-042.html
+ok   css/css-counter-styles/japanese-informal/css3-counter-styles-043.html
+ok   css/css-counter-styles/japanese-informal/css3-counter-styles-044.html
+ok   css/css-counter-styles/japanese-informal/css3-counter-styles-045.html
+ok   css/css-counter-styles/japanese-informal/css3-counter-styles-046.html
+FAIL css/css-counter-styles/japanese/counter-japanese.html [7316 pixels differ, by 255 at most]
+ok   css/css-counter-styles/kannada/css3-counter-styles-128.html
+ok   css/css-counter-styles/kannada/css3-counter-styles-129.html
+ok   css/css-counter-styles/kannada/css3-counter-styles-130.html
+ok   css/css-counter-styles/katakana-iroha/css3-counter-styles-039.html
+ok   css/css-counter-styles/katakana-iroha/css3-counter-styles-040.html
+ok   css/css-counter-styles/katakana-iroha/css3-counter-styles-041.html
+ok   css/css-counter-styles/katakana/css3-counter-styles-036.html
+ok   css/css-counter-styles/katakana/css3-counter-styles-037.html
+ok   css/css-counter-styles/katakana/css3-counter-styles-038.html
+ok   css/css-counter-styles/khmer/css3-counter-styles-161.html
+ok   css/css-counter-styles/khmer/css3-counter-styles-162.html
+ok   css/css-counter-styles/khmer/css3-counter-styles-163.html
+FAIL css/css-counter-styles/korean-hangul-formal/counter-korean-hangul-formal-extended-range.optional.html [16145 pixels differ, by 254 at most]
+FAIL css/css-counter-styles/korean-hangul-formal/counter-korean-hangul-formal-extended.html [28790 pixels differ, by 255 at most]
+ok   css/css-counter-styles/korean-hangul-formal/counter-korean-hangul-formal.html
+ok   css/css-counter-styles/korean-hangul-formal/css3-counter-styles-052.html
+ok   css/css-counter-styles/korean-hangul-formal/css3-counter-styles-053.html
+ok   css/css-counter-styles/korean-hangul-formal/css3-counter-styles-054.html
+ok   css/css-counter-styles/korean-hangul-formal/css3-counter-styles-055.html
+ok   css/css-counter-styles/korean-hangul-formal/css3-counter-styles-056.html
+FAIL css/css-counter-styles/korean-hangul/counter-korean-hangul.html [10880 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/korean-hanja-formal/counter-korean-hanja-formal-extended-range.optional.html [18347 pixels differ, by 254 at most]
+FAIL css/css-counter-styles/korean-hanja-formal/counter-korean-hanja-formal-extended.html [32953 pixels differ, by 255 at most]
+ok   css/css-counter-styles/korean-hanja-formal/counter-korean-hanja-formal.html
+ok   css/css-counter-styles/korean-hanja-formal/css3-counter-styles-062.html
+ok   css/css-counter-styles/korean-hanja-formal/css3-counter-styles-063.html
+ok   css/css-counter-styles/korean-hanja-formal/css3-counter-styles-064.html
+ok   css/css-counter-styles/korean-hanja-formal/css3-counter-styles-065.html
+ok   css/css-counter-styles/korean-hanja-formal/css3-counter-styles-066.html
+FAIL css/css-counter-styles/korean-hanja-informal/counter-korean-hanja-informal-extended-range.optional.html [14955 pixels differ, by 254 at most]
+FAIL css/css-counter-styles/korean-hanja-informal/counter-korean-hanja-informal-extended.html [28278 pixels differ, by 255 at most]
+ok   css/css-counter-styles/korean-hanja-informal/counter-korean-hanja-informal.html
+ok   css/css-counter-styles/korean-hanja-informal/css3-counter-styles-057.html
+ok   css/css-counter-styles/korean-hanja-informal/css3-counter-styles-058.html
+ok   css/css-counter-styles/korean-hanja-informal/css3-counter-styles-059.html
+ok   css/css-counter-styles/korean-hanja-informal/css3-counter-styles-060.html
+ok   css/css-counter-styles/korean-hanja-informal/css3-counter-styles-061.html
+FAIL css/css-counter-styles/korean-hanja/counter-korean-hanja.html [7578 pixels differ, by 255 at most]
+ok   css/css-counter-styles/lao/css3-counter-styles-131.html
+ok   css/css-counter-styles/lao/css3-counter-styles-132.html
+ok   css/css-counter-styles/lao/css3-counter-styles-133.html
+ok   css/css-counter-styles/lower-alpha/counter-lower-alpha.html
+ok   css/css-counter-styles/lower-armenian/counter-lower-armenian-range.html
+ok   css/css-counter-styles/lower-armenian/css3-counter-styles-111.html
+ok   css/css-counter-styles/lower-armenian/css3-counter-styles-112.html
+ok   css/css-counter-styles/lower-armenian/css3-counter-styles-114.html
+ok   css/css-counter-styles/lower-armenian/css3-counter-styles-115.html
+ok   css/css-counter-styles/lower-greek/css3-counter-styles-027.html
+ok   css/css-counter-styles/lower-greek/css3-counter-styles-028.html
+ok   css/css-counter-styles/lower-greek/css3-counter-styles-029.html
+ok   css/css-counter-styles/lower-latin/counter-lower-latin.html
+ok   css/css-counter-styles/lower-roman/counter-lower-roman-range.html
+ok   css/css-counter-styles/lower-roman/css3-counter-styles-019.html
+ok   css/css-counter-styles/lower-roman/css3-counter-styles-020.html
+ok   css/css-counter-styles/lower-roman/css3-counter-styles-020a.html
+ok   css/css-counter-styles/lower-roman/css3-counter-styles-020b.html
+ok   css/css-counter-styles/lower-roman/css3-counter-styles-021.html
+ok   css/css-counter-styles/lower-roman/css3-counter-styles-022.html
+ok   css/css-counter-styles/malayalam/css3-counter-styles-134.html
+ok   css/css-counter-styles/malayalam/css3-counter-styles-135.html
+ok   css/css-counter-styles/malayalam/css3-counter-styles-136.html
+ok   css/css-counter-styles/mongolian/css3-counter-styles-137.html
+ok   css/css-counter-styles/mongolian/css3-counter-styles-138.html
+ok   css/css-counter-styles/mongolian/css3-counter-styles-139.html
+ok   css/css-counter-styles/myanmar/css3-counter-styles-140.html
+ok   css/css-counter-styles/myanmar/css3-counter-styles-141.html
+ok   css/css-counter-styles/myanmar/css3-counter-styles-142.html
+FAIL css/css-counter-styles/nko-ordinal/counter-nko-ordinal.html [2418 pixels differ, by 255 at most]
+ok   css/css-counter-styles/oriya/css3-counter-styles-143.html
+ok   css/css-counter-styles/oriya/css3-counter-styles-144.html
+ok   css/css-counter-styles/oriya/css3-counter-styles-145.html
+ok   css/css-counter-styles/persian/css3-counter-styles-104.html
+ok   css/css-counter-styles/persian/css3-counter-styles-105.html
+ok   css/css-counter-styles/persian/css3-counter-styles-106.html
+FAIL css/css-counter-styles/ready-made/counter-adlam.html [1681 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-afar.html [3086 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-agaw.html [3656 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-ancient-tamil.html [6216 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-arabic-abjad.html [3998 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-ari.html [2751 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-balinese.html [2291 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-bamum.html [1788 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-bangla.html [3351 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-binary.html [1739 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-blin.html [3600 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-bodo.html [3785 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-circled-decimal.html [6493 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-circled-ideograph.html [2370 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-circled-katakana.html [4758 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-circled-korean-consonant.html [3105 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-circled-korean-syllable.html [3292 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-circled-lower-latin.html [5267 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-circled-upper-latin.html [7598 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-cjk-stem-branch.html [8478 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-cjk-tally-mark.html [9543 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-dizi.html [3127 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-dogri.html [3785 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-dotted-decimal.html [3501 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-double-circled-decimal.html [2455 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-ethiopic-halehame-am.html [3445 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-ethiopic-halehame-ti-er.html [3470 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-ethiopic-halehame-ti-et.html [3450 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-ethiopic-halehame.html [3618 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-filled-circled-decimal.html [4907 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-fullwidth-decimal.html [3605 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-fullwidth-lower-alpha.html [3577 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-fullwidth-lower-roman.html [2069 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-fullwidth-upper-alpha.html [3771 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-fullwidth-upper-roman.html [2207 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-gedeo.html [3120 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-greek-lower-ancient.html [4088 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-greek-lower-modern.html [4139 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-greek-upper-ancient.html [4283 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-greek-upper-modern.html [4364 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-gujarati-alpha.html [3644 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-gumuz.html [3283 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-hadiyya.html [2986 pixels differ, by 255 at most]
+ok   css/css-counter-styles/ready-made/counter-hangul-consonant.html
+ok   css/css-counter-styles/ready-made/counter-hangul.html
+FAIL css/css-counter-styles/ready-made/counter-hanifi-rohingya.html [1679 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-harari.html [3048 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-hindi.html [3785 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-javanese.html [2761 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-kaffa.html [3338 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-kannada-alpha.html [3497 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-kashmiri.html [3295 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-kayah-li.html [2371 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-kebena.html [2986 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-kembata.html [3000 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-khmer-consonant.html [2998 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-konkani.html [3785 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-konso.html [2611 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-korean-consonant.html [2951 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-korean-syllable.html [3904 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-kunama.html [2369 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-lanna-hora.html [2121 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-lanna-tham.html [2185 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-lepcha.html [1997 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-limbu.html [2166 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-lower-alpha-symbolic.html [3236 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-lower-belorussian.html [3409 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-lower-bulgarian.html [3425 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-lower-hexadecimal.html [1850 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-lower-macedonian.html [3374 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-lower-oromo-qubee.html [3422 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-lower-russian-full.html [3405 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-lower-russian.html [3468 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-lower-serbian.html [3429 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-lower-ukrainian-full.html [3358 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-lower-ukrainian.html [3441 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-maghrebi-abjad.html [3995 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-maithili.html [3785 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-malayalam-alpha.html [4509 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-manipuri.html [3185 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-marathi.html [3785 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-meen.html [3236 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-meetei.html [2426 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-mro.html [1864 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-nag-mundari.html [1643 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-new-base-60.html [2760 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-newa.html [2545 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-nko-cardinal.html [1899 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-octal.html [1091 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-odia.html [3725 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-ol-chiki.html [1829 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-oromo.html [3597 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-parenthesized-decimal.html [4752 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-parenthesized-hangul-consonant.html [2866 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-parenthesized-hangul-syllable.html [2951 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-parenthesized-ideograph.html [2184 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-parenthesized-lower-latin.html [4882 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-persian-abjad.html [3982 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-persian-alphabetic.html [3814 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-punjabi.html [3885 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-saho.html [2703 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-sanskrit.html [3785 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-santali.html [2807 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-shan.html [2261 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-sidama.html [3597 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-silti.html [2986 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-simple-lower-roman.html [6443 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-simple-upper-roman.html [8123 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-sindhi.html [3891 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-sundanese.html [2185 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-super-decimal.html [2450 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-tai-lue.html [1802 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-tally-mark.html [10659 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-telugu-alpha.html [2983 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-thai-alpha.html [3599 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-tigre.html [3537 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-upper-alpha-symbolic.html [3551 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-upper-belorussian.html [3627 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-upper-bulgarian.html [3684 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-upper-hexadecimal.html [1923 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-upper-macedonian.html [3602 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-upper-oromo-qubee.html [3680 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-upper-russian-full.html [3622 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-upper-russian.html [3765 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-upper-serbian.html [3653 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-upper-ukrainian-full.html [3599 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-upper-ukrainian.html [3734 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-urdu-abjad.html [3067 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-urdu-alphabetic.html [3394 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-urdu.html [2032 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-warang-citi.html [1831 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-wolaita.html [3335 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-yemsa.html [3349 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/ready-made/counter-zhuyin.html [3472 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/simp-chinese-formal/counter-simp-chinese-formal-extended-range.optional.html [19719 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/simp-chinese-formal/counter-simp-chinese-formal.html [8297 pixels differ, by 255 at most]
+ok   css/css-counter-styles/simp-chinese-formal/css3-counter-styles-076.html
+ok   css/css-counter-styles/simp-chinese-formal/css3-counter-styles-077.html
+ok   css/css-counter-styles/simp-chinese-formal/css3-counter-styles-078.html
+ok   css/css-counter-styles/simp-chinese-formal/css3-counter-styles-079.html
+ok   css/css-counter-styles/simp-chinese-formal/css3-counter-styles-080.html
+FAIL css/css-counter-styles/simp-chinese-informal/counter-simp-chinese-informal-extended-range.optional.html [13852 pixels differ, by 249 at most]
+FAIL css/css-counter-styles/simp-chinese-informal/counter-simp-chinese-informal.html [5411 pixels differ, by 255 at most]
+ok   css/css-counter-styles/simp-chinese-informal/css3-counter-styles-071.html
+ok   css/css-counter-styles/simp-chinese-informal/css3-counter-styles-072.html
+ok   css/css-counter-styles/simp-chinese-informal/css3-counter-styles-073.html
+ok   css/css-counter-styles/simp-chinese-informal/css3-counter-styles-074.html
+ok   css/css-counter-styles/simp-chinese-informal/css3-counter-styles-075.html
+FAIL css/css-counter-styles/simp-chinese/counter-simp-chinese.html [8068 pixels differ, by 255 at most]
+ok   css/css-counter-styles/symbols-function/dynamic.html
+FAIL css/css-counter-styles/symbols-function/invalid.html [608 pixels differ, by 255 at most]
+ok   css/css-counter-styles/symbols-function/system-alphabetic.html
+ok   css/css-counter-styles/symbols-function/system-cyclic.html
+ok   css/css-counter-styles/symbols-function/system-default.html
+ok   css/css-counter-styles/symbols-function/system-fixed.html
+ok   css/css-counter-styles/symbols-function/system-numeric.html
+ok   css/css-counter-styles/symbols-function/system-symbolic.html
+ok   css/css-counter-styles/symbols-function/used-in-counter.html
+ok   css/css-counter-styles/symbols-function/used-in-counters.html
+ok   css/css-counter-styles/tamil/css3-counter-styles-146.html
+ok   css/css-counter-styles/tamil/css3-counter-styles-147.html
+ok   css/css-counter-styles/tamil/css3-counter-styles-148.html
+ok   css/css-counter-styles/telugu/css3-counter-styles-149.html
+ok   css/css-counter-styles/telugu/css3-counter-styles-150.html
+ok   css/css-counter-styles/telugu/css3-counter-styles-151.html
+ok   css/css-counter-styles/thai/css3-counter-styles-152.html
+ok   css/css-counter-styles/thai/css3-counter-styles-153.html
+ok   css/css-counter-styles/thai/css3-counter-styles-154.html
+ok   css/css-counter-styles/tibetan/css3-counter-styles-155.html
+ok   css/css-counter-styles/tibetan/css3-counter-styles-156.html
+ok   css/css-counter-styles/tibetan/css3-counter-styles-157.html
+FAIL css/css-counter-styles/trad-chinese-formal/counter-trad-chinese-formal-extended-range.optional.html [20745 pixels differ, by 255 at most]
+FAIL css/css-counter-styles/trad-chinese-formal/counter-trad-chinese-formal.html [8898 pixels differ, by 255 at most]
+ok   css/css-counter-styles/trad-chinese-formal/css3-counter-styles-086.html
+ok   css/css-counter-styles/trad-chinese-formal/css3-counter-styles-087.html
+ok   css/css-counter-styles/trad-chinese-formal/css3-counter-styles-088.html
+ok   css/css-counter-styles/trad-chinese-formal/css3-counter-styles-089.html
+ok   css/css-counter-styles/trad-chinese-formal/css3-counter-styles-090.html
+FAIL css/css-counter-styles/trad-chinese-informal/counter-trad-chinese-informal-extended-range.optional.html [14745 pixels differ, by 247 at most]
+FAIL css/css-counter-styles/trad-chinese-informal/counter-trad-chinese-informal.html [6008 pixels differ, by 255 at most]
+ok   css/css-counter-styles/trad-chinese-informal/css3-counter-styles-081.html
+ok   css/css-counter-styles/trad-chinese-informal/css3-counter-styles-082.html
+ok   css/css-counter-styles/trad-chinese-informal/css3-counter-styles-083.html
+ok   css/css-counter-styles/trad-chinese-informal/css3-counter-styles-084.html
+ok   css/css-counter-styles/trad-chinese-informal/css3-counter-styles-085.html
+FAIL css/css-counter-styles/trad-chinese/counter-trad-chinese.html [8064 pixels differ, by 255 at most]
+ok   css/css-counter-styles/upper-alpha/counter-upper-alpha.html
+ok   css/css-counter-styles/upper-armenian/counter-upper-armenian-range.html
+ok   css/css-counter-styles/upper-armenian/css3-counter-styles-107.html
+ok   css/css-counter-styles/upper-armenian/css3-counter-styles-108.html
+ok   css/css-counter-styles/upper-armenian/css3-counter-styles-109.html
+ok   css/css-counter-styles/upper-armenian/css3-counter-styles-110.html
+ok   css/css-counter-styles/upper-latin/counter-upper-latin.html
+ok   css/css-counter-styles/upper-roman/counter-upper-roman-range.html
+ok   css/css-counter-styles/upper-roman/css3-counter-styles-023.html
+ok   css/css-counter-styles/upper-roman/css3-counter-styles-024.html
+ok   css/css-counter-styles/upper-roman/css3-counter-styles-024a.html
+ok   css/css-counter-styles/upper-roman/css3-counter-styles-025.html
+ok   css/css-counter-styles/upper-roman/css3-counter-styles-026.html

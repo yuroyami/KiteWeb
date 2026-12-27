@@ -1,44 +1,27 @@
-# css/CSS2 of the Web Platform Tests: 1849 of 2493 tests in 78 files pass. 48 files are clean, 2 gave no result.
+# css/CSS2 of the Web Platform Tests: 2469 of 2500 tests in 78 files pass. 65 files are clean, 0 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/CSS2/abspos/abspos-in-block-in-inline-in-relpos-inline-002.html 2/2
 css/CSS2/abspos/abspos-in-block-in-inline-in-relpos-inline.html 1/2
   - position:absolute should be sized by the right ancestor: assert_equals: expected 100 but got 800
 css/CSS2/abspos/adjacent-to-relpos-inline-in-inline-that-had-block.html 1/1
 css/CSS2/abspos/adjacent-to-relpos-inline-that-had-block.html 1/1
-css/CSS2/borders/discrete-no-interpolation.html 100/168
-  - CSS Transitions with transition-behavior:allow-discrete: property <border-left-style> from [initial] to [dotted] at (-0.3) should be [initial]: assert_equals: expected "none " but got "dotted "
-  - CSS Transitions with transition-behavior:allow-discrete: property <border-left-style> from [initial] to [dotted] at (0) should be [initial]: assert_equals: expected "none " but got "dotted "
-  - CSS Transitions with transition-behavior:allow-discrete: property <border-left-style> from [initial] to [dotted] at (0.3) should be [initial]: assert_equals: expected "none " but got "dotted "
-  - and 65 more
+css/CSS2/borders/discrete-no-interpolation.html 168/168
 css/CSS2/floats-clear/adjoining-float-new-fc-crash.html 1/1
-css/CSS2/floats-clear/clear-no-interpolation.html 25/42
-  - CSS Transitions with transition-behavior:allow-discrete: property <clear> from [initial] to [both] at (-0.3) should be [initial]: assert_equals: expected "none " but got "both "
-  - CSS Transitions with transition-behavior:allow-discrete: property <clear> from [initial] to [both] at (0) should be [initial]: assert_equals: expected "none " but got "both "
-  - CSS Transitions with transition-behavior:allow-discrete: property <clear> from [initial] to [both] at (0.3) should be [initial]: assert_equals: expected "none " but got "both "
-  - and 14 more
+css/CSS2/floats-clear/clear-no-interpolation.html 42/42
 css/CSS2/floats/computed-float-position-absolute.html 0/1
   - The computed value of float with absolute positioning when there is no box should be "none": assert_equals: [display:none] Invalid gCS(test1)['float']; expected "none" but got "left"
 css/CSS2/floats/float-dynamic-formatting-context.html 12/12
 css/CSS2/floats/float-in-block-in-inline-position-001.html 6/6
 css/CSS2/floats/float-in-self-painting-inline.html 1/1
-css/CSS2/floats/float-no-interpolation.html 31/66
-  - CSS Transitions with transition-behavior:allow-discrete: property <float> from [initial] to [right] at (-0.3) should be [initial]: assert_equals: expected "none " but got "right "
-  - CSS Transitions with transition-behavior:allow-discrete: property <float> from [initial] to [right] at (0) should be [initial]: assert_equals: expected "none " but got "right "
-  - CSS Transitions with transition-behavior:allow-discrete: property <float> from [initial] to [right] at (0.3) should be [initial]: assert_equals: expected "none " but got "right "
-  - and 32 more
+css/CSS2/floats/float-no-interpolation.html 66/66
 css/CSS2/floats/floats-in-inline-content-intrinsic-size-001.html 15/16
   - Text sits next to the floats that come before the clearing float (textNextToFirstFloat, max-content): assert_equals: expected 90 but got 70
 css/CSS2/floats/floats-saturated-position-crash.html 1/1
-css/CSS2/floats/hit-test-floats-001.html 0/1
-  - hit-test-floats-001: not a function
-css/CSS2/floats/hit-test-floats-002.html 0/1
-  - Hit test float: not a function
-css/CSS2/floats/hit-test-floats-003.html 0/1
-  - Miss float below something else: not a function
-css/CSS2/floats/hit-test-floats-004.html 0/1
-  - Miss float below something else: not a function
-css/CSS2/floats/hit-test-floats-005.html 0/1
-  - Miss clipped float: not a function
+css/CSS2/floats/hit-test-floats-001.html 1/1
+css/CSS2/floats/hit-test-floats-002.html 1/1
+css/CSS2/floats/hit-test-floats-003.html 1/1
+css/CSS2/floats/hit-test-floats-004.html 1/1
+css/CSS2/floats/hit-test-floats-005.html 1/1
 css/CSS2/floats/inheritance.html 4/4
 css/CSS2/floats/list-item-taller-than-opportunity-001.html 1/1
 css/CSS2/floats/remove-float-in-first-line.html 1/1
@@ -47,11 +30,7 @@ css/CSS2/floats/zero-space-between-floats-001.html 1/1
 css/CSS2/floats/zero-space-between-floats-002.html 1/1
 css/CSS2/floats/zero-space-between-floats-003.html 1/1
 css/CSS2/floats/zero-space-between-floats-004.html 1/1
-css/CSS2/linebox/animations/line-height-interpolation.html 248/628
-  - CSS Transitions: property <line-height> from neutral to [20px] at (-1) should be [0px]: assert_equals: expected "0px " but got "20px "
-  - CSS Transitions: property <line-height> from neutral to [20px] at (-0.3) should be [7px]: assert_equals: expected "7px " but got "20px "
-  - CSS Transitions: property <line-height> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
-  - and 377 more
+css/CSS2/linebox/animations/line-height-interpolation.html 628/628
 css/CSS2/linebox/inline-children-root-linebox-crash-001.html 1/1
 css/CSS2/linebox/inline-negative-margin-001.html 8/13
   - [data-expected-height] 7: assert_equals:  <div class="w4" data-expected-height="20"><img class="w5"><span style="margin-left: -3ch">123</span></div> height expected 20 but got 10
@@ -73,20 +52,15 @@ css/CSS2/normal-flow/auto-margins-used-values.html 6/6
 css/CSS2/normal-flow/block-in-inline-client-rects-001.html 1/3
   - t2.getBoundingClientRect().width: assert_equals: expected 500 but got 200
   - t3.getBoundingClientRect().width: assert_equals: expected 500 but got 200
-css/CSS2/normal-flow/block-in-inline-hittest-001.html 0/1
-  - block-in-inline-hittest-001: not a function
-css/CSS2/normal-flow/block-in-inline-hittest-002.html 0/2
-  - elementFromPoint: not a function
-  - elementsFromPoint: not a function
-css/CSS2/normal-flow/block-in-inline-hittest-float-001.html 0/1
-  - block-in-inline-hittest-float-001: not a function
-css/CSS2/normal-flow/block-in-inline-hittest-float-002.html 0/5
-  - block-in-inline-hittest-float-002: not a function
-  - with background: not a function
-  - with padding: not a function
-  - and 2 more
-css/CSS2/normal-flow/block-in-inline-hittest-margin.html 0/0 [error: Uncaught TypeError: not a function]
-css/CSS2/normal-flow/block-in-inline-hittest-relpos-zindex.html 0/0 [error: Uncaught TypeError: not a function]
+css/CSS2/normal-flow/block-in-inline-hittest-001.html 1/1
+css/CSS2/normal-flow/block-in-inline-hittest-002.html 1/2
+  - elementsFromPoint: assert_array_equals: lengths differ, expected array [Element node <h3 id="target">         text       </h3>, Element node <a href="#">       <h3 id="target">         text       </..., Element node <di
+css/CSS2/normal-flow/block-in-inline-hittest-float-001.html 1/1
+css/CSS2/normal-flow/block-in-inline-hittest-float-002.html 5/5
+css/CSS2/normal-flow/block-in-inline-hittest-margin.html 0/1
+  - block-in-inline-hittest-margin: assert_equals: expected Element node <a href="#">     <div class="target"></div>   </a> but got Element node <body>   <a href="#">     <div class="target"></div>   </...
+css/CSS2/normal-flow/block-in-inline-hittest-relpos-zindex.html 5/6
+  - position: relative; z-index: -1;: assert_true: expected true got false
 css/CSS2/normal-flow/block-in-inline-insert-018.html 1/1
 css/CSS2/normal-flow/block-in-inline-margin-after-relayout-001.html 1/1
 css/CSS2/normal-flow/block-in-inline-margin-after-relayout-002.html 1/1
@@ -102,14 +76,11 @@ css/CSS2/normal-flow/containing-block-percent-padding-bottom.html 1/1
 css/CSS2/normal-flow/containing-block-percent-padding-left.html 1/1
 css/CSS2/normal-flow/containing-block-percent-padding-right.html 1/1
 css/CSS2/normal-flow/containing-block-percent-padding-top.html 1/1
-css/CSS2/normal-flow/hit-test-anonymous-block.html 0/1
-  - Hit test beside line of text inside anonymous block: not a function
+css/CSS2/normal-flow/hit-test-anonymous-block.html 1/1
 css/CSS2/normal-flow/nested-inline-boxes-around-block-in-inline-001.html 4/4
 css/CSS2/normal-flow/unresolvable-max-height.html 1/1
 css/CSS2/normal-flow/unresolvable-min-height.html 1/1
-css/CSS2/normal-flow/video-controls-hit-test-order.html 0/2
-  - A later normal-flow sibling is hit-tested above video controls: not a function
-  - Video controls are hit-tested above an earlier normal-flow sibling: not a function
+css/CSS2/normal-flow/video-controls-hit-test-order.html 2/2
 css/CSS2/positioning/abspos-change-in-inline-block.html 1/1
 css/CSS2/positioning/abspos-inline-container-in-inline-block.html 1/1
 css/CSS2/positioning/detach-abspos-before-layout.html 1/1
@@ -125,22 +96,10 @@ css/CSS2/positioning/relpos-percentage-offset-anonymous-block.html 0/5
   - and 2 more
 css/CSS2/positioning/relpos-percentage-top-in-scrollable.html 1/1
 css/CSS2/syntax/colors-007.html 1192/1192
-css/CSS2/tables/border-collapse-no-interpolation.html 25/42
-  - CSS Transitions with transition-behavior:allow-discrete: property <border-collapse> from [initial] to [collapse] at (-0.3) should be [initial]: assert_equals: expected "separate " but got "collapse "
-  - CSS Transitions with transition-behavior:allow-discrete: property <border-collapse> from [initial] to [collapse] at (0) should be [initial]: assert_equals: expected "separate " but got "collapse "
-  - CSS Transitions with transition-behavior:allow-discrete: property <border-collapse> from [initial] to [collapse] at (0.3) should be [initial]: assert_equals: expected "separate " but got "collapse "
-  - and 14 more
-css/CSS2/tables/empty-cells-no-interpolation.html 25/42
-  - CSS Transitions with transition-behavior:allow-discrete: property <empty-cells> from [initial] to [hide] at (-0.3) should be [initial]: assert_equals: expected "show " but got "hide "
-  - CSS Transitions with transition-behavior:allow-discrete: property <empty-cells> from [initial] to [hide] at (0) should be [initial]: assert_equals: expected "show " but got "hide "
-  - CSS Transitions with transition-behavior:allow-discrete: property <empty-cells> from [initial] to [hide] at (0.3) should be [initial]: assert_equals: expected "show " but got "hide "
-  - and 14 more
+css/CSS2/tables/border-collapse-no-interpolation.html 42/42
+css/CSS2/tables/empty-cells-no-interpolation.html 42/42
 css/CSS2/visudet/inline-block-baseline-with-block-in-inline-001.html 0/3
   - The inline-block is as tall as its two line boxes: assert_equals: two 20px line boxes: the line break and the block level box expected 40 but got 60
   - The block level box sits on the inline-block's last line box: assert_equals: the block level box is on the second line box expected 20 but got 40
   - An inline-block whose last line box holds a block level box exports that line's baseline: assert_equals: the text after the inline-block is aligned to the inline-block's last line box baseline expected 20 but got 38
-css/CSS2/visufx/animation/visibility-interpolation.html 69/134
-  - Web Animations: property <visibility> from [visible] to [visible] at (-1) should be [visible]: assert_true: Web Animations should be supported expected true got false
-  - Web Animations: property <visibility> from [visible] to [visible] at (0) should be [visible]: assert_true: Web Animations should be supported expected true got false
-  - Web Animations: property <visibility> from [visible] to [visible] at (0.5) should be [visible]: assert_true: Web Animations should be supported expected true got false
-  - and 62 more
+css/CSS2/visufx/animation/visibility-interpolation.html 134/134

@@ -1,111 +1,60 @@
-# css/css-sizing of the Web Platform Tests: 2949 of 6441 tests in 221 files pass. 93 files are clean, 1 gave no result.
+# css/css-sizing of the Web Platform Tests: 4833 of 6441 tests in 221 files pass. 103 files are clean, 1 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/css-sizing/abspos-intrinsic-height-inset-percentage-child.html 6/6
-css/css-sizing/animation/aspect-ratio-interpolation-degenerate.html 0/12
-  - aspect-ratio animates discretely from [0 / 1] to [2 / 1]: not a function
-  - aspect-ratio animates discretely from [1 / 0] to [2 / 1]: not a function
-  - aspect-ratio animates discretely from [0 / 0] to [2 / 1]: not a function
-  - and 9 more
-css/css-sizing/animation/aspect-ratio-interpolation-sideways-lr.html 6/40
-  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (-0.5) should be [0.25 / 1]: assert_equals: expected "0.25 / 1 " but got "2 / 1 "
-  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0) should be [0.5 / 1]: assert_equals: expected "0.5 / 1 " but got "2 / 1 "
-  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0.5) should be [1 / 1]: assert_equals: expected "1 / 1 " but got "2 / 1 "
-  - and 31 more
-css/css-sizing/animation/aspect-ratio-interpolation-sideways-rl.html 6/40
-  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (-0.5) should be [0.25 / 1]: assert_equals: expected "0.25 / 1 " but got "2 / 1 "
-  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0) should be [0.5 / 1]: assert_equals: expected "0.5 / 1 " but got "2 / 1 "
-  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0.5) should be [1 / 1]: assert_equals: expected "1 / 1 " but got "2 / 1 "
-  - and 31 more
-css/css-sizing/animation/aspect-ratio-interpolation-vertical-lr.html 6/40
-  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (-0.5) should be [0.25 / 1]: assert_equals: expected "0.25 / 1 " but got "2 / 1 "
-  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0) should be [0.5 / 1]: assert_equals: expected "0.5 / 1 " but got "2 / 1 "
-  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0.5) should be [1 / 1]: assert_equals: expected "1 / 1 " but got "2 / 1 "
-  - and 31 more
-css/css-sizing/animation/aspect-ratio-interpolation-vertical-rl.html 6/40
-  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (-0.5) should be [0.25 / 1]: assert_equals: expected "0.25 / 1 " but got "2 / 1 "
-  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0) should be [0.5 / 1]: assert_equals: expected "0.5 / 1 " but got "2 / 1 "
-  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0.5) should be [1 / 1]: assert_equals: expected "1 / 1 " but got "2 / 1 "
-  - and 31 more
-css/css-sizing/animation/aspect-ratio-interpolation.html 101/249
-  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (-0.5) should be [0.25 / 1]: assert_equals: expected "0.25 / 1 " but got "2 / 1 "
-  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0) should be [0.5 / 1]: assert_equals: expected "0.5 / 1 " but got "2 / 1 "
-  - CSS Transitions: property <aspect-ratio> from [0.5] to [2] at (0.5) should be [1 / 1]: assert_equals: expected "1 / 1 " but got "2 / 1 "
-  - and 145 more
-css/css-sizing/animation/box-sizing-no-interpolation.html 25/42
-  - CSS Transitions with transition-behavior:allow-discrete: property <box-sizing> from [initial] to [border-box] at (-0.3) should be [initial]: assert_equals: expected "content - box " but got "border - box "
-  - CSS Transitions with transition-behavior:allow-discrete: property <box-sizing> from [initial] to [border-box] at (0) should be [initial]: assert_equals: expected "content - box " but got "border - box "
-  - CSS Transitions with transition-behavior:allow-discrete: property <box-sizing> from [initial] to [border-box] at (0.3) should be [initial]: assert_equals: expected "content - box " but got "border - box "
-  - and 14 more
-css/css-sizing/animation/height-composition.html 10/60
-  - Compositing CSS Animations: property <height> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <height> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <height> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 47 more
-css/css-sizing/animation/height-interpolation.html 223/438
-  - CSS Transitions: property <height> from neutral to [20px] at (-0.3) should be [7px]: assert_equals: expected "7px " but got "20px "
-  - CSS Transitions: property <height> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
-  - CSS Transitions: property <height> from neutral to [20px] at (0.3) should be [13px]: assert_equals: expected "13px " but got "20px "
-  - and 212 more
-css/css-sizing/animation/height-no-interpolation.html 35/42
-  - Web Animations: property <height> from [0px] to [auto] at (-0.3) should be [0px]: assert_true: Web Animations should be supported expected true got false
-  - Web Animations: property <height> from [0px] to [auto] at (0) should be [0px]: assert_true: Web Animations should be supported expected true got false
-  - Web Animations: property <height> from [0px] to [auto] at (0.3) should be [0px]: assert_true: Web Animations should be supported expected true got false
-  - and 4 more
-css/css-sizing/animation/max-height-composition.html 0/60
-  - Compositing CSS Animations: property <max-height> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <max-height> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <max-height> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 57 more
-css/css-sizing/animation/max-height-interpolation.html 161/366
-  - CSS Transitions: property <max-height> from neutral to [20px] at (-0.5) should be [5px]: assert_equals: expected "5px " but got "20px "
-  - CSS Transitions: property <max-height> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
-  - CSS Transitions: property <max-height> from neutral to [20px] at (0.3) should be [13px]: assert_equals: expected "13px " but got "20px "
-  - and 202 more
-css/css-sizing/animation/max-width-composition.html 0/60
-  - Compositing CSS Animations: property <max-width> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <max-width> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <max-width> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 57 more
-css/css-sizing/animation/max-width-interpolation.html 161/366
-  - CSS Transitions: property <max-width> from neutral to [20px] at (-0.5) should be [5px]: assert_equals: expected "5px " but got "20px "
-  - CSS Transitions: property <max-width> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
-  - CSS Transitions: property <max-width> from neutral to [20px] at (0.3) should be [13px]: assert_equals: expected "13px " but got "20px "
-  - and 202 more
-css/css-sizing/animation/min-height-composition.html 0/60
-  - Compositing CSS Animations: property <min-height> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <min-height> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <min-height> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 57 more
-css/css-sizing/animation/min-height-interpolation.html 167/366
-  - CSS Transitions: property <min-height> from neutral to [20px] at (-0.5) should be [5px]: assert_equals: expected "5px " but got "20px "
-  - CSS Transitions: property <min-height> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
-  - CSS Transitions: property <min-height> from neutral to [20px] at (0.3) should be [13px]: assert_equals: expected "13px " but got "20px "
-  - and 196 more
-css/css-sizing/animation/min-width-composition.html 0/60
-  - Compositing CSS Animations: property <min-width> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <min-width> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <min-width> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 57 more
-css/css-sizing/animation/min-width-interpolation.html 161/366
-  - CSS Transitions: property <min-width> from neutral to [20px] at (-0.5) should be [5px]: assert_equals: expected "5px " but got "20px "
-  - CSS Transitions: property <min-width> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
-  - CSS Transitions: property <min-width> from neutral to [20px] at (0.3) should be [13px]: assert_equals: expected "13px " but got "20px "
-  - and 202 more
+css/css-sizing/animation/aspect-ratio-interpolation-degenerate.html 11/12
+  - aspect-ratio with non-degenerate auto ratios still interpolates: assert_equals: expected "auto 1 / 1" but got "auto 2 / 1"
+css/css-sizing/animation/aspect-ratio-interpolation-sideways-lr.html 40/40
+css/css-sizing/animation/aspect-ratio-interpolation-sideways-rl.html 40/40
+css/css-sizing/animation/aspect-ratio-interpolation-vertical-lr.html 40/40
+css/css-sizing/animation/aspect-ratio-interpolation-vertical-rl.html 40/40
+css/css-sizing/animation/aspect-ratio-interpolation.html 233/249
+  - CSS Transitions: property <aspect-ratio> from [auto 1 / 2] to [auto 2 / 1] at (-0.5) should be [auto 0.25 / 1]: assert_equals: expected "auto 0.25 / 1 " but got "auto 2 / 1 "
+  - CSS Transitions: property <aspect-ratio> from [auto 1 / 2] to [auto 2 / 1] at (0) should be [auto 0.5 / 1]: assert_equals: expected "auto 0.5 / 1 " but got "auto 2 / 1 "
+  - CSS Transitions: property <aspect-ratio> from [auto 1 / 2] to [auto 2 / 1] at (0.5) should be [auto 1 / 1]: assert_equals: expected "auto 1 / 1 " but got "auto 2 / 1 "
+  - and 13 more
+css/css-sizing/animation/box-sizing-no-interpolation.html 42/42
+css/css-sizing/animation/height-composition.html 51/60
+  - Compositing CSS Animations: property <height> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "119.98px "
+  - Compositing Web Animations: property <height> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "119.98px "
+  - Compositing Web Animations: property <height> underlying [50px] from add [100px] to add [200px] at (1.5) should be [300px]: assert_equals: expected "300px " but got "299.98px "
+  - and 6 more
+css/css-sizing/animation/height-interpolation.html 428/438
+  - Web Animations: property <height> from neutral to [20px] at (-0.3) should be [7px]: assert_equals: expected "7px " but got "6.98px "
+  - Web Animations: property <height> from neutral to [20px] at (0.3) should be [13px]: assert_equals: expected "13px " but got "12.98px "
+  - Web Animations: property <height> from neutral to [20px] at (0.6) should be [16px]: assert_equals: expected "16px " but got "15.98px "
+  - and 7 more
+css/css-sizing/animation/height-no-interpolation.html 42/42
+css/css-sizing/animation/max-height-composition.html 58/60
+  - Compositing CSS Animations: property <max-height> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+  - Compositing Web Animations: property <max-height> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+css/css-sizing/animation/max-height-interpolation.html 366/366
+css/css-sizing/animation/max-width-composition.html 58/60
+  - Compositing CSS Animations: property <max-width> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+  - Compositing Web Animations: property <max-width> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+css/css-sizing/animation/max-width-interpolation.html 366/366
+css/css-sizing/animation/min-height-composition.html 58/60
+  - Compositing CSS Animations: property <min-height> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+  - Compositing Web Animations: property <min-height> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+css/css-sizing/animation/min-height-interpolation.html 366/366
+css/css-sizing/animation/min-width-composition.html 58/60
+  - Compositing CSS Animations: property <min-width> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+  - Compositing Web Animations: property <min-width> underlying [10%] from add [100px] to add [20%] at (1) should be [30%]: assert_equals: expected "30 % " but got "calc ( 30 % + 0px ) "
+css/css-sizing/animation/min-width-interpolation.html 366/366
 css/css-sizing/animation/stretch-function-interpolation.html 0/120
   - CSS Transitions: property <max-width> from [stretch(100px)] to [stretch(200px)] at (-0.5) should be [stretch(50px)]: assert_true: 'from' value should be supported expected true got false
   - CSS Transitions: property <max-width> from [stretch(100px)] to [stretch(200px)] at (0) should be [stretch(100px)]: assert_true: 'from' value should be supported expected true got false
   - CSS Transitions: property <max-width> from [stretch(100px)] to [stretch(200px)] at (0.3) should be [stretch(130px)]: assert_true: 'from' value should be supported expected true got false
   - and 117 more
-css/css-sizing/animation/width-composition.html 0/60
-  - Compositing CSS Animations: property <width> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <width> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <width> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 57 more
-css/css-sizing/animation/width-interpolation.html 201/456
-  - CSS Transitions: property <width> from neutral to [40px] at (-0.3) should be [1px]: assert_equals: expected "1px " but got "40px "
-  - CSS Transitions: property <width> from neutral to [40px] at (0) should be [10px]: assert_equals: expected "10px " but got "40px "
-  - CSS Transitions: property <width> from neutral to [40px] at (0.3) should be [19px]: assert_equals: expected "19px " but got "40px "
-  - and 252 more
+css/css-sizing/animation/width-composition.html 54/60
+  - Compositing CSS Animations: property <width> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "119.98px "
+  - Compositing Web Animations: property <width> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "119.98px "
+  - Compositing Web Animations: property <width> underlying [50px] from add [100px] to add [200px] at (1.5) should be [300px]: assert_equals: expected "300px " but got "299.98px "
+  - and 3 more
+css/css-sizing/animation/width-interpolation.html 442/456
+  - Web Animations: property <width> from neutral to [40px] at (-0.3) should be [1px]: assert_equals: expected "1px " but got "0.98px "
+  - Web Animations: property <width> from neutral to [40px] at (0.3) should be [19px]: assert_equals: expected "19px " but got "18.98px "
+  - Web Animations: property <width> from neutral to [40px] at (0.6) should be [28px]: assert_equals: expected "28px " but got "27.98px "
+  - and 11 more
 css/css-sizing/aspect-ratio-affects-container-width-when-height-changes.html 1/2
   - #container 1: assert_equals:  <div id="container" style="height: 100px;">   <div style="height:100%;" data-expected-height="100">     <div style="float:left; height:100%; background:red;" data-expected-width="100" 
 css/css-sizing/aspect-ratio/abspos-aspect-ratio-border.html 6/6
@@ -203,8 +152,8 @@ css/css-sizing/contain-intrinsic-size/auto-010.html 0/2
   - Last remembered size supports multiple fragments: assert_equals: Sizing normally - fragments expected 2 but got 1
   - Last remembered size is updated when 2nd fragment changes size: assert_equals: Sizing normally - fragments expected 2 but got 1
 css/css-sizing/contain-intrinsic-size/auto-011.html 0/2
-  - contain:size does not prevent recording last remembered size: assert_equals: Sizing normally - clientWidth expected 100 but got 0
-  - contain:inline-size does not prevent recording last remembered inline size: assert_equals: Sizing normally - clientWidth expected 100 but got 0
+  - contain:size does not prevent recording last remembered size: assert_equals: Size containment - clientWidth expected 20 but got 0
+  - contain:inline-size does not prevent recording last remembered inline size: assert_equals: Size containment for inline axis - clientWidth expected 20 but got 0
 css/css-sizing/contain-intrinsic-size/auto-012.html 1/7
   - Sizing with c-i-s fallback: assert_equals: clientWidth expected 100 but got 0
   - Still sizing with c-i-s fallback: assert_equals: clientWidth expected 100 but got 0
@@ -225,7 +174,7 @@ css/css-sizing/contain-intrinsic-size/auto-018.html 0/1
   - Basic usage: assert_equals: Size containment with no last remembered heigth - clientHeight expected 2 but got 0
 css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-009.html 0/7
   - .test 1: assert_equals:  <select multiple="" class="test cis-both" data-expected-client-width="55" data-expected-client-height="66"></select> clientWidth expected 55 but got 0
-  - .test 2: assert_equals:  <select multiple="" class="test cis-width" data-expected-client-width="55" data-expected-client-height="60"></select> clientWidth expected 55 but got 0
+  - .test 2: assert_equals:  <select multiple="" class="test cis-width" data-expected-client-width="55" data-expected-client-height="64"></select> clientWidth expected 55 but got 0
   - .test 3: assert_equals:  <select multiple="" class="test cis-height" data-expected-client-height="66" data-expected-client-width="0"></select> clientHeight expected 66 but got 0
   - and 4 more
 css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-028.html 4/48
@@ -248,13 +197,16 @@ css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-031.html 0/12
   - .test 2: assert_equals:  <div class="test columns-60px-1 cis-height" data-expected-client-width="60" data-expected-client-height="50"></div> clientWidth expected 60 but got 0
   - .test 3: assert_equals:  <div class="test columns-60px-1 cis-width" data-expected-client-width="100" data-expected-client-height="0"></div> clientWidth expected 100 but got 0
   - and 9 more
-css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-032.html 4/9
-  - .test 3: assert_equals:  <select class="test ciw-none cih-100" data-expected-client-width="0" data-expected-client-height="100"></select> clientHeight expected 100 but got 0
-  - .test 6: assert_equals:  <select class="test ciw-0 cih-100" data-expected-client-width="0" data-expected-client-height="100"></select> clientHeight expected 100 but got 0
-  - .test 7: assert_equals:  <select class="test ciw-100 cih-none" data-expected-client-width="100" data-expected-client-height="0"></select> clientWidth expected 100 but got 0
-  - and 2 more
-css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-033.html 41/42
+css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-032.html 1/9
+  - .test 2: assert_equals:  <select class="test ciw-none cih-0" data-expected-client-width="20" data-expected-client-height="0"></select> clientHeight expected 0 but got 17
+  - .test 3: assert_equals:  <select class="test ciw-none cih-100" data-expected-client-width="20" data-expected-client-height="100"></select> clientHeight expected 100 but got 17
+  - .test 4: assert_equals:  <select class="test ciw-0 cih-none" data-expected-client-width="0" data-expected-client-height="17"></select> clientWidth expected 0 but got 20
+  - and 5 more
+css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-033.html 38/42
   - .test 17: assert_equals:  <fieldset class="test ci-height" data-expected-client-width="24" data-expected-client-height="16"></fieldset> clientHeight expected 16 but got 15
+  - .test 37: assert_equals:  <select class="test ci-width" data-expected-client-width="0" data-expected-client-height="15">         <option>Lorem ipsum</option>     </select> clientWidth expected 0 but got 20
+  - .test 38: assert_equals:  <select class="test ci-height" data-expected-client-width="0" data-expected-client-height="15">         <option>Lorem ipsum</option>     </select> clientWidth expected 0 but got 20
+  - and 1 more
 css/css-sizing/contain-intrinsic-size/contain-intrinsic-size-logical-003.html 12/48
   - .test 2: assert_equals:  <div class="test cis-block" data-expected-client-width="0" data-expected-client-height="50"></div> clientHeight expected 50 but got 0
   - .test 3: assert_equals:  <div class="test cis-inline" data-expected-client-width="100" data-expected-client-height="0"></div> clientWidth expected 100 but got 0

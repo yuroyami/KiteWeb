@@ -1,4 +1,4 @@
-# dom of the Web Platform Tests: 59402 of 63637 tests in 763 files pass. 428 files are clean, 42 gave no result.
+# dom of the Web Platform Tests: 59668 of 63912 tests in 763 files pass. 462 files are clean, 12 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 dom/abort/AbortSignal.any.html 2/2
 dom/abort/abort-signal-any.any.html 14/14
@@ -64,11 +64,15 @@ dom/events/Event-dispatch-propagation-stopped-non-node.html 9/12
   - stopImmediatePropagation() before dispatchEvent() on OffscreenCanvas should keep its listeners from running: OffscreenCanvas is not defined
   - cancelBubble = true before dispatchEvent() on OffscreenCanvas should keep its listeners from running: OffscreenCanvas is not defined
 dom/events/Event-dispatch-propagation-stopped.html 1/1
-dom/events/Event-dispatch-redispatch.html 1/3 [error: Unhandled rejection: not a function]
+dom/events/Event-dispatch-redispatch.html 2/4 [timeout]
   - Redispatching mouseup event whose default action dispatches a click event: 
   - Redispatching event which is being dispatched: Test timed out
 dom/events/Event-dispatch-reenter.html 1/1
-dom/events/Event-dispatch-single-activation-behavior.html 0/0 [no result]
+dom/events/Event-dispatch-single-activation-behavior.html 113/132
+  - When clicking child <FORM><INPUT type=submit></INPUT></FORM> of parent <FORM><INPUT type=image></INPUT></FORM>, only child should be activated.: assert_array_equals: lengths differ, expected array [Element node <form onsubmit="activated(this); return false" class="act...] length 1, got [Element node <form onsubmit="activated(this); return fals
+  - When clicking child <FORM><INPUT type=submit></INPUT></FORM> of parent <FORM><BUTTON type=submit></BUTTON></FORM>, only child should be activated.: assert_array_equals: lengths differ, expected array [Element node <form onsubmit="activated(this); return false" class="act...] length 1, got [Element node <form onsubmit="activated(this); return fals
+  - When clicking child <FORM><INPUT type=image></INPUT></FORM> of parent <FORM><INPUT type=submit></INPUT></FORM>, only child should be activated.: assert_array_equals: lengths differ, expected array [Element node <form onsubmit="activated(this); return false" class="act...] length 1, got [Element node <form onsubmit="activated(this); return fals
+  - and 16 more
 dom/events/Event-dispatch-target-moved.html 1/1
 dom/events/Event-dispatch-target-removed.html 1/1
 dom/events/Event-dispatch-throwing-multiple-globals.html 0/2
@@ -99,11 +103,7 @@ dom/events/EventListener-handleEvent-cross-realm.html 0/5
   - and 2 more
 dom/events/EventListener-handleEvent-not-callable-after-caught-exception.html 2/2
 dom/events/EventListener-handleEvent.html 6/6
-dom/events/EventListener-invoke-legacy.html 0/6 [timeout]
-  - Listener of transitionend: Test timed out
-  - Legacy listener of transitionend: Test timed out
-  - Listener of animationend: Test timed out
-  - and 3 more
+dom/events/EventListener-invoke-legacy.html 6/6
 dom/events/EventListenerOptions-capture.html 4/4
 dom/events/EventTarget-add-listener-platform-object.html 1/1
 dom/events/EventTarget-add-remove-listener.any.html 1/1
@@ -248,8 +248,8 @@ dom/events/non-cancelable-when-passive/passive-wheel-event-listener-on-window.ht
 dom/events/non-cancelable-when-passive/synthetic-events-cancelable.html 12/12
 dom/events/passive-by-default-non-node.html 2/2
 dom/events/passive-by-default.html 100/100
-dom/events/pointer-event-document-move.html 0/1
-  - Moving a node to new document should move the registered event listeners together: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/events/pointer-event-document-move.html 0/1 [timeout]
+  - Moving a node to new document should move the registered event listeners together: Test timed out
 dom/events/preventDefault-during-activation-behavior.html 1/1
 dom/events/relatedTarget.window.html 3/6
   - Retarget a shadow-tree relatedTarget: assert_equals: expected Element node <div><p></p></div> but got DocumentFragment node with 1 child
@@ -258,59 +258,74 @@ dom/events/relatedTarget.window.html 3/6
 dom/events/remove-all-listeners.html 2/2
 dom/events/scrolling/iframe-chains.html 0/1
   - Wheel scroll in iframe chains to containing element.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
-dom/events/scrolling/input-text-scroll-event-when-using-arrow-keys.html 0/0 [timeout]
-dom/events/scrolling/save-iframe-scroll-offset-when-display-none.html 0/2 [timeout]
-  - Ensure that the scroll position is not lost when the local iframe is set to display:none and shown again.: Test timed out
-  - Ensure that the scroll position is not lost when the remote iframe is set to display:none and shown again.: 
-dom/events/scrolling/scroll-cross-origin-iframes.html 0/0 [no result]
-dom/events/scrolling/scroll-event-fired-to-element.html 1/4
-  - scrollTop and scrollLeft should fire scroll event.: assert_equals: expected (number) 0 but got (undefined) undefined
-  - scrollTop and scrollLeft being set with the same value.: assert_equals: expected (number) 0 but got (undefined) undefined
-  - scrollTop and scrollLeft when scrolling above maximum offset.: assert_equals: expected (number) 0 but got (undefined) undefined
-dom/events/scrolling/scroll-event-fired-to-iframe.html 0/4
-  - scrollX and scrollY should fire scroll event.: assert_equals: expected (number) 0 but got (undefined) undefined
-  - scrollX and scrollY being set with the same value.: assert_equals: expected (number) 0 but got (undefined) undefined
-  - scrollX and scrollY being set with invalid scroll Scroll.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-  - and 1 more
-dom/events/scrolling/scroll-event-not-fired-on-ancestor-style-change.html 0/1 [timeout]
-  - Setting and removing 'overflow' on an ancestor fires no scroll event.: Test timed out
-dom/events/scrolling/scroll-events-fired-once-per-frame-across-display-none.html 0/2
-  - Only one scroll event fires when scrolling, toggling display: none, and scrolling again in the same frame: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-  - Only one scrollend event fires when scrolling, toggling display: none, and scrolling again in the same frame: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/events/scrolling/input-text-scroll-event-when-using-arrow-keys.html 0/2 [timeout]
+  - Scroll event fired for <input> element.: Test timed out
+  - Scroll event fired for <textarea> element.: 
+dom/events/scrolling/save-iframe-scroll-offset-when-display-none.html 1/2 [timeout]
+  - Ensure that the scroll position is not lost when the remote iframe is set to display:none and shown again.: Test timed out
+dom/events/scrolling/scroll-cross-origin-iframes.html 0/1 [timeout]
+  - Verify sibling cross-origin iframes can wheel-scroll.: Test timed out
+dom/events/scrolling/scroll-event-fired-to-element.html 4/4
+dom/events/scrolling/scroll-event-fired-to-iframe.html 4/4
+dom/events/scrolling/scroll-event-not-fired-on-ancestor-style-change.html 1/1
+dom/events/scrolling/scroll-events-fired-once-per-frame-across-display-none.html 2/2
 dom/events/scrolling/scrollIntoView-in-onscroll-to-sticky.html 0/1
-  - scrollIntoView-in-onscroll-to-sticky: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-dom/events/scrolling/scrollend-event-fired-after-instant-scroll-in-microtask.html 0/1 [timeout]
-  - scrolling state is false at the end of the test: Test timed out
+  - scrollIntoView-in-onscroll-to-sticky: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/scrolling/scrollend-event-fired-after-instant-scroll-in-microtask.html 1/1
 dom/events/scrolling/scrollend-event-fired-after-layout-clamping.html 0/1
   - scrollend event fires when layout clamps scroll offset: assert_equals: scrollTop should be clamped to 0 expected 0 but got 100
-dom/events/scrolling/scrollend-event-fired-after-snap.html 0/0 [timeout]
-dom/events/scrolling/scrollend-event-fired-for-mandatory-snap-point-after-load.html 0/0 [timeout]
-dom/events/scrolling/scrollend-event-fired-for-programmatic-scroll.html 0/0 [timeout]
-dom/events/scrolling/scrollend-event-fired-for-scroll-attr-change.html 0/0 [no result]
-dom/events/scrolling/scrollend-event-fired-for-scrollIntoView.html 0/0 [error: Uncaught TypeError: not a function]
-dom/events/scrolling/scrollend-event-fired-once-for-interrupted-smooth-scroll.html 0/2
-  - Element: scrollend fires once, at the final position, when a smooth scroll is interrupted by another smooth scroll: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-  - Document: scrollend fires once, at the final position, when a smooth scroll is interrupted by another smooth scroll: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-dom/events/scrolling/scrollend-event-fired-to-document.html 0/0 [timeout]
-dom/events/scrolling/scrollend-event-fired-to-element-with-overscroll-behavior.html 0/0 [timeout]
-dom/events/scrolling/scrollend-event-fired-to-window.html 0/0 [timeout]
-dom/events/scrolling/scrollend-event-fires-for-repeat-key-ending-after-scroll-container-end-is-reached.html 0/0 [no result]
+dom/events/scrolling/scrollend-event-fired-after-snap.html 0/2
+  - Tests that scrollend is fired after scroll snap animation completion.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Tests that scrollend is fired after fling snap animation completion.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/scrolling/scrollend-event-fired-for-mandatory-snap-point-after-load.html 0/1
+  - scrollend event fired after load for mandatory snap point: promise_test: Unhandled rejection with value: "No scrollend event received for target [object HTMLDivElement]"
+dom/events/scrolling/scrollend-event-fired-for-programmatic-scroll.html 1/8
+  - Tests scrollend event for calling scrollTo with behavior 'smooth' on subframe.: promise_test: Unhandled rejection with value: "No scrollend event received for target [object HTMLDivElement]"
+  - Tests scrollend event for calling scrollBy with behavior 'auto' on subframe.: promise_test: Unhandled rejection with value: "No scrollend event received for target [object HTMLDivElement]"
+  - Tests scrollend event for calling scrollBy with behavior 'smooth' on subframe.: promise_test: Unhandled rejection with value: "No scrollend event received for target [object HTMLDivElement]"
+  - and 4 more
+dom/events/scrolling/scrollend-event-fired-for-scroll-attr-change.html 2/8
+  - Tests scrollend event for [scrollTop] behavior:'smooth' on root.: assert_false: Scrollend should not fire to target that has not scrolled expected false got true
+  - Tests scrollend event for [scrollLeft] behavior:'smooth' on root.: assert_false: Scrollend should not fire to target that has not scrolled expected false got true
+  - Tests scrollend event for [scrollTop] behavior:'auto' on subframe.: promise_test: Unhandled rejection with value: "No scrollend event received for target [object HTMLDivElement]"
+  - and 3 more
+dom/events/scrolling/scrollend-event-fired-for-scrollIntoView.html 2/5
+  - Tests scrollend event for scrollIntoView with behavior 'auto' on root.: assert_false: root element targetted, but element scrollend arrived expected false got true
+  - Tests scrollend event for scrollIntoView with behavior 'smooth' on root.: assert_false: root element targetted, but element scrollend arrived expected false got true
+  - Tests scrollend event for nested scrollIntoView.: assert_false: expected false got true
+dom/events/scrolling/scrollend-event-fired-once-for-interrupted-smooth-scroll.html 2/2
+dom/events/scrolling/scrollend-event-fired-to-document.html 0/2 [error: Uncaught Error: assert_true: expected true got false]
+  - testing, vertical: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - testing, horizontal: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/scrolling/scrollend-event-fired-to-element-with-overscroll-behavior.html 0/1
+  - Tests that the scroll is not propagated beyond div with non-auto overscroll-behavior.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/scrolling/scrollend-event-fired-to-window.html 0/1
+  - testing, vertical: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/scrolling/scrollend-event-fires-for-repeat-key-ending-after-scroll-container-end-is-reached.html 0/1
+  - scrollend event is fired after repeated Page Down key presses reach the end of the scroll region.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
 dom/events/scrolling/scrollend-event-fires-on-visual-viewport.html 0/0 [error: Unhandled rejection: pinchZoomIn is not defined]
-dom/events/scrolling/scrollend-event-fires-to-iframe-window.html 0/0 [timeout]
-dom/events/scrolling/scrollend-event-for-user-scroll.html 0/0 [timeout]
-dom/events/scrolling/scrollend-event-handler-content-attributes.html 0/0 [timeout]
-dom/events/scrolling/scrollend-event-not-fired-on-no-scroll.html 0/4 [error: Test named 'No scroll via wheel on div shouldn't fire scrollend.' specified 1 'cleanup' function, and 1 failed.]
-  - No scroll via wheel on div shouldn't fire scrollend.: assert_greater_than: expected a number but got a "undefined"
-  - No scroll via keys on div shouldn't fire scrollend.: 
+dom/events/scrolling/scrollend-event-fires-to-iframe-window.html 0/6 [timeout]
+  - Tests that the target_div within iframe gets scrollend event when touch dragging.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Tests that the target_div within iframe gets scrollend event when clicking scrollbar.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Tests that the target_div within iframe gets scrollend event when dragging the scrollbar thumb.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - and 3 more
+dom/events/scrolling/scrollend-event-for-user-scroll.html 2/5 [timeout]
+  - Tests that the target_div gets scrollend event when touch dragging.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Tests that the target_div gets scrollend event when mouse wheel scrolling.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Tests that the target_div gets scrollend event when sending DOWN key to the target.: Test timed out
+dom/events/scrolling/scrollend-event-handler-content-attributes.html 4/4
+dom/events/scrolling/scrollend-event-not-fired-on-no-scroll.html 0/4 [timeout]
+  - No scroll via wheel on div shouldn't fire scrollend.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - No scroll via keys on div shouldn't fire scrollend.: Test timed out
   - No scroll via wheel on document shouldn't fire scrollend.: 
   - and 1 more
-dom/events/scrolling/scrollend-fires-to-text-input.html 0/5 [error: Timeout while running cleanup for test named \"scrolled input field should receive scrollend when setting scrollLeft.\".]
-  - scrolled input field should receive scrollend when setting scrollLeft.: assert_equals: text input field is not initially scrolled. expected (number) 0 but got (undefined) undefined
+dom/events/scrolling/scrollend-fires-to-text-input.html 0/5 [timeout]
+  - scrolled input field should receive scrollend when setting scrollLeft.: Test timed out
   - scrolled input field should receive scrollend with scrollBy({ behavior: 'smooth' }).: 
   - scrolled input field should receive scrollend with scrollBy({ behavior: 'instant' }).: 
   - and 2 more
 dom/events/scrolling/scrollend-with-snap-on-fractional-offset.html 0/1
-  - snap to fractional offset fires scrollend exactly once.: assert_equals: test precondition: scroller is not scrolled. expected (number) 0 but got (undefined) undefined
+  - snap to fractional offset fires scrollend exactly once.: assert_approx_equals: scroller snaps to the left edge of box 2 expected 701 +/- 1 but got 901
 dom/events/scrolling/visibility-hidden-scrolls.html 0/2
   - Scrolling should chain to a visibility: hidden element.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
   - Scrolling over a visibility: visible child should scroll a visibility: hidden scroller.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
@@ -318,43 +333,46 @@ dom/events/scrolling/wheel-event-composed.html 0/1 [error: Unhandled rejection: 
   - wheel event must be composed: Test timed out
 dom/events/scrolling/wheel-event-no-scroll-after-prevent-default.html 0/1
   - When `preventDefault` is called on a WheelEvent, scrolling should be prevented.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
-dom/events/scrolling/wheel-event-transactions-basic.html 0/0 [timeout]
+dom/events/scrolling/wheel-event-transactions-basic.html 0/3
+  - Wheel events should be captured to one target #1: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Wheel events should be captured to one target #2: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - The wheel event transactions target may not be a scroll frame: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
 dom/events/scrolling/wheel-event-transactions-multiple-action-chains.html 0/1
-  - Two separate webdriver action chains should have different wheel event transactions: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-dom/events/scrolling/wheel-event-transactions-target-display-change.html 0/0 [timeout]
+  - Two separate webdriver action chains should have different wheel event transactions: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/scrolling/wheel-event-transactions-target-display-change.html 0/2
+  - Modify the initial wheel event target to display:none: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Modify the initial wheel event target to display:contents: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
 dom/events/scrolling/wheel-event-transactions-target-elements.html 0/1
-  - Wheel event transactions target elements: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Wheel event transactions target elements: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
 dom/events/scrolling/wheel-event-transactions-target-move.html 0/1
-  - Move the initial wheel event target.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Move the initial wheel event target.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
 dom/events/scrolling/wheel-event-transactions-target-removal.html 0/1
-  - Remove the initial wheel event target.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-dom/events/scrolling/wheel-event-transactions-target-resize.html 0/0 [timeout]
+  - Remove the initial wheel event target.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+dom/events/scrolling/wheel-event-transactions-target-resize.html 0/2
+  - Resize the initial target and use a passive:false listener: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Resize the initial target and use a passive:true listener: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
 dom/events/shadow-relatedTarget.html 0/2
   - relatedTarget should not leak at capturing phase, at window object.: assert_equals: expected Element node <div id="host"></div> but got null
   - relatedTarget should not leak at target.: assert_equals: expected Element node <div id="host"></div> but got null
-dom/events/webkit-animation-end-event.html 3/13 [timeout]
+dom/events/webkit-animation-end-event.html 10/13
   - dispatchEvent of a webkitAnimationEnd event does trigger a prefixed event handler or listener: assert_equals: prefixed listener and handler received event expected 2 but got 1
-  - onwebkitanimationend event handler should trigger for an animation: Test timed out
-  - onwebkitanimationend event handler should not trigger if an unprefixed event handler also exists: 
-  - and 7 more
-dom/events/webkit-animation-iteration-event.html 3/13 [timeout]
+  - onwebkitanimationend event handler should trigger for an animation: assert_true: received onwebkitanimationend event expected true got false
+  - event types for prefixed and unprefixed animationend event handlers should be named appropriately: assert_equals: expected (string) "webkitAnimationEnd" but got (undefined) undefined
+dom/events/webkit-animation-iteration-event.html 10/13
   - dispatchEvent of a webkitAnimationIteration event does trigger a prefixed event handler or listener: assert_equals: prefixed listener and handler received event expected 2 but got 1
-  - onwebkitanimationiteration event handler should trigger for an animation: Test timed out
-  - onwebkitanimationiteration event handler should not trigger if an unprefixed event handler also exists: 
-  - and 7 more
-dom/events/webkit-animation-start-event.html 3/13 [timeout]
+  - onwebkitanimationiteration event handler should trigger for an animation: assert_true: received onwebkitanimationiteration event expected true got false
+  - event types for prefixed and unprefixed animationiteration event handlers should be named appropriately: assert_equals: expected (string) "webkitAnimationIteration" but got (undefined) undefined
+dom/events/webkit-animation-start-event.html 10/13
   - dispatchEvent of a webkitAnimationStart event does trigger a prefixed event handler or listener: assert_equals: prefixed listener and handler received event expected 2 but got 1
-  - onwebkitanimationstart event handler should trigger for an animation: Test timed out
-  - onwebkitanimationstart event handler should not trigger if an unprefixed event handler also exists: 
-  - and 7 more
-dom/events/webkit-transition-end-event.html 3/13 [timeout]
+  - onwebkitanimationstart event handler should trigger for an animation: assert_true: received onwebkitanimationstart event expected true got false
+  - event types for prefixed and unprefixed animationstart event handlers should be named appropriately: assert_equals: expected (string) "webkitAnimationStart" but got (undefined) undefined
+dom/events/webkit-transition-end-event.html 10/13
   - dispatchEvent of a webkitTransitionEnd event does trigger a prefixed event handler or listener: assert_equals: prefixed listener and handler received event expected 2 but got 1
-  - onwebkittransitionend event handler should trigger for an animation: Test timed out
-  - onwebkittransitionend event handler should not trigger if an unprefixed event handler also exists: 
-  - and 7 more
+  - onwebkittransitionend event handler should trigger for an animation: assert_true: received onwebkittransitionend event expected true got false
+  - event types for prefixed and unprefixed transitionend event handlers should be named appropriately: assert_equals: expected (string) "webkitTransitionEnd" but got (undefined) undefined
 dom/events/window-composed-path.html 1/1
 dom/events/window-event-restored-after-throwing-onerror.html 1/1
-dom/historical-mutation-events.html 0/0 [no result]
+dom/historical-mutation-events.html 10/10
 dom/historical.html 80/80
 dom/idlharness.window.html 0/1
   - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/dom.idl."
@@ -492,7 +510,7 @@ dom/nodes/Document-getElementsByTagNameNS.html 14/14
 dom/nodes/Document-implementation.html 2/2
 dom/nodes/Document-importNode.html 7/7
 dom/nodes/DocumentFragment-constructor.html 2/2
-dom/nodes/DocumentFragment-getElementById.html 0/0 [no result]
+dom/nodes/DocumentFragment-getElementById.html 6/6
 dom/nodes/DocumentFragment-querySelectorAll-after-modification.html 1/1
 dom/nodes/DocumentType-literal-xhtml.xhtml 1/1
 dom/nodes/DocumentType-literal.html 1/1
@@ -648,7 +666,7 @@ dom/nodes/NodeList-static-length-getter-tampered-indexOf-3.html 0/0 [no result, 
 dom/nodes/NonDocumentTypeChildNode-sibling-element.html 6/6
 dom/nodes/ParentNode-append.html 25/25
 dom/nodes/ParentNode-children.html 1/1
-dom/nodes/ParentNode-prepend.html 0/0 [no result]
+dom/nodes/ParentNode-prepend.html 22/22
 dom/nodes/ParentNode-properties.html 12/12
 dom/nodes/ParentNode-querySelector-All-comma-selector.html 2/2
 dom/nodes/ParentNode-querySelector-All-multiple-not.html 1/1
@@ -706,7 +724,11 @@ dom/nodes/ParentNode-querySelectorAll-svg-class.html 1/1
 dom/nodes/ParentNode-querySelectors-exclusive.html 1/1
 dom/nodes/ParentNode-querySelectors-namespaces.html 1/1
 dom/nodes/ParentNode-querySelectors-space-and-dash-attribute-value.html 2/2
-dom/nodes/ParentNode-replaceChildren.html 0/0 [no result, Uncaught Error: assert_equals: mutations.length expected 2 but got 3]
+dom/nodes/ParentNode-replaceChildren.html 27/31 [error: Uncaught Error: assert_equals: mutations.length expected 3 but got 4]
+  - Element.replaceChildren() should move nodes in the right order: assert_equals: mutations.length expected 1 but got 2
+  - DocumentFragment.replaceChildren() should move nodes in the right order: assert_equals: mutations.length expected 1 but got 2
+  - There should be a MutationRecord for the node removed from another parent node.: Test timed out
+  - and 1 more
 dom/nodes/ProcessingInstruction-escapes-1.xhtml 0/1
   - ProcessingInstruction numeric escapes: cannot read property 'href' of null
 dom/nodes/ProcessingInstruction-in-doctype.xhtml 1/1
@@ -781,7 +803,7 @@ dom/nodes/insertion-removing-steps/Node-append-form-and-script-from-fragment.htm
 dom/nodes/insertion-removing-steps/Node-append-meta-referrer-and-script-from-fragment.html 0/1
   - <meta name=referrer> gets processed and applied in the post-insertion steps: assert_equals: preMetaReferrer is the full URL; by the time the first script runs in its post-insertion steps, the later-inserted meta tag has not run its post-insertion steps, which is where meta tag
 dom/nodes/insertion-removing-steps/Node-appendChild-script-and-button-from-div.html 1/1
-dom/nodes/insertion-removing-steps/Node-appendChild-script-and-custom-from-fragment.html 0/0 [no result]
+dom/nodes/insertion-removing-steps/Node-appendChild-script-and-custom-from-fragment.html 1/1
 dom/nodes/insertion-removing-steps/Node-appendChild-script-and-default-style-meta-from-fragment.html 0/1
   - Inserting <meta> that uses alternate stylesheets, applies the style during DOM post-insertion steps: assert_equals: display: none; style WAS applied during DOM post-insertion steps, before later-inserted script runs expected "none" but got "block"
 dom/nodes/insertion-removing-steps/Node-appendChild-script-and-div-from-fragment.html 1/1
@@ -801,10 +823,10 @@ dom/nodes/insertion-removing-steps/Node-appendChild-text-in-script.html 1/1
 dom/nodes/insertion-removing-steps/Node-appendChild-three-scripts-from-fragment.html 1/1
 dom/nodes/insertion-removing-steps/Node-appendChild-three-scripts.html 1/1
 dom/nodes/insertion-removing-steps/blur-event.window.html 2/2
-dom/nodes/insertion-removing-steps/change-event.window.html 0/3
-  - <input> element does not fire change event upon DOM removal: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-  - <textarea> element does not fire change event upon DOM removal: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-  - <input type="date"> element does not fire change event upon DOM removal: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/nodes/insertion-removing-steps/change-event.window.html 0/3 [timeout]
+  - <input> element does not fire change event upon DOM removal: Test timed out
+  - <textarea> element does not fire change event upon DOM removal: 
+  - <input type="date"> element does not fire change event upon DOM removal: 
 dom/nodes/insertion-removing-steps/frame-post-connection-steps.html 3/4
   - Both frames and iframes create a child window when connected inside a shadow tree: assert_not_equals: Connected frames run post-connection steps in shadow trees got disallowed value null
 dom/nodes/insertion-removing-steps/insertion-removing-steps-iframe.window.html 1/4
@@ -822,28 +844,24 @@ dom/nodes/moveBefore/Node-moveBefore.html 29/32
   - No custom element callbacks are run during disconnected moveBefore(): assert_array_equals: lengths differ, expected array [] length 0, got ["disconnected"] length 1
 dom/nodes/moveBefore/active-style-update.html 0/1 [error: Test named 'Releasing the pointer after moving the pressed element clears :active everywhere' specified 1 'cleanup' function, and 1 failed.]
   - Releasing the pointer after moving the pressed element clears :active everywhere: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
-dom/nodes/moveBefore/child-style-preserve.html 0/0 [no result]
-dom/nodes/moveBefore/continue-css-animation-left.html 0/1 [timeout]
-  - Node.moveBefore should preserve CSS animation state (left): Test timed out
-dom/nodes/moveBefore/continue-css-animation-transform.html 0/0 [no result]
+dom/nodes/moveBefore/child-style-preserve.html 1/1
+dom/nodes/moveBefore/continue-css-animation-left.html 0/1
+  - Node.moveBefore should preserve CSS animation state (left): assert_not_equals: got disallowed value "0px"
+dom/nodes/moveBefore/continue-css-animation-transform.html 0/1
+  - Node.moveBefore should preserve CSS animation state (transform): assert_not_equals: got disallowed value "none"
 dom/nodes/moveBefore/continue-css-transition-left-pseudo.html 0/1
-  - Node.moveBefore should preserve CSS transition state on pseudo-elements (left): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Node.moveBefore should preserve CSS transition state on pseudo-elements (left): assert_equals: expected "200px" but got "400px"
 dom/nodes/moveBefore/continue-css-transition-left.html 0/1
-  - Node.moveBefore should preserve CSS transition state (left): promise_test: Unhandled rejection with value: object "TypeError: not a function"
-dom/nodes/moveBefore/continue-css-transition-transform-pseudo.html 0/1
-  - Node.moveBefore should preserve CSS transition state on pseudo-elements (transform): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Node.moveBefore should preserve CSS transition state (left): assert_less_than: expected a number less than 399 but got 400
+dom/nodes/moveBefore/continue-css-transition-transform-pseudo.html 1/1
 dom/nodes/moveBefore/continue-css-transition-transform.html 0/1
-  - Node.moveBefore should preserve CSS transition state (transform): promise_test: Unhandled rejection with value: object "TypeError: not a function"
-dom/nodes/moveBefore/css-animation-commit-styles.html 0/1 [timeout]
-  - Calling commitStyles after Node.moveBefore should commit mid-transition value: Test timed out
-dom/nodes/moveBefore/css-transition-cross-document.html 0/1
-  - Moving a transition across documents should reset its state: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Node.moveBefore should preserve CSS transition state (transform): assert_equals: expected 200 but got 400
+dom/nodes/moveBefore/css-animation-commit-styles.html 1/1
+dom/nodes/moveBefore/css-transition-cross-document.html 1/1
 dom/nodes/moveBefore/css-transition-cross-shadow.html 0/1
-  - Moving an element with a transition across shadow boundaries preserves the transition: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-dom/nodes/moveBefore/css-transition-to-disconnected-document.html 0/1
-  - Moving an element with a transition to a disconnected document should reset the transitionm state: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-dom/nodes/moveBefore/css-transition-trigger.html 0/1
-  - Node.moveBefore should trigger CSS transition state (left) if needed: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Moving an element with a transition across shadow boundaries preserves the transition: promise_test: Unhandled rejection with value: object "HierarchyRequestError: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy."
+dom/nodes/moveBefore/css-transition-to-disconnected-document.html 1/1
+dom/nodes/moveBefore/css-transition-trigger.html 0/0 [no result]
 dom/nodes/moveBefore/custom-element-move-reactions.html 3/7
   - the element should stay connected during the callbacks: assert_array_equals: expected property 0 to be true but got false (expected array [true, true] got [false, true])
   - When connectedMoveCallback is defined, it is called instead of disconnectedCallback/connectedCallback: assert_array_equals: lengths differ, expected array ["connectedMove"] length 1, got ["disconnected", "connected"] length 2
@@ -914,73 +932,59 @@ dom/nodes/moveBefore/moveBefore-custom-element-registry.html 0/4
   - An element with a scoped registry keeps it when moved out of its shadow root: Illegal constructor
   - An element with a scoped registry keeps it when moved into a shadow root with a different scoped registry: Illegal constructor
   - and 1 more
-dom/nodes/moveBefore/moveBefore-dir-auto-shadow-host.html 0/0 [no result]
+dom/nodes/moveBefore/moveBefore-dir-auto-shadow-host.html 2/2
 dom/nodes/moveBefore/moveBefore-dir.html 1/1
 dom/nodes/moveBefore/moveBefore-disconnected-id-map.html 4/4
-dom/nodes/moveBefore/moveBefore-display-contents-detach.html 0/1
-  - moveBefore() of display:contents element updates layout to match new parent: not a function
-dom/nodes/moveBefore/moveBefore-display-lock-preserve.html 0/1
-  - moveBefore() of content-visibility elements preserves display lock state cleanly: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-dom/nodes/moveBefore/moveBefore-first-letter-detach.html 0/3
-  - moveBefore() of element with ::first-letter into display:none updates cleanly: not a function
-  - moveBefore() of element with ::first-letter into visible container reattaches cleanly: not a function
-  - moveBefore() of child text span out of ::first-letter container updates ::first-letter: not a function
-dom/nodes/moveBefore/moveBefore-from-light-to-shadow.html 0/1
-  - moveBefore-from-light-to-shadow: not a function
+dom/nodes/moveBefore/moveBefore-display-contents-detach.html 1/1
+dom/nodes/moveBefore/moveBefore-display-lock-preserve.html 1/1
+dom/nodes/moveBefore/moveBefore-first-letter-detach.html 3/3
+dom/nodes/moveBefore/moveBefore-from-light-to-shadow.html 1/1
 dom/nodes/moveBefore/moveBefore-id-map.html 1/4
   - moveBefore() correctly updates id map when moving into shadow root: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
   - moveBefore() correctly updates window map when moving id-mapped element into shadow root: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
   - moveBefore() correctly updates id map when moving between shadow roots: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
 dom/nodes/moveBefore/moveBefore-image-map.html 0/3
-  - An image stops using a map that is moved into a shadow root: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - An image stops using a map that is moved into a shadow root: assert_equals: the image uses the map before the move expected Element node <area shape="rect" coords="0,0,100,100" href="#map1"></area> but got Element node <img usemap="#map1" width="100" height="10
   - An image moved into a shadow root uses a map in the shadow root: promise_test: Unhandled rejection with value: object "HierarchyRequestError: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy."
   - An area whose image was moved into a shadow root is no longer focusable: promise_test: Unhandled rejection with value: object "HierarchyRequestError: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy."
-dom/nodes/moveBefore/moveBefore-img-fallback-shadow-detach.html 0/1
-  - moveBefore() of <img> triggering fallback shadow root detaches light-DOM children: not a function
-dom/nodes/moveBefore/moveBefore-into-display-none.html 0/1
-  - moveBefore() into a display: none parent stops rendering the moved node: not a function
+dom/nodes/moveBefore/moveBefore-img-fallback-shadow-detach.html 1/1
+dom/nodes/moveBefore/moveBefore-into-display-none.html 1/1
 dom/nodes/moveBefore/moveBefore-lang.html 1/1
-dom/nodes/moveBefore/moveBefore-legend-into-content-visibility-hidden.html 0/1
-  - moveBefore() of <legend> into content-visibility: hidden keeps old <fieldset> style updates working: not a function
+dom/nodes/moveBefore/moveBefore-legend-into-content-visibility-hidden.html 1/1
 dom/nodes/moveBefore/moveBefore-name-map.html 1/3
   - moveBefore() correctly updates name map when moving into shadow root: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
   - moveBefore() correctly updates window map: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
 dom/nodes/moveBefore/moveBefore-nodeiterator.html 1/1
-dom/nodes/moveBefore/moveBefore-old-parent-removed-recalc.html 0/1
-  - Removing old parent immediately after moveBefore() preserves style recalc invariants: not a function
-dom/nodes/moveBefore/moveBefore-optgroup.html 0/3
+dom/nodes/moveBefore/moveBefore-old-parent-removed-recalc.html 1/1
+dom/nodes/moveBefore/moveBefore-optgroup.html 1/3
   - Moving an optgroup between selects moves its options with it: cannot read property 'textContent' of undefined
   - An optgroup moved out of a select can be inserted into another select: cannot read property 'textContent' of undefined
-  - An optgroup moved out of a select renders like one inserted outside a select: not a function
 dom/nodes/moveBefore/moveBefore-option-recalc-style.html 1/1
-dom/nodes/moveBefore/moveBefore-parent-slot-changed-detach.html 1/3
-  - ParentSlotChanged() eagerly detaches display:contents children: not a function
-  - ParentSlotChanged() of <legend> into content-visibility:hidden keeps old fieldset clean: not a function
+dom/nodes/moveBefore/moveBefore-parent-slot-changed-detach.html 3/3
 dom/nodes/moveBefore/moveBefore-radio-groups.html 1/9
   - A radio moved into a shadow root leaves the document's radio button group: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
   - A radio moved into a shadow root joins the shadow root's radio button group: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
   - A radio moved out of a shadow root joins the document's radio button group: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
   - and 5 more
-dom/nodes/moveBefore/moveBefore-scroll-marker.html 0/1
-  - moveBefore() on element with ::scroll-marker inside contain:strict updates scroller cleanly: not a function
-dom/nodes/moveBefore/moveBefore-scroll-offset-preserve.html 2/2
+dom/nodes/moveBefore/moveBefore-scroll-marker.html 1/1
+dom/nodes/moveBefore/moveBefore-scroll-offset-preserve.html 0/2
+  - moveBefore() preserves scroll offset of moved scroller: assert_equals: expected 120 but got 0
+  - moveBefore() preserves scroll offset of descendant scroller inside moved wrapper: assert_equals: expected 150 but got 0
 dom/nodes/moveBefore/moveBefore-selector-matching.html 1/1
 dom/nodes/moveBefore/moveBefore-shadow-boundary-id-change.html 0/2
   - Changing the id of an element moved into a shadow root only updates the shadow root's id map: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
   - Changing the id of an element moved out of a shadow root updates the document's id and name maps: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.
 dom/nodes/moveBefore/moveBefore-shadow-host-id-map.html 4/4
-dom/nodes/moveBefore/moveBefore-shadow-inside.html 0/1
-  - moveBefore-shadow-inside: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+dom/nodes/moveBefore/moveBefore-shadow-inside.html 1/1
 dom/nodes/moveBefore/moveBefore-shadow-root.html 1/5
   - moveBefore() into ShadowRoot, shadow host, and <slot> invalidates style and detaches unslotted elements: cannot read property 'querySelector' of null
   - moveBefore() preserves active fallback state and invalidates style across same-task slot roundtrips: cannot read property 'querySelector' of null
   - moveBefore() of a subtree across trees detaches assigned nodes only for slots in the source TreeScope: cannot read property 'querySelector' of null
   - and 1 more
-dom/nodes/moveBefore/moveBefore-size-query.html 0/1
-  - moveBefore() between different size containers invalidates target: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
-dom/nodes/moveBefore/moveBefore-source-in-picture.html 0/0 [no result]
-dom/nodes/moveBefore/moveBefore-style-roots.html 3/4
-  - moveBefore() with dirty pseudo-element into display:none container clears recalc root: not a function
+dom/nodes/moveBefore/moveBefore-size-query.html 1/1
+dom/nodes/moveBefore/moveBefore-source-in-picture.html 0/1 [timeout]
+  - moveBefore() of <source> and <img> with <picture> defers source selection until post-move: Test timed out
+dom/nodes/moveBefore/moveBefore-style-roots.html 4/4
 dom/nodes/moveBefore/mutation-observer-moved-subtree.window.html 1/1
 dom/nodes/moveBefore/mutation-observer.html 2/2
 dom/nodes/moveBefore/nonce.html 0/1
@@ -990,11 +994,9 @@ dom/nodes/moveBefore/pointer-events.html 0/1
   - Pointer capture should not be released when moving: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
 dom/nodes/moveBefore/popover-preserve.html 0/1
   - when reparenting an open popover, it shouldn't be closed automatically: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-dom/nodes/moveBefore/preserve-render-blocking-script.html 0/1
-  - A moved script should keep its render-blocking state: assert_array_equals: expected property 0 to be "script" but got "render" (expected array ["script", "render"] got ["render", "script"])
-dom/nodes/moveBefore/preserve-render-blocking-style.html 0/1
-  - A moved script should keep its render-blocking state: assert_equals: expected "rgb(0, 128, 0)" but got "rgba(0, 0, 0, 0)"
-dom/nodes/moveBefore/relevant-mutations.html 0/0 [no result]
+dom/nodes/moveBefore/preserve-render-blocking-script.html 1/1
+dom/nodes/moveBefore/preserve-render-blocking-style.html 1/1
+dom/nodes/moveBefore/relevant-mutations.html 2/2
 dom/nodes/moveBefore/role-updates-after-move.html 0/1
   - header elements role should become sectionheader when moved into a section: promise_test: Unhandled rejection with value: object "Error: get_computed_role is a testdriver.js function which cannot be run in this context."
 dom/nodes/moveBefore/script-move-before.html 1/2
@@ -1067,7 +1069,7 @@ dom/nodes/querySelector-id-nth-child.html 2/2
 dom/nodes/querySelector-mixed-case.html 1/1
 dom/nodes/remove-and-adopt-thcrash.html 0/1
   - Check that removing a node and then adopting its parent into a different window/document doesn't crash.: cannot read property 'document' of null
-dom/nodes/remove-next-sibling-during-replace-with.html 0/0 [no result]
+dom/nodes/remove-next-sibling-during-replace-with.html 1/1
 dom/nodes/remove-unscopable.html 0/6
   - before() should be unscopable: cannot read property 'before' of undefined
   - after() should be unscopable: cannot read property 'after' of undefined
@@ -1097,7 +1099,11 @@ dom/observable/tentative/observable-drop.any.html 0/7
   - drop(): Observable passes through errors from source Observable: Observable is not defined
   - drop(): Observable passes through errors from source observable even before drop count is met: Observable is not defined
   - and 4 more
-dom/observable/tentative/observable-event-target-incumbent.html 0/0 [no result]
+dom/observable/tentative/observable-event-target-incumbent.html 0/6 [timeout]
+  - Cross-origin focus() -> blur preserves subscription incumbent in EventTarget.when().first(): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Removing a data: iframe preserves its opaque incumbent during pagehide: Test timed out
+  - Same-origin multi-realm EventTarget.when() preserves subscribing incumbent: 
+  - and 3 more
 dom/observable/tentative/observable-event-target-window-realm.window.html 0/4
   - EventTarget.prototype.when.call creates Observable in the receiver Window's realm: assert_implements: EventTarget.prototype.when is supported undefined
   - EventTarget.prototype.when on a detached iframe Window preserves the receiver realm: assert_implements: EventTarget.prototype.when is supported undefined
@@ -1149,7 +1155,11 @@ dom/observable/tentative/observable-forEach.any.html 0/6
 dom/observable/tentative/observable-forEach.window.html 0/2
   - forEach()'s internal observer's next steps do not crash in a detached document: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
   - forEach()'s internal observer's next steps do not crash when visitor callback detaches the document: promise_test: Unhandled rejection with value: object "ReferenceError: Observable is not defined"
-dom/observable/tentative/observable-from-iterable-abort-incumbent.html 0/0 [no result]
+dom/observable/tentative/observable-from-iterable-abort-incumbent.html 0/5 [timeout]
+  - Cross-origin navigation cancel preserves Observable.from(asyncIterable) subscription incumbent: Test timed out
+  - Same-origin multi-realm Observable.from(asyncIterable) abort preserves subscribing incumbent: 
+  - Same-origin multi-realm Observable.from(syncIterable) abort preserves subscribing incumbent: 
+  - and 2 more
 dom/observable/tentative/observable-from.any.html 0/48
   - from(): Observable.from() is a function: Observable is not defined
   - from(): Failed conversions: assert_throws_js: Number cannot convert to an Observable function "() => Observable.from(10)" threw object "ReferenceError: Observable is not defined" ("ReferenceError") expected instance of function 

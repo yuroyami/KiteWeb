@@ -1,0 +1,204 @@
+# css/css-animations of the Web Platform Tests: 725 of 1128 tests in 108 files pass. 73 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+css/css-animations/KeyframeEffect-getKeyframes-cross-document.html 1/6
+  - CSSAnimation.effect.getKeyframes() flushes style for a cross-document target in a child iframe: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'backgroundColor' of undefined"
+  - CSSAnimation.effect.getKeyframes() flushes style across sibling iframes: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'backgroundColor' of undefined"
+  - CSSAnimation.effect.getKeyframes() flushes style after owning element is moved into a child iframe: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'backgroundColor' of undefined"
+  - and 2 more
+css/css-animations/KeyframeEffect-getKeyframes-non-css-animation.html 0/5
+  - KeyframeEffect.getKeyframes() does not return computed CSS keyframes after moving effect from a CSSAnimation to an Animation: assert_equals: Number of keyframes should match expected 1 but got 2
+  - KeyframeEffect.getKeyframes() does not return computed CSS keyframes after detaching effect from a CSSAnimation: assert_equals: Number of keyframes should match expected 1 but got 2
+  - KeyframeEffect.getKeyframes() does not return computed CSS keyframes after re-attaching a detached effect to a CSSAnimation: assert_equals: Number of keyframes should match expected 1 but got 2
+  - and 2 more
+css/css-animations/animate-with-background-color-oklch-002.html 2/2
+css/css-animations/animate-with-color-mix-2.html 1/1
+css/css-animations/animate-with-color-mix.html 6/6
+css/css-animations/animate-with-relative-color.html 2/2
+css/css-animations/animation-base-response-001.html 3/3
+css/css-animations/animation-base-response-002.html 1/1
+css/css-animations/animation-base-response-003.html 1/1
+css/css-animations/animation-base-response-004.html 1/1
+css/css-animations/animation-base-response-005.html 0/4
+  - CSS animation of accent-color updates registered AccentColor: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 117, 255)"
+  - Web animation of accent-color updates registered AccentColor: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 117, 255)"
+  - Web animation of color updates registered AccentColor when accent-color is currentcolor: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 117, 255)"
+  - and 1 more
+css/css-animations/animation-before-initial-box-construction-001.html 1/1
+css/css-animations/animation-change-underlying-value-changed-in-flight.html 2/2
+css/css-animations/animation-composition-keyframes.html 6/6
+css/css-animations/animation-composition.html 6/6
+css/css-animations/animation-css-variable-dependent-property.html 1/1
+css/css-animations/animation-css-variable-in-keyframe-adjusted.html 1/2
+  - Animations reflect changes to variables on parent element: assert_equals: Animated value after updating variable expected "300px" but got "150px"
+css/css-animations/animation-fill-mode-forwards-multiple-iterations.html 5/5
+css/css-animations/animation-fill-mode-forwards-restyle.html 2/2
+css/css-animations/animation-important-001.html 7/7
+css/css-animations/animation-important-with-transition.html 5/5
+css/css-animations/animation-in-offscreen-iframe.html 0/1 [timeout]
+  - An animation continues after its iframe subtree moves offscreen and back onscreen: Test timed out
+css/css-animations/animation-iteration-count-009.html 4/4
+css/css-animations/animation-iteration-count-010.html 6/6
+css/css-animations/animation-iteration-count-calc.html 1/1
+css/css-animations/animation-iteration-event-001.html 1/1
+css/css-animations/animation-iteration-event-002.html 1/1
+css/css-animations/animation-multiple-from-to-keyframes-with-only-timing-function.html 1/1
+css/css-animations/animation-name-case-sensitive.html 1/1
+css/css-animations/animation-name-inline-style.html 1/1
+css/css-animations/animation-restarted-after-changing-iteration-count-after-completion.html 1/1
+css/css-animations/animation-style-element-replaced-with-keyframes-rule-of-same-name.html 1/1
+css/css-animations/animationevent-interface.html 42/42
+css/css-animations/animationevent-marker-pseudoelement.html 1/1
+css/css-animations/animationevent-pseudoelement.html 1/1
+css/css-animations/animationevent-types.html 3/3
+css/css-animations/cancel-events-on-remove.html 5/5
+css/css-animations/computed-style-animation-parsing.html 3/7
+  - Test an animation name that is the same as a possible animation timing-function.: assert_equals: computedStyle2.animationName expected "ease" but got "none"
+  - Test an animation name that is the same as a possible animation fill-mode.: assert_equals: computedStyle2.animationName expected "forwards" but got "none"
+  - Test an animation name that is the same as a possible animation direction.: assert_equals: computedStyle2.animationName expected "normal" but got "none"
+  - and 1 more
+css/css-animations/dialog-animation.html 1/1
+css/css-animations/dialog-backdrop-animation.html 0/1
+  - CSS Animations on a <dialog> ::backdrop are canceled and restarted as the dialog is hidden and shown: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+css/css-animations/display-contents-animates.html 1/1
+css/css-animations/display-interpolation.html 134/138
+  - CSS Transitions: property <display> from [none] to [block] at (-1) should be [block]: assert_equals: expected "block " but got "none "
+  - CSS Transitions: property <display> from [none] to [block] at (0) should be [block]: assert_equals: expected "block " but got "none "
+  - CSS Transitions with transition: all: property <display> from [none] to [block] at (-1) should be [block]: assert_equals: expected "block " but got "none "
+  - and 1 more
+css/css-animations/display-none-ancestor-does-not-cancel-subframe-animations.html 2/2
+css/css-animations/display-none-animation-finished.html 2/2
+css/css-animations/display-none-prevents-starting-in-subtree.html 0/1
+  - Elements in a "display: none" tree cannot start CSS Animations.: assert_equals: Setting "display: none" on the container canceled the animation. expected 0 but got 1
+css/css-animations/empty-pseudo-class-with-animation.html 1/1
+css/css-animations/historical.html 1/1
+css/css-animations/idlharness.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/css-animations.idl."
+css/css-animations/inheritance.html 16/16
+css/css-animations/keyframes-rule-caching.html 1/1
+css/css-animations/keyframes-unrelated-custom-property.html 1/1
+css/css-animations/missing-values-first-keyframe.html 1/1
+css/css-animations/missing-values-last-keyframe.html 1/1
+css/css-animations/missing-values-middle-keyframe.html 1/1
+css/css-animations/parsing/animation-computed.html 15/15
+css/css-animations/parsing/animation-delay-computed.html 3/4
+  - Property animation-delay value 'calc(10s + (sign(2cqw - 10px) * 5s))': assert_equals: expected "5s" but got "15s"
+css/css-animations/parsing/animation-delay-invalid.html 5/5
+css/css-animations/parsing/animation-delay-valid.html 4/4
+css/css-animations/parsing/animation-direction-computed.html 1/1
+css/css-animations/parsing/animation-direction-invalid.html 4/4
+css/css-animations/parsing/animation-direction-valid.html 5/5
+css/css-animations/parsing/animation-duration-computed.html 11/15
+  - Property animation-duration value 'calc(10s + (sign(2cqw - 10px) * 5s))': assert_equals: expected "5s" but got "15s"
+  - Property animation-duration value 'auto': assert_equals: expected "0s" but got "auto"
+  - Property animation-duration value 'auto, auto': assert_equals: expected "0s, 0s" but got "auto, auto"
+  - and 1 more
+css/css-animations/parsing/animation-duration-invalid.html 6/6
+css/css-animations/parsing/animation-duration-valid.html 3/3
+css/css-animations/parsing/animation-fill-mode-computed.html 1/1
+css/css-animations/parsing/animation-fill-mode-invalid.html 4/4
+css/css-animations/parsing/animation-fill-mode-valid.html 5/5
+css/css-animations/parsing/animation-invalid.html 8/8
+css/css-animations/parsing/animation-iteration-count-computed.html 1/2
+  - Property animation-iteration-count value 'calc(10 + (sign(2cqw - 10px) * 5))': assert_equals: expected "5" but got "15"
+css/css-animations/parsing/animation-iteration-count-invalid.html 5/5
+css/css-animations/parsing/animation-iteration-count-valid.html 5/5
+css/css-animations/parsing/animation-name-computed.html 24/27
+  - Property animation-name value '"something"': assert_equals: expected "something" but got "\"something\""
+  - Property animation-name value '"---\22---"': assert_equals: expected "---\\\"---" but got "\"---\\\"---\""
+  - Property animation-name value '"multi word string"': assert_equals: expected "multi\\ word\\ string" but got "\"multi word string\""
+css/css-animations/parsing/animation-name-invalid.html 8/9
+  - e.style['animation-name'] = "\"\"" should not set the property value: assert_equals: expected "" but got "\"\""
+css/css-animations/parsing/animation-name-valid.html 24/27
+  - e.style['animation-name'] = "\"something\"" should set the property value: assert_equals: serialization should be canonical expected "something" but got "\"something\""
+  - e.style['animation-name'] = "\"---\\22---\"" should set the property value: assert_equals: serialization should be canonical expected "---\\\"---" but got "\"---\\\"---\""
+  - e.style['animation-name'] = "\"multi word string\"" should set the property value: assert_equals: serialization should be canonical expected "multi\\ word\\ string" but got "\"multi word string\""
+css/css-animations/parsing/animation-play-state-computed.html 1/1
+css/css-animations/parsing/animation-play-state-invalid.html 4/4
+css/css-animations/parsing/animation-play-state-valid.html 3/3
+css/css-animations/parsing/animation-range-end-computed.html 0/29
+  - Property animation-range-end value 'initial': assert_true: animation-range-end doesn't seem to be supported in the computed style expected true got false
+  - Property animation-range-end value 'normal': assert_true: animation-range-end doesn't seem to be supported in the computed style expected true got false
+  - Property animation-range-end value 'cover 0%': assert_true: animation-range-end doesn't seem to be supported in the computed style expected true got false
+  - and 26 more
+css/css-animations/parsing/animation-range-end-invalid.html 14/14
+css/css-animations/parsing/animation-range-end-valid.html 0/24
+  - e.style['animation-range-end'] = "normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['animation-range-end'] = "cover 0%" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['animation-range-end'] = "cover 100%" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 21 more
+css/css-animations/parsing/animation-range-shorthand-end-zero-offset.html 0/6
+  - e.style['animation-range'] = "normal cover 0%" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['animation-range'] = "entry 0% exit 0%" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['animation-range'] = "cover 50% exit 0%" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 3 more
+css/css-animations/parsing/animation-range-shorthand.html 23/133
+  - e.style['animation-range'] = "normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['animation-range'] = "normal normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['animation-range'] = "cover" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 107 more
+css/css-animations/parsing/animation-range-start-computed.html 0/30
+  - Property animation-range-start value 'initial': assert_true: animation-range-start doesn't seem to be supported in the computed style expected true got false
+  - Property animation-range-start value 'normal': assert_true: animation-range-start doesn't seem to be supported in the computed style expected true got false
+  - Property animation-range-start value 'cover 0px': assert_true: animation-range-start doesn't seem to be supported in the computed style expected true got false
+  - and 27 more
+css/css-animations/parsing/animation-range-start-invalid.html 11/11
+css/css-animations/parsing/animation-range-start-valid.html 0/26
+  - e.style['animation-range-start'] = "normal" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['animation-range-start'] = "cover 0px" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - e.style['animation-range-start'] = "cover 0%" should set the property value: assert_not_equals: property should be set got disallowed value ""
+  - and 23 more
+css/css-animations/parsing/animation-shorthand.html 25/36
+  - e.style['animation'] = "anim paused both reverse 4 1s -3s cubic-bezier(0, -2, 1, 3)" should set animation-range-end: assert_equals: animation-range-end should be canonical expected (string) "normal" but got (undefined) undefined
+  - e.style['animation'] = "anim paused both reverse 4 1s -3s cubic-bezier(0, -2, 1, 3)" should set animation-range-start: assert_equals: animation-range-start should be canonical expected (string) "normal" but got (undefined) undefined
+  - e.style['animation'] = "anim paused both reverse 4 1s -3s cubic-bezier(0, -2, 1, 3)" should set animation-timeline: assert_equals: animation-timeline should be canonical expected (string) "auto" but got (undefined) undefined
+  - and 8 more
+css/css-animations/parsing/animation-timing-function-invalid.html 7/7
+css/css-animations/parsing/animation-valid.html 12/12
+css/css-animations/parsing/keyframe-selectors.html 7/14
+  - 'entry 10%' should be a valid keyframe selector: assert_true: expected true got false
+  - 'exit 60%' should be a valid keyframe selector: assert_true: expected true got false
+  - 'calc(10%)' should be a valid keyframe selector: assert_true: expected true got false
+  - and 4 more
+css/css-animations/parsing/keyframes-allowed-properties.html 0/1
+  - @keyframes allows all non-animation properties and animation-timing-function: assert_equals: expected 2 but got 9
+css/css-animations/parsing/keyframes-name-invalid.html 19/20
+  - invalid: @keyframes "" { }: assert_equals: expected 0 but got 1
+css/css-animations/parsing/keyframes-name-valid.html 39/39
+css/css-animations/pending-style-changes-001.html 2/2
+css/css-animations/position-relative-to-static-z-index.html 1/1
+css/css-animations/responsive/column-rule-color-001.html 1/2
+  - column-rule-color responds to inherited changes: assert_equals: expected "rgb(0, 40, 40)" but got "rgb(40, 0, 40)"
+css/css-animations/responsive/column-width-001.html 2/3
+  - column-width responds to inherited changes: assert_equals: expected "auto" but got "30px"
+css/css-animations/responsive/fill-forwards-viewport-units.html 1/1
+css/css-animations/responsive/line-height.html 0/1
+  - line-height responds to inherited changes: assert_equals: expected "35px" but got "60px"
+css/css-animations/retarget-animation-style-update.html 0/5
+  - Cancelling a retargeted CSSAnimation via animation-name updates target style: assert_equals: cancelling k2 on owner updates retargeted target to k1 expected "rgb(255, 0, 0)" but got "rgb(0, 0, 255)"
+  - Updating timing of a retargeted CSSAnimation via CSS updates target style: assert_equals: updating animation-delay on owner updates retargeted target expected "0.5" but got "0.25"
+  - Mutating @keyframes of a retargeted CSSAnimation updates target style: assert_equals: mutating @keyframes rule updates retargeted target immediately expected "0.75" but got "0.25"
+  - and 2 more
+css/css-animations/revert-rule-keyframes-dynamic.html 2/2
+css/css-animations/revert-rule-keyframes.html 2/2
+css/css-animations/sample-on-last-keyframe.html 1/1
+css/css-animations/stability/animation-event-destroy-renderer.html 0/1 [timeout]
+  - Triggering the cancel of an animation during event handling does not crash.: Test timed out
+css/css-animations/style-animation-parsing.html 2/5
+  - Test an animation name that is the same as a possible animation fill-mode.: assert_equals: style2.animationName expected "forwards" but got "none"
+  - Test an animation name that is the same as a possible animation direction.: assert_equals: style2.animationName expected "normal" but got "none"
+  - Test an animation name that is the same as a possible running state.: assert_equals: style2.animationName expected "running" but got "none"
+css/css-animations/svg-color-visited-currentcolor.html 0/3
+  - flood-color currentColor animation resolves to unvisited link color: assert_equals: expected "rgb(0, 255, 0)" but got "rgb(0, 0, 0)"
+  - lighting-color currentColor animation resolves to unvisited link color: assert_equals: expected "rgb(0, 255, 0)" but got "rgb(255, 255, 255)"
+  - stop-color currentColor animation resolves to unvisited link color: assert_equals: expected "rgb(0, 255, 0)" but got "rgb(0, 0, 0)"
+css/css-animations/text-decoration-inset-auto.html 1/90
+  - `auto` computes to a length when interpolating with length values: assert_false: expected false got true
+  - CSS Transitions: property <text-decoration-inset> from [auto] to [10px -20px] at (-1) should be [NaNpx NaNpx]: assert_true: 'from' value should be supported expected true got false
+  - CSS Transitions: property <text-decoration-inset> from [auto] to [10px -20px] at (0) should be [NaNpx]: assert_true: 'from' value should be supported expected true got false
+  - and 86 more
+css/css-animations/transition-properties-not-animatable.html 112/126
+  - CSS Transitions with transition-behavior:allow-discrete: property <transition-delay> from [1s] to [2s] at (-0.3) should be [2s]: assert_equals: expected "2s " but got "1s "
+  - CSS Transitions with transition-behavior:allow-discrete: property <transition-delay> from [1s] to [2s] at (0) should be [2s]: assert_equals: expected "2s " but got "1s "
+  - CSS Transitions with transition-behavior:allow-discrete: property <transition-delay> from [1s] to [2s] at (0.3) should be [2s]: assert_equals: expected "2s " but got "1s "
+  - and 11 more
+css/css-animations/transition-ready-time-offscreen.html 1/1

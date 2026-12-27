@@ -1,60 +1,32 @@
-# css/css-text of the Web Platform Tests: 2792 of 4744 tests in 368 files pass. 284 files are clean, 1 gave no result.
+# css/css-text of the Web Platform Tests: 3698 of 4744 tests in 368 files pass. 292 files are clean, 1 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
-css/css-text/animations/hyphen-no-interpolation.html 75/168
-  - CSS Transitions with transition-behavior:allow-discrete: property <hyphenate-character> from [initial] to ["e"] at (-0.3) should be [initial]: assert_equals: expected "auto " but got "\" e \" "
-  - CSS Transitions with transition-behavior:allow-discrete: property <hyphenate-character> from [initial] to ["e"] at (0) should be [initial]: assert_equals: expected "auto " but got "\" e \" "
-  - CSS Transitions with transition-behavior:allow-discrete: property <hyphenate-character> from [initial] to ["e"] at (0.3) should be [initial]: assert_equals: expected "auto " but got "\" e \" "
-  - and 90 more
-css/css-text/animations/hyphenate-limit-chars-interpolation.html 7/96
-  - CSS Transitions: property <hyphenate-limit-chars> from [5 1 2] to [17 5 10] at (-0.5) should be [-1 -1 -2]: assert_equals: expected "auto " but got "17 5 10 "
-  - CSS Transitions: property <hyphenate-limit-chars> from [5 1 2] to [17 5 10] at (-0.25) should be [2 0]: assert_equals: expected "2 0 " but got "17 5 10 "
-  - CSS Transitions: property <hyphenate-limit-chars> from [5 1 2] to [17 5 10] at (0) should be [5 1 2]: assert_equals: expected "5 1 2 " but got "17 5 10 "
-  - and 86 more
+css/css-text/animations/hyphen-no-interpolation.html 126/168
+  - CSS Transitions with transition-behavior:allow-discrete: property <hyphenate-limit-lines> from [initial] to [4] at (-0.3) should be [initial]: assert_true: 'from' value should be supported expected true got false
+  - CSS Transitions with transition-behavior:allow-discrete: property <hyphenate-limit-lines> from [initial] to [4] at (0) should be [initial]: assert_true: 'from' value should be supported expected true got false
+  - CSS Transitions with transition-behavior:allow-discrete: property <hyphenate-limit-lines> from [initial] to [4] at (0.3) should be [initial]: assert_true: 'from' value should be supported expected true got false
+  - and 39 more
+css/css-text/animations/hyphenate-limit-chars-interpolation.html 48/96
+  - CSS Transitions: property <hyphenate-limit-chars> from [5 1 2] to [17 5 10] at (-0.5) should be [-1 -1 -2]: assert_equals: expected "auto " but got "0 0 0 "
+  - CSS Transitions: property <hyphenate-limit-chars> from [5 1 2] to [17 5 10] at (-0.25) should be [2 0]: assert_equals: expected "2 0 " but got "2 0 0 "
+  - CSS Transitions with transition: all: property <hyphenate-limit-chars> from [5 1 2] to [17 5 10] at (-0.5) should be [-1 -1 -2]: assert_equals: expected "auto " but got "0 0 0 "
+  - and 45 more
 css/css-text/animations/hyphenate-limit-lines-interpolation.html 0/96
   - CSS Transitions: property <hyphenate-limit-lines> from neutral to [20] at (-0.5) should be [5]: assert_true: 'to' value should be supported expected true got false
   - CSS Transitions: property <hyphenate-limit-lines> from neutral to [20] at (0) should be [10]: assert_true: 'to' value should be supported expected true got false
   - CSS Transitions: property <hyphenate-limit-lines> from neutral to [20] at (0.3) should be [13]: assert_true: 'to' value should be supported expected true got false
   - and 93 more
-css/css-text/animations/letter-spacing-composition.html 0/30
-  - Compositing CSS Animations: property <letter-spacing> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <letter-spacing> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <letter-spacing> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 27 more
-css/css-text/animations/letter-spacing-interpolation.html 14/144
-  - CSS Transitions: property <letter-spacing> from neutral to [20px] at (-0.3) should be [33px]: assert_equals: expected "33px " but got "20px "
-  - CSS Transitions: property <letter-spacing> from neutral to [20px] at (0) should be [30px]: assert_equals: expected "30px " but got "20px "
-  - CSS Transitions: property <letter-spacing> from neutral to [20px] at (0.3) should be [27px]: assert_equals: expected "27px " but got "20px "
-  - and 127 more
-css/css-text/animations/line-break-no-interpolation.html 25/42
-  - CSS Transitions with transition-behavior:allow-discrete: property <line-break> from [initial] to [anywhere] at (-0.3) should be [initial]: assert_equals: expected "auto " but got "anywhere "
-  - CSS Transitions with transition-behavior:allow-discrete: property <line-break> from [initial] to [anywhere] at (0) should be [initial]: assert_equals: expected "auto " but got "anywhere "
-  - CSS Transitions with transition-behavior:allow-discrete: property <line-break> from [initial] to [anywhere] at (0.3) should be [initial]: assert_equals: expected "auto " but got "anywhere "
-  - and 14 more
-css/css-text/animations/tab-size-interpolation.html 39/210
-  - CSS Transitions: property <tab-size> from neutral to [10] at (-0.3) should be [3.5]: assert_equals: expected "3.5 " but got "10 "
-  - CSS Transitions: property <tab-size> from neutral to [10] at (0) should be [5]: assert_equals: expected "5 " but got "10 "
-  - CSS Transitions: property <tab-size> from neutral to [10] at (0.3) should be [6.5]: assert_equals: expected "6.5 " but got "10 "
-  - and 168 more
-css/css-text/animations/text-indent-composition.html 0/62
-  - Compositing CSS Animations: property <text-indent> underlying [100%] from add [50px] to add [150px] at (-0.3) should be [calc(100% + 20px)]: assert_equals: expected "calc ( 100 % + 20px ) " but got "100 % "
-  - Compositing CSS Animations: property <text-indent> underlying [100%] from add [50px] to add [150px] at (0) should be [calc(100% + 50px)]: assert_equals: expected "calc ( 100 % + 50px ) " but got "100 % "
-  - Compositing CSS Animations: property <text-indent> underlying [100%] from add [50px] to add [150px] at (0.3) should be [calc(100% + 80px)]: assert_equals: expected "calc ( 100 % + 80px ) " but got "100 % "
-  - and 59 more
-css/css-text/animations/text-indent-interpolation.html 59/252
-  - CSS Transitions: property <text-indent> from neutral to [40px] at (-0.3) should be [1px]: assert_equals: expected "1px " but got "40px "
-  - CSS Transitions: property <text-indent> from neutral to [40px] at (0) should be [10px]: assert_equals: expected "10px " but got "40px "
-  - CSS Transitions: property <text-indent> from neutral to [40px] at (0.3) should be [19px]: assert_equals: expected "19px " but got "40px "
-  - and 190 more
-css/css-text/animations/word-spacing-composition.html 0/30
-  - Compositing CSS Animations: property <word-spacing> underlying [50px] from add [100px] to add [200px] at (-0.3) should be [120px]: assert_equals: expected "120px " but got "50px "
-  - Compositing CSS Animations: property <word-spacing> underlying [50px] from add [100px] to add [200px] at (0) should be [150px]: assert_equals: expected "150px " but got "50px "
-  - Compositing CSS Animations: property <word-spacing> underlying [50px] from add [100px] to add [200px] at (0.5) should be [200px]: assert_equals: expected "200px " but got "50px "
-  - and 27 more
-css/css-text/animations/word-spacing-interpolation.html 14/144
-  - CSS Transitions: property <word-spacing> from neutral to [20px] at (-0.3) should be [7px]: assert_equals: expected "7px " but got "20px "
-  - CSS Transitions: property <word-spacing> from neutral to [20px] at (0) should be [10px]: assert_equals: expected "10px " but got "20px "
-  - CSS Transitions: property <word-spacing> from neutral to [20px] at (0.3) should be [13px]: assert_equals: expected "13px " but got "20px "
-  - and 127 more
+css/css-text/animations/letter-spacing-composition.html 30/30
+css/css-text/animations/letter-spacing-interpolation.html 108/144
+  - CSS Transitions: property <letter-spacing> from [initial] to [20px] at (-0.3) should be [-6px]: assert_equals: expected "- 6px " but got "20px "
+  - CSS Transitions: property <letter-spacing> from [initial] to [20px] at (0) should be [normal]: assert_equals: expected "normal " but got "20px "
+  - CSS Transitions: property <letter-spacing> from [initial] to [20px] at (0.3) should be [6px]: assert_equals: expected "6px " but got "20px "
+  - and 33 more
+css/css-text/animations/line-break-no-interpolation.html 42/42
+css/css-text/animations/tab-size-interpolation.html 210/210
+css/css-text/animations/text-indent-composition.html 62/62
+css/css-text/animations/text-indent-interpolation.html 252/252
+css/css-text/animations/word-spacing-composition.html 30/30
+css/css-text/animations/word-spacing-interpolation.html 144/144
 css/css-text/hyphens/hyphenate-limit-lines-dynamic-001.html 0/1
   - Changing 'hyphenate-limit-lines' via CSSOM triggers a layout: assert_greater_than: the element should now span 3 lines after style change expected a number greater than 34 but got 34
 css/css-text/i18n/css3-text-line-break-baspglwj-001.html 4/4
@@ -545,11 +517,7 @@ css/css-text/tab-size/tab-size.html 0/1
   - Test tab-size measurements: assert_approx_equals: expected 46.984375 +/- 0.02 but got 46.953125
 css/css-text/text-align/text-align-last-empty-inline.html 0/1
   - content that cannot be justified should be centered when text-align-last is justify: assert_equals: expected 399 but got 8
-css/css-text/text-align/text-align-last-interpolation.html 91/168
-  - CSS Transitions with transition-behavior:allow-discrete: property <text-align-last> from [auto] to [start] at (-0.3) should be [auto]: assert_equals: expected "auto " but got "start "
-  - CSS Transitions with transition-behavior:allow-discrete: property <text-align-last> from [auto] to [start] at (0) should be [auto]: assert_equals: expected "auto " but got "start "
-  - CSS Transitions with transition-behavior:allow-discrete: property <text-align-last> from [auto] to [start] at (0.3) should be [auto]: assert_equals: expected "auto " but got "start "
-  - and 74 more
+css/css-text/text-align/text-align-last-interpolation.html 168/168
 css/css-text/text-align/text-align-match-parent-002.html 0/1
   - CSS Text Test: text-align - computed value for match-parent on the root element: assert_equals: expected "start" but got "left"
 css/css-text/text-align/text-align-webkit-match-parent.html 1/1
@@ -618,11 +586,11 @@ css/css-text/white-space/white-space-collapse-002.html 4/20
   - RLO 3: assert_equals: expected 105 but got 112
   - RLO 4: assert_equals: expected 105 but got 112
   - and 13 more
-css/css-text/white-space/white-space-intrinsic-size-021.html 177/192
-  - .container > div 12: assert_equals:  <div class="preserve nowrap" data-expected-client-width="10" data-expected-client-height="10"> </div> clientWidth expected 10 but got 0
-  - .container > div 20: assert_equals:  <div class="preserve nowrap" data-expected-client-width="20" data-expected-client-height="10">  </div> clientWidth expected 20 but got 0
-  - .container > div 52: assert_equals:  <div class="preserve nowrap" data-expected-client-width="20" data-expected-client-height="10">X </div> clientWidth expected 20 but got 10
-  - and 12 more
+css/css-text/white-space/white-space-intrinsic-size-021.html 187/192
+  - .container > div 107: assert_equals:  <div class="preserve wrap" data-expected-client-width="10" data-expected-client-height="10"> </div> clientWidth expected 10 but got 0
+  - .container > div 115: assert_equals:  <div class="preserve wrap" data-expected-client-width="20" data-expected-client-height="10">  </div> clientWidth expected 20 but got 0
+  - .container > div 147: assert_equals:  <div class="preserve wrap" data-expected-client-width="20" data-expected-client-height="10">X </div> clientWidth expected 20 but got 10
+  - and 2 more
 css/css-text/white-space/white-space-trim-intrinsic-width.html 4/8
   - discard-before: max-content excludes the collapsed leading space: assert_equals: expected 19 but got 29
   - discard-after: max-content excludes the collapsed trailing space: assert_equals: expected 19 but got 29

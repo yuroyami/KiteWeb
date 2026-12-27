@@ -1,4 +1,4 @@
-# css/css-grid of the Web Platform Tests: 7949 of 15669 tests in 762 files pass. 423 files are clean, 1 gave no result.
+# css/css-grid of the Web Platform Tests: 10263 of 15669 tests in 762 files pass. 432 files are clean, 1 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/css-grid/abspos/absolute-positioning-definite-sizes-001.html 1/1
 css/css-grid/abspos/absolute-positioning-grid-container-containing-block-001.html 2/10
@@ -62,76 +62,72 @@ css/css-grid/abspos/grid-sizing-positioned-items-001.html 2/8
   - .grid 2: assert_equals:  <div class="grid">     <div class="absolute autoRowAutoColumn lengthSize" data-offset-x="0" data-offset-y="0" data-expected-width="50" data-expected-height="20">     </div>     <div cl
   - .grid 3: assert_equals:  <div class="grid">     <div class="absolute autoRowAutoColumn percentageSize" data-offset-x="0" data-offset-y="0" data-expected-width="515" data-expected-height="206">     </div>     <
   - and 3 more
-css/css-grid/abspos/orthogonal-positioned-grid-descendants-001.html 0/100
-  - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 1 / 1; inset: auto;" data-expected-width="25" data-expected-heigh
-  - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 2 / 1; inset: auto;" data-expected-width="25" data-expected-heigh
-  - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 3 / 1; inset: auto;" data-expected-width="25" data-expected-heigh
-  - and 97 more
-css/css-grid/abspos/orthogonal-positioned-grid-descendants-002.html 0/100
-  - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 1 / 1; inset: auto auto auto 25px;" data-expected-width="25" data
-  - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 2 / 1; inset: auto auto auto 25px;" data-expected-width="25" data
-  - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 3 / 1; inset: auto auto auto 25px;" data-expected-width="25" data
-  - and 97 more
-css/css-grid/abspos/orthogonal-positioned-grid-descendants-003.html 0/100
-  - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 1 / 1; inset: 30px auto auto;" data-expected-width="25" data-expe
-  - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 2 / 1; inset: 30px auto auto;" data-expected-width="25" data-expe
-  - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 3 / 1; inset: 30px auto auto;" data-expected-width="25" data-expe
-  - and 97 more
-css/css-grid/abspos/orthogonal-positioned-grid-descendants-004.html 0/100
+css/css-grid/abspos/orthogonal-positioned-grid-descendants-001.html 100/100
+css/css-grid/abspos/orthogonal-positioned-grid-descendants-002.html 40/100
+  - .grid 41: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / 1 / 1 / 2; inset: auto auto auto 25px;" data-expected-width="25" data-ex
+  - .grid 42: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / 1 / 2 / 2; inset: auto auto auto 25px;" data-expected-width="25" data-ex
+  - .grid 43: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / 1 / 3 / 2; inset: auto auto auto 25px;" data-expected-width="25" data-ex
+  - and 57 more
+css/css-grid/abspos/orthogonal-positioned-grid-descendants-003.html 40/100
+  - .grid 5: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: 1 / auto / 2 / 1; inset: 30px auto auto;" data-expected-width="25" data-expecte
+  - .grid 6: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: 1 / auto / 3 / 1; inset: 30px auto auto;" data-expected-width="25" data-expecte
+  - .grid 7: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: 1 / auto / auto / 1; inset: 30px auto auto;" data-expected-width="25" data-expe
+  - and 57 more
+css/css-grid/abspos/orthogonal-positioned-grid-descendants-004.html 40/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 1 / 1; inset: auto 35px auto auto;" data-expected-width="25" data
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 2 / 1; inset: auto 35px auto auto;" data-expected-width="25" data
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 3 / 1; inset: auto 35px auto auto;" data-expected-width="25" data
-  - and 97 more
-css/css-grid/abspos/orthogonal-positioned-grid-descendants-005.html 0/100
+  - and 57 more
+css/css-grid/abspos/orthogonal-positioned-grid-descendants-005.html 40/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 1 / 1; inset: auto auto 40px;" data-expected-width="25" data-expe
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 2 / 1; inset: auto auto 40px;" data-expected-width="25" data-expe
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 3 / 1; inset: auto auto 40px;" data-expected-width="25" data-expe
-  - and 97 more
-css/css-grid/abspos/orthogonal-positioned-grid-descendants-006.html 0/100
-  - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 1 / 1; inset: 30px auto auto 25px;" data-expected-width="25" data
-  - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 2 / 1; inset: 30px auto auto 25px;" data-expected-width="25" data
-  - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 3 / 1; inset: 30px auto auto 25px;" data-expected-width="25" data
-  - and 97 more
-css/css-grid/abspos/orthogonal-positioned-grid-descendants-007.html 0/100
+  - and 57 more
+css/css-grid/abspos/orthogonal-positioned-grid-descendants-006.html 16/100
+  - .grid 5: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: 1 / auto / 2 / 1; inset: 30px auto auto 25px;" data-expected-width="25" data-ex
+  - .grid 6: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: 1 / auto / 3 / 1; inset: 30px auto auto 25px;" data-expected-width="25" data-ex
+  - .grid 7: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: 1 / auto / auto / 1; inset: 30px auto auto 25px;" data-expected-width="25" data
+  - and 81 more
+css/css-grid/abspos/orthogonal-positioned-grid-descendants-007.html 10/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 1 / 1; inset: auto 35px auto 25px;" data-expected-width="0" data-
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 2 / 1; inset: auto 35px auto 25px;" data-expected-width="0" data-
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 3 / 1; inset: auto 35px auto 25px;" data-expected-width="0" data-
-  - and 97 more
-css/css-grid/abspos/orthogonal-positioned-grid-descendants-008.html 0/100
+  - and 87 more
+css/css-grid/abspos/orthogonal-positioned-grid-descendants-008.html 16/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 1 / 1; inset: auto auto 40px 25px;" data-expected-width="25" data
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 2 / 1; inset: auto auto 40px 25px;" data-expected-width="25" data
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 3 / 1; inset: auto auto 40px 25px;" data-expected-width="25" data
-  - and 97 more
-css/css-grid/abspos/orthogonal-positioned-grid-descendants-009.html 0/100
+  - and 81 more
+css/css-grid/abspos/orthogonal-positioned-grid-descendants-009.html 16/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 1 / 1; inset: 30px 35px auto auto;" data-expected-width="25" data
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 2 / 1; inset: 30px 35px auto auto;" data-expected-width="25" data
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 3 / 1; inset: 30px 35px auto auto;" data-expected-width="25" data
-  - and 97 more
-css/css-grid/abspos/orthogonal-positioned-grid-descendants-010.html 0/100
+  - and 81 more
+css/css-grid/abspos/orthogonal-positioned-grid-descendants-010.html 10/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 1 / 1; inset: 30px auto 40px;" data-expected-width="25" data-expe
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 2 / 1; inset: 30px auto 40px;" data-expected-width="25" data-expe
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 3 / 1; inset: 30px auto 40px;" data-expected-width="25" data-expe
-  - and 97 more
-css/css-grid/abspos/orthogonal-positioned-grid-descendants-011.html 0/100
+  - and 87 more
+css/css-grid/abspos/orthogonal-positioned-grid-descendants-011.html 16/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 1 / 1; inset: auto 35px 40px auto;" data-expected-width="25" data
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 2 / 1; inset: auto 35px 40px auto;" data-expected-width="25" data
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 3 / 1; inset: auto 35px 40px auto;" data-expected-width="25" data
-  - and 97 more
-css/css-grid/abspos/orthogonal-positioned-grid-descendants-012.html 0/100
+  - and 81 more
+css/css-grid/abspos/orthogonal-positioned-grid-descendants-012.html 4/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 1 / 1; inset: 30px 35px auto 25px;" data-expected-width="0" data-
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 2 / 1; inset: 30px 35px auto 25px;" data-expected-width="0" data-
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 3 / 1; inset: 30px 35px auto 25px;" data-expected-width="0" data-
-  - and 97 more
+  - and 93 more
 css/css-grid/abspos/orthogonal-positioned-grid-descendants-013.html 4/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 1 / 1; inset: 30px auto 40px 25px;" data-expected-width="25" data
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 2 / 1; inset: 30px auto 40px 25px;" data-expected-width="25" data
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 3 / 1; inset: 30px auto 40px 25px;" data-expected-width="25" data
   - and 93 more
-css/css-grid/abspos/orthogonal-positioned-grid-descendants-014.html 0/100
+css/css-grid/abspos/orthogonal-positioned-grid-descendants-014.html 4/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 1 / 1; inset: auto 35px 40px 25px;" data-expected-width="0" data-
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 2 / 1; inset: auto 35px 40px 25px;" data-expected-width="0" data-
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 3 / 1; inset: auto 35px 40px 25px;" data-expected-width="0" data-
-  - and 97 more
+  - and 93 more
 css/css-grid/abspos/orthogonal-positioned-grid-descendants-015.html 4/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 1 / 1; inset: 30px 35px 40px auto;" data-expected-width="25" data
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 2 / 1; inset: 30px 35px 40px auto;" data-expected-width="25" data
@@ -142,61 +138,57 @@ css/css-grid/abspos/orthogonal-positioned-grid-descendants-016.html 1/100
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 2 / 1; inset: 30px 35px 40px 25px;" data-expected-width="0" data-
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos orthogonal" style="grid-area: auto / auto / 3 / 1; inset: 30px 35px 40px 25px;" data-expected-width="0" data-
   - and 96 more
-css/css-grid/abspos/positioned-grid-descendants-001.html 0/100
-  - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 1 / 1; inset: auto;" data-expected-width="50" data-expected-height="25" data
-  - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 2 / 1; inset: auto;" data-expected-width="50" data-expected-height="25" data
-  - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 3 / 1; inset: auto;" data-expected-width="50" data-expected-height="25" data
-  - and 97 more
-css/css-grid/abspos/positioned-grid-descendants-002.html 0/100
-  - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 1 / 1; inset: auto auto auto 25px;" data-expected-width="50" data-expected-h
-  - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 2 / 1; inset: auto auto auto 25px;" data-expected-width="50" data-expected-h
-  - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 3 / 1; inset: auto auto auto 25px;" data-expected-width="50" data-expected-h
-  - and 97 more
-css/css-grid/abspos/positioned-grid-descendants-003.html 0/100
-  - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 1 / 1; inset: 30px auto auto;" data-expected-width="50" data-expected-height
-  - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 2 / 1; inset: 30px auto auto;" data-expected-width="50" data-expected-height
-  - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 3 / 1; inset: 30px auto auto;" data-expected-width="50" data-expected-height
-  - and 97 more
+css/css-grid/abspos/positioned-grid-descendants-001.html 100/100
+css/css-grid/abspos/positioned-grid-descendants-002.html 40/100
+  - .grid 41: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / 1 / 1 / 2; inset: auto auto auto 25px;" data-expected-width="50" data-expected-heig
+  - .grid 42: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / 1 / 2 / 2; inset: auto auto auto 25px;" data-expected-width="50" data-expected-heig
+  - .grid 43: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / 1 / 3 / 2; inset: auto auto auto 25px;" data-expected-width="50" data-expected-heig
+  - and 57 more
+css/css-grid/abspos/positioned-grid-descendants-003.html 40/100
+  - .grid 5: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: 1 / auto / 2 / 1; inset: 30px auto auto;" data-expected-width="50" data-expected-height="2
+  - .grid 6: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: 1 / auto / 3 / 1; inset: 30px auto auto;" data-expected-width="50" data-expected-height="2
+  - .grid 7: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: 1 / auto / auto / 1; inset: 30px auto auto;" data-expected-width="50" data-expected-height
+  - and 57 more
 css/css-grid/abspos/positioned-grid-descendants-004.html 0/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 1 / 1; inset: auto 35px auto auto;" data-expected-width="50" data-expected-h
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 2 / 1; inset: auto 35px auto auto;" data-expected-width="50" data-expected-h
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 3 / 1; inset: auto 35px auto auto;" data-expected-width="50" data-expected-h
   - and 97 more
-css/css-grid/abspos/positioned-grid-descendants-005.html 0/100
+css/css-grid/abspos/positioned-grid-descendants-005.html 40/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 1 / 1; inset: auto auto 40px;" data-expected-width="50" data-expected-height
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 2 / 1; inset: auto auto 40px;" data-expected-width="50" data-expected-height
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 3 / 1; inset: auto auto 40px;" data-expected-width="50" data-expected-height
-  - and 97 more
-css/css-grid/abspos/positioned-grid-descendants-006.html 0/100
-  - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 1 / 1; inset: 30px auto auto 25px;" data-expected-width="50" data-expected-h
-  - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 2 / 1; inset: 30px auto auto 25px;" data-expected-width="50" data-expected-h
-  - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 3 / 1; inset: 30px auto auto 25px;" data-expected-width="50" data-expected-h
-  - and 97 more
+  - and 57 more
+css/css-grid/abspos/positioned-grid-descendants-006.html 16/100
+  - .grid 5: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: 1 / auto / 2 / 1; inset: 30px auto auto 25px;" data-expected-width="50" data-expected-heig
+  - .grid 6: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: 1 / auto / 3 / 1; inset: 30px auto auto 25px;" data-expected-width="50" data-expected-heig
+  - .grid 7: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: 1 / auto / auto / 1; inset: 30px auto auto 25px;" data-expected-width="50" data-expected-h
+  - and 81 more
 css/css-grid/abspos/positioned-grid-descendants-007.html 10/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 1 / 1; inset: auto 35px auto 25px;" data-expected-width="0" data-expected-he
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 2 / 1; inset: auto 35px auto 25px;" data-expected-width="0" data-expected-he
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 3 / 1; inset: auto 35px auto 25px;" data-expected-width="0" data-expected-he
   - and 87 more
-css/css-grid/abspos/positioned-grid-descendants-008.html 0/100
+css/css-grid/abspos/positioned-grid-descendants-008.html 16/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 1 / 1; inset: auto auto 40px 25px;" data-expected-width="50" data-expected-h
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 2 / 1; inset: auto auto 40px 25px;" data-expected-width="50" data-expected-h
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 3 / 1; inset: auto auto 40px 25px;" data-expected-width="50" data-expected-h
-  - and 97 more
-css/css-grid/abspos/positioned-grid-descendants-009.html 0/100
+  - and 81 more
+css/css-grid/abspos/positioned-grid-descendants-009.html 16/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 1 / 1; inset: 30px 35px auto auto;" data-expected-width="50" data-expected-h
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 2 / 1; inset: 30px 35px auto auto;" data-expected-width="50" data-expected-h
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 3 / 1; inset: 30px 35px auto auto;" data-expected-width="50" data-expected-h
-  - and 97 more
-css/css-grid/abspos/positioned-grid-descendants-010.html 0/100
+  - and 81 more
+css/css-grid/abspos/positioned-grid-descendants-010.html 10/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 1 / 1; inset: 30px auto 40px;" data-expected-width="50" data-expected-height
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 2 / 1; inset: 30px auto 40px;" data-expected-width="50" data-expected-height
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 3 / 1; inset: 30px auto 40px;" data-expected-width="50" data-expected-height
-  - and 97 more
-css/css-grid/abspos/positioned-grid-descendants-011.html 0/100
+  - and 87 more
+css/css-grid/abspos/positioned-grid-descendants-011.html 16/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 1 / 1; inset: auto 35px 40px auto;" data-expected-width="50" data-expected-h
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 2 / 1; inset: auto 35px 40px auto;" data-expected-width="50" data-expected-h
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 3 / 1; inset: auto 35px 40px auto;" data-expected-width="50" data-expected-h
-  - and 97 more
+  - and 81 more
 css/css-grid/abspos/positioned-grid-descendants-012.html 4/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 1 / 1; inset: 30px 35px auto 25px;" data-expected-width="0" data-expected-he
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 2 / 1; inset: 30px 35px auto 25px;" data-expected-width="0" data-expected-he
@@ -212,11 +204,11 @@ css/css-grid/abspos/positioned-grid-descendants-014.html 4/100
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 2 / 1; inset: auto 35px 40px 25px;" data-expected-width="0" data-expected-he
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 3 / 1; inset: auto 35px 40px 25px;" data-expected-width="0" data-expected-he
   - and 93 more
-css/css-grid/abspos/positioned-grid-descendants-015.html 0/100
+css/css-grid/abspos/positioned-grid-descendants-015.html 4/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 1 / 1; inset: 30px 35px 40px auto;" data-expected-width="50" data-expected-h
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 2 / 1; inset: 30px 35px 40px auto;" data-expected-width="50" data-expected-h
   - .grid 3: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 3 / 1; inset: 30px 35px 40px auto;" data-expected-width="50" data-expected-h
-  - and 97 more
+  - and 93 more
 css/css-grid/abspos/positioned-grid-descendants-016.html 1/100
   - .grid 1: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 1 / 1; inset: 30px 35px 40px 25px;" data-expected-width="0" data-expected-he
   - .grid 2: assert_equals:  <div class="grid"><div style="grid-area: 1 / 1;">X<br>XX<div class="abspos" style="grid-area: auto / auto / 2 / 1; inset: 30px 35px 40px 25px;" data-expected-width="0" data-expected-he
@@ -233,14 +225,9 @@ css/css-grid/alignment/grid-align-baseline-002.html 4/6
 css/css-grid/alignment/grid-align-baseline-003.html 3/3
 css/css-grid/alignment/grid-align-baseline-004.html 2/2
 css/css-grid/alignment/grid-align-baseline-dynamic-resize-001.html 1/1
-css/css-grid/alignment/grid-align-baseline-fieldset-001.html 2/4
-  - .target > * 1: assert_equals:  <div data-offset-y="20"><span></span></div> offsetTop expected 20 but got 10
-  - .target > * 3: assert_equals:  <div data-offset-y="40"><span></span></div> offsetTop expected 40 but got 50
-css/css-grid/alignment/grid-align-baseline-fieldset-002.html 3/4
-  - .target > * 1: assert_equals:  <div data-offset-x="35"><span></span></div> offsetLeft expected 35 but got 55
-css/css-grid/alignment/grid-align-baseline-fieldset-003.html 2/4
-  - .target > * 1: assert_equals:  <div data-offset-x="25"><span></span></div> offsetLeft expected 25 but got 15
-  - .target > * 3: assert_equals:  <div data-offset-x="45"><span></span></div> offsetLeft expected 45 but got 55
+css/css-grid/alignment/grid-align-baseline-fieldset-001.html 4/4
+css/css-grid/alignment/grid-align-baseline-fieldset-002.html 4/4
+css/css-grid/alignment/grid-align-baseline-fieldset-003.html 4/4
 css/css-grid/alignment/grid-align-baseline-flex-001.html 36/48
   - .target > * 3: assert_equals:  <div data-offset-y="35"><span></span></div> offsetTop expected 35 but got 15
   - .target > * 5: assert_equals:  <div data-offset-y="35"><span></span></div> offsetTop expected 35 but got 15
@@ -860,47 +847,41 @@ css/css-grid/alignment/self-baseline/grid-self-baseline-two-dimensional.html 0/1
   - .grid 2: assert_equals:  <div class="grid fit-content itemsBaseline">         <span class="firstRowFirstColumn verticalLR font20" data-offset-x="25" data-offset-y="30">A</span>         <span class="firstRowSec
   - .grid 3: assert_equals:  <div class="grid fit-content itemsBaseline">         <span class="firstRowFirstColumn verticalLR font20 extraLeftPadding" data-offset-x="17" data-offset-y="30">A</span>         <span c
   - and 9 more
-css/css-grid/animation/grid-no-interpolation.html 200/336
-  - CSS Transitions with transition-behavior:allow-discrete: property <grid-auto-columns> from [initial] to [123px] at (-0.3) should be [initial]: assert_equals: expected "auto " but got "123px "
-  - CSS Transitions with transition-behavior:allow-discrete: property <grid-auto-columns> from [initial] to [123px] at (0) should be [initial]: assert_equals: expected "auto " but got "123px "
-  - CSS Transitions with transition-behavior:allow-discrete: property <grid-auto-columns> from [initial] to [123px] at (0.3) should be [initial]: assert_equals: expected "auto " but got "123px "
-  - and 133 more
-css/css-grid/animation/grid-template-columns-composition.html 0/190
-  - Compositing CSS Animations: property <grid-template-columns> underlying [50px 10%] from add [100px 100px] to add [200px 20%] at (-0.3) should be [120p: assert_equals: expected "120px calc ( 4 % + 130px ) " but got "50px 10 % "
-  - Compositing CSS Animations: property <grid-template-columns> underlying [50px 10%] from add [100px 100px] to add [200px 20%] at (0) should be [150px c: assert_equals: expected "150px calc ( 10 % + 100px ) " but got "50px 10 % "
-  - Compositing CSS Animations: property <grid-template-columns> underlying [50px 10%] from add [100px 100px] to add [200px 20%] at (0.5) should be [200px: assert_equals: expected "200px calc ( 20 % + 50px ) " but got "50px 10 % "
-  - and 187 more
-css/css-grid/animation/grid-template-columns-interpolation.html 261/684
-  - CSS Transitions with transition-behavior:allow-discrete: property <grid-template-columns> from [1fr 1fr 1fr] to [2fr 2fr] at (-0.3) should be [1fr 1fr: assert_equals: expected "1fr 1fr 1fr " but got "2fr 2fr "
-  - CSS Transitions with transition-behavior:allow-discrete: property <grid-template-columns> from [1fr 1fr 1fr] to [2fr 2fr] at (0) should be [1fr 1fr 1f: assert_equals: expected "1fr 1fr 1fr " but got "2fr 2fr "
-  - CSS Transitions with transition-behavior:allow-discrete: property <grid-template-columns> from [1fr 1fr 1fr] to [2fr 2fr] at (0.3) should be [1fr 1fr : assert_equals: expected "1fr 1fr 1fr " but got "2fr 2fr "
-  - and 420 more
+css/css-grid/animation/grid-no-interpolation.html 336/336
+css/css-grid/animation/grid-template-columns-composition.html 138/190
+  - Compositing CSS Animations: property <grid-template-columns> underlying [50px 10%] from add [100px 100px] to add [200px 20%] at (1) should be [250px 3: assert_equals: expected "250px 30 % " but got "250px calc ( 30 % + 0px ) "
+  - Compositing Web Animations: property <grid-template-columns> underlying [50px 10%] from add [100px 100px] to add [200px 20%] at (1) should be [250px 3: assert_equals: expected "250px 30 % " but got "250px calc ( 30 % + 0px ) "
+  - Compositing CSS Animations: property <grid-template-columns> underlying [1fr 1fr] from add [1fr 1fr] to add [3fr auto] at (-0.5) should be [1fr 2fr]: assert_equals: expected "1fr 2fr " but got "2fr 2fr "
+  - and 49 more
+css/css-grid/animation/grid-template-columns-interpolation.html 572/684
+  - CSS Transitions: property <grid-template-columns> from [10px 20px 30px] to [20% 30% 40px] at (1) should be [20% 30% 40px]: assert_equals: expected "20 % 30 % 40px " but got "calc ( 20 % + 0px ) calc ( 30 % + 0px ) 40px "
+  - CSS Transitions with transition: all: property <grid-template-columns> from [10px 20px 30px] to [20% 30% 40px] at (1) should be [20% 30% 40px]: assert_equals: expected "20 % 30 % 40px " but got "calc ( 20 % + 0px ) calc ( 30 % + 0px ) 40px "
+  - CSS Animations: property <grid-template-columns> from [10px 20px 30px] to [20% 30% 40px] at (1) should be [20% 30% 40px]: assert_equals: expected "20 % 30 % 40px " but got "calc ( 20 % + 0px ) calc ( 30 % + 0px ) 40px "
+  - and 109 more
 css/css-grid/animation/grid-template-columns-neutral-keyframe-001.html 0/1
-  - Invalidate the result for the neutral keyframe if the value of the <track-breadth> changes.: not a function
+  - Invalidate the result for the neutral keyframe if the value of the <track-breadth> changes.: assert_equals: expected "30px 250px" but got "30px 300px"
 css/css-grid/animation/grid-template-columns-neutral-keyframe-002.html 0/1
-  - Invalidate the result for the neutral keyframe if the type of <track-size> changes.: not a function
-css/css-grid/animation/grid-template-columns-neutral-keyframe-003.html 0/1
-  - Invalidate the result for the neutral keyframe if the size of the list changes.: not a function
+  - Invalidate the result for the neutral keyframe if the type of <track-size> changes.: assert_equals: expected "20px minmax(30px, 3fr)" but got "30px minmax(30px, 3fr)"
+css/css-grid/animation/grid-template-columns-neutral-keyframe-003.html 1/1
 css/css-grid/animation/grid-template-columns-neutral-keyframe-004.html 0/1
-  - Invalidate the result for the neutral keyframe if the named lines change.: not a function
-css/css-grid/animation/grid-template-rows-composition.html 0/190
-  - Compositing CSS Animations: property <grid-template-rows> underlying [50px 10%] from add [100px 100px] to add [200px 20%] at (-0.3) should be [120px c: assert_equals: expected "120px calc ( 4 % + 130px ) " but got "50px 10 % "
-  - Compositing CSS Animations: property <grid-template-rows> underlying [50px 10%] from add [100px 100px] to add [200px 20%] at (0) should be [150px calc: assert_equals: expected "150px calc ( 10 % + 100px ) " but got "50px 10 % "
-  - Compositing CSS Animations: property <grid-template-rows> underlying [50px 10%] from add [100px 100px] to add [200px 20%] at (0.5) should be [200px ca: assert_equals: expected "200px calc ( 20 % + 50px ) " but got "50px 10 % "
-  - and 187 more
-css/css-grid/animation/grid-template-rows-interpolation.html 261/684
-  - CSS Transitions with transition-behavior:allow-discrete: property <grid-template-rows> from [1fr 1fr 1fr] to [2fr 2fr] at (-0.3) should be [1fr 1fr 1f: assert_equals: expected "1fr 1fr 1fr " but got "2fr 2fr "
-  - CSS Transitions with transition-behavior:allow-discrete: property <grid-template-rows> from [1fr 1fr 1fr] to [2fr 2fr] at (0) should be [1fr 1fr 1fr]: assert_equals: expected "1fr 1fr 1fr " but got "2fr 2fr "
-  - CSS Transitions with transition-behavior:allow-discrete: property <grid-template-rows> from [1fr 1fr 1fr] to [2fr 2fr] at (0.3) should be [1fr 1fr 1fr: assert_equals: expected "1fr 1fr 1fr " but got "2fr 2fr "
-  - and 420 more
+  - Invalidate the result for the neutral keyframe if the named lines change.: assert_equals: expected "15px [a] 25px [b]" but got "10px [a] 20px [b]"
+css/css-grid/animation/grid-template-rows-composition.html 138/190
+  - Compositing CSS Animations: property <grid-template-rows> underlying [50px 10%] from add [100px 100px] to add [200px 20%] at (1) should be [250px 30%]: assert_equals: expected "250px 30 % " but got "250px calc ( 30 % + 0px ) "
+  - Compositing Web Animations: property <grid-template-rows> underlying [50px 10%] from add [100px 100px] to add [200px 20%] at (1) should be [250px 30%]: assert_equals: expected "250px 30 % " but got "250px calc ( 30 % + 0px ) "
+  - Compositing CSS Animations: property <grid-template-rows> underlying [1fr 1fr] from add [1fr 1fr] to add [3fr auto] at (-0.5) should be [1fr 2fr]: assert_equals: expected "1fr 2fr " but got "2fr 2fr "
+  - and 49 more
+css/css-grid/animation/grid-template-rows-interpolation.html 572/684
+  - CSS Transitions: property <grid-template-rows> from [10px 20px 30px] to [20% 30% 40px] at (1) should be [20% 30% 40px]: assert_equals: expected "20 % 30 % 40px " but got "calc ( 20 % + 0px ) calc ( 30 % + 0px ) 40px "
+  - CSS Transitions with transition: all: property <grid-template-rows> from [10px 20px 30px] to [20% 30% 40px] at (1) should be [20% 30% 40px]: assert_equals: expected "20 % 30 % 40px " but got "calc ( 20 % + 0px ) calc ( 30 % + 0px ) 40px "
+  - CSS Animations: property <grid-template-rows> from [10px 20px 30px] to [20% 30% 40px] at (1) should be [20% 30% 40px]: assert_equals: expected "20 % 30 % 40px " but got "calc ( 20 % + 0px ) calc ( 30 % + 0px ) 40px "
+  - and 109 more
 css/css-grid/animation/grid-template-rows-neutral-keyframe-001.html 0/1
-  - Invalidate the result for the neutral keyframe if the value of the <track-breadth> changes.: not a function
+  - Invalidate the result for the neutral keyframe if the value of the <track-breadth> changes.: assert_equals: expected "30px 250px" but got "30px 300px"
 css/css-grid/animation/grid-template-rows-neutral-keyframe-002.html 0/1
-  - Invalidate the result for the neutral keyframe if the type of <track-size> changes.: not a function
-css/css-grid/animation/grid-template-rows-neutral-keyframe-003.html 0/1
-  - Invalidate the result for the neutral keyframe if the size of the list changes.: not a function
+  - Invalidate the result for the neutral keyframe if the type of <track-size> changes.: assert_equals: expected "20px minmax(30px, 3fr)" but got "30px minmax(30px, 3fr)"
+css/css-grid/animation/grid-template-rows-neutral-keyframe-003.html 1/1
 css/css-grid/animation/grid-template-rows-neutral-keyframe-004.html 0/1
-  - Invalidate the result for the neutral keyframe if the named lines change.: not a function
+  - Invalidate the result for the neutral keyframe if the named lines change.: assert_equals: expected "15px [a] 25px [b]" but got "10px [a] 20px [b]"
 css/css-grid/chrome-crash-001.html 1/1
 css/css-grid/computed-grid-column.html 1/1
 css/css-grid/firefox-bug-2084787.html 1/1
@@ -1090,16 +1071,16 @@ css/css-grid/grid-lanes/animation/fit-tolerance-interpolation.html 0/240
   - CSS Transitions: property <fit-tolerance> from [10px] to [50px] at (0) should be [10px]: assert_true: 'from' value should be supported expected true got false
   - CSS Transitions: property <fit-tolerance> from [10px] to [50px] at (0.25) should be [20px]: assert_true: 'from' value should be supported expected true got false
   - and 237 more
-css/css-grid/grid-lanes/animation/grid-template-columns-interpolation.html 261/726
-  - CSS Transitions with transition-behavior:allow-discrete: property <grid-template-columns> from [1fr 1fr 1fr] to [2fr 2fr] at (-0.3) should be [1fr 1fr: assert_equals: expected "1fr 1fr 1fr " but got "2fr 2fr "
-  - CSS Transitions with transition-behavior:allow-discrete: property <grid-template-columns> from [1fr 1fr 1fr] to [2fr 2fr] at (0) should be [1fr 1fr 1f: assert_equals: expected "1fr 1fr 1fr " but got "2fr 2fr "
-  - CSS Transitions with transition-behavior:allow-discrete: property <grid-template-columns> from [1fr 1fr 1fr] to [2fr 2fr] at (0.3) should be [1fr 1fr : assert_equals: expected "1fr 1fr 1fr " but got "2fr 2fr "
-  - and 462 more
-css/css-grid/grid-lanes/animation/grid-template-rows-interpolation.html 261/726
-  - CSS Transitions with transition-behavior:allow-discrete: property <grid-template-rows> from [1fr 1fr 1fr] to [2fr 2fr] at (-0.3) should be [1fr 1fr 1f: assert_equals: expected "1fr 1fr 1fr " but got "2fr 2fr "
-  - CSS Transitions with transition-behavior:allow-discrete: property <grid-template-rows> from [1fr 1fr 1fr] to [2fr 2fr] at (0) should be [1fr 1fr 1fr]: assert_equals: expected "1fr 1fr 1fr " but got "2fr 2fr "
-  - CSS Transitions with transition-behavior:allow-discrete: property <grid-template-rows> from [1fr 1fr 1fr] to [2fr 2fr] at (0.3) should be [1fr 1fr 1fr: assert_equals: expected "1fr 1fr 1fr " but got "2fr 2fr "
-  - and 462 more
+css/css-grid/grid-lanes/animation/grid-template-columns-interpolation.html 572/726
+  - CSS Transitions: property <grid-template-columns> from [10px 20px 30px] to [20% 30% 40px] at (1) should be [20% 30% 40px]: assert_equals: expected "20 % 30 % 40px " but got "calc ( 20 % + 0px ) calc ( 30 % + 0px ) 40px "
+  - CSS Transitions with transition: all: property <grid-template-columns> from [10px 20px 30px] to [20% 30% 40px] at (1) should be [20% 30% 40px]: assert_equals: expected "20 % 30 % 40px " but got "calc ( 20 % + 0px ) calc ( 30 % + 0px ) 40px "
+  - CSS Animations: property <grid-template-columns> from [10px 20px 30px] to [20% 30% 40px] at (1) should be [20% 30% 40px]: assert_equals: expected "20 % 30 % 40px " but got "calc ( 20 % + 0px ) calc ( 30 % + 0px ) 40px "
+  - and 151 more
+css/css-grid/grid-lanes/animation/grid-template-rows-interpolation.html 572/726
+  - CSS Transitions: property <grid-template-rows> from [10px 20px 30px] to [20% 30% 40px] at (1) should be [20% 30% 40px]: assert_equals: expected "20 % 30 % 40px " but got "calc ( 20 % + 0px ) calc ( 30 % + 0px ) 40px "
+  - CSS Transitions with transition: all: property <grid-template-rows> from [10px 20px 30px] to [20% 30% 40px] at (1) should be [20% 30% 40px]: assert_equals: expected "20 % 30 % 40px " but got "calc ( 20 % + 0px ) calc ( 30 % + 0px ) 40px "
+  - CSS Animations: property <grid-template-rows> from [10px 20px 30px] to [20% 30% 40px] at (1) should be [20% 30% 40px]: assert_equals: expected "20 % 30 % 40px " but got "calc ( 20 % + 0px ) calc ( 30 % + 0px ) 40px "
+  - and 151 more
 css/css-grid/grid-lanes/grid-lanes-container-minimum-size-single-axis-scroll-container.html 4/6
   - .masonry 3: assert_equals:  <div class="masonry rows x-scroller" data-expected-width="100" data-expected-height="100">     <div class="content"></div>   </div> height expected 100 but got 0
   - .masonry 6: assert_equals:  <div class="masonry columns x-scroller" data-expected-width="100" data-expected-height="100">     <div class="content"></div>   </div> height expected 100 but got 0
@@ -1110,7 +1091,7 @@ css/css-grid/grid-lanes/grid-lanes-grid-template-columns-computed-withcontent.ht
   - and 24 more
 css/css-grid/grid-lanes/intrinsic-sizing/grid-lanes-contain-intrinsic-size-009.html 0/7
   - .test 1: assert_equals:  <select multiple="" class="test cis-both" data-expected-client-width="55" data-expected-client-height="66"></select> clientWidth expected 55 but got 0
-  - .test 2: assert_equals:  <select multiple="" class="test cis-width" data-expected-client-width="55" data-expected-client-height="60"></select> clientWidth expected 55 but got 0
+  - .test 2: assert_equals:  <select multiple="" class="test cis-width" data-expected-client-width="55" data-expected-client-height="64"></select> clientWidth expected 55 but got 0
   - .test 3: assert_equals:  <select multiple="" class="test cis-height" data-expected-client-height="66" data-expected-client-width="0"></select> clientHeight expected 66 but got 0
   - and 4 more
 css/css-grid/grid-lanes/invalidation/grid-lanes-add-child-dynamic-change.html 0/2
@@ -1470,8 +1451,7 @@ css/css-grid/grid-model/grid-gutters-as-percentage-001.html 14/16
   - .grid 16: assert_equals:  <div class="grid width200 height100 columns100-100 rows50-50 columnGap10Percent rowGap20Percent" data-expected-width="200" data-expected-height="100">         <div class="positioned on
 css/css-grid/grid-model/grid-item-accepts-first-letter-001.html 2/2
 css/css-grid/grid-model/grid-item-accepts-first-line-001.html 2/2
-css/css-grid/grid-model/grid-item-hit-test.html 0/1
-  - grid-item-hit-test: not a function
+css/css-grid/grid-model/grid-item-hit-test.html 1/1
 css/css-grid/grid-model/grid-min-max-height-001.html 12/12
 css/css-grid/grid-model/grid-min-max-width-001.html 20/20
 css/css-grid/grid-model/grid-scrollable-overflow-dynamic-transform-001.html 0/2

@@ -1,0 +1,95 @@
+# css/css-align, reference tests: 47 of 93 look the same as their reference.
+# Made by RefTest.
+ok   css/css-align/abspos/align-items-static-position.html
+ok   css/css-align/abspos/align-out-of-flow-only-content.html
+FAIL css/css-align/abspos/align-self-static-position-001.html [19450 pixels differ, by 255 at most]
+FAIL css/css-align/abspos/align-self-static-position-002.html [15000 pixels differ, by 255 at most]
+FAIL css/css-align/abspos/align-self-static-position-003.html [19300 pixels differ, by 255 at most]
+FAIL css/css-align/abspos/align-self-static-position-004.html [19350 pixels differ, by 255 at most]
+ok   css/css-align/abspos/align-self-static-position-005.html
+FAIL css/css-align/abspos/align-self-static-position-006.html [20000 pixels differ, by 255 at most]
+FAIL css/css-align/abspos/align-self-static-position-007.html [20000 pixels differ, by 255 at most]
+FAIL css/css-align/abspos/align-self-static-position-008.html [5000 pixels differ, by 255 at most]
+FAIL css/css-align/abspos/align-self-stretch-auto-margins-aspect-ratio.html [5000 pixels differ, by 255 at most]
+ok   css/css-align/abspos/align-self-stretch-auto-margins.html
+ok   css/css-align/abspos/align-self-with-flex-grid-parent.html
+FAIL css/css-align/abspos/justify-self-static-position-001.html [3000 pixels differ, by 255 at most]
+FAIL css/css-align/abspos/justify-self-static-position-auto-width.html [18500 pixels differ, by 255 at most]
+FAIL css/css-align/abspos/justify-self-static-position-dynamic-parent-width.html [10000 pixels differ, by 255 at most]
+FAIL css/css-align/abspos/justify-self-static-position-parent-direction.html [4000 pixels differ, by 255 at most]
+FAIL css/css-align/abspos/justify-self-static-position-parent-not-containing-block.html [4800 pixels differ, by 255 at most]
+FAIL css/css-align/abspos/justify-self-static-position-top-layer.html [7500 pixels differ, by 255 at most]
+ok   css/css-align/abspos/justify-self-stretch-auto-margins-aspect-ratio.html
+ok   css/css-align/abspos/justify-self-stretch-auto-margins.html
+FAIL css/css-align/baseline-of-scrollable-003.html [25000 pixels differ, by 255 at most]
+ok   css/css-align/baseline-of-scrollable-1a.html
+FAIL css/css-align/baseline-of-scrollable-1b.html [3842 pixels differ, by 255 at most]
+ok   css/css-align/baseline-of-scrollable-2.html
+ok   css/css-align/baseline-rules/grid-item-input-type-number.html
+ok   css/css-align/baseline-rules/grid-item-input-type-text.html
+ok   css/css-align/baseline-rules/inline-table-inline-block-baseline-vert-rl.html
+ok   css/css-align/baseline-rules/inline-table-inline-block-baseline.html
+FAIL css/css-align/baseline-rules/overflow-hidden-block-in-inline-baseline.html [3640 pixels differ, by 255 at most]
+FAIL css/css-align/baseline-rules/synthesized-baseline-table-cell-001.html [30511 pixels differ, by 255 at most]
+ok   css/css-align/blocks/align-content-block-001.html
+ok   css/css-align/blocks/align-content-block-012.html
+FAIL css/css-align/blocks/align-content-block-and-update-baselines.html [330 pixels differ, by 2 at most]
+ok   css/css-align/blocks/align-content-block-append-text-abspos-earlier-line.html
+ok   css/css-align/blocks/align-content-block-append-text-abspos.html
+ok   css/css-align/blocks/align-content-block-append-text-first-line.html
+ok   css/css-align/blocks/align-content-block-append-text-new-line.html
+FAIL css/css-align/blocks/align-content-block-append-text-overflow.html [1121 pixels differ, by 255 at most]
+ok   css/css-align/blocks/align-content-block-append-text-unsafe.html
+ok   css/css-align/blocks/align-content-block-append-text.html
+FAIL css/css-align/blocks/align-content-block-break-content-010.html [6240 pixels differ, by 63 at most]
+FAIL css/css-align/blocks/align-content-block-break-content-020.html [10740 pixels differ, by 255 at most]
+FAIL css/css-align/blocks/align-content-block-break-overflow-010.html [88390 pixels differ, by 255 at most]
+FAIL css/css-align/blocks/align-content-block-break-overflow-020.html [107904 pixels differ, by 255 at most]
+ok   css/css-align/blocks/align-content-block-dynamic-content.html
+ok   css/css-align/blocks/align-content-block-float-vertical.html
+ok   css/css-align/blocks/align-content-block-in-inline-001.html
+FAIL css/css-align/blocks/align-content-block-inline-anchor-multiline.html [800 pixels differ, by 255 at most]
+FAIL css/css-align/blocks/align-content-block-inline-anchor-vertical.html [1720 pixels differ, by 255 at most]
+FAIL css/css-align/blocks/align-content-block-inline-anchor.html [800 pixels differ, by 255 at most]
+FAIL css/css-align/blocks/align-content-block-inline-sticky.html [400 pixels differ, by 255 at most]
+FAIL css/css-align/blocks/align-content-block-overflow-000.html [6876 pixels differ, by 255 at most]
+ok   css/css-align/blocks/align-content-block-remove-text.html
+ok   css/css-align/blocks/align-content-table-cell-002.html
+ok   css/css-align/blocks/align-content-table-cell-003.html
+FAIL css/css-align/blocks/align-content-table-cell-004.html [45000 pixels differ, by 255 at most]
+ok   css/css-align/blocks/align-content-table-cell-005.html
+ok   css/css-align/blocks/justify-items-anonymous.html
+ok   css/css-align/blocks/justify-self-auto-margins-1.html
+FAIL css/css-align/blocks/justify-self-auto-margins-2.html [5800 pixels differ, by 255 at most]
+ok   css/css-align/blocks/justify-self-block-in-inline-002.html
+ok   css/css-align/blocks/justify-self-normal-1.html
+ok   css/css-align/blocks/justify-self-text-align.html
+FAIL css/css-align/blocks/justify-self-widgets.html [4260 pixels differ, by 254 at most]
+ok   css/css-align/blocks/safe-justify-self-text-align-1.html
+ok   css/css-align/content-distribution/baseline/align-content-block-001.html
+FAIL css/css-align/content-distribution/baseline/align-content-block-012.html [2670 pixels differ, by 255 at most]
+FAIL css/css-align/content-distribution/baseline/grid-baseline-align-001.html [2676 pixels differ, by 255 at most]
+FAIL css/css-align/content-distribution/baseline/grid-baseline-align-cycles-001.html [2700 pixels differ, by 255 at most]
+FAIL css/css-align/content-distribution/baseline/grid-baseline-justify-001.html [7392 pixels differ, by 255 at most]
+FAIL css/css-align/content-distribution/baseline/grid-item-content-baseline-001.html [140994 pixels differ, by 255 at most]
+FAIL css/css-align/content-distribution/baseline/grid-item-content-baseline-002.html [23135 pixels differ, by 255 at most]
+FAIL css/css-align/content-distribution/baseline/grid-item-content-baseline-003.html [108274 pixels differ, by 255 at most]
+FAIL css/css-align/content-distribution/baseline/grid-item-content-baseline-004.html [114408 pixels differ, by 255 at most]
+FAIL css/css-align/content-distribution/baseline/grid-item-mixed-baseline-001.html [127150 pixels differ, by 255 at most]
+FAIL css/css-align/content-distribution/baseline/grid-item-mixed-baseline-002.html [20652 pixels differ, by 255 at most]
+FAIL css/css-align/content-distribution/baseline/grid-item-mixed-baseline-003.html [20652 pixels differ, by 255 at most]
+FAIL css/css-align/content-distribution/baseline/grid-item-mixed-baseline-004.html [26674 pixels differ, by 255 at most]
+FAIL css/css-align/content-distribution/baseline/grid-lanes-grid-item-content-baseline-001.html [73176 pixels differ, by 255 at most]
+ok   css/css-align/content-distribution/place-content-shorthand-007.html
+ok   css/css-align/distribution-values/space-evenly-001.html
+ok   css/css-align/gaps/gap-normal-used-001.html
+ok   css/css-align/gaps/gap-normal-used-002.html
+FAIL css/css-align/self-alignment/block-justify-self.html [10800 pixels differ, by 255 at most]
+ok   css/css-align/self-alignment/self-align-normal-flex.html
+ok   css/css-align/self-alignment/self-align-safe-unsafe-flex-001.html
+ok   css/css-align/self-alignment/self-align-safe-unsafe-flex-002.html
+ok   css/css-align/self-alignment/self-align-safe-unsafe-flex-003.html
+ok   css/css-align/self-alignment/self-align-safe-unsafe-grid-001.html
+ok   css/css-align/self-alignment/self-align-safe-unsafe-grid-002.html
+ok   css/css-align/self-alignment/self-align-safe-unsafe-grid-003.html
+ok   css/css-align/self-alignment/self-align-start-end-flex-001.html

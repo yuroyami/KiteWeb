@@ -1,0 +1,60 @@
+# css/mediaqueries, reference tests: 53 of 58 look the same as their reference.
+# Made by RefTest.
+ok   css/mediaqueries/aspect-ratio-001.html
+ok   css/mediaqueries/aspect-ratio-002.html
+ok   css/mediaqueries/aspect-ratio-003.html
+ok   css/mediaqueries/aspect-ratio-004.html
+ok   css/mediaqueries/aspect-ratio-005.html
+ok   css/mediaqueries/aspect-ratio-006.html
+FAIL css/mediaqueries/at-custom-media-basic.html [480000 pixels differ, by 255 at most]
+ok   css/mediaqueries/device-aspect-ratio-002.html
+ok   css/mediaqueries/device-aspect-ratio-003.html
+ok   css/mediaqueries/device-aspect-ratio-004.html
+ok   css/mediaqueries/device-aspect-ratio-006.html
+ok   css/mediaqueries/min-width-001.xht
+ok   css/mediaqueries/min-width-tables-001.html
+ok   css/mediaqueries/mq-calc-001.html
+ok   css/mediaqueries/mq-calc-002.html
+ok   css/mediaqueries/mq-calc-003.html
+ok   css/mediaqueries/mq-calc-004.html
+ok   css/mediaqueries/mq-calc-005.html
+ok   css/mediaqueries/mq-calc-006.html
+ok   css/mediaqueries/mq-calc-007.html
+ok   css/mediaqueries/mq-calc-008.html
+ok   css/mediaqueries/mq-calc-resolution.html
+ok   css/mediaqueries/mq-calc-sign-function-001.html
+ok   css/mediaqueries/mq-calc-sign-function-002.html
+FAIL css/mediaqueries/mq-calc-sign-function-003.html [10000 pixels differ, by 255 at most]
+ok   css/mediaqueries/mq-calc-sign-function-004.html
+ok   css/mediaqueries/mq-calc-sign-function-005.html
+ok   css/mediaqueries/mq-calc-sign-function-006.html
+ok   css/mediaqueries/mq-case-insensitive-001.html
+ok   css/mediaqueries/mq-deprecated-001.html
+ok   css/mediaqueries/mq-gamut-001.html
+ok   css/mediaqueries/mq-gamut-002.html
+ok   css/mediaqueries/mq-gamut-003.html
+ok   css/mediaqueries/mq-gamut-004.html
+ok   css/mediaqueries/mq-gamut-005.html
+ok   css/mediaqueries/mq-invalid-media-type-001.html
+ok   css/mediaqueries/mq-invalid-media-type-002.html
+ok   css/mediaqueries/mq-invalid-media-type-003.html
+ok   css/mediaqueries/mq-invalid-media-type-004.html
+ok   css/mediaqueries/mq-invalid-media-type-006.html
+ok   css/mediaqueries/mq-invalid-media-type-layer-001.html
+ok   css/mediaqueries/mq-negative-range-001.html
+ok   css/mediaqueries/mq-negative-range-002.html
+ok   css/mediaqueries/mq-range-001.html
+ok   css/mediaqueries/negation-001.html
+ok   css/mediaqueries/negation-002.html
+ok   css/mediaqueries/prefers-color-scheme-svg-as-image.html
+FAIL css/mediaqueries/prefers-color-scheme-svg-image-normal-with-meta-dark.html [2048 pixels differ, by 128 at most]
+ok   css/mediaqueries/prefers-color-scheme-svg-image-normal-with-meta-light.html
+ok   css/mediaqueries/prefers-color-scheme-svg-image-normal.html
+FAIL css/mediaqueries/prefers-color-scheme-svg-image.html [2048 pixels differ, by 128 at most]
+ok   css/mediaqueries/relative-units-001.html
+ok   css/mediaqueries/relative-units-002.html
+ok   css/mediaqueries/relative-units-003.html
+ok   css/mediaqueries/relative-units-004.html
+ok   css/mediaqueries/scripting-print-noscript.html
+ok   css/mediaqueries/scripting-print-script.html
+FAIL css/mediaqueries/viewport-script-dynamic.html [624 pixels differ, by 255 at most]

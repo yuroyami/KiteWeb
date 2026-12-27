@@ -1,0 +1,342 @@
+# css/css-text-decor, reference tests: 133 of 340 look the same as their reference.
+# Made by RefTest.
+ok   css/css-text-decor/decorating-box/text-decoration-decorating-box-thickness-001.html
+FAIL css/css-text-decor/invalidation/selection-pseudo-with-decoration-invalidation-001.html [4796 pixels differ, by 255 at most]
+FAIL css/css-text-decor/invalidation/selection-pseudo-with-decoration-invalidation-002.html [479 pixels differ, by 255 at most]
+ok   css/css-text-decor/invalidation/text-decoration-inset-invalidation.html
+ok   css/css-text-decor/invalidation/text-decoration-invalidation-dashed.html
+ok   css/css-text-decor/invalidation/text-decoration-invalidation-double.html
+ok   css/css-text-decor/invalidation/text-decoration-invalidation-solid.html
+ok   css/css-text-decor/invalidation/text-decoration-invalidation-wavy.html
+FAIL css/css-text-decor/invalidation/text-decoration-thickness.html [still waits]
+ok   css/css-text-decor/line-through-vertical.html
+ok   css/css-text-decor/ruby-text-decoration-01.html
+ok   css/css-text-decor/text-combine-emphasis.html
+ok   css/css-text-decor/text-decoration-color-recalc-002.html
+ok   css/css-text-decor/text-decoration-color-recalc.html
+ok   css/css-text-decor/text-decoration-color-selection-pseudo-01.html
+FAIL css/css-text-decor/text-decoration-color.html [287 pixels differ, by 238 at most]
+ok   css/css-text-decor/text-decoration-decorating-box-001.html
+ok   css/css-text-decor/text-decoration-decorating-box-002.html
+FAIL css/css-text-decor/text-decoration-dotted-001.html [19972 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-dotted-002.html [13924 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-001.html [66 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-002.html [102 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-003.html [54 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-004.html [54 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-005.html [54 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-006.html [51 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-007.html [78 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-008.html [723 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-009.html [162 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-010.html [looks like text-decoration-inset-010-notref.html]
+FAIL css/css-text-decor/text-decoration-inset-011.html [4301 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-012.html [66 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-013.html [66 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-014.html [120 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-015.html [267 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-016.html [726 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-017.html [392 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-018.html [784 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-019.html [392 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-020.html [392 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-021.html [1176 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-022.html [392 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-023.html [1176 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-024.html [126 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-decoration-inset-025.html
+FAIL css/css-text-decor/text-decoration-inset-026.html [120 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-027.html [120 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-028.html [120 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-029.html [240 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-030.html [120 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-auto.html [looks like text-decoration-inset-auto-notref.html]
+ok   css/css-text-decor/text-decoration-inset-bidi-seam.html
+FAIL css/css-text-decor/text-decoration-inset-line-through.html [453 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-marked-text-gap.html [3200 pixels differ, by 128 at most]
+FAIL css/css-text-decor/text-decoration-inset-negative.html [looks like text-decoration-inset-negative-notref.html]
+ok   css/css-text-decor/text-decoration-inset-not-inherited.html
+ok   css/css-text-decor/text-decoration-inset-one-value.html
+FAIL css/css-text-decor/text-decoration-inset-orthogonal-block-001.html [17180 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-overline.html [580 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-percentage-clone.html [160 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-decoration-inset-percentage-equivalence.html
+ok   css/css-text-decor/text-decoration-inset-percentage-negative-grow.html
+ok   css/css-text-decor/text-decoration-inset-percentage-negative-incremental.html
+ok   css/css-text-decor/text-decoration-inset-percentage-negative-layer.html
+ok   css/css-text-decor/text-decoration-inset-percentage-negative-multiline.html
+ok   css/css-text-decor/text-decoration-inset-percentage-negative-propagated.html
+ok   css/css-text-decor/text-decoration-inset-percentage-negative-repaint.html
+ok   css/css-text-decor/text-decoration-inset-percentage-negative.html
+ok   css/css-text-decor/text-decoration-inset-percentage-padding.html
+ok   css/css-text-decor/text-decoration-inset-percentage-slice-multiline.html
+FAIL css/css-text-decor/text-decoration-inset-percentage-slice.html [494 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-svg-fragment-001.html [580 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-svg-fragment-002.html [608 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-inset-trims-underline.html [292 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-decoration-inset-zero.html
+ok   css/css-text-decor/text-decoration-line-010.xht
+ok   css/css-text-decor/text-decoration-line-011.xht
+ok   css/css-text-decor/text-decoration-line-012.xht
+ok   css/css-text-decor/text-decoration-line-013.xht
+ok   css/css-text-decor/text-decoration-line-grammar-error-color-001.html
+ok   css/css-text-decor/text-decoration-line-recalc.html
+ok   css/css-text-decor/text-decoration-line-spelling-error-color-001.html
+ok   css/css-text-decor/text-decoration-line-through-wavy-covers-whole-line-length-001.html
+ok   css/css-text-decor/text-decoration-line.html
+ok   css/css-text-decor/text-decoration-lines-001.html
+ok   css/css-text-decor/text-decoration-overline-wavy-covers-whole-line-length-001.html
+ok   css/css-text-decor/text-decoration-propagated-ink-overflow.html
+ok   css/css-text-decor/text-decoration-propagation-01.html
+ok   css/css-text-decor/text-decoration-propagation-02.html
+ok   css/css-text-decor/text-decoration-propagation-03.html
+ok   css/css-text-decor/text-decoration-propagation-04.html
+ok   css/css-text-decor/text-decoration-propagation-05.html
+ok   css/css-text-decor/text-decoration-propagation-display-contents-002.html
+ok   css/css-text-decor/text-decoration-propagation-display-contents-003.html
+FAIL css/css-text-decor/text-decoration-propagation-display-contents.html [470 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-decoration-propagation-dynamic-001.html
+ok   css/css-text-decor/text-decoration-propagation-list-marker-001.html
+ok   css/css-text-decor/text-decoration-propagation-shadow.html
+ok   css/css-text-decor/text-decoration-shorthands-001.html
+ok   css/css-text-decor/text-decoration-shorthands-002.html
+ok   css/css-text-decor/text-decoration-skip-ink-001.html
+ok   css/css-text-decor/text-decoration-skip-ink-002.html
+ok   css/css-text-decor/text-decoration-skip-ink-003.html
+ok   css/css-text-decor/text-decoration-skip-ink-004.html
+ok   css/css-text-decor/text-decoration-skip-ink-005.html
+ok   css/css-text-decor/text-decoration-skip-ink-sidewayslr-001.html
+ok   css/css-text-decor/text-decoration-skip-ink-sidewayslr-002.html
+ok   css/css-text-decor/text-decoration-skip-ink-sidewaysrl-001.html
+ok   css/css-text-decor/text-decoration-skip-ink-sidewaysrl-002.html
+FAIL css/css-text-decor/text-decoration-skip-ink-upright-001.html [looks like text-decoration-skip-ink-upright-001-notref.html]
+FAIL css/css-text-decor/text-decoration-skip-ink-upright-002.html [160 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-decoration-skip-ink-vertical-001.html
+FAIL css/css-text-decor/text-decoration-skip-ink-vertical-002.html [looks like text-decoration-skip-ink-vertical-002-notref.html]
+FAIL css/css-text-decor/text-decoration-skip-spaces-001.html [1371 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-skip-spaces-002.html [1745 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-skip-spaces-003.html [1745 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-skip-spaces-004.html [1745 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-skip-spaces-005.html [66 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-skip-spaces-006.html [1745 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-skip-spaces-007.html [54 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-skip-spaces-008.html [1505 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-skip-spaces-009.html [54 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-decoration-style-multiple.html
+ok   css/css-text-decor/text-decoration-style-recalc.html
+ok   css/css-text-decor/text-decoration-subelements-001.html
+ok   css/css-text-decor/text-decoration-subelements-002.html
+ok   css/css-text-decor/text-decoration-subelements-003.html
+FAIL css/css-text-decor/text-decoration-subelements-004.html [10692 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-decoration-subelements-005.html
+ok   css/css-text-decor/text-decoration-thickness-001.html
+ok   css/css-text-decor/text-decoration-thickness-calc.html
+FAIL css/css-text-decor/text-decoration-thickness-fixed.html [1830 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-thickness-from-font-variable.html [1856 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-decoration-thickness-from-zero-sized-font.html
+FAIL css/css-text-decor/text-decoration-thickness-ink-skip-dilation.html [3445 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-decoration-thickness-length-rounding-001.html
+ok   css/css-text-decor/text-decoration-thickness-length-rounding-002.html
+ok   css/css-text-decor/text-decoration-thickness-length-rounding-min-val.html
+ok   css/css-text-decor/text-decoration-thickness-linethrough-001.html
+ok   css/css-text-decor/text-decoration-thickness-linethrough-block-001.html
+ok   css/css-text-decor/text-decoration-thickness-linethrough-descendant-001.html
+ok   css/css-text-decor/text-decoration-thickness-linethrough-descendant-002.html
+ok   css/css-text-decor/text-decoration-thickness-linethrough-descendant-003.html
+ok   css/css-text-decor/text-decoration-thickness-linethrough-descendant-004.html
+ok   css/css-text-decor/text-decoration-thickness-non-inherit.html
+FAIL css/css-text-decor/text-decoration-thickness-overline-001.html [1600 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-decoration-thickness-overline-block-001.html
+ok   css/css-text-decor/text-decoration-thickness-percent-001.html
+FAIL css/css-text-decor/text-decoration-thickness-scroll-001.html [2940 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-decoration-thickness-single.html
+ok   css/css-text-decor/text-decoration-thickness-single2.html
+ok   css/css-text-decor/text-decoration-thickness-underline-001.html
+ok   css/css-text-decor/text-decoration-thickness-vertical-001.html
+FAIL css/css-text-decor/text-decoration-thickness-vertical-002.html [1600 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-decoration-underline-wavy-covers-whole-line-length-001.html
+ok   css/css-text-decor/text-decoration-wavy-phase-across-elements-001.html
+FAIL css/css-text-decor/text-emphasis-color-001.xht [7988 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-color-property-001.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-color-property-001a.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-color-property-001b.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-color-property-002.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-line-height-001a.html [4534 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-line-height-001b.html [4534 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-line-height-001z.html [6479 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-line-height-002a.html [4558 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-line-height-002b.html [4558 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-line-height-003a.html [4120 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-line-height-003b.html [4120 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-line-height-003c.html [4120 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-line-height-003d.html [4120 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-line-height-004a.html [4112 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-line-height-004b.html [4112 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-line-height-004c.html [4112 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-line-height-004d.html [4112 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-auto-001.html [24 pixels differ, by 225 at most]
+FAIL css/css-text-decor/text-emphasis-position-auto-002.html [24 pixels differ, by 225 at most]
+ok   css/css-text-decor/text-emphasis-position-default-001.html
+FAIL css/css-text-decor/text-emphasis-position-over-left-001.xht [11603 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-over-left-002.xht [2496 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-over-right-001.xht [11603 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-over-right-002.xht [2496 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-001.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-001a.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-001b.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-001c.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-002.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-002a.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-002b.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-002c.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-003.html [662 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-003a.html [662 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-003b.html [662 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-003c.html [662 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-003d.html [703 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-003e.html [703 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-003f.html [703 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-003g.html [703 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-004.html [662 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-004a.html [662 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-004b.html [662 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-004c.html [662 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-004d.html [703 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-004e.html [703 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-004f.html [703 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-004g.html [703 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-005.html [712 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-005a.html [712 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-005b.html [712 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-005c.html [712 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-005d.html [909 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-005e.html [909 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-005f.html [909 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-005g.html [909 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-006.html [712 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-006a.html [712 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-006b.html [712 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-006c.html [712 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-006d.html [909 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-006e.html [909 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-006f.html [909 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-property-006g.html [909 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-under-left-001.xht [12846 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-under-left-002.xht [2496 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-under-right-001.xht [12846 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-position-under-right-002.xht [2496 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-emphasis-property-001.html
+FAIL css/css-text-decor/text-emphasis-property-002.html [669 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-property-003.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-property-003a.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-property-003b.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-property-004.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-property-004a.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-punctuation-1.html [1068 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-punctuation-2.html [264 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-punctuation-3.html [3541 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-ruby-001.html [1336 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-ruby-002.html [1341 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-ruby-003.html [1160 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-ruby-003a.html [1429 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-ruby-004.html [1160 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-ruby-004a.html [1429 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-emphasis-style-001.html
+FAIL css/css-text-decor/text-emphasis-style-002.html [1950 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-007.html [2589 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-008.html [2624 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-010.html [1926 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-012.html [1931 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-016.html [1950 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-021.html [1978 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-filled-001.xht [7609 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-emphasis-style-none-001.xht
+FAIL css/css-text-decor/text-emphasis-style-open-001.xht [7280 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-emphasis-style-property-001.html
+FAIL css/css-text-decor/text-emphasis-style-property-002.html [669 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-003.html [99 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-004.html [99 pixels differ, by 114 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-005.html [729 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-005a.html [770 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-010Cc.html [16 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-010Cf.html [801 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-010Cn.html [1048 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-emphasis-style-property-010Zl.html
+ok   css/css-text-decor/text-emphasis-style-property-010Zp.html
+ok   css/css-text-decor/text-emphasis-style-property-010Zs.html
+FAIL css/css-text-decor/text-emphasis-style-property-011.html [624 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-011a.html [624 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-011b.html [624 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-012.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-012a.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-012b.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-012c.html [705 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-013.html [818 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-013a.html [818 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-013b.html [818 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-014.html [756 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-014a.html [756 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-014b.html [756 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-015.html [634 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-015a.html [634 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-015b.html [634 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-016.html [612 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-016a.html [612 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-017.html [710 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-017a.html [710 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-017b.html [710 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-018.html [975 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-018a.html [975 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-019.html [846 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-019a.html [846 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-020.html [634 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-property-020a.html [634 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-shape-001.xht [7154 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-emphasis-style-string-001.xht [1639 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-shadow/basic-negcoord.html
+ok   css/css-text-decor/text-shadow/basic-opacity-near-zero.html
+ok   css/css-text-decor/text-shadow/basic-opacity-zero.html
+ok   css/css-text-decor/text-shadow/basic-opacity.html
+ok   css/css-text-decor/text-shadow/basic.html
+ok   css/css-text-decor/text-shadow/blur.html
+ok   css/css-text-decor/text-shadow/color-inherit.html
+ok   css/css-text-decor/text-shadow/color-parserorder.html
+ok   css/css-text-decor/text-shadow/currentcolor.html
+FAIL css/css-text-decor/text-shadow/decorations-multiple-zorder.html [45 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-shadow/dynamic-blur.html
+ok   css/css-text-decor/text-shadow/lineoverflow.html
+ok   css/css-text-decor/text-shadow/multiple-noblur.html
+ok   css/css-text-decor/text-shadow/overflow-not-scrollable-1.html
+ok   css/css-text-decor/text-shadow/overflow-not-scrollable-2.html
+ok   css/css-text-decor/text-shadow/padding-decoration.html
+ok   css/css-text-decor/text-shadow/quirks-decor-noblur.html
+ok   css/css-text-decor/text-shadow/standards-decor-noblur-2.html
+ok   css/css-text-decor/text-shadow/standards-decor-noblur.html
+FAIL css/css-text-decor/text-shadow/svg-fill-none.html [2874 pixels differ, by 127 at most]
+ok   css/css-text-decor/text-shadow/svg-fill-opacity.html
+FAIL css/css-text-decor/text-shadow/svg-stroke-dasharray.html [1717 pixels differ, by 127 at most]
+FAIL css/css-text-decor/text-shadow/svg-stroke.html [3071 pixels differ, by 127 at most]
+ok   css/css-text-decor/text-shadow/text-shadow-emoji-transparent.html
+ok   css/css-text-decor/text-shadow/textindent.html
+ok   css/css-text-decor/text-underline-offset-001.html
+ok   css/css-text-decor/text-underline-offset-002.html
+FAIL css/css-text-decor/text-underline-offset-calc.html [429 pixels differ, by 63 at most]
+ok   css/css-text-decor/text-underline-offset-decorating-element.html
+ok   css/css-text-decor/text-underline-offset-negative.html
+ok   css/css-text-decor/text-underline-offset-overline-vertical.html
+ok   css/css-text-decor/text-underline-offset-overline.html
+ok   css/css-text-decor/text-underline-offset-percentage.html
+ok   css/css-text-decor/text-underline-offset-scroll-001.html
+FAIL css/css-text-decor/text-underline-offset-variable.html [880 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-underline-offset-vertical-001.html [80 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-underline-offset-vertical-002.html [80 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-underline-offset-vertical-003.html [40 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-underline-offset-zero-position.html
+ok   css/css-text-decor/text-underline-position-001a.html
+ok   css/css-text-decor/text-underline-position-001b.html
+ok   css/css-text-decor/text-underline-position-auto-001.html
+FAIL css/css-text-decor/text-underline-position-from-font-variable.html [1752 pixels differ, by 255 at most]
+ok   css/css-text-decor/text-underline-position-horizontal.html
+ok   css/css-text-decor/text-underline-position-horizontal2.html
+FAIL css/css-text-decor/text-underline-position-vertical-ja.html [256 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-underline-position-vertical.html [145 pixels differ, by 255 at most]
