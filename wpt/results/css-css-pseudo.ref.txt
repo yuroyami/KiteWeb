@@ -1,12 +1,12 @@
-# css/css-pseudo, reference tests: 116 of 277 look the same as their reference.
+# css/css-pseudo, reference tests: 111 of 277 look the same as their reference.
 # Made by RefTest.
-FAIL css/css-pseudo/active-selection-011.html [2944 pixels differ, by 255 at most]
-FAIL css/css-pseudo/active-selection-012.html [13677 pixels differ, by 255 at most]
-FAIL css/css-pseudo/active-selection-014.html [12645 pixels differ, by 255 at most]
-FAIL css/css-pseudo/active-selection-016.html [1424 pixels differ, by 255 at most]
-FAIL css/css-pseudo/active-selection-018.html [1218 pixels differ, by 255 at most]
-FAIL css/css-pseudo/active-selection-021.html [7634 pixels differ, by 255 at most]
-FAIL css/css-pseudo/active-selection-025.html [12304 pixels differ, by 255 at most]
+FAIL css/css-pseudo/active-selection-011.html [13727 pixels differ, by 255 at most]
+FAIL css/css-pseudo/active-selection-012.html [13727 pixels differ, by 255 at most]
+FAIL css/css-pseudo/active-selection-014.html [13727 pixels differ, by 255 at most]
+FAIL css/css-pseudo/active-selection-016.html [5883 pixels differ, by 255 at most]
+FAIL css/css-pseudo/active-selection-018.html [18445 pixels differ, by 255 at most]
+FAIL css/css-pseudo/active-selection-021.html [8125 pixels differ, by 255 at most]
+FAIL css/css-pseudo/active-selection-025.html [12357 pixels differ, by 255 at most]
 FAIL css/css-pseudo/active-selection-027.html [30147 pixels differ, by 255 at most]
 FAIL css/css-pseudo/active-selection-031.html [53550 pixels differ, by 255 at most]
 FAIL css/css-pseudo/active-selection-041.html [looks like active-selection-041-notref.html]
@@ -16,8 +16,8 @@ ok   css/css-pseudo/active-selection-051.html
 ok   css/css-pseudo/active-selection-052.html
 ok   css/css-pseudo/active-selection-053.html
 ok   css/css-pseudo/active-selection-054.html
-ok   css/css-pseudo/active-selection-056.html
-ok   css/css-pseudo/active-selection-057.html
+FAIL css/css-pseudo/active-selection-056.html [5550 pixels differ, by 82 at most]
+FAIL css/css-pseudo/active-selection-057.html [68 pixels differ, by 82 at most]
 FAIL css/css-pseudo/active-selection-063.html [20000 pixels differ, by 255 at most]
 ok   css/css-pseudo/backdrop-animate-002.html
 ok   css/css-pseudo/before-after-dynamic-custom-property-001.html
@@ -73,7 +73,7 @@ FAIL css/css-pseudo/first-letter-with-quote.html [25 pixels differ, by 255 at mo
 FAIL css/css-pseudo/first-letter-with-span.html [20 pixels differ, by 225 at most]
 FAIL css/css-pseudo/first-line-and-marker.html [9818 pixels differ, by 255 at most]
 ok   css/css-pseudo/first-line-and-placeholder.html
-FAIL css/css-pseudo/first-line-below-float.html [15000 pixels differ, by 255 at most]
+FAIL css/css-pseudo/first-line-below-float.html [5000 pixels differ, by 255 at most]
 FAIL css/css-pseudo/first-line-change-inline-color-nested.html [385 pixels differ, by 255 at most]
 FAIL css/css-pseudo/first-line-change-inline-color.html [385 pixels differ, by 255 at most]
 FAIL css/css-pseudo/first-line-font-relative-units-001.html [16200 pixels differ, by 255 at most]
@@ -103,7 +103,7 @@ FAIL css/css-pseudo/grammar-spelling-errors-002.html [7399 pixels differ, by 255
 FAIL css/css-pseudo/highlight-cascade/cascade-highlight-001.html [12361 pixels differ, by 255 at most]
 FAIL css/css-pseudo/highlight-cascade/cascade-highlight-002.html [12361 pixels differ, by 255 at most]
 FAIL css/css-pseudo/highlight-cascade/cascade-highlight-004.html [12361 pixels differ, by 255 at most]
-FAIL css/css-pseudo/highlight-cascade/cascade-highlight-005.html [13303 pixels differ, by 255 at most]
+FAIL css/css-pseudo/highlight-cascade/cascade-highlight-005.html [13356 pixels differ, by 255 at most]
 ok   css/css-pseudo/highlight-cascade/highlight-cascade-001.html
 ok   css/css-pseudo/highlight-cascade/highlight-cascade-003.html
 ok   css/css-pseudo/highlight-cascade/highlight-cascade-004.html
@@ -116,8 +116,8 @@ FAIL css/css-pseudo/highlight-cascade/highlight-currentcolor-painting-text-shado
 FAIL css/css-pseudo/highlight-cascade/highlight-currentcolor-painting-text-shadow-002.html [1442 pixels differ, by 255 at most]
 ok   css/css-pseudo/highlight-cascade/highlight-currentcolor-root-explicit-default-001.html
 FAIL css/css-pseudo/highlight-cascade/highlight-currentcolor-root-explicit-default-002.html [350 pixels differ, by 255 at most]
-FAIL css/css-pseudo/highlight-cascade/highlight-currentcolor-root-implicit-default-001.html [1279 pixels differ, by 255 at most]
-FAIL css/css-pseudo/highlight-cascade/highlight-currentcolor-root-implicit-default-002.html [1279 pixels differ, by 255 at most]
+FAIL css/css-pseudo/highlight-cascade/highlight-currentcolor-root-implicit-default-001.html [1655 pixels differ, by 255 at most]
+FAIL css/css-pseudo/highlight-cascade/highlight-currentcolor-root-implicit-default-002.html [1655 pixels differ, by 255 at most]
 ok   css/css-pseudo/highlight-cascade/highlight-paired-cascade-001.html
 ok   css/css-pseudo/highlight-cascade/highlight-paired-cascade-002.html
 ok   css/css-pseudo/highlight-cascade/highlight-paired-cascade-003.html
@@ -129,9 +129,9 @@ ok   css/css-pseudo/highlight-cascade/highlight-paired-cascade-008.html
 ok   css/css-pseudo/highlight-custom-properties-dynamic-001.html
 ok   css/css-pseudo/highlight-fill-color-ignores-stroke-color.html
 FAIL css/css-pseudo/highlight-painting-001.html [16904 pixels differ, by 224 at most]
-FAIL css/css-pseudo/highlight-painting-002.html [18311 pixels differ, by 187 at most]
-FAIL css/css-pseudo/highlight-painting-003.html [18139 pixels differ, by 187 at most]
-FAIL css/css-pseudo/highlight-painting-004.html [25778 pixels differ, by 192 at most]
+FAIL css/css-pseudo/highlight-painting-002.html [18311 pixels differ, by 150 at most]
+FAIL css/css-pseudo/highlight-painting-003.html [18241 pixels differ, by 150 at most]
+FAIL css/css-pseudo/highlight-painting-004.html [25894 pixels differ, by 192 at most]
 FAIL css/css-pseudo/highlight-painting-currentcolor-001.html [819 pixels differ, by 255 at most]
 FAIL css/css-pseudo/highlight-painting-currentcolor-001a.html [819 pixels differ, by 255 at most]
 FAIL css/css-pseudo/highlight-painting-currentcolor-002.html [819 pixels differ, by 255 at most]
@@ -144,16 +144,16 @@ FAIL css/css-pseudo/highlight-painting-currentcolor-004.html [1381 pixels differ
 FAIL css/css-pseudo/highlight-painting-currentcolor-004a.html [1109 pixels differ, by 255 at most]
 FAIL css/css-pseudo/highlight-painting-currentcolor-004b.html [1381 pixels differ, by 255 at most]
 ok   css/css-pseudo/highlight-painting-currentcolor-005.html
-FAIL css/css-pseudo/highlight-painting-shadows-horizontal.html [3940 pixels differ, by 255 at most]
-FAIL css/css-pseudo/highlight-painting-shadows-vertical.html [6672 pixels differ, by 255 at most]
+FAIL css/css-pseudo/highlight-painting-shadows-horizontal.html [8231 pixels differ, by 255 at most]
+FAIL css/css-pseudo/highlight-painting-shadows-vertical.html [7104 pixels differ, by 255 at most]
 FAIL css/css-pseudo/highlight-painting-soft-hyphens-001.html [45 pixels differ, by 243 at most]
 ok   css/css-pseudo/highlight-styling-001.html
 ok   css/css-pseudo/highlight-styling-002.html
-FAIL css/css-pseudo/highlight-styling-003.html [6009 pixels differ, by 255 at most]
-FAIL css/css-pseudo/highlight-styling-004.html [428 pixels differ, by 255 at most]
+FAIL css/css-pseudo/highlight-styling-003.html [30876 pixels differ, by 255 at most]
+FAIL css/css-pseudo/highlight-styling-004.html [1145 pixels differ, by 255 at most]
 ok   css/css-pseudo/highlight-styling-005.html
-ok   css/css-pseudo/highlight-z-index-001.html
-ok   css/css-pseudo/highlight-z-index-002.html
+FAIL css/css-pseudo/highlight-z-index-001.html [53 pixels differ, by 20 at most]
+FAIL css/css-pseudo/highlight-z-index-002.html [53 pixels differ, by 20 at most]
 FAIL css/css-pseudo/marker-and-other-pseudo-elements.html [1114 pixels differ, by 3 at most]
 FAIL css/css-pseudo/marker-animate-002.html [25 pixels differ, by 230 at most]
 ok   css/css-pseudo/marker-color.html
@@ -232,14 +232,14 @@ FAIL css/css-pseudo/selection-intercharacter-012.html [31228 pixels differ, by 2
 ok   css/css-pseudo/selection-link-001.html
 ok   css/css-pseudo/selection-link-002.html
 ok   css/css-pseudo/selection-link-003.html
-FAIL css/css-pseudo/selection-originating-decoration-color.html [6240 pixels differ, by 128 at most]
-ok   css/css-pseudo/selection-originating-strikethrough-order.html
+FAIL css/css-pseudo/selection-originating-decoration-color.html [19200 pixels differ, by 128 at most]
+FAIL css/css-pseudo/selection-originating-strikethrough-order.html [720 pixels differ, by 82 at most]
 FAIL css/css-pseudo/selection-originating-underline-order.html [6400 pixels differ, by 255 at most]
 FAIL css/css-pseudo/selection-over-highlight-001.html [5742 pixels differ, by 128 at most]
 FAIL css/css-pseudo/selection-overlay-and-grammar-001.html [38280 pixels differ, by 255 at most]
 FAIL css/css-pseudo/selection-overlay-and-spelling-001.html [19470 pixels differ, by 255 at most]
 ok   css/css-pseudo/selection-paint-image.html
-FAIL css/css-pseudo/selection-text-decoration-currentcolor.html [4316 pixels differ, by 255 at most]
+FAIL css/css-pseudo/selection-text-decoration-currentcolor.html [14392 pixels differ, by 255 at most]
 FAIL css/css-pseudo/selection-textarea-011.html [25872 pixels differ, by 255 at most]
 ok   css/css-pseudo/selection-transparent-text-author-background.html
 FAIL css/css-pseudo/selection-transparent-text-ua-background.html [looks like selection-transparent-text-invisible-ref.html]

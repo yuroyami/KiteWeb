@@ -1,0 +1,681 @@
+# html/webappapis of the Web Platform Tests: 1488 of 2197 tests in 363 files pass. 172 files are clean, 22 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+html/webappapis/animation-frames/callback-cross-realm-report-exception.html 0/1
+  - requestAnimationFrame() reports the exception from its callback in the callback's global object: assert_array_equals: expected property 0 to be "frame1" but got "frame0" (expected array ["frame1"] got ["frame0"])
+html/webappapis/animation-frames/callback-exception.html 1/1
+html/webappapis/animation-frames/callback-handle.html 1/1
+html/webappapis/animation-frames/callback-invoked.html 1/1
+html/webappapis/animation-frames/callback-multicalls.html 1/1
+html/webappapis/animation-frames/callback-timestamp.html 1/1
+html/webappapis/animation-frames/cancel-invoked.html 1/1
+html/webappapis/animation-frames/cancel-pending.html 1/1
+html/webappapis/animation-frames/nested-raf-not-sync.html 1/1
+html/webappapis/animation-frames/no-interference-timers.html 5/5
+html/webappapis/animation-frames/same-dispatch-time.html 1/1
+html/webappapis/animation-frames/spurious-frame-callbacks-optimization.html 1/1
+html/webappapis/atob/base64.any.html 380/380
+html/webappapis/atob/base64.any.worker.html 310/380
+  - btoa("עברית") must raise INVALID_CHARACTER_ERR: assert_throws_dom: Code unit 0 has value 1506, which is greater than 255 function "function() { btoa(input); }" threw an exception from the wrong global
+  - btoa("Ā") must raise INVALID_CHARACTER_ERR: assert_throws_dom: Code unit 0 has value 256, which is greater than 255 function "function() { btoa(input); }" threw an exception from the wrong global
+  - btoa("ā") must raise INVALID_CHARACTER_ERR: assert_throws_dom: Code unit 0 has value 257, which is greater than 255 function "function() { btoa(input); }" threw an exception from the wrong global
+  - and 67 more
+html/webappapis/dynamic-markup-insertion/closing-the-input-stream/document-close-with-pending-script.html 1/1
+html/webappapis/dynamic-markup-insertion/closing-the-input-stream/document.close-01.xhtml 0/1
+  - document.close in XHTML: assert_throws_dom: document.close in XHTML should throw an INVALID_STATE_ERR  function "function() {     document.close();   }" did not throw
+html/webappapis/dynamic-markup-insertion/closing-the-input-stream/load-event-after-location-set-during-write.window.html 0/1
+  - Setting location from document.write() call should not trigger load event until that load completes: cannot read property 'textContent' of null
+html/webappapis/dynamic-markup-insertion/document-write/001.html 0/1
+  - document.write: assert_equals: expected "PASS" but got "PASS\n"
+html/webappapis/dynamic-markup-insertion/document-write/002.html 0/1
+  - document.write: assert_equals: expected "Filler Text" but got "Filler Text\n"
+html/webappapis/dynamic-markup-insertion/document-write/003.html 0/1
+  - document.write: assert_equals: expected "Filler Text" but got "Filler Text\n"
+html/webappapis/dynamic-markup-insertion/document-write/004.html 0/1
+  - document.write: cannot read property 'firstChild' of null
+html/webappapis/dynamic-markup-insertion/document-write/005.html 0/1
+  - document.write: assert_equals: expected "Filler Text" but got "Filler Text\n"
+html/webappapis/dynamic-markup-insertion/document-write/006.html 0/1
+  - document.write: assert_equals: expected "Filler Text" but got "Filler Text\n"
+html/webappapis/dynamic-markup-insertion/document-write/007.html 0/1
+  - document.write: assert_equals: expected "Filler Text" but got "Filler Text\n"
+html/webappapis/dynamic-markup-insertion/document-write/008.html 0/1
+  - document.write: assert_equals: expected "Filler Text" but got "Filler Text\n"
+html/webappapis/dynamic-markup-insertion/document-write/009.html 0/1
+  - document.write: assert_equals: expected "Filler Text" but got "Filler Text\n"
+html/webappapis/dynamic-markup-insertion/document-write/010.html 0/1
+  - document.write: assert_equals: expected "Filler Text" but got "Filler Text\n"
+html/webappapis/dynamic-markup-insertion/document-write/011.html 0/1
+  - document.write: assert_equals: expected "Filler Text" but got "Filler Text\n"
+html/webappapis/dynamic-markup-insertion/document-write/012.html 0/1
+  - document.write: cannot read property 'firstChild' of null
+html/webappapis/dynamic-markup-insertion/document-write/013.html 0/1
+  - document.write: cannot read property 'firstChild' of null
+html/webappapis/dynamic-markup-insertion/document-write/014.html 0/1
+  - document.write: assert_equals: expected "Filler Text" but got "Filler Text\n"
+html/webappapis/dynamic-markup-insertion/document-write/015.html 0/1
+  - document.write: assert_equals: expected "Filler Text" but got "Filler Text\n"
+html/webappapis/dynamic-markup-insertion/document-write/016.html 0/1
+  - document.write: assert_equals: expected "Filler Text" but got "Filler Text\n/i>Filler Text\n"
+html/webappapis/dynamic-markup-insertion/document-write/017.html 0/1
+  - document.write: assert_equals: expected "Filler Text" but got "F\nl\ne\n \ne\nt\n/\n>\nb\nF\nl\ne\n \ne\nt\n"
+html/webappapis/dynamic-markup-insertion/document-write/018.html 0/1
+  - document.write: assert_equals: expected "comment" but got "--comment--"
+html/webappapis/dynamic-markup-insertion/document-write/019.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/020.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/021.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/022.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/023.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/024.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/025.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/026.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/027.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/028.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/029.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/030.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/031.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/032.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/033.html 0/1
+  - document.write: cannot read property 'childNodes' of null
+html/webappapis/dynamic-markup-insertion/document-write/034.html 0/1
+  - document.write: assert_equals: expected "svg" but got "s"
+html/webappapis/dynamic-markup-insertion/document-write/035.html 0/1
+  - document.write: assert_equals: expected "svg" but got "s[cdata[filler"
+html/webappapis/dynamic-markup-insertion/document-write/036.html 0/1
+  - document.write: assert_equals: expected "svg" but got "s]"
+html/webappapis/dynamic-markup-insertion/document-write/037.html 0/1
+  - document.write: assert_equals: expected "script" but got "b<script"
+html/webappapis/dynamic-markup-insertion/document-write/038.html 0/1
+  - document.write: assert_equals: expected "script" but got "b!doctype"
+html/webappapis/dynamic-markup-insertion/document-write/039.html 0/1
+  - document.write: assert_equals: expected "script" but got "bdoctype"
+html/webappapis/dynamic-markup-insertion/document-write/040.html 0/1
+  - document.write entity: assert_equals: expected "∉abc" but got "∉abc\n"
+html/webappapis/dynamic-markup-insertion/document-write/041.html 0/1
+  - document.write entity: assert_equals: expected "∉abc" but got "&n\nt\nn\na\nc\n"
+html/webappapis/dynamic-markup-insertion/document-write/042.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/043.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/044.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/045.html 0/1
+  - document.write: assert_equals: expected "textarea" but got "b"
+html/webappapis/dynamic-markup-insertion/document-write/046.html 0/1
+  - document.write: assert_equals: expected "textarea" but got "b<span"
+html/webappapis/dynamic-markup-insertion/document-write/047.html 0/1 [timeout]
+  - document.write: Test timed out
+html/webappapis/dynamic-markup-insertion/document-write/049.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/050.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/051.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/contentType.window.html 0/4 [timeout]
+  - document.write(): video document: assert_equals: expected "video/webm" but got "text/html"
+  - document.write(): image document: assert_equals: expected "image/png" but got "text/html"
+  - document.write(): text document: assert_equals: expected "text/plain" but got "text/html"
+  - and 1 more
+html/webappapis/dynamic-markup-insertion/document-write/document.write-01.xhtml 1/1
+html/webappapis/dynamic-markup-insertion/document-write/document.write-02.html 3/3
+html/webappapis/dynamic-markup-insertion/document-write/during-readystatechange.window.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/iframe_001.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/iframe_002.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/iframe_003.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/iframe_004.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/iframe_005.html 0/1
+  - document.write external script into iframe write back into parent: assert_array_equals: lengths differ, expected array [1, 2, 3, 4, 5] length 5, got [1, 2] length 2
+html/webappapis/dynamic-markup-insertion/document-write/iframe_006.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/iframe_007.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/iframe_008.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/iframe_009.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/iframe_010.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/module-delayed.html 0/1
+  - async document.write in a module: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.
+html/webappapis/dynamic-markup-insertion/document-write/module-dynamic-import.html 0/1 [timeout]
+  - document.write in an imported module: Test timed out
+html/webappapis/dynamic-markup-insertion/document-write/module-static-import-delayed.html 0/1
+  - document.write in an imported module: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.
+html/webappapis/dynamic-markup-insertion/document-write/module-static-import.html 0/1
+  - document.write in an imported module: assert_true: onload must be called expected true got false
+html/webappapis/dynamic-markup-insertion/document-write/module-tla-delayed.html 0/1 [timeout]
+  - document.write in an imported module: Test timed out
+html/webappapis/dynamic-markup-insertion/document-write/module-tla-immediate-promise.html 0/1
+  - document.write in an imported module: assert_equals: expected "Initial body contents\n" but got "document.write body contents\n"
+html/webappapis/dynamic-markup-insertion/document-write/module-tla-import.html 0/1 [timeout]
+  - document.write in an imported module: Test timed out
+html/webappapis/dynamic-markup-insertion/document-write/module-tla-promise.html 0/1
+  - document.write in an imported module: assert_equals: expected "Initial body contents\n" but got "document.write body contents\n"
+html/webappapis/dynamic-markup-insertion/document-write/module.html 0/1
+  - document.write in a module: assert_equals: expected "Initial body contents\n" but got "document.write body contents\n"
+html/webappapis/dynamic-markup-insertion/document-write/mutation-observer.html 0/4
+  - Mutation observer for classic script element: assert_equals: expected "document.write body contents\n" but got "Initial body contents\nwindow.parent.document.dispatchEvent(new CustomEvent(\"scriptRan\"));\n"
+  - Mutation observer for module script element: assert_equals: expected "document.write body contents\n" but got "Initial body contents\nwindow.parent.document.dispatchEvent(new CustomEvent(\"scriptRan\"));\n"
+  - Mutation observer for async script element: assert_equals: expected "document.write body contents\n" but got "Initial body contents\n\n"
+  - and 1 more
+html/webappapis/dynamic-markup-insertion/document-write/script_001.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/script_002.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/script_003.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/script_004.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/script_005.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/script_006.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/script_007.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/script_008.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/script_009.html 0/1 [timeout]
+  - document.write script that document.writes script: Test timed out
+html/webappapis/dynamic-markup-insertion/document-write/script_010.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/script_011.html 1/1
+html/webappapis/dynamic-markup-insertion/document-write/script_012.html 0/1
+  - document.write external script tokenizer order: assert_equals: expected 0 but got 1
+html/webappapis/dynamic-markup-insertion/document-write/script_013.html 0/1
+  - document.write: assert_equals: expected "svg" but got "s<script"
+html/webappapis/dynamic-markup-insertion/document-write/write-active-document.html 0/1
+  - document.write only writes to active documents: assert_equals: expected "WRITE HAPPENED" but got "\n"
+html/webappapis/dynamic-markup-insertion/document-writeln/document.writeln-01.xhtml 1/1
+html/webappapis/dynamic-markup-insertion/document-writeln/document.writeln-02.html 3/3
+html/webappapis/dynamic-markup-insertion/document-writeln/document.writeln-03.html 1/1
+html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Document-parseHTMLUnsafe-encoding.html 0/3
+  - Parse empty string: not a function
+  - meta charset latin2: not a function
+  - XML declaration: not a function
+html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Document-parseHTMLUnsafe-quirks.window.html 0/7
+  - compatMode for "": not a function
+  - compatMode for "x": not a function
+  - compatMode for "<p>x</p>": not a function
+  - and 4 more
+html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Document-parseHTMLUnsafe-style-attribute.html 0/0 [error: TypeError: not a function]
+html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Document-parseHTMLUnsafe-url-base-pushstate.html 0/6
+  - valid: created normally: not a function
+  - valid: created using another iframe's parseHTMLUnsafe from this frame: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - valid: created using another iframe's parseHTMLUnsafe from that frame: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Document-parseHTMLUnsafe-url-base.html 0/0 [error: Uncaught TypeError: not a function]
+html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Document-parseHTMLUnsafe-url-moretests.html 0/1 [timeout]
+  - Document.parseHTMLUnsafe: Document's url: Test timed out
+html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Document-parseHTMLUnsafe-url-pushstate.html 0/6
+  - valid: created normally: not a function
+  - valid: created using another iframe's parseHTMLUnsafe from this frame: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - valid: created using another iframe's parseHTMLUnsafe from that frame: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Document-parseHTMLUnsafe-url.html 0/6
+  - valid: created normally: not a function
+  - valid: created using another iframe's parseHTMLUnsafe from this frame: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - valid: created using another iframe's parseHTMLUnsafe from that frame: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Document-parseHTMLUnsafe.html 0/0 [error: TypeError: not a function]
+html/webappapis/dynamic-markup-insertion/html-unsafe-methods/Element-setHTMLUnsafe-04.html 1/1
+html/webappapis/dynamic-markup-insertion/html-unsafe-methods/setHTMLUnsafe-CEReactions.html 1/2
+  - ShadowRoot.setHTMLUnsafe should trigger custom element reactions.: not a function
+html/webappapis/dynamic-markup-insertion/html-unsafe-methods/setHTMLUnsafe-runScripts.html 3/28 [timeout]
+  - Element: setHTMLUnsafe with runScripts & no shadowdom.: assert_true: expected true got false
+  - Element: setHTMLUnsafe with script inside declarative shadow DOM.: assert_true: expected true got false
+  - Element: setHTMLUnsafe with external script.: Test timed out
+  - and 22 more
+html/webappapis/dynamic-markup-insertion/html-unsafe-methods/setHTMLUnsafe-xml.html 0/0 [no result; http://web-platform.test:8000/html/webappapis/dynamic-markup-insertion/html-unsafe-methods/setHTMLUnsafe-xml.html]
+html/webappapis/dynamic-markup-insertion/html-unsafe-methods/setHTMLUnsafe.html 2/5
+  - Element: setHTMLUnsafe with shadowdom.: assert_true: The containers child should have a ShadowRoot. expected true got false
+  - ShadowRoot: setHTMLUnsafe with no shadowdom.: not a function
+  - ShadowRoot: setHTMLUnsafe with shadowdom.: not a function
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/002.html 1/1
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/004.html 0/1 [timeout]
+  - Reuse of document object after document.open: 
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/006.html 0/1 [timeout]
+  - Cancelling error after document.open: 
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/011.html 1/1
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/012.html 1/1
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/013.html 1/1
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/014.html 1/1
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/015.html 3/3
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/016.html 4/4
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/abort-active-parser.window.html 0/3
+  - document.open() while an active parser is loading does not fire readystatechange or set domInteractive/domComplete: assert_equals: document.open() cleared initial DOM expected null but got Element node <div id="before-open">initial</div>
+  - document.open() aborts an active network parser after commit and discards its remaining input: assert_false: pending parser-blocking script from aborted parser does not execute expected false got true
+  - document.open() aborts a previous script-created parser and allows subsequent writes: assert_equals: document.open() cleared the first parser's content expected null but got Element node <div id="first"><span>unclosed</span></div>
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/abort-refresh-immediate.window.html 0/6 [timeout]
+  - document.open() aborts documents that are queued for navigation through <meta> refresh with timeout 0 (XMLHttpRequest): Test timed out
+  - document.open() aborts documents that are queued for navigation through <meta> refresh with timeout 0 (fetch()): assert_unreached: Fetch should have been aborted Reached unreachable code
+  - document.open() aborts documents that are queued for navigation through <meta> refresh with timeout 0 (image loading): assert_unreached: Image loading should not have succeeded Reached unreachable code
+  - and 3 more
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/abort-refresh-multisecond-header.window.html 0/3 [timeout]
+  - document.open() does NOT abort documents that are queued for navigation through Refresh header with 1-sec timeout (XMLHttpRequest): Test timed out
+  - document.open() does NOT abort documents that are queued for navigation through Refresh header with 1-sec timeout (fetch()): Test timed out
+  - document.open() does NOT abort documents that are queued for navigation through Refresh header with 4-sec timeout (image loading): Test timed out
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/abort-refresh-multisecond-meta.window.html 3/3
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/abort-while-navigating.window.html 0/9 [timeout]
+  - document.open() aborts documents that are navigating through Location (XMLHttpRequest): Test timed out
+  - document.open() aborts documents that are navigating through Location (fetch()): Test timed out
+  - document.open() aborts documents that are navigating through Location (image loading): Test timed out
+  - and 6 more
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/abort.sub.window.html 0/5 [timeout]
+  - document.open() does not abort documents that are not navigating (XMLHttpRequest): Test timed out
+  - document.open() does not abort documents that are not navigating (fetch()): Test timed out
+  - document.open() does not abort documents that are not navigating (image loading): Test timed out
+  - and 2 more
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/aborted-parser.window.html 1/2
+  - async document.open() after parser is aborted: assert_false: child document should not be empty expected false got true
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/active.window.html 1/7 [timeout]
+  - document.open() removes the document's children (active but not fully active document): Test timed out
+  - document.open() removes the document's children (non-active document with an associated Window object; frame is removed): assert_equals: after open: no nodes in document expected 0 but got 1
+  - document.open() removes the document's children (non-active document with an associated Window object; navigated away): Test timed out
+  - and 3 more
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/bailout-exception-vs-return-origin.sub.window.html 0/0 [error: Uncaught SecurityError: Assignment is forbidden for this page.]
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/bailout-exception-vs-return-xml.window.html 0/4 [timeout]
+  - document.open should throw an InvalidStateError with XML document even when there is an active parser executing script: assert_throws_dom: opening an XML document should throw function "() => {       iframe.contentDocument.open();     }" did not throw
+  - document.open should throw an InvalidStateError with XML document even when the ignore-opens-during-unload counter is greater than 0 (during beforeunl: Test timed out
+  - document.open should throw an InvalidStateError with XML document even when the ignore-opens-during-unload counter is greater than 0 (during pagehide : assert_throws_dom: opening an XML document should throw function "() => {           iframe.contentDocument.open();         }" did not throw
+  - and 1 more
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/bailout-side-effects-ignore-opens-during-unload.window.html 0/3 [timeout]
+  - document.open bailout should not have any side effects (ignore-opens-during-unload is greater than 0 during unload event): Test timed out
+  - document.open bailout should not have any side effects (ignore-opens-during-unload is greater than 0 during beforeunload event): Test timed out
+  - document.open bailout should not have any side effects (ignore-opens-during-unload is greater than 0 during pagehide event): Test timed out
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/bailout-side-effects-same-origin-domain.sub.window.html 0/0 [error: Uncaught SecurityError: Assignment is forbidden for this page.]
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/bailout-side-effects-synchronous-script.window.html 1/1
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/bailout-side-effects-xml.window.html 0/1
+  - document.open bailout should not have any side effects (XML document): assert_throws_dom: document.open() should throw on XML documents function "() => {         iframe.contentDocument.open();       }" did not throw
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/beforeunload.window.html 0/1 [timeout]
+  - document.open() should not fire a beforeunload event: Test timed out
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/crbug-583445-regression.window.html 0/1
+  - Regression test for crbug.com/583445: assert_equals: error accessing top frame from frame B expected (undefined) undefined but got (string) "SecurityError: Failed to read a property from a window of another page: only messages go between 
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/custom-element.window.html 1/2
+  - document.open() is forbidden in custom element constructor when creating element from parser: assert_throws_dom: function "() => {     throw err;   }" threw symbol "Symbol(no error)" with type "symbol", not an object
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/document-open-cancels-javascript-url-navigation.html 0/1
+  - document-open-cancels-javascript-url-navigation: assert_equals: expected "PASS" but got "FAIL"
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/document.open-01.xhtml 0/1
+  - document.open in XHTML: assert_throws_dom: document.open in XHTML should throw an INVALID_STATE_ERR  function "function() {     document.open();   }" did not throw
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/document.open-02.html 0/2
+  - document.open should redirect to window.open when called with three arguments: invalid 'instanceof' right operand
+  - document.open should throw when it has no window and is called with three arguments: assert_throws_dom: function "function() {     doc.open("/resources/testharness.js", "", "");   }" did not throw
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/document.open-03.html 1/1
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/encoding.window.html 1/1
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/event-listeners.window.html 6/18 [timeout]
+  - Standard event listeners are to be removed: assert_unreached: element event listener not removed Reached unreachable code
+  - Custom event listeners are to be removed: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.
+  - Standard event listeners are to be removed from Window: assert_equals: expected (object) null but got (function) function "function()         {             return test_this.step.apply(test_this, [func, this_obj].concat(                 Array.prototype.slic
+  - and 9 more
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/form-control-state.html 2/2
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/history-state.window.html 0/2 [timeout]
+  - history.state is kept by document.open(): Test timed out
+  - history.state is kept by document.open() (with historical replace parameter set): Test timed out
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/history.window.html 0/1 [timeout]
+  - document.open should not add an entry to the session history: 
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/ignore-opens-during-unload.window.html 0/12 [timeout]
+  - document.open should bail out when ignore-opens-during-unload is greater than 0 during beforeunload event (in top-level browsing context): Test timed out
+  - document.open should bail out when ignore-opens-during-unload is greater than 0 during beforeunload event (open(parent) while unloading parent and chi: Test timed out
+  - document.open should bail out when ignore-opens-during-unload is greater than 0 during beforeunload event (open(parent) while unloading child only): Test timed out
+  - and 9 more
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/location-set-and-document-open.html 1/1
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/mutation-observer.window.html 1/1
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/no-new-global.window.html 1/17 [timeout]
+  - Document maintains object identity through open(): Test timed out
+  - Document maintains its prototype and properties through open(): Test timed out
+  - WindowProxy maintains object identity through open(): Test timed out
+  - and 13 more
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/open-with-defer-script-during-initial-about-blank-load.html 1/1
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/origin-check-in-document-open-basic.html 0/0 [error: Uncaught ReferenceError: testInIFrame is not defined]
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/origin-check-in-document-open-same-origin-domain.sub.html 0/0 [error: Uncaught ReferenceError: testInIFrame is not defined]
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/quirks.window.html 0/4
+  - document.open() sets document to no-quirks mode (write no doctype): assert_equals: expected "CSS1Compat" but got "BackCompat"
+  - document.open() sets document to no-quirks mode (write old doctype): assert_equals: expected "CSS1Compat" but got "BackCompat"
+  - document.open() sets document to no-quirks mode (write new doctype): assert_equals: expected "CSS1Compat" but got "BackCompat"
+  - and 1 more
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/readiness.window.html 0/1 [timeout]
+  - document.open() and readiness: Test timed out
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/reload.window.html 0/1
+  - Reloading a document.open()'d page should reload the URL of the entry realm's responsible document: Failed to read a property from a window of another page: only messages go between them.
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/remove-initial-about-blankness.window.html 0/2 [timeout]
+  - document.open() removes the initial about:blank-ness of the document: assert_equals: expected (undefined) undefined but got (string) "Hello world!"
+  - Double-check: without document.open(), Window reuse indeed happens: Test timed out
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/tasks.window.html 0/10 [timeout]
+  - tasks without document.open() (timeout): Test timed out
+  - document.open() and tasks (timeout): Test timed out
+  - tasks without document.open() (window message): Test timed out
+  - and 7 more
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/type-argument-plaintext.window.html 0/8
+  - document.open() on plaintext document with type set to: replace (type argument is supposed to be ignored): assert_equals: expected "text/plain" but got "text/html"
+  - document.open() on plaintext document with type set to: NOBODY (type argument is supposed to be ignored): assert_equals: expected "text/plain" but got "text/html"
+  - document.open() on plaintext document with type set to: @ FD ; (type argument is supposed to be ignored): assert_equals: expected "text/plain" but got "text/html"
+  - and 5 more
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/type-argument.window.html 8/8
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/unload.window.html 0/1 [timeout]
+  - document.open(): Do not fire pagehide, visibilitychange, or unload events: Test timed out
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/url-entry-document-sync-call.window.html 0/3
+  - document.open() changes document's URL to the entry global object's associate document's (sync call): assert_equals: expected "http://web-platform.test:8000/html/webappapis/dynamic-markup-insertion/opening-the-input-stream/url-entry-document-sync-call.window.html" but got "http://web-platform.test:800
+  - document.write() changes document's URL to the entry global object's associate document's (sync call): assert_equals: expected "http://web-platform.test:8000/html/webappapis/dynamic-markup-insertion/opening-the-input-stream/url-entry-document-sync-call.window.html" but got "http://web-platform.test:800
+  - document.writeln() changes document's URL to the entry global object's associate document's (sync call): assert_equals: expected "http://web-platform.test:8000/html/webappapis/dynamic-markup-insertion/opening-the-input-stream/url-entry-document-sync-call.window.html" but got "http://web-platform.test:800
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/url-entry-document.window.html 0/1
+  - document.open() changes document's URL to the entry settings object's responsible document's (through timeouts): assert_equals: expected "http://web-platform.test:8000/html/webappapis/dynamic-markup-insertion/opening-the-input-stream/url-entry-document.window.html" but got "http://web-platform.test:8000/html/web
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/url-fragment.window.html 1/2
+  - document.open() and document's URL containing a fragment (entry is not relevant): assert_equals: expected "http://web-platform.test:8000/html/webappapis/dynamic-markup-insertion/opening-the-input-stream/url-fragment.window.html" but got "about:blank"
+html/webappapis/dynamic-markup-insertion/opening-the-input-stream/url.window.html 2/5 [timeout]
+  - document.open() changes document's URL (fully active document): assert_equals: expected "http://web-platform.test:8000/html/webappapis/dynamic-markup-insertion/opening-the-input-stream/url.window.html" but got "about:blank"
+  - document.open() does not change document's URL (active but not fully active document): Test timed out
+  - document.open() does not change document's URL (non-active document with an associated Window object; navigated away): Test timed out
+html/webappapis/dynamic-markup-insertion/the-innerhtml-property/annotation-xml-fragment-parsing.html 2/2
+html/webappapis/dynamic-markup-insertion/the-innerhtml-property/innerhtml-and-xml-namespaces.svg 14/14
+html/webappapis/dynamic-markup-insertion/the-outerhtml-property/outerhtml-documentfragment.html 1/1
+html/webappapis/dynamic-markup-insertion/the-outerhtml-property/outerhtml-no-parent.html 1/1
+html/webappapis/events/event-handler-object-environment-instantiation.html 1/1
+html/webappapis/events/event-handler-processing-algorithm-non-booleans.html 1/1
+html/webappapis/microtask-queuing/queue-microtask-cross-realm-callback-report-exception.html 1/1
+html/webappapis/microtask-queuing/queue-microtask-exceptions.any.html 1/1
+html/webappapis/microtask-queuing/queue-microtask-exceptions.any.worker.html 1/1
+html/webappapis/microtask-queuing/queue-microtask.any.html 5/5
+html/webappapis/microtask-queuing/queue-microtask.any.worker.html 5/5
+html/webappapis/microtask-queuing/queue-microtask.window.html 2/2
+html/webappapis/scripting/event-loops/document-without-browsing-context-parsing.window.html 7/8
+  - Document.parseHTMLUnsafe(): not a function
+html/webappapis/scripting/event-loops/document-without-browsing-context.window.html 6/7
+  - Mutation observer watching a Document.parseHTMLUnsafe() document: not a function
+html/webappapis/scripting/event-loops/microtask_after_raf.html 1/1
+html/webappapis/scripting/event-loops/microtask_after_script.html 1/1
+html/webappapis/scripting/event-loops/microtask_before_prepare_the_script_element-01.html 1/1
+html/webappapis/scripting/event-loops/microtask_before_prepare_the_script_element-02.xhtml 0/1
+  - Microtask before prepare-the-script-element steps: assert_false: Classic script should not run expected false got true
+html/webappapis/scripting/event-loops/new-scroll-event-dispatched-at-next-updating-rendering-time.html 0/1
+  - new-scroll-event-dispatched-at-next-updating-rendering-time: assert_array_equals: expected property 0 to be "resize0" but got "scroll0" (expected array ["resize0", "scroll0", "mqlchange", "transitionrun", "raf0", "resize1", "scroll1", "raf1"] got ["scroll0", "m
+html/webappapis/scripting/event-loops/opaque-origin-same-agent.window.html 3/3
+html/webappapis/scripting/event-loops/raf-from-animation-event-serviced-in-same-rendering-update.html 1/1
+html/webappapis/scripting/event-loops/task_microtask_ordering.html 2/2
+html/webappapis/scripting/event-loops/update-the-rendering-resize-autofocus.html 0/1 [timeout]
+  - resize steps happen after autofocus, but before animation callbacks: 
+html/webappapis/scripting/event-loops/worker_microtask_after_raf.html 0/1
+  - Microtask checkpoint runs between animation frame callbacks in a dedicated worker: assert_true: microtask queued in the first rAF callback must run before the second rAF callback expected true got false
+html/webappapis/scripting/events/body-onload.html 1/1
+html/webappapis/scripting/events/compile-event-handler-lexical-scopes-form-owner.html 2/4
+  - <img> has a form owner: assert_equals: expected (object) object "[object HTMLFormControlsCollection]" but got (string) "global_elements"
+  - form-associated <x-foo> has a form owner: assert_equals: expected (object) object "[object HTMLFormControlsCollection]" but got (string) "global_elements"
+html/webappapis/scripting/events/compile-event-handler-lexical-scopes.html 3/3
+html/webappapis/scripting/events/compile-event-handler-settings-objects.html 0/0 [no result; http://web-platform.test:8000/html/webappapis/scripting/events/compile-event-handler-settings-objects.html]
+html/webappapis/scripting/events/compile-event-handler-symbol-unscopables.html 0/3
+  - unscopable `document.testVariable` doesn't shadow `window.testVariable`: cannot set property 'testVariable' of undefined
+  - unscopable `element.testVariable` doesn't shadow `window.testVariable`: cannot set property 'testVariable' of undefined
+  - unscopable `formOwner.testVariable` doesn't shadow `window.testVariable`: cannot set property 'testVariable' of undefined
+html/webappapis/scripting/events/event-handler-all-global-events.html 0/0 [error: Unhandled rejection: Syntax error at line 1:
+{"error": {"code"
+^ Unrecognised tokens]
+html/webappapis/scripting/events/event-handler-attributes-body-alt.html 0/0 [error: Unhandled rejection: Syntax error at line 1:
+{"error": {"code"
+^ Unrecognised tokens]
+html/webappapis/scripting/events/event-handler-attributes-body-window.html 0/0 [no result; http://web-platform.test:8000/html/webappapis/scripting/events/event-handler-attributes-body-window.html]
+html/webappapis/scripting/events/event-handler-attributes-frameset-alt.html 0/0 [error: Unhandled rejection: Syntax error at line 1:
+{"error": {"code"
+^ Unrecognised tokens]
+html/webappapis/scripting/events/event-handler-attributes-frameset-window.html 0/0 [error: Unhandled rejection: Syntax error at line 1:
+{"error": {"code"
+^ Unrecognised tokens]
+html/webappapis/scripting/events/event-handler-attributes-no-bc.html 0/3
+  - template contents: assert_equals: expected (object) null but got (function) function "function onclick(event) { assert_unreached(); }"
+  - new Document(): assert_equals: expected (object) null but got (function) function "function onclick(event) { assert_unreached(); }"
+  - DOMParser(): assert_equals: expected (object) null but got (function) function "function onclick(event) { assert_unreached(); }"
+html/webappapis/scripting/events/event-handler-attributes-window-frameset.html 0/0 [error: Unhandled rejection: Syntax error at line 1:
+{"error": {"code"
+^ Unrecognised tokens]
+html/webappapis/scripting/events/event-handler-attributes-window.html 0/0 [error: Unhandled rejection: Syntax error at line 1:
+{"error": {"code"
+^ Unrecognised tokens]
+html/webappapis/scripting/events/event-handler-attributes-windowless-body.html 0/0 [error: Unhandled rejection: Syntax error at line 1:
+{"error": {"code"
+^ Unrecognised tokens]
+html/webappapis/scripting/events/event-handler-handleEvent-ignored.html 2/2
+html/webappapis/scripting/events/event-handler-idl-attribute-realm.window.html 0/2
+  - Event handler IDL attributes must return a function from the element's document's realm: assert_equals: The function must be created in the element's document's global expected function "function Function() {     [native code] }" but got function "function Function() {     [native code] }
+  - Event handler IDL attribute compilation errors must be fired on the element's document's global: assert_array_equals: expected property 0 to be "error event in frames[0] / error object realm = frames[0]" but got "error event in top / error object realm = top" (expected array ["error event in fram
+html/webappapis/scripting/events/event-handler-javascript.html 1/1
+html/webappapis/scripting/events/event-handler-no-browsing-context.html 6/12
+  - Event handler content attribute does not run on an element in a createHTMLDocument document: assert_equals: expected (undefined) undefined but got (boolean) true
+  - Event handler content attribute is not compiled on an element in a createHTMLDocument document: assert_equals: expected (object) null but got (function) function "function onclick(event) { window.contentAttributeHandlerRan = true; }"
+  - Event handler content attribute does not run on an element in a DOMParser document: assert_equals: expected (undefined) undefined but got (boolean) true
+  - and 3 more
+html/webappapis/scripting/events/event-handler-non-content-document-idl-attributes.html 0/6
+  - div.onreadystatechange is not an event handler content attribute: assert_false: expected false got true
+  - div.onvisibilitychange is not an event handler content attribute: assert_false: expected false got true
+  - body.onreadystatechange is not an event handler content attribute: assert_false: expected false got true
+  - and 3 more
+html/webappapis/scripting/events/event-handler-onresize.html 3/3
+html/webappapis/scripting/events/event-handler-processing-algorithm-error/body-element-synthetic-errorevent.html 2/2
+html/webappapis/scripting/events/event-handler-processing-algorithm-error/body-element-synthetic-event.html 1/1
+html/webappapis/scripting/events/event-handler-processing-algorithm-error/document-synthetic-errorevent.html 2/5
+  - error event is normal (return true does not cancel; one arg) on Document, with a synthetic ErrorEvent: assert_equals: expected (undefined) undefined but got (object) null
+  - Initial values of ErrorEvent members: assert_equals: expected (undefined) undefined but got (object) null
+  - error member can be set to undefined: assert_equals: expected (undefined) undefined but got (object) null
+html/webappapis/scripting/events/event-handler-processing-algorithm-error/document-synthetic-event.html 1/1
+html/webappapis/scripting/events/event-handler-processing-algorithm-error/frameset-element-synthetic-errorevent.html 0/2
+  - error event is weird (return true cancels; many args) on Window, with a synthetic ErrorEvent: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.
+  - error event has the right 5 args on Window, with a synthetic ErrorEvent: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.
+html/webappapis/scripting/events/event-handler-processing-algorithm-error/frameset-element-synthetic-event.html 0/1
+  - error event is normal (return true does not cancel; one arg) on Window, with a synthetic Event: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.
+html/webappapis/scripting/events/event-handler-processing-algorithm-error/script-element.html 3/3
+html/webappapis/scripting/events/event-handler-processing-algorithm-error/synthetic-errorevent-click.html 4/4
+html/webappapis/scripting/events/event-handler-processing-algorithm-error/synthetic-errorevent-click.worker.html 1/1
+html/webappapis/scripting/events/event-handler-processing-algorithm-error/window-runtime-error.html 2/2
+html/webappapis/scripting/events/event-handler-processing-algorithm-error/window-synthetic-errorevent.html 2/2
+html/webappapis/scripting/events/event-handler-processing-algorithm-error/window-synthetic-event.html 1/1
+html/webappapis/scripting/events/event-handler-processing-algorithm-error/worker.html 3/3
+html/webappapis/scripting/events/event-handler-processing-algorithm-error/workerglobalscope-runtime-error.worker.html 2/2
+html/webappapis/scripting/events/event-handler-processing-algorithm-error/workerglobalscope-synthetic-errorevent.worker.html 2/2
+html/webappapis/scripting/events/event-handler-processing-algorithm-error/workerglobalscope-synthetic-event.worker.html 1/1
+html/webappapis/scripting/events/event-handler-processing-algorithm.html 7/7
+html/webappapis/scripting/events/event-handler-removal.window.html 4/5
+  - Event handler set through content attribute should be re-activated even if content is the same.: assert_equals: expected 1 but got 0
+html/webappapis/scripting/events/event-handler-sourcetext.html 3/5
+  - error event handler on disconnected body: cannot read property 'toString' of null
+  - error event handler on disconnected frameset: cannot read property 'toString' of null
+html/webappapis/scripting/events/event-handler-spec-example.window.html 9/9
+html/webappapis/scripting/events/event-listener-sandboxed-scripts.html 0/4
+  - addEventListener() listener runs for an element in a sandboxed document without allow-scripts: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
+  - Event handler IDL attribute runs for an element in a sandboxed document without allow-scripts: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
+  - Event handler content attribute does not run for an element in a sandboxed document without allow-scripts: assert_equals: the content attribute is not compiled expected (object) null but got (function) function "function onclick(event) { top.sandboxedHandlerRan = true; }"
+  - and 1 more
+html/webappapis/scripting/events/eventhandler-cancellation.html 0/1
+  - event handler cancellation behavior: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.
+html/webappapis/scripting/events/inline-event-handler-ordering.html 3/3
+html/webappapis/scripting/events/invalid-uncompiled-raw-handler-compiled-late.window.html 0/1
+  - Invalid uncompiled raw handlers should only be compiled when about to call them: Cannot convert undefined or null to object
+html/webappapis/scripting/events/invalid-uncompiled-raw-handler-compiled-once.window.html 0/1
+  - Invalid uncompiled raw handlers should only be compiled once: Cannot convert undefined or null to object
+html/webappapis/scripting/events/invalid-uncompiled-raw-handler-keeps-position.window.html 1/1
+html/webappapis/scripting/events/messageevent-constructor.https.html 4/9
+  - Passing null for ports member: assert_throws_js: function "function() {     new MessageEvent("test", { ports: null })   }" did not throw
+  - ports attribute should be a FrozenArray: assert_true: Object.isFrozen() should return true expected true got false
+  - Passing null for ports parameter to initMessageEvent: assert_throws_js: function "function() {     ev.initMessageEvent("test", true, false, "testData", "testOrigin", "testId", window, null)   }" did not throw
+  - and 2 more
+html/webappapis/scripting/events/onerroreventhandler.html 3/3
+html/webappapis/scripting/events/uncompiled_event_handler_with_scripting_disabled.html 0/1
+  - when scripting is disabled, the handler is never compiled: assert_equals: expected false but got true
+html/webappapis/scripting/processing-model-2/addEventListener.html 1/1
+html/webappapis/scripting/processing-model-2/body-onerror-compile-error-data-url.html 1/2
+  - <body onerror> - compile error in <script src=data:...>: assert_equals: second arg expected "data:text/javascript,for(;){}" but got ";){}"
+html/webappapis/scripting/processing-model-2/body-onerror-compile-error.html 2/2
+html/webappapis/scripting/processing-model-2/body-onerror-runtime-error.html 2/2
+html/webappapis/scripting/processing-model-2/compile-error-cross-origin-setInterval.html 1/1
+html/webappapis/scripting/processing-model-2/compile-error-cross-origin-setTimeout.html 1/1
+html/webappapis/scripting/processing-model-2/compile-error-cross-origin.html 0/2
+  - window.onerror - compile error in <script src=//www1...>: assert_equals: first arg expected "Script error." but got "Uncaught SyntaxError: unexpected token in expression: ')'"
+  - window.onerror - compile error in <script src=//www1...> (column): assert_equals: fourth arg expected 0 but got 7
+html/webappapis/scripting/processing-model-2/compile-error-data-url.html 1/2
+  - window.onerror - compile error in <script src=data:...>: assert_equals: second arg expected "data:text/javascript,for(;){}" but got ";){}"
+html/webappapis/scripting/processing-model-2/compile-error-in-attribute.html 1/2
+  - window.onerror - compile error in attribute: assert_equals: second arg expected "http://web-platform.test:8000/html/webappapis/scripting/processing-model-2/compile-error-in-attribute.html" but got "<input>"
+html/webappapis/scripting/processing-model-2/compile-error-in-body-onerror.html 1/1
+html/webappapis/scripting/processing-model-2/compile-error-in-setInterval.html 1/2
+  - window.onerror - compile error in setInterval: assert_equals: second arg expected "http://web-platform.test:8000/html/webappapis/scripting/processing-model-2/compile-error-in-setInterval.html" but got "<input>"
+html/webappapis/scripting/processing-model-2/compile-error-in-setTimeout.html 1/2
+  - window.onerror - compile error in setTimeout: assert_equals: second arg expected "http://web-platform.test:8000/html/webappapis/scripting/processing-model-2/compile-error-in-setTimeout.html" but got "<input>"
+html/webappapis/scripting/processing-model-2/compile-error-same-origin-with-hash.html 2/2
+html/webappapis/scripting/processing-model-2/compile-error-same-origin.html 2/2
+html/webappapis/scripting/processing-model-2/compile-error.html 2/2
+html/webappapis/scripting/processing-model-2/integration-with-the-javascript-agent-formalism/atomics-wait-async.https.any.html 0/2
+  - Atomics.waitAsync timeout in a Window: promise_test: Unhandled rejection with value: object "ReferenceError: Atomics is not defined"
+  - Atomics.waitAsync notification in a Window: promise_test: Unhandled rejection with value: object "ReferenceError: Atomics is not defined"
+html/webappapis/scripting/processing-model-2/integration-with-the-javascript-agent-formalism/atomics-wait-async.https.any.worker.html 0/2
+  - Atomics.waitAsync timeout in a DedicatedWorkerGlobalScope: promise_test: Unhandled rejection with value: object "ReferenceError: Atomics is not defined"
+  - Atomics.waitAsync notification in a DedicatedWorkerGlobalScope: promise_test: Unhandled rejection with value: object "ReferenceError: Atomics is not defined"
+html/webappapis/scripting/processing-model-2/integration-with-the-javascript-agent-formalism/requires-failure.https.any.html 0/1
+  - [[CanBlock]] in a Window: WebAssembly is not defined
+html/webappapis/scripting/processing-model-2/integration-with-the-javascript-agent-formalism/requires-success.any.worker.html 0/1
+  - [[CanBlock]] in a DedicatedWorkerGlobalScope: WebAssembly is not defined
+html/webappapis/scripting/processing-model-2/integration-with-the-javascript-job-queue/promise-job-detached-iframe.html 13/14 [timeout]
+  - Reaction job should not be skipped if onFulfilled handler belongs to fully active global: Test timed out
+html/webappapis/scripting/processing-model-2/integration-with-the-javascript-job-queue/promise-job-entry-different-function-realm.html 0/5 [error: Unhandled rejection: Failed to read a property from a window of another page: only messages go between them.]
+  - Fulfillment handler on fulfilled promise: Test timed out
+  - Rejection handler on rejected promise: Test timed out
+  - Fulfillment handler on pending-then-fulfilled promise: Test timed out
+  - and 2 more
+html/webappapis/scripting/processing-model-2/integration-with-the-javascript-job-queue/promise-job-entry.html 0/6 [error: Unhandled rejection: Failed to read a property from a window of another page: only messages go between them.]
+  - Sanity check: this all works as expected with no promises involved: Failed to read a property from a window of another page: only messages go between them.
+  - Fulfillment handler on fulfilled promise: Test timed out
+  - Rejection handler on rejected promise: Test timed out
+  - and 3 more
+html/webappapis/scripting/processing-model-2/integration-with-the-javascript-job-queue/promise-job-incumbent.html 0/11 [timeout]
+  - Sanity check: this all works as expected with no promises involved: Test timed out
+  - Fulfillment handler on fulfilled promise: Test timed out
+  - Fulfillment handler on fulfilled promise, using backup incumbent settings object stack: Test timed out
+  - and 8 more
+html/webappapis/scripting/processing-model-2/runtime-error-cross-origin-setInterval.html 1/1
+html/webappapis/scripting/processing-model-2/runtime-error-cross-origin-setTimeout.html 1/1
+html/webappapis/scripting/processing-model-2/runtime-error-cross-origin.html 0/2
+  - window.onerror - runtime error in <script src=//www1...>: assert_equals: first arg expected "Script error." but got "Uncaught ReferenceError: undefined_variable is not defined"
+  - window.onerror - runtime error in <script src=//www1...> (column): assert_equals: fourth arg expected 0 but got 1
+html/webappapis/scripting/processing-model-2/runtime-error-data-url.html 2/2
+html/webappapis/scripting/processing-model-2/runtime-error-in-attribute.html 1/2
+  - window.onerror - runtime error in attribute: assert_equals: second arg expected "http://web-platform.test:8000/html/webappapis/scripting/processing-model-2/runtime-error-in-attribute.html" but got "<input>"
+html/webappapis/scripting/processing-model-2/runtime-error-in-body-onerror.html 1/1
+html/webappapis/scripting/processing-model-2/runtime-error-in-setInterval.html 1/2
+  - window.onerror - runtime error in setInterval: assert_equals: second arg expected "http://web-platform.test:8000/html/webappapis/scripting/processing-model-2/runtime-error-in-setInterval.html" but got "<input>"
+html/webappapis/scripting/processing-model-2/runtime-error-in-setTimeout.html 1/2
+  - window.onerror - runtime error in setTimeout: assert_equals: second arg expected "http://web-platform.test:8000/html/webappapis/scripting/processing-model-2/runtime-error-in-setTimeout.html" but got "<input>"
+html/webappapis/scripting/processing-model-2/runtime-error-in-window-onerror.html 1/1
+html/webappapis/scripting/processing-model-2/runtime-error-same-origin-with-hash.html 2/2
+html/webappapis/scripting/processing-model-2/runtime-error-same-origin.html 2/2
+html/webappapis/scripting/processing-model-2/runtime-error.html 2/2
+html/webappapis/scripting/processing-model-2/unhandled-promise-rejections/allow-crossorigin.html 1/1
+html/webappapis/scripting/processing-model-2/unhandled-promise-rejections/disallow-crossorigin.html 1/3
+  - Promise rejection event should be muted for cross-origin non-CORS script: assert_unreached: unhandledrejection event should never be triggered Reached unreachable code
+  - Promise rejection should be muted if the rejected promise is handled in unhandledrejection event handler in cross-origin non-CORS script: assert_unreached: rejectionhandled event should never be triggered Reached unreachable code
+html/webappapis/scripting/processing-model-2/unhandled-promise-rejections/promise-rejection-event-constructor.html 0/1
+  - This tests the constructor for the PromiseRejectionEvent DOM class.: assert_equals: expected (undefined) undefined but got (object) null
+html/webappapis/scripting/processing-model-2/unhandled-promise-rejections/promise-rejection-event-during-parse.html 1/1
+html/webappapis/scripting/processing-model-2/unhandled-promise-rejections/promise-rejection-events-attached-in-event.html 0/1
+  - Attaching a handler in unhandledrejection should not trigger rejectionhandled.: assert_unreached: rejectionhandled event should not be invoked Reached unreachable code
+html/webappapis/scripting/processing-model-2/unhandled-promise-rejections/promise-rejection-events-iframe.html 2/3 [timeout]
+  - unhandledrejection: promise is created in iframe and being rejected elsewhere: Test timed out
+html/webappapis/scripting/processing-model-2/unhandled-promise-rejections/promise-rejection-events-many-promises.dedicatedworker.html 5/6
+  - unhandledrejection: handling a reported batch does not suppress a batch rejected after it: assert_equals: expected 1 but got 20
+html/webappapis/scripting/processing-model-2/unhandled-promise-rejections/promise-rejection-events-many-promises.html 5/6
+  - unhandledrejection: handling a reported batch does not suppress a batch rejected after it: assert_equals: expected 1 but got 20
+html/webappapis/scripting/processing-model-2/unhandled-promise-rejections/promise-rejection-events-onerror.html 0/1 [timeout]
+  - Throwing inside an unhandledrejection handler invokes the error handler.: Test timed out
+html/webappapis/scripting/processing-model-2/unhandled-promise-rejections/promise-rejection-events.dedicatedworker.html 36/36
+html/webappapis/scripting/processing-model-2/unhandled-promise-rejections/promise-rejection-events.html 35/43 [timeout]
+  - unhandledrejection: from a task-delayed rejection: Test timed out
+  - delayed handling: a task delay before attaching a handler prevents unhandledrejection: assert_unreached: unhandledrejection event is not supposed to be triggered Reached unreachable code
+  - delayed handling: queueTask after promise creation/rejection, plus promise microtasks, is not too late to attach a rejection handler: assert_unreached: unhandledrejection event is not supposed to be triggered Reached unreachable code
+  - and 5 more
+html/webappapis/scripting/processing-model-2/unhandled-promise-rejections/promise-rejection-events.serviceworker.https.html 0/1
+  - Service worker setup: cannot read property 'getRegistration' of undefined
+html/webappapis/scripting/processing-model-2/unhandled-promise-rejections/promise-rejection-events.sharedworker.html 36/36
+html/webappapis/scripting/processing-model-2/unhandled-promise-rejections/promise-resolution-order.html 0/1
+  - Promise rejection ordering: assert_array_equals: lengths differ, expected array ["raf1", "resolve1", "raf2", "resolve2", "error1", "unhandledrejection", "error2"] length 7, got ["raf1", "raf2", "resolve1", "resolve2", "error1", 
+html/webappapis/scripting/processing-model-2/window-onerror-event-throw-null.html 1/1
+html/webappapis/scripting/processing-model-2/window-onerror-parse-error.html 2/3
+  - correct line number passed to window.onerror: assert_equals: expected 34 but got 1
+html/webappapis/scripting/processing-model-2/window-onerror-runtime-error-throw.html 2/3
+  - correct line number passed to window.onerror: assert_equals: expected 36 but got 0
+html/webappapis/scripting/processing-model-2/window-onerror-runtime-error.html 2/3
+  - correct line number passed to window.onerror: assert_equals: expected 36 but got 8
+html/webappapis/scripting/processing-model-2/window-onerror-with-cross-frame-event-listeners-1.html 0/1
+  - The error event from an event listener should fire on that listener's global: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.
+html/webappapis/scripting/processing-model-2/window-onerror-with-cross-frame-event-listeners-2.html 0/1
+  - The error event from an event listener should fire on that listener's global: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.
+html/webappapis/scripting/processing-model-2/window-onerror-with-cross-frame-event-listeners-3.html 0/1
+  - The error event from an event listener should fire on that listener's global: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.
+html/webappapis/scripting/processing-model-2/window-onerror-with-cross-frame-event-listeners-4.html 0/1
+  - The error event from an event listener should fire on that listener's global: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.
+html/webappapis/scripting/processing-model-2/window-onerror-with-cross-frame-event-listeners-5.html 0/1
+  - window.onerror listener reports the exception in global object of its callback: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.
+html/webappapis/scripting/reporterror-cross-realm-method.html 0/1
+  - self.reportError() dispatches an "error" event for this's relevant global object: assert_unreached: 'error' event should not be dispatched for top window! Reached unreachable code
+html/webappapis/scripting/reporterror.any.html 3/5
+  - self.reportError(1): assert_equals: expected "http://web-platform.test:8000/html/webappapis/scripting/reporterror.any.js" but got "http://web-platform.test:8000/html/webappapis/scripting/reporterror.any.html"
+  - self.reportError(undefined): assert_equals: expected "http://web-platform.test:8000/html/webappapis/scripting/reporterror.any.js" but got "http://web-platform.test:8000/html/webappapis/scripting/reporterror.any.html"
+html/webappapis/scripting/reporterror.any.worker.html 3/5
+  - self.reportError(1): assert_equals: expected "http://web-platform.test:8000/html/webappapis/scripting/reporterror.any.js" but got "http://web-platform.test:8000/html/webappapis/scripting/reporterror.any.worker.js"
+  - self.reportError(undefined): assert_equals: expected "http://web-platform.test:8000/html/webappapis/scripting/reporterror.any.js" but got "http://web-platform.test:8000/html/webappapis/scripting/reporterror.any.worker.js"
+html/webappapis/structured-clone/structured-clone-cross-realm-method.html 0/4
+  - Object instance: assert_true: expected true got false
+  - Array instance: assert_true: expected true got false
+  - Date instance: assert_true: expected true got false
+  - and 1 more
+html/webappapis/structured-clone/structured-clone.any.html 147/152
+  - Growable SharedArrayBuffer: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Serializing OOB TypedArray throws: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Length-tracking TypedArray is transferable: assert_equals: expected 32 but got 16
+  - and 2 more
+html/webappapis/structured-clone/structured-clone.any.worker.html 132/137
+  - Growable SharedArrayBuffer: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Serializing OOB TypedArray throws: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Length-tracking TypedArray is transferable: assert_equals: expected 32 but got 16
+  - and 2 more
+html/webappapis/system-state-and-capabilities/the-navigator-object/clientinformation.window.html 2/2
+html/webappapis/system-state-and-capabilities/the-navigator-object/historical.https.window.html 4/5
+  - registerProtocolHandler has no third argument: not a function
+html/webappapis/system-state-and-capabilities/the-navigator-object/navigator-indexed.html 4/4
+html/webappapis/system-state-and-capabilities/the-navigator-object/navigator.any.html 11/12
+  - vendor: assert_equals: expected "Google Inc." but got ""
+html/webappapis/system-state-and-capabilities/the-navigator-object/navigator.any.worker.html 9/12
+  - productSub: assert_false: expected false got true
+  - vendor: assert_false: expected false got true
+  - vendorSub: assert_false: expected false got true
+html/webappapis/system-state-and-capabilities/the-navigator-object/navigatorcookies-cookieenabled-true.html 1/1
+html/webappapis/system-state-and-capabilities/the-navigator-object/navigatorlanguage.html 1/1
+html/webappapis/system-state-and-capabilities/the-navigator-object/per-global.window.html 2/8 [timeout]
+  - Navigating from the transient about:blank must not replace window.navigator: Test timed out
+  - Navigating from the initial about:blank must not replace window.navigator: Test timed out
+  - document.open() must not replace window.navigator: Test timed out
+  - and 3 more
+html/webappapis/system-state-and-capabilities/the-navigator-object/plugins-and-mimetypes.html 1/3
+  - navigator.mimeTypes is empty: cannot read property 'length' of undefined
+  - navigator.plugins is empty: cannot read property 'length' of undefined
+html/webappapis/system-state-and-capabilities/the-navigator-object/protocol-handler-fragment-nosw.https.html 0/0 [error: Error: unimplemented]
+html/webappapis/system-state-and-capabilities/the-navigator-object/protocol-handler-fragment.https.html 0/0 [error: Error: unimplemented]
+html/webappapis/system-state-and-capabilities/the-navigator-object/protocol-handler-path.https.html 0/0 [error: Error: unimplemented]
+html/webappapis/system-state-and-capabilities/the-navigator-object/protocol-handler-query-nosw.https.html 0/0 [error: Error: unimplemented]
+html/webappapis/system-state-and-capabilities/the-navigator-object/protocol-handler-query.https.html 0/0 [error: Error: unimplemented]
+html/webappapis/system-state-and-capabilities/the-navigator-object/protocol.https.html 0/244
+  - the registerProtocolHandler method should exist on the navigator object: assert_idl_attribute: property "registerProtocolHandler" not found in prototype chain
+  - the unregisterProtocolHandler method should exist on the navigator object: assert_idl_attribute: property "unregisterProtocolHandler" not found in prototype chain
+  - registerProtocolHandler: Valid URL "%s" should work.: not a function
+  - and 241 more
+html/webappapis/system-state-and-capabilities/the-navigator-object/secure_context.html 2/2
+html/webappapis/the-windoworworkerglobalscope-mixin/Worker_Self_Origin.html 6/6
+html/webappapis/timers/arguments.html 2/2
+html/webappapis/timers/clear-due-timeout.any.html 2/2
+html/webappapis/timers/clear-due-timeout.any.worker.html 2/2
+html/webappapis/timers/clearinterval-from-callback.any.html 1/1
+html/webappapis/timers/clearinterval-from-callback.any.worker.html 1/1
+html/webappapis/timers/cleartimeout-clearinterval.any.html 2/2
+html/webappapis/timers/cleartimeout-clearinterval.any.worker.html 2/2
+html/webappapis/timers/errors.html 4/4
+html/webappapis/timers/evil-spec-example.any.html 1/1
+html/webappapis/timers/evil-spec-example.any.worker.html 1/1
+html/webappapis/timers/missing-timeout-setinterval.any.html 2/2
+html/webappapis/timers/missing-timeout-setinterval.any.worker.html 2/2
+html/webappapis/timers/negative-setinterval.any.html 1/1
+html/webappapis/timers/negative-setinterval.any.worker.html 1/1
+html/webappapis/timers/negative-settimeout.any.html 1/1
+html/webappapis/timers/negative-settimeout.any.worker.html 1/1
+html/webappapis/timers/setinterval-cross-realm-callback-report-exception.html 0/1
+  - window.setInterval() reports the exception from its callback in the callback's global object: assert_array_equals: expected property 0 to be "frame1" but got "frame0" (expected array ["frame1"] got ["frame0"])
+html/webappapis/timers/setinterval-settimeout-clamping.any.html 2/2
+html/webappapis/timers/setinterval-settimeout-clamping.any.worker.html 2/2
+html/webappapis/timers/settimeout-cross-realm-callback-report-exception.html 0/1
+  - window.setTimeout() reports the exception from its callback in the callback's global object: assert_array_equals: expected property 0 to be "frame1" but got "frame0" (expected array ["frame1"] got ["frame0"])
+html/webappapis/timers/settimeout-detached-iframe.html 1/1
+html/webappapis/timers/settimeout-setinterval-handles.html 2/2
+html/webappapis/timers/timer-nesting-not-inherited-in-microtask.html 2/2
+html/webappapis/timers/type-long-setinterval.any.html 1/1
+html/webappapis/timers/type-long-setinterval.any.worker.html 1/1
+html/webappapis/timers/type-long-settimeout.any.html 1/1
+html/webappapis/timers/type-long-settimeout.any.worker.html 1/1
+html/webappapis/timers/zero-settimeout.any.html 0/1
+  - A 0ms timeout should not be clamped to 1ms: assert_array_equals: expected property 0 to be "0ms" but got "1ms" (expected array ["0ms", "1ms", "2ms"] got ["1ms", "0ms", "2ms"])
+html/webappapis/timers/zero-settimeout.any.worker.html 0/1
+  - A 0ms timeout should not be clamped to 1ms: assert_array_equals: expected property 0 to be "0ms" but got "1ms" (expected array ["0ms", "1ms", "2ms"] got ["1ms", "0ms", "2ms"])
+html/webappapis/update-rendering/child-document-raf-order.html 0/1
+  - Ordering of steps in "Update the Rendering" - child document requestAnimationFrame order: assert_array_equals: expected order of notifications expected property 1 to be "first_child_raf" but got "second_child_raf" (expected array ["parent_raf", "first_child_raf", "second_child_raf"] got ["
+html/webappapis/user-prompts/print-during-beforeunload.html 1/1
+html/webappapis/user-prompts/print-during-unload.html 1/1
+html/webappapis/user-prompts/print-in-detached-frame.html 1/1

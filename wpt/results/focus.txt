@@ -1,0 +1,48 @@
+# focus of the Web Platform Tests: 7 of 17 tests in 36 files pass. 7 files are clean, 23 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+focus/activeelement-after-focusing-different-site-iframe-contentwindow.html 0/0 [timeout]
+focus/activeelement-after-focusing-different-site-iframe-then-immediately-focusing-back.html 0/1 [timeout]
+  - Check focus event and active element after focusing different site iframe then immediately focusing back: Test timed out
+focus/activeelement-after-focusing-different-site-iframe.html 0/0 [timeout]
+focus/activeelement-after-focusing-same-site-iframe-contentwindow.html 0/0 [timeout]
+focus/activeelement-after-focusing-same-site-iframe.html 0/0 [timeout]
+focus/activeelement-after-immediately-focusing-different-site-iframe-contentwindow.html 0/0 [timeout]
+focus/activeelement-after-immediately-focusing-different-site-iframe.html 0/0 [timeout]
+focus/activeelement-after-immediately-focusing-same-site-iframe-contentwindow.html 0/0 [timeout]
+focus/activeelement-after-immediately-focusing-same-site-iframe.html 0/0 [timeout]
+focus/activeelement-after-nested-loses-focus.html 1/1
+focus/ancestor-activeelement-after-child-lose-focus.html 0/1
+  - Ancestor's activeElement should be cleared when child loses focus: assert_true: The activeElement of the outer iframe should be the inner iframe expected true got false
+focus/anchor-remove-href.html 1/1
+focus/focus-already-focused-iframe-deep-different-site.html 0/0 [timeout]
+focus/focus-already-focused-iframe-deep-same-site.html 0/0 [timeout]
+focus/focus-already-focused-iframe-different-site.html 0/0 [timeout]
+focus/focus-already-focused-iframe-same-site.html 0/0 [timeout]
+focus/focus-centers-element.html 1/1
+focus/focus-contenteditable-element-in-iframe-scroll-into-view.html 0/1
+  - Check contenteditable element in an iframe scroll into view on second focusing: assert_approx_equals: scroll X is within +/- 1 of a element in an iframe expected 0 +/- 1 but got 1204
+focus/focus-double-sync-calls.html 1/1
+focus/focus-event-after-focusing-iframes.html 0/2 [timeout]
+  - Check focus event after focusing different site iframe: Test timed out
+  - Check focus event after focusing same site iframe: 
+focus/focus-event-after-iframe-gets-focus.html 0/3 [timeout]
+  - Check focus event after same site iframe gets focus: Test timed out
+  - Check focus event after different site iframe gets focus: 
+  - Check focus event after innermost different site iframe gets focus: 
+focus/focus-restoration-in-different-site-iframes-window.html 0/0 [timeout]
+focus/focus-restoration-in-different-site-iframes.html 0/0 [timeout]
+focus/focus-restoration-in-same-site-iframes-window.html 0/0 [timeout]
+focus/focus-sync-when-blur.html 1/1
+focus/hasfocus-different-site.html 0/0 [timeout]
+focus/hasfocus-same-site.html 0/0 [timeout]
+focus/iframe-activeelement-after-focusing-out-iframes.html 0/2 [timeout]
+  - Check iframe activeElement after focusing out different site iframe: Test timed out
+  - Check iframe activeElement after focusing out same site iframe: 
+focus/iframe-contentwindow-focus-with-different-site-intermediate-frame.html 0/0 [timeout]
+focus/iframe-contentwindow-focus-with-same-as-top-intermediate-frame.html 0/0 [timeout]
+focus/iframe-focus-with-different-site-intermediate-frame.html 0/0 [timeout]
+focus/iframe-focus-with-same-as-top-intermediate-frame.html 0/0 [timeout]
+focus/iframe-focuses-parent-different-site.html 0/0 [timeout]
+focus/iframe-focuses-parent-same-site.html 0/0 [timeout]
+focus/nested-focus-within-iframe-focus-event.html 1/1
+focus/scroll-matches-focus.html 1/1

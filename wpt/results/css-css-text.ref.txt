@@ -85,7 +85,7 @@ ok   css/css-text/hyphens/hyphens-vertical-001.html
 FAIL css/css-text/hyphens/hyphens-vertical-002.html [20 pixels differ, by 255 at most]
 ok   css/css-text/hyphens/hyphens-vertical-003.html
 FAIL css/css-text/hyphens/hyphens-vertical-004.html [36 pixels differ, by 34 at most]
-FAIL css/css-text/hyphens/hyphens-vs-float-clearance-001.html [7066 pixels differ, by 255 at most]
+FAIL css/css-text/hyphens/hyphens-vs-float-clearance-001.html [4336 pixels differ, by 255 at most]
 FAIL css/css-text/hyphens/hyphens-vs-float-clearance-002.html [3057 pixels differ, by 255 at most]
 FAIL css/css-text/hyphens/i18n/hyphens-i18n-auto-001.html [13833 pixels differ, by 255 at most]
 FAIL css/css-text/hyphens/i18n/hyphens-i18n-auto-002.html [15358 pixels differ, by 255 at most]
@@ -947,7 +947,7 @@ ok   css/css-text/text-transform/text-transform-upperlower-102.html
 ok   css/css-text/text-transform/text-transform-upperlower-103.html
 ok   css/css-text/text-transform/text-transform-upperlower-104.html
 ok   css/css-text/text-transform/text-transform-upperlower-105.html
-FAIL css/css-text/text-transform/text-transform-upperlower-106.html [9 pixels differ, by 242 at most]
+FAIL css/css-text/text-transform/text-transform-upperlower-106.html [9 pixels differ, by 187 at most]
 ok   css/css-text/text-transform/text-transform-upperlower-108.html
 ok   css/css-text/white-space/break-spaces-001.html
 ok   css/css-text/white-space/break-spaces-002.html

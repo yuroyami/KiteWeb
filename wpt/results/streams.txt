@@ -1,14 +1,20 @@
-# streams of the Web Platform Tests: 2437 of 2470 tests in 153 files pass. 136 files are clean, 1 gave no result.
+# streams of the Web Platform Tests: 2845 of 2924 tests in 153 files pass. 136 files are clean, 1 gave no result.
 # Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
 streams/callback-incumbent.html 0/5 [timeout]
   - Cross-origin pipeTo abort via NavigateEvent.signal preserves cancel callback incumbent: Test timed out
   - ReadableStream pull, cancel, and strategy.size preserve constructing incumbent: 
   - ReadableStream byte source pull and cancel preserve constructing incumbent: 
   - and 2 more
-streams/idlharness.any.html 0/1
-  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/dom.idl."
-streams/idlharness.any.worker.html 0/1
-  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/streams.idl."
+streams/idlharness.any.html 204/228
+  - ReadableStream interface object length: assert_equals: wrong value for ReadableStream.length expected 0 but got 2
+  - ReadableStream interface: operation cancel(optional any): assert_equals: property has wrong .length expected 0 but got 1
+  - ReadableStream interface: operation getReader(optional ReadableStreamGetReaderOptions): assert_equals: property has wrong .length expected 0 but got 1
+  - and 21 more
+streams/idlharness.any.worker.html 204/228
+  - ReadableStream interface object length: assert_equals: wrong value for ReadableStream.length expected 0 but got 2
+  - ReadableStream interface: operation cancel(optional any): assert_equals: property has wrong .length expected 0 but got 1
+  - ReadableStream interface: operation getReader(optional ReadableStreamGetReaderOptions): assert_equals: property has wrong .length expected 0 but got 1
+  - and 21 more
 streams/piping/abort.any.html 33/33
 streams/piping/abort.any.worker.html 33/33
 streams/piping/close-propagation-backward.any.html 16/16
@@ -124,8 +130,8 @@ streams/transferable/transform-stream-members.any.html 4/4
 streams/transferable/transform-stream-members.any.worker.html 4/4
 streams/transferable/transform-stream.html 5/5
 streams/transferable/window.html 4/4
-streams/transferable/worker.html 2/3 [error: Unhandled rejection: assert_equals: value should match expectation expected 45 but got 47]
-  - terminating a worker should not error the stream: assert_equals: value should match expectation expected 35 but got 36
+streams/transferable/worker.html 2/3 [error: Unhandled rejection: assert_equals: value should match expectation expected 46 but got 47]
+  - terminating a worker should not error the stream: assert_equals: value should match expectation expected 19 but got 20
 streams/transferable/writable-stream.html 8/8
 streams/transform-streams/backpressure.any.html 14/14
 streams/transform-streams/backpressure.any.worker.html 14/14

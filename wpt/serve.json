@@ -1,0 +1,1 @@
+{"browser_host": "web-platform.test", "alternate_hosts": {"alt": "not-web-platform.test"}, "check_subdomains": false, "bind_address": true, "server_host": "127.0.0.1", "ports": {"http": [8000, 8001], "https": [8443, 8444], "ws": [8666], "wss": [8667], "h2": [9000], "webtransport-h3": [11000], "websocket-h3": [11001]}, "ssl": {"type": "pregenerated"}}

@@ -1,0 +1,40 @@
+# hr-time of the Web Platform Tests: 26 of 45 tests in 21 files pass. 10 files are clean, 0 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+hr-time/audioworklet-cross-origin-isolated.https.html 0/1
+  - AudioWorkletGlobalScope performance.now() enforces >= 5us COI resolution: assert_true: Document must be COI expected true got false
+hr-time/audioworklet-timing-attack.https.html 0/1
+  - The minimum resolution of performance.now() in AudioWorkletGlobalScope is 100 microseconds when not cross-origin isolated: promise_test: Unhandled rejection with value: object "ReferenceError: AudioContext is not defined"
+hr-time/audioworklet.https.html 1/7
+  - AudioWorkletGlobalScope exposes WorkletPerformance on performance: promise_test: Unhandled rejection with value: object "ReferenceError: AudioContext is not defined"
+  - AudioWorkletGlobalScope performance attribute is [Replaceable]: promise_test: Unhandled rejection with value: object "ReferenceError: AudioContext is not defined"
+  - performance.now() returns positive, monotonically non-decreasing values in AudioWorkletGlobalScope: promise_test: Unhandled rejection with value: object "ReferenceError: OfflineAudioContext is not defined"
+  - and 3 more
+hr-time/basic.any.html 5/5
+hr-time/basic.any.worker.html 5/5
+hr-time/clamped-time-origin-isolated.https.html 0/1
+  - timeOrigins are clamped.: assert_equals: crossOriginIsolated is properly set expected true but got false
+hr-time/clamped-time-origin.html 0/1 [timeout]
+  - timeOrigins are clamped.: Test timed out
+hr-time/cross-origin-isolated-audioworklet-timing-attack.https.html 0/1
+  - The minimum resolution of performance.now() in AudioWorkletGlobalScope is 5 microseconds when cross-origin isolated: assert_equals: Document cross-origin isolated value matches expected true but got false
+hr-time/cross-origin-isolated-timing-attack-frames.https.html 0/3
+  - A same-origin frame is cross-origin isolated and its resolution is at least 5 microseconds: assert_true: expected true got false
+  - A same-origin frame without the cross-origin-isolated feature has a resolution of at least 100 microseconds: assert_greater_than_equal: expected a number greater than or equal to 100 but got 1
+  - A cross-origin frame without the cross-origin-isolated feature has a resolution of at least 100 microseconds: assert_greater_than_equal: expected a number greater than or equal to 100 but got 1
+hr-time/cross-origin-isolated-timing-attack.https.html 0/1
+  - The recommended minimum resolution of the Performance interface has been set to 5 microseconds for cross-origin isolated contexts.: assert_equals: Document cross-origin isolated value matches expected true but got false
+hr-time/idlharness.any.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/html.idl."
+hr-time/idlharness.any.worker.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/hr-time.idl."
+hr-time/monotonic-clock.any.html 2/2
+hr-time/monotonic-clock.any.worker.html 2/2
+hr-time/navigation-start-post-before-unload.html 1/1
+hr-time/performance-tojson.html 1/1
+hr-time/raf-coarsened-time.https.html 1/1
+hr-time/test_cross_frame_start.html 3/5
+  - Child created at least 1 second after parent: assert_true: expected true got false
+  - Child and parent time bases are correct: assert_true: Child and parent's now()s have different bases (skewed more than 1 second) expected true got false
+hr-time/timeOrigin.html 3/3
+hr-time/timing-attack.html 1/1
+hr-time/window-worker-timeOrigin.window.html 1/1

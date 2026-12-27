@@ -1,4 +1,4 @@
-# css/css-transforms, reference tests: 700 of 797 look the same as their reference.
+# css/css-transforms, reference tests: 701 of 797 look the same as their reference.
 # Made by RefTest.
 ok   css/css-transforms/2d-rotate-001.html
 ok   css/css-transforms/2d-rotate-notref.html
@@ -14,7 +14,7 @@ ok   css/css-transforms/3dtransform-and-filter-no-perspective-001.html
 ok   css/css-transforms/3dtransform-and-position-sticky-001.html
 ok   css/css-transforms/3dtransform-and-position-sticky-002.html
 ok   css/css-transforms/add-child-in-empty-layer.html
-FAIL css/css-transforms/animation/canvas-webgl-translate-in-animation.html [still waits]
+ok   css/css-transforms/animation/canvas-webgl-translate-in-animation.html
 ok   css/css-transforms/animation/rotate-animation-on-svg.html
 ok   css/css-transforms/animation/rotate-animation-with-will-change-transform-001.html
 FAIL css/css-transforms/animation/rotate-explicit-and-implicit-keyframes.html [444 pixels differ, by 7 at most]

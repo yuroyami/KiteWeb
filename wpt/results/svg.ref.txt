@@ -1,5 +1,111 @@
-# svg, reference tests: 22 of 25 look the same as their reference.
+# svg, reference tests: 383 of 705 look the same as their reference.
 # Made by RefTest.
+FAIL svg/animations/animate-display-to-none-001.html [10000 pixels differ, by 255 at most]
+ok   svg/animations/animate-fill-underlying-value-change.html
+FAIL svg/animations/animate-rewind-freeze-indefinite.svg [still waits]
+FAIL svg/animations/conditional-processing-01.html [still waits]
+FAIL svg/animations/invalid-attribute-type-does-not-block-other-animations.html [10000 pixels differ, by 255 at most]
+FAIL svg/animations/invalid-attribute-type-does-not-block-same-group-animation.html [10000 pixels differ, by 255 at most]
+FAIL svg/animations/media-fragment-override-animation.html [10000 pixels differ, by 255 at most]
+FAIL svg/animations/scripted/animateMotion-animated-line.svg [still waits]
+FAIL svg/animations/scripted/clear-mapped-animation.svg [still waits]
+FAIL svg/animations/set-animation-end-1.html [still waits]
+FAIL svg/animations/set-animation-end-2.html [still waits]
+FAIL svg/animations/stop-animation-01.html [still waits]
+FAIL svg/animations/switch-animation-01.html [still waits]
+FAIL svg/animations/switch-animation-02.html [still waits]
+FAIL svg/animations/use-animate-display-none-symbol-2.html [still waits]
+FAIL svg/animations/use-animate-display-none-symbol.html [still waits]
+FAIL svg/animations/use-external-resource-animate-href.html [still waits]
+FAIL svg/animations/use-external-resource-animate.html [still waits]
+FAIL svg/animations/use-instance-animate-begin-element.html [still waits]
+FAIL svg/animations/use-instance-animate-event-base.html [still waits]
+FAIL svg/animations/use-instance-animate-inherits-begin.html [still waits]
+FAIL svg/as-image/external-resource-inline-sheet.html [10000 pixels differ, by 255 at most]
+FAIL svg/as-image/sprite-sheet-fractional-size.html [648 pixels differ, by 255 at most]
+FAIL svg/coordinate-systems/abspos.html [31780 pixels differ, by 255 at most]
+FAIL svg/coordinate-systems/out-of-flow-svg-root.html [97600 pixels differ, by 38 at most]
+ok   svg/coordinate-systems/outer-svg-intrinsic-size-003.html
+ok   svg/coordinate-systems/outer-svg-intrinsic-size-004.html
+ok   svg/coordinate-systems/outer-svg-intrinsic-size-005.html
+ok   svg/coordinate-systems/outer-svg-transform-attribute-001.html
+FAIL svg/coordinate-systems/outer-svg-transform-attribute-002.html [11598 pixels differ, by 255 at most]
+FAIL svg/coordinate-systems/outer-svg-transform-attribute-003.html [11598 pixels differ, by 255 at most]
+ok   svg/coordinate-systems/outer-svg-transform-attribute-dynamic-001.html
+ok   svg/coordinate-systems/outer-svg-transform-attribute-dynamic-002.html
+FAIL svg/coordinate-systems/outer-svg-transform-attribute-individual-transform-properties-001.html [35590 pixels differ, by 255 at most]
+ok   svg/coordinate-systems/outer-svg-transform-attribute-stacking-context-001.html
+FAIL svg/coordinate-systems/outer-svg-transform-attribute-svg-dom-001.html [still waits]
+ok   svg/coordinate-systems/outer-svg-transform-attribute-zoom-001.html
+FAIL svg/coordinate-systems/outer-svg-transform-attribute-zoom-002.html [20700 pixels differ, by 255 at most]
+ok   svg/coordinate-systems/view-invalid-viewBox.html
+ok   svg/coordinate-systems/view-transform-viewBox.html
+FAIL svg/coordinate-systems/viewBox-baseVal-change-invalid.html [30000 pixels differ, by 255 at most]
+ok   svg/coordinate-systems/viewBox-change-repaint-001.html
+ok   svg/coordinate-systems/viewBox-fractional-valid.html
+ok   svg/coordinate-systems/viewBox-scaling-path-001.html
+ok   svg/coordinate-systems/viewBox-scaling-text-001.html
+FAIL svg/coordinate-systems/viewBox-zero-disables-rendering-001.svg [10000 pixels differ, by 255 at most]
+FAIL svg/coordinate-systems/viewBox-zero-disables-rendering-002.svg [10000 pixels differ, by 255 at most]
+FAIL svg/coordinate-systems/viewBox-zero-disables-rendering-003.svg [10000 pixels differ, by 255 at most]
+FAIL svg/coordinate-systems/viewBox-zero-disables-rendering-contexts.html [10000 pixels differ, by 255 at most]
+FAIL svg/coordinate-systems/viewBox-zero-disables-rendering-marker.svg [10000 pixels differ, by 255 at most]
+FAIL svg/coordinate-systems/viewBox-zero-disables-rendering-pattern.svg [10000 pixels differ, by 255 at most]
+ok   svg/coordinate-systems/viewBox-zero-disables-rendering-symbol.svg
+FAIL svg/embedded/image-embedding-nested-data-url-from-canvas-post-window-load.html [32400 pixels differ, by 255 at most]
+FAIL svg/embedded/image-embedding-nested-data-url-from-canvas-window-load.html [32400 pixels differ, by 255 at most]
+FAIL svg/embedded/image-embedding-nested-data-url-from-canvas.html [32400 pixels differ, by 255 at most]
+FAIL svg/embedded/image-embedding-nested-data-url-png.html [10000 pixels differ, by 255 at most]
+FAIL svg/embedded/image-embedding-nested-data-url.html [10000 pixels differ, by 255 at most]
+FAIL svg/embedded/image-embedding-nested-external-data-url-png.html [10000 pixels differ, by 255 at most]
+FAIL svg/embedded/image-embedding-nesteder-data-url.html [10000 pixels differ, by 255 at most]
+FAIL svg/embedded/image-embedding-svg-nested-svg-in-foreignobject.html [10000 pixels differ, by 255 at most]
+ok   svg/embedded/image-embedding-svg-viewref-with-viewbox.svg
+FAIL svg/embedded/image-embedding-svg-with-auto-height.svg [10000 pixels differ, by 255 at most]
+ok   svg/embedded/image-embedding-svg-with-fractional-viewbox.svg
+FAIL svg/embedded/image-embedding-svg-with-near-integral-width.html [100 pixels differ, by 255 at most]
+ok   svg/embedded/image-embedding-svg-with-viewport-units-inline-style.svg
+ok   svg/embedded/image-embedding-svg-with-viewport-units.svg
+ok   svg/embedded/image-fractional-width-vertical-fidelity.svg
+ok   svg/embedded/image-large-bitmap.svg
+FAIL svg/embedded/image-modify-href-1.svg [still waits]
+FAIL svg/embedded/image-modify-href-2.svg [still waits]
+FAIL svg/embedded/image-modify-href-3.svg [still waits]
+FAIL svg/embedded/image-modify-href-4.svg [still waits]
+FAIL svg/embedded/image-preserveaspectratio-does-not-affect-img.html [10000 pixels differ, by 255 at most]
+FAIL svg/embedded/image-preserveaspectratio-ignores-svg-root-viewbox.html [10000 pixels differ, by 255 at most]
+FAIL svg/embedded/image-preserveaspectratio-meet-svg-viewbox-only.html [10000 pixels differ, by 255 at most]
+FAIL svg/embedded/image-preserveaspectratio-meet-svg-with-size.html [10000 pixels differ, by 255 at most]
+FAIL svg/embedded/image-preserveaspectratio-none-animated-viewbox.html [15000 pixels differ, by 255 at most]
+FAIL svg/embedded/image-preserveaspectratio-none-shared-document.html [10000 pixels differ, by 255 at most]
+FAIL svg/embedded/image-preserveaspectratio-none-svg-viewbox-only.html [10000 pixels differ, by 255 at most]
+FAIL svg/embedded/image-preserveaspectratio-overrides-svg-root.html [10000 pixels differ, by 255 at most]
+FAIL svg/embedded/image-preserveaspectratio-slice-svg.html [15000 pixels differ, by 255 at most]
+FAIL svg/embedded/image-remove-href-1.svg [still waits]
+FAIL svg/embedded/image-remove-href-2.svg [still waits]
+FAIL svg/embedded/image-remove-href-3.svg [still waits]
+ok   svg/embedded/svg-image-root-overflow-hidden.html
+ok   svg/embedded/svg-image-root-overflow-visible.html
+ok   svg/extensibility/foreignObject/composited-inside-object.html
+ok   svg/extensibility/foreignObject/compositing-backface-visibility.html
+ok   svg/extensibility/foreignObject/filter-repaint.html
+FAIL svg/extensibility/foreignObject/foreign-object-containing-svg-in-svg-in-object.html [10000 pixels differ, by 255 at most]
+FAIL svg/extensibility/foreignObject/foreign-object-margin-collapsing.html [10000 pixels differ, by 255 at most]
+FAIL svg/extensibility/foreignObject/foreign-object-paints-before-rect.html [187500 pixels differ, by 255 at most]
+ok   svg/extensibility/foreignObject/foreign-object-scale-scroll.html
+FAIL svg/extensibility/foreignObject/foreign-object-size.html [10000 pixels differ, by 255 at most]
+FAIL svg/extensibility/foreignObject/foreign-object-visibility-hidden-visible-content.html [9900 pixels differ, by 255 at most]
+FAIL svg/extensibility/foreignObject/foreign-object-with-position-under-clip-path.html [10000 pixels differ, by 255 at most]
+FAIL svg/extensibility/foreignObject/isolation-with-html.html [40000 pixels differ, by 255 at most]
+FAIL svg/extensibility/foreignObject/isolation-with-svg.html [40000 pixels differ, by 255 at most]
+FAIL svg/extensibility/foreignObject/masked.html [856 pixels differ, by 255 at most]
+FAIL svg/extensibility/foreignObject/overlapped-positioned-and-will-change-transform-descendant.html [10000 pixels differ, by 255 at most]
+FAIL svg/extensibility/foreignObject/position-svg-root-in-foreign-object.html [240 pixels differ, by 255 at most]
+FAIL svg/extensibility/foreignObject/scroll-transform-nested-stacked-children.html [10000 pixels differ, by 255 at most]
+FAIL svg/extensibility/foreignObject/stacking-context.html [3014 pixels differ, by 255 at most]
+ok   svg/extensibility/foreignObject/will-change-in-foreign-object-paint-order.html
+FAIL svg/extensibility/foreignObject/will-change-in-transformed-foreign-object.html [10000 pixels differ, by 255 at most]
+ok   svg/fonts/font-size-adjust-scale-text.svg
 ok   svg/geometry/reftests/circle-001.svg
 ok   svg/geometry/reftests/circle-002.svg
 ok   svg/geometry/reftests/circle-003.svg
@@ -25,3 +131,577 @@ ok   svg/geometry/reftests/rect-005.svg
 ok   svg/geometry/reftests/rect-006.svg
 ok   svg/geometry/reftests/rect-007.svg
 ok   svg/geometry/reftests/rect-calc-dynamic-viewport.html
+FAIL svg/interact/use-instance-hover.html [still waits]
+FAIL svg/layout/svg-embed-intrinsic-size-min-size.html [3136 pixels differ, by 255 at most]
+FAIL svg/layout/svg-foreign-relayout-001.html [10000 pixels differ, by 255 at most]
+FAIL svg/layout/svg-foreign-relayout-002.html [10000 pixels differ, by 255 at most]
+ok   svg/layout/svg-intrinsic-size-invalidation.html
+FAIL svg/layout/svg-intrinsic-size-min-size.html [3136 pixels differ, by 255 at most]
+FAIL svg/layout/svg-negative-viewbox.html [90000 pixels differ, by 255 at most]
+ok   svg/layout/svg-with-percent-dimensions-relayout.html
+FAIL svg/linking/reftests/fragment-directive-background.html [4400 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/fragment-directive-img.html [12500 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/href-a-element-attr-change.html [still waits]
+ok   svg/linking/reftests/href-feImage-element.html
+ok   svg/linking/reftests/href-filter-element.html
+ok   svg/linking/reftests/href-gradient-element.html
+ok   svg/linking/reftests/href-image-element.html
+ok   svg/linking/reftests/href-pattern-element.html
+ok   svg/linking/reftests/href-textPath-element.html
+ok   svg/linking/reftests/href-use-element.html
+FAIL svg/linking/reftests/media-fragment-override-multiple.html [10000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-bare-name.html [2500 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-decimal-values.html [5000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-iframe.html [10000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-img-element.html [10000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-invalid-negative-width.html [5000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-invalid-number-count.html [2000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-invalid-number-syntax.html [2000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-invalid-percent-overflow.html [2500 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-invalid-unit.html [2000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-invalid-zero-height.html [5000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-invalid-zero-width.html [5000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-last-wins.html [10000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-outside-image.html [2500 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-overflow-clamped-nonzero-origin.html [10000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-overflow-clamped.html [5000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-percent-full.html [4000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-percent-img-element.html [10000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-percent-no-natural-size.html [10000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-percent-nonsquare.html [10000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-percent-viewbox-no-size.html [7500 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-percent-zero-size.html [10000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-percent.html [10000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-pixel-explicit.html [10000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-pixel-implicit.html [10000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-preserveaspectratio.html [10000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-svg-image-element.html [10000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-time-segment.html [10000 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-viewbox-only.html [7500 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/media-fragment-spatial-viewbox-width.html [10000 pixels differ, by 255 at most]
+ok   svg/linking/reftests/svgview-and-xywh.html
+FAIL svg/linking/reftests/svgview-attribute-order.html [4375 pixels differ, by 213 at most]
+FAIL svg/linking/reftests/svgview-escaped-semicolon.html [4375 pixels differ, by 213 at most]
+FAIL svg/linking/reftests/svgview-img-element.html [7500 pixels differ, by 191 at most]
+FAIL svg/linking/reftests/svgview-preserveaspectratio-meet.html [3125 pixels differ, by 191 at most]
+FAIL svg/linking/reftests/svgview-preserveaspectratio.html [4375 pixels differ, by 213 at most]
+ok   svg/linking/reftests/svgview-spaces-around-semicolon.html
+FAIL svg/linking/reftests/svgview-spaces-between-viewbox-parameters.html [7500 pixels differ, by 191 at most]
+ok   svg/linking/reftests/svgview-spaces.html
+FAIL svg/linking/reftests/svgview-timesegment.html [7500 pixels differ, by 191 at most]
+FAIL svg/linking/reftests/svgview-transform.html [7500 pixels differ, by 174 at most]
+ok   svg/linking/reftests/svgview-unspecified-preserveaspectratio.html
+FAIL svg/linking/reftests/svgview-unspecified-synthesized-viewbox.html [7500 pixels differ, by 255 at most]
+ok   svg/linking/reftests/svgview-unspecified-viewbox.html
+ok   svg/linking/reftests/svgview-viewbox-invalid.html
+ok   svg/linking/reftests/svgview-viewbox-override-multiple.html
+FAIL svg/linking/reftests/svgview-viewbox-then-transform.html [7500 pixels differ, by 174 at most]
+FAIL svg/linking/reftests/svgview-viewbox-zero.html [2800 pixels differ, by 255 at most]
+ok   svg/linking/reftests/url-processing-whitespace-001.svg
+ok   svg/linking/reftests/url-processing-whitespace-002.svg
+ok   svg/linking/reftests/url-processing-whitespace-003.svg
+ok   svg/linking/reftests/url-reference-local-textpath.svg
+ok   svg/linking/reftests/use-descendant-combinator-001.html
+ok   svg/linking/reftests/use-descendant-combinator-002.html
+ok   svg/linking/reftests/use-descendant-combinator-003.html
+ok   svg/linking/reftests/use-hidden-attr-change.html
+FAIL svg/linking/reftests/use-keyframes.html [10000 pixels differ, by 255 at most]
+ok   svg/linking/reftests/use-nested-symbol-001.html
+ok   svg/linking/reftests/use-symbol-rendered-001.html
+ok   svg/linking/reftests/use-template.html
+FAIL svg/linking/reftests/view-viewbox-invalid-fallback.html [5625 pixels differ, by 255 at most]
+FAIL svg/linking/reftests/view-viewbox-override.html [10000 pixels differ, by 255 at most]
+ok   svg/painting/animated-dashoffset-odd-dasharray.html
+ok   svg/painting/clip-path-non-scaling-stroke-shrink.html
+ok   svg/painting/clip-path-use-dynamic-update-line.html
+ok   svg/painting/clip-path-use-dynamic-update.html
+ok   svg/painting/color-interpolation-001.svg
+FAIL svg/painting/color-mix-currentcolor-fill-stroke-repaint.html [10000 pixels differ, by 255 at most]
+ok   svg/painting/currentColor-override-pserver-fallback.svg
+ok   svg/painting/currentColor-override-pserver-fill.svg
+ok   svg/painting/currentColor-override-pserver-stroke.svg
+FAIL svg/painting/currentcolor-fill-stroke-repaint.html [10000 pixels differ, by 255 at most]
+ok   svg/painting/foreignObject-overflow.html
+FAIL svg/painting/foreignObject-visible-overflow-negative-position.html [10000 pixels differ, by 255 at most]
+ok   svg/painting/inline-svg-resize-viewport-dependent-mask.html
+ok   svg/painting/inner-outer-svg-overflow-auto.html
+ok   svg/painting/marker-001.svg
+ok   svg/painting/marker-002.svg
+ok   svg/painting/marker-003.svg
+ok   svg/painting/marker-004.svg
+FAIL svg/painting/marker-005.svg [2300 pixels differ, by 255 at most]
+FAIL svg/painting/marker-006.svg [52 pixels differ, by 40 at most]
+ok   svg/painting/marker-007.svg
+ok   svg/painting/marker-008.svg
+ok   svg/painting/marker-009.svg
+FAIL svg/painting/marker-orient-001.svg [1332 pixels differ, by 255 at most]
+FAIL svg/painting/mask-containing-image-with-clip-path.svg [still waits]
+ok   svg/painting/negative-dashoffset-odd-dasharray.html
+ok   svg/painting/reftests/closed-subpath-join.html
+FAIL svg/painting/reftests/display-none-mask.html [40000 pixels differ, by 255 at most]
+ok   svg/painting/reftests/fallback-001.svg
+ok   svg/painting/reftests/fallback-002.svg
+ok   svg/painting/reftests/fill-change-leaves-other-shapes-in-place.svg
+ok   svg/painting/reftests/fill-local-url-with-base-001.html
+ok   svg/painting/reftests/gradient-external-reference.svg
+ok   svg/painting/reftests/large-transform-001.html
+ok   svg/painting/reftests/marker-context-fill-transform.html
+ok   svg/painting/reftests/marker-data-uri-reference.svg
+ok   svg/painting/reftests/marker-external-reference.svg
+FAIL svg/painting/reftests/marker-implicit-subpaths.html [10000 pixels differ, by 255 at most]
+ok   svg/painting/reftests/marker-orient-auto-closepath.svg
+ok   svg/painting/reftests/marker-path-001.svg
+ok   svg/painting/reftests/marker-path-002.svg
+FAIL svg/painting/reftests/marker-path-003.svg [5988 pixels differ, by 255 at most]
+ok   svg/painting/reftests/marker-path-011.svg
+ok   svg/painting/reftests/marker-path-012.svg
+FAIL svg/painting/reftests/marker-path-013.svg [3952 pixels differ, by 255 at most]
+ok   svg/painting/reftests/marker-path-021.svg
+ok   svg/painting/reftests/marker-path-022.svg
+ok   svg/painting/reftests/marker-path-023.svg
+ok   svg/painting/reftests/marker-units-strokewidth-non-scaling-stroke-bounds.svg
+ok   svg/painting/reftests/marker-units-strokewidth-non-scaling-stroke.svg
+ok   svg/painting/reftests/marker-units-userspaceonuse-non-scaling-stroke.svg
+ok   svg/painting/reftests/markers-orient-001.svg
+ok   svg/painting/reftests/markers-orient-002.svg
+ok   svg/painting/reftests/mask-percentage.html
+FAIL svg/painting/reftests/non-scaling-stroke-001.html [5625 pixels differ, by 255 at most]
+FAIL svg/painting/reftests/non-scaling-stroke-002.html [5625 pixels differ, by 255 at most]
+FAIL svg/painting/reftests/non-scaling-stroke-003.html [10000 pixels differ, by 255 at most]
+FAIL svg/painting/reftests/non-scaling-stroke-004.html [19200 pixels differ, by 255 at most]
+ok   svg/painting/reftests/non-scaling-stroke-005.html
+ok   svg/painting/reftests/non-scaling-stroke-006.html
+ok   svg/painting/reftests/non-scaling-stroke-007.html
+FAIL svg/painting/reftests/non-scaling-stroke-008.html [21875 pixels differ, by 255 at most]
+FAIL svg/painting/reftests/non-scaling-stroke-009.html [5000 pixels differ, by 255 at most]
+FAIL svg/painting/reftests/non-scaling-stroke-010.html [5000 pixels differ, by 255 at most]
+FAIL svg/painting/reftests/non-scaling-stroke-non-uniform-scale.html [686 pixels differ, by 117 at most]
+FAIL svg/painting/reftests/non-scaling-stroke-outer-svg-transform.html [2400 pixels differ, by 255 at most]
+FAIL svg/painting/reftests/non-scaling-stroke-paint-server-transform.html [3840 pixels differ, by 255 at most]
+ok   svg/painting/reftests/non-scaling-stroke-precision-loss.html
+FAIL svg/painting/reftests/non-scaling-stroke-text-css-transform.html [3016 pixels differ, by 255 at most]
+ok   svg/painting/reftests/non-scaling-stroke-with-none-preserve-aspect-ratio.html
+ok   svg/painting/reftests/paint-context-001.svg
+FAIL svg/painting/reftests/paint-context-002.svg [102152 pixels differ, by 255 at most]
+FAIL svg/painting/reftests/paint-context-003.svg [45540 pixels differ, by 255 at most]
+FAIL svg/painting/reftests/paint-context-004.svg [85168 pixels differ, by 255 at most]
+ok   svg/painting/reftests/paint-context-006.svg
+FAIL svg/painting/reftests/paint-context-007.svg [151560 pixels differ, by 255 at most]
+FAIL svg/painting/reftests/paint-context-008.svg [66304 pixels differ, by 255 at most]
+ok   svg/painting/reftests/paint-fill-a98-rgb.svg
+ok   svg/painting/reftests/paint-fill-attr-a98-rgb.svg
+ok   svg/painting/reftests/paint-fill-attr-display-p3.svg
+ok   svg/painting/reftests/paint-fill-attr-hex.svg
+ok   svg/painting/reftests/paint-fill-attr-hsl-legacy.svg
+ok   svg/painting/reftests/paint-fill-attr-hsl.svg
+ok   svg/painting/reftests/paint-fill-attr-hwb.svg
+ok   svg/painting/reftests/paint-fill-attr-lab.svg
+ok   svg/painting/reftests/paint-fill-attr-lch.svg
+ok   svg/painting/reftests/paint-fill-attr-oklab.svg
+ok   svg/painting/reftests/paint-fill-attr-oklch.svg
+ok   svg/painting/reftests/paint-fill-attr-prophoto-rgb.svg
+ok   svg/painting/reftests/paint-fill-attr-rec2020.svg
+ok   svg/painting/reftests/paint-fill-attr-rgb-legacy-percent.svg
+ok   svg/painting/reftests/paint-fill-attr-rgb-legacy.svg
+ok   svg/painting/reftests/paint-fill-attr-rgb-modern.svg
+ok   svg/painting/reftests/paint-fill-attr-rgb-percent-rounding.svg
+ok   svg/painting/reftests/paint-fill-attr-srgb-linear.svg
+ok   svg/painting/reftests/paint-fill-attr-srgb.svg
+ok   svg/painting/reftests/paint-fill-attr-xyz-d50.svg
+ok   svg/painting/reftests/paint-fill-attr-xyz-d65.svg
+ok   svg/painting/reftests/paint-fill-attr-xyz.svg
+ok   svg/painting/reftests/paint-fill-display-p3.svg
+ok   svg/painting/reftests/paint-fill-hex.svg
+ok   svg/painting/reftests/paint-fill-hsl-legacy.svg
+ok   svg/painting/reftests/paint-fill-hsl.svg
+ok   svg/painting/reftests/paint-fill-hwb.svg
+ok   svg/painting/reftests/paint-fill-lab.svg
+ok   svg/painting/reftests/paint-fill-lch.svg
+ok   svg/painting/reftests/paint-fill-oklab.svg
+ok   svg/painting/reftests/paint-fill-oklch.svg
+ok   svg/painting/reftests/paint-fill-prophoto-rgb.svg
+ok   svg/painting/reftests/paint-fill-rec2020.svg
+ok   svg/painting/reftests/paint-fill-rgb-legacy-percent.svg
+ok   svg/painting/reftests/paint-fill-rgb-legacy.svg
+ok   svg/painting/reftests/paint-fill-rgb-modern.svg
+ok   svg/painting/reftests/paint-fill-rgb-percent-rounding.svg
+ok   svg/painting/reftests/paint-fill-srgb-linear.svg
+ok   svg/painting/reftests/paint-fill-srgb.svg
+ok   svg/painting/reftests/paint-fill-xyz-d50.svg
+ok   svg/painting/reftests/paint-fill-xyz-d65.svg
+ok   svg/painting/reftests/paint-fill-xyz.svg
+FAIL svg/painting/reftests/paint-order-001.svg [60 pixels differ, by 230 at most]
+ok   svg/painting/reftests/paint-order-002.svg
+ok   svg/painting/reftests/paint-order-003.svg
+ok   svg/painting/reftests/paint-order-text-decorations.svg
+ok   svg/painting/reftests/path-fill-after-many-edges.html
+ok   svg/painting/reftests/pattern-external-reference.svg
+ok   svg/painting/reftests/percentage-attribute.svg
+ok   svg/painting/reftests/percentage.svg
+FAIL svg/painting/reftests/small-nested-viewbox.html [512 pixels differ, by 255 at most]
+ok   svg/painting/reftests/svg-percent-stroke-dasharray-line-viewbox-update.html
+ok   svg/painting/reftests/svg-percent-stroke-dasharray-path-viewbox-update.html
+ok   svg/painting/reftests/svg-percent-stroke-dasharray-rect-viewbox-update.html
+ok   svg/painting/reftests/svg-percent-stroke-dashoffset-line-viewbox-update.html
+ok   svg/painting/reftests/svg-percent-stroke-dashoffset-path-viewbox-update.html
+ok   svg/painting/reftests/svg-percent-stroke-dashoffset-rect-viewbox-update.html
+FAIL svg/painting/reftests/symbol-in-mask.html [10000 pixels differ, by 255 at most]
+FAIL svg/painting/reftests/text-shadow-01.html [527 pixels differ, by 255 at most]
+FAIL svg/painting/reftests/text-shadow-02.html [556 pixels differ, by 191 at most]
+FAIL svg/painting/reftests/text-shadow-03.html [29 pixels differ, by 128 at most]
+ok   svg/painting/reftests/visibility-collapse-001.html
+ok   svg/painting/reftests/zero-scale-svg-transform-inside-g-tag.html
+FAIL svg/painting/scripted/marker-element-added.html [10000 pixels differ, by 255 at most]
+ok   svg/painting/subpixel-clip-path-transform.html
+ok   svg/painting/svg-child-will-change-transform-invalidation.html
+ok   svg/painting/svg-percent-stroke-width-viewbox-update.html
+ok   svg/painting/svg-with-outline.html
+ok   svg/painting/text-clip-path-transform.html
+ok   svg/painting/text-mask-transform.html
+ok   svg/painting/will-change-under-mask.html
+FAIL svg/path/bearing/absolute.svg [17856 pixels differ, by 255 at most]
+FAIL svg/path/bearing/relative.svg [17856 pixels differ, by 255 at most]
+FAIL svg/path/bearing/zero.svg [80 pixels differ, by 255 at most]
+ok   svg/path/distance/pathLength-positive-percentage.svg
+FAIL svg/path/distance/pathLength-positive.svg [4251 pixels differ, by 255 at most]
+ok   svg/path/distance/pathLength-zero-percentage.svg
+FAIL svg/path/distance/pathLength-zero.svg [3252 pixels differ, by 255 at most]
+FAIL svg/path/distance/pathlength-circle-mutating.svg [65709 pixels differ, by 255 at most]
+ok   svg/path/distance/pathlength-path-mutating.svg
+ok   svg/path/distance/pathlength-path-negative.svg
+ok   svg/path/distance/pathlength-path-zero.svg
+ok   svg/path/distance/pathlength-path.svg
+FAIL svg/path/distance/pathlength-rect-mutating.svg [35000 pixels differ, by 255 at most]
+ok   svg/path/distance/pathlength-rect.svg
+ok   svg/path/error-handling/render-until-error.svg
+ok   svg/path/property/d-none.svg
+ok   svg/path/property/marker-path.svg
+FAIL svg/path/property/mpath.svg [110 pixels differ, by 255 at most]
+ok   svg/path/property/priority.svg
+ok   svg/path/reftests/path-zoom.html
+FAIL svg/pservers/reftests/css-color-visited-currentcolor-svg-fill.html [10000 pixels differ, by 255 at most]
+ok   svg/pservers/reftests/fill-fallback-currentcolor-1.svg
+ok   svg/pservers/reftests/fill-fallback-currentcolor-2.svg
+ok   svg/pservers/reftests/fill-fallback-invalid-uri.svg
+ok   svg/pservers/reftests/fill-fallback-none-1.svg
+ok   svg/pservers/reftests/fill-fallback-none-2.svg
+ok   svg/pservers/reftests/fill-fallback-none-3.svg
+FAIL svg/pservers/reftests/gradient-color-interpolation.svg [40000 pixels differ, by 255 at most]
+ok   svg/pservers/reftests/gradient-objectBoundingBox-absolute-units.svg
+ok   svg/pservers/reftests/gradient-on-tspan-after-font-size-change.html
+FAIL svg/pservers/reftests/gradient-on-use-context-fill-after-font-size-change.html [342 pixels differ, by 255 at most]
+ok   svg/pservers/reftests/gradient-transform-01.svg
+ok   svg/pservers/reftests/gradient-transform-02.svg
+ok   svg/pservers/reftests/gradient-transform-03.svg
+FAIL svg/pservers/reftests/gradient-transform-template-inheritance.svg [24944 pixels differ, by 253 at most]
+ok   svg/pservers/reftests/linear-gradient-transform-empty-attr.svg
+ok   svg/pservers/reftests/pattern-ancestor-transform-scale-change.svg
+ok   svg/pservers/reftests/pattern-inheritance-template-pattern-removed.svg
+ok   svg/pservers/reftests/pattern-nested-different-scales.svg
+ok   svg/pservers/reftests/pattern-opacity-01.svg
+ok   svg/pservers/reftests/pattern-target-bbox-change.svg
+FAIL svg/pservers/reftests/pattern-text-01.svg [10000 pixels differ, by 255 at most]
+ok   svg/pservers/reftests/pattern-transform-01.svg
+ok   svg/pservers/reftests/pattern-transform-02.svg
+ok   svg/pservers/reftests/pattern-transform-03.svg
+ok   svg/pservers/reftests/pattern-transform-empty-attr.svg
+FAIL svg/pservers/reftests/pattern-transform-template-inheritance.svg [7173 pixels differ, by 255 at most]
+ok   svg/pservers/reftests/pattern-viewbox-01.svg
+ok   svg/pservers/reftests/percent-encoded-fragment-fill-stroke.html
+ok   svg/pservers/reftests/radial-gradient-transform-empty-attr.svg
+ok   svg/pservers/reftests/radialgradient-basic-002.svg
+FAIL svg/pservers/reftests/radialgradient-basic-003.svg [21740 pixels differ, by 169 at most]
+ok   svg/pservers/reftests/radialgradient-fully-overlapping.svg
+ok   svg/pservers/reftests/stop-color-currentcolor-dynamic-001.svg
+ok   svg/pservers/reftests/stroke-fallback-invalid-uri.svg
+ok   svg/pservers/scripted/linear-gradient-transform-clear.svg
+ok   svg/pservers/scripted/pattern-transform-clear.svg
+ok   svg/pservers/scripted/radial-gradient-transform-clear.svg
+ok   svg/render/order/clip-path-filter-order.svg
+ok   svg/render/reftests/blending-001.svg
+ok   svg/render/reftests/blending-002.svg
+ok   svg/render/reftests/blending-svg-2d-transform.html
+ok   svg/render/reftests/blending-svg-3d-to-2d-transform-dynamic.html
+ok   svg/render/reftests/blending-svg-foreign-object.html
+FAIL svg/render/reftests/blending-svg-root-contain-paint.html [40000 pixels differ, by 128 at most]
+FAIL svg/render/reftests/blending-svg-root-flex-item-z-index.html [40000 pixels differ, by 128 at most]
+FAIL svg/render/reftests/blending-svg-root-position-sticky.html [40000 pixels differ, by 128 at most]
+ok   svg/render/reftests/blending-svg-root.html
+ok   svg/render/reftests/blending-svg-stacking-context.html
+FAIL svg/render/reftests/blending-svg-will-change-opacity.html [40000 pixels differ, by 128 at most]
+FAIL svg/render/reftests/change-sync-for-nested-use.html [still waits]
+ok   svg/render/reftests/filter-effects-on-pattern.html
+ok   svg/render/reftests/inline-svg-contains-descendant-z-index.html
+ok   svg/render/reftests/inline-svg-paint-order-with-positioned-sibling.html
+FAIL svg/render/reftests/nested-svg-overflow-clip.html [10000 pixels differ, by 255 at most]
+ok   svg/render/reftests/never-rendered-element-display-attribute.svg
+ok   svg/render/reftests/never-rendered-element-display-important.svg
+ok   svg/render/reftests/outer-svg-mask.html
+ok   svg/render/reftests/outer-svg-outline.html
+ok   svg/render/reftests/outer-svg-transform-box-shadow.html
+ok   svg/render/reftests/outer-svg-transform-outline.html
+FAIL svg/render/reftests/outer-svg-transform-overflow-clip.html [30000 pixels differ, by 255 at most]
+FAIL svg/render/reftests/overflow-clip.html [10000 pixels differ, by 255 at most]
+ok   svg/render/reftests/pattern-and-mask-content-image-late-load.html
+FAIL svg/render/reftests/render-sync-with-font-size.html [still waits]
+ok   svg/render/reftests/svg-filter-unresolved-reference.html
+FAIL svg/render/reftests/svg-stacking-context-contains-descendant-z-index.html [3600 pixels differ, by 255 at most]
+ok   svg/render/reftests/visibility-hidden-container-mask-clip.html
+ok   svg/scripted/script-style-attribute-csp.html
+ok   svg/shapes/circle-01.svg
+ok   svg/shapes/ellipse-01.svg
+ok   svg/shapes/ellipse-02.svg
+ok   svg/shapes/ellipse-03.svg
+ok   svg/shapes/ellipse-04.svg
+ok   svg/shapes/ellipse-05.svg
+ok   svg/shapes/ellipse-06.svg
+ok   svg/shapes/ellipse-07.svg
+ok   svg/shapes/ellipse-08.svg
+ok   svg/shapes/ellipse-09.svg
+ok   svg/shapes/line-dasharray.svg
+FAIL svg/shapes/rect-01.svg [2500 pixels differ, by 255 at most]
+FAIL svg/shapes/rect-02.svg [800 pixels differ, by 255 at most]
+FAIL svg/shapes/rect-03.svg [2468 pixels differ, by 255 at most]
+FAIL svg/shapes/rect-04.svg [800 pixels differ, by 255 at most]
+ok   svg/shapes/rect-05.svg
+ok   svg/shapes/rect-rx-set-by-css.svg
+ok   svg/shapes/reftests/disabled-shapes-01.svg
+ok   svg/shapes/reftests/ellipse-auto-rx-clip-path.html
+ok   svg/shapes/reftests/ellipse-auto-rx-css-clip-path.html
+ok   svg/shapes/reftests/ellipse-auto-rx-percent-clip-path.html
+ok   svg/shapes/reftests/ellipse-auto-rx-textpath.html
+ok   svg/shapes/reftests/pathlength-001.svg
+FAIL svg/shapes/reftests/pathlength-002.svg [222 pixels differ, by 18 at most]
+FAIL svg/shapes/reftests/pathlength-003.svg [11085 pixels differ, by 255 at most]
+ok   svg/shapes/reftests/pathlength-004a.svg
+ok   svg/shapes/reftests/pathlength-004b.svg
+FAIL svg/shapes/reftests/pathlength-005.html [544 pixels differ, by 255 at most]
+FAIL svg/shapes/reftests/polygon-with-filtered-marker.html [10000 pixels differ, by 255 at most]
+ok   svg/struct/reftests/conditional-processing-never-rendered-resources.svg
+FAIL svg/struct/reftests/currentScale-change-repaint.html [10000 pixels differ, by 255 at most]
+ok   svg/struct/reftests/currentScale.svg
+ok   svg/struct/reftests/gradient-in-symbol.svg
+ok   svg/struct/reftests/image-symbol.svg
+ok   svg/struct/reftests/inner-svg-css-transform.svg
+ok   svg/struct/reftests/inner-svg-rotate-transform.svg
+ok   svg/struct/reftests/inner-svg-transform-and-viewbox.svg
+ok   svg/struct/reftests/inner-svg-transform.svg
+FAIL svg/struct/reftests/nested-svg-through-display-contents.svg [10000 pixels differ, by 255 at most]
+FAIL svg/struct/reftests/outer-svg-css-transform-in-html-scale.html [7500 pixels differ, by 255 at most]
+FAIL svg/struct/reftests/outer-svg-transform-in-html-scale.html [7500 pixels differ, by 255 at most]
+ok   svg/struct/reftests/outer-svg-transform-in-html.html
+ok   svg/struct/reftests/outer-svg-transform.svg
+ok   svg/struct/reftests/requiredextensions-empty-string.svg
+FAIL svg/struct/reftests/svg-getIntersectionList-001.svg [10000 pixels differ, by 255 at most]
+ok   svg/struct/reftests/sync-svg-attributes.svg
+ok   svg/struct/reftests/use-a.svg
+ok   svg/struct/reftests/use-cross-origin.svg
+ok   svg/struct/reftests/use-encoding.svg
+FAIL svg/struct/reftests/use-external-html-resource-with-content-type-svg.html [10000 pixels differ, by 255 at most]
+FAIL svg/struct/reftests/use-external-html-resource-with-doctype.html [10000 pixels differ, by 255 at most]
+FAIL svg/struct/reftests/use-external-html-resource.html [10000 pixels differ, by 255 at most]
+FAIL svg/struct/reftests/use-external-resource-nested-image.html [10000 pixels differ, by 255 at most]
+FAIL svg/struct/reftests/use-external-resource-nested-symbol.html [10000 pixels differ, by 255 at most]
+FAIL svg/struct/reftests/use-external-resource-no-svg-root.html [10000 pixels differ, by 255 at most]
+FAIL svg/struct/reftests/use-external-resource-target-pseudo-001.html [10000 pixels differ, by 255 at most]
+FAIL svg/struct/reftests/use-external-resource-target-pseudo-002.html [10000 pixels differ, by 255 at most]
+FAIL svg/struct/reftests/use-external-svg-resource-no-fragment-id.html [10000 pixels differ, by 255 at most]
+FAIL svg/struct/reftests/use-external-then-data-url-href.html [still waits]
+ok   svg/struct/reftests/use-external-use.svg
+FAIL svg/struct/reftests/use-foreignObject.html [10000 pixels differ, by 255 at most]
+FAIL svg/struct/reftests/use-image-href-mutating.svg [still waits]
+ok   svg/struct/reftests/use-inheritance-001.svg
+ok   svg/struct/reftests/use-inheritance-nth-child-of.svg
+ok   svg/struct/reftests/use-inheritance-nth-last-child-of.svg
+ok   svg/struct/reftests/use-no-tspan.svg
+FAIL svg/struct/reftests/use-referencing-non-svg-fragment-element.html [10000 pixels differ, by 255 at most]
+ok   svg/struct/reftests/use-same-origin.svg
+FAIL svg/struct/reftests/use-svg-dimensions-override-001.svg [10000 pixels differ, by 255 at most]
+FAIL svg/struct/reftests/use-svg-dimensions-override-002.svg [10000 pixels differ, by 255 at most]
+FAIL svg/struct/reftests/use-svg-inline-css.svg [40000 pixels differ, by 255 at most]
+ok   svg/struct/reftests/use-switch.svg
+FAIL svg/struct/reftests/use-symbol-dimensions-override-001.svg [10000 pixels differ, by 255 at most]
+FAIL svg/struct/reftests/use-symbol-dimensions-override-002.svg [10000 pixels differ, by 255 at most]
+ok   svg/struct/reftests/use-symbol-display-none.svg
+FAIL svg/struct/reftests/use-symbol-inline-css-001.svg [40000 pixels differ, by 255 at most]
+FAIL svg/struct/reftests/use-symbol-inline-css-002.svg [40000 pixels differ, by 255 at most]
+FAIL svg/struct/reftests/use-symbol-inline-css-003.svg [40000 pixels differ, by 255 at most]
+FAIL svg/styling/border-spacing-svg-zoom-table-display.html [19200 pixels differ, by 255 at most]
+ok   svg/styling/color-inherit-link-visited.svg
+FAIL svg/styling/css-linked-parameters/css-linked-parameters-precedence-1.html [7400 pixels differ, by 128 at most]
+FAIL svg/styling/css-linked-parameters/css-linked-parameters-precedence-2.html [7400 pixels differ, by 255 at most]
+FAIL svg/styling/css-linked-parameters/img-with-custom-property-dynamic.html [7400 pixels differ, by 128 at most]
+FAIL svg/styling/css-linked-parameters/img-with-linked-parameters-1.html [7400 pixels differ, by 128 at most]
+FAIL svg/styling/css-linked-parameters/img-with-linked-parameters-2.html [7716 pixels differ, by 251 at most]
+ok   svg/styling/css-linked-parameters/img-with-linked-parameters-cleared-dynamic.html
+FAIL svg/styling/css-linked-parameters/img-with-url-fragment-identifiers-1.html [7400 pixels differ, by 128 at most]
+FAIL svg/styling/css-linked-parameters/img-with-url-fragment-identifiers-2.html [7716 pixels differ, by 251 at most]
+FAIL svg/styling/css-linked-parameters/img-with-url-function-1.html [7400 pixels differ, by 255 at most]
+FAIL svg/styling/css-linked-parameters/img-with-url-function-2.html [7716 pixels differ, by 255 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-background-image.html [10000 pixels differ, by 76 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-basic.html [10000 pixels differ, by 76 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-border-image-dynamic.html [10000 pixels differ, by 76 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-border-image.html [10000 pixels differ, by 76 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-color-value.html [15000 pixels differ, by 140 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-color.html [40000 pixels differ, by 140 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-content-after-dynamic.html [40000 pixels differ, by 76 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-content-after.html [40000 pixels differ, by 76 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-content-before-dynamic.html [40000 pixels differ, by 76 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-content-before.html [40000 pixels differ, by 76 at most]
+ok   svg/styling/css-linked-parameters/link-parameters-content-checkmark-dynamic.html
+ok   svg/styling/css-linked-parameters/link-parameters-content-checkmark.html
+FAIL svg/styling/css-linked-parameters/link-parameters-content-marker-dynamic.html [40000 pixels differ, by 76 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-content-marker.html [40000 pixels differ, by 76 at most]
+ok   svg/styling/css-linked-parameters/link-parameters-content-picker-icon-dynamic.html
+ok   svg/styling/css-linked-parameters/link-parameters-content-picker-icon.html
+FAIL svg/styling/css-linked-parameters/link-parameters-content-replaced-element-dynamic.html [10000 pixels differ, by 76 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-content-replaced-element.html [10000 pixels differ, by 76 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-currentcolor-typed.html [10000 pixels differ, by 76 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-currentcolor-untyped.html [10000 pixels differ, by 124 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-duplicate-name.html [10000 pixels differ, by 124 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-dynamic.html [10000 pixels differ, by 76 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-fallback.html [10000 pixels differ, by 76 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-feimage-dynamic.html [10000 pixels differ, by 255 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-feimage-resolution.html [6250 pixels differ, by 245 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-feimage-subregion.html [5000 pixels differ, by 3 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-feimage.html [10000 pixels differ, by 255 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-filter-function-dynamic.html [10000 pixels differ, by 245 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-filter-function.html [10000 pixels differ, by 245 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-fragment-identifier-background.html [10000 pixels differ, by 255 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-fragment-identifier.html [10000 pixels differ, by 255 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-fragment-shared-resource.html [20000 pixels differ, by 239 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-geometry.html [10000 pixels differ, by 245 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-image-set-dynamic.html [10000 pixels differ, by 76 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-image-set.html [10000 pixels differ, by 76 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-invalid-typed-value.html [10000 pixels differ, by 76 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-mask-image-dynamic.html [10000 pixels differ, by 245 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-mask-image.html [10000 pixels differ, by 245 at most]
+ok   svg/styling/css-linked-parameters/link-parameters-none.html
+FAIL svg/styling/css-linked-parameters/link-parameters-per-container.html [30000 pixels differ, by 124 at most]
+ok   svg/styling/css-linked-parameters/link-parameters-shape-outside-dynamic.html
+ok   svg/styling/css-linked-parameters/link-parameters-shape-outside.html
+FAIL svg/styling/css-linked-parameters/link-parameters-svg-image-dynamic.html [10000 pixels differ, by 76 at most]
+FAIL svg/styling/css-linked-parameters/link-parameters-svg-image.html [10000 pixels differ, by 76 at most]
+ok   svg/styling/css-var-on-length-attributes-01.svg
+ok   svg/styling/css-var-on-length-attributes-02.svg
+ok   svg/styling/css-var-on-length-attributes-03.svg
+ok   svg/styling/css-var-on-length-attributes-04.svg
+ok   svg/styling/css-var-on-length-attributes-05.svg
+ok   svg/styling/css-var-on-length-attributes-06.html
+ok   svg/styling/css-var-on-length-attributes-quirk.html
+ok   svg/styling/invalidation/nth-child-of-class.svg
+ok   svg/styling/invalidation/nth-last-child-of-class.svg
+ok   svg/styling/invalidation/pct-filter-grow.html
+ok   svg/styling/invalidation/pct-filter.html
+ok   svg/styling/invalidation/pct-marker-grow.html
+ok   svg/styling/invalidation/pct-marker.html
+ok   svg/styling/invalidation/pct-stroke-dasharray-01.html
+ok   svg/styling/invalidation/pct-stroke-dasharray-02.html
+FAIL svg/styling/nested-svg-sizing-with-use.svg [3873 pixels differ, by 255 at most]
+FAIL svg/styling/nested-svg-sizing.svg [3873 pixels differ, by 255 at most]
+ok   svg/styling/outermost-svg-sizing-viewport-units.svg
+ok   svg/styling/rect-sizing-viewport-units.svg
+ok   svg/styling/render/opacity-text-decoration.html
+ok   svg/styling/render/transform-box.svg
+FAIL svg/styling/render/transform-origin-not-explicit-style-visual.svg [2400 pixels differ, by 255 at most]
+ok   svg/styling/render/transform-origin.svg
+ok   svg/styling/render/transform.svg
+ok   svg/styling/stroke-color-inherit-link-visited.svg
+ok   svg/styling/text-overflow-presentation-attribute-foreignobject.html
+ok   svg/styling/use-element-animations.html
+ok   svg/styling/use-element-attr-selector.html
+ok   svg/styling/use-element-class-selector.html
+ok   svg/styling/use-element-id-selector.html
+ok   svg/styling/use-element-non-rendered-has-selector.html
+ok   svg/styling/use-element-non-rendered-sibling-selector.html
+ok   svg/styling/use-element-web-animations.html
+ok   svg/text/reftests/dominant-baseline-central-large-font-size.svg
+ok   svg/text/reftests/dominant-baseline-hanging-small-font-size.svg
+ok   svg/text/reftests/dominant-baseline-text-after-edge.svg
+ok   svg/text/reftests/dominant-baseline-text-before-edge.svg
+ok   svg/text/reftests/first-letter.svg
+ok   svg/text/reftests/font-size-scaling.html
+ok   svg/text/reftests/gradient-after-reposition.html
+ok   svg/text/reftests/lang-attribute-dynamic.svg
+FAIL svg/text/reftests/lang-attribute.svg [looks like lang-attribute-ref.svg]
+ok   svg/text/reftests/lengthAdjust-large-font-vertical.svg
+ok   svg/text/reftests/lengthAdjust-large-font.svg
+ok   svg/text/reftests/lengthAdjust-vertical.svg
+ok   svg/text/reftests/multiple-textpaths.svg
+ok   svg/text/reftests/no-background.svg
+ok   svg/text/reftests/no-margin-border-padding.svg
+ok   svg/text/reftests/opacity.svg
+FAIL svg/text/reftests/rtl-text-path.html [2749 pixels differ, by 255 at most]
+FAIL svg/text/reftests/text-bidi-controls-anchors-1.svg [810 pixels differ, by 169 at most]
+FAIL svg/text/reftests/text-bidi-controls-anchors-2.svg [9068 pixels differ, by 255 at most]
+ok   svg/text/reftests/text-clipped-offscreen-move-onscreen.html
+ok   svg/text/reftests/text-context-fill.svg
+ok   svg/text/reftests/text-decoration-zero-width-fragment-stroke.svg
+FAIL svg/text/reftests/text-font-face-load-image.html [1498 pixels differ, by 255 at most]
+ok   svg/text/reftests/text-font-in-several-svgs.html
+FAIL svg/text/reftests/text-inline-size-001.svg [19773 pixels differ, by 255 at most]
+FAIL svg/text/reftests/text-inline-size-002.svg [29798 pixels differ, by 255 at most]
+FAIL svg/text/reftests/text-inline-size-003.svg [19428 pixels differ, by 255 at most]
+FAIL svg/text/reftests/text-inline-size-005.svg [22180 pixels differ, by 255 at most]
+FAIL svg/text/reftests/text-inline-size-006.svg [22140 pixels differ, by 255 at most]
+FAIL svg/text/reftests/text-inline-size-007.svg [22180 pixels differ, by 255 at most]
+FAIL svg/text/reftests/text-inline-size-101.svg [19773 pixels differ, by 255 at most]
+FAIL svg/text/reftests/text-inline-size-201.svg [14429 pixels differ, by 255 at most]
+FAIL svg/text/reftests/text-multiline-001.svg [20075 pixels differ, by 255 at most]
+FAIL svg/text/reftests/text-multiline-002.svg [29798 pixels differ, by 255 at most]
+FAIL svg/text/reftests/text-multiline-003.svg [19428 pixels differ, by 255 at most]
+ok   svg/text/reftests/text-path-transformed-002.html
+FAIL svg/text/reftests/text-path-transformed-accelerated-animation.html [2292 pixels differ, by 255 at most]
+FAIL svg/text/reftests/text-path-transformed-fill-box-path-after-text.html [2290 pixels differ, by 255 at most]
+FAIL svg/text/reftests/text-path-transformed-fill-box-path-change.html [2291 pixels differ, by 255 at most]
+FAIL svg/text/reftests/text-path-transformed-fill-box.html [2291 pixels differ, by 255 at most]
+ok   svg/text/reftests/text-path-transformed.html
+FAIL svg/text/reftests/text-positioning-list-combining-marks-indexing.html [65 pixels differ, by 255 at most]
+FAIL svg/text/reftests/text-positioning-list-combining-marks.html [65 pixels differ, by 255 at most]
+ok   svg/text/reftests/text-transform-001.html
+ok   svg/text/reftests/text-transform-002.html
+ok   svg/text/reftests/text-unknown-element-not-rendered.svg
+ok   svg/text/reftests/text-visibility-hidden-tspan-visible.html
+ok   svg/text/reftests/text-xml-space-001.svg
+FAIL svg/text/reftests/textLength-list-x-spacingAndGlyphs.svg [still waits]
+FAIL svg/text/reftests/textLength-list-y-spacing.svg [still waits]
+FAIL svg/text/reftests/textLength-list-y-spacingAndGlyphs.svg [still waits]
+FAIL svg/text/reftests/textpath-combining-marks.html [133 pixels differ, by 255 at most]
+ok   svg/text/reftests/textpath-dynamic-href-change.svg
+ok   svg/text/reftests/textpath-dynamic-insert-target.svg
+ok   svg/text/reftests/textpath-dynamic-remove-readd-target.svg
+ok   svg/text/reftests/textpath-letter-spacing-01.svg
+FAIL svg/text/reftests/textpath-path-attr-ancestor-transform.svg [960 pixels differ, by 255 at most]
+FAIL svg/text/reftests/textpath-path-attr-combining-marks.html [1886 pixels differ, by 255 at most]
+FAIL svg/text/reftests/textpath-path-attr-dangling-href.svg [1061 pixels differ, by 255 at most]
+ok   svg/text/reftests/textpath-path-attr-empty-fallback.svg
+ok   svg/text/reftests/textpath-path-attr-invalid-path-fallback.svg
+FAIL svg/text/reftests/textpath-path-attr-multiple-subpaths.svg [1254 pixels differ, by 255 at most]
+FAIL svg/text/reftests/textpath-path-attr-pathlength-ignored.svg [1272 pixels differ, by 255 at most]
+FAIL svg/text/reftests/textpath-path-attr-precedence-over-href.svg [2100 pixels differ, by 255 at most]
+FAIL svg/text/reftests/textpath-path-attr-rtl.html [2338 pixels differ, by 255 at most]
+FAIL svg/text/reftests/textpath-path-attr-side-right.svg [1061 pixels differ, by 255 at most]
+FAIL svg/text/reftests/textpath-path-attr-truncated-coordinate.svg [1061 pixels differ, by 255 at most]
+FAIL svg/text/reftests/textpath-path-attr-two-textpaths.svg [773 pixels differ, by 255 at most]
+FAIL svg/text/reftests/textpath-path-attr-use-up-to-first-error.svg [1061 pixels differ, by 255 at most]
+FAIL svg/text/reftests/textpath-path-attr-user-space.svg [392 pixels differ, by 255 at most]
+ok   svg/text/reftests/textpath-path-attr-whitespace-fallback.svg
+FAIL svg/text/reftests/textpath-path-attr.svg [1061 pixels differ, by 255 at most]
+ok   svg/text/reftests/textpath-pathlength-zero-offset-percentage.svg
+FAIL svg/text/reftests/textpath-pathlength-zero-offset-positive.svg [746 pixels differ, by 255 at most]
+ok   svg/text/reftests/textpath-pathlength-zero-offset-zero.svg
+FAIL svg/text/reftests/textpath-shape-001.svg [6704 pixels differ, by 255 at most]
+FAIL svg/text/reftests/textpath-side-001.svg [2232 pixels differ, by 255 at most]
+ok   svg/text/reftests/textpath-side-002.svg
+FAIL svg/text/reftests/textpath-side-003.svg [2789 pixels differ, by 255 at most]
+ok   svg/text/reftests/textpath-side-004.svg
+FAIL svg/text/reftests/textpath-side-005.svg [2214 pixels differ, by 255 at most]
+FAIL svg/text/reftests/textpath-side-right-startoffset.svg [3840 pixels differ, by 255 at most]
+FAIL svg/text/reftests/textpath-side-right-subpaths.svg [5120 pixels differ, by 255 at most]
+ok   svg/text/reftests/tiny-text-with-scaling.html
+ok   svg/text/reftests/transform-dynamic-change-root.html
+ok   svg/text/reftests/transform-dynamic-change.html
+ok   svg/text/reftests/tspan-opacity-mixed-direction.svg
+ok   svg/text/reftests/writing-mode-dynamic-change.html
+ok   svg/text/reftests/xml-lang-attribute-dynamic.svg
+FAIL svg/text/reftests/xml-lang-attribute.svg [looks like lang-attribute-ref.svg]

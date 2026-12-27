@@ -1,4 +1,4 @@
-# css/css-overflow, reference tests: 217 of 739 look the same as their reference.
+# css/css-overflow, reference tests: 216 of 739 look the same as their reference.
 # Made by RefTest.
 ok   css/css-overflow/abspos-shrink-to-fit-with-scrollable-descendant.html
 ok   css/css-overflow/add-scroller-then-scroll-content-into-view.html
@@ -438,7 +438,7 @@ FAIL css/css-overflow/overflow-body-propagation-015.html [80000 pixels differ, b
 FAIL css/css-overflow/overflow-body-propagation-016.html [160000 pixels differ, by 255 at most]
 ok   css/css-overflow/overflow-body-propagation-dynamic-contain-001.html
 ok   css/css-overflow/overflow-body-propagation-dynamic-contain-002.html
-ok   css/css-overflow/overflow-canvas.html
+FAIL css/css-overflow/overflow-canvas.html [3750 pixels differ, by 255 at most]
 ok   css/css-overflow/overflow-clip-cant-scroll.html
 ok   css/css-overflow/overflow-clip-content-visual-overflow.html
 ok   css/css-overflow/overflow-clip-margin-001.html
@@ -655,7 +655,7 @@ FAIL css/css-overflow/text-overflow-002.html [900 pixels differ, by 255 at most]
 ok   css/css-overflow/text-overflow-003.html
 FAIL css/css-overflow/text-overflow-004.html [900 pixels differ, by 255 at most]
 ok   css/css-overflow/text-overflow-005.html
-FAIL css/css-overflow/text-overflow-006.html [177 pixels differ, by 255 at most]
+FAIL css/css-overflow/text-overflow-006.html [563 pixels differ, by 255 at most]
 FAIL css/css-overflow/text-overflow-007.html [2500 pixels differ, by 255 at most]
 ok   css/css-overflow/text-overflow-008.html
 ok   css/css-overflow/text-overflow-009.html
@@ -736,6 +736,6 @@ FAIL css/css-overflow/text-overflow-string-in-textarea-multiline.html [looks lik
 ok   css/css-overflow/text-overflow-string-in-textarea-not-inherited.html
 FAIL css/css-overflow/text-overflow-string-in-textarea-scrolled-back.html [looks like text-overflow-in-textarea-notref.html]
 ok   css/css-overflow/text-overflow-string-in-textarea-scrolled.html
-FAIL css/css-overflow/text-overflow-with-selection-first-line.html [1194 pixels differ, by 255 at most]
-FAIL css/css-overflow/text-overflow-with-selection.html [326 pixels differ, by 255 at most]
+FAIL css/css-overflow/text-overflow-with-selection-first-line.html [1718 pixels differ, by 255 at most]
+FAIL css/css-overflow/text-overflow-with-selection.html [454 pixels differ, by 255 at most]
 FAIL css/css-overflow/text-overflow.html [600 pixels differ, by 255 at most]

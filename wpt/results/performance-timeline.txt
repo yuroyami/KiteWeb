@@ -1,0 +1,96 @@
+# performance-timeline of the Web Platform Tests: 81 of 111 tests in 64 files pass. 39 files are clean, 1 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+performance-timeline/buffered-does-not-sync-invoke.html 1/1
+performance-timeline/buffered-flag-after-timeout.any.html 1/1
+performance-timeline/buffered-flag-after-timeout.any.worker.html 1/1
+performance-timeline/buffered-flag-observer.any.html 1/1
+performance-timeline/buffered-flag-observer.any.worker.html 1/1
+performance-timeline/case-sensitivity.any.html 3/3
+performance-timeline/case-sensitivity.any.worker.html 2/3
+  - getEntriesByName values are case sensitive: assert_equals: Resource entry exist expected 1 but got 0
+performance-timeline/droppedentriescount.any.html 1/5
+  - Dropped entries correctly counted with multiple types.: assert_equals: expected 1 but got 0
+  - Dropped entries counted even if observer was not registered at the time.: assert_equals: There should have been some dropped resource timing entries at this point expected 1 but got 0
+  - Dropped entries only surfaced on the first callback.: assert_equals: There should be two dropped entries right now. expected 2 but got 0
+  - and 1 more
+performance-timeline/droppedentriescount.any.worker.html 1/5
+  - Dropped entries correctly counted with multiple types.: assert_equals: expected 1 but got 0
+  - Dropped entries counted even if observer was not registered at the time.: assert_equals: There should have been some dropped resource timing entries at this point expected 1 but got 0
+  - Dropped entries only surfaced on the first callback.: assert_equals: There should be two dropped entries right now. expected 2 but got 0
+  - and 1 more
+performance-timeline/get-invalid-entries.html 1/1
+performance-timeline/getEntriesByName-sort.html 1/1
+performance-timeline/getEntriesByName-type.html 1/1
+performance-timeline/idlharness.any.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/performance-timeline.idl."
+performance-timeline/idlharness.any.worker.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/hr-time.idl."
+performance-timeline/multiple-buffered-flag-observers.any.html 1/1
+performance-timeline/multiple-buffered-flag-observers.any.worker.html 1/1
+performance-timeline/navigation-id-worker-created-entries.html 0/1
+  - Navigation id of performance entries created by workers should be 0.: assert_equals: 0 indicates the absence of a navigation id. expected (number) 0 but got (undefined) undefined
+performance-timeline/not-clonable.html 0/1
+  - Test that a postMessage of a performance entry fails: assert_equals: expected (string) "PASS" but got (object) object "[object Object]"
+performance-timeline/not-restored-reasons/abort-block-bfcache.window.html 0/1
+  - aborting a parser should block bfcache.: cannot read property 'reasons' of undefined
+performance-timeline/not-restored-reasons/attributes.window.html 0/1
+  - Ensure that empty attributes are reported as empty strings and missing attributes are reported as null.: promise_test: Unhandled rejection with value: object "Error: RTCPeerConnection is not defined"
+performance-timeline/not-restored-reasons/bfcache-reasons-stay.window.html 0/1
+  - Ensure that notRestoredReasons are only updated after non BFCache navigation.: promise_test: Unhandled rejection with value: object "Error: RTCPeerConnection is not defined"
+performance-timeline/not-restored-reasons/bfcache.window.html 1/1
+performance-timeline/not-restored-reasons/cross-origin-bfcache.window.html 0/1
+  - Ensure that cross-origin subtree's reasons are not exposed to notRestoredReasons.: promise_test: Unhandled rejection with value: object "Error: RTCPeerConnection is not defined"
+performance-timeline/not-restored-reasons/fetch.window.html 0/1
+  - Ensure that ongoing fetch upon entering bfcache blocks bfcache and recorded.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'url' of undefined"
+performance-timeline/not-restored-reasons/iframes-without-attributes.window.html 0/1
+  - Ensure that empty attributes are reported as empty strings and missing attributes are reported as null: promise_test: Unhandled rejection with value: object "Error: RTCPeerConnection is not defined"
+performance-timeline/not-restored-reasons/navigation-failure.window.html 1/1
+performance-timeline/not-restored-reasons/not-bfcached.window.html 0/1
+  - Ensure that notRestoredReasons is populated when not restored.: promise_test: Unhandled rejection with value: object "Error: RTCPeerConnection is not defined"
+performance-timeline/not-restored-reasons/redirect-on-history.window.html 0/1
+  - Ensure that notRestoredReasons reset after the server redirect.: promise_test: Unhandled rejection with value: object "Error: RTCPeerConnection is not defined"
+performance-timeline/not-restored-reasons/reload.window.html 0/1
+  - Ensure that notRestoredReasons reset after a reload: promise_test: Unhandled rejection with value: object "Error: RTCPeerConnection is not defined"
+performance-timeline/not-restored-reasons/same-origin-bfcache.window.html 0/1
+  - Ensure that same-origin subtree's reasons are exposed to notRestoredReasons.: promise_test: Unhandled rejection with value: object "Error: RTCPeerConnection is not defined"
+performance-timeline/not-restored-reasons/same-origin-replace.window.html 0/1
+  - Ensure that notRestoredReasons are accessible after history replace.: promise_test: Unhandled rejection with value: object "Error: RTCPeerConnection is not defined"
+performance-timeline/observer-buffered-false.any.html 1/1
+performance-timeline/observer-buffered-false.any.worker.html 1/1
+performance-timeline/performanceentry-tojson.any.html 0/1
+  - Test toJSON() in PerformanceEntry: assert_equals: entries[0].toJSON().name should match entries[0].name expected (string) "http://web-platform.test:8000/performance-timeline/performanceentry-tojson.any.html" but got (undefined) undefin
+performance-timeline/performanceentry-tojson.any.worker.html 0/1
+  - Test toJSON() in PerformanceEntry: assert_equals: entries[0].toJSON().name should match entries[0].name expected (string) "measureName" but got (undefined) undefined
+performance-timeline/po-callback-mutate.any.html 1/1
+performance-timeline/po-callback-mutate.any.worker.html 1/1
+performance-timeline/po-disconnect-removes-observed-types.any.html 1/1
+performance-timeline/po-disconnect-removes-observed-types.any.worker.html 1/1
+performance-timeline/po-disconnect.any.html 5/5
+performance-timeline/po-disconnect.any.worker.html 5/5
+performance-timeline/po-entries-sort.any.html 1/1
+performance-timeline/po-entries-sort.any.worker.html 1/1
+performance-timeline/po-getentries.any.html 1/1
+performance-timeline/po-getentries.any.worker.html 1/1
+performance-timeline/po-mark-measure.any.html 3/3
+performance-timeline/po-mark-measure.any.worker.html 3/3
+performance-timeline/po-observe-repeated-type.any.html 1/1
+performance-timeline/po-observe-repeated-type.any.worker.html 1/1
+performance-timeline/po-observe-type.any.html 6/6
+performance-timeline/po-observe-type.any.worker.html 6/6
+performance-timeline/po-observe.any.html 5/6
+  - entryTypes must be a sequence or throw a TypeError: assert_throws_js: function "function () {       obs.observe({entryTypes: "mark"});     }" did not throw
+performance-timeline/po-observe.any.worker.html 5/6
+  - entryTypes must be a sequence or throw a TypeError: assert_throws_js: function "function () {       obs.observe({entryTypes: "mark"});     }" did not throw
+performance-timeline/po-observe.html 0/0 [no result; http://web-platform.test:8000/performance-timeline/po-observe.html]
+performance-timeline/po-resource.html 1/1
+performance-timeline/po-takeRecords.any.html 1/1
+performance-timeline/po-takeRecords.any.worker.html 1/1
+performance-timeline/supportedEntryTypes-cross-realm-access.html 1/1
+performance-timeline/supportedEntryTypes.any.html 2/2
+performance-timeline/supportedEntryTypes.any.worker.html 2/2
+performance-timeline/timing-removed-iframe.html 1/1
+performance-timeline/webtiming-resolution.any.html 1/2
+  - Verifies the resolution of performance.now() is at least 5 microseconds.: assert_greater_than_equal: The second performance.now() should be much greater than the first expected a number greater than or equal to 0.0049900000000000005 but got 0.0010000000000047748
+performance-timeline/webtiming-resolution.any.worker.html 1/2
+  - Verifies the resolution of performance.now() is at least 5 microseconds.: assert_greater_than_equal: The second performance.now() should be much greater than the first expected a number greater than or equal to 0.0049900000000000005 but got 0.0009999999999976694
+performance-timeline/worker-with-performance-observer.html 1/1

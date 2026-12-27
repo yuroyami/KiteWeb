@@ -1,4 +1,4 @@
-# css/css-images, reference tests: 218 of 495 look the same as their reference.
+# css/css-images, reference tests: 223 of 495 look the same as their reference.
 # Made by RefTest.
 ok   css/css-images/color-stop-color-mix-currentcolor-invalidation.html
 FAIL css/css-images/color-stop-color-mix-variadic-currentcolor-invalidation.html [5000 pixels differ, by 255 at most]
@@ -162,12 +162,12 @@ ok   css/css-images/image-orientation/image-orientation-img-object-fit.html
 FAIL css/css-images/image-orientation/image-orientation-list-style-image.html [5022 pixels differ, by 255 at most]
 FAIL css/css-images/image-orientation/image-orientation-mask-image.html [5012 pixels differ, by 145 at most]
 FAIL css/css-images/image-orientation/image-orientation-none-background-repeat.html [73274 pixels differ, by 255 at most]
-FAIL css/css-images/image-orientation/image-orientation-none-border-image-repeat.html [47139 pixels differ, by 255 at most]
+FAIL css/css-images/image-orientation/image-orientation-none-border-image-repeat.html [47533 pixels differ, by 255 at most]
 FAIL css/css-images/image-orientation/image-orientation-none-content-images.html [51119 pixels differ, by 255 at most]
 FAIL css/css-images/image-orientation/image-orientation-none-cross-origin-canvas-bitmaprenderer.html [still waits]
-ok   css/css-images/image-orientation/image-orientation-none-cross-origin-canvas-pattern.html
-ok   css/css-images/image-orientation/image-orientation-none-cross-origin-canvas.html
-FAIL css/css-images/image-orientation/image-orientation-none-cross-origin-svg.html [still waits]
+FAIL css/css-images/image-orientation/image-orientation-none-cross-origin-canvas-pattern.html [3200 pixels differ, by 255 at most]
+FAIL css/css-images/image-orientation/image-orientation-none-cross-origin-canvas.html [3200 pixels differ, by 255 at most]
+FAIL css/css-images/image-orientation/image-orientation-none-cross-origin-svg.html [14400 pixels differ, by 255 at most]
 FAIL css/css-images/image-orientation/image-orientation-none-cross-origin.html [still waits]
 FAIL css/css-images/image-orientation/image-orientation-none-image-document.html [43106 pixels differ, by 255 at most]
 FAIL css/css-images/image-orientation/image-orientation-none.html [55019 pixels differ, by 255 at most]
@@ -241,12 +241,12 @@ ok   css/css-images/normalization-radial-4.html
 ok   css/css-images/normalization-radial-degenerate.html
 ok   css/css-images/normalization-radial.html
 FAIL css/css-images/object-fit-change-svg-001o.html [5128 pixels differ, by 255 at most]
-FAIL css/css-images/object-fit-contain-png-001c.html [still waits]
+ok   css/css-images/object-fit-contain-png-001c.html
 FAIL css/css-images/object-fit-contain-png-001e.html [11784 pixels differ, by 255 at most]
 ok   css/css-images/object-fit-contain-png-001i.html
 FAIL css/css-images/object-fit-contain-png-001o.html [11784 pixels differ, by 255 at most]
 FAIL css/css-images/object-fit-contain-png-001p.html [11784 pixels differ, by 255 at most]
-FAIL css/css-images/object-fit-contain-png-002c.html [still waits]
+ok   css/css-images/object-fit-contain-png-002c.html
 FAIL css/css-images/object-fit-contain-png-002e.html [11696 pixels differ, by 255 at most]
 ok   css/css-images/object-fit-contain-png-002i.html
 FAIL css/css-images/object-fit-contain-png-002o.html [11696 pixels differ, by 255 at most]
@@ -276,12 +276,12 @@ ok   css/css-images/object-fit-contain-svg-006i.html
 FAIL css/css-images/object-fit-contain-svg-006o.html [11696 pixels differ, by 255 at most]
 FAIL css/css-images/object-fit-contain-svg-006p.html [11696 pixels differ, by 255 at most]
 FAIL css/css-images/object-fit-contain-svg-zero-height.html [5000 pixels differ, by 255 at most]
-FAIL css/css-images/object-fit-cover-png-001c.html [still waits]
+ok   css/css-images/object-fit-cover-png-001c.html
 FAIL css/css-images/object-fit-cover-png-001e.html [21430 pixels differ, by 255 at most]
 ok   css/css-images/object-fit-cover-png-001i.html
 FAIL css/css-images/object-fit-cover-png-001o.html [21430 pixels differ, by 255 at most]
 FAIL css/css-images/object-fit-cover-png-001p.html [21430 pixels differ, by 255 at most]
-FAIL css/css-images/object-fit-cover-png-002c.html [still waits]
+ok   css/css-images/object-fit-cover-png-002c.html
 FAIL css/css-images/object-fit-cover-png-002e.html [21430 pixels differ, by 255 at most]
 ok   css/css-images/object-fit-cover-png-002i.html
 FAIL css/css-images/object-fit-cover-png-002o.html [21430 pixels differ, by 255 at most]
@@ -316,12 +316,12 @@ FAIL css/css-images/object-fit-embedded-svg-dynamic-change.html [still waits]
 FAIL css/css-images/object-fit-embedded-svg-root-will-change-dynamic-change.html [still waits]
 FAIL css/css-images/object-fit-embedded-svg-root-will-change.html [2816 pixels differ, by 255 at most]
 FAIL css/css-images/object-fit-embedded-svg-will-change.html [2176 pixels differ, by 255 at most]
-FAIL css/css-images/object-fit-fill-png-001c.html [still waits]
+ok   css/css-images/object-fit-fill-png-001c.html
 FAIL css/css-images/object-fit-fill-png-001e.html [21430 pixels differ, by 255 at most]
 ok   css/css-images/object-fit-fill-png-001i.html
 FAIL css/css-images/object-fit-fill-png-001o.html [21430 pixels differ, by 255 at most]
 FAIL css/css-images/object-fit-fill-png-001p.html [21430 pixels differ, by 255 at most]
-FAIL css/css-images/object-fit-fill-png-002c.html [still waits]
+ok   css/css-images/object-fit-fill-png-002c.html
 FAIL css/css-images/object-fit-fill-png-002e.html [21430 pixels differ, by 255 at most]
 ok   css/css-images/object-fit-fill-png-002i.html
 FAIL css/css-images/object-fit-fill-png-002o.html [21430 pixels differ, by 255 at most]
@@ -351,12 +351,12 @@ ok   css/css-images/object-fit-fill-svg-006i.html
 FAIL css/css-images/object-fit-fill-svg-006o.html [11696 pixels differ, by 255 at most]
 FAIL css/css-images/object-fit-fill-svg-006p.html [11696 pixels differ, by 255 at most]
 ok   css/css-images/object-fit-fill-svg-with-natural-size-and-viewbox.html
-FAIL css/css-images/object-fit-none-png-001c.html [still waits]
+ok   css/css-images/object-fit-none-png-001c.html
 FAIL css/css-images/object-fit-none-png-001e.html [2194 pixels differ, by 255 at most]
 ok   css/css-images/object-fit-none-png-001i.html
 FAIL css/css-images/object-fit-none-png-001o.html [2194 pixels differ, by 255 at most]
 FAIL css/css-images/object-fit-none-png-001p.html [2194 pixels differ, by 255 at most]
-FAIL css/css-images/object-fit-none-png-002c.html [still waits]
+ok   css/css-images/object-fit-none-png-002c.html
 FAIL css/css-images/object-fit-none-png-002e.html [2194 pixels differ, by 255 at most]
 ok   css/css-images/object-fit-none-png-002i.html
 FAIL css/css-images/object-fit-none-png-002o.html [2194 pixels differ, by 255 at most]
@@ -386,12 +386,12 @@ ok   css/css-images/object-fit-none-svg-006i.html
 FAIL css/css-images/object-fit-none-svg-006o.html [2194 pixels differ, by 255 at most]
 FAIL css/css-images/object-fit-none-svg-006p.html [2194 pixels differ, by 255 at most]
 ok   css/css-images/object-fit-none-svg-width-only.html
-FAIL css/css-images/object-fit-scale-down-png-001c.html [still waits]
+ok   css/css-images/object-fit-scale-down-png-001c.html
 FAIL css/css-images/object-fit-scale-down-png-001e.html [2008 pixels differ, by 255 at most]
 ok   css/css-images/object-fit-scale-down-png-001i.html
 FAIL css/css-images/object-fit-scale-down-png-001o.html [2008 pixels differ, by 255 at most]
 FAIL css/css-images/object-fit-scale-down-png-001p.html [2008 pixels differ, by 255 at most]
-FAIL css/css-images/object-fit-scale-down-png-002c.html [still waits]
+ok   css/css-images/object-fit-scale-down-png-002c.html
 FAIL css/css-images/object-fit-scale-down-png-002e.html [2000 pixels differ, by 255 at most]
 ok   css/css-images/object-fit-scale-down-png-002i.html
 FAIL css/css-images/object-fit-scale-down-png-002o.html [2000 pixels differ, by 255 at most]
@@ -422,12 +422,12 @@ FAIL css/css-images/object-fit-scale-down-svg-006o.html [2000 pixels differ, by 
 FAIL css/css-images/object-fit-scale-down-svg-006p.html [2000 pixels differ, by 255 at most]
 FAIL css/css-images/object-fit-stale-image-while-revalidating.html [still waits]
 ok   css/css-images/object-fit-svg-no-natural-dimensions.html
-FAIL css/css-images/object-position-png-001c.html [still waits]
+FAIL css/css-images/object-position-png-001c.html [20 pixels differ, by 26 at most]
 FAIL css/css-images/object-position-png-001e.html [1360 pixels differ, by 211 at most]
 FAIL css/css-images/object-position-png-001i.html [20 pixels differ, by 26 at most]
 FAIL css/css-images/object-position-png-001o.html [1360 pixels differ, by 211 at most]
 FAIL css/css-images/object-position-png-001p.html [1360 pixels differ, by 211 at most]
-FAIL css/css-images/object-position-png-002c.html [still waits]
+FAIL css/css-images/object-position-png-002c.html [20 pixels differ, by 21 at most]
 FAIL css/css-images/object-position-png-002e.html [1360 pixels differ, by 211 at most]
 FAIL css/css-images/object-position-png-002i.html [20 pixels differ, by 21 at most]
 FAIL css/css-images/object-position-png-002o.html [1360 pixels differ, by 211 at most]
@@ -440,26 +440,26 @@ FAIL css/css-images/object-position-svg-002e.html [1360 pixels differ, by 211 at
 FAIL css/css-images/object-position-svg-002i.html [220 pixels differ, by 138 at most]
 FAIL css/css-images/object-position-svg-002o.html [1360 pixels differ, by 211 at most]
 FAIL css/css-images/object-position-svg-002p.html [1360 pixels differ, by 211 at most]
-FAIL css/css-images/object-view-box-auto-size-relayout.html [still waits]
+FAIL css/css-images/object-view-box-auto-size-relayout.html [5000 pixels differ, by 255 at most]
 FAIL css/css-images/object-view-box-contain-intrinsic-size.html [3603 pixels differ, by 255 at most]
 FAIL css/css-images/object-view-box-embedded-svg-dynamic-change.html [still waits]
 ok   css/css-images/object-view-box-empty-bounds.html
-ok   css/css-images/object-view-box-fit-contain-canvas.html
+FAIL css/css-images/object-view-box-fit-contain-canvas.html [20625 pixels differ, by 255 at most]
 FAIL css/css-images/object-view-box-fit-contain-img.html [20646 pixels differ, by 255 at most]
 FAIL css/css-images/object-view-box-fit-contain-svg-object.html [30255 pixels differ, by 127 at most]
 FAIL css/css-images/object-view-box-fit-contain-svg.html [20625 pixels differ, by 255 at most]
 ok   css/css-images/object-view-box-fit-contain-video.html
-ok   css/css-images/object-view-box-fit-cover-canvas.html
+FAIL css/css-images/object-view-box-fit-cover-canvas.html [5200 pixels differ, by 255 at most]
 FAIL css/css-images/object-view-box-fit-cover-img.html [5235 pixels differ, by 255 at most]
 ok   css/css-images/object-view-box-fit-cover-svg-object.html
 FAIL css/css-images/object-view-box-fit-cover-svg.html [5100 pixels differ, by 255 at most]
 ok   css/css-images/object-view-box-fit-cover-video.html
-FAIL css/css-images/object-view-box-fit-fill-canvas.html [225075 pixels differ, by 127 at most]
+FAIL css/css-images/object-view-box-fit-fill-canvas.html [31921 pixels differ, by 255 at most]
 FAIL css/css-images/object-view-box-fit-fill-img.html [31947 pixels differ, by 255 at most]
 FAIL css/css-images/object-view-box-fit-fill-svg-object.html [29230 pixels differ, by 127 at most]
 FAIL css/css-images/object-view-box-fit-fill-svg.html [31921 pixels differ, by 255 at most]
 FAIL css/css-images/object-view-box-fit-fill-video.html [31225 pixels differ, by 127 at most]
-ok   css/css-images/object-view-box-fit-none-canvas.html
+FAIL css/css-images/object-view-box-fit-none-canvas.html [6500 pixels differ, by 255 at most]
 FAIL css/css-images/object-view-box-fit-none-img.html [6521 pixels differ, by 255 at most]
 FAIL css/css-images/object-view-box-fit-none-svg-object.html [9930 pixels differ, by 127 at most]
 FAIL css/css-images/object-view-box-fit-none-svg.html [6500 pixels differ, by 255 at most]
@@ -473,13 +473,13 @@ FAIL css/css-images/object-view-box-rect.html [5000 pixels differ, by 255 at mos
 ok   css/css-images/object-view-box-same-size.html
 FAIL css/css-images/object-view-box-size-containment.html [2464 pixels differ, by 255 at most]
 ok   css/css-images/object-view-box-svg-img-no-size.html
-FAIL css/css-images/object-view-box-writing-mode-canvas.html [45000 pixels differ, by 255 at most]
+FAIL css/css-images/object-view-box-writing-mode-canvas.html [2500 pixels differ, by 255 at most]
 FAIL css/css-images/object-view-box-writing-mode-img.html [2521 pixels differ, by 255 at most]
 FAIL css/css-images/object-view-box-writing-mode-svg.html [2500 pixels differ, by 255 at most]
 ok   css/css-images/object-view-box-writing-mode-video.html
 FAIL css/css-images/object-view-box-xywh-percentage.html [5000 pixels differ, by 255 at most]
 FAIL css/css-images/object-view-box-xywh.html [5000 pixels differ, by 255 at most]
-FAIL css/css-images/object-view-box-zoom.html [6400 pixels differ, by 255 at most]
+FAIL css/css-images/object-view-box-zoom.html [4800 pixels differ, by 255 at most]
 ok   css/css-images/out-of-range-color-stop-conic.html
 FAIL css/css-images/radial-gradient-container-relative-units-001.html [7820 pixels differ, by 251 at most]
 FAIL css/css-images/radial-gradient-container-relative-units-002.html [7820 pixels differ, by 251 at most]

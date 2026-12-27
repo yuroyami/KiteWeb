@@ -1,4 +1,4 @@
-# css/css-fonts, reference tests: 197 of 376 look the same as their reference.
+# css/css-fonts, reference tests: 198 of 376 look the same as their reference.
 # Made by RefTest.
 ok   css/css-fonts/alternates-order.html
 ok   css/css-fonts/ascent-descent-override.html
@@ -20,7 +20,7 @@ FAIL css/css-fonts/font-default-01.html [1149 pixels differ, by 255 at most]
 FAIL css/css-fonts/font-default-02.html [2298 pixels differ, by 255 at most]
 ok   css/css-fonts/font-default-03.html
 FAIL css/css-fonts/font-default-04.html [4446 pixels differ, by 255 at most]
-FAIL css/css-fonts/font-display/font-display-change.html [still waits]
+ok   css/css-fonts/font-display/font-display-change.html
 FAIL css/css-fonts/font-display/font-display-preload.html [7485 pixels differ, by 255 at most]
 FAIL css/css-fonts/font-display/font-display.html [4573 pixels differ, by 255 at most]
 ok   css/css-fonts/font-face-local-not-family.html

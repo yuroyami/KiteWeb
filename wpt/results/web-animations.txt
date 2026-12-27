@@ -1,5 +1,5 @@
-# web-animations of the Web Platform Tests: 3652 of 3865 tests in 137 files pass. 73 files are clean, 0 gave no result.
-# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+# web-animations of the Web Platform Tests: 3801 of 4082 tests in 137 files pass. 73 files are clean, 0 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
 web-animations/animation-model/animation-types/accumulation-per-property-001.html 346/357
   - background-color supports animating as color of rgb() with overflowed  from and to values: assert_equals: The value should be rgb(255, 128, 255) at 500ms expected "rgb(255, 128, 255)" but got "rgb(192, 128, 192)"
   - border-bottom-color supports animating as color of rgb() with overflowed  from and to values: assert_equals: The value should be rgb(255, 128, 255) at 500ms expected "rgb(255, 128, 255)" but got "rgb(192, 128, 192)"
@@ -58,19 +58,22 @@ web-animations/animation-model/keyframe-effects/effect-value-replaced-animations
 web-animations/animation-model/keyframe-effects/effect-value-step-easing-reversed-direction.html 2/2
 web-animations/animation-model/keyframe-effects/effect-value-transformed-distance.html 28/28
 web-animations/animation-model/keyframe-effects/keyframe-exceptions.html 3/3
-web-animations/idlharness.window.html 0/1
-  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/web-animations.idl."
+web-animations/idlharness.window.html 149/218
+  - AnimationTimeline interface object length: assert_equals: wrong value for AnimationTimeline.length expected 0 but got 1
+  - AnimationTimeline interface: attribute currentTime: assert_throws_js: getting property on prototype object must throw TypeError function "function bound () {     [native code] }" did not throw
+  - AnimationTimeline interface: attribute duration: assert_throws_js: getting property on prototype object must throw TypeError function "function bound () {     [native code] }" did not throw
+  - and 66 more
 web-animations/interfaces/Animatable/animate-no-browsing-context.html 1/4
   - Element.animate() creates an animation with the correct timeline when called on an element in a document without a browsing context: assert_not_equals: Animation timeline should NOT be the same timeline as the default document timeline for the current document got disallowed value object "[object DocumentTimeline]"
-  - The timeline associated with an animation trigger on an element in a document without a browsing context is inactive: assert_equals: Document timeline time should be null expected (object) null but got (number) 50.092
+  - The timeline associated with an animation trigger on an element in a document without a browsing context is inactive: assert_equals: Document timeline time should be null expected (object) null but got (number) 168.72
   - Replacing the timeline of an animation targetting an element in a document without a browsing context leaves it in the pending state: assert_true: The animation should still be pending after replacing the document timeline expected true got false
 web-animations/interfaces/Animatable/animate.html 150/153
   - Element.animate() creates an Animation object in the relevant realm of the target element: assert_equals: The prototype of the created Animation is that defined on the relevant global for the target element expected object "[object Animation]" but got object "[object Animation]"
   - Element.animate() creates an Animation object with a KeyframeEffect that is created in the relevant realm of the target element: assert_equals: The prototype of the created KeyframeEffect is that defined on the relevant global for the target element expected object "[object KeyframeEffect]" but got object "[object KeyframeEffec
   - Element.animate() accepts a single keyframe sequence with a single calc() offset: The provided double value is non-finite.
 web-animations/interfaces/Animatable/getAnimations-iframe.html 0/2
-  - Calling Element.getAnimations updates layout of parent frame if needed: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 128, 0)"
-  - Calling Document.getAnimations updates layout of parent frame if needed: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 128, 0)"
+  - Calling Element.getAnimations updates layout of parent frame if needed: assert_equals: expected 1 but got 0
+  - Calling Document.getAnimations updates layout of parent frame if needed: assert_equals: expected 1 but got 0
 web-animations/interfaces/Animatable/getAnimations-pseudoElement-option-on-view-transition.html 0/1
   - Returns view transition animations with pseudoElement option: promise_test: Unhandled rejection with value: object "TypeError: not a function"
 web-animations/interfaces/Animatable/getAnimations.html 31/34
@@ -249,7 +252,7 @@ web-animations/timing-model/animations/setting-the-start-time-of-an-animation.ht
   - Validate different value types that can be used to set start time: assert_throws_js: function "() => {     animation.startTime = CSSNumericValue.parse("30%");   }" threw object "ReferenceError: CSSNumericValue is not defined" ("ReferenceError") expected instance of f
 web-animations/timing-model/animations/setting-the-target-effect-of-an-animation.html 7/7
 web-animations/timing-model/animations/setting-the-timeline-of-an-animation.html 16/16
-web-animations/timing-model/animations/start-time-compat.html 0/1 [error: Unhandled rejection: assert_approx_equals: during the second page rendering update expected 140.83866666666668 +/- 0.001 but got 157.50633333333332]
+web-animations/timing-model/animations/start-time-compat.html 0/1 [error: Unhandled rejection: assert_approx_equals: during the second page rendering update expected 112.519 +/- 0.001 but got 113.885]
   - Checking the start time of animations started at various times between two page rendering updates: Test timed out
 web-animations/timing-model/animations/the-current-time-of-an-animation.html 5/5
 web-animations/timing-model/animations/updating-the-finished-state.html 26/27

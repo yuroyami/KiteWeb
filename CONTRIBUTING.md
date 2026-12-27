@@ -40,6 +40,8 @@ The tests need a checkout of [wpt](https://github.com/web-platform-tests/wpt). T
 KITEWEB_WPT=/path/to/wpt KITEWEB_WPT_FOLDERS="dom html/syntax" ./kotlin test -p jvm -m kiteweb-engine --include-classes='*WptTest'
 ```
 
+`wpt/run.sh` does the same with less to type, and also runs the tests through the network and those that compare pictures. `tools/chrome_wpt.cjs` tells what Chrome says to the same tests.
+
 ## Public API
 
 Every module uses the explicit API mode of Kotlin, so each public declaration states its visibility and its type.

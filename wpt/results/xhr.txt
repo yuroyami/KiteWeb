@@ -1,4 +1,4 @@
-# xhr of the Web Platform Tests: 1443 of 1754 tests in 439 files pass. 322 files are clean, 3 gave no result.
+# xhr of the Web Platform Tests: 1743 of 2108 tests in 439 files pass. 324 files are clean, 3 gave no result.
 # Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
 xhr/XMLHttpRequest-withCredentials.any.html 5/5
 xhr/XMLHttpRequest-withCredentials.any.worker.html 5/5
@@ -101,8 +101,7 @@ xhr/access-control-preflight-request-must-not-contain-cookie.htm 1/1
 xhr/access-control-preflight-sync-header-denied.htm 1/1
 xhr/access-control-preflight-sync-method-denied.htm 1/1
 xhr/access-control-preflight-sync-not-supported.htm 1/1
-xhr/access-control-recursive-failed-request.htm 0/1 [timeout]
-  - Recursively repeated CORS requests with failed preflights should never result in unexpected behavior: Test timed out
+xhr/access-control-recursive-failed-request.htm 1/1
 xhr/access-control-response-with-body-sync.htm 1/1
 xhr/access-control-response-with-body.htm 1/1
 xhr/access-control-response-with-exposed-headers.htm 1/1
@@ -152,8 +151,7 @@ xhr/event-abort.any.html 1/1
 xhr/event-abort.any.worker.html 1/1
 xhr/event-error-order.sub.html 0/1
   - XMLHttpRequest: event - error (order of events): assert_equals: expected "upload.error(0,0,false)" but got "error(0,0,false)"
-xhr/event-error.sub.any.html 1/2 [timeout]
-  - onerror should be called: Test timed out
+xhr/event-error.sub.any.html 2/2
 xhr/event-error.sub.any.worker.html 2/2
 xhr/event-load.any.html 1/1
 xhr/event-load.any.worker.html 1/1
@@ -210,9 +208,9 @@ xhr/formdata/has.any.worker.html 3/3
 xhr/formdata/iteration.any.html 3/3
 xhr/formdata/iteration.any.worker.html 3/3
 xhr/formdata/set-blob.any.html 5/6
-  - file with lastModified and custom name: assert_equals: lastModified should be 123 expected 123 but got 1798362930677
+  - file with lastModified and custom name: assert_equals: lastModified should be 123 expected 123 but got 1798369845260
 xhr/formdata/set-blob.any.worker.html 5/6
-  - file with lastModified and custom name: assert_equals: lastModified should be 123 expected 123 but got 1798362930816
+  - file with lastModified and custom name: assert_equals: lastModified should be 123 expected 123 but got 1798369845284
 xhr/formdata/set-formelement.html 8/8
 xhr/formdata/set.any.html 7/7
 xhr/formdata/set.any.worker.html 7/7
@@ -221,7 +219,7 @@ xhr/getallresponseheaders-after-reuse.html 0/1
   - getAllResponseHeaders() must not return the previous response's headers: promise_test: Unhandled rejection with value: object "Error: unexpected error loading resources/headers-basic.asis"
 xhr/getallresponseheaders-cookies.htm 1/1
 xhr/getallresponseheaders-status.htm 1/1
-xhr/getallresponseheaders.htm 0/7
+xhr/getallresponseheaders.htm 0/7 [timeout]
   - XMLHttpRequest: getAllResponseHeaders(): assert_unreached: unexpected error Reached unreachable code
   - XMLHttpRequest: getAllResponseHeaders() 1: assert_unreached: unexpected error Reached unreachable code
   - XMLHttpRequest: getAllResponseHeaders() 2: assert_unreached: unexpected error Reached unreachable code
@@ -252,10 +250,16 @@ xhr/headers-normalize-response.htm 11/15
   - Header value: hello\0world: assert_throws_dom: function "() => client.send()" did not throw
   - and 1 more
 xhr/historical.html 3/3
-xhr/idlharness.any.html 0/1
-  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/dom.idl."
-xhr/idlharness.any.worker.html 0/1
-  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/html.idl."
+xhr/idlharness.any.html 164/196
+  - XMLHttpRequestEventTarget interface: attribute onloadstart: assert_throws_js: getting property on prototype object must throw TypeError function "function bound () {     [native code] }" did not throw
+  - XMLHttpRequestEventTarget interface: attribute onprogress: assert_throws_js: getting property on prototype object must throw TypeError function "function bound () {     [native code] }" did not throw
+  - XMLHttpRequestEventTarget interface: attribute onabort: assert_throws_js: getting property on prototype object must throw TypeError function "function bound () {     [native code] }" did not throw
+  - and 29 more
+xhr/idlharness.any.worker.html 134/160
+  - XMLHttpRequestEventTarget interface: attribute onloadstart: assert_throws_js: getting property on prototype object must throw TypeError function "function bound () {     [native code] }" did not throw
+  - XMLHttpRequestEventTarget interface: attribute onprogress: assert_throws_js: getting property on prototype object must throw TypeError function "function bound () {     [native code] }" did not throw
+  - XMLHttpRequestEventTarget interface: attribute onabort: assert_throws_js: getting property on prototype object must throw TypeError function "function bound () {     [native code] }" did not throw
+  - and 23 more
 xhr/json.any.html 6/6
 xhr/json.any.worker.html 6/6
 xhr/loadstart-and-state.html 2/2
@@ -297,8 +301,8 @@ xhr/open-url-multi-window-2.htm 0/1
   - XMLHttpRequest: open() resolving URLs (multi-Window; 2; evil): assert_throws_dom: open() when associated document's IFRAME is removed function "function() {             client.open("GET", "folder.txt")           }" did not throw
 xhr/open-url-multi-window-3.htm 0/1
   - XMLHttpRequest: open() resolving URLs (multi-Window; 3; evil): assert_throws_dom: send() when associated document's IFRAME is removed function "function() {             client.send(null)           }" did not throw
-xhr/open-url-multi-window-4.htm 0/1
-  - XMLHttpRequest: open() resolving URLs (multi-Window; 4; evil): assert_equals: responseText is empty on inactive document error condition expected "" but got "bottom\n"
+xhr/open-url-multi-window-4.htm 0/1 [timeout]
+  - XMLHttpRequest: open() resolving URLs (multi-Window; 4; evil): Test timed out
 xhr/open-url-multi-window-5.htm 0/1
   - XMLHttpRequest: open() resolving URLs (multi-Window; 5): assert_throws_dom: function "function() {client.open("GET", "...") }" did not throw
 xhr/open-url-multi-window-6.htm 0/1 [timeout]
@@ -341,7 +345,8 @@ xhr/progressevent-constructor.any.html 10/10
 xhr/progressevent-constructor.any.worker.html 10/10
 xhr/progressevent-interface.html 6/7
   - The ProgressEvent interface: assert_equals: expected 1 but got 2
-xhr/request-content-length.any.html 2/2
+xhr/request-content-length.any.html 1/2
+  - Uploads need to set the Content-Length header: assert_true: expected true got false
 xhr/request-content-length.any.worker.html 2/2
 xhr/response-body-errors.any.html 2/2
 xhr/response-body-errors.any.worker.html 2/2
@@ -418,17 +423,17 @@ xhr/send-after-setting-document-domain.htm 1/3
 xhr/send-authentication-basic-cors-not-enabled.htm 1/1
 xhr/send-authentication-basic-cors.htm 1/1
 xhr/send-authentication-basic-repeat-no-args.htm 0/1
-  - XMLHttpRequest: send() - "Basic" authenticated requests with user name and password passed to open() in first request, without in second: assert_equals: expected "e98dbf05-b1e4-4248-9f00-930b00b3d79c\npass" but got "FAIL (did not authorize)"
+  - XMLHttpRequest: send() - "Basic" authenticated requests with user name and password passed to open() in first request, without in second: assert_equals: expected "23acc3cb-5f6d-4a65-9975-8119543dbc5d\npass" but got "FAIL (did not authorize)"
 xhr/send-authentication-basic-setrequestheader-and-arguments.htm 1/1
 xhr/send-authentication-basic-setrequestheader-existing-session.htm 0/1
   - XMLHttpRequest: send() - "Basic" authenticated request using setRequestHeader() when there is an existing session: assert_true: responseText should contain the right user and password expected true got false
 xhr/send-authentication-basic-setrequestheader.htm 1/1
 xhr/send-authentication-basic.htm 0/1
-  - XMLHttpRequest: send() - "Basic" authenticated requests with user name and password passed to open(): assert_equals: expected "e52a0677-13ba-430f-8511-26e2bc58edf8\npass" but got "FAIL (should be transparent)"
+  - XMLHttpRequest: send() - "Basic" authenticated requests with user name and password passed to open(): assert_equals: expected "d03361c8-c939-46d5-95a2-8fb9d981f4a8\npass" but got "FAIL (should be transparent)"
 xhr/send-authentication-competing-names-passwords.htm 0/13
-  - XMLHttpRequest user/pass options: user in open(): assert_equals: responseText should contain the right user and password expected "7c29a123-159a-4282-839e-1bb9896b7f98\n" but got "FAIL (should be transparent)"
-  - XMLHttpRequest user/pass options: user/pass in open(): assert_equals: responseText should contain the right user and password expected "40646272-32d2-46f4-81ca-f927f64e65ac\nc7a4140b-0225-480b-bebe-779a0db00dd5" but got "FAIL (should be transparent)"
-  - XMLHttpRequest user/pass options: another user/pass in open(); must override cached credentials from previous test: assert_equals: responseText should contain the right user and password expected "9fb5482f-7395-4f7f-8c3f-7db095de897d\n634e8a8d-5c39-475a-a122-ae8aec073bf6" but got "FAIL (should be transparent)"
+  - XMLHttpRequest user/pass options: user in open(): assert_equals: responseText should contain the right user and password expected "a295d69a-5783-4576-b8b9-9398045caddb\n" but got "FAIL (should be transparent)"
+  - XMLHttpRequest user/pass options: user/pass in open(): assert_equals: responseText should contain the right user and password expected "74c8f3fb-9799-40bb-9e52-51d55d80d2b1\ndccf16e8-c0fa-4329-bcb0-b1b7249e2409" but got "FAIL (should be transparent)"
+  - XMLHttpRequest user/pass options: another user/pass in open(); must override cached credentials from previous test: assert_equals: responseText should contain the right user and password expected "72570b1a-7bc8-422b-9794-bb60571b7751\n4ce68107-96e4-404f-b0d8-28f3fa3adf32" but got "FAIL (should be transparent)"
   - and 10 more
 xhr/send-authentication-cors-basic-setrequestheader.htm 1/1
 xhr/send-authentication-cors-setrequestheader-no-cred.htm 1/2
@@ -466,8 +471,7 @@ xhr/send-data-sharedarraybuffer.any.worker.html 0/14
   - sending a Int8Array backed by a SharedArrayBuffer: WebAssembly is not defined
   - sending a Uint8Array backed by a SharedArrayBuffer: WebAssembly is not defined
   - and 11 more
-xhr/send-data-string-invalid-unicode.any.html 8/9
-  - invalid unicode '\u{d83d}' should be fixed with replacement character: assert_equals: status should be 200 expected 200 but got 0
+xhr/send-data-string-invalid-unicode.any.html 9/9
 xhr/send-data-string-invalid-unicode.any.worker.html 9/9
 xhr/send-data-unexpected-tostring.htm 2/3
   - send() called from data stringification: assert_throws_dom: function "function(){       client.send(objSendsOnStringification)     }" did not throw

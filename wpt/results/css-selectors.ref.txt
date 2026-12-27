@@ -1,4 +1,4 @@
-# css/selectors, reference tests: 195 of 230 look the same as their reference.
+# css/selectors, reference tests: 196 of 230 look the same as their reference.
 # Made by RefTest.
 ok   css/selectors/caret-color-visited-inheritance.html
 ok   css/selectors/child-indexed-no-parent.html
@@ -181,7 +181,7 @@ FAIL css/selectors/remove-hovered-element.html [still waits]
 ok   css/selectors/root-siblings.html
 ok   css/selectors/scope-without-scoping.html
 FAIL css/selectors/selection-image-001.html [looks like selection-image-001-noref.html]
-FAIL css/selectors/selection-image-002.html [looks like selection-image-001-no-selection-noref.html]
+ok   css/selectors/selection-image-002.html
 ok   css/selectors/selector-placeholder-shown-type-change-001.html
 FAIL css/selectors/selector-placeholder-shown-type-change-002.html [782 pixels differ, by 255 at most]
 FAIL css/selectors/selector-placeholder-shown-type-change-003.html [782 pixels differ, by 255 at most]

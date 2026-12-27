@@ -1,4 +1,4 @@
-# css/css-ui, reference tests: 343 of 957 look the same as their reference.
+# css/css-ui, reference tests: 344 of 957 look the same as their reference.
 # Made by RefTest.
 ok   css/css-ui/accent-color-checkbox-checked-001.html
 FAIL css/css-ui/accent-color-currentcolor-color-accentcolor-rendering-dynamic.html [21390 pixels differ, by 117 at most]
@@ -905,7 +905,7 @@ ok   css/css-ui/outline-024.html
 ok   css/css-ui/outline-025.html
 ok   css/css-ui/outline-026.html
 ok   css/css-ui/outline-027.html
-FAIL css/css-ui/outline-028.html [1452 pixels differ, by 255 at most]
+ok   css/css-ui/outline-028.html
 ok   css/css-ui/outline-auto-dynamic-change.html
 ok   css/css-ui/outline-auto-width-001.html
 ok   css/css-ui/outline-color-001.html

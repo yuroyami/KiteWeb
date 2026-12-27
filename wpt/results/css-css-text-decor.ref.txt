@@ -1,7 +1,7 @@
-# css/css-text-decor, reference tests: 133 of 340 look the same as their reference.
+# css/css-text-decor, reference tests: 132 of 340 look the same as their reference.
 # Made by RefTest.
 ok   css/css-text-decor/decorating-box/text-decoration-decorating-box-thickness-001.html
-FAIL css/css-text-decor/invalidation/selection-pseudo-with-decoration-invalidation-001.html [4796 pixels differ, by 255 at most]
+FAIL css/css-text-decor/invalidation/selection-pseudo-with-decoration-invalidation-001.html [4798 pixels differ, by 255 at most]
 FAIL css/css-text-decor/invalidation/selection-pseudo-with-decoration-invalidation-002.html [479 pixels differ, by 255 at most]
 ok   css/css-text-decor/invalidation/text-decoration-inset-invalidation.html
 ok   css/css-text-decor/invalidation/text-decoration-invalidation-dashed.html
@@ -14,7 +14,7 @@ ok   css/css-text-decor/ruby-text-decoration-01.html
 ok   css/css-text-decor/text-combine-emphasis.html
 ok   css/css-text-decor/text-decoration-color-recalc-002.html
 ok   css/css-text-decor/text-decoration-color-recalc.html
-ok   css/css-text-decor/text-decoration-color-selection-pseudo-01.html
+FAIL css/css-text-decor/text-decoration-color-selection-pseudo-01.html [4026 pixels differ, by 82 at most]
 FAIL css/css-text-decor/text-decoration-color.html [287 pixels differ, by 238 at most]
 ok   css/css-text-decor/text-decoration-decorating-box-001.html
 ok   css/css-text-decor/text-decoration-decorating-box-002.html
@@ -120,8 +120,8 @@ FAIL css/css-text-decor/text-decoration-skip-spaces-004.html [1745 pixels differ
 FAIL css/css-text-decor/text-decoration-skip-spaces-005.html [66 pixels differ, by 255 at most]
 FAIL css/css-text-decor/text-decoration-skip-spaces-006.html [1745 pixels differ, by 255 at most]
 FAIL css/css-text-decor/text-decoration-skip-spaces-007.html [54 pixels differ, by 255 at most]
-FAIL css/css-text-decor/text-decoration-skip-spaces-008.html [1505 pixels differ, by 255 at most]
-FAIL css/css-text-decor/text-decoration-skip-spaces-009.html [54 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-skip-spaces-008.html [1643 pixels differ, by 255 at most]
+FAIL css/css-text-decor/text-decoration-skip-spaces-009.html [186 pixels differ, by 211 at most]
 ok   css/css-text-decor/text-decoration-style-multiple.html
 ok   css/css-text-decor/text-decoration-style-recalc.html
 ok   css/css-text-decor/text-decoration-subelements-001.html

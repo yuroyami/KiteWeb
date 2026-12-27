@@ -1,4 +1,4 @@
-# workers of the Web Platform Tests: 1156 of 1288 tests in 304 files pass. 233 files are clean, 9 gave no result.
+# workers of the Web Platform Tests: 1158 of 1289 tests in 304 files pass. 234 files are clean, 8 gave no result.
 # Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
 workers/SharedWorker-constructor.html 7/7
 workers/SharedWorker-creator-gone-broadcastchannel.https.window.html?extendedLifetime=false 2/2
@@ -15,12 +15,12 @@ workers/SharedWorker-exception.html 1/1
 workers/SharedWorker-extendedLifetime-blob.html 0/1 [timeout]
   - Blob URL SharedWorker should survive across navigations with extendedLifetime: Test timed out
 workers/SharedWorker-extendedLifetime-data.html 0/1
-  - Data URL SharedWorker should survive across navigations with extendedLifetime: assert_equals: expected (string) "a3a62074-48cd-4961-9ba4-6edde5602a86" but got (object) null
+  - Data URL SharedWorker should survive across navigations with extendedLifetime: assert_equals: expected (string) "b33f0e7f-1142-40a0-970f-a9bc003d27c4" but got (object) null
 workers/SharedWorker-extendedLifetime-named-module.html 0/2
-  - Named SharedWorker should survive across navigations with extendedLifetime: assert_equals: expected (string) "2a9b8800-f18f-43f3-999c-dd0db48e331a" but got (object) null
-  - Module SharedWorker should survive across navigations with extendedLifetime: assert_equals: expected (string) "9996a6fd-de78-4fc7-976a-c924f7d169a4" but got (object) null
+  - Named SharedWorker should survive across navigations with extendedLifetime: assert_equals: expected (string) "61834139-812c-4bdb-a947-51087b24f833" but got (object) null
+  - Module SharedWorker should survive across navigations with extendedLifetime: assert_equals: expected (string) "d8974957-cf57-4d03-90a3-73594872c709" but got (object) null
 workers/SharedWorker-extendedLifetime.html 0/1
-  - SharedWorker lifetime should be extended with extendedLifetime: assert_equals: expected (string) "29e22cd8-22f8-4be7-bad0-cf71b2a5481b" but got (object) null
+  - SharedWorker lifetime should be extended with extendedLifetime: assert_equals: expected (string) "b8c4d832-fc0c-4ea2-9247-7430bf0387c3" but got (object) null
 workers/SharedWorker-script-error.html 2/2
 workers/SharedWorker-simple.html 1/1
 workers/SharedWorkerPerformanceNow.html 0/1 [timeout]
@@ -232,27 +232,27 @@ workers/interfaces/WorkerUtils/importScripts/010.html 1/1
 workers/interfaces/WorkerUtils/importScripts/011.html 1/1
 workers/interfaces/WorkerUtils/importScripts/012.html 1/1
 workers/interfaces/WorkerUtils/importScripts/blob-url.worker.html 2/3
-  - Revoking a blob URL in an earlier script will not fail: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'blob:http://web-platform.test:8000/f08be34a-53ed-48bd-a4a4-57415e7fad17' failed to load.
+  - Revoking a blob URL in an earlier script will not fail: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'blob:http://web-platform.test:8000/02ae2f23-c23f-4d51-aeda-05f8e5b410df' failed to load.
 workers/interfaces/WorkerUtils/importScripts/catch.sub.any.worker.html 2/6
   - Cross-origin syntax error: assert_throws_dom: function "function() {     importScripts(crossOrigin +                   "/workers/modules/resources/syntax-error.js");   }" threw object "SyntaxError: unexpected token in expressio
   - Cross-origin throw: assert_throws_dom: function "function() {     importScripts(crossOrigin +                   "/workers/modules/resources/throw.js");   }" threw object "Error: custom message" that is not a DOMException
   - Redirect-to-cross-origin syntax error: assert_throws_dom: function "function() {     importScripts(redirectToCrossOrigin +                   "/workers/modules/resources/syntax-error.js");   }" threw object "SyntaxError: unexpected token in
   - and 1 more
 workers/interfaces/WorkerUtils/importScripts/report-error-cross-origin.sub.any.worker.html 1/4
-  - WorkerGlobalScope error event: error: assert_equals: e.error should be a DOMException expected function "class DOMException {   #name; #message;   constructor(message = '', name = 'Error') {     this.#message = str(message);     if (isObj
+  - WorkerGlobalScope error event: error: assert_equals: e.error should be a DOMException expected function "function DOMException() {     [native code] }" but got function "function SyntaxError() {     [native code] }"
   - WorkerGlobalScope error event: filename: assert_equals: expected "http://web-platform.test:8000/workers/interfaces/WorkerUtils/importScripts/report-error-helper.js" but got "https://not-web-platform.test:8443/workers/modules/resources/syntax
   - WorkerGlobalScope error event: lineno: assert_equals: expected 8 but got 1
 workers/interfaces/WorkerUtils/importScripts/report-error-redirect-to-cross-origin.sub.any.worker.html 1/4
-  - WorkerGlobalScope error event: error: assert_equals: e.error should be a DOMException expected function "class DOMException {   #name; #message;   constructor(message = '', name = 'Error') {     this.#message = str(message);     if (isObj
+  - WorkerGlobalScope error event: error: assert_equals: e.error should be a DOMException expected function "function DOMException() {     [native code] }" but got function "function SyntaxError() {     [native code] }"
   - WorkerGlobalScope error event: filename: assert_equals: expected "http://web-platform.test:8000/workers/interfaces/WorkerUtils/importScripts/report-error-helper.js" but got "http://web-platform.test:8000/common/redirect.py?location=https://n
   - WorkerGlobalScope error event: lineno: assert_equals: expected 8 but got 1
 workers/interfaces/WorkerUtils/importScripts/report-error-same-origin.sub.any.worker.html 4/4
 workers/interfaces/WorkerUtils/importScripts/report-error-setTimeout-cross-origin.sub.any.worker.html 1/4
-  - WorkerGlobalScope error event: error: assert_equals: e.error should be a DOMException expected function "class DOMException {   #name; #message;   constructor(message = '', name = 'Error') {     this.#message = str(message);     if (isObj
+  - WorkerGlobalScope error event: error: assert_equals: e.error should be a DOMException expected function "function DOMException() {     [native code] }" but got function "function SyntaxError() {     [native code] }"
   - WorkerGlobalScope error event: filename: assert_equals: expected "http://web-platform.test:8000/workers/interfaces/WorkerUtils/importScripts/report-error-helper.js" but got "https://not-web-platform.test:8443/workers/modules/resources/syntax
   - WorkerGlobalScope error event: lineno: assert_equals: expected 8 but got 1
 workers/interfaces/WorkerUtils/importScripts/report-error-setTimeout-redirect-to-cross-origin.sub.any.worker.html 1/4
-  - WorkerGlobalScope error event: error: assert_equals: e.error should be a DOMException expected function "class DOMException {   #name; #message;   constructor(message = '', name = 'Error') {     this.#message = str(message);     if (isObj
+  - WorkerGlobalScope error event: error: assert_equals: e.error should be a DOMException expected function "function DOMException() {     [native code] }" but got function "function SyntaxError() {     [native code] }"
   - WorkerGlobalScope error event: filename: assert_equals: expected "http://web-platform.test:8000/workers/interfaces/WorkerUtils/importScripts/report-error-helper.js" but got "http://web-platform.test:8000/common/redirect.py?location=https://n
   - WorkerGlobalScope error event: lineno: assert_equals: expected 8 but got 1
 workers/interfaces/WorkerUtils/importScripts/report-error-setTimeout-same-origin.sub.any.worker.html 4/4
@@ -351,12 +351,12 @@ workers/semantics/interface-objects/002.worker.html 30/30
 workers/semantics/multiple-workers/001.html 2/2
 workers/semantics/multiple-workers/002.html 1/1
 workers/semantics/multiple-workers/003.html 1/1
-workers/semantics/multiple-workers/004.html 0/0 [no result; http://web-platform.test:8000/workers/semantics/multiple-workers/004.html]
+workers/semantics/multiple-workers/004.html 1/1
 workers/semantics/multiple-workers/008.html 1/1
 workers/semantics/multiple-workers/exposure.any.html 2/2
 workers/semantics/multiple-workers/exposure.any.worker.html 2/2
 workers/semantics/navigation/001.html 0/1
-  - navigating: Uncaught Error: assert_greater_than: expected a number greater than 1798363136964 but got 1798363136862
+  - navigating: Uncaught Error: assert_greater_than: expected a number greater than 1798370013124 but got 1798370013097
 workers/semantics/navigation/002.html 1/1
 workers/semantics/reporting-errors/001.html 1/1
 workers/semantics/reporting-errors/002.html 1/1
@@ -365,15 +365,15 @@ workers/semantics/reporting-errors/004.html 1/1
 workers/semantics/run-a-worker/001.html 1/1
 workers/semantics/run-a-worker/002.html 1/1
 workers/semantics/run-a-worker/003.html 2/2
-workers/semantics/structured-clone/dedicated.html 146/152
+workers/semantics/structured-clone/dedicated.html 147/152
   - Growable SharedArrayBuffer: promise_test: Unhandled rejection with value: object "TypeError: not a function"
   - Serializing OOB TypedArray throws: assert_unreached: Should have rejected: undefined Reached unreachable code
-  - OffscreenCanvas: promise_test: Unhandled rejection with value: object "TypeError: not a function"
-  - and 3 more
+  - Length-tracking TypedArray is transferable: assert_equals: expected 32 but got 16
+  - and 2 more
 workers/semantics/structured-clone/shared.html 146/152
   - Growable SharedArrayBuffer: promise_test: Unhandled rejection with value: object "TypeError: not a function"
   - Serializing OOB TypedArray throws: assert_unreached: Should have rejected: undefined Reached unreachable code
-  - OffscreenCanvas: assert_equals: expected "Relayed messageerror." but got "not a function"
+  - OffscreenCanvas: assert_equals: expected (string) "Relayed messageerror." but got (undefined) undefined
   - and 3 more
 workers/semantics/xhr/001.html 0/1
   - async XMLHttpRequest in dedicated worker: assert_equals: expected "" but got "responseXML was not null. "
