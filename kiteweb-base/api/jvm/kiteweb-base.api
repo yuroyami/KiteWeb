@@ -34,6 +34,42 @@ public final class io/github/yuroyami/kiteweb/base/Bidi {
 	public final fun resolveLevels ([II)[I
 }
 
+public final class io/github/yuroyami/kiteweb/base/ContentPolicy {
+	public static final field Companion Lio/github/yuroyami/kiteweb/base/ContentPolicy$Companion;
+	public final fun allows (Ljava/lang/String;Lio/github/yuroyami/kiteweb/base/KiteUrl;Ljava/lang/String;Ljava/lang/String;Z)Z
+	public static synthetic fun allows$default (Lio/github/yuroyami/kiteweb/base/ContentPolicy;Ljava/lang/String;Lio/github/yuroyami/kiteweb/base/KiteUrl;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Z
+	public final fun allowsInline (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/yuroyami/kiteweb/base/ContentPolicy$Inline;Z)Z
+	public static synthetic fun allowsInline$default (Lio/github/yuroyami/kiteweb/base/ContentPolicy;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/yuroyami/kiteweb/base/ContentPolicy$Inline;ZILjava/lang/Object;)Z
+	public final fun getAllowsEval ()Z
+	public final fun getDirectives ()Ljava/util/Map;
+	public final fun getText ()Ljava/lang/String;
+	public final fun hop (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;
+	public final fun isReport ()Z
+	public final fun quotes (Ljava/lang/String;)Z
+	public final fun sources (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class io/github/yuroyami/kiteweb/base/ContentPolicy$Companion {
+	public final fun ancestors (Ljava/util/List;Ljava/util/List;)Ljava/lang/Boolean;
+	public final fun broken (Ljava/lang/String;Lio/github/yuroyami/kiteweb/base/KiteUrl;)Ljava/util/List;
+	public final fun isWhole (Ljava/lang/String;[B)Z
+	public final fun matches (Ljava/util/List;Lio/github/yuroyami/kiteweb/base/KiteUrl;Ljava/lang/String;Z)Z
+	public final fun of (Ljava/util/List;Ljava/lang/String;)Ljava/util/List;
+	public final fun parse (Ljava/lang/String;ZLjava/lang/String;)Ljava/util/List;
+	public final fun read (Ljava/lang/String;)Ljava/util/List;
+	public final fun sandbox (Ljava/util/List;)Ljava/util/Set;
+	public final fun write (Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/base/ContentPolicy$Inline : java/lang/Enum {
+	public static final field ADDRESS Lio/github/yuroyami/kiteweb/base/ContentPolicy$Inline;
+	public static final field ATTRIBUTE Lio/github/yuroyami/kiteweb/base/ContentPolicy$Inline;
+	public static final field ELEMENT Lio/github/yuroyami/kiteweb/base/ContentPolicy$Inline;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/base/ContentPolicy$Inline;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/base/ContentPolicy$Inline;
+}
+
 public final class io/github/yuroyami/kiteweb/base/CssToken {
 	public static final field Companion Lio/github/yuroyami/kiteweb/base/CssToken$Companion;
 	public fun <init> (Lio/github/yuroyami/kiteweb/base/CssTokenType;Ljava/lang/String;DZZLjava/util/List;II)V
@@ -130,6 +166,10 @@ public final class io/github/yuroyami/kiteweb/base/EncodingSniffer$Source : java
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/base/EncodingSniffer$Source;
 	public static fun values ()[Lio/github/yuroyami/kiteweb/base/EncodingSniffer$Source;
+}
+
+public final class io/github/yuroyami/kiteweb/base/HashesKt {
+	public static final fun digest (Ljava/lang/String;[B)[B
 }
 
 public final class io/github/yuroyami/kiteweb/base/Idna {

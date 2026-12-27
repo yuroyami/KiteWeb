@@ -38,6 +38,8 @@ function pack(value, ports = [], link = null) {
     if (v instanceof ImageBitmap) { const [w, h, foreign, b] = H.bitmapOut(v); return { t: 'I', w, h, foreign, at: put(new Uint8Array(b)) }; }
     if (v instanceof OffscreenCanvas) { if (!link) throw err('DataCloneError', 'An OffscreenCanvas cannot be stored.'); return { t: 'O', v: H.canvasOut(v) }; }
     if (v instanceof MessagePort) return { t: 'p', v: portOut(link, v) };
+    if (streamPorts.has(v)) return { t: 'S', k: hasRecord(v, 'readable') ? 1 : 2, v: portOut(link, streamPorts.get(v)) };
+    if (hasRecord(v, 'transform')) return { t: 'T', v: [plain(v.readable), plain(v.writable)] };
     if (v instanceof DOMException) return { t: 'D', k: v.name, s: v.message, q: v instanceof G.QuotaExceededError ? [v.quota, v.requested] : undefined };
     if (v instanceof Error) return { t: 'e', k: v.name, s: getOwnPropertyDescriptor(v, 'message') ? v.message : undefined, stack: str(v.stack ?? ''), c: 'cause' in v ? plain(v.cause) : undefined };
     const k = keys(v); return { t: 'o', k, v: k.map(x => plain(v[x])) };
@@ -75,6 +77,8 @@ function unpack(text, buffer, link = null) {
       case 'I': return H.bitmapIn(d.w, d.h, d.foreign, cut(d.at));
       case 'O': return H.canvasIn(...d.v);
       case 'p': return portIn(link, d.v);
+      case 'S': return (d.k === 1 ? readableOver : writableOver)(portIn(link, d.v));
+      case 'T': return throughOf(...d.v.map(plain));
       case 'D': return d.q ? new QuotaExceededError(d.s, { quota: d.q[0] ?? undefined, requested: d.q[1] ?? undefined }) : new DOMException(d.s, d.k);
       case 'e': { const e = new (errorTypes[d.k] ?? Error)(d.s); defineProperty(e, 'stack', { value: d.stack, writable: true, configurable: true }); return e; }
       default: return {};
@@ -254,6 +258,7 @@ if (!H.isWorker()) {
 const kindOfWorker = H.isWorker();
 if (kindOfWorker) {
   const isShared = kindOfWorker.startsWith('shared'), isModule = kindOfWorker.endsWith('module');
+  for (const n of ['ServiceWorkerGlobalScope', isShared ? 'DedicatedWorkerGlobalScope' : 'SharedWorkerGlobalScope']) delete G[n];
   const S = WorkerGlobalScope.prototype, D = (isShared ? SharedWorkerGlobalScope : DedicatedWorkerGlobalScope).prototype;
   const address = new URL(H.address());
   const location = create(WorkerLocation.prototype), name = H.workerName();

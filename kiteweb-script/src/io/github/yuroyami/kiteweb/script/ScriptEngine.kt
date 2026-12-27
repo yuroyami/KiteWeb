@@ -245,6 +245,25 @@ public class ScriptEngine(
         return answer(enter(Export.EVAL, realm, 0, line))
     }
 
+    /** Compiles a script so that [run] can start it quickly in any realm of any engine of this version. Do this before a foreign script ran in the engine. */
+    public fun compile(realm: Int, code: String, name: String): ByteArray {
+        transferUsed = 0
+        putText(io, code)
+        putText(io + 16, name)
+        val status = enter(Export.EVAL, realm, 4, 1)
+        if (status != 0) answer(status)
+        val at = int(io)
+        val bytes = block.getBytes(at, block.getInt(io + 12))
+        enter(Export.FREE, at)
+        return bytes
+    }
+
+    /** Runs what [compile] made. The bytes are trusted like the engine itself, so they never come from a page. */
+    public fun run(realm: Int, compiled: ByteArray): Any? {
+        put(io, ScriptBytes(compiled))
+        return answer(enter(Export.EVAL, realm, 8, 1))
+    }
+
     /** Compiles a module without its imports. They have to be compiled before [runModule]. */
     public fun compileModule(realm: Int, code: String, name: String, line: Int = 1): CompiledModule {
         transferUsed = 0

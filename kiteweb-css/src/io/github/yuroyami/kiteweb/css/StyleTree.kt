@@ -82,6 +82,9 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
     public var pageUrl: String? = null
     /** Whether `style` attributes count. A page can forbid them. */
     public var allowsInlineStyles: Boolean = true
+    /** Asked before a `style` attribute counts. Changes that scripts make through the object behind it always count. */
+    public var inlineGuard: ((KiteElement, String) -> Boolean)? = null
+    private fun guarded(e: KiteElement, text: String?): String? = if (!allowsInlineStyles) null else text?.takeIf { inlineGuard?.invoke(e, it) != false }
     public val isQuirks: Boolean get() = document.quirksMode == QuirksMode.QUIRKS
     /** The size of the content box of a container, by the last layout. */
     public var containerSizes: ((KiteElement) -> Pair<Double, Double>?)? = null
@@ -318,7 +321,7 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
     public fun inline(e: KiteElement): DeclarationBlock {
         val d = data(e)
         d.inline?.let { return it }
-        val b = DeclarationBlock(CssTokenizer.tokenize(if (allowsInlineStyles) e.attribute("style") ?: "" else ""), ValueContext(isQuirks && e.isHtml, null))
+        val b = DeclarationBlock(CssTokenizer.tokenize(guarded(e, e.attribute("style")).orEmpty()), ValueContext(isQuirks && e.isHtml, null))
         b.onChange = { d.writesAttribute = true; try { e.setAttribute("style", b.text) } finally { d.writesAttribute = false } }
         d.inline = b
         return b
@@ -549,7 +552,7 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
         val name = attribute.localName
         if (attribute.namespace == null && name == "style") {
             val d = element.renderData as? StyleData
-            if (d != null) styleAttributeChanged(element, if (allowsInlineStyles) new else null)
+            if (d?.inline != null && !d.writesAttribute) styleAttributeChanged(element, guarded(element, new))
             if (element.isConnected) { dirty(element); changed(element, "[style") }
             return
         }

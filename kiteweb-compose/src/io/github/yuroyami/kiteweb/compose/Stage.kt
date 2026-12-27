@@ -115,7 +115,8 @@ internal class Stage(val page: KiteWebPage) : PageView {
 
     // ---- Sizes ----
 
-    private var size = Size.Zero; private var density = 1f; private var windowHeight: Float? = null; private var settings = "{}"; private var screen = Size.Zero
+    private var size = Size.Zero
+    private var density = 1f; private var windowHeight: Float? = null; private var settings = "{}"; private var screen = Size.Zero
     /** The width of the page's window in CSS pixels. */
     var layoutWidth = 0f; private set
     private var layoutHeight = 0f

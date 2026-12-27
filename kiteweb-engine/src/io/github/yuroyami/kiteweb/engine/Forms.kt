@@ -227,6 +227,7 @@ internal fun Window.submit(form: KiteElement, by: KiteElement?, quietly: Boolean
     val url = KiteUrl.parse(address) ?: return
     fun crlf(s: String) = s.replace("\r\n", "\n").replace('\r', '\n').replace("\n", "\r\n")
     val texts = list.map { crlf(it.first) to if (it.second is String) crlf(it.second as String) else "" }
+    if (!policy.allows("form-action", url.href())) return
     if (method != "post") {
         if (url.scheme == "http" || url.scheme == "https" || url.scheme == "file" || url.scheme == "app") url.query = KiteUrl.serializeForm(texts)
         sendTo(target, url.href(), "GET", null, "", by != null)

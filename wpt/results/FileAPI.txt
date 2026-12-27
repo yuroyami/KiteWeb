@@ -1,0 +1,285 @@
+# FileAPI of the Web Platform Tests: 924 of 1198 tests in 110 files pass. 44 files are clean, 2 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+FileAPI/Blob-methods-from-detached-frame.html 0/5
+  - slice(): promise_test: Unhandled rejection with value: object "TypeError: private class field '#bytes' does not exist"
+  - text(): promise_test: Unhandled rejection with value: object "TypeError: private class field '#bytes' does not exist"
+  - arrayBuffer(): promise_test: Unhandled rejection with value: object "TypeError: private class field '#bytes' does not exist"
+  - and 2 more
+FileAPI/BlobURL/cross-partition-navigation.https.html 0/5
+  - Blob URL window.open should enforce noopener for a cross-top-level-site navigation: promise_test: Unhandled rejection with value: object "ReferenceError: newPopup is not defined"
+  - Blob URL should partition subframe navigation.: promise_test: Unhandled rejection with value: object "ReferenceError: newPopup is not defined"
+  - Blob URL link click should enforce noopener for a cross-top-level-site navigation: promise_test: Unhandled rejection with value: object "ReferenceError: newPopup is not defined"
+  - and 2 more
+FileAPI/BlobURL/cross-partition-self-fetch.https.html 0/1
+  - Blob URL created in a cross-partition context can fetch itself in a same-partition context.: promise_test: Unhandled rejection with value: object "ReferenceError: newPopup is not defined"
+FileAPI/BlobURL/cross-partition-worker-creation.https.html 0/2
+  - Cross-partition Shared worker shouldn't be created from blob URL.: promise_test: Unhandled rejection with value: object "ReferenceError: newPopup is not defined"
+  - Cross-partition Dedicated worker shouldn't be created from blob URL.: promise_test: Unhandled rejection with value: object "ReferenceError: newPopup is not defined"
+FileAPI/BlobURL/cross-partition.https.html 0/8
+  - Blob URL shouldn't be revocable from a cross-partition iframe: promise_test: Unhandled rejection with value: object "ReferenceError: newPopup is not defined"
+  - Blob URL shouldn't be revocable from a cross-partition dedicated worker: promise_test: Unhandled rejection with value: object "ReferenceError: newPopup is not defined"
+  - Blob URL shouldn't be revocable from a cross-partition shared worker: promise_test: Unhandled rejection with value: object "ReferenceError: newPopup is not defined"
+  - and 5 more
+FileAPI/BlobURL/opaque-origin.html 2/2
+FileAPI/FileReader/progress_event_bubbles_cancelable.html 1/1
+FileAPI/FileReader/workers.html 1/1
+FileAPI/FileReaderSync.worker.html 10/10
+FileAPI/blob/Blob-array-buffer-data-isolation.html 5/5
+FileAPI/blob/Blob-array-buffer.any.html 5/5
+FileAPI/blob/Blob-array-buffer.any.worker.html 5/5
+FileAPI/blob/Blob-bytes.any.html 5/5
+FileAPI/blob/Blob-bytes.any.worker.html 5/5
+FileAPI/blob/Blob-constructor-detached-buffer.any.html 0/4
+  - Blob from a detached ArrayBufferView should be empty: promise_test: Unhandled rejection with value: object "TypeError: ArrayBuffer is detached"
+  - Blob from a detached ArrayBufferView with offset should be empty: promise_test: Unhandled rejection with value: object "TypeError: ArrayBuffer is detached"
+  - Blob from a detached ArrayBuffer should be empty: promise_test: Unhandled rejection with value: object "TypeError: ArrayBuffer is detached"
+  - and 1 more
+FileAPI/blob/Blob-constructor-detached-buffer.any.worker.html 0/4
+  - Blob from a detached ArrayBufferView should be empty: promise_test: Unhandled rejection with value: object "TypeError: ArrayBuffer is detached"
+  - Blob from a detached ArrayBufferView with offset should be empty: promise_test: Unhandled rejection with value: object "TypeError: ArrayBuffer is detached"
+  - Blob from a detached ArrayBuffer should be empty: promise_test: Unhandled rejection with value: object "TypeError: ArrayBuffer is detached"
+  - and 1 more
+FileAPI/blob/Blob-constructor-dom.window.html 4/4
+FileAPI/blob/Blob-constructor-endings.any.html 2/11
+  - Invalid "endings" value: null: assert_throws_js: Blob constructor should throw function "() => new Blob([], {endings: value})" did not throw
+  - Invalid "endings" value: "": assert_throws_js: Blob constructor should throw function "() => new Blob([], {endings: value})" did not throw
+  - Invalid "endings" value: "invalidEnumValue": assert_throws_js: Blob constructor should throw function "() => new Blob([], {endings: value})" did not throw
+  - and 6 more
+FileAPI/blob/Blob-constructor-endings.any.worker.html 2/11
+  - Invalid "endings" value: null: assert_throws_js: Blob constructor should throw function "() => new Blob([], {endings: value})" did not throw
+  - Invalid "endings" value: "": assert_throws_js: Blob constructor should throw function "() => new Blob([], {endings: value})" did not throw
+  - Invalid "endings" value: "invalidEnumValue": assert_throws_js: Blob constructor should throw function "() => new Blob([], {endings: value})" did not throw
+  - and 6 more
+FileAPI/blob/Blob-constructor-endings.html 34/34
+FileAPI/blob/Blob-constructor.any.html 70/73
+  - Blob interface object: assert_equals: Blob.length should be 0. expected 0 but got 2
+  - Getters and value conversions should happen in order until an exception is thrown.: assert_array_equals: lengths differ, expected array ["Symbol.iterator", "length getter", "length valueOf", "0 getter", "0 toString", "length getter", "length valueOf", "1 getter"] length 8, got ["Symb
+  - options properties should be accessed in lexicographic order.: assert_array_equals: lengths differ, expected array ["endings", "type"] length 2, got ["type"] length 1
+FileAPI/blob/Blob-constructor.any.worker.html 70/73
+  - Blob interface object: assert_equals: Blob.length should be 0. expected 0 but got 2
+  - Getters and value conversions should happen in order until an exception is thrown.: assert_array_equals: lengths differ, expected array ["Symbol.iterator", "length getter", "length valueOf", "0 getter", "0 toString", "length getter", "length valueOf", "1 getter"] length 8, got ["Symb
+  - options properties should be accessed in lexicographic order.: assert_array_equals: lengths differ, expected array ["endings", "type"] length 2, got ["type"] length 1
+FileAPI/blob/Blob-in-worker.worker.html 1/1
+FileAPI/blob/Blob-newobject.any.html 4/4
+FileAPI/blob/Blob-newobject.any.worker.html 4/4
+FileAPI/blob/Blob-slice-overflow.any.html 4/4
+FileAPI/blob/Blob-slice-overflow.any.worker.html 4/4
+FileAPI/blob/Blob-slice.any.html 144/150
+  - Slicing test: slice (1,1).: assert_equals: expected 2 but got 3
+  - Slicing test: slice (1,3).: assert_equals: expected 0 but got 1
+  - Slicing test: slice (1,5).: assert_equals: expected 2 but got 1
+  - and 3 more
+FileAPI/blob/Blob-slice.any.worker.html 144/150
+  - Slicing test: slice (1,1).: assert_equals: expected 2 but got 3
+  - Slicing test: slice (1,3).: assert_equals: expected 0 but got 1
+  - Slicing test: slice (1,5).: assert_equals: expected 2 but got 1
+  - and 3 more
+FileAPI/blob/Blob-stream.any.html 6/6
+FileAPI/blob/Blob-stream.any.worker.html 6/6
+FileAPI/blob/Blob-text.any.html 13/16
+  - Blob.text() strips a UTF-8 byte order mark: assert_equals: expected "PASS" but got "﻿PASS"
+  - Blob.text() strips only one UTF-8 byte order mark: assert_equals: expected "﻿P" but got "﻿﻿P"
+  - Blob.text() strips a UTF-8 byte order mark split across blob parts: assert_equals: expected "P" but got "﻿P"
+FileAPI/blob/Blob-text.any.worker.html 13/16
+  - Blob.text() strips a UTF-8 byte order mark: assert_equals: expected "PASS" but got "﻿PASS"
+  - Blob.text() strips only one UTF-8 byte order mark: assert_equals: expected "﻿P" but got "﻿﻿P"
+  - Blob.text() strips a UTF-8 byte order mark split across blob parts: assert_equals: expected "P" but got "﻿P"
+FileAPI/blob/Blob-textStream.any.html 0/8
+  - textStream method existence: assert_true: textStream exists on Blob.prototype expected true got false
+  - Blob.textStream() basic functionality: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Blob.textStream() with empty blob: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 5 more
+FileAPI/blob/Blob-textStream.any.worker.html 0/8
+  - textStream method existence: assert_true: textStream exists on Blob.prototype expected true got false
+  - Blob.textStream() basic functionality: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Blob.textStream() with empty blob: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 5 more
+FileAPI/file/File-constructor-endings.any.html 2/11
+  - Invalid "endings" value: null: assert_throws_js: File constructor should throw function "() => new File([], "name", {endings: value})" did not throw
+  - Invalid "endings" value: "": assert_throws_js: File constructor should throw function "() => new File([], "name", {endings: value})" did not throw
+  - Invalid "endings" value: "invalidEnumValue": assert_throws_js: File constructor should throw function "() => new File([], "name", {endings: value})" did not throw
+  - and 6 more
+FileAPI/file/File-constructor-endings.any.worker.html 2/11
+  - Invalid "endings" value: null: assert_throws_js: File constructor should throw function "() => new File([], "name", {endings: value})" did not throw
+  - Invalid "endings" value: "": assert_throws_js: File constructor should throw function "() => new File([], "name", {endings: value})" did not throw
+  - Invalid "endings" value: "invalidEnumValue": assert_throws_js: File constructor should throw function "() => new File([], "name", {endings: value})" did not throw
+  - and 6 more
+FileAPI/file/File-constructor-endings.html 34/34
+FileAPI/file/File-constructor.any.html 51/51
+FileAPI/file/File-constructor.any.worker.html 49/49
+FileAPI/file/File-lastModified.html 1/1
+FileAPI/file/Worker-read-file-constructor.worker.html 1/1
+FileAPI/file/send-file-form-controls.html 0/12
+  - Upload file-for-upload-in-form-NUL-[ ].txt (ASCII) in UTF-8 form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Upload file-for-upload-in-form-BS-[].txt (ASCII) in UTF-8 form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Upload file-for-upload-in-form-VT-[].txt (ASCII) in UTF-8 form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 9 more
+FileAPI/file/send-file-form-iso-2022-jp.html 0/6
+  - Upload file-for-upload-in-form.txt (ASCII) in ISO-2022-JP form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Upload file-for-upload-in-form-.txt (x-user-defined) in ISO-2022-JP form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Upload file-for-upload-in-form-â˜ºðŸ˜‚.txt (windows-1252) in ISO-2022-JP form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+FileAPI/file/send-file-form-punctuation.html 0/27
+  - Upload file-for-upload-in-form-QUOTATION-MARK-["].txt (ASCII) in UTF-8 form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Upload "file-for-upload-in-form-double-quoted.txt" (ASCII) in UTF-8 form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Upload file-for-upload-in-form-REVERSE-SOLIDUS-[\].txt (ASCII) in UTF-8 form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 24 more
+FileAPI/file/send-file-form-utf-8.html 0/6
+  - Upload file-for-upload-in-form.txt (ASCII) in UTF-8 form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Upload file-for-upload-in-form-.txt (x-user-defined) in UTF-8 form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Upload file-for-upload-in-form-â˜ºðŸ˜‚.txt (windows-1252) in UTF-8 form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+FileAPI/file/send-file-form-windows-1252.html 0/6
+  - Upload file-for-upload-in-form.txt (ASCII) in windows-1252 form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Upload file-for-upload-in-form-.txt (x-user-defined) in windows-1252 form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Upload file-for-upload-in-form-â˜ºðŸ˜‚.txt (windows-1252) in windows-1252 form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+FileAPI/file/send-file-form-x-user-defined.html 0/6
+  - Upload file-for-upload-in-form.txt (ASCII) in x-user-defined form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Upload file-for-upload-in-form-.txt (x-user-defined) in x-user-defined form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Upload file-for-upload-in-form-â˜ºðŸ˜‚.txt (windows-1252) in x-user-defined form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+FileAPI/file/send-file-form.html 0/1
+  - Upload file-for-upload-in-form.txt (ASCII) in UTF-8 form: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+FileAPI/file/send-file-formdata-controls.any.html 9/12
+  - Upload file-for-upload-in-form-LF-[ ].txt (ASCII) in fetch with FormData: assert_true: Unexpected multipart-shaped form data received: ------KiteWebFormBoundaryb052e6dcb8b04b18  Content-Disposition: form-data; name="filename"    file-for-upload-in-form-LF-[  ].txt  ------Ki
+  - Upload file-for-upload-in-form-LF-CR-[  ].txt (ASCII) in fetch with FormData: assert_true: Unexpected multipart-shaped form data received: ------KiteWebFormBoundaryadf7c3d1a654462e  Content-Disposition: form-data; name="filename"    file-for-upload-in-form-LF-CR-[    ].txt  ---
+  - Upload file-for-upload-in-form-CR-[ ].txt (ASCII) in fetch with FormData: assert_true: Unexpected multipart-shaped form data received: ------KiteWebFormBoundarydaadd2d65b6a41f3  Content-Disposition: form-data; name="filename"    file-for-upload-in-form-CR-[  ].txt  ------Ki
+FileAPI/file/send-file-formdata-controls.any.worker.html 9/12
+  - Upload file-for-upload-in-form-LF-[ ].txt (ASCII) in fetch with FormData: assert_true: Unexpected multipart-shaped form data received: ------KiteWebFormBoundarybbe92193dd2d400f  Content-Disposition: form-data; name="filename"    file-for-upload-in-form-LF-[  ].txt  ------Ki
+  - Upload file-for-upload-in-form-LF-CR-[  ].txt (ASCII) in fetch with FormData: assert_true: Unexpected multipart-shaped form data received: ------KiteWebFormBoundary483014653dcf47e2  Content-Disposition: form-data; name="filename"    file-for-upload-in-form-LF-CR-[    ].txt  ---
+  - Upload file-for-upload-in-form-CR-[ ].txt (ASCII) in fetch with FormData: assert_true: Unexpected multipart-shaped form data received: ------KiteWebFormBoundary94aaefb5e6c9480b  Content-Disposition: form-data; name="filename"    file-for-upload-in-form-CR-[  ].txt  ------Ki
+FileAPI/file/send-file-formdata-punctuation.any.html 27/27
+FileAPI/file/send-file-formdata-punctuation.any.worker.html 27/27
+FileAPI/file/send-file-formdata-utf-8.any.html 6/6
+FileAPI/file/send-file-formdata-utf-8.any.worker.html 6/6
+FileAPI/file/send-file-formdata.any.html 1/1
+FileAPI/file/send-file-formdata.any.worker.html 1/1
+FileAPI/fileReader.any.html 4/4
+FileAPI/fileReader.any.worker.html 4/4
+FileAPI/filelist-section/filelist.html 7/7
+FileAPI/historical.https.html 11/12
+  - Service worker test setup: cannot read property 'getRegistration' of undefined
+FileAPI/idlharness.any.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/url.idl."
+FileAPI/idlharness.any.worker.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/FileAPI.idl."
+FileAPI/idlharness.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/dom.idl."
+FileAPI/idlharness.worker.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/url.idl."
+FileAPI/reading-data-section/Determining-Encoding.any.html 2/6
+  - Blob Determing Encoding with type attribute: assert_equals: The FileReader should read the ArrayBuffer through UTF-16BE. expected "hello" but got "\ufffd\ufffd\0h\0e\0l\0l\0o"
+  - Blob Determing Encoding with UTF-8 BOM: assert_equals: The FileReader should read the blob with UTF-8. expected "hellö" but got "﻿hellö"
+  - Blob Determing Encoding with UTF-16BE BOM: assert_equals: The FileReader should read the ArrayBuffer through UTF-16BE. expected "hello" but got "\ufffd\ufffd\0h\0e\0l\0l\0o"
+  - and 1 more
+FileAPI/reading-data-section/Determining-Encoding.any.worker.html 2/6
+  - Blob Determing Encoding with type attribute: assert_equals: The FileReader should read the ArrayBuffer through UTF-16BE. expected "hello" but got "\ufffd\ufffd\0h\0e\0l\0l\0o"
+  - Blob Determing Encoding with UTF-8 BOM: assert_equals: The FileReader should read the blob with UTF-8. expected "hellö" but got "﻿hellö"
+  - Blob Determing Encoding with UTF-16BE BOM: assert_equals: The FileReader should read the ArrayBuffer through UTF-16BE. expected "hello" but got "\ufffd\ufffd\0h\0e\0l\0l\0o"
+  - and 1 more
+FileAPI/reading-data-section/FileReader-event-handler-attributes.any.html 6/6
+FileAPI/reading-data-section/FileReader-event-handler-attributes.any.worker.html 6/6
+FileAPI/reading-data-section/FileReader-multiple-reads.any.html 6/9 [timeout]
+  - A new read in an abort handler suppresses the old read loadend: Test timed out
+  - A new read in an abort handler before loadstart suppresses the old read: 
+  - A new read in a load handler suppresses the old read loadend: 
+FileAPI/reading-data-section/FileReader-multiple-reads.any.worker.html 6/9 [timeout]
+  - A new read in an abort handler suppresses the old read loadend: Test timed out
+  - A new read in an abort handler before loadstart suppresses the old read: 
+  - A new read in a load handler suppresses the old read loadend: 
+FileAPI/reading-data-section/filereader_abort.any.html 1/4
+  - Aborting after read: assert_true: Not expecting event, but got load event expected true got false
+  - Aborting a reused reader after a previous read completed: assert_true: Not expecting event, but got load event expected true got false
+  - Aborting synchronously in loadstart: assert_unreached: load should not fire Reached unreachable code
+FileAPI/reading-data-section/filereader_abort.any.worker.html 1/4
+  - Aborting after read: assert_true: Not expecting event, but got load event expected true got false
+  - Aborting a reused reader after a previous read completed: assert_true: Not expecting event, but got load event expected true got false
+  - Aborting synchronously in loadstart: assert_unreached: load should not fire Reached unreachable code
+FileAPI/reading-data-section/filereader_detach_in_event.window.html 0/2
+  - Detaching iframe synchronously in loadstart does not crash: assert_unreached: load should not fire Reached unreachable code
+  - Detaching iframe synchronously in progress does not crash: assert_unreached: load should not fire Reached unreachable code
+FileAPI/reading-data-section/filereader_error.any.html 1/1
+FileAPI/reading-data-section/filereader_error.any.worker.html 1/1
+FileAPI/reading-data-section/filereader_events.any.html 0/2
+  - events are dispatched in the correct order for an empty blob: assert_true: Not expecting event, but got load event expected true got false
+  - events are dispatched in the correct order for a non-empty blob: assert_true: Not expecting event, but got progress event expected true got false
+FileAPI/reading-data-section/filereader_events.any.worker.html 0/2
+  - events are dispatched in the correct order for an empty blob: assert_true: Not expecting event, but got load event expected true got false
+  - events are dispatched in the correct order for a non-empty blob: assert_true: Not expecting event, but got progress event expected true got false
+FileAPI/reading-data-section/filereader_readAsArrayBuffer.any.html 0/1
+  - FileAPI Test: filereader_readAsArrayBuffer: assert_equals: expected 1 but got 2
+FileAPI/reading-data-section/filereader_readAsArrayBuffer.any.worker.html 0/1
+  - FileAPI Test: filereader_readAsArrayBuffer: assert_equals: expected 1 but got 2
+FileAPI/reading-data-section/filereader_readAsBinaryString.any.html 0/1
+  - FileAPI Test: filereader_readAsBinaryString: assert_equals: expected 1 but got 2
+FileAPI/reading-data-section/filereader_readAsBinaryString.any.worker.html 0/1
+  - FileAPI Test: filereader_readAsBinaryString: assert_equals: expected 1 but got 2
+FileAPI/reading-data-section/filereader_readAsDataURL.any.html 3/4
+  - FileReader readyState during readAsDataURL: assert_equals: expected 1 but got 2
+FileAPI/reading-data-section/filereader_readAsDataURL.any.worker.html 3/4
+  - FileReader readyState during readAsDataURL: assert_equals: expected 1 but got 2
+FileAPI/reading-data-section/filereader_readAsDataURL.html 1/1
+FileAPI/reading-data-section/filereader_readAsText.any.html 1/2
+  - readAsText should correctly read UTF-8.: assert_equals: expected 1 but got 2
+FileAPI/reading-data-section/filereader_readAsText.any.worker.html 1/2
+  - readAsText should correctly read UTF-8.: assert_equals: expected 1 but got 2
+FileAPI/reading-data-section/filereader_readAsText_blob_type_charset.any.html 1/3
+  - readAsText() uses the charset parameter of the Blob's type (windows-1252): assert_equals: readAsText should honor the windows-1252 charset from the Blob type and decode 0x80 as U+20AC, not UTF-8 U+FFFD. expected "€" but got "\ufffd"
+  - readAsText() decodes a windows-1252 Blob body using the type's charset: assert_equals: readAsText should decode the body using the windows-1252 charset declared in the Blob type. expected "héllo" but got "h\ufffdllo"
+FileAPI/reading-data-section/filereader_readAsText_blob_type_charset.any.worker.html 1/3
+  - readAsText() uses the charset parameter of the Blob's type (windows-1252): assert_equals: readAsText should honor the windows-1252 charset from the Blob type and decode 0x80 as U+20AC, not UTF-8 U+FFFD. expected "€" but got "\ufffd"
+  - readAsText() decodes a windows-1252 Blob body using the type's charset: assert_equals: readAsText should decode the body using the windows-1252 charset declared in the Blob type. expected "héllo" but got "h\ufffdllo"
+FileAPI/reading-data-section/filereader_readystate.any.html 1/1
+FileAPI/reading-data-section/filereader_readystate.any.worker.html 1/1
+FileAPI/reading-data-section/filereader_result.any.html 4/12
+  - result is null during "loadstart" event for readAsText: assert_true: Not expecting event, but got loadend event expected true got false
+  - result is null during "loadstart" event for readAsDataURL: assert_true: Not expecting event, but got loadend event expected true got false
+  - result is null during "loadstart" event for readAsArrayBuffer: assert_true: Not expecting event, but got loadend event expected true got false
+  - and 5 more
+FileAPI/reading-data-section/filereader_result.any.worker.html 4/12
+  - result is null during "loadstart" event for readAsText: assert_true: Not expecting event, but got loadend event expected true got false
+  - result is null during "loadstart" event for readAsDataURL: assert_true: Not expecting event, but got loadend event expected true got false
+  - result is null during "loadstart" event for readAsArrayBuffer: assert_true: Not expecting event, but got loadend event expected true got false
+  - and 5 more
+FileAPI/unicode.any.html 4/4
+FileAPI/unicode.any.worker.html 4/4
+FileAPI/url/cross-global-revoke.sub.html 2/3
+  - It is possible to revoke same-origin blob URLs from a different worker global.: assert_unreached: Should have rejected: undefined Reached unreachable code
+FileAPI/url/multi-global-origin-serialization.sub.html 0/1
+  - Blob URL serialization (specifically the origin) in multi-global situations: Uncaught SecurityError: Assignment is forbidden for this page.
+FileAPI/url/sandboxed-iframe.html 0/0 [no result; http://web-platform.test:8000/FileAPI/url/sandboxed-iframe.html]
+FileAPI/url/unicode-origin.sub.html 1/1
+FileAPI/url/url-charset.window.html 0/2
+  - Blob charset should override any auto-detected charset.: Failed to read a property from a window of another page: only messages go between them.
+  - Blob charset should override <meta charset>.: Failed to read a property from a window of another page: only messages go between them.
+FileAPI/url/url-format.any.html 6/6
+FileAPI/url/url-format.any.worker.html 6/6
+FileAPI/url/url-in-tags-revoke.window.html 0/0 [no result; http://web-platform.test:8000/FileAPI/url/url-in-tags-revoke.window.html]
+FileAPI/url/url-in-tags.window.html 3/4 [timeout]
+  - Blob URL fragment is implemented.: Test timed out
+FileAPI/url/url-lifetime.html 0/2 [timeout]
+  - Terminating worker revokes its URLs: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - Removing an iframe revokes its URLs: Test timed out
+FileAPI/url/url-reload.window.html 1/2
+  - Reloading a blob URL succeeds even if the URL was revoked.: assert_equals: expected (string) "test_frame_OK" but got (undefined) undefined
+FileAPI/url/url-with-fetch.any.html 7/16
+  - fetch with method "HEAD" should fail: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - fetch with method "POST" should fail: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - fetch with method "DELETE" should fail: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 6 more
+FileAPI/url/url-with-fetch.any.worker.html 7/16
+  - fetch with method "HEAD" should fail: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - fetch with method "POST" should fail: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - fetch with method "DELETE" should fail: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 6 more
+FileAPI/url/url-with-xhr.any.html 7/14
+  - XHR with method "HEAD" should fail: assert_equals: expected 0 but got 200
+  - XHR with method "POST" should fail: assert_equals: expected 0 but got 200
+  - XHR with method "DELETE" should fail: assert_equals: expected 0 but got 200
+  - and 4 more
+FileAPI/url/url-with-xhr.any.worker.html 7/14
+  - XHR with method "HEAD" should fail: assert_equals: expected 0 but got 200
+  - XHR with method "POST" should fail: assert_equals: expected 0 but got 200
+  - XHR with method "DELETE" should fail: assert_equals: expected 0 but got 200
+  - and 4 more

@@ -1,0 +1,67 @@
+# user-timing of the Web Platform Tests: 714 of 720 tests in 59 files pass. 54 files are clean, 0 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+user-timing/buffered-flag.any.html 2/2
+user-timing/buffered-flag.any.worker.html 2/2
+user-timing/case-sensitivity.any.html 1/1
+user-timing/case-sensitivity.any.worker.html 1/1
+user-timing/clearMarks.html 57/57
+user-timing/clearMeasures.html 57/57
+user-timing/clear_all_marks.any.html 1/1
+user-timing/clear_all_marks.any.worker.html 1/1
+user-timing/clear_all_measures.any.html 1/1
+user-timing/clear_all_measures.any.worker.html 1/1
+user-timing/clear_non_existent_mark.any.html 1/1
+user-timing/clear_non_existent_mark.any.worker.html 1/1
+user-timing/clear_non_existent_measure.any.html 1/1
+user-timing/clear_non_existent_measure.any.worker.html 1/1
+user-timing/clear_one_mark.any.html 1/1
+user-timing/clear_one_mark.any.worker.html 1/1
+user-timing/clear_one_measure.any.html 1/1
+user-timing/clear_one_measure.any.worker.html 1/1
+user-timing/entry_type.any.html 2/2
+user-timing/entry_type.any.worker.html 2/2
+user-timing/idlharness.any.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/hr-time.idl."
+user-timing/idlharness.any.worker.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/performance-timeline.idl."
+user-timing/invoke_with_timing_attributes.html 42/42
+user-timing/invoke_with_timing_attributes.worker.html 42/42
+user-timing/invoke_without_parameter.html 2/2
+user-timing/mark-entry-constructor.any.html 6/6
+user-timing/mark-entry-constructor.any.worker.html 6/6
+user-timing/mark-errors.any.html 10/10
+user-timing/mark-errors.any.worker.html 10/10
+user-timing/mark-l3.any.html 1/1
+user-timing/mark-l3.any.worker.html 1/1
+user-timing/mark-measure-feature-detection.html 2/2
+user-timing/mark-measure-return-objects.any.html 5/5
+user-timing/mark-measure-return-objects.any.worker.html 5/5
+user-timing/mark.any.html 22/22
+user-timing/mark.any.worker.html 22/22
+user-timing/mark.html 119/119
+user-timing/mark_exceptions.html 22/22
+user-timing/measure-exceptions.html 13/13
+user-timing/measure-l3.any.html 3/3
+user-timing/measure-l3.any.worker.html 3/3
+user-timing/measure-with-dict.any.html 1/2
+  - measure entries' detail and start/end are customizable: Failed to execute 'measure' on 'Performance': The mark 'null' does not exist.
+user-timing/measure-with-dict.any.worker.html 1/2
+  - measure entries' detail and start/end are customizable: Failed to execute 'measure' on 'Performance': The mark 'null' does not exist.
+user-timing/measure.html 38/38
+user-timing/measure_associated_with_navigation_timing.html 8/8
+user-timing/measure_exception.html 10/10
+user-timing/measure_exceptions_navigation_timing.html 4/4
+user-timing/measure_navigation_timing.html 17/17
+user-timing/measure_syntax_err.any.html 5/5
+user-timing/measure_syntax_err.any.worker.html 5/5
+user-timing/measures.html 119/119
+user-timing/performance-measure-invalid.worker.html 0/2
+  - When converting 'navigationStart' to a timestamp, the global object has to be a Window object.: assert_throws_js: function "() => {     performance.measure('name', 'navigationStart', 'navigationStart');   }" threw object "SyntaxError: Failed to execute 'measure' on 'Performance': The mark 'navig
+  - When converting 'navigationStart' to a timestamp and a mark named 'navigationStart' exists, the global object has to be a Window object.: assert_throws_js: function "() => {     performance.mark('navigationStart');     performance.measure('name', 'navigationStart', 'navigationStart');   }" did not throw
+user-timing/structured-serialize-detail.any.html 9/9
+user-timing/structured-serialize-detail.any.worker.html 9/9
+user-timing/supported-usertiming-types.any.html 3/3
+user-timing/supported-usertiming-types.any.worker.html 3/3
+user-timing/user-timing-tojson.html 2/2
+user-timing/user_timing_exists.any.html 4/4
+user-timing/user_timing_exists.any.worker.html 4/4

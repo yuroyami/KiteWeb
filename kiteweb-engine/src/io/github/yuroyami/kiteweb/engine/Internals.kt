@@ -160,6 +160,10 @@ internal class Decoder(val decoder: WebDecoder)
 
 internal fun Behaviours.internals() {
     fun h(name: String, run: Window.(CallFrame) -> Any?) = on<Internals>("KiteInternals.$name") { _, c -> run(c) }
+    h("resources") { timings.takeIf { it.isNotEmpty() }?.let { l -> l.joinToString(",", "[", "]").also { l.clear() } } }
+    h("navigationEntry") { documentTiming ?: "[${json(url.href(true))},\"navigation\",0,0,0,0,0,\"\",0,1,\"\"]" }
+    h("pageTimes") { times.toList() }
+    h("hearResources") { c -> hearsResources = c.flag(0); Undefined }
     h("now") { page.now() }
     h("listening") { c -> heard.add(c.text(0)); Undefined }
     h("isTop") { c -> page.objectAt(c.host(0)).let { it is Window || it is KiteDocument && it === document || it is KiteElement && (it === document.documentElement || it === document.body) } }
@@ -194,13 +198,13 @@ internal fun Behaviours.internals() {
         var out: ArrayList<Any?>? = null
         for (a in e.attributes) if (a.namespace == null && a.localName.startsWith("on") && mine(a.localName) && told[a.localName] != a.value) {
             told[a.localName] = a.value
-            (out ?: ArrayList<Any?>().also { out = it }).run { add(a.localName); add(a.value) }
+            (out ?: ArrayList<Any?>().also { out = it }).run { add(a.localName); add(a.value.takeIf { page.scripts.handlerAllowed(page.windows.firstOrNull { w -> w.document === e.ownerDocument } ?: page.top!!, e, a.localName, a.value) }) }
         }
         for (n in told.keys.toList()) if (mine(n) && e.attribute(n) == null) { told.remove(n); (out ?: ArrayList<Any?>().also { out = it }).run { add(n); add(null) } }
         out
     }
-    h("allowsInline") { c -> page.scripts.inlineAllowed(this, null, c.text(1)) }
-    h("allowsEval") { page.scriptsAllowed && policy.allowsEval }
+    h("allowsInline") { page.scriptsAllowed }
+    h("allowsEval") { it -> page.scriptsAllowed && policy.allowsEval(it.text(0)) }
     h("belongsToWindow") { c -> c.text(0) in WINDOW_EVENTS }
     h("uncaught") { c -> page.host.send(FromPage.Uncaught(c.text(0), c.text(1), c.int(2), c.text(3))); Undefined }
     h("scriptAddress") { document.url }
@@ -260,7 +264,7 @@ internal fun Behaviours.internals() {
     }
     h("decode") { c -> page.decoders[c.int(0)].decode(c.bytes(1) ?: ByteArray(0), flush = c.flag(2)) }
     h("random") { c -> ScriptBytes(Random.nextBytes(c.int(0).coerceIn(0, 65536))) }
-    h("digest") { c -> ScriptBytes(digest(c.text(0), c.bytes(1) ?: ByteArray(0))) }
+    h("digest") { c -> ScriptBytes(digest(c.text(0), c.bytes(1) ?: ByteArray(0)) ?: throw ScriptError("NotSupportedError", "Algorithm: Unrecognized name")) }
 
     // The network
     h("base") { page.baseOf(document) }
@@ -273,16 +277,19 @@ internal fun Behaviours.internals() {
             override fun start(m: ToPage.ResponseStart) { w.call("responseStart", id, m.url, m.status, m.statusText, m.headers.flatMap { listOf(it.first, it.second) }, m.kind) }
             override fun data(bytes: ByteArray) { w.call("responseData", id, ScriptBytes(bytes)) }
             override fun end(error: String?) { w.call("responseEnd", id, error) }
-        }, method = c.text(0), headers = jsonList(c.text(2)).chunked(2) { it[0] to it[1] }, body = c.bytes(3), mode = o[0], credentials = o[1], cache = o[2], redirect = o[3], window = w)
+        }, method = c.text(0), headers = jsonList(c.text(2)).chunked(2) { it[0] to it[1] }, body = c.bytes(3), mode = o[0], credentials = o[1], cache = o[2], redirect = o[3], window = w, guard = o.getOrNull(4)?.takeIf { it.isNotEmpty() }?.let { Guard(integrity = it) }, isXhr = o.size > 5)
         id
     }
     h("cancel") { c -> page.loads.cancel(c.int(0)); Undefined }
     h("syncRequest") { c ->
-        val r = page.host.ask(Question.Fetch(c.text(0), c.text(1), jsonList(c.text(2)).chunked(2) { it[0] to it[1] }, c.bytes(3), "cors", "", origin.toString())) as? Answer.Response
+        if (!policy.allows("connect-src", c.text(1))) return@h null
+        val r = page.host.ask(Question.Fetch(c.text(0), c.text(1), jsonList(c.text(2)).chunked(2) { it[0] to it[1] }, c.bytes(3), "cors", "", origin.toString(), policy.rules("connect-src", null))) as? Answer.Response
+        r?.error?.let { if (it.startsWith("!#")) policy.broken(it.substring(2), "connect-src", c.text(1), null) }
         if (r == null || r.error != null) null else listOf(r.url, r.status, r.statusText, r.headers.flatMap { listOf(it.first, it.second) }, ScriptBytes(r.body))
     }
     h("parse") { c -> parseDocument(c.text(0), c.text(1)) }
-    h("socket") { c -> page.sockets++; page.host.send(FromPage.SocketConnect(page.sockets, c.text(0), c.text(1), origin.toString())); page.sockets }
+    h("mayConnect") { c -> policy.allows("connect-src", c.text(0)) }
+    h("socket") { c -> page.sockets++; page.host.send(FromPage.SocketConnect(page.sockets, c.text(0).let { if (policy.upgrades && it.startsWith("ws:")) "wss" + it.substring(2) else it }, c.text(1), origin.toString())); page.sockets }
     h("socketSend") { c -> page.host.send(if (c.isText(1)) FromPage.SocketSend(c.int(0), c.text(1), null) else FromPage.SocketSend(c.int(0), null, c.bytes(1))); Undefined }
     h("socketClose") { c -> page.host.send(FromPage.SocketClose(c.int(0), c.int(1), c.text(2))); Undefined }
 

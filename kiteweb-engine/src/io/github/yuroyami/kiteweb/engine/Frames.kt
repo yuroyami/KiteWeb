@@ -27,7 +27,12 @@ internal class Frames(private val page: Page) {
         while (up != null) { depth++; up = up.parent }
         if (depth > 10 || windows.size >= 200) return
         // Every frame has all of the web platform in it, about a megabyte. When there is no room for that, the element stays empty.
-        if (page.scriptsAllowed && page.requireEngine().memoryUsed > page.options.scriptMemory / 16 * 10) return
+        if (page.scriptsAllowed) {
+            val engine = page.requireEngine()
+            val most = page.options.scriptMemory / 16 * 10
+            if (engine.memoryUsed > most && page.deadWindows > 0) { page.letGoOfWindows(); engine.collect() }
+            if (engine.memoryUsed > most) { page.console(parent, "error", "There is no memory left for one more frame."); return }
+        }
         val w = blank(e, parent)
         windows[e] = w
         parent.children.add(w)
@@ -48,6 +53,7 @@ internal class Frames(private val page: Page) {
         w.readyState = "complete"
         page.windows.add(w)
         w.start()
+        w.policy.inherit(parent.policy)
         return w
     }
 
@@ -75,10 +81,13 @@ internal class Frames(private val page: Page) {
         loop.post {
             if (w.isClosed || w.navigation != generation) return@post
             if (target.scheme == "javascript") {
+                if (!w.mayRun(target)) { w.release(); return@post }
                 val r = page.script(w) { it.evaluate(w.realm, KiteUrl.utf8Decode(KiteUrl.percentDecode(address.removePrefix("javascript:"))), w.document.url) }
                 if (r is String) fresh(w, "about:blank").load("about:blank", r) else w.release()
                 return@post
             }
+            if (target.scheme != "about" && !parent.policy.allows("frame-src", target.href(), Guard(e))) { strange(w, "about:blank"); return@post }
+            if (parent.policy.upgrades && target.scheme == "http") target.scheme = "https"
             val isLocal = target.scheme == "about" || target.scheme == "data" || target.scheme == "blob"
             val stranger = target.scheme == "data" || !isLocal && KiteOrigin.of(target) != parent.origin || w.origin.isOpaque
             if (stranger) { strange(w, target.href(), html, method, body, mime); return@post }
@@ -104,8 +113,9 @@ internal class Frames(private val page: Page) {
             if (parent.realm >= 0) w.alias = parent.call("remoteFrame", w.link) as? ScriptHandle
             parent.geometry.layout.kindChanged(e); page.slots.again()
         }
+        w.askedFor = address.substringBefore('#'); w.askedAt = page.now()
         val sandbox = e.attribute("sandbox")
-        val words = listOf("url" to address, "html" to html, "name" to w.name, "sandbox" to sandbox, "base" to html?.let { page.baseOf(parent.document) }, "method" to method, "mime" to mime, "size" to "${w.size.first} ${w.size.second}")
+        val words = listOf("url" to address, "html" to html, "name" to w.name, "sandbox" to sandbox, "base" to html?.let { page.baseOf(parent.document) }, "policy" to parent.policy.takeIf { !it.isEmpty && (html != null || !address.startsWith("http")) }?.toString(), "rules" to parent.policy.rules("frame-src", null).ifEmpty { null }, "method" to method, "mime" to mime, "size" to "${w.size.first} ${w.size.second}")
         page.host.send(FromPage.Worker(w.link, "frame", words.filter { it.second != null }.joinToString(",", "{", "}") { (k, v) -> "\"$k\":${json(v!!)}" }, body))
     }
     /** What the host says about the frame of [link]. False when it is no frame. */
@@ -113,6 +123,7 @@ internal class Frames(private val page: Page) {
         if (strangers == 0 || kind != "loaded" && kind != "closed") return false
         val w = windows.values.firstOrNull { it.link == link } ?: return false
         val e = w.frame ?: return true
+        if (kind == "loaded" && w.askedFor.startsWith("http")) { w.parent?.loaded("[${json(w.askedFor)},\"iframe\",${w.askedAt},0,${page.now()},0,0,\"\",0,0,\"\"]"); w.askedFor = "" }
         if (w.isWaited || kind == "loaded") { w.release(); w.parent?.fire(e, "load") }
         return true
     }
@@ -141,6 +152,7 @@ internal class Frames(private val page: Page) {
         if (next === w) w.replaceDocument(d) else next.start()
         next.isInitial = false
         next.restart()
+        next.policy.clear(); if (address.startsWith("about:") || address.startsWith("blob:")) next.policy.inherit(next.parent!!.policy)
         return next
     }
 
@@ -159,6 +171,7 @@ internal class Frames(private val page: Page) {
         page.workers.stop(w)
         w.parent?.children?.remove(w)
         page.windows.remove(w)
+        if (w.realm >= 0) { page.deadWindows++; page.closed.add(w); page.loop.post { page.letGoOfWindows() } }
     }
 
     fun removed(node: KiteNode) {

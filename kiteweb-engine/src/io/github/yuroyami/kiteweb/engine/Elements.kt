@@ -11,6 +11,11 @@ internal class ElementState {
     var objects: HashMap<String, WebObject>? = null
     var attributes: HashMap<KiteAttribute, AttrObject>? = null
 
+    /** What the policies said about the `on...` attributes with their texts. */
+    var judged: HashMap<String, Pair<String, Boolean>>? = null
+    /** The nonce, which the markup may no longer show. */
+    var nonce: String? = null
+
     /** The `on...` attributes that the scripts know. */
     var handlers: HashMap<String, String>? = null
 
@@ -250,6 +255,7 @@ internal class Elements(private val page: Page) : TreeListener {
     override fun elementCloned(from: KiteElement, copy: KiteElement) {
         val s = from.moreOrNull ?: return
         if (s.builtIn != null) copy.more.builtIn = s.builtIn
+        if (s.nonce != null) copy.more.nonce = s.nonce
         if (s.value != null || s.checked != null) { val c = copy.more; c.value = s.value; c.checked = s.checked; c.indeterminate = s.indeterminate }
     }
 

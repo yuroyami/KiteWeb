@@ -24,6 +24,8 @@ internal class Fetch(
     val destination: String = "", val mode: String = "no-cors", val credentials: String = "same-origin", val cache: String = "default", val redirect: String = "follow",
     /** The main document of a page, and whether the page has to be one of a stranger. */
     val isNavigation: Boolean = false, val byPerson: Boolean = false,
+    /** What the content security policies of the page say about redirects, as [ContentPolicy.broken] reads it. */
+    val rules: String = "",
 )
 
 /** The head of an answer after all rules. [kind] is `basic`, `cors`, `opaque`, `opaqueredirect`. */
@@ -34,7 +36,7 @@ internal class Head(val url: KiteUrl, val status: Int, val statusText: String, v
 }
 
 /** A rule said no, or nothing answered. [setting] names what an app can change. */
-internal class FetchError(message: String, val reason: LoadException.Reason = LoadException.Reason.OTHER, val setting: String? = null, val url: KiteUrl? = null, val isHttpsFailure: Boolean = false, /** Where a frame has to go on as a page of its own. */ val stranger: KiteUrl? = null) : Exception(message) {
+internal class FetchError(message: String, val reason: LoadException.Reason = LoadException.Reason.OTHER, val setting: String? = null, val url: KiteUrl? = null, val isHttpsFailure: Boolean = false, /** Where a frame has to go on as a page of its own. */ val stranger: KiteUrl? = null, /** The numbers of the policies of the page that refused, with commas. */ val policies: String? = null) : Exception(message) {
     /** A rule said no, so asking again helps nothing. */
     val isFinal: Boolean get() = url == null && (reason == LoadException.Reason.OTHER || reason == LoadException.Reason.PRIVATE)
 }
@@ -51,6 +53,9 @@ internal class Network(private val engine: KiteWebEngine) {
     suspend fun fetch(f: Fetch, by: Asker, head: suspend (Head) -> Unit, data: suspend (ByteArray) -> Unit) {
         var url = f.url; var method = f.method; var body = f.body; var headers = f.headers
         var hops = 0; var tainted = false; var wasCross = false; var far = 0
+        val broken = ArrayList<Int>()
+        // Only the page may learn which of its policies a redirect broke.
+        val head: suspend (Head) -> Unit = { h -> head(if (broken.isEmpty()) h else Head(h.url, h.status, h.statusText, h.headers + (":csp" to broken.distinct().joinToString(",")), h.kind, h.isEncrypted).also { it.length = h.length }) }
         // The origin of a request that went through strangers becomes "null".
         var origin: KiteOrigin = by.origin
         var kind = "basic"
@@ -141,6 +146,8 @@ internal class Network(private val engine: KiteWebEngine) {
             // A redirect from the network never leads into the content of the app with rights of its own.
             if (n.scheme == "app" && by.isForeign) throw FetchError("A foreign page cannot open pages of the app.")
             if (n.fragment == null) n.fragment = url.fragment
+            if (f.rules.startsWith("U") && n.scheme == "http") n.scheme = "https"
+            if (f.rules.isNotEmpty()) ContentPolicy.broken(f.rules, n).let { b -> if (b.any { it.second }) throw FetchError("The content security policy of the page does not allow the redirect to ${n.href()}.", policies = b.joinToString(",") { it.first.toString() }); broken += b.map { it.first } }
             if ((status == 301 || status == 302) && method == "POST" || status == 303 && method != "GET" && method != "HEAD") { method = "GET"; body = null; headers = headers.filter { !it.first.lowercase().startsWith("content-") } }
             val from = KiteOrigin.of(url); val into = KiteOrigin.of(n)
             if (f.destination == "document" && !f.isNavigation && into != by.origin) throw FetchError("The frame goes to another origin.", stranger = n)
@@ -224,11 +231,13 @@ internal class Network(private val engine: KiteWebEngine) {
     private fun finish(f: Fetch, by: Asker, url: KiteUrl, status: Int, text: String, headers: List<Pair<String, String>>, kind: String, origin: KiteOrigin, sends: Boolean, target: KiteOrigin): Head {
         val safe = url.scheme == "https"
         if (isRedirect(status) && f.redirect == "manual" && headers.any { it.first.equals("location", true) }) return Head(url, 0, "", emptyList(), "opaqueredirect", safe)
+        // Whether the page may see how long it took, for its `performance`.
+        val timing = if (headers.filter { it.first.equals("timing-allow-origin", true) }.flatMap { it.second.split(',') }.any { it.trim(' ', '\t').let { x -> x == "*" || x == by.origin.toString() } }) listOf(":timing" to "1") else emptyList()
         if (kind == "cors") {
             matchCors(headers, origin, sends)
             val shown = headers.filter { it.first.equals("access-control-expose-headers", true) }.flatMap { it.second.split(',') }.map { it.trim(' ', '\t').lowercase() }.filter { it.isNotEmpty() }.toSet()
                 .let { l -> if (l.all { n -> n.all { it in 'a'..'z' || it in '0'..'9' || it in "!#$%&'*+-.^_`|~" } }) l else emptySet() }
-            return Head(url, status, text, headers.filter { val n = it.first.lowercase(); n in SAFE_ANSWERS || n in shown || "*" in shown && !sends }, "cors", safe)
+            return Head(url, status, text, headers.filter { val n = it.first.lowercase(); n in SAFE_ANSWERS || n in shown || "*" in shown && !sends } + timing, "cors", safe)
         }
         if (kind == "opaque") {
             val policy = headers.firstOrNull { it.first.equals("cross-origin-resource-policy", true) }?.second?.trim()
@@ -237,7 +246,7 @@ internal class Network(private val engine: KiteWebEngine) {
             val type = headers.firstOrNull { it.first.equals("content-type", true) }?.second?.let { MimeType.parse(it)?.essence }.orEmpty()
             val isSealed = headers.any { it.first.equals("x-content-type-options", true) && it.second.trim().equals("nosniff", true) }
             if (f.destination != "document" && isSealed && (type == "text/html" || type == "application/json" || type.endsWith("+json") || type == "text/xml" || type == "application/xml")) throw FetchError("The answer of ${url.href()} is $type, which the page cannot use from another origin.")
-            return Head(url, status, text, headers.filter { it.first.lowercase() in setOf("content-type", "x-content-type-options") }, "opaque", safe)
+            return Head(url, status, text, headers.filter { it.first.lowercase() in setOf("content-type", "x-content-type-options") } + timing, "opaque", safe)
         }
         return Head(url, status, text, headers, "basic", safe)
     }

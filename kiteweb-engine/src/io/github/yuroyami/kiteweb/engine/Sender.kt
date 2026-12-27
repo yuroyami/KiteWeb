@@ -14,6 +14,7 @@ internal class Sender(private val page: Page) {
     /** Grows when a script scrolls, so that the view goes there too. */
     var scrolls = 0
     private var last: PaintFrame? = null
+    private var hasPainted = false
     private var from = 0.0; private var to = 0.0
     private var toldScrolls = -1
     private var size = -1.0 to -1.0
@@ -36,10 +37,11 @@ internal class Sender(private val page: Page) {
         val y = l.scrolled(null).second; val h = max(f.height, 1.0)
         // Where the page can go with a scroll.
         val top = l.scrollRange(null).let { it.y / 64.0 }; val bottom = max(f.pageHeight, f.height)
-        val fits = from <= max(top, y - h) + 1 && to >= min(bottom, y + 2 * h) - 1
+        val fits = from <= max(top, y - h) + 1 && to >= (if (page.showsWholeHeight) bottom else min(bottom, y + 2 * h)) - 1
         if (f !== last || !fits || toldScrolls != scrolls || f.needsRepaintOnScroll) {
             last = f; toldScrolls = scrolls
-            from = max(top, y - 2 * h); to = min(bottom, y + 3 * h)
+            from = max(top, y - 2 * h); to = if (page.showsWholeHeight) bottom else min(bottom, y + 3 * h)
+            if (!hasPainted && w.document.body?.firstChild != null) { hasPainted = true; w.call("painted", page.now()) }
             page.host.send(FromPage.Paint(page.scenes.frame(f, scrolls, from, to) { space -> regions(w, f, space) }))
         }
         page.editor.tell()

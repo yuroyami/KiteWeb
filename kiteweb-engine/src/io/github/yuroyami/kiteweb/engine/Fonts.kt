@@ -88,7 +88,7 @@ internal class Fonts(private val window: Window, private val styles: Styles) {
     private fun next(f: PageFont, list: List<Entry>, i: Int) {
         val x = list.getOrNull(i) ?: return failed(f)
         if (x.local != null) { val face = page.options.fonts.local(x.local); if (face != null) page.loop.post { finish(f, face) } else next(f, list, i + 1); return }
-        if (!window.policy.allowsFont(window, x.url!!)) return next(f, list, i + 1)
+        if (!window.policy.allows("font-src", x.url!!)) return next(f, list, i + 1)
         page.loads.whole(window, x.url, "font", blocks = true, mode = "cors", credentials = "same-origin") { a ->
             if (!a.ok || !done(f, a.body, i + 1 >= list.size)) { if (f.status == "loading") next(f, list, i + 1) }
         }

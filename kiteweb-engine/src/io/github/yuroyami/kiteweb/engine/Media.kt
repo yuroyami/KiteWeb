@@ -143,7 +143,7 @@ internal class Medias(private val page: Page) {
         val u = m.element.attribute("poster")?.takeIf { it.isNotEmpty() }?.let { page.resolve(m.element.ownerDocument, it) }
         if (u == m.posterUrl) return
         m.posterUrl = u; m.poster = null
-        if (u != null && m.window.policy.allowsImage(m.window, u)) m.poster = page.images.load(m.window, u) { m.window.geometry.layout.kindChanged(m.element); page.loop.wantFrame() }
+        if (u != null && m.window.policy.allows("img-src", u, Guard(m.element))) m.poster = page.images.load(m.window, u, guard = Guard(m.element)) { m.window.geometry.layout.kindChanged(m.element); page.loop.wantFrame() }
         m.window.geometry.layout.kindChanged(m.element)
     }
     /** The picture that stands in for the video. */
@@ -249,7 +249,7 @@ internal class Medias(private val page: Page) {
 
     private fun open(m: MediaState, g: Int) {
         val u = KiteUrl.parse(m.url)
-        if (u == null || !m.window.policy.allowsMedia(m.window, m.url)) { fail(m, g, "The page's own rules refuse this address."); return }
+        if (u == null || !m.window.policy.allows("media-src", m.url, Guard(m.element))) { fail(m, g, "The page's own rules refuse this address."); return }
         all[m.id] = m; m.isOpen = true
         when (u.scheme) {
             "blob", "data" -> page.loads.whole(m.window, m.url, "video", false) { a ->

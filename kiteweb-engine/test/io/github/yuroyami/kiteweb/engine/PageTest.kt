@@ -167,6 +167,20 @@ class PageTest {
         assertEquals("[\"r\",\"text/xml\"]", eval("{ const d = frames[0].document.documentElement; [d.tagName, d.getAttribute('ran')] }"))
     }
 
+    /** The memory of a removed frame comes back, and who still has its window can go on with it. */
+    @Test
+    fun framesComeAndGo() = onPage("<body>") {
+        eval("var kept = []; var add = () => { const f = document.createElement('iframe'); document.body.append(f); const w = f.contentWindow; w.x = 5; w.mine = w.document; f.remove(); return w }; kept.push(add()), 0")
+        page.collect()
+        val before = page.scriptMemoryUsed
+        repeat(4) { eval("for (let i = 0; i < 10; i++) add(); 0"); page.collect() }
+        page.collect()
+        assertTrue(page.scriptMemoryUsed < before + (2 shl 20), "${page.scriptMemoryUsed} after $before")
+        assertEquals("[6,true,\"BODY\",true]", eval("{ const w = kept[0]; [w.eval('x + 1'), w.mine === w.document, w.document.body.tagName, new w.Array() instanceof w.Array] }"))
+        eval("kept = null; 0"); page.collect(); page.collect()
+        assertTrue(page.scriptMemoryUsed < before, "${page.scriptMemoryUsed} is not below $before")
+    }
+
     /** What a page writes on an object of the browser stays, even when the page does not keep the object. */
     @Test
     fun objectsOfTheWindowStay() = onPage("<style>a{}</style>") {

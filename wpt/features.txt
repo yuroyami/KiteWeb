@@ -1,0 +1,607 @@
+# The features of version 1.0, frozen. Names from the web-features project (Apache License 2.0).
+a	
+abbr	
+abortable-fetch	Abortable fetch
+aborting	AbortController and AbortSignal
+abortsignal-any	AbortSignal.any()
+abortsignal-timeout	AbortSignal.timeout()
+absolute-positioning	Absolute positioning
+accesskey	accesskey
+address	
+alerts	Alerts
+align-content-block	align-content in block layouts
+all	all
+animation-composition	animation-composition
+animations-css	Animations (CSS)
+appearance	appearance
+aria-attribute-reflection	ARIA attribute reflection
+array	Array (initial support)
+array-at	Array at()
+array-by-copy	Array by copy
+array-copywithin	Array copyWithin()
+array-fill	Array fill()
+array-find	Array find() and findIndex()
+array-findlast	Array findLast() and findLastIndex()
+array-flat	Array flat() and flatMap()
+array-from	Array.from()
+array-fromasync	Array.fromAsync()
+array-group	Array grouping
+array-includes	Array includes()
+array-isarray	Array.isArray()
+array-iteration-methods	Array iteration methods
+array-iterators	Array iterators
+array-of	Array.of()
+array-splice	Array splice()
+article	
+aside	
+aspect-ratio	aspect-ratio
+async-await	Async functions
+async-clipboard	Async clipboard
+async-generators	Async generators
+async-iterators	Async iterators and the for await..of loop
+attr-contents	attr() (content only)
+audio	
+autofocus	autofocus
+autonomous-custom-elements	Autonomous custom elements
+avif	AVIF
+b	
+backdrop	::backdrop
+background	background
+background-blend-mode	background-blend-mode
+background-clip	background-clip
+background-color	background-color
+background-image	background-image
+background-origin	background-origin
+background-position	background-position
+background-repeat	background-repeat
+background-size	background-size
+barprop	BarProp
+base	
+base64encodedecode	Base64 encoding and decoding
+bdi	
+bdo	
+beacons	Beacons
+before-after	::before and ::after
+bigint	BigInt
+bigint64array	BigInt64Array
+blockquote	
+bmp	BMP
+body	
+border-image	Border images
+border-radius	border-radius
+borders	Borders
+box-shadow	box-shadow
+box-sizing	box-sizing
+br	
+broadcast-channel	BroadcastChannel
+brotli	Brotli compression
+button	
+calc	calc()
+calc-constants	calc() keywords
+canvas	
+canvas-2d	2D canvas
+canvas-createconicgradient	Canvas createConicGradient()
+canvas-reset	Canvas reset()
+canvas-roundrect	Canvas roundRect()
+cap	cap unit
+caret-color	caret-color
+cascade-layers	Cascade layers
+case-insensitive-attributes	Case-insensitive attribute selector
+ch	ch unit
+change-event	Change event
+channel-messaging	Channel messaging
+charset	@charset
+check-visibility	checkVisibility()
+cite	
+class-syntax	Classes
+clip-path	clip-path
+clip-path-animatable	Animatable clipping paths
+clip-path-boxes	Clip path boxes
+clipboard-events	Clipboard events
+code	
+color	Color
+color-function	color()
+color-gamut	color-gamut media query
+color-mix	color-mix()
+color-scheme	color-scheme
+colrv0	COLRv0
+column-fill	column-fill
+column-span	column-span
+composition-events	Composition events
+compression-streams	Compression streams
+conic-gradients	Conic gradients
+console	Console
+constraint-validation	Constraint validation API
+constructed-stylesheets	Constructed stylesheets
+contain	contain
+contain-inline-size	Inline-size containment
+contain-intrinsic-size	contain-intrinsic-size
+contain-layout	Layout containment
+contain-paint	Paint containment
+contain-size	Size containment
+contain-style	Style containment
+container-queries	Container queries (size)
+content	Content
+contenteditable	contenteditable
+cookies	Cookies
+cors	CORS
+counter-set	counter-set
+counter-style	@counter-style
+counters	Counters (CSS)
+createimagebitmap	createImageBitmap
+csp	Content Security Policy (CSP)
+css-escape	CSS.escape()
+css-object-model	CSS object model
+css-supports	CSS.supports()
+cubic-bezier-easing	cubic-bezier() easing
+currentcolor	currentColor
+custom-properties	Custom properties
+data	
+data-urls	Data URLs
+dataset	Dataset
+date	Date
+declarative-shadow-dom	Declarative shadow DOM
+dedicated-workers	Dedicated workers
+default	:default
+del	
+description-list	Description list
+destructuring	Destructuring
+details	
+device-orientation-events	Device orientation events
+dfn	
+dialog	
+dir	dir
+dir-pseudo	:dir()
+dirname	dirname
+display	Display
+display-flow-root	display: flow-root
+display-list-item	display: list-item
+display-table	display: table
+div	
+dom	DOM
+dom-geometry	DOM Geometry
+dominant-baseline	dominant-baseline
+domparser	DOMParser
+download	download
+draganddrop	Drag and Drop
+dynamic-range	dynamic-range media query
+element-from-point	document.elementFromPoint() and document.elementsFromPoint()
+em	
+em-unit	em unit
+embed	
+empty	:empty
+enterkeyhint	enterkeyhint
+error-cause	Error cause
+events	Events
+ex	ex unit
+exp-functions	Exponential functions (CSS)
+exponentiation	Exponentiation operator
+fetch	Fetch
+fieldset	and
+figure	and
+file	File API
+file-selector-button	::file-selector-button
+filter	filter
+first-letter	::first-letter
+first-line	::first-line
+fit-content	fit-content
+fixed-positioning	Fixed positioning
+flexbox	Flexbox
+flexbox-gap	Flexbox gap
+float-clear	float and clear
+focus-events	Focus events
+focus-visible	:focus-visible
+focus-within	:focus-within
+font-display	font-display
+font-face	@font-face
+font-family	font-family
+font-family-system	System font
+font-feature-settings	font-feature-settings
+font-kerning	font-kerning
+font-loading	Font loading
+font-optical-sizing	font-optical-sizing
+font-palette	font-palette
+font-shorthand	Font shorthand
+font-size	font-size
+font-stretch	font-stretch
+font-style	font-style
+font-synthesis	font-synthesis
+font-synthesis-small-caps	font-synthesis-small-caps
+font-synthesis-style	font-synthesis-style
+font-synthesis-weight	font-synthesis-weight
+font-variant	font-variant
+font-variant-alternates	font-variant-alternates
+font-variant-caps	font-variant-caps
+font-variant-east-asian	font-variant-east-asian
+font-variant-ligatures	font-variant-ligatures
+font-variant-numeric	font-variant-numeric
+font-variation-settings	font-variation-settings
+font-weight	font-weight
+forced-colors	Forced colors
+form	
+form-associated-custom-elements	Form-associated custom elements
+form-validity-pseudos	Form validity pseudo-classes
+functions	Functions
+generators	Generators
+geolocation	Geolocation API
+get-computed-style	getComputedStyle()
+gif	GIF
+globalthis	globalThis
+gradient-interpolation	Gradient interpolation
+gradients	Gradients
+grid	Grid
+grid-animation	Grid animation
+hardware-concurrency	hardwareConcurrency
+has	:has()
+hashbang-comments	Hashbang comments
+hashchange	hashchange
+head	
+header-footer	and
+headings	through
+hgroup	
+history	History
+host	Host
+hr	
+hsl	HSL
+hsts	HTTP Strict Transport Security
+html	
+http-authentication	HTTP authentication
+http11	HTTP/1.1
+http2	HTTP/2
+hwb	HWB
+hyphenate-character	Hyphenate character
+hyphens	Hyphenation
+i	
+ic	ic unit
+iframe	
+iframe-sandbox	Sandboxed iframes
+iframe-srcdoc	srcdoc
+image-maps	Image maps
+image-orientation	image-orientation
+image-rendering	image-rendering
+image-set	image-set()
+imagebitmaprenderingcontext	ImageBitmapRenderingContext
+img	
+import	@import
+import-maps	Import maps
+indeterminate	:indeterminate
+indexeddb	IndexedDB
+individual-transforms	Individual transform properties
+inert	inert
+inherit-value	inherit
+initial-value	initial
+input	
+input-button	
+input-checkbox	
+input-date-time	Date and time types
+input-email-tel-url	Email, telephone, and URL types
+input-event	input (event)
+input-file	
+input-file-multiple	
+input-hidden	
+input-image	
+input-number	
+input-password	
+input-radio	
+input-range	
+input-reset	
+input-selectors	Input selectors
+input-submit	
+inputmode	inputmode
+ins	
+interaction	Interaction media queries
+intersection-observer	Intersection observer
+intl	Intl
+intl-display-names	Intl.DisplayNames
+intl-list-format	Intl.ListFormat
+intl-locale	Intl.Locale
+intl-plural-rules	Intl.PluralRules
+intl-relative-time-format	Intl.RelativeTimeFormat
+intl-segmenter	Intl.Segmenter
+is	:is()
+is-secure-context	isSecureContext
+isolation	isolation
+iterators	Iterators and the for...of loop
+javascript	JavaScript (initial core language support)
+jpeg	JPEG
+js-modules	JavaScript modules
+js-modules-workers	JavaScript modules in workers
+json	JSON
+kbd	
+keyboard-events	Keyboard events
+lab	Lab and LCH
+label	
+lang	:lang()
+lang-attr	lang
+language	Language
+layout-direction-override	Layout direction override
+let-const	Let and const
+letter-spacing	letter-spacing
+lh	lh unit
+light-dark	light-dark()
+line-break	line-break
+line-height	line-height
+linear-easing	linear() easing
+link	
+link-rel-preconnect	
+link-rel-preload	
+link-selectors	Link selectors
+list-elements	, , and
+list-style	List style
+loading-lazy	Lazy-loading images and iframes
+localstorage	localStorage and sessionStorage
+location	Location
+logical-assignments	Logical assignments
+logical-properties	Logical properties
+main	
+map	Map (initial support)
+margin	margin
+mark	
+mask-type	mask-type
+masks	Masks
+matchmedia	matchMedia
+mathml	MathML
+media-capabilities	Media capabilities
+media-playback-quality	Media playback quality
+media-queries	Media queries
+media-query-range-syntax	Media query range syntax
+menu	
+messageerror	messageerror
+meta	
+meta-refresh	Meta refresh
+meter	
+min-max-clamp	min(), max(), and clamp()
+min-max-content	min-content and max-content
+min-max-width-height	Min and max width and height
+mix-blend-mode	mix-blend-mode
+mixed-content	Mixed content handling
+modal	:modal
+modulepreload	
+motion-path	Motion path
+mouse-events	Mouse events
+multi-column	Multi-column layout
+mutationobserver	MutationObserver
+named-color	Named colors
+namespace	@namespace
+nav	
+navigation-timing	Navigation timing performance entries
+navigator	Navigator
+nesting	Nesting
+not	:not()
+nth-child	:nth-child()
+nth-child-of	:nth-child() of
+nth-of-type	:nth-of-type() pseudo-classes
+nullish-coalescing	Nullish coalescing
+number	Math and numbers
+numeric-separators	Numeric separators
+object	
+object-fit	object-fit
+object-hasown	Object.hasOwn()
+object-object	Object
+object-position	object-position
+offscreen-canvas	Offscreen canvas
+oklab	Oklab and OkLCh
+online	Online status
+opacity	opacity
+opacity-svg	Opacity (SVG)
+optional-catch-binding	Optional catch binding
+origin-private-file-system	Origin private file system
+outline	outline
+outlines	Outlines
+output	
+overflow	Overflow media queries
+overflow-clip	overflow: clip
+overflow-shorthand	overflow
+overflow-wrap	overflow-wrap
+p	
+padding	padding
+page-breaks	Page breaks
+page-transition-events	Page transition events
+page-visibility	Page visibility
+paint-order	paint-order
+paint-timing	Paint timing performance entries
+performance	Performance
+permissions	Permissions
+physical-properties	Physical properties
+picture	
+placeholder	::placeholder
+placeholder-shown	:placeholder-shown
+png	PNG
+pointer-events	pointer-events
+pointer-events-api	Pointer Events
+position	Position
+postmessage	postMessage
+pre	
+prefers-color-scheme	prefers-color-scheme media query
+prefers-contrast	prefers-contrast media query
+prefers-reduced-motion	prefers-reduced-motion media query
+preloading-responsive-images	Preloading responsive images
+preserves-pitch	preservesPitch
+print	window.print()
+print-events	Print events
+progress	
+promise	Promise (initial support)
+promise-allsettled	Promise.allSettled()
+promise-any	Promise.any()
+promise-finally	Promise finally()
+promise-withresolvers	Promise.withResolvers()
+proxy-reflect	Proxy and Reflect
+q	
+q-unit	Q unit
+queuemicrotask	queueMicrotask()
+quotes	Quotes
+read-write-pseudos	:read-only and :read-write
+rect-xywh	rect() and xywh()
+referrer-policy	Referrer policy
+regexp	Regular expressions
+relative-positioning	Relative positioning
+rem	rem
+request-animation-frame	requestAnimationFrame()
+request-animation-frame-workers	requestAnimationFrame() in workers
+resize-observer	Resize observer
+resolution	resolution media query
+resolution-compat	resolution media query (compatibility prefixes)
+resource-size	Resource size
+resource-timing	Resource timing performance entries
+revert-value	revert
+rgb	RGB
+rlh	rlh unit
+root	:root
+round-mod-rem	round(), mod(), and rem()
+ruby	
+s	
+safe-area-inset	Safe area inset environment variables
+samp	
+scope-pseudo	:scope (pseudo-class)
+screen	Screen
+screen-orientation	Screen orientation
+script	and
+scripting	scripting media query
+scroll-behavior	scroll-behavior
+scroll-elements	Scroll methods on elements
+scroll-into-view	scrollIntoView()
+scroll-snap	Scroll snap
+search	
+search-input-type	
+section	
+select	
+selection-api	Selection
+selectors	Selectors (core)
+server-sent-events	Server-sent events
+server-timing	Server timing
+set	Set (initial support)
+set-methods	Set methods
+setinterval	setInterval
+settimeout	setTimeout()
+shadow-dom	Shadow DOM
+shadow-parts	Shadow parts
+shape-outside	shape-outside
+shapes	shapes
+slot	
+slot-assign	Imperative slot assignment
+small	
+smil-svg-animations	SMIL SVG animations
+source	
+sourcemap-header	Sourcemap header
+span	
+spellcheck	spellcheck
+spread	Spread syntax
+srcset	srcset and sizes
+stable-array-sort	Stable array sort
+state	:state()
+static-positioning	Static positioning
+steps-easing	steps() easing
+sticky-positioning	Sticky positioning
+storage-access	Storage access
+storage-manager	Storage manager
+streams	Streams
+string-at	String at()
+string-codepoint	String codePointAt() and fromCodePoint()
+string-includes	String includes()
+string-matchall	String matchAll()
+string-normalize	String normalize()
+string-pad	String padStart() and padEnd()
+string-raw	String raw()
+string-repeat	String repeat()
+string-replaceall	String replaceAll()
+string-startsends-with	String startsWith() and endsWith()
+string-trim-startend	String trimStart() and trimEnd()
+string-wellformed	String isWellFormed() and toWellFormed()
+strings	String (initial support)
+strong	
+structured-clone	structuredClone()
+style	
+style-attr	style (attribute)
+sub-sup	and
+subgrid	Subgrid
+subresource-integrity	Subresource integrity
+supports	@supports
+supports-compat	@supports (compatibility prefix)
+svg	SVG
+svg-filters	SVG filters
+symbol	Symbol
+system-color	System colors
+tab-size	tab-size
+tabindex	tabindex
+table	Tables
+target	:target
+template	
+template-literals	Template literals
+text-align	text-align
+text-align-last	text-align-last
+text-combine-upright	text-combine-upright
+text-decoration	text-decoration
+text-decoration-skip-ink	text-decoration-skip-ink
+text-emphasis	text-emphasis
+text-encoding	Text encoding and decoding
+text-indent	text-indent
+text-orientation	text-orientation
+text-overflow	Text overflow
+text-shadow	text-shadow
+text-stroke-fill	Text stroke and fill (compatibility prefixes)
+text-tracks	Text tracks
+text-transform	text-transform
+text-underline-offset	text-underline-offset
+text-underline-position	text-underline-position
+text-wrap-balance	text-wrap: balance
+textarea	
+textpath	
+time	
+title	
+title-attr	title (attribute)
+touch-action	touch-action
+transferable-arraybuffer	Transferable ArrayBuffer
+transform-box	transform-box
+transforms2d	2D transforms
+transforms3d	3D transforms
+transitions	Transitions (CSS)
+translate	translate
+trig-functions	Trigonometric functions (CSS)
+two-value-display	Two-value display property
+typed-array-iteration-methods	Typed array iteration methods
+typed-array-iterators	Typed array iterators
+typed-arrays	Typed arrays (initial support)
+u	
+unicode-point-escapes	Unicode point escapes
+unset-value	unset
+update	Update frequency media query
+upgrade-insecure-requests	Upgrade insecure requests
+url	URL
+url-canparse	URL.canParse()
+user-action-pseudos	User action pseudo-classes
+user-activation	User activation
+user-agent-sniffing	User agent sniffing
+user-pseudos	:user-valid and :user-invalid
+var	
+vertical-align	vertical-align
+video	
+viewport-unit-variants	Small, large, and dynamic viewport units
+viewport-units	Viewport units
+visibility	visibility
+visual-viewport	Visual viewport API
+wbr	
+weak-references	Weak references
+weakmap	WeakMap
+weakset	WeakSet
+web-animations	Web animations
+web-cryptography	Web Cryptography
+web-locks	Locks
+webp	WebP
+websockets	WebSockets
+webvtt	WebVTT
+webvtt-cue-settings	WebVTT cue settings
+where	:where()
+white-space	white-space
+white-space-collapse	white-space-collapse
+width-height	Width and height
+will-change	will-change
+window	Window
+word-break	word-break
+word-spacing	word-spacing
+writing-mode	writing-mode
+x-frame-options	X-Frame-Options
+xhr	XMLHttpRequest
+xml-serializer	XMLSerializer
+xpath	XPath
+z-index	z-index
+zoom	zoom

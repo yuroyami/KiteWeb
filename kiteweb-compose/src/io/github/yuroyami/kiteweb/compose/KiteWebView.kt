@@ -26,6 +26,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.input.pointer.*
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layoutId
@@ -160,12 +161,12 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
     val isDark = isSystemInDarkTheme(); val isCalm = platformPrefersReducedMotion(); val direction = LocalLayoutDirection.current
     val safe = WindowInsets.safeDrawing
     val window = LocalWindowInfo.current.containerSize
-    val settings = remember(isDark, isCalm, density) { { w: IntSize, bounds: Rect ->
+    val settings = remember(isDark, isCalm, density) { { w: IntSize, bounds: Rect, isWhole: Boolean ->
         // Only what covers the view itself counts.
         val l = max(0f, safe.getLeft(density, direction) - bounds.left); val t = max(0f, safe.getTop(density) - bounds.top)
         val r = max(0f, safe.getRight(density, direction) - (w.width - bounds.right)); val b = max(0f, safe.getBottom(density) - (w.height - bounds.bottom))
         val s = if (w.width <= 0 || bounds == Rect.Zero) "0,0,0,0" else listOf(t, r, b, l).joinToString(",") { (it / density.density).roundToInt().toString() }
-        "{\"dark\":$isDark,\"touch\":$isPhone,\"calm\":$isCalm,\"safe\":[$s]}"
+        "{\"dark\":$isDark,\"touch\":$isPhone,\"calm\":$isCalm,\"whole\":$isWhole,\"safe\":[$s]}"
     } }
 
     PageBack(options.takesBack && state.state.canGoBack) { stage.page.back() }
@@ -189,6 +190,7 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
             }
             .focusRequester(self).focusable()
             .nestedScroll(NONE, dispatcher)
+            .onPlaced { c -> hands.place = { if (c.isAttached) c.localToWindow(Offset.Zero) else Offset.Zero } }
             .pointerHoverIcon(iconOf(stage.cursor))
             .pointerInput(stage) {
                 awaitPointerEventScope { try { while (true) {
@@ -254,7 +256,7 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
             val at = coordinates?.let { c -> val p = c.localToWindow2(); Rect(p, Size(width.toFloat(), height.toFloat())) } ?: Rect.Zero
             if (at != bounds) bounds = at
             val w = IntSize(window.width, window.height)
-            stage.resize(Size(width.toFloat(), height.toFloat()), density.density, if (isAsHigh) (w.height.takeIf { it > 0 } ?: 800).toFloat() else null, if (w.width > 0) Size(w.width.toFloat(), w.height.toFloat()) else Size(width.toFloat(), height.toFloat()), settings(w, at))
+            stage.resize(Size(width.toFloat(), height.toFloat()), density.density, if (isAsHigh) (w.height.takeIf { it > 0 } ?: 800).toFloat() else null, if (w.width > 0) Size(w.width.toFloat(), w.height.toFloat()) else Size(width.toFloat(), height.toFloat()), settings(w, at, isAsHigh))
             if (filled.isNotEmpty()) {
                 stage.moves
                 stage.slotPlaces(Size(width.toFloat(), height.toFloat())).forEachIndexed { i, s ->

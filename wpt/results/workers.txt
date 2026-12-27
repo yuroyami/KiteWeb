@@ -1,44 +1,54 @@
-# workers of the Web Platform Tests: 1028 of 1176 tests in 283 files pass. 211 files are clean, 13 gave no result.
-# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+# workers of the Web Platform Tests: 1156 of 1288 tests in 304 files pass. 233 files are clean, 9 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
 workers/SharedWorker-constructor.html 7/7
+workers/SharedWorker-creator-gone-broadcastchannel.https.window.html?extendedLifetime=false 2/2
+workers/SharedWorker-creator-gone-broadcastchannel.https.window.html?extendedLifetime=true 2/2
+workers/SharedWorker-creator-gone-storage.https.window.html?extendedLifetime=false 1/3
+  - StorageManager works in a shared worker kept alive by another document after its creator is gone: assert_equals: expected "OK" but got "TypeError: cannot read property 'persisted' of undefined"
+  - Cache Storage works in a shared worker kept alive by another document after its creator is gone: assert_equals: expected "OK" but got "ReferenceError: caches is not defined"
+workers/SharedWorker-creator-gone-storage.https.window.html?extendedLifetime=true 1/3
+  - StorageManager works in a shared worker with extendedLifetime after its creator is gone: assert_equals: expected "OK" but got "TypeError: cannot read property 'persisted' of undefined"
+  - Cache Storage works in a shared worker with extendedLifetime after its creator is gone: assert_equals: expected "OK" but got "ReferenceError: caches is not defined"
 workers/SharedWorker-detach-frame-in-error-event.html 1/1
 workers/SharedWorker-exception-propagation.html 1/1
 workers/SharedWorker-exception.html 1/1
 workers/SharedWorker-extendedLifetime-blob.html 0/1 [timeout]
   - Blob URL SharedWorker should survive across navigations with extendedLifetime: Test timed out
-workers/SharedWorker-extendedLifetime-data.html 0/1 [timeout]
-  - Data URL SharedWorker should survive across navigations with extendedLifetime: Test timed out
-workers/SharedWorker-extendedLifetime-named-module.html 0/2 [timeout]
-  - Named SharedWorker should survive across navigations with extendedLifetime: Test timed out
-  - Module SharedWorker should survive across navigations with extendedLifetime: 
-workers/SharedWorker-extendedLifetime.html 0/1 [timeout]
-  - SharedWorker lifetime should be extended with extendedLifetime: Test timed out
+workers/SharedWorker-extendedLifetime-data.html 0/1
+  - Data URL SharedWorker should survive across navigations with extendedLifetime: assert_equals: expected (string) "a3a62074-48cd-4961-9ba4-6edde5602a86" but got (object) null
+workers/SharedWorker-extendedLifetime-named-module.html 0/2
+  - Named SharedWorker should survive across navigations with extendedLifetime: assert_equals: expected (string) "2a9b8800-f18f-43f3-999c-dd0db48e331a" but got (object) null
+  - Module SharedWorker should survive across navigations with extendedLifetime: assert_equals: expected (string) "9996a6fd-de78-4fc7-976a-c924f7d169a4" but got (object) null
+workers/SharedWorker-extendedLifetime.html 0/1
+  - SharedWorker lifetime should be extended with extendedLifetime: assert_equals: expected (string) "29e22cd8-22f8-4be7-bad0-cf71b2a5481b" but got (object) null
 workers/SharedWorker-script-error.html 2/2
 workers/SharedWorker-simple.html 1/1
 workers/SharedWorkerPerformanceNow.html 0/1 [timeout]
   - performance.now() exists in shared workers and reports reasonable times: Test timed out
 workers/SharedWorker_blobUrl.html 0/1 [timeout]
   - Blob URL shared by document on SharedWorker: Test timed out
-workers/SharedWorker_dataUrl.html 0/2 [timeout]
-  - Data URL not shared by cross-origin SharedWorkers: Test timed out
-  - Data URLs shared by same-origin SharedWorkers: 
+workers/SharedWorker_dataUrl.html 2/2
 workers/Worker-base64.any.worker.html 1/1
 workers/Worker-call.worker.html 1/1
-workers/Worker-constructor-proto.any.html 0/1
-  - Tests that setting the proto of a built in constructor is not reset.: WorkerLocation is not defined
+workers/Worker-constructor-proto.any.html 0/0 [no result; http://web-platform.test:8000/workers/Worker-constructor-proto.any.html]
 workers/Worker-constructor-proto.any.worker.html 1/1
+workers/Worker-creation-happens-in-parallel.https.html 0/1
+  - Tests that creation of a "new Worker()" will occur in parallel: promise_test: Unhandled rejection with value: object "DataCloneError: [object SharedArrayBuffer] could not be cloned."
 workers/Worker-custom-event.any.worker.html 1/1
 workers/Worker-formdata.any.worker.html 0/1
   - Test FormData interface object: assert_equals: expected 0 but got 1
+workers/Worker-location.sub.any.worker.html 1/1
 workers/Worker-messageport.html 4/4
 workers/Worker-multi-port.html 9/9
 workers/Worker-nested-importScripts-error.html 1/1 [error: Uncaught SyntaxError: expecting ';']
+workers/Worker-postMessage-happens-in-parallel.https.html 0/1 [error: Uncaught DataCloneError: [object SharedArrayBuffer] could not be cloned.]
+  - Tests that calling "worker.postMessage()" will occur truly in parallel to the main JS thread: Test timed out
 workers/Worker-replace-event-handler.any.worker.html 1/1
 workers/Worker-replace-global-constructor.any.worker.html 1/1
 workers/Worker-replace-self.any.worker.html 1/1
 workers/Worker-simultaneous-errors.html 1/1
 workers/Worker-structure-message.html 1/1
-workers/Worker-terminate-forever-during-evaluation.html 0/0 [no result, A script ran too long and was stopped.]
+workers/Worker-terminate-forever-during-evaluation.html 7/7
 workers/Worker-terminate-forever.html 1/1
 workers/Worker-termination-with-port-messages.html 1/1
 workers/Worker-timeout-cancel-order.html 1/1
@@ -55,6 +65,7 @@ workers/WorkerGlobalScope_importScripts_NosniffErr.htm 1/1
 workers/WorkerGlobalScope_requestAnimationFrame.worker.html 1/1
 workers/WorkerGlobalScope_setInterval.htm 1/1
 workers/WorkerGlobalScope_setTimeout.htm 1/1
+workers/WorkerLocation-origin.sub.window.html 1/1
 workers/WorkerLocation.htm 1/1
 workers/WorkerLocation_hash.htm 1/1
 workers/WorkerLocation_hash_encoding.htm 1/1
@@ -77,6 +88,9 @@ workers/WorkerNavigator_onLine.htm 1/1
 workers/WorkerNavigator_platform.htm 1/1
 workers/WorkerNavigator_userAgent.htm 1/1
 workers/WorkerNavigator_userAgentData.http.html 1/1
+workers/WorkerNavigator_userAgentData.https.html 0/2
+  - Test that userAgentData is available in workers in secure contexts: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'length' of undefined"
+  - Platform version and wow64-ness on Linux and Fuchsia should contain fixed values: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getHighEntropyValues' of undefined"
 workers/WorkerPerformanceNow.html 1/1
 workers/Worker_ErrorEvent_bubbles_cancelable.htm 1/1
 workers/Worker_ErrorEvent_error.htm 3/3
@@ -93,14 +107,18 @@ workers/Worker_terminate_event_queue.htm 1/1
 workers/abrupt-completion.html 2/2
 workers/baseurl/alpha/import-in-moduleworker.html 0/1
   - Base URL in module dedicated workers: import: assert_unreached: Got error event Reached unreachable code
-workers/baseurl/alpha/importScripts-in-sharedworker.html 0/0 [timeout]
-workers/baseurl/alpha/importScripts-in-worker.html 0/0 [timeout]
+workers/baseurl/alpha/importScripts-in-sharedworker.html 0/1
+  - importScripts: assert_equals: expected "gamma/script.js" but got "beta/script.js"
+workers/baseurl/alpha/importScripts-in-worker.html 0/1
+  - importScripts: assert_equals: expected "gamma/script.js" but got "beta/script.js"
 workers/baseurl/alpha/worker-in-worker.html 0/1
-  - Base URL in workers: new Worker(): assert_unreached: Got error event Reached unreachable code
+  - Base URL in workers: new Worker(): assert_equals: expected "gamma" but got "beta"
 workers/baseurl/alpha/xhr-in-moduleworker.html 0/1
-  - Base URL in module dedicated workers: XHR: assert_unreached: Got error event Reached unreachable code
-workers/baseurl/alpha/xhr-in-sharedworker.html 0/0 [timeout]
-workers/baseurl/alpha/xhr-in-worker.html 0/0 [timeout]
+  - Base URL in module dedicated workers: XHR: assert_equals: expected "gamma\n" but got "beta\n"
+workers/baseurl/alpha/xhr-in-sharedworker.html 0/1
+  - xhr-worker: assert_equals: expected "gamma\n" but got "beta\n"
+workers/baseurl/alpha/xhr-in-worker.html 0/1
+  - xhr-worker: assert_equals: expected "gamma\n" but got "beta\n"
 workers/constructors/SharedWorker/Infinity-arguments.html 1/1
 workers/constructors/SharedWorker/NaN-arguments.html 1/1
 workers/constructors/SharedWorker/SharedWorker-constructor.html 3/3
@@ -139,30 +157,23 @@ workers/constructors/Worker/same-origin.html 10/10
 workers/constructors/Worker/terminate.html 1/1
 workers/constructors/Worker/unexpected-self-properties.worker.html 57/57
 workers/constructors/Worker/use-base-url.html 1/1
-workers/data-url-shared.html 7/9 [timeout]
-  - indexedDB is present: assert_equals: expected "PASS" but got "FAIL"
-  - A data: URL shared worker should not be shared among origins.: Test timed out
-workers/data-url.html 8/9
-  - indexedDB is present: assert_equals: expected "PASS" but got "FAIL"
+workers/data-url-shared.html 9/9
+workers/data-url.html 9/9
 workers/dedicated-worker-from-blob-url.window.html 3/3
-workers/dedicated-worker-in-data-url-context.window.html 2/4
-  - Create a dedicated worker in a data url frame: promise_test: Unhandled rejection with value: object "ReferenceError: with_iframe is not defined"
-  - Create a data url dedicated worker in a data url frame: promise_test: Unhandled rejection with value: object "ReferenceError: with_iframe is not defined"
-workers/dedicated-worker-in-shared-worker.window.html 0/2 [timeout]
-  - A shared worker keeps its classic dedicated worker when the first window closes: Test timed out
-  - A shared worker keeps its module dedicated worker when the first window closes: 
+workers/dedicated-worker-in-data-url-context.window.html 4/4
+workers/dedicated-worker-in-shared-worker-inflight.https.window.html 0/0 [no result; https://web-platform.test:8443/workers/dedicated-worker-in-shared-worker-inflight.https.window.html]
+workers/dedicated-worker-in-shared-worker-messaging.https.window.html 0/0 [no result; https://web-platform.test:8443/workers/dedicated-worker-in-shared-worker-messaging.https.window.html]
+workers/dedicated-worker-in-shared-worker-tree-teardown.https.window.html 0/0 [no result; https://web-platform.test:8443/workers/dedicated-worker-in-shared-worker-tree-teardown.https.window.html]
+workers/dedicated-worker-in-shared-worker.window.html 0/2
+  - A shared worker keeps its classic dedicated worker when the first window closes: Failed to read a property from a window of another page: only messages go between them.
+  - A shared worker keeps its module dedicated worker when the first window closes: Failed to read a property from a window of another page: only messages go between them.
 workers/dedicated-worker-parse-error-failure.html 2/2
 workers/dedicated-worker-runtime-error-is-not-parse-error.html 3/3
-workers/detach-iframe-during-postmessage-serialization.window.html 0/1
-  - A getter can detach the worker's iframe during postMessage(): promise_test: Unhandled rejection with value: object "ReferenceError: with_iframe is not defined"
+workers/detach-iframe-during-postmessage-serialization.window.html 1/1
 workers/examples/fetch_tests_from_worker.html 1/1
 workers/examples/general.any.worker.html 2/2
 workers/examples/general.worker.html 2/2
-workers/importscripts_mime.any.worker.html 18/24
-  - importScripts() requires scripty MIME types: text/javascript is allowed.: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'http://web-platform.test:8000/workers/support/imported_script.py?mime=text/javascript' failed to load.
-  - importScripts() requires scripty MIME types: application/javascript is allowed.: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'http://web-platform.test:8000/workers/support/imported_script.py?mime=application/javascript' failed to load.
-  - importScripts() requires scripty MIME types: text/ecmascript is allowed.: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'http://web-platform.test:8000/workers/support/imported_script.py?mime=text/ecmascript' failed to load.
-  - and 3 more
+workers/importscripts_mime.any.worker.html 24/24
 workers/importscripts_mime_local.any.worker.html 48/48
 workers/interfaces/DedicatedWorkerGlobalScope/EventTarget.worker.html 2/2
 workers/interfaces/DedicatedWorkerGlobalScope/onmessage.worker.html 4/4
@@ -185,11 +196,12 @@ workers/interfaces/WorkerGlobalScope/close/sending-messages.html 1/1
 workers/interfaces/WorkerGlobalScope/close/setInterval.html 1/1
 workers/interfaces/WorkerGlobalScope/close/setTimeout.html 1/1
 workers/interfaces/WorkerGlobalScope/location/members.html 1/1
-workers/interfaces/WorkerGlobalScope/location/redirect-module.html 0/1 [timeout]
-  - WorkerLocation with redirects: module dedicated workers: Test timed out
-workers/interfaces/WorkerGlobalScope/location/redirect-sharedworker.html 0/0 [timeout]
-workers/interfaces/WorkerGlobalScope/location/redirect.html 0/1 [timeout]
-  - WorkerLocation with redirects: classic dedicated workers: Test timed out
+workers/interfaces/WorkerGlobalScope/location/redirect-module.html 0/1
+  - WorkerLocation with redirects: module dedicated workers: assert_equals: expected "http://web-platform.test:8000/workers/interfaces/WorkerGlobalScope/location/post-location-members.js?a" but got "http://web-platform.test:8000/workers/interfaces/WorkerGlobalS
+workers/interfaces/WorkerGlobalScope/location/redirect-sharedworker.html 0/1
+  - redirect: assert_equals: expected "/workers/interfaces/WorkerGlobalScope/location/redirect.js" but got "/common/redirect.py"
+workers/interfaces/WorkerGlobalScope/location/redirect.html 0/1
+  - WorkerLocation with redirects: classic dedicated workers: assert_equals: expected "http://web-platform.test:8000/workers/interfaces/WorkerGlobalScope/location/post-location-members.js?a" but got "http://web-platform.test:8000/workers/interfaces/WorkerGlobalS
 workers/interfaces/WorkerGlobalScope/location/returns-same-object.any.worker.html 1/1
 workers/interfaces/WorkerGlobalScope/location/setting-members.html 1/1
 workers/interfaces/WorkerGlobalScope/location/worker-separate-file.html 1/1
@@ -220,7 +232,30 @@ workers/interfaces/WorkerUtils/importScripts/010.html 1/1
 workers/interfaces/WorkerUtils/importScripts/011.html 1/1
 workers/interfaces/WorkerUtils/importScripts/012.html 1/1
 workers/interfaces/WorkerUtils/importScripts/blob-url.worker.html 2/3
-  - Revoking a blob URL in an earlier script will not fail: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'blob:http://web-platform.test:8000/3a0dd471-cf01-4768-934a-8262bb0d30a5' failed to load.
+  - Revoking a blob URL in an earlier script will not fail: Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'blob:http://web-platform.test:8000/f08be34a-53ed-48bd-a4a4-57415e7fad17' failed to load.
+workers/interfaces/WorkerUtils/importScripts/catch.sub.any.worker.html 2/6
+  - Cross-origin syntax error: assert_throws_dom: function "function() {     importScripts(crossOrigin +                   "/workers/modules/resources/syntax-error.js");   }" threw object "SyntaxError: unexpected token in expressio
+  - Cross-origin throw: assert_throws_dom: function "function() {     importScripts(crossOrigin +                   "/workers/modules/resources/throw.js");   }" threw object "Error: custom message" that is not a DOMException
+  - Redirect-to-cross-origin syntax error: assert_throws_dom: function "function() {     importScripts(redirectToCrossOrigin +                   "/workers/modules/resources/syntax-error.js");   }" threw object "SyntaxError: unexpected token in
+  - and 1 more
+workers/interfaces/WorkerUtils/importScripts/report-error-cross-origin.sub.any.worker.html 1/4
+  - WorkerGlobalScope error event: error: assert_equals: e.error should be a DOMException expected function "class DOMException {   #name; #message;   constructor(message = '', name = 'Error') {     this.#message = str(message);     if (isObj
+  - WorkerGlobalScope error event: filename: assert_equals: expected "http://web-platform.test:8000/workers/interfaces/WorkerUtils/importScripts/report-error-helper.js" but got "https://not-web-platform.test:8443/workers/modules/resources/syntax
+  - WorkerGlobalScope error event: lineno: assert_equals: expected 8 but got 1
+workers/interfaces/WorkerUtils/importScripts/report-error-redirect-to-cross-origin.sub.any.worker.html 1/4
+  - WorkerGlobalScope error event: error: assert_equals: e.error should be a DOMException expected function "class DOMException {   #name; #message;   constructor(message = '', name = 'Error') {     this.#message = str(message);     if (isObj
+  - WorkerGlobalScope error event: filename: assert_equals: expected "http://web-platform.test:8000/workers/interfaces/WorkerUtils/importScripts/report-error-helper.js" but got "http://web-platform.test:8000/common/redirect.py?location=https://n
+  - WorkerGlobalScope error event: lineno: assert_equals: expected 8 but got 1
+workers/interfaces/WorkerUtils/importScripts/report-error-same-origin.sub.any.worker.html 4/4
+workers/interfaces/WorkerUtils/importScripts/report-error-setTimeout-cross-origin.sub.any.worker.html 1/4
+  - WorkerGlobalScope error event: error: assert_equals: e.error should be a DOMException expected function "class DOMException {   #name; #message;   constructor(message = '', name = 'Error') {     this.#message = str(message);     if (isObj
+  - WorkerGlobalScope error event: filename: assert_equals: expected "http://web-platform.test:8000/workers/interfaces/WorkerUtils/importScripts/report-error-helper.js" but got "https://not-web-platform.test:8443/workers/modules/resources/syntax
+  - WorkerGlobalScope error event: lineno: assert_equals: expected 8 but got 1
+workers/interfaces/WorkerUtils/importScripts/report-error-setTimeout-redirect-to-cross-origin.sub.any.worker.html 1/4
+  - WorkerGlobalScope error event: error: assert_equals: e.error should be a DOMException expected function "class DOMException {   #name; #message;   constructor(message = '', name = 'Error') {     this.#message = str(message);     if (isObj
+  - WorkerGlobalScope error event: filename: assert_equals: expected "http://web-platform.test:8000/workers/interfaces/WorkerUtils/importScripts/report-error-helper.js" but got "http://web-platform.test:8000/common/redirect.py?location=https://n
+  - WorkerGlobalScope error event: lineno: assert_equals: expected 8 but got 1
+workers/interfaces/WorkerUtils/importScripts/report-error-setTimeout-same-origin.sub.any.worker.html 4/4
 workers/interfaces/WorkerUtils/navigator/002.html 1/1
 workers/interfaces/WorkerUtils/navigator/003.html 1/1
 workers/interfaces/WorkerUtils/navigator/004.html 1/1
@@ -233,63 +268,52 @@ workers/modules/dedicated-worker-blob-url-sandboxed-iframe.html 0/0 [timeout]
 workers/modules/dedicated-worker-blob-url.window.html 2/4
   - A module worker created from a blob URL can import another blob URL.: promise_test: Unhandled rejection with value: object "Error: The worker fired an error event."
   - A module worker created from a blob URL revoked immediately after construction can import another blob URL.: promise_test: Unhandled rejection with value: object "Error: The worker fired an error event."
-workers/modules/dedicated-worker-import-blob-url.any.html 6/9
-  - Static import (cross-origin).: promise_test: Unhandled rejection with value: "unknown error"
-  - Static import (redirect).: promise_test: Unhandled rejection with value: "unknown error"
+workers/modules/dedicated-worker-import-blob-url.any.html 8/9
   - eval(import()).: assert_array_equals: value is "Failed to do dynamic import: TypeError: Failed to resolve module specifier \"./export-on-load-script.js\". Relative references must start with either \"/\", \"./\", or \
-workers/modules/dedicated-worker-import-blob-url.any.worker.html 6/9
-  - Static import (cross-origin).: promise_test: Unhandled rejection with value: "unknown error"
-  - Static import (redirect).: promise_test: Unhandled rejection with value: "unknown error"
+workers/modules/dedicated-worker-import-blob-url.any.worker.html 8/9
   - eval(import()).: assert_array_equals: value is "Failed to do dynamic import: TypeError: Failed to resolve module specifier \"./export-on-load-script.js\". Relative references must start with either \"/\", \"./\", or \
-workers/modules/dedicated-worker-import-csp.html 0/11 [timeout]
-  - worker-src 'self' directive should disallow cross origin static import.: Test timed out
-  - worker-src * directive should allow cross origin static import.: 
-  - script-src 'self' directive should disallow cross origin static import.: 
-  - and 8 more
+workers/modules/dedicated-worker-import-csp.html 9/11
+  - script-src 'self' directive should disallow cross origin dynamic import.: assert_array_equals: expected property 0 to be "ERROR" but got "export-on-load-script.js" (expected array ["ERROR"] got ["export-on-load-script.js"])
+  - script-src-elem 'self' directive should disallow cross origin dynamic import.: assert_array_equals: expected property 0 to be "ERROR" but got "export-on-load-script.js" (expected array ["ERROR"] got ["export-on-load-script.js"])
 workers/modules/dedicated-worker-import-data-url-cross-origin.html 3/4
   - dynamic import script from data: URL should be blocked.: assert_array_equals: expected property 0 to be "ERROR" but got "export-block-cross-origin.js" (expected array ["ERROR"] got ["export-block-cross-origin.js"])
-workers/modules/dedicated-worker-import-data-url.any.html 6/9
-  - Static import (cross-origin).: assert_true: expected true got false
-  - Static import (redirect).: assert_true: expected true got false
+workers/modules/dedicated-worker-import-data-url.any.html 8/9
   - eval(import()).: assert_array_equals: value is "Failed to do dynamic import: TypeError: Failed to resolve module specifier \"./export-on-load-script.js\". Relative references must start with either \"/\", \"./\", or \
-workers/modules/dedicated-worker-import-data-url.any.worker.html 6/9
-  - Static import (cross-origin).: assert_true: expected true got false
-  - Static import (redirect).: assert_true: expected true got false
+workers/modules/dedicated-worker-import-data-url.any.worker.html 8/9
   - eval(import()).: assert_array_equals: value is "Failed to do dynamic import: TypeError: Failed to resolve module specifier \"./export-on-load-script.js\". Relative references must start with either \"/\", \"./\", or \
 workers/modules/dedicated-worker-import-failure.html 6/6
 workers/modules/dedicated-worker-import-meta.html 3/3
-workers/modules/dedicated-worker-import-referrer.html 0/0 [no result]
+workers/modules/dedicated-worker-import-referrer.html 3/15
+  - Same-origin top-level module script loading with "no-referrer" referrer policy: assert_equals: expected "" but got "http://web-platform.test:8000/workers/modules/resources/new-worker-window.html"
+  - Same-origin top-level module script loading with "origin" referrer policy: assert_equals: expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/workers/modules/resources/new-worker-window.html"
+  - Same-origin static import with "no-referrer" referrer policy.: assert_equals: expected "" but got "http://web-platform.test:8000/workers/modules/resources/new-worker-window.html"
+  - and 9 more
 workers/modules/dedicated-worker-import-scripts.any.html 5/6
   - importScripts() from a dynamically imported module in a classic worker: assert_equals: expected "LOADED" but got "TypeError"
 workers/modules/dedicated-worker-import-scripts.any.worker.html 5/6
   - importScripts() from a dynamically imported module in a classic worker: assert_equals: expected "LOADED" but got "TypeError"
-workers/modules/dedicated-worker-import.any.html 7/9
-  - Static import (cross-origin).: promise_test: Unhandled rejection with value: "unknown error"
-  - Static import (redirect).: promise_test: Unhandled rejection with value: "unknown error"
-workers/modules/dedicated-worker-import.any.worker.html 7/9
-  - Static import (cross-origin).: promise_test: Unhandled rejection with value: "unknown error"
-  - Static import (redirect).: promise_test: Unhandled rejection with value: "unknown error"
-workers/modules/dedicated-worker-options-credentials.html 0/0 [no result, SyntaxError: expecting ';']
+workers/modules/dedicated-worker-import.any.html 9/9
+workers/modules/dedicated-worker-import.any.worker.html 9/9
+workers/modules/dedicated-worker-options-credentials.html 0/0 [no result; http://web-platform.test:8000/workers/modules/dedicated-worker-options-credentials.html]
 workers/modules/dedicated-worker-options-type.html 5/5
 workers/modules/dedicated-worker-parse-error-failure.html 2/2
-workers/modules/shared-worker-import-blob-url.window.html 6/9
-  - Static import (cross-origin).: promise_test: Unhandled rejection with value: "unknown error"
-  - Static import (redirect).: promise_test: Unhandled rejection with value: "unknown error"
+workers/modules/shared-worker-import-blob-url.window.html 8/9
   - eval(import()).: assert_array_equals: value is "Failed to do dynamic import: TypeError: Failed to resolve module specifier \"./export-on-load-script.js\". Relative references must start with either \"/\", \"./\", or \
-workers/modules/shared-worker-import-csp.html 0/0 [no result]
+workers/modules/shared-worker-import-csp.html 8/9
+  - script-src 'self' directive should disallow cross origin dynamic import.: assert_array_equals: expected property 0 to be "ERROR" but got "export-on-load-script.js" (expected array ["ERROR"] got ["export-on-load-script.js"])
 workers/modules/shared-worker-import-data-url-cross-origin.html 3/4
   - dynamic import script from data: URL should be blocked.: assert_array_equals: expected property 0 to be "ERROR" but got "export-block-cross-origin.js" (expected array ["ERROR"] got ["export-block-cross-origin.js"])
-workers/modules/shared-worker-import-data-url.window.html 6/9
-  - Static import (cross-origin).: assert_true: expected true got false
-  - Static import (redirect).: assert_true: expected true got false
+workers/modules/shared-worker-import-data-url.window.html 8/9
   - eval(import()).: assert_array_equals: value is "Failed to do dynamic import: TypeError: Failed to resolve module specifier \"./export-on-load-script.js\". Relative references must start with either \"/\", \"./\", or \
 workers/modules/shared-worker-import-failure.html 6/6
 workers/modules/shared-worker-import-meta.html 3/3
-workers/modules/shared-worker-import-referrer.html 0/0 [no result]
-workers/modules/shared-worker-import.window.html 7/9
-  - Static import (cross-origin).: promise_test: Unhandled rejection with value: "unknown error"
-  - Static import (redirect).: promise_test: Unhandled rejection with value: "unknown error"
-workers/modules/shared-worker-options-credentials.html 0/0 [no result, SyntaxError: expecting ';']
+workers/modules/shared-worker-import-referrer.html 3/15
+  - Same-origin top-level module script loading with "no-referrer" referrer policy: assert_equals: expected "" but got "http://web-platform.test:8000/workers/modules/resources/new-shared-worker-window.html"
+  - Same-origin top-level module script loading with "origin" referrer policy: assert_equals: expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/workers/modules/resources/new-shared-worker-window.html"
+  - Same-origin static import with "no-referrer" referrer policy.: assert_equals: expected "" but got "http://web-platform.test:8000/workers/modules/resources/new-shared-worker-window.html"
+  - and 9 more
+workers/modules/shared-worker-import.window.html 9/9
+workers/modules/shared-worker-options-credentials.html 0/0 [no result; http://web-platform.test:8000/workers/modules/shared-worker-options-credentials.html]
 workers/modules/shared-worker-options-type.html 5/5
 workers/modules/shared-worker-parse-error-failure.html 2/2
 workers/multi-globals/url-parsing.html 1/1
@@ -305,37 +329,35 @@ workers/nested_worker_terminate_from_document.html 1/1
 workers/opaque-origin.html 0/0 [timeout]
 workers/postMessage-ports.window.html 6/6
 workers/postMessage_DataCloneErr.htm 1/1
+workers/postMessage_block.https.html 0/1
+  - postMessage and block: [object SharedArrayBuffer] could not be cloned.
 workers/postMessage_clone_port.htm 1/1
 workers/postMessage_clone_port_error.htm 1/1
 workers/postMessage_event_properties.htm 1/1
 workers/postMessage_ports_readonly_array.htm 1/1
 workers/postMessage_target_source.htm 1/1
+workers/same-origin-check.sub.html 12/16
+  - Worker: same-origin-to-cross-origin-redirect (module): promise_test: Unhandled rejection with value: "Worker loaded unexpectedly"
+  - SharedWorker: same-origin-to-cross-origin-redirect (module): promise_test: Unhandled rejection with value: "Worker loaded unexpectedly"
+  - Worker: same-origin-to-cross-origin-to-same-origin-redirect (module): promise_test: Unhandled rejection with value: "Worker loaded unexpectedly"
+  - and 1 more
 workers/semantics/encodings/001.html 1/1
 workers/semantics/encodings/002.html 1/1
-workers/semantics/encodings/003.html 0/1
-  - URL encoding, dedicated worker: assert_true: expected true got false
-workers/semantics/encodings/004.html 0/1
-  - URL encoding, shared worker: assert_true: expected true got false
+workers/semantics/encodings/003.html 1/1
+workers/semantics/encodings/004.html 1/1
 workers/semantics/encodings/004.worker.html 1/1
-workers/semantics/interface-objects/001.worker.html 52/63
-  - The IDBRequest interface object should be exposed.: assert_own_property: expected property "IDBRequest" missing
-  - The IDBOpenDBRequest interface object should be exposed.: assert_own_property: expected property "IDBOpenDBRequest" missing
-  - The IDBVersionChangeEvent interface object should be exposed.: assert_own_property: expected property "IDBVersionChangeEvent" missing
-  - and 8 more
-workers/semantics/interface-objects/002.worker.html 29/30
-  - The SharedWorkerGlobalScope interface object should not be exposed.: assert_false: expected false got true
+workers/semantics/interface-objects/001.worker.html 63/63
+workers/semantics/interface-objects/002.worker.html 30/30
 workers/semantics/multiple-workers/001.html 2/2
 workers/semantics/multiple-workers/002.html 1/1
 workers/semantics/multiple-workers/003.html 1/1
-workers/semantics/multiple-workers/004.html 1/1
+workers/semantics/multiple-workers/004.html 0/0 [no result; http://web-platform.test:8000/workers/semantics/multiple-workers/004.html]
 workers/semantics/multiple-workers/008.html 1/1
-workers/semantics/multiple-workers/exposure.any.html 1/2
-  - SharedWorker exposure: cannot read property 'isWindow' of undefined
+workers/semantics/multiple-workers/exposure.any.html 2/2
 workers/semantics/multiple-workers/exposure.any.worker.html 2/2
-workers/semantics/navigation/001.html 0/1 [timeout]
-  - navigating: 
-workers/semantics/navigation/002.html 0/1 [timeout]
-  - navigating 2: Test timed out
+workers/semantics/navigation/001.html 0/1
+  - navigating: Uncaught Error: assert_greater_than: expected a number greater than 1798363136964 but got 1798363136862
+workers/semantics/navigation/002.html 1/1
 workers/semantics/reporting-errors/001.html 1/1
 workers/semantics/reporting-errors/002.html 1/1
 workers/semantics/reporting-errors/003.html 1/1
@@ -343,15 +365,15 @@ workers/semantics/reporting-errors/004.html 1/1
 workers/semantics/run-a-worker/001.html 1/1
 workers/semantics/run-a-worker/002.html 1/1
 workers/semantics/run-a-worker/003.html 2/2
-workers/semantics/structured-clone/dedicated.html 147/152
+workers/semantics/structured-clone/dedicated.html 146/152
   - Growable SharedArrayBuffer: promise_test: Unhandled rejection with value: object "TypeError: not a function"
   - Serializing OOB TypedArray throws: assert_unreached: Should have rejected: undefined Reached unreachable code
-  - Length-tracking TypedArray is transferable: assert_equals: expected 32 but got 16
-  - and 2 more
+  - OffscreenCanvas: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
 workers/semantics/structured-clone/shared.html 146/152
   - Growable SharedArrayBuffer: promise_test: Unhandled rejection with value: object "TypeError: not a function"
   - Serializing OOB TypedArray throws: assert_unreached: Should have rejected: undefined Reached unreachable code
-  - OffscreenCanvas: assert_equals: expected (string) "Relayed messageerror." but got (undefined) undefined
+  - OffscreenCanvas: assert_equals: expected "Relayed messageerror." but got "not a function"
   - and 3 more
 workers/semantics/xhr/001.html 0/1
   - async XMLHttpRequest in dedicated worker: assert_equals: expected "" but got "responseXML was not null. "
@@ -368,15 +390,13 @@ workers/shared-worker-from-blob-url.window.html 2/4 [timeout]
   - Blob URLs should not resolve relative to document base URL.: 
 workers/shared-worker-identity.window.html 2/3 [timeout]
   - A document and its iframe share an unnamed worker with the same URL: Test timed out
-workers/shared-worker-in-data-url-context.window.html 0/2
-  - Create a shared worker in a data url frame: promise_test: Unhandled rejection with value: object "ReferenceError: with_iframe is not defined"
-  - Create a data url shared worker in a data url frame: promise_test: Unhandled rejection with value: object "ReferenceError: with_iframe is not defined"
+workers/shared-worker-in-data-url-context.window.html 2/2
 workers/shared-worker-name-via-options.html 1/1
-workers/shared-worker-options-mismatch.html 0/32
+workers/shared-worker-options-mismatch.html 16/32
   - Connecting to shared worker with different options should be blocked: default to module: promise_test: Unhandled rejection with value: "Worker loaded succesfully"
   - Connecting to shared worker with different options should be blocked: module to default: promise_test: Unhandled rejection with value: "Worker loaded succesfully"
   - Connecting to shared worker with different options should be blocked: classic to module: promise_test: Unhandled rejection with value: "Worker loaded succesfully"
-  - and 29 more
+  - and 13 more
 workers/shared-worker-parse-error-failure.html 2/2
 workers/shared-worker-runtime-error-is-not-parse-error.html 3/3
 workers/worker-performance.worker.html 13/14

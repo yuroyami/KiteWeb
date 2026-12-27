@@ -1,0 +1,371 @@
+# resource-timing of the Web Platform Tests: 245 of 579 tests in 162 files pass. 42 files are clean, 14 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+resource-timing/304-response-recorded.html 0/1 [timeout]
+  - 304 responses should still show up in the PerformanceTimeline: Test timed out
+resource-timing/SO-XO-SO-redirect-chain-tao.https.html 0/4
+  - Verify that cross origin resources' timings are not exposed when same-origin=>cross-origin=>same-origin redirects have no `Timing-Allow-Origin:` heade: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - Verify that cross origin resources' timings are not exposed when same-origin=>cross-origin=>same-origin redirects have `Timing-Allow-Origin:` headers : promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - Verify that cross origin resources' timings are exposed when cross-origin redirects have `Timing-Allow-Origin: *` headers: assert_greater_than: redirectStart should be greater than 0 expected a number greater than 0 but got 0
+  - and 1 more
+resource-timing/TAO-fetch.any.worker.html 4/4
+resource-timing/TAO-match.html 1/60 [timeout]
+  - The timing allow check algorithm will pass when the Timing-Allow-Origin header value contains only a wildcard. (font): promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - The timing allow check algorithm will pass when the Timing-Allow-Origin header value list contains a case-sensitive match. (font): promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - The timing allow check algorithm will pass when the Timing-Allow-Origin header value list contains the origin and a wildcard. (font): promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - and 56 more
+resource-timing/TAO-port-mismatch-means-crossorigin.html 2/2
+resource-timing/body-size-cross-origin.https.html 3/6
+  - Retrieving a same-origin resource with Timing-Allow-Origin should expose body size: promise_test: Unhandled rejection with value: object "EncodingError: The source image cannot be decoded."
+  - Retrieving a no-cors resource with Timing-Allow-Origin should not expose body size: promise_test: Unhandled rejection with value: object "EncodingError: The source image cannot be decoded."
+  - Retrieving a cors resource without Timing-Allow-Origin should expose body size: assert_greater_than: expected a number greater than 0 but got 0
+resource-timing/buffer-full-add-after-full-event.html 0/1 [timeout]
+  - Test that entry was added to the buffer after a buffer full event: Test timed out
+resource-timing/buffer-full-add-entries-during-callback-that-drop.html 0/1 [timeout]
+  - Test that entries synchronously added to the buffer during the callback are dropped: Test timed out
+resource-timing/buffer-full-add-entries-during-callback.html 0/1 [timeout]
+  - Test that entries synchronously added to the buffer during the callback don't get dropped if the buffer is increased: Test timed out
+resource-timing/buffer-full-add-then-clear.html 0/1
+  - Test that if the buffer is cleared after entries were added to the secondary buffer, those entries make it into the primary one: assert_equals: Number of entries does not match the expected value. expected 3 but got 0
+resource-timing/buffer-full-decrease-buffer-during-callback.html 0/1 [timeout]
+  - Test that decreasing the buffer limit during the callback does not drop entries: Test timed out
+resource-timing/buffer-full-eventually.html 0/0 [no result; http://web-platform.test:8000/resource-timing/buffer-full-eventually.html]
+resource-timing/buffer-full-increase-buffer-during-callback.html 0/1 [timeout]
+  - Test that increasing the buffer during the callback is enough for entries not to be dropped: Test timed out
+resource-timing/buffer-full-inspect-buffer-during-callback.html 0/1 [timeout]
+  - Test that entries in the secondary buffer are not exposed during the callback and before they are copied to the primary buffer: Test timed out
+resource-timing/buffer-full-set-to-current-buffer.html 0/1 [timeout]
+  - Test that adding entries and firing the buffer full event happen in the right order.: Test timed out
+resource-timing/buffer-full-store-and-clear-during-callback.html 0/1 [timeout]
+  - Test that entries overflowing the buffer trigger the buffer full event, can be stored, and make their way to the primary buffer after it's cleared in : Test timed out
+resource-timing/buffer-full-then-decreased.html 1/1
+resource-timing/buffer-full-then-increased.html 0/1
+  - Test that overflowing the buffer and immediately increasing its limit does not trigger the resourcetimingbufferfull event: assert_equals: Number of entries does not match the expected value. expected 3 but got 1
+resource-timing/buffer-full-when-populate-entries.html 0/1
+  - Test that a buffer full event does not bubble and that resourcetimingbufferfull is called only once per overflow: assert_equals: onresourcetimingbufferfull should have been invoked once. expected 1 but got 0
+resource-timing/buffered-flag.any.html 1/1
+resource-timing/buffered-flag.any.worker.html 1/1
+resource-timing/cached-image-from-other-document.html 0/3
+  - An image loaded by another document must have an entry in the Performance Timeline of each document: assert_equals: The second document must have an entry for the image expected 1 but got 0
+  - An image loaded by another document and used several times must have one entry in the Performance Timeline: assert_equals: Reusing the image must not add a second entry to the second document expected 1 but got 0
+  - An image used alternately by two documents must have one entry in the Performance Timeline of each document: assert_equals: Reusing the image must not add a second entry to the second document expected 1 but got 0
+resource-timing/cached-image-gets-single-entry.html 1/1
+resource-timing/clear-resource-timings.html 1/1
+resource-timing/connection-reuse.html 0/6
+  - PerformanceResrouceTiming entries need to conform to the spec when a distinct resource is fetched over a persistent connection (Reuse HTTP connection): promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - PerformanceResrouceTiming entries need to conform to the spec when the resource is cache-revalidated over a persistent connection (Reuse HTTP connecti: promise_test: Unhandled rejection with value: object "Error: Got something other than a 304 response. client.status: 200, response: 'MAYBE NOT'"
+  - PerformanceResrouceTiming entries need to conform to the spec when a distinct resource is fetched over a persistent connection (Reuse HTTPS connection: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - and 3 more
+resource-timing/connection-reuse.https.html 0/2
+  - PerformanceResrouceTiming entries need to conform to the spec when a distinct resource is fetched over a persistent connection (Reuse an HTTPS connect: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - PerformanceResrouceTiming entries need to conform to the spec when the resource is cache-revalidated over a persistent connection (Reuse an HTTPS conn: promise_test: Unhandled rejection with value: object "Error: Got something other than a 304 response. client.status: 200, response: 'MAYBE NOT'"
+resource-timing/content-encoding.https.html 1/29 [timeout]
+  - contentEncoding in resource timing: assert_equals: run_same_origin_test failed, unexpected contentEncoding value. expected "dcb" but got ""
+  - contentEncoding in resource timing 1: assert_equals: run_same_origin_test failed, unexpected contentEncoding value. expected "dcz" but got ""
+  - contentEncoding in resource timing 2: assert_equals: run_same_origin_test failed, unexpected contentEncoding value. expected "gzip" but got ""
+  - and 25 more
+resource-timing/content-type-failed-subframe.html 3/13
+  - Same-origin 404 null-typed object exposes minimized contentType (text/html;charset=utf-8 -> text/html): promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before load or error events fired"
+  - Same-origin 404 null-typed object exposes minimized contentType (text/plain -> text/plain): promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before load or error events fired"
+  - Same-origin 500 null-typed object exposes minimized contentType (text/json -> application/json): promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before load or error events fired"
+  - and 7 more
+resource-timing/content-type-minimization.html 0/0 [error: Unhandled rejection: not a function]
+resource-timing/content-type.html 10/21 [timeout]
+  - This test validates the content-type of resources. 9: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - This test validates the content-type of resources. 11: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - This test validates the content-type of resources. 12: Test timed out
+  - and 8 more
+resource-timing/cors-preflight.any.html 1/1
+resource-timing/cors-preflight.any.worker.html 1/1
+resource-timing/cross-origin-iframe.html 1/2
+  - A cross-origin iframe with TAO enabled should report a full RT entry: assert_greater_than_equal: domainLookupStart should be greater than fetchStart expected a number greater than or equal to 218.642 but got 0
+resource-timing/cross-origin-redirects.html 7/11
+  - Verify that cross-origin resources' timings aren't exposed through HTTP redirects.: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - Verify that a redirected cross-origin resources' timings aren't exposed when the TAO check fails.: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - Verify that cross-origin resources' timings are exposed when the TAO check succeeds. Also verify that secureConnectionStart is 0 since the original re: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - and 1 more
+resource-timing/cross-origin-start-end-time-with-redirects.html 0/1
+  - Verify that cross-origin resources don't implicitly expose their redirect timings: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+resource-timing/cross-origin-status-codes.html 1/1
+resource-timing/decoded-body-size-compressed.https.html 2/8
+  - decodedBodySize for brotli-compressed text resource: assert_equals: decodedBodySize should match the uncompressed brotli file size expected 10500 but got 15
+  - decodedBodySize for gzip-compressed text resource: assert_equals: encodedBodySize should match the compressed gzip file size expected 57 but got 10500
+  - decodedBodySize for dynamically gzip-compressed JS resource: assert_not_equals: encodedBodySize should differ from decodedBodySize for gzip-compressed JS got disallowed value 53
+  - and 3 more
+resource-timing/document-domain-no-impact-opener.html 0/1
+  - test that document.domain being set doesn't have an impact on the resource timing entry.: promise_test: Unhandled rejection with value: object "Error: iframe document.domain was not set"
+resource-timing/encoded-body-size-cached.https.html 0/2
+  - encodedBodySize and transferSize for dictionary-compressed (dcb) resource served from cache: assert_unreached: Dictionary was not registered in time Reached unreachable code
+  - encodedBodySize and transferSize for dictionary-compressed (dcz) resource served from cache: assert_unreached: Dictionary was not registered in time Reached unreachable code
+resource-timing/entries-for-network-errors.sub.https.html 1/9 [timeout]
+  - A ResourceTiming entry should be created for network error of type failed cross-origin requests: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - A ResourceTiming entry should be created for network error of type non-HTTP redirect: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - A ResourceTiming entry should be created for network error of type Mixed content: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - and 5 more
+resource-timing/entry-attributes.html 0/3
+  - Image resources should generate conformant entries: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - Font resources should generate conformant entries: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - Same-origin redirects should populate redirectStart/redirectEnd: assert_greater_than: redirectStart should be greater than 0 expected a number greater than 0 but got 0
+resource-timing/event-source-timing.html 1/1
+resource-timing/fetch-cross-origin-redirect.https.html 1/2
+  - Test fetching through a same-origin redirect URL: assert_greater_than: redirectStart should be greater than 0 expected a number greater than 0 but got 0
+resource-timing/font-timestamps.html 2/2
+resource-timing/idlharness.any.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/performance-timeline.idl."
+resource-timing/idlharness.any.worker.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/resource-timing.idl."
+resource-timing/iframe-failed-commit.html 0/0 [no result; http://web-platform.test:8000/resource-timing/iframe-failed-commit.html]
+resource-timing/iframe-non-html.html 4/4
+resource-timing/iframe-redirect-without-location.html 0/1 [timeout]
+  - Iframes should report resource timing for redirect responses without a location: Test timed out
+resource-timing/iframe-sequence-of-events.html 18/19
+  - A iframe should report its RT entry when the response is done and before it is completely loaded: assert_greater_than: expected a number greater than 1798362735473.178 but got 1798362735472.729
+resource-timing/iframe-with-download.html 0/1
+  - Iframes should not report resource timing for non-handled mime-types (downloads): assert_equals: expected 0 but got 1
+resource-timing/image-sequence-of-events.html 3/3
+resource-timing/initiator-type-for-script.html 1/1
+resource-timing/initiator-type/audio.html 0/4
+  - The initiator type for <audio src> without 'type' attribute must be 'audio': promise_test: Unhandled rejection with value: object "Error: observe_entry: timeout"
+  - The initiator type for <source src> with type 'audio/wav' must be 'audio': promise_test: Unhandled rejection with value: object "Error: observe_entry: timeout"
+  - The initiator type for <source src> with type 'audio/mpeg' must be 'audio': promise_test: Unhandled rejection with value: object "Error: observe_entry: timeout"
+  - and 1 more
+resource-timing/initiator-type/dynamic-insertion.html 5/6
+  - A XMLHttpRequest should have the 'xmlhttprequest' initiator type.: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+resource-timing/initiator-type/embed.html 0/1
+  - The initiator type for <embed> must be 'embed': promise_test: Unhandled rejection with value: object "Error: observe_entry: timeout"
+resource-timing/initiator-type/frameset.html 0/1
+  - The initiator type for <frame> in a <frameset> must be 'frame': assert_equals: expected "frame" but got "iframe"
+resource-timing/initiator-type/iframe.html 1/1
+resource-timing/initiator-type/img-environment-change.html 0/1 [timeout]
+  - img fetch from reacting to environment changes has initiator type 'img': Test timed out
+resource-timing/initiator-type/img-lazy.html 0/1
+  - lazy-loaded img fetch has initiator type 'img': assert_false: img not loaded before it is scrolled into view expected false got true
+resource-timing/initiator-type/img-srcset.html 1/1
+resource-timing/initiator-type/img.html 1/1
+resource-timing/initiator-type/input.html 1/1
+resource-timing/initiator-type/link.html 3/8
+  - The initiator type for css resources embedded in css must be 'css': assert_equals: expected "css" but got "link"
+  - The initiator type for image resources embedded in css must be 'css': promise_test: Unhandled rejection with value: object "Error: observe_entry: timeout"
+  - The initiator type for <link prefetch> must be 'link': promise_test: Unhandled rejection with value: object "Error: observe_entry: timeout"
+  - and 2 more
+resource-timing/initiator-type/misc.html 2/6
+  - The initiator type for <body background> must be 'body': assert_equals: expected "body" but got "img"
+  - The initiator type for <object type='image/png'> must be 'object': promise_test: Unhandled rejection with value: object "Error: observe_entry: timeout"
+  - The initiator type for sendBeacon() must be 'beacon': assert_equals: expected "beacon" but got "fetch"
+  - and 1 more
+resource-timing/initiator-type/picture.html 4/4
+resource-timing/initiator-type/script.html 3/3
+resource-timing/initiator-type/style.html 1/4
+  - The initiator type for 'background' attributes in <style> elements must be 'css': assert_equals: expected "css" but got "img"
+  - The initiator type for 'cursor' attributes in <style> elements must be 'css': promise_test: Unhandled rejection with value: object "Error: observe_entry: timeout"
+  - The initiator type for 'list-style-image' attributes in <style> elements must be 'css': assert_equals: expected "css" but got "img"
+resource-timing/initiator-type/svg.html 0/2
+  - The initiator type for <image> in an <svg> must be 'image': assert_equals: expected "image" but got "img"
+  - The initiator type for <use> in an <svg> must be 'other': promise_test: Unhandled rejection with value: object "Error: observe_entry: timeout"
+resource-timing/initiator-type/video.html 0/5
+  - The initiator type for <video poster> must be 'video': promise_test: Unhandled rejection with value: object "Error: observe_entry: timeout"
+  - The initiator type for <video src> must be 'video': promise_test: Unhandled rejection with value: object "Error: observe_entry: timeout"
+  - The initiator type for <source src> with type="video/mp4" must be 'video': promise_test: Unhandled rejection with value: object "Error: observe_entry: timeout"
+  - and 2 more
+resource-timing/initiator-type/workers.html 0/2
+  - The initiator type for classic worker must be 'other': promise_test: Unhandled rejection with value: object "Error: observe_entry: timeout"
+  - The initiator type for module worker must be 'script': promise_test: Unhandled rejection with value: object "Error: observe_entry: timeout"
+resource-timing/input-sequence-of-events.html 1/1
+resource-timing/interim-response-times.html 6/12
+  - Fetch from same-origin with early hints, with 100 response: assert_greater_than: firstInterimResponseStart > 100 response expected a number greater than 569.955 but got 0
+  - Fetch from cross-origin-with-TAO with early hints, with 100 response: assert_greater_than: firstInterimResponseStart > 100 response expected a number greater than 3579.42 but got 0
+  - Fetch from same-origin with early hints, without 100 response: assert_greater_than: firstInterimResponseStart > 100 response expected a number greater than 500 but got 0
+  - and 3 more
+resource-timing/internal-resources-not-counted.html 1/1
+resource-timing/link-sequence-of-events.html 1/1
+resource-timing/load-from-mem-cache-transfer-size.html 0/1
+  - The transferSize of resource timing entries should be 0 when resource     is loaded from memory cache.: assert_equals: transferSize should be 0 expected 0 but got 433
+resource-timing/nested-context-navigations-embed.html 0/0 [no result; http://web-platform.test:8000/resource-timing/nested-context-navigations-embed.html]
+resource-timing/nested-context-navigations-iframe.html 0/0 [no result; http://web-platform.test:8000/resource-timing/nested-context-navigations-iframe.html]
+resource-timing/nested-context-navigations-object.html 0/0 [no result; http://web-platform.test:8000/resource-timing/nested-context-navigations-object.html]
+resource-timing/nested-nav-fallback-timing.html 2/2
+resource-timing/nextHopProtocol-is-tao-protected.https.html 8/16 [timeout]
+  - Fetch TAO'd font from remote origin. Make sure nextHopProtocol is not the empty string.: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"
+  - Fetch TAO'd iframe from remote origin. Make sure nextHopProtocol is not the empty string.: assert_not_equals: nextHopProtocol should not be the empty string. got disallowed value ""
+  - Fetch TAO-less object from remote origin. Make sure nextHopProtocol is the empty string.: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before load or error events fired"
+  - and 5 more
+resource-timing/no-entries-for-cached-image-of-cross-origin-css.html 1/2
+  - Cached images of same-origin stylesheets are in the timeline: assert_equals: expected 1 but got 0
+resource-timing/no-entries-for-cached-import-of-cross-origin-css.html 2/3
+  - Cached @import children of cross-origin stylesheets are not in the timeline: assert_equals: expected 0 but got 1
+resource-timing/no-entries-for-cross-origin-css-fetched-memory-cache.sub.html 0/1
+  - Make sure that resources fetched by cross origin CSS are not in the timeline.: assert_equals: Import should not be in timeline expected 0 but got 1
+resource-timing/no-entries-for-cross-origin-css-fetched-svg.sub.html 2/4
+  - Same-origin stylesheet emits Resource Timing entries for external SVG resources: assert_equals: Expected Resource Timing entry for same-origin-clip expected 1 but got 0
+  - Cross-origin CORS-enabled stylesheet emits Resource Timing entries for external SVG resources: assert_equals: Expected Resource Timing entry for cors-clip expected 1 but got 0
+resource-timing/no-entries-for-cross-origin-css-fetched.sub.html 0/1
+  - Make sure that resources fetched by cross origin CSS are not in the timeline.: assert_equals: Import should not be in timeline expected 0 but got 1
+resource-timing/object-not-found-adds-entry.html 0/3
+  - Verify that a 200 null-typed object emits an entry.: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before load or error events fired"
+  - Verify that a 404 null-typed object emits an entry.: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before load or error events fired"
+  - Verify that a 404 img-typed object emits an entry.: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before load or error events fired"
+resource-timing/object-not-found-after-TAO-cross-origin-redirect.html 2/2 [timeout]
+resource-timing/object-not-found-after-cross-origin-redirect.html 0/1
+  - Verify that cross-origin object resources don't implicitly expose their redirect timings: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before load or error events fired"
+resource-timing/opaque-origin.html 0/0 [timeout]
+resource-timing/ping-rt-entries.html 0/1
+  - Hyperlink auditing (<a ping>) should have a resource timing entry: promise_test: Unhandled rejection with value: object "Error: observe_entry: timeout"
+resource-timing/queue-entry-regardless-buffer-size.html 1/1
+resource-timing/redirects.html 0/6
+  - Verify attributes of a redirected stylesheet's PerformanceResourceTiming: assert_greater_than: redirectStart should be greater than 0 expected a number greater than 0 but got 0
+  - Verify attributes of a redirected image's PerformanceResourceTiming: assert_greater_than: redirectStart should be greater than 0 expected a number greater than 0 but got 0
+  - Verify attributes of a redirected iframe's PerformanceResourceTiming: assert_greater_than: redirectStart should be greater than 0 expected a number greater than 0 but got 0
+  - and 3 more
+resource-timing/render-blocking-status-link.html 0/1
+  - Validate render blocking status of link resources in PerformanceResourceTiming: assert_equals: render blocking status for http://web-platform.test:8000/resource-timing/resources/empty_style.css?stylesheet-head-dynamic-docWrite-print should be non-blocking expected "non-blocking" 
+resource-timing/render-blocking-status-script.html 0/1
+  - Validate render blocking status of script resources in PerformanceResourceTiming: assert_equals: render blocking status for http://web-platform.test:8000/resource-timing/resources/empty_script.js?script-head-module should be non-blocking expected "non-blocking" but got "blocking"
+resource-timing/resource-ignore-data-url.html 1/1
+resource-timing/resource-reload-TAO.html 1/1
+resource-timing/resource-timing-failed-fetch.html 1/1
+resource-timing/resource-timing-level1.sub.html 9/21
+  - 'iframe: 250ms delay before 'responseStart', another 250ms delay before 'responseEnd'.: assert_greater_than_equal: 'responseEnd' must be 250ms later than 'responseStart'. expected a number greater than or equal to 2799.768 but got 2549.899
+  - 'xmlhttprequest: 250ms delay before 'responseStart', another 250ms delay before 'responseEnd'.: assert_greater_than_equal: 'responseEnd' must be 250ms later than 'responseStart'. expected a number greater than or equal to 3272.891 but got 3023.213
+  - 'script: 250ms delay before 'responseStart', another 250ms delay before 'responseEnd'.: assert_greater_than_equal: 'responseEnd' must be 250ms later than 'responseStart'. expected a number greater than or equal to 3747.041 but got 3497.244
+  - and 9 more
+resource-timing/resource_connection_reuse_mixed_content.html 2/3
+  - There should be 2 PerformanceEntries: assert_equals: There should be 2 PerformanceEntries expected 2 but got 0
+resource-timing/resource_connection_reuse_mixed_content_redirect.html 2/3
+  - There should be 2 PerformanceEntries: assert_equals: There should be 2 PerformanceEntries expected 2 but got 0
+resource-timing/resource_dedicated_worker.html 1/1
+resource-timing/resource_nested_dedicated_worker.worker.html 0/1
+  - Resource timing for nested dedicated workers: assert_equals: There should be two resource timing entries: 2 image XHRs expected 3 but got 2
+resource-timing/resource_reparenting.html 0/1
+  - Testing resource entries: assert_unreached: http://web-platform.test:8000/resource-timing/blue.png?id=move_to_parent is not expected to be in the Resource Timing buffer Reached unreachable code
+resource-timing/resource_subframe_self_navigation.html 0/4 [timeout]
+  - Subsequent <iframe> navigations don't appear in the resource-timing buffer.: Test timed out
+  - Subsequent <frame> navigations don't appear in the resource-timing buffer.: 
+  - Subsequent <embed> navigations don't appear in the resource-timing buffer.: 
+  - and 1 more
+resource-timing/resource_timing.worker.html 0/1
+  - Performance Resource Entries in workers: assert_equals: expected 1 but got 0
+resource-timing/resource_timing_content_length.html 4/4
+resource-timing/response-status-code.cors.html 30/30
+resource-timing/response-status-code.cross-origin-redirect.html 0/0 [no result; http://web-platform.test:8000/resource-timing/response-status-code.cross-origin-redirect.html]
+resource-timing/response-status-code.no-cors.html 0/0 [no result; http://web-platform.test:8000/resource-timing/response-status-code.no-cors.html]
+resource-timing/response-status-code.same-origin-redirect.html 0/0 [no result; http://web-platform.test:8000/resource-timing/response-status-code.same-origin-redirect.html]
+resource-timing/response-status-code.same-origin.html 0/0 [no result; http://web-platform.test:8000/resource-timing/response-status-code.same-origin.html]
+resource-timing/same-origin-from-cross-origin-redirect.html 1/1
+resource-timing/script-rt-entries.html 2/2
+resource-timing/secure-iframe-in-insecure-context.html 0/2
+  - secureConnectionStart is reported for iframes loaded over https in http context: promise_test: Unhandled rejection with value: object "Error: observe_entry: timeout"
+  - secureConnectionStart is reported for object documents loaded over https in http context: promise_test: Unhandled rejection with value: object "Error: observe_entry: timeout"
+resource-timing/shared-worker-rt-entry.html 1/1
+resource-timing/sizes-cache.any.html 0/1
+  - PerformanceResourceTiming sizes caching test: assert_equals: transferSize expected 0 but got 319
+resource-timing/sizes-cache.any.worker.html 0/1
+  - PerformanceResourceTiming sizes caching test: assert_equals: transferSize expected 0 but got 319
+resource-timing/sizes-redirect-img.html 5/5
+resource-timing/sizes-redirect.any.html 1/1
+resource-timing/sizes-redirect.any.worker.html 1/1
+resource-timing/status-codes-create-entry.html 1/1
+resource-timing/supported_resource_type.any.html 2/2
+resource-timing/supported_resource_type.any.worker.html 2/2
+resource-timing/tao-failure-on-redirect-hop.https.html 0/2
+  - Timing info is exposed when the redirect and the final response pass the TAO check.: assert_equals: serverTiming should be exposed. expected 1 but got 0
+  - Timing info is hidden when the redirect fails the TAO check and the final response passes it.: assert_equals: nextHopProtocol should be the empty string. expected "" but got "http/1.1"
+resource-timing/tentative/initiator-url/dedicated-worker-script.html 0/6 [timeout]
+  - The initiator Url for a classic worker's script started from the document must be 'http://web-platform.test:8000/resource-timing/tentative/initiator-u: promise_test: Unhandled rejection with value: object "Error: classic worker (document) script timeout"
+  - The initiator Url for a module worker's script started from the document must be 'http://web-platform.test:8000/resource-timing/tentative/initiator-ur: promise_test: Unhandled rejection with value: object "Error: module worker (document) script timeout"
+  - The initiator Url for a classic worker's script started from a separate script must be 'http://web-platform.test:8000/resource-timing/resources/initia: promise_test: Unhandled rejection with value: object "Error: classic worker (separate script) script timeout"
+  - and 3 more
+resource-timing/tentative/initiator-url/direct.any.worker.html 0/2
+  - The initiator Url for /images/blue.png?initiator_url_direct_worker initiatorUrl from worker thread must be 'http://web-platform.test:8000/resource-tim: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/direct.any.worker.js" but got (undefined) undefined
+  - The initiator Url for resource-timing/resources/loading-resource-lib.js?direct_any initiatorUrl from worker thread must be 'http://web-platform.test:8: promise_test: Unhandled rejection with value: object "Error: resource-timing/resources/loading-resource-lib.js?direct_any timeout"
+resource-timing/tentative/initiator-url/event-handler-overwritten.html 0/1
+  - The initiator Url for /images/red.png?initiator_url_eventhandler initiatorUrl from event handlers must be 'http://web-platform.test:8000/resource-timi: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/event-handler-overwritten.html" but got (undefined) undefined
+resource-timing/tentative/initiator-url/event-handler.html 0/2
+  - The initiator Url for /images/blue.png?initiator_url_eventhandler initiatorUrl from event handlers must be 'http://web-platform.test:8000/resource-tim: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/event-handler.html" but got (undefined) undefined
+  - The initiator Url for /images/red.png?initiator_url_eventhandler initiatorUrl from event handlers must be 'http://web-platform.test:8000/resource-timi: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/event-handler.html" but got (undefined) undefined
+resource-timing/tentative/initiator-url/external-script-in-posted-task.html 0/0 [error: Uncaught ReferenceError: scheduler is not defined]
+resource-timing/tentative/initiator-url/external-script.html 0/4
+  - The initiator Url for empty_style.css?no_cache initiatorUrl from external scripts must be 'http://web-platform.test:8000/resource-timing/resources/loa: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/resources/loading-resources.js" but got (undefined) undefined
+  - The initiator Url for blue.png?no_cache initiatorUrl from external scripts must be 'http://web-platform.test:8000/resource-timing/resources/loading-re: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/resources/loading-resources.js" but got (undefined) undefined
+  - The initiator Url for empty.js?no_cache initiatorUrl from external scripts must be 'http://web-platform.test:8000/resource-timing/resources/loading-re: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/resources/loading-resources.js" but got (undefined) undefined
+  - and 1 more
+resource-timing/tentative/initiator-url/iframe-post-message.html 0/1
+  - The initiator Url for /images/blue.png?initiator_url_iframe_postmessage initiatorUrl from iframe postMessage() must be 'http://web-platform.test:8000/: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/iframe-post-message.html" but got (undefined) undefined
+resource-timing/tentative/initiator-url/inline-document-write.html 0/3
+  - The initiator Url for blue.png?inline-script-doc-write initiatorUrl from document-initiated must be 'http://web-platform.test:8000/resource-timing/ten: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/inline-document-write.html" but got (undefined) undefined
+  - The initiator Url for empty_style.css?inline-script-doc-write initiatorUrl from document-initiated must be 'http://web-platform.test:8000/resource-tim: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/inline-document-write.html" but got (undefined) undefined
+  - The initiator Url for empty.js?doc-write initiatorUrl from document-initiated must be 'http://web-platform.test:8000/resource-timing/tentative/initiat: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/inline-document-write.html" but got (undefined) undefined
+resource-timing/tentative/initiator-url/inline-script.html 0/3
+  - The initiator Url for blank_page_green.html?no_cache_inline_script initiatorUrl from inline-script must be 'http://web-platform.test:8000/resource-tim: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/inline-script.html" but got (undefined) undefined
+  - The initiator Url for empty_style.css?no_cache_inline_script initiatorUrl from inline-script must be 'http://web-platform.test:8000/resource-timing/te: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/inline-script.html" but got (undefined) undefined
+  - The initiator Url for blue.png?no_cache_inline_script initiatorUrl from inline-script must be 'http://web-platform.test:8000/resource-timing/tentative: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/inline-script.html" but got (undefined) undefined
+resource-timing/tentative/initiator-url/module-script-from-document.html 0/5
+  - The initiator Url for module-script-imported.js?label=document-src initiatorUrl from document must be 'http://web-platform.test:8000/resource-timing/t: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/module-script-from-document.html" but got (undefined) undefined
+  - The initiator Url for module-script-imported.js?label=document-static initiatorUrl from document must be 'http://web-platform.test:8000/resource-timin: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/module-script-from-document.html" but got (undefined) undefined
+  - The initiator Url for module-script-imported.js?label=document-dynamic initiatorUrl from document must be 'http://web-platform.test:8000/resource-timi: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/module-script-from-document.html" but got (undefined) undefined
+  - and 2 more
+resource-timing/tentative/initiator-url/module-script-from-dynamic-importer.html 0/3
+  - The initiator Url for dynamic-module-importer-static initiatorUrl from module-script-importer-module-dynamic.js must be 'http://web-platform.test:8000: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/resources/module-script-importer-module-dynamic.js" but got (undefined) undefined
+  - The initiator Url for dynamic-module-importer-dynamic initiatorUrl from module-script-importer-module-dynamic.js must be 'http://web-platform.test:800: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/resources/module-script-importer-module-dynamic.js" but got (undefined) undefined
+  - The initiator Url for dynamic-module-importer-add-script initiatorUrl from module-script-importer-module-dynamic.js must be 'http://web-platform.test:: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/resources/module-script-importer-module-dynamic.js" but got (undefined) undefined
+resource-timing/tentative/initiator-url/module-script-from-static-importer.html 0/4
+  - The initiator Url for static-module-importer-static initiatorUrl from module-script-importer-module-static.js must be 'http://web-platform.test:8000/r: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/resources/module-script-importer-module-static.js" but got (undefined) undefined
+  - The initiator Url for static-module-importer-dynamic initiatorUrl from module-script-importer-module-static.js must be 'http://web-platform.test:8000/: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/resources/module-script-importer-module-static.js" but got (undefined) undefined
+  - The initiator Url for static-module-importer-add-script initiatorUrl from module-script-importer-module-static.js must be 'http://web-platform.test:80: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/resources/module-script-importer-module-static.js" but got (undefined) undefined
+  - and 1 more
+resource-timing/tentative/initiator-url/module-script-from-worker.html 0/2
+  - The initiator Url for worker-importer-static initiatorUrl from worker must be 'http://web-platform.test:8000/resource-timing/resources/module-script-w: promise_test: Unhandled rejection with value: object "Error: worker-importer-static timeout"
+  - The initiator Url for a script imported from a worker must be the worker script: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/resources/module-script-worker.js" but got (undefined) undefined
+resource-timing/tentative/initiator-url/post-message-shared-worker.html 0/1
+  - check initiatorUrl for resources fetched in message handler in worker thread: assert_equals: initiatorUrl for resources fetched in message handler in worker thread expected (string) "http://web-platform.test:8000/resource-timing/resources/message-handler-in-shared-worker.js" bu
+resource-timing/tentative/initiator-url/post-message-worker.html 0/1
+  - check initiatorUrl for resources fetched in message handler in worker thread: assert_equals: initiatorUrl for resources fetched in message handler in worker thread expected (string) "http://web-platform.test:8000/resource-timing/resources/message-handler-in-worker.js" but got (
+resource-timing/tentative/initiator-url/post-task.any.worker.html 0/0 [error: Uncaught ReferenceError: scheduler is not defined]
+resource-timing/tentative/initiator-url/post-task.html 0/0 [error: Uncaught ReferenceError: scheduler is not defined]
+resource-timing/tentative/initiator-url/promise.any.worker.html 0/1
+  - The initiator Url for /images/blue.png?initiator_url_promise_worker initiatorUrl from promise in worker thread must be 'http://web-platform.test:8000/: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/promise.any.worker.js" but got (undefined) undefined
+resource-timing/tentative/initiator-url/promise.html 0/1
+  - The initiator Url for /images/blue.png?initiator_url_promise initiatorUrl from fulfilled promise must be 'http://web-platform.test:8000/resource-timin: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/promise.html" but got (undefined) undefined
+resource-timing/tentative/initiator-url/queue-microtask.any.worker.html 0/1
+  - The initiator Url for /images/blue.png?initiator_url_queuemicrotask_worker initiatorUrl from queueMicrotask() in worker thread must be 'http://web-pla: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/queue-microtask.any.worker.js" but got (undefined) undefined
+resource-timing/tentative/initiator-url/queue-microtask.html 0/1
+  - The initiator Url for /images/blue.png?initiator_url_queuemicrotask initiatorUrl from queueMicrotask() must be 'http://web-platform.test:8000/resource: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/queue-microtask.html" but got (undefined) undefined
+resource-timing/tentative/initiator-url/request-animation-frame.html 0/1
+  - The initiator Url for /images/blue.png?initiator_url_requestanimationframe initiatorUrl from requestAnimationFrame() must be 'http://web-platform.test: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/request-animation-frame.html" but got (undefined) undefined
+resource-timing/tentative/initiator-url/request-idle-callback.html 0/1
+  - The initiator Url for /images/blue.png?initiator_url_requestidlecallback initiatorUrl from requestIdleCallback() must be 'http://web-platform.test:800: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/request-idle-callback.html" but got (undefined) undefined
+resource-timing/tentative/initiator-url/set-interval.any.worker.html 0/1
+  - The initiator Url for /images/blue.png?initiator_url_setinterval_worker initiatorUrl from setInterval() in worker thread must be 'http://web-platform.: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/set-interval.any.worker.js" but got (undefined) undefined
+resource-timing/tentative/initiator-url/set-interval.html 0/1
+  - The initiator Url for /images/blue.png?initiator_url_setinterval initiatorUrl from setInterval() must be 'http://web-platform.test:8000/resource-timin: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/set-interval.html" but got (undefined) undefined
+resource-timing/tentative/initiator-url/set-timeout.any.worker.html 0/1
+  - The initiator Url for /images/blue.png?initiator_url_settimeout_worker initiatorUrl from setTimeout() in worker thread must be 'http://web-platform.te: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/set-timeout.any.worker.js" but got (undefined) undefined
+resource-timing/tentative/initiator-url/set-timeout.html 0/1
+  - The initiator Url for /images/blue.png?initiator_url_settimeout initiatorUrl from setTimeout() must be 'http://web-platform.test:8000/resource-timing/: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/set-timeout.html" but got (undefined) undefined
+resource-timing/tentative/initiator-url/static-resource.html 0/10
+  - The initiator Url for empty.js?blocking initiatorUrl from static-resource must be 'http://web-platform.test:8000/resource-timing/tentative/initiator-u: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/static-resource.html" but got (undefined) undefined
+  - The initiator Url for display_paragraph.js initiatorUrl from static-resource must be 'http://web-platform.test:8000/resource-timing/tentative/initiato: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/static-resource.html" but got (undefined) undefined
+  - The initiator Url for empty.js?async initiatorUrl from static-resource must be 'http://web-platform.test:8000/resource-timing/tentative/initiator-url/: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/static-resource.html" but got (undefined) undefined
+  - and 7 more
+resource-timing/tentative/initiator-url/stylesheet-dynamic.html 0/4
+  - The initiator Url for nested-dynamic-initiator.css initiatorUrl from document must be 'http://web-platform.test:8000/resource-timing/tentative/initiat: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/stylesheet-dynamic.html" but got (undefined) undefined
+  - The initiator Url for resource_timing_test0.css?label=dynamic-initiator initiatorUrl from style sheet must be 'http://web-platform.test:8000/resource-: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/resources/nested-dynamic-initiator.css" but got (undefined) undefined
+  - The initiator Url for Ahem.ttf?label=dynamic-initiator initiatorUrl from style sheet must be 'http://web-platform.test:8000/resource-timing/resources/: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/resources/nested-dynamic-initiator.css" but got (undefined) undefined
+  - and 1 more
+resource-timing/tentative/initiator-url/stylesheet-static.html 0/3
+  - The initiator Url for resource_timing_test0.css?label=initiator initiatorUrl from style sheet must be 'http://web-platform.test:8000/resource-timing/r: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/resources/nested-initiator.css" but got (undefined) undefined
+  - The initiator Url for Ahem.ttf?label=initiator initiatorUrl from style sheet must be 'http://web-platform.test:8000/resource-timing/resources/nested-i: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/resources/nested-initiator.css" but got (undefined) undefined
+  - The initiator Url for blue.png?label=initiator initiatorUrl from style sheet must be 'http://web-platform.test:8000/resource-timing/resources/nested-i: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/resources/nested-initiator.css" but got (undefined) undefined
+resource-timing/tentative/initiator-url/xml-http-request.html 0/1
+  - The initiator Url for /images/blue.png?initiator_url_xmlhttprequest initiatorUrl from XMLHttpRequest() must be 'http://web-platform.test:8000/resource: assert_equals: expected (string) "http://web-platform.test:8000/resource-timing/tentative/initiator-url/xml-http-request.html" but got (undefined) undefined
+resource-timing/test_resource_timing.html 27/28
+  - PerformanceEntry has correct network transfer attributes (xmlhttprequest): assert_equals: encodedBodySize size expected 112 but got 125
+resource-timing/test_resource_timing.https.html 27/28
+  - PerformanceEntry has correct network transfer attributes (xmlhttprequest): assert_equals: encodedBodySize size expected 112 but got 125
+resource-timing/tojson.html 1/1
+resource-timing/workerStart-tao-protected.https.html 0/3 [timeout]
+  - A resource from a cross-origin service worker must not expose workerStart when there is a TAO failure: Test timed out
+  - A resource from a cross-origin service worker must expose workerStart when there is a TAO match: 
+  - Not a test - needed to unregister the SW and close its embedder: 
+resource-timing/worklet-rt-entries.https.html 0/1
+  - Worklets should generate Resource Timing Entries: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'addModule' of undefined"
+resource-timing/xhr-resource-timing.html 1/2
+  - Verify resource timing entry creation for XHR failing with CORS: promise_test: Unhandled rejection with value: object "TimeoutError: Timeout was reached before entry fired"

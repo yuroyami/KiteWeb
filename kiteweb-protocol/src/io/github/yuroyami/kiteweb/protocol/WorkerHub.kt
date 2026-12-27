@@ -23,11 +23,11 @@ public class WorkerHub<H : Any>(private val most: Int = 32, private val make: (o
         when (message.kind) {
             "start" -> {
                 if (message.id <= 0 || message.id in links) return
-                val (type, url, name) = message.text.split('\n', limit = 3).also { if (it.size < 3) return }
+                val (type, url, policy, name) = message.text.split('\n', limit = 4).also { if (it.size < 4) return }
                 val key = if (type.startsWith("shared")) "$place\n$url\n$name" else null
                 val known = key?.let { shared[it] }
                 if (known == null && started.size >= most) { send(from, ToPage.Worker(message.id, "failed", "", null)); return }
-                val half = known?.half ?: make(from, ToPage.Open(url, message.bytes?.decodeToString(), referrer, name, true, "{\"worker\":\"$type\"}")).also { started.add(it) }
+                val half = known?.half ?: make(from, ToPage.Open(url, message.bytes?.decodeToString(), referrer, name, true, "{\"worker\":\"${type.filter { it in 'a'..'z' || it == ' ' }}\",\"policy\":\"${policy.filter { it >= ' ' }.replace("\\", "\\\\").replace("\"", "\\\"")}\"}")).also { started.add(it) }
                 val own = if (key == null) 0 else { val s = known ?: Shared(half).also { shared[key] = it }; s.clients++; --s.last }
                 links[message.id] = Peer(half, own)
                 peers.getOrPut(half) { HashMap() }[own] = Peer(from, message.id)

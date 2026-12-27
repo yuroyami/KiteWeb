@@ -162,8 +162,8 @@ internal fun Behaviours.elements() {
     get<KiteElement>("HTMLElement.isContentEditable") { isEditable(it) }
     for (i in listOf("HTMLElement", "SVGElement")) {
         get<KiteElement>("$i.dataset") { e -> page.elements.single(e, "dataset") { DataMap(e) } }
-        get<KiteElement>("$i.nonce") { it.attribute("nonce") ?: "" }
-        set<KiteElement>("$i.nonce") { e, c -> e.setAttribute("nonce", c.text(0)) }
+        get<KiteElement>("$i.nonce") { it.moreOrNull?.nonce ?: it.attribute("nonce") ?: "" }
+        set<KiteElement>("$i.nonce") { e, c -> e.more.nonce = c.text(0) }
         get<KiteElement>("$i.tabIndex") { e -> parseInteger(e.attribute("tabindex"))?.toInt() ?: if (isFocusableByNature(e)) 0 else -1 }
     }
     on<KiteElement>("HTMLElement.click") { e, _ -> if (!isDisabled(e)) callInside("click", e); Undefined }

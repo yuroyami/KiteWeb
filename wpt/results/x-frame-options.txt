@@ -1,0 +1,13 @@
+# x-frame-options of the Web Platform Tests: 43 of 47 tests in 7 files pass. 4 files are clean, 2 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+x-frame-options/deny.html 10/10
+x-frame-options/get-decode-split.html 4/8 [timeout]
+  - `DENY` allows same-origin framing: Test timed out
+  - `DENY` allows cross-origin framing: Test timed out
+  - `DENY` allows same-origin framing: Test timed out
+  - and 1 more
+x-frame-options/invalid.html 18/18
+x-frame-options/multiple.html 0/0 [no result; http://web-platform.test:8000/x-frame-options/multiple.html]
+x-frame-options/redirect.html 1/1
+x-frame-options/sameorigin-from-serviceworker.https.sub.html 0/0 [no result; https://web-platform.test:8443/x-frame-options/sameorigin-from-serviceworker.https.sub.html]
+x-frame-options/sameorigin.sub.html 10/10

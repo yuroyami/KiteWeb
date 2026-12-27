@@ -53,10 +53,12 @@ typedef struct {
     JSContext *ctx;
     uint32_t window; /* the number of its window in Kotlin */
     int32_t global_iface;
+    int is_open; /* Kotlin still uses it */
     JSValue *protos, *constructors;
     JSValue thrower; /* makes a DOMException from a name and a message */
     JSValue handler; /* reads and writes the on... attributes */
     JSValue extra; /* what the prelude keeps for the global object */
+    JSValue guard; /* says whether the page may make code from a text, or undefined */
 } Realm;
 
 /* A script object that stands for an object in Kotlin. */
@@ -74,7 +76,7 @@ static Interface *ifaces;
 static uint32_t ifaces_n;
 static Member *members;
 static uint32_t members_n;
-static JSClassID wrap_class, exotic_class, callable_class, tree_class;
+static JSClassID wrap_class, exotic_class, callable_class, tree_class, keeper_class;
 static JSObject **wraps; /* by number. A weak link. */
 static uint32_t wraps_cap;
 static JSObject **trees;
@@ -1017,6 +1019,22 @@ static JSValue tool_thrower(JSContext *ctx, JSValueConst this_val, int argc, JSV
     r->handler = js_dup(argv[1]);
     return JS_UNDEFINED;
 }
+static JSValue tool_guard(JSContext *ctx, JSValueConst this_val, int argc, JSValueConst *argv) {
+    Realm *r = realm_of(ctx);
+    JS_FreeValue(ctx, r->guard);
+    r->guard = js_dup(argv[0]);
+    return JS_UNDEFINED;
+}
+/* eval() and the constructors of functions ask here. */
+static int may_compile(JSContext *ctx, const JSCompileInfo *info, void *o) {
+    Realm *r = realm_of(ctx);
+    if (JS_IsUndefined(r->guard)) return 0;
+    JSValue f = js_dup(r->guard), v = JS_Call(ctx, f, JS_UNDEFINED, 1, &info->code_string);
+    JS_FreeValue(ctx, f);
+    if (JS_IsException(v)) return -1;
+    JS_FreeValue(ctx, v);
+    return 0;
+}
 /* The global object of the realm in which a function was made. */
 static JSValue tool_realm(JSContext *ctx, JSValueConst this_val, int argc, JSValueConst *argv) {
     JSContext *c = JS_IsObject(argv[0]) ? JS_GetFunctionRealm(ctx, argv[0]) : NULL;
@@ -1025,7 +1043,7 @@ static JSValue tool_realm(JSContext *ctx, JSValueConst this_val, int argc, JSVal
 
 static const JSCFunctionListEntry tools[] = {
     JS_CFUNC_DEF("extra", 2, tool_extra), JS_CFUNC_DEF("id", 1, tool_id), JS_CFUNC_DEF("is", 2, tool_is), JS_CFUNC_DEF("undetectable", 1, tool_undetectable),
-    JS_CFUNC_DEF("detach", 1, tool_detach), JS_CFUNC_DEF("hooks", 2, tool_thrower), JS_CFUNC_DEF("realm", 1, tool_realm),
+    JS_CFUNC_DEF("detach", 1, tool_detach), JS_CFUNC_DEF("hooks", 2, tool_thrower), JS_CFUNC_DEF("realm", 1, tool_realm), JS_CFUNC_DEF("guard", 1, tool_guard),
 };
 
 /* ---- The life of the engine. ---- */
@@ -1075,6 +1093,34 @@ static JSClassDef exotic_def = { "HostObject", .finalizer = wrap_finalizer, .gc_
 static JSClassDef callable_def = { "HostObject", .finalizer = wrap_finalizer, .gc_mark = wrap_mark, .exotic = &exotic_methods, .call = wrap_call };
 static JSClassDef tree_def = { "Tree", .finalizer = tree_finalizer, .gc_mark = tree_mark };
 
+/* A realm lives as long as something can reach it. The keeper hangs in its global object and holds what the table knows of it. */
+static void keeper_mark(JSRuntime *r, JSValueConst v, JS_MarkFunc *mark) {
+    Realm *m = JS_VALUE_GET_OBJ(v)->u.opaque;
+    if (!m || !m->protos) return;
+    for (uint32_t i = 0; i < ifaces_n; i++) { JS_MarkValue(r, m->protos[i], mark); JS_MarkValue(r, m->constructors[i], mark); }
+    JS_MarkValue(r, m->thrower, mark);
+    JS_MarkValue(r, m->handler, mark);
+    JS_MarkValue(r, m->extra, mark);
+    JS_MarkValue(r, m->guard, mark);
+}
+static void keeper_finalizer(JSRuntime *r, JSValueConst v) {
+    Realm *m = JS_VALUE_GET_OBJ(v)->u.opaque;
+    if (!m || !m->protos) return;
+    JSValue *protos = m->protos, *constructors = m->constructors, thrower = m->thrower, handler = m->handler, extra = m->extra, guard = m->guard;
+    uint32_t window = m->window;
+    memset(m, 0, sizeof *m);
+    m->thrower = m->handler = m->extra = m->guard = JS_UNDEFINED;
+    for (uint32_t i = 0; i < ifaces_n; i++) { JS_FreeValueRT(r, protos[i]); JS_FreeValueRT(r, constructors[i]); }
+    JS_FreeValueRT(r, thrower);
+    JS_FreeValueRT(r, handler);
+    JS_FreeValueRT(r, extra);
+    JS_FreeValueRT(r, guard);
+    free(protos);
+    free(constructors);
+    if (!ending) host_call(H_FINALIZE, window, 0, 0, 0);
+}
+static JSClassDef keeper_def = { "Keeper", .finalizer = keeper_finalizer, .gc_mark = keeper_mark };
+
 KW_EXPORT(kw_start) int32_t kw_start(uint32_t memory_limit, uint32_t stack_size) {
     JSRuntimeOptions options = { .version = 1, .random_bytes = random_bytes, .realtime_clock = clock_real, .monotonic_clock = clock_steady, .timezone_offset = time_offset };
     rt = JS_NewRuntime3(&options);
@@ -1084,13 +1130,15 @@ KW_EXPORT(kw_start) int32_t kw_start(uint32_t memory_limit, uint32_t stack_size)
     JS_UpdateStackTop(rt);
     JS_SetInterruptHandler(rt, interrupted, NULL);
     JS_SetHostPromiseRejectionTracker(rt, rejection, NULL);
+    JS_SetDynamicCodeHooks(rt, &(JSDynamicCodeHooks){ .ensure_can_compile = may_compile }, NULL);
     JS_SetModuleLoaderFunc2(rt, module_normalize, module_load, NULL, NULL);
     JS_SetDynamicImportFunc(rt, dynamic_import, NULL);
     JS_NewClassID(rt, &wrap_class);
     JS_NewClassID(rt, &exotic_class);
     JS_NewClassID(rt, &callable_class);
     JS_NewClassID(rt, &tree_class);
-    if (JS_NewClass(rt, wrap_class, &wrap_def) || JS_NewClass(rt, exotic_class, &exotic_def) || JS_NewClass(rt, callable_class, &callable_def) || JS_NewClass(rt, tree_class, &tree_def)) return -1;
+    JS_NewClassID(rt, &keeper_class);
+    if (JS_NewClass(rt, wrap_class, &wrap_def) || JS_NewClass(rt, exotic_class, &exotic_def) || JS_NewClass(rt, callable_class, &callable_def) || JS_NewClass(rt, tree_class, &tree_def) || JS_NewClass(rt, keeper_class, &keeper_def)) return -1;
     return 0;
 }
 
@@ -1106,7 +1154,7 @@ KW_EXPORT(kw_realm) int32_t kw_realm(uint32_t window, int32_t iface) {
     }
     Realm *r = &realms[n];
     memset(r, 0, sizeof *r);
-    r->thrower = r->handler = r->extra = JS_UNDEFINED;
+    r->thrower = r->handler = r->extra = r->guard = JS_UNDEFINED;
     r->window = window;
     r->global_iface = iface;
     r->protos = malloc(ifaces_n * sizeof(JSValue));
@@ -1117,6 +1165,13 @@ KW_EXPORT(kw_realm) int32_t kw_realm(uint32_t window, int32_t iface) {
     if (!ctx) return -1;
     JS_SetContextOpaque(ctx, r);
     r->ctx = ctx;
+    r->is_open = 1;
+    JSValue keeper = JS_NewObjectClass(ctx, keeper_class), hidden = js_new_symbol(ctx, "keeper", JS_ATOM_TYPE_PRIVATE);
+    if (JS_IsException(keeper) || JS_IsException(hidden)) return -1;
+    JS_VALUE_GET_OBJ(keeper)->u.opaque = r;
+    JSAtom name = js_symbol_to_atom(ctx, hidden);
+    if (JS_DefinePropertyValue(ctx, ctx->global_obj, name, keeper, 0) < 0) return -1;
+    JS_FreeAtom(ctx, name);
     JSValueConst global = ctx->global_obj, number = JS_MKVAL(JS_TAG_INT, n);
     for (uint32_t i = 0; i < ifaces_n; i++) {
         if (ifaces[i].flags & F_NO_OBJECT) continue;
@@ -1134,21 +1189,11 @@ KW_EXPORT(kw_realm) int32_t kw_realm(uint32_t window, int32_t iface) {
     return n;
 }
 
+/* Kotlin needs the realm no more. It goes away with the last thing that reaches into it. */
 KW_EXPORT(kw_realm_end) void kw_realm_end(int32_t n) {
-    if (n < 0 || n >= (int32_t)realms_n || !realms[n].ctx) return;
-    Realm *r = &realms[n];
-    JSContext *ctx = r->ctx;
-    for (uint32_t i = 0; i < ifaces_n; i++) { JS_FreeValue(ctx, r->protos[i]); JS_FreeValue(ctx, r->constructors[i]); }
-    JS_FreeValue(ctx, r->thrower);
-    JS_FreeValue(ctx, r->handler);
-    JS_FreeValue(ctx, r->extra);
-    r->thrower = r->handler = r->extra = JS_UNDEFINED;
-    free(r->protos);
-    free(r->constructors);
-    r->protos = r->constructors = NULL;
-    r->ctx = NULL;
-    r->window = 0;
-    JS_FreeContext(ctx);
+    if (n < 0 || n >= (int32_t)realms_n || !realms[n].ctx || !realms[n].is_open) return;
+    realms[n].is_open = 0;
+    JS_FreeContext(realms[n].ctx);
 }
 
 static int32_t finish(JSContext *ctx, JSValue v, Slot *out) {
@@ -1171,16 +1216,22 @@ static int32_t finish(JSContext *ctx, JSValue v, Slot *out) {
 
 #define REALM(n) ((n) >= 0 && (n) < (int32_t)realms_n ? realms[n].ctx : NULL)
 
-/* Runs a script. The texts are UTF-16 or ASCII, in io[0] and io[1]. Flags: 1 only when it is a function for an attribute. */
+/* Runs a script. The texts are UTF-16 or ASCII, in io[0] and io[1]. Flags: 1 only when it is a function for an attribute, 2 compiles a module,
+ * 4 compiles a script to bytes at io[0], which Kotlin frees, and 8 runs such bytes. Only Kotlin's own scripts come as bytes. */
 KW_EXPORT(kw_eval) int32_t kw_eval(int32_t realm, int32_t flags, int32_t line) {
     JSContext *ctx = REALM(realm);
     if (!ctx) return -1;
+    if (flags & 8) {
+        JSValue f = JS_ReadObject(ctx, (const uint8_t *)io[0].p, io[0].n, JS_READ_OBJ_BYTECODE);
+        free((void *)io[0].p);
+        return finish(ctx, JS_IsException(f) ? f : JS_EvalFunction(ctx, f), &io[0]);
+    }
     JSValue code = get_string(ctx, &io[0]), name = get_string(ctx, &io[1]);
     size_t n = 0;
     const char *c = JS_ToCStringLen(ctx, &n, code), *file = JS_ToCString(ctx, name);
     JSValue v = JS_EXCEPTION;
     if (c && file) {
-        JSEvalOptions o = { .version = JS_EVAL_OPTIONS_VERSION, .eval_flags = flags & 2 ? JS_EVAL_TYPE_MODULE | JS_EVAL_FLAG_COMPILE_ONLY : JS_EVAL_TYPE_GLOBAL, .filename = file, .line_num = line };
+        JSEvalOptions o = { .version = JS_EVAL_OPTIONS_VERSION, .eval_flags = flags & 2 ? JS_EVAL_TYPE_MODULE | JS_EVAL_FLAG_COMPILE_ONLY : flags & 4 ? JS_EVAL_TYPE_GLOBAL | JS_EVAL_FLAG_COMPILE_ONLY : JS_EVAL_TYPE_GLOBAL, .filename = file, .line_num = line };
         kw_defer_resolve = !!(flags & 2);
         v = JS_Eval2(ctx, c, n, &o);
         kw_defer_resolve = 0;
@@ -1189,6 +1240,20 @@ KW_EXPORT(kw_eval) int32_t kw_eval(int32_t realm, int32_t flags, int32_t line) {
     JS_FreeCString(ctx, file);
     JS_FreeValue(ctx, code);
     JS_FreeValue(ctx, name);
+    if (flags & 4 && !JS_IsException(v)) {
+        size_t size = 0;
+        uint8_t *bytes = JS_WriteObject(ctx, &size, v, JS_WRITE_OBJ_BYTECODE | JS_WRITE_OBJ_STRIP_SOURCE);
+        JS_FreeValue(ctx, v);
+        if (!bytes) return finish(ctx, JS_EXCEPTION, &io[0]);
+        uint8_t *own = malloc(size);
+        if (own) memcpy(own, bytes, size);
+        js_free(ctx, bytes);
+        if (!own) return finish(ctx, JS_ThrowOutOfMemory(ctx), &io[0]);
+        io[0].tag = T_BYTES;
+        io[0].p = (uint32_t)own;
+        io[0].n = size;
+        return 0;
+    }
     if (flags & 2 && !JS_IsException(v)) {
         /* A module: its handle, and the names that it imports as a list. */
         JSModuleDef *m = JS_VALUE_GET_PTR(v);

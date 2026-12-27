@@ -139,6 +139,6 @@ class HostWptTest {
         val HOSTS = listOf(HOST, "not-$HOST").flatMap { h -> listOf(h) + listOf("www", "www1", "www2", "xn--n8j6ds53lwwkrqhv28a", "xn--lve-6lad").map { "$it.$h" } }
         val MAX = System.getenv("KITEWEB_WPT_LINES")?.toInt() ?: 3
         val WIDTH = System.getenv("KITEWEB_WPT_WIDTH")?.toInt() ?: 6
-        const val LIMIT = 25_000L
+        val LIMIT = System.getenv("KITEWEB_WPT_SECONDS")?.toLongOrNull()?.times(1000) ?: 25_000L
     }
 }

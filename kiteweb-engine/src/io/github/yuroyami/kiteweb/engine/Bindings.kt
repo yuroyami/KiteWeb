@@ -280,6 +280,11 @@ KiteInternals: n
  m handlers - 1 a
  m allowsInline - 2 aS
  m allowsEval - 1 S
+ m mayConnect - 1 S
+ m resources - 0
+ m navigationEntry - 0
+ m pageTimes - 0
+ m hearResources - 1 b
  m belongsToWindow - 1 S
  m uncaught - 4 SSiS
  m scriptAddress - 0

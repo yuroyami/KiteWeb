@@ -101,13 +101,14 @@ internal class Styles(private val window: Window) : TreeListener {
             val type = e.attribute("type")
             if (!type.isNullOrEmpty() && type.lowercaseAscii() != "text/css") return
             val text = Scripts.childText(e)
-            if (!window.policy.allowsInlineStyle(e, text)) return
+            if (!window.policy.allowsInline("style-src-elem", e, text, ContentPolicy.Inline.ELEMENT)) { page.loop.post { window.fire(e, "error") }; return }
             page.account.charge(text.length * 4L)
             val s = StyleSheet.parse(text, null, tree.isQuirks, e.attribute("media") ?: "")
             put(e, s)
             imports(s, 0) { window.fire(e, "load") }
         } else {
             val rel = splitWords(e.attribute("rel")).map { it.lowercaseAscii() }
+            if ("stylesheet" !in rel && ("preload" in rel || "modulepreload" in rel)) { preload(e, "modulepreload" in rel); return }
             if ("stylesheet" !in rel || e.attribute("disabled") != null || "alternate" in rel && e.attribute("title").isNullOrEmpty()) return
             val type = e.attribute("type")
             if (!type.isNullOrEmpty() && type.substringBefore(';').trim().lowercaseAscii() != "text/css") return
@@ -118,7 +119,7 @@ internal class Styles(private val window: Window) : TreeListener {
             val token = Any()
             e.more.resource = token
             val blocks = MediaList.parse(media).matches(tree.environment)
-            load(address, cors, e.attribute("charset"), blocks) { s ->
+            load(address, cors, e.attribute("charset"), blocks, guard = Guard(e, integrity = e.attribute("integrity"))) { s ->
                 if (e.moreOrNull?.resource !== token || !e.isConnected) return@load
                 if (s == null) { window.fire(e, "error"); return@load }
                 if (media.isNotEmpty()) s.media.replace(e.attribute("media") ?: "")
@@ -127,6 +128,24 @@ internal class Styles(private val window: Window) : TreeListener {
                 window.fire(e, "load")
             }
         }
+    }
+    /** Loads something that the page will want soon. The cache of the network half keeps it. */
+    private fun preload(e: KiteElement, isModule: Boolean) {
+        val address = e.attribute("href")?.takeIf { it.isNotEmpty() }?.let { page.resolve(e.ownerDocument, it) } ?: return
+        val media = e.attribute("media").orEmpty(); if (media.isNotEmpty() && !MediaList.parse(media).matches(tree.environment)) return
+        val what = e.attribute("as")?.lowercaseAscii().orEmpty()
+        val guard = Guard(e, integrity = e.attribute("integrity"))
+        val token = "$address $what ${e.attribute("crossorigin")}"
+        // The same link came into the page again.
+        if (e.more.resource == token) return
+        e.more.resource = token
+        fun done(ok: Boolean) { if (e.moreOrNull?.resource == token) window.fire(e, if (ok) "load" else "error") }
+        if (isModule) { if (what.isEmpty() || what == "script") page.scripts.preload(window, address, guard, ::done) else page.loop.post { done(false) }; return }
+        if (what !in setOf("script", "style", "image", "font", "fetch", "track", "video", "audio", "json")) return
+        val kind = if (what == "fetch") "" else what
+        if (what == "image" && !window.policy.allows("img-src", address, guard) || what == "font" && !window.policy.allows("font-src", address, guard)) { page.loop.post { done(false) }; return }
+        val cors = e.attribute("crossorigin") ?: if (what == "font") "anonymous" else null
+        page.loads.whole(window, address, kind, blocks = false, mode = if (cors == null) "no-cors" else "cors", credentials = if (cors == null || cors == "use-credentials") "include" else "same-origin", guard = guard) { a -> done(a.error == null) }
     }
     private fun put(e: KiteNode, s: StyleSheet) {
         s.owner = e
@@ -151,9 +170,9 @@ internal class Styles(private val window: Window) : TreeListener {
         load(address, null, null, true) { s -> if (s != null && n.isConnected) { s.media.replace(read("media") ?: ""); put(n, s) } }
     }
 
-    private fun load(address: String, cors: String?, charset: String?, blocks: Boolean, depth: Int = 0, done: (StyleSheet?) -> Unit) {
+    private fun load(address: String, cors: String?, charset: String?, blocks: Boolean, depth: Int = 0, guard: Guard? = null, done: (StyleSheet?) -> Unit) {
         if (blocks) blocking++
-        page.loads.whole(window, address, "style", mode = if (cors != null) "cors" else "no-cors", credentials = if (cors == null || cors == "use-credentials") "include" else "same-origin") { a ->
+        page.loads.whole(window, address, "style", mode = if (cors != null) "cors" else "no-cors", credentials = if (cors == null || cors == "use-credentials") "include" else "same-origin", guard = guard) { a ->
             val type = a.mime?.essence
             val same = KiteUrl.parse(a.url)?.let { KiteOrigin.of(it) } == window.origin
             val fits = type == "text/css" || type == null || tree.isQuirks && same && a.header("x-content-type-options")?.lowercase() != "nosniff"

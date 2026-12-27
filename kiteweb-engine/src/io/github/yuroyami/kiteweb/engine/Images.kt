@@ -53,15 +53,17 @@ internal class Images(private val page: Page) {
     }
 
     /** The picture at [url], which starts to load when nobody asked for it before. */
-    fun load(window: Window, url: String, cors: String? = null, blocks: Boolean = true, done: (() -> Unit)? = null): Picture? {
+    fun load(window: Window, url: String, cors: String? = null, blocks: Boolean = true, guard: Guard? = null, done: (() -> Unit)? = null): Picture? {
         val key = if (cors == null) url else "$cors $url"
         val known = all[key]
         if (known != null) { if (done != null) { if (known.isReady || known.hasFailed) done() else known.waiting.add(done) }; return known }
         val p = Picture(url)
         p.isForeign = cors == null && KiteUrl.parse(url).let { it == null || it.scheme != "data" && KiteOrigin.of(it) != window.origin }
         all[key] = p
+        // An element asked its policies already, a style sheet has not.
+        if (guard == null && !window.policy.allows("img-src", url)) { p.hasFailed = true; done?.invoke(); return p }
         if (done != null) p.waiting.add(done)
-        page.loads.whole(window, url, "image", blocks, if (cors == null) "no-cors" else "cors", if (cors == "use-credentials" || cors == null) "include" else "same-origin") { a ->
+        page.loads.whole(window, url, "image", blocks, if (cors == null) "no-cors" else "cors", if (cors == "use-credentials" || cors == null) "include" else "same-origin", guard = guard) { a ->
             if (a.kind == "opaque" || cors == null && a.url.isNotEmpty() && KiteUrl.parse(a.url).let { it == null || it.scheme != "data" && KiteOrigin.of(it) != window.origin }) p.isForeign = true
             if (a.error != null) p.hasFailed = true else read(p, a.body, a.header("content-type").orEmpty())
             arrivals++
@@ -142,9 +144,9 @@ internal class Images(private val page: Page) {
         val cors = e.attribute("crossorigin")?.let { if (it.lowercaseAscii() == "use-credentials") "use-credentials" else "anonymous" }
         val before = c.picture
         var isNow = true
-        if (!window.policy.allowsImage(window, url)) { m.imageIsBusy = false; letGo(window, e); page.loop.post { window.fire(e, "error") }; return }
+        if (!window.policy.allows("img-src", url, Guard(e))) { m.imageIsBusy = false; letGo(window, e); page.loop.post { window.fire(e, "error") }; return }
         if (!m.imageHolds) { m.imageHolds = true; window.blockLoad++ }
-        val p = load(window, url, cors) {
+        val p = load(window, url, cors, guard = Guard(e)) {
             val finish = {
                 if (c.generation == generation) {
                     if (m.imageHolds) { m.imageHolds = false; window.blockLoad-- }

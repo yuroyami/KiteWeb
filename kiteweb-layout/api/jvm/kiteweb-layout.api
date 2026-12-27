@@ -319,6 +319,7 @@ public final class io/github/yuroyami/kiteweb/layout/PageLayout : io/github/yuro
 	public final fun getRootBox ()Lio/github/yuroyami/kiteweb/layout/LayoutBox;
 	public final fun getScrollX ()I
 	public final fun getScrollY ()I
+	public final fun getShowsWholeHeight ()Z
 	public final fun getSource ()Lio/github/yuroyami/kiteweb/layout/ContentSource;
 	public final fun getStyles ()Lio/github/yuroyami/kiteweb/css/StyleTree;
 	public final fun getTop ()Lio/github/yuroyami/kiteweb/layout/BoxFragment;
@@ -337,6 +338,7 @@ public final class io/github/yuroyami/kiteweb/layout/PageLayout : io/github/yuro
 	public final fun offsetParent (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/dom/KiteElement;
 	public final fun offsetPlace (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lkotlin/Pair;
 	public final fun offsetSize (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lkotlin/Pair;
+	public final fun overflowRange (Lio/github/yuroyami/kiteweb/layout/LayoutBox;)Lio/github/yuroyami/kiteweb/layout/Rect;
 	public fun parserFinished (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
 	public final fun pictureArrived ()V
 	public final fun rects (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Ljava/util/List;
@@ -351,6 +353,7 @@ public final class io/github/yuroyami/kiteweb/layout/PageLayout : io/github/yuro
 	public final fun scrolled (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lkotlin/Pair;
 	public final fun scrollers (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Ljava/util/List;
 	public final fun setOnDirty (Lkotlin/jvm/functions/Function0;)V
+	public final fun setShowsWholeHeight (Z)V
 	public fun shadowAttached (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
 	public fun textChanged (Lio/github/yuroyami/kiteweb/dom/KiteCharacterData;Ljava/lang/String;III)V
 	public fun textSplit (Lio/github/yuroyami/kiteweb/dom/KiteText;Lio/github/yuroyami/kiteweb/dom/KiteText;I)V

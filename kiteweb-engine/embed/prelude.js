@@ -22,7 +22,7 @@ const platform = new WeakSet();
 // Members of an interface are enumerable, and those of a class are not.
 function expose(C, name = C.name, on = G) {
   for (const o of [C.prototype, C]) for (const k of ownKeys(o)) {
-    if (typeof k === 'symbol' || k === 'constructor' || k === 'prototype' || k === 'length' || k === 'name') continue;
+    if (typeof k === 'symbol' || k === 'constructor' || k === 'prototype' || o === C && (k === 'length' || k === 'name')) continue;
     const d = getOwnPropertyDescriptor(o, k);
     if (d.configurable) { d.enumerable = true; defineProperty(o, k, d); }
   }
@@ -336,6 +336,9 @@ function setHandler(target, name, value) {
   if (blocks.has(type)) H.blocks(target);
   hear(target, type); keepQuery(target);
 }
+// The content security policy can forbid to make code from text. What the page wrote in attributes has rules of its own.
+let ours = 0, evalGuard = false;
+function guardEval(on) { if (on === evalGuard) return; evalGuard = on; T.guard(on ? code => { if (ours) { ours = 0; return true; } if (!H.allowsEval(code)) throw new EvalError("Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the content security policy of the page."); return true; } : undefined); }
 function compile(target, name, l) {
   const { source } = l.value;
   if (source === undefined) return l.value;
@@ -343,9 +346,10 @@ function compile(target, name, l) {
   if (H.allowsInline(target, source)) {
     const element = target === G ? null : target, args = target === G && name === 'onerror' ? 'event, source, lineno, colno, error' : 'event';
     try {
+      ours = 1;
       const make = (0, eval)(`(function(d, f, e) { with (d) { with (f) { with (e) { return function ${name}(${args}) {\n${source}\n}; } } } })`);
       f = make(element ? element.ownerDocument : {}, element?.form ?? {}, element ?? {});
-    } catch (e) { report(e); }
+    } catch (e) { report(e); } finally { ours = 0; }
   }
   l.value = f ?? { source: undefined, dead: true };
   if (!f) l.value = null;
@@ -394,8 +398,8 @@ function report(error) {
   }
   if (!handled) uncaught(message, filename, lineno, colno, isObject(error) && typeof error.stack === 'string' ? error.stack : '');
 }
-const reporters = H.shared();
-function reportTo(global, error) { const f = global === G ? report : reporters.get(idOf(global)); (f ?? report)(error); }
+const reporters = (() => { const m = H.shared(); if (!m.has('reporters')) m.set('reporters', new WeakMap()); return m.get('reporters'); })();
+function reportTo(global, error) { const f = global === G ? report : reporters.get(global); (f ?? report)(error); }
 mix(G, { reportError(e) { need(1, arguments, 'reportError'); report(e); } });
 
 // ---- AbortController ----
@@ -448,7 +452,7 @@ expose(AbortController);
 const timers = new Map();
 let nesting = 0;
 function timer(f, delay, args, repeat) {
-  if (typeof f !== 'function') { f = str(f); }
+  if (typeof f !== 'function') { f = str(f); if (evalGuard && !H.allowsEval(f)) return 0; }
   delay = delay | 0;
   if (delay < 0) delay = 0;
   if (nesting >= 5 && delay < 4) delay = 4;
@@ -456,7 +460,7 @@ function timer(f, delay, args, repeat) {
   timers.set(id, { f, args, repeat, level: nesting + 1 });
   return id;
 }
-const runCode = code => { if (H.allowsEval(code)) (0, eval)(code); };
+const runCode = code => { ours = 1; try { (0, eval)(code); } finally { ours = 0; } };
 mix(G, {
   setTimeout(handler, timeout, ...args) { need(1, arguments, 'setTimeout'); return timer(handler, timeout, args, false); },
   setInterval(handler, timeout, ...args) { need(1, arguments, 'setInterval'); return timer(handler, timeout, args, true); },
@@ -683,6 +687,11 @@ const out = {
     fromHost++;
     try { return fireAt(target, new (eventClasses[kind] ?? Event)(name, init ?? {})); } finally { fromHost--; }
   },
+  guardEval,
+  // The window is closed. Its document stays the same for whoever still has the window.
+  keep(d) { T.extra(G, true).document = d; },
+  // Where the script is that runs now: address, line and column.
+  place() { for (const l of (new Error().stack ?? '').split('\n')) { const m = /\(?((?:https?|app|blob|data|about):[^\s]*?):(\d+)(?::(\d+))?\)?$/.exec(l); if (m) return m[1] + '\n' + m[2] + '\n' + (m[3] ?? 0); } return ''; },
   timer: runTimer, frame: time => runFrame(time), idle: runIdle, report, notifyObservers,
 };
-reporters.set(idOf(G), report);
+reporters.set(G, report);

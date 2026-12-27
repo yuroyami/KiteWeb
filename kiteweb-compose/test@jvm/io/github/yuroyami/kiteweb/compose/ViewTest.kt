@@ -149,6 +149,9 @@ class ViewTest {
         assertEquals(0xFFFF0000.toInt(), s.pixel(200, 100))
         s.swipe(200f, 250f, 50f)
         assertEquals("0", s.js("scrollY")); assertEquals(0xFF00FF00.toInt(), s.pixel(200, 100))
+        assertEquals("[0,3200]", s.js("scrollTo(0, 500), [scrollY, document.documentElement.scrollHeight]"))
+        // The end of the page is there too.
+        repeat(20) { s.swipe(200f, 280f, 20f, 4) }; s.pass(200); assertEquals(0xFF00FF00.toInt(), s.pixel(200, 290))
     }
 
     @Test fun zoom() = Screen(long, density = 2f).use { s ->

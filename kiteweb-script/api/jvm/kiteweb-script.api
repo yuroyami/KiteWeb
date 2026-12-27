@@ -114,6 +114,7 @@ public final class io/github/yuroyami/kiteweb/script/ScriptEngine {
 	public final fun chain (IILio/github/yuroyami/kiteweb/script/HostObject;)V
 	public final fun close ()V
 	public final fun collect ()V
+	public final fun compile (ILjava/lang/String;Ljava/lang/String;)[B
 	public final fun compileModule (ILjava/lang/String;Ljava/lang/String;I)Lio/github/yuroyami/kiteweb/script/CompiledModule;
 	public static synthetic fun compileModule$default (Lio/github/yuroyami/kiteweb/script/ScriptEngine;ILjava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Lio/github/yuroyami/kiteweb/script/CompiledModule;
 	public final fun drop (Ljava/lang/Object;)V
@@ -137,6 +138,7 @@ public final class io/github/yuroyami/kiteweb/script/ScriptEngine {
 	public final fun newRealm (II)I
 	public final fun pin (IZ)V
 	public final fun prototype (II)Lio/github/yuroyami/kiteweb/script/ScriptHandle;
+	public final fun run (I[B)Ljava/lang/Object;
 	public final fun runJobs (Lkotlin/jvm/functions/Function1;)V
 	public static synthetic fun runJobs$default (Lio/github/yuroyami/kiteweb/script/ScriptEngine;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 	public final fun runModule (ILio/github/yuroyami/kiteweb/script/ScriptHandle;)Ljava/lang/Object;

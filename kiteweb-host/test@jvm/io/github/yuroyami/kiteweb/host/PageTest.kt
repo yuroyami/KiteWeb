@@ -71,6 +71,30 @@ class PageTest {
     }
 
     /** What the app gives belongs to an address. A redirect to a stranger leaves nothing of it. */
+    /** A policy of the page counts in the page half, and in the host half after a redirect. */
+    @Test fun contentPolicies() = test {
+        val net = Servers { r -> when (r.url) {
+            "https://own.example/" -> Servers.Reply(200, "<!doctype html><script nonce=n>window.said = []; document.addEventListener('securitypolicyviolation', e => said.push([e.effectiveDirective, e.blockedURI])); window.t = {}; try { eval('t.eval = 1') } catch (e) { t.eval = e.name }</script>" +
+                "<script>t.inline = 1</script><script nonce=n src=/good.js integrity='sha256-3RqKc7gVPttA8jbKToTpMoawkG4r5IKlVwfZ1wiZxa8='></script><script nonce=n src=/bad.js integrity='sha256-3RqKc7gVPttA8jbKToTpMoawkG4r5IKlVwfZ1wiZxa8='></script><button onclick='t.button = 1'></button>",
+                "Content-Type" to "text/html", "Content-Security-Policy" to "script-src 'nonce-n'; connect-src 'self'; report-uri /report")
+            "https://own.example/good.js" -> Servers.Reply(200, "t.good = 1", "Content-Type" to "text/javascript")
+            "https://own.example/bad.js" -> Servers.Reply(200, "t.bad = 1", "Content-Type" to "text/javascript")
+            "https://own.example/away" -> Servers.Reply(302, "", "Location" to "https://other.example/")
+            "https://own.example/report" -> Servers.Reply(204, "")
+            else -> null
+        } }
+        val e = engine(net) { site("https://own.example", scripts = true) }
+        val p = e.newPage(); val r = p.on("https://own.example")
+        p.load("https://own.example/"); p.awaitLoaded()
+        assertEquals("""{"eval":"EvalError","good":1}""", r.evaluateJson("(document.querySelector('button').click(), t)"))
+        assertEquals("\"TypeError\"", r.evaluateJson("fetch('/away').catch(e => e.name)"))
+        assertEquals("\"TypeError\"", r.evaluateJson("fetch('https://third.example/').catch(e => e.name)"))
+        assertTrue(net.seen.none { "other.example" in it.url || "third.example" in it.url })
+        assertEquals("""[["script-src","eval"],["script-src-elem","inline"],["script-src-attr","inline"],["connect-src","https://own.example/away"],["connect-src","https://third.example/"]]""", r.evaluateJson("new Promise(d => setTimeout(() => d(said), 50))"))
+        assertTrue(net.seen.any { it.url.endsWith("/report") && "blocked-uri" in it.body!!.decodeToString() })
+        e.close()
+    }
+
     /** A frame of another origin is a page of its own, which can only send messages. */
     @Test fun framesOfOthers() = test {
         val net = Servers { r -> when {

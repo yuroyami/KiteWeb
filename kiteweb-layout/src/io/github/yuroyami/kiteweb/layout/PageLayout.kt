@@ -40,6 +40,8 @@ public class PageLayout(
     /** How far the window is scrolled, in units. */
     public var scrollX: Int = 0; internal set
     public var scrollY: Int = 0; internal set
+    /** The view is as high as the page, so the window does not scroll up or down although it is lower than the page. */
+    public var showsWholeHeight: Boolean = false
     /** The size of the window, in units. */
     public val viewWidth: Int get() = width
     public val viewHeight: Int get() = height
@@ -388,7 +390,9 @@ public class PageLayout(
     public fun isWindow(e: KiteElement): Boolean = e.parent is KiteDocument && !styles.isQuirks || styles.isQuirks && e.isHtml("body") && e.parent === styles.document.documentElement && !(builder.boxOf(e)?.style?.scrolls == true && builder.boxOf(styles.document.documentElement!!)?.style?.scrolls == true)
 
     /** The area that can be scrolled, in units: how far left and up, and how far right and down, from the padding box. */
-    public fun scrollRange(b: LayoutBox?): Rect {
+    public fun scrollRange(b: LayoutBox?): Rect = overflowRange(b).let { if (b == null && showsWholeHeight) Rect(it.x, 0, it.width, 0) else it }
+    /** The same, whatever the view shows. */
+    public fun overflowRange(b: LayoutBox?): Rect {
         val f: BoxFragment; val w: Int; val h: Int; val d: Direction
         if (b == null) { f = top ?: return Rect(0, 0, 0, 0); w = width; h = height; d = f.box.direction } else { f = b.firstFragment ?: return Rect(0, 0, 0, 0); w = f.paddingWidth; h = f.paddingHeight; d = b.direction }
         val o = f.overflow ?: return Rect(0, 0, 0, 0)
@@ -399,7 +403,7 @@ public class PageLayout(
     }
     /** `scrollWidth` and `scrollHeight`. */
     public fun scrollSize(e: KiteElement): Pair<Int, Int> {
-        if (isWindow(e)) { val r = scrollRange(null); return round(width + r.width) to round(height + r.height) }
+        if (isWindow(e)) { val r = overflowRange(null); return round(width + r.width) to round(height + r.height) }
         val b = builder.boxOf(e) ?: return 0 to 0
         if (b.kind == BoxKind.INLINE) return 0 to 0
         val p = b.pieces.firstOrNull() ?: return 0 to 0

@@ -1133,6 +1133,7 @@ public final class io/github/yuroyami/kiteweb/css/StyleTree : io/github/yuroyami
 	public final fun getEnvironment ()Lio/github/yuroyami/kiteweb/css/MediaEnvironment;
 	public final fun getFonts ()Lio/github/yuroyami/kiteweb/css/FontMeasures;
 	public final fun getHasContainers ()Z
+	public final fun getInlineGuard ()Lkotlin/jvm/functions/Function2;
 	public final fun getManualSlot ()Lkotlin/jvm/functions/Function1;
 	public final fun getOnDirty ()Lkotlin/jvm/functions/Function0;
 	public final fun getOnRestyle ()Lkotlin/jvm/functions/Function4;
@@ -1155,6 +1156,7 @@ public final class io/github/yuroyami/kiteweb/css/StyleTree : io/github/yuroyami
 	public final fun setContainerSizes (Lkotlin/jvm/functions/Function1;)V
 	public final fun setEnvironment (Lio/github/yuroyami/kiteweb/css/MediaEnvironment;)V
 	public final fun setFonts (Lio/github/yuroyami/kiteweb/css/FontMeasures;)V
+	public final fun setInlineGuard (Lkotlin/jvm/functions/Function2;)V
 	public final fun setManualSlot (Lkotlin/jvm/functions/Function1;)V
 	public final fun setOnDirty (Lkotlin/jvm/functions/Function0;)V
 	public final fun setOnRestyle (Lkotlin/jvm/functions/Function4;)V

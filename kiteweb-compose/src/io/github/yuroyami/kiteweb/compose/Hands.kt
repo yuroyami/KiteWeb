@@ -39,6 +39,9 @@ internal class Hands(private val stage: Stage, private val scope: CoroutineScope
     }
     private var mode = Mode.Waits
     private var first = PointerId(-1); private var start = Offset.Zero; private var last = Offset.Zero
+    /** Where the view is. What is around it may move it while the finger is down, so a scroll counts in the window and not in the view. */
+    var place: () -> Offset = { Offset.Zero }
+    private var origin = Offset.Zero; private var lastOrigin = Offset.Zero
     private var flags = 0; private var chain = emptyList<Int>(); private var tracker = VelocityTracker()
     private var asked = 0; private var answered = 0; private var isTaken = false
     private var holdJob: Job? = null; private var askJob: Job? = null; private var flingJob: Job? = null
@@ -71,6 +74,7 @@ internal class Hands(private val stage: Stage, private val scope: CoroutineScope
 
     fun event(e: PointerEvent) {
         if (stage.fills.isEmpty()) isApps = false
+        origin = place()
         val c = e.changes.firstOrNull() ?: return
         if (c.type == PointerType.Mouse) mouse(e, c) else touch(e)
     }
@@ -96,9 +100,9 @@ internal class Hands(private val stage: Stage, private val scope: CoroutineScope
         if (!isApps) onDown()
         // A finger that stops a page in motion does not tap on it.
         isQuiet = flingJob?.isActive == true; flingJob?.cancel()
-        first = c.id; start = c.position; last = c.position; mode = Mode.Waits; isTaken = false; asked = 1; answered = 0
+        first = c.id; start = c.position; last = c.position; lastOrigin = origin; mode = Mode.Waits; isTaken = false; asked = 1; answered = 0
         flags = if (isApps) 0 else stage.flags(c.position); chain = stage.chain(c.position)
-        tracker = VelocityTracker(); tracker.addPosition(c.uptimeMillis, c.position)
+        tracker = VelocityTracker(); tracker.addPosition(c.uptimeMillis, c.position + origin)
         taps = if (c.uptimeMillis - tapTime < 300 && (c.position - tapAt).getDistance() < near) taps + 1 else 1
         send("down", c, m, if (isQuiet) 0 else taps)
         holdJob?.cancel()
@@ -106,8 +110,8 @@ internal class Hands(private val stage: Stage, private val scope: CoroutineScope
     }
     private fun move(c: PointerInputChange, m: Int) {
         if (c.id != first) { if (mode == Mode.Page) send("move", c, m); return }
-        val old = last; last = c.position
-        tracker.addPosition(c.uptimeMillis, c.position)
+        val old = last + lastOrigin - origin; last = c.position; lastOrigin = origin
+        tracker.addPosition(c.uptimeMillis, c.position + origin)
         when (mode) {
             Mode.Waits -> {
                 send("move", c, m); asked++
@@ -157,7 +161,7 @@ internal class Hands(private val stage: Stage, private val scope: CoroutineScope
         when (mode) {
             Mode.Waits -> { send("up", c, m, if (isQuiet) 0 else taps); tapAt = c.position; tapTime = c.uptimeMillis; if (!isQuiet && !isApps) c.consume() }
             Mode.Asks, Mode.Page, Mode.Holds -> { send("up", c, m); c.consume() }
-            Mode.Scrolls -> { if (!isLost) { tracker.addPosition(c.uptimeMillis, c.position); val v = tracker.calculateVelocity(); fling(Velocity(if (axisX) v.x else 0f, if (axisY) v.y else 0f)) }; isLost = false }
+            Mode.Scrolls -> { if (!isLost) { tracker.addPosition(c.uptimeMillis, c.position + origin); val v = tracker.calculateVelocity(); fling(Velocity(if (axisX) v.x else 0f, if (axisY) v.y else 0f)) }; isLost = false }
             Mode.Pinches -> Unit
         }
     }

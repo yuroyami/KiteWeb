@@ -23,10 +23,21 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
     var currentScript: KiteElement? = null
     var parser: HtmlParser? = null
     var isClosed = false
+    /** How many calls into the scripts of the window are open. */
+    var running = 0
     val singles = HashMap<String, WebObject>()
     val ranges = HashMap<KiteDocument, RangeSet>()
     val observers = Observers(this)
-    val policy = Policy()
+    val policy = Policies(this)
+    /** What was loaded, as JSON, until `performance` asks for it. */
+    val timings = ArrayList<String>()
+    var documentTiming: String? = null
+    var hearsResources = false
+    /** When the document was interactive, DOMContentLoaded began and ended, it was complete, `load` began and ended, the first and the last byte came, and how the page came here. */
+    val times = DoubleArray(9)
+    fun loaded(entry: String) { if (realm < 0 || isClosed) return; if (timings.size < 1000) timings.add(entry); if (hearsResources) call("resourcesCame") }
+    /** What rules over the script of a worker and its static imports: the policies of the page that started it. */
+    var ownerPolicy: Policies? = null
     val waiting = Scripts.Waiting()
 
     // Frames.
@@ -36,6 +47,8 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
 
     /** The number of the page in the host half that this frame shows, or 0. */
     var link = 0
+    /** What that page was asked to show, and when. */
+    var askedFor = ""; var askedAt = 0.0
     /** What scripts get for the window of such a page. */
     var alias: ScriptHandle? = null
 
@@ -76,8 +89,12 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
         // The document lives as long as the window, and so does all that hangs in it.
         e.pin(document.scriptHandle, true)
         if (workerKind.isEmpty()) e.chain(realm, page.bindings.numbers.getValue("Window"), page.value(singles.getOrPut("names") { NamedWindow(this) }, realm) as HostObject)
-        val source = "(function(H,T,DATA){" + Embedded.preludeJs() + "\n" + Embedded.webJs() + "\n" + Embedded.graphicsJs() + "\n" + Embedded.workersJs() + "\n" + Embedded.databaseJs() + "\n" + Embedded.mediaJs() + "\nreturn out;})"
-        val main = e.evaluate(realm, source, "kiteweb:prelude") as ScriptHandle
+        // Reading the source takes longer than all else, so the first page of the app does it for all, before any foreign script runs.
+        val prelude = compiledPrelude ?: run {
+            val source = "(function(H,T,DATA){" + Embedded.preludeJs() + "\n" + Embedded.streamsJs() + "\n" + Embedded.webJs() + "\n" + Embedded.graphicsJs() + "\n" + Embedded.workersJs() + "\n" + Embedded.databaseJs() + "\n" + Embedded.mediaJs() + "\nreturn out;})"
+            e.compile(realm, source, "kiteweb:prelude").also { compiledPrelude = it }
+        }
+        val main = e.run(realm, prelude) as ScriptHandle
         val tools = e.tools(realm)
         out = try {
             e.call(realm, main, Undefined, page.value(singles.getOrPut("internals") { Internals() }, realm), tools, page.bindings.events.toString()) as ScriptHandle
@@ -86,6 +103,23 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
         }
         e.drop(main); e.drop(tools)
     }
+
+    /** The window is closed and no script of Kotlin runs in it. Its global object lives until nothing reaches it. */
+    fun letGo() {
+        val e = page.engine?.takeIf { it.ended == null } ?: return
+        if (realm < 0) return
+        val n = realm
+        call("keep", document)
+        for (f in functions.values) e.drop(f)
+        functions.clear()
+        out?.let { e.drop(it) }
+        out = null
+        page.scripts.forget(this)
+        if (document.scriptHandle != 0) e.pin(document.scriptHandle, false)
+        realm = -1
+        e.endRealm(n)
+    }
+    override fun released(page: Page) { page.deadWindows-- }
 
     /** The sheets and the styles of the present document. */
     lateinit var styles: Styles
@@ -139,12 +173,14 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
         return page.script(this) { e.call(realm, functions.getOrPut(name) { e.get(realm, all, name) as? ScriptHandle ?: error("the prelude has no $name") }, Undefined, *Array(arguments.size) { page.value(arguments[it], realm) }) }
     }
 
-    fun function(name: String): ScriptHandle = functions.getOrPut(name) { page.engine!!.get(realm, out!!, name) as ScriptHandle }
+    fun function(name: String): ScriptHandle = if (out == null) page.top!!.function(name) else functions.getOrPut(name) { page.engine!!.get(realm, out!!, name) as ScriptHandle }
 
     /** The same inside of a behaviour, where errors go to the caller. */
     fun callInside(name: String, vararg arguments: Any?): Any? {
         val e = page.engine!!
-        return e.call(realm, function(name), Undefined, *Array(arguments.size) { page.value(arguments[it], realm) })
+        if (out == null && this !== page.top) return page.top!!.callInside(name, *arguments)
+        running++
+        try { return e.call(realm, function(name), Undefined, *Array(arguments.size) { page.value(arguments[it], realm) }) } finally { running-- }
     }
 
     /** Fires an event. [init] is JSON. False when a listener said no. */
@@ -268,7 +304,7 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
     }
 
     private fun ending() {
-        setReady("interactive")
+        times[0] = page.now(); setReady("interactive")
         page.scripts.afterParsing(this)
     }
 
@@ -285,7 +321,7 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
     fun contentIsLoaded() {
         if (contentLoaded) return
         contentLoaded = true
-        fire(document, "DOMContentLoaded", bubbles = true)
+        times[1] = page.now(); fire(document, "DOMContentLoaded", bubbles = true); times[2] = page.now()
         tell(FromPage.Loading(1))
         checkLoaded()
     }
@@ -295,8 +331,8 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
         if (!contentLoaded || loaded || blockLoad > 0) return
         loaded = true
         page.loop.post {
-            setReady("complete")
-            fire(this, "load")
+            times[3] = page.now(); setReady("complete")
+            times[4] = page.now(); fire(this, "load"); times[5] = page.now()
             fire(this, "pageshow", "PageTransitionEvent", "{\"persisted\":false}")
             page.tellName()
             tell(FromPage.Loading(2))
@@ -322,7 +358,7 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
         val target = KiteUrl.parse(address, page.baseOf(document)) ?: throw ScriptError("SyntaxError", "'$address' is not a valid URL.")
         if (target.scheme == "javascript") {
             val code = KiteUrl.utf8Decode(KiteUrl.percentDecode(target.href().removePrefix("javascript:")))
-            page.loop.post { page.script(this) { e -> e.drop(e.evaluate(realm, code, document.url)) } }
+            page.loop.post { if (mayRun(target)) page.script(this) { e -> e.drop(e.evaluate(realm, code, document.url)) } }
             return
         }
         if (target.fragment != null && target.href(true) == url.href(true)) {
@@ -338,6 +374,8 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
         send(target.href(), "GET", null, "", replace, byPerson)
     }
 
+    /** Whether the policies let the code of a `javascript:` address run. */
+    fun mayRun(target: KiteUrl): Boolean = policy.allowsInline("script-src-elem", null, target.href(), ContentPolicy.Inline.ADDRESS)
     /** Goes to another address, in this window. */
     fun send(address: String, method: String, body: ByteArray?, mime: String, replace: Boolean, byPerson: Boolean) {
         if (parent != null) page.frames.go(this, address, null, method, body, mime)
@@ -463,3 +501,5 @@ internal fun Window.redirected(to: String) {
     origin = KiteOrigin.of(u)
     if (parent == null) page.host.send(FromPage.Address(document.url, 0, 1, false))
 }
+
+@kotlin.concurrent.Volatile private var compiledPrelude: ByteArray? = null

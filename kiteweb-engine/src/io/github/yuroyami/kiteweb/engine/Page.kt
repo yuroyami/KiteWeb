@@ -60,6 +60,9 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     public val document: KiteDocument? get() = top?.document
     internal var viewport: ToPage.Viewport = ToPage.Viewport(1280f, 720f, 1f, 1280f, 720f, "{}")
 
+    /** The view is as high as the page. */
+    internal var showsWholeHeight = false; private set
+
     internal val input = Input(this)
     internal val editor = Editor(this)
     internal val scenes = Scenes(this)
@@ -192,6 +195,13 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
         else -> v
     }
 
+    /** Closed windows whose global objects may still be in the memory of the engine. */
+    internal var deadWindows = 0
+    internal val closed = ArrayList<Window>()
+    internal fun letGoOfWindows() {
+        for (w in closed.filter { it.running == 0 }) { closed.remove(w); w.letGo() }
+    }
+
     /** Keeps the lives of script objects in step with the trees. */
     internal val watcher = object : TreeListener {
         override fun childrenChanged(parent: KiteNode, added: List<KiteNode>, removed: List<KiteNode>, previous: KiteNode?, next: KiteNode?) {
@@ -263,6 +273,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
         if (outer == Double.MAX_VALUE) scriptEnd = clock() + options.scriptTime
         if (loop.depth == 0) entry = window
         loop.depth++
+        window.running++
         try {
             return run(e)
         } catch (t: ScriptThrow) {
@@ -272,6 +283,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
             engineEnded(t.reason)
         } finally {
             loop.depth--
+            window.running--
             if (loop.depth == 0) try { checkpoint() } catch (t: CageEnded) { engineEnded(t.reason) }
             scriptEnd = outer
         }
@@ -332,8 +344,17 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
 
     /** The address that relative ones start from. */
     internal fun baseOf(document: KiteDocument): String {
-        val base = document.querySelectorAllFast("base").firstOrNull { it.attribute("href") != null } ?: return document.url.let { u -> if (u.startsWith("about:")) windows.firstOrNull { it.document === document }?.parent?.let { baseOf(it.document) } ?: base.ifEmpty { null } ?: top?.document?.url?.takeIf { it != u } ?: u else u }
+        val base = document.querySelectorAllFast("base").firstOrNull { it.attribute("href") != null }?.takeIf { mayRuleBase(document, it) } ?: return document.url.let { u -> if (u.startsWith("about:")) windows.firstOrNull { it.document === document }?.parent?.let { baseOf(it.document) } ?: base.ifEmpty { null } ?: top?.document?.url?.takeIf { it != u } ?: u else u }
         return KiteUrl.parse(base.attribute("href")!!, document.url)?.href() ?: document.url
+    }
+
+    private fun mayRuleBase(d: KiteDocument, e: KiteElement): Boolean {
+        val w = windows.firstOrNull { it.document === d } ?: return true
+        if (w.policy.isEmpty) return true
+        val u = KiteUrl.parse(e.attribute("href")!!, d.url)?.href() ?: return true
+        val known = e.more.let { m -> m.judged ?: HashMap<String, Pair<String, Boolean>>().also { m.judged = it } }
+        known["href"]?.let { if (it.first == u) return it.second }
+        return w.policy.allows("base-uri", u).also { known["href"] = u to it }
     }
 
     internal fun console(window: Window?, level: String, text: String, line: Int = 0) { host.send(FromPage.Console(level, if (text.length > 10_000) text.take(10_000) + "…" else text, window?.document?.url.orEmpty(), line)) }
@@ -346,7 +367,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
             is ToPage.Open -> open(message)
             is ToPage.Close -> close()
             is ToPage.ResponseStart, is ToPage.ResponseData, is ToPage.ResponseEnd -> loads.receive(message)
-            is ToPage.Viewport -> { val density = viewport.density; viewport = message; if (density != message.density) images.densityChanged(); isDark = "\"dark\":true" in message.settings; isTouch = "\"touch\":true" in message.settings; reducesMotion = "\"calm\":true" in message.settings; safeArea = SAFE.find(message.settings)?.let { m -> List(4) { m.groupValues[it + 1].toDoubleOrNull() ?: 0.0 } } ?: NONE; windows.forEach { it.styles.viewportChanged() }; loop.wantFrame() }
+            is ToPage.Viewport -> { val density = viewport.density; viewport = message; if (density != message.density) images.densityChanged(); isDark = "\"dark\":true" in message.settings; isTouch = "\"touch\":true" in message.settings; reducesMotion = "\"calm\":true" in message.settings; showsWholeHeight = "\"whole\":true" in message.settings; top?.let { w -> w.geometry.layout.showsWholeHeight = showsWholeHeight; if (showsWholeHeight) w.geometry.scroll(null, w.geometry.ready().scrolled(null).first, 0.0) }; safeArea = SAFE.find(message.settings)?.let { m -> List(4) { m.groupValues[it + 1].toDoubleOrNull() ?: 0.0 } } ?: NONE; windows.forEach { it.styles.viewportChanged() }; loop.wantFrame() }
             is ToPage.Frame -> loop.frame(message.time)
             is ToPage.Evaluate -> loop.post { evaluate(message) }
             is ToPage.Expose -> top?.expose(message.name)
@@ -432,7 +453,10 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
         top = window
         windows.add(window)
         window.start()
-        if (worker.isNotEmpty()) { workers.run(window, m.html); return }
+        if ("\"opaque\":true" in m.options) window.origin = KiteOrigin.opaque()
+        val rules = Regex("\"policy\":(\"(?:[^\"\\\\]|\\\\.)*\")").find(m.options)?.let { jsonList("[${it.groupValues[1]}]").first() }
+        if (!rules.isNullOrEmpty() && (worker.isEmpty() || m.html != null)) window.policy.inherit(rules)
+        if (worker.isNotEmpty()) { workers.run(window, m.html, rules?.ifEmpty { null }); return }
         if (scriptsAllowed && "\"app\":true" in m.options) window.call("bridge")
         Regex("\"css\":(\"(?:[^\"\\\\]|\\\\.)*\")").find(m.options)?.let { window.styles.tree.setUserSheets(listOf(io.github.yuroyami.kiteweb.css.StyleSheet.parse(jsonList("[${it.groupValues[1]}]").first()))) }
         window.load(m.url, m.html)

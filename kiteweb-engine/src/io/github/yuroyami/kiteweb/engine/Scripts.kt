@@ -50,6 +50,7 @@ internal class Scripts(private val page: Page) {
     }
 
     fun inserted(node: KiteNode) {
+        if (node is KiteElement && (hasPolicies || node.isHtml("meta") || node.firstChild != null)) { if (hasPolicies || hasMeta(node)) judge(node) }
         if (node is KiteElement && node.firstChild == null) { if (node.localName == "script" && !node.isParserInserted) prepare(node, false) else if (node.isFrame) page.frames.added(node); return }
         if (node.firstChild == null) return
         val found = ArrayList<KiteElement>()
@@ -58,7 +59,12 @@ internal class Scripts(private val page: Page) {
     }
 
     fun childrenChanged(e: KiteElement) { if (e.isConnected && !e.isParserInserted) prepare(e, false) }
+    /** Some window of the page has a policy, or had one. */
+    var hasPolicies = false
+    private fun hasMeta(node: KiteElement): Boolean = node.isHtml("meta") || node.firstChild != null && (node.isHtml("head") || node.isHtml("html"))
     fun attributeChanged(e: KiteElement, name: String, old: String?, new: String?) {
+        if (name == "nonce" && new != null) e.more.nonce = new
+        if (hasPolicies && new != null && name.length > 2 && name.startsWith("on")) windowOf(e)?.let { handlerAllowed(it, e, name, new) }
         if (name == "src" && old == null && new != null && e.isHtml("script") && e.isConnected && !e.isParserInserted) prepare(e, false)
     }
 
@@ -73,7 +79,8 @@ internal class Scripts(private val page: Page) {
         if (!page.scriptsAllowed || !window.runsScripts) return
         e.isAlreadyStarted = true
         if (type == Type.CLASSIC && e.attribute("nomodule") != null) return
-        if (src == null && !inlineAllowed(window, e, text)) return
+        if (src == null && !window.policy.allowsInline("script-src-elem", e, text, ContentPolicy.Inline.ELEMENT, byParser)) { page.loop.post { window.fire(e, "error") }; return }
+        val guard = Guard(e, byParser, e.attribute("integrity"))
         if (type == Type.IMPORT_MAP) { if (src == null) importMap(window, text); return }
         // Scripts that a script made count as async until it says `async = false`.
         val isAsync = e.attribute("async") != null || !byParser && e.more.value != "in-order"
@@ -91,10 +98,10 @@ internal class Scripts(private val page: Page) {
         val p = Pending(window, e, type, address)
         queue(p, isAsync, isDeferred || type == Type.MODULE, byParser)
         if (type == Type.MODULE) {
-            graph(window, address, e.attribute("crossorigin")) { m -> p.module = m; ready(p) }
+            graph(window, address, e.attribute("crossorigin"), guard) { m -> p.module = m; ready(p) }
         } else {
             val cors = e.attribute("crossorigin")
-            page.loads.whole(window, address, "script", mode = if (cors != null) "cors" else "no-cors", credentials = if (cors == null || cors == "use-credentials") "include" else "same-origin") { a ->
+            page.loads.whole(window, address, "script", mode = if (cors != null) "cors" else "no-cors", credentials = if (cors == null || cors == "use-credentials") "include" else "same-origin", guard = guard) { a ->
                 if (a.ok) p.text = decodeScript(a, e.attribute("charset") ?: window.document.encoding)
                 ready(p)
             }
@@ -103,7 +110,29 @@ internal class Scripts(private val page: Page) {
 
     fun decodeScript(a: Answered, fallback: String): String = WebEncoding.decode(a.body, a.mime?.parameters?.get("charset")?.let { WebEncoding.forLabel(it) } ?: WebEncoding.forLabel(fallback) ?: "UTF-8")
 
-    fun inlineAllowed(window: Window, e: KiteElement?, text: String): Boolean = page.scriptsAllowed && window.policy.allowsInline(e, text)
+    /** Whether the `on...` attribute [name] of [e] may run. The policies hear of each text once. */
+    fun handlerAllowed(window: Window, e: KiteElement, name: String, text: String): Boolean {
+        if (window.policy.isEmpty) return true
+        val known = e.more.let { m -> m.judged ?: HashMap<String, Pair<String, Boolean>>().also { m.judged = it } }
+        known[name]?.let { if (it.first == text) return it.second }
+        return window.policy.allowsInline("script-src-attr", e, text, ContentPolicy.Inline.ATTRIBUTE).also { known[name] = text to it }
+    }
+    /** What the policies want to know about an element that comes into the page. */
+    private fun judge(node: KiteNode) {
+        val window = windowOf(node) ?: return
+        forEachShadowIncluding(node) { e ->
+            if (e !is KiteElement) return@forEachShadowIncluding
+            if (e.isHtml("meta")) meta(window, e)
+            if (window.policy.isEmpty) return@forEachShadowIncluding
+            for (a in e.attributes) if (a.namespace == null && a.localName.startsWith("on") && a.localName.length > 2) handlerAllowed(window, e, a.localName, a.value)
+            if (window.policy.hidesNonces && !e.attribute("nonce").isNullOrEmpty()) { val n = e.attribute("nonce"); e.setAttribute("nonce", ""); e.more.nonce = n }
+            if (e.isHtml("embed") || e.isHtml("object")) (e.attribute(if (e.isHtml("embed")) "src" else "data"))?.let { page.resolve(e.ownerDocument, it) }?.let { if (!window.policy.allows("object-src", it, Guard(e))) page.loop.post { window.fire(e, "error") } }
+        }
+    }
+    private fun meta(window: Window, e: KiteElement) {
+        if (e.parentElement?.isHtml("head") != true || !e.attribute("http-equiv").equals("content-security-policy", true)) return
+        e.attribute("content")?.takeIf { it.isNotBlank() }?.let { window.policy.meta(it) }
+    }
 
     private fun queue(p: Pending, isAsync: Boolean, isDeferred: Boolean, byParser: Boolean) {
         val q = p.window.waiting
@@ -183,6 +212,13 @@ internal class Scripts(private val page: Page) {
     private val maps = HashMap<Pair<Window, String>, Module>()
     private var imports = HashMap<Window, ImportMap>()
 
+    /** Lets go of the modules of a closed window. */
+    fun forget(window: Window) {
+        imports.remove(window)
+        val all = maps.entries.filter { it.key.first === window }
+        for ((key, m) in all) { maps.remove(key); m.handle?.let { page.engine?.drop(it) }; m.handle = null }
+    }
+
     private fun importMap(window: Window, text: String) {
         val w = window
         val map = imports.getOrPut(w) { ImportMap() }
@@ -255,9 +291,10 @@ internal class Scripts(private val page: Page) {
         list.forEach { it() }
     }
 
-    private fun fetch(window: Window, address: String, type: String?): Module = maps.getOrPut(window to address + "|" + type.orEmpty()) {
+    private fun fetch(window: Window, address: String, type: String?, guard: Guard? = null): Module = maps.getOrPut(window to address + "|" + type.orEmpty()) {
         Module(window, address).also { m ->
-            page.loads.whole(window, address, if (type == "json") "json" else "script", blocks = false, mode = "cors", credentials = "same-origin") { a ->
+            page.loads.whole(window, address, if (type == "json") "json" else "script", blocks = false, mode = "cors", credentials = "same-origin", guard = guard) { a ->
+                if (window.ownerPolicy != null && address == window.document.url) { window.policy.status = a.status; window.policy.headers(a.headers, a.url) }
                 if (!a.ok) { m.failed = true; m.isLoaded = true; val list = m.waiting.toList(); m.waiting.clear(); list.forEach { it() } }
                 else {
                     val text = WebEncoding.decode(a.body, "UTF-8")
@@ -276,22 +313,26 @@ internal class Scripts(private val page: Page) {
         for (i in m.imports) whenLoaded(i, seen) { if (--open == 0) { m.imports.firstOrNull { it.failed }?.let { m.failed = true; if (m.error == null) m.error = it.error }; done() } }
     }
 
-    private fun graph(window: Window, address: String, @Suppress("UNUSED_PARAMETER") cors: String?, done: (Module?) -> Unit) {
+    private fun graph(window: Window, address: String, @Suppress("UNUSED_PARAMETER") cors: String?, guard: Guard? = null, done: (Module?) -> Unit) {
         run {
             window.blockLoad++
             val release = { window.blockLoad-- }
-            val m = fetch(window, address, null)
+            val m = fetch(window, address, null, guard)
             whenLoaded(m, HashSet()) { release(); done(m); window.checkLoaded() }
         }
     }
 
+    /** `<link rel=modulepreload>`: the module waits until something wants it. */
+    fun preload(window: Window, address: String, guard: Guard, done: (Boolean) -> Unit) { val m = fetch(window, address, null, guard); whenLoaded(m, HashSet()) { done(!m.failed) } }
+
     /** Runs the module that a worker begins with. */
     fun worker(window: Window, address: String, source: String?, done: (Boolean) -> Unit) {
         fun run(m: Module?) {
+            window.ownerPolicy = null
             if (m == null || m.failed) { m?.error?.let { page.console(window, "error", page.engine?.string(window.realm, it).orEmpty()) }; done(false); return }
             page.script(window) { e -> window.callInside("moduleRan", runModule(e, m)) }; done(true)
         }
-        if (source == null) { graph(window, address, null, ::run); return }
+        if (source == null) { graph(window, address, null, null, ::run); return }
         val m = Module(window, address); compile(m, source)
         page.loop.post { whenLoaded(m, HashSet()) { run(m) } }
     }
@@ -351,8 +392,7 @@ internal class Scripts(private val page: Page) {
         rejections.clear()
         page.loop.post {
             for (r in list) {
-                val w = page.windows.firstOrNull { it.realm == r.realm } ?: continue
-                w.call("rejection", "unhandledrejection", r.promise, r.reason)
+                page.windows.firstOrNull { it.realm == r.realm }?.call("rejection", "unhandledrejection", r.promise, r.reason)
                 page.engine?.let { it.drop(r.promise); it.drop(r.reason) }
             }
         }
@@ -364,73 +404,6 @@ internal class Scripts(private val page: Page) {
 
         fun childText(e: KiteElement): String = e.children.filterIsInstance<KiteText>().joinToString("") { it.data }
     }
-}
-
-/** What the content security policy of a document lets scripts do. */
-@OptIn(InternalKiteWebApi::class)
-internal class Policy {
-    private val scripts = ArrayList<List<String>>()
-    private val styles = ArrayList<List<String>>()
-    private val images = ArrayList<List<String>>()
-    private val fonts = ArrayList<List<String>>()
-    private val media = ArrayList<List<String>>()
-    private val workers = ArrayList<List<String>>()
-
-    /** Adds the policy of a header or a `<meta>`. */
-    fun add(text: String) {
-        for (policy in text.split(',')) {
-            val directives = policy.split(';').map { it.trim().split(Regex("\\s+")) }.filter { it[0].isNotEmpty() }.associate { it[0].lowercase() to it.drop(1) }
-            (directives["script-src"] ?: directives["default-src"])?.let { scripts.add(it) }
-            (directives["style-src"] ?: directives["default-src"])?.let { styles.add(it) }
-            (directives["img-src"] ?: directives["default-src"])?.let { images.add(it) }
-            (directives["worker-src"] ?: directives["child-src"] ?: directives["script-src"] ?: directives["default-src"])?.let { workers.add(it) }
-            (directives["media-src"] ?: directives["default-src"])?.let { media.add(it) }
-            (directives["font-src"] ?: directives["default-src"])?.let { fonts.add(it) }
-        }
-    }
-
-    fun allowsImage(window: Window, url: String): Boolean = images.all { from(window, it, url) }
-    fun allowsWorker(window: Window, url: String): Boolean = workers.all { from(window, it, url) }
-    fun allowsScript(window: Window, url: String): Boolean = scripts.all { from(window, it, url) }
-    fun allowsMedia(window: Window, url: String): Boolean = media.all { from(window, it, url) }
-    fun allowsFont(window: Window, url: String): Boolean = fonts.all { from(window, it, url) }
-
-    /** Whether one of the sources in [list] covers [url]. */
-    private fun from(window: Window, list: List<String>, url: String): Boolean {
-        val u = KiteUrl.parse(url) ?: return false
-        val own = KiteUrl.parse(window.document.url)
-        fun scheme(a: String?, b: String) = a == null || a == b || a == "http" && b == "https"
-        return list.any { s ->
-            val t = s.lowercase()
-            when {
-                t == "'none'" -> false
-                t == "'self'" -> KiteOrigin.of(u).toString() == window.origin.toString()
-                t == "*" -> u.scheme in setOf("http", "https", "ws", "wss") || u.scheme == own?.scheme
-                t.startsWith("'") -> false
-                t.endsWith(":") -> scheme(t.dropLast(1), u.scheme)
-                else -> {
-                    val name = t.substringBefore("://", "").ifEmpty { null }
-                    val rest = t.substringAfter("://")
-                    val place = rest.substringBefore('/'); val path = rest.substring(place.length)
-                    val host = place.substringBefore(':'); val port = place.substringAfter(':', "")
-                    val at = u.hostname.lowercase()
-                    scheme(name ?: own?.scheme, u.scheme) && (if (host.startsWith("*.")) at.endsWith(host.substring(1)) else at == host) &&
-                        (port == "*" || port == u.portString || port.isEmpty() && u.portString.isEmpty()) &&
-                        (path.isEmpty() || path == "/" || if (path.endsWith("/")) u.pathname.startsWith(path) else u.pathname == path)
-                }
-            }
-        }
-    }
-
-    fun allowsInlineStyle(e: KiteElement?, text: String): Boolean = allows(styles, e, text)
-    fun allowsInline(e: KiteElement?, text: String): Boolean = allows(scripts, e, text)
-    private fun allows(all: List<List<String>>, e: KiteElement?, @Suppress("UNUSED_PARAMETER") text: String): Boolean = all.all { list ->
-        val nonce = e?.attribute("nonce")
-        val strict = list.any { it.startsWith("'nonce-") || it.startsWith("'sha") }
-        if (nonce != null && "'nonce-$nonce'" in list) true else "'unsafe-inline'" in list && !strict
-    }
-
-    val allowsEval: Boolean get() = scripts.all { "'unsafe-eval'" in it }
 }
 
 /** Whether an element holds a page of its own. */

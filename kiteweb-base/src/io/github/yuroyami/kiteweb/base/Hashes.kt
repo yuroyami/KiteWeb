@@ -1,16 +1,13 @@
-package io.github.yuroyami.kiteweb.engine
+package io.github.yuroyami.kiteweb.base
 
-import io.github.yuroyami.kiteweb.base.InternalKiteWebApi
-import io.github.yuroyami.kiteweb.script.ScriptError
-
-/** The hashes of `crypto.subtle.digest` (FIPS 180-4). */
-@OptIn(InternalKiteWebApi::class)
-internal fun digest(name: String, data: ByteArray): ByteArray = when (name.uppercase()) {
+/** The hashes of FIPS 180-4: SHA-1, SHA-256, SHA-384 and SHA-512. Null for another name. */
+@InternalKiteWebApi
+public fun digest(name: String, data: ByteArray): ByteArray? = when (name.uppercase()) {
     "SHA-1" -> sha1(data)
     "SHA-256" -> sha256(data)
     "SHA-384" -> sha512(data, SHA384).copyOf(48)
     "SHA-512" -> sha512(data, SHA512)
-    else -> throw ScriptError("NotSupportedError", "Algorithm: Unrecognized name")
+    else -> null
 }
 
 private val PRIMES = generateSequence(2) { p -> generateSequence(p + 1) { it + 1 }.first { n -> (2..n / 2).none { n % it == 0 } } }.take(80).toList()

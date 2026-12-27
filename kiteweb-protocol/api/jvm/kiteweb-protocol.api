@@ -372,7 +372,7 @@ public final class io/github/yuroyami/kiteweb/protocol/FromPage$Reading : io/git
 }
 
 public final class io/github/yuroyami/kiteweb/protocol/FromPage$Request : io/github/yuroyami/kiteweb/protocol/FromPage {
-	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/util/List;[BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/util/List;[BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
 	public final fun getBody ()[B
 	public final fun getCache ()Ljava/lang/String;
@@ -385,6 +385,7 @@ public final class io/github/yuroyami/kiteweb/protocol/FromPage$Request : io/git
 	public final fun getOrigin ()Ljava/lang/String;
 	public final fun getRedirect ()Ljava/lang/String;
 	public final fun getReferrer ()Ljava/lang/String;
+	public final fun getRules ()Ljava/lang/String;
 	public final fun getUrl ()Ljava/lang/String;
 	public fun toBytes ()[B
 }
@@ -595,7 +596,7 @@ public final class io/github/yuroyami/kiteweb/protocol/Question$Dialog : io/gith
 }
 
 public final class io/github/yuroyami/kiteweb/protocol/Question$Fetch : io/github/yuroyami/kiteweb/protocol/Question {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;[BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;[BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
 	public final fun getBody ()[B
 	public final fun getDestination ()Ljava/lang/String;
@@ -603,6 +604,7 @@ public final class io/github/yuroyami/kiteweb/protocol/Question$Fetch : io/githu
 	public final fun getMethod ()Ljava/lang/String;
 	public final fun getMode ()Ljava/lang/String;
 	public final fun getOrigin ()Ljava/lang/String;
+	public final fun getRules ()Ljava/lang/String;
 	public final fun getUrl ()Ljava/lang/String;
 	public fun toBytes ()[B
 }

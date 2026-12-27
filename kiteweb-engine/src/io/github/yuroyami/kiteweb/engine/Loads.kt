@@ -23,13 +23,22 @@ internal class Loads(private val page: Page) {
     }
 
     private val open = HashMap<Int, Listener>()
+    /** Hears which policies a redirect broke. */
+    private val judged = HashMap<Int, (String) -> Unit>()
     private var lastId = 0
 
     fun request(url: String, destination: String, listener: Listener, method: String = "GET", headers: List<Pair<String, String>> = emptyList(), body: ByteArray? = null,
-                mode: String = "no-cors", credentials: String = "include", cache: String = "default", redirect: String = "follow", window: Window = page.top!!): Int {
+                mode: String = "no-cors", credentials: String = "include", cache: String = "default", redirect: String = "follow", window: Window = page.top!!, guard: Guard? = null, isXhr: Boolean = false): Int {
         val id = ++lastId
-        open[id] = listener
+        open[id] = timed(url, destination, listener, window, guard, isXhr)
         val target = KiteUrl.parse(url)
+        // The modules that a worker begins with count for the page that started it.
+        val owner = window.ownerPolicy
+        val policy = owner ?: window.policy
+        val directive = if (owner != null && (destination == "script" || destination == "json" || destination == "worker")) "worker-src" else Policies.directive(destination)
+        // Pictures, fonts and films were asked for before they came here.
+        if (directive != null && destination !in ASKED && !(destination == "worker") && !policy.allows(directive, url, guard)) { page.loop.post { open.remove(id)?.end("!The content security policy does not allow $url.") }; return id }
+        if (policy.upgrades && target?.scheme == "http" && destination != "document" && destination != "report") target.scheme = "https"
         if (target?.scheme == "data") { page.loop.post { data(id, url) }; return id }
         if (target?.scheme == "blob") {
             page.loop.post {
@@ -40,8 +49,37 @@ internal class Loads(private val page: Page) {
             }
             return id
         }
-        page.host.send(FromPage.Request(id, method, url, headers, body, destination, mode, credentials, cache, redirect, window.url.href(true), window.origin.toString()))
+        var rules = if (directive == null) "" else policy.rules(directive, guard)
+        if (destination == "document") window.parent?.let { rules = it.policy.rules("frame-src", null) }
+        if (policy.upgrades && destination != "document" && destination != "report") rules = "U" + if (rules.isEmpty()) "" else "\n$rules"
+        guard?.integrity?.takeIf { it.isNotBlank() }?.let { rules += (if (rules.isEmpty()) "" else "\n") + "I " + it.replace('\n', ' ') }
+        if (rules.isNotEmpty()) judged[id] = { numbers -> if (directive != null) policy.broken(numbers, directive, url, guard) else window.parent?.policy?.broken(numbers, "frame-src", url, Guard(window.frame)) }
+        page.host.send(FromPage.Request(id, method, target?.href() ?: url, headers, body, destination, mode, credentials, cache, redirect, window.url.href(true), window.origin.toString(), rules))
         return id
+    }
+
+    /** Notes for `performance` how long a request took. */
+    private fun timed(url: String, destination: String, listener: Listener, window: Window, guard: Guard?, isXhr: Boolean): Listener {
+        if (window.realm < 0 || destination == "report" || !url.startsWith("http")) return listener
+        val start = page.now(); var first = 0.0; var size = 0L; var head: ToPage.ResponseStart? = null
+        val name = KiteUrl.parse(url)?.href(true) ?: return listener
+        return object : Listener {
+            override fun start(m: ToPage.ResponseStart) { first = page.now(); head = m; listener.start(if (m.headers.none { it.first.startsWith(":") }) m else ToPage.ResponseStart(m.id, m.url, m.status, m.statusText, m.headers.filter { !it.first.startsWith(":") }, m.kind)) }
+            override fun data(bytes: ByteArray) { size += bytes.size; listener.data(bytes) }
+            override fun end(error: String?) {
+                val h = head; val now = page.now()
+                if (error == null || !error.startsWith("!")) {
+                    fun header(n: String) = h?.headers?.firstOrNull { it.first.equals(n, true) }?.second
+                    val isOwn = h != null && KiteUrl.parse(h.url)?.let { KiteOrigin.of(it) } == window.origin && KiteUrl.parse(name)?.let { KiteOrigin.of(it) } == window.origin
+                    val flags = (if (h != null && (isOwn || destination == "document" || header(":timing") != null)) 1 else 0) + (if (h != null && (isOwn || h.kind == "cors")) 2 else 0) + if (guard?.isParserInserted == true && guard.element?.attribute("async") == null && guard.element?.attribute("defer") == null || destination == "style") 4 else 0
+                    val by = when (destination) { "" -> if (isXhr) "xmlhttprequest" else "fetch"; "document" -> "navigation"; "style" -> "link"; "image" -> guard?.element?.localName ?: "img"; "font" -> "css"; else -> guard?.element?.localName ?: destination }
+                    val type = header("content-type")?.let { MimeType.parse(it)?.essence }.orEmpty()
+                    val entry = "[${json(name)},${json(if (guard?.element?.isHtml("link") == true) "link" else by)},$start,${if (first == 0.0) now else first},$now,$size,${h?.status ?: 0},${json(type)},0,$flags,${json(header("server-timing").orEmpty())}]"
+                    if (destination == "document") { window.times[6] = first; window.times[7] = now; window.documentTiming = entry.replaceFirst(",$start,", ",0,"); window.parent?.let { p -> p.loaded(entry.replaceFirst("\"navigation\"", "\"iframe\"")) } } else window.loaded(entry)
+                }
+                listener.end(error)
+            }
+        }
     }
 
     fun cancel(id: Int) { if (open.remove(id) != null) page.host.send(FromPage.Cancel(id)) }
@@ -57,15 +95,23 @@ internal class Loads(private val page: Page) {
 
     fun receive(m: ToPage) {
         when (m) {
-            is ToPage.ResponseStart -> page.loop.post { open[m.id]?.start(m) }
+            is ToPage.ResponseStart -> page.loop.post {
+                val b = if (m.id in judged) m.headers.firstOrNull { it.first == ":csp" } else null
+                if (b != null) judged[m.id]?.invoke(b.second)
+                open[m.id]?.start(if (b == null) m else ToPage.ResponseStart(m.id, m.url, m.status, m.statusText, m.headers - b, m.kind))
+            }
             is ToPage.ResponseData -> page.loop.post { open[m.id]?.data(m.bytes) }
-            is ToPage.ResponseEnd -> page.loop.post { open.remove(m.id)?.end(m.error) }
+            is ToPage.ResponseEnd -> page.loop.post {
+                val j = judged.remove(m.id); val e = m.error
+                if (e != null && e.startsWith("!#")) j?.invoke(e.substring(2))
+                open.remove(m.id)?.end(if (e != null && e.startsWith("!#")) "!The content security policy does not allow the redirect." else e)
+            }
             else -> Unit
         }
     }
 
     /** Loads the whole of something. [window]'s `load` event waits for it when [blocks]. */
-    fun whole(window: Window, url: String, destination: String, blocks: Boolean = true, mode: String = "no-cors", credentials: String = "include", headers: List<Pair<String, String>> = emptyList(), done: (Answered) -> Unit): Int {
+    fun whole(window: Window, url: String, destination: String, blocks: Boolean = true, mode: String = "no-cors", credentials: String = "include", headers: List<Pair<String, String>> = emptyList(), guard: Guard? = null, done: (Answered) -> Unit): Int {
         if (blocks) window.blockLoad++
         return request(url, destination, object : Listener {
             private var head: ToPage.ResponseStart? = null
@@ -84,7 +130,7 @@ internal class Loads(private val page: Page) {
                     if (blocks) { window.blockLoad--; window.checkLoaded() }
                 }
             }
-        }, mode = mode, credentials = credentials, headers = headers, window = window)
+        }, mode = mode, credentials = credentials, headers = headers, window = window, guard = guard)
     }
 
     /** Loads the document of a window and gives it to the parser as it comes. */
@@ -97,6 +143,7 @@ internal class Loads(private val page: Page) {
 
             override fun start(m: ToPage.ResponseStart) {
                 window.redirected(m.url)
+                window.policy.status = m.status; window.policy.headers(m.headers, m.url)
                 val mime = m.headers.firstOrNull { it.first.equals("content-type", true) }?.let { MimeType.parse(it.second) }
                 charset = mime?.parameters?.get("charset")
                 type = mime?.essence ?: "text/html"
@@ -144,6 +191,7 @@ internal class Loads(private val page: Page) {
     }
 
     companion object {
+        private val ASKED = setOf("image", "font", "video", "audio")
         /** The type and the bytes of a `data:` address, or null. */
         fun dataUrl(url: String): Pair<String, ByteArray>? {
             val text = url.substringBefore('#').removePrefix("data:")

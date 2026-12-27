@@ -299,105 +299,6 @@ function multipart(list) {
   return [bytesOf(new Blob(parts)), `multipart/form-data; boundary=${boundary}`];
 }
 
-// ---- Streams: what fetch and Blob need, with one reader at a time ----
-
-let streamOf, controllerKey = {};
-class ReadableStream {
-  #s = { queue: [], state: 'readable', error: undefined, waiting: [], source: null, controller: null, reader: null, pulling: false, started: false, high: 1, size: null, disturbed: false, closed: Promise.withResolvers() };
-  static { streamOf = s => s.#s; }
-  constructor(source = {}, strategy = {}) {
-    const s = this.#s;
-    s.closed.promise.catch(() => {});
-    s.source = source ?? {}; s.high = strategy?.highWaterMark ?? (s.source.type === 'bytes' ? 0 : 1); s.size = strategy?.size;
-    s.controller = new ReadableStreamDefaultController(controllerKey, s);
-    const r = s.source.start?.(s.controller);
-    Promise.resolve(r).then(() => { s.started = true; pull(s); }, e => s.controller.error(e));
-  }
-  get locked() { return this.#s.reader !== null; }
-  getReader(options) { return new ReadableStreamDefaultReader(this); }
-  cancel(reason) { if (this.locked) return Promise.reject(type('Cannot cancel a locked stream')); return cancelStream(this.#s, reason); }
-  tee() {
-    const reader = this.getReader(), controllers = [], stop = [false, false];
-    const make = i => new ReadableStream({ start(c) { controllers[i] = c; }, async pull() { const { value, done } = await reader.read(); controllers.forEach((c, k) => { if (!stop[k]) done ? c.close() : c.enqueue(value); }); }, cancel() { stop[i] = true; if (stop[0] && stop[1]) return reader.cancel(); } });
-    return [make(0), make(1)];
-  }
-  async pipeTo(destination, options = {}) {
-    const reader = this.getReader(), writer = destination.getWriter();
-    try { for (;;) { options.signal?.throwIfAborted(); const { value, done } = await reader.read(); if (done) break; await writer.ready; await writer.write(value); } if (!options.preventClose) await writer.close(); } catch (e) { if (!options.preventAbort) await writer.abort(e).catch(() => {}); if (!options.preventCancel) await reader.cancel(e).catch(() => {}); throw e; } finally { reader.releaseLock(); writer.releaseLock(); }
-  }
-  pipeThrough(pair, options) { this.pipeTo(pair.writable, options).catch(() => {}); return pair.readable; }
-  async *values({ preventCancel = false } = {}) { const reader = this.getReader(); let ended = false; try { for (;;) { const { value, done } = await reader.read(); if (done) { ended = true; return; } yield value; } } finally { if (!ended && !preventCancel) await reader.cancel(); reader.releaseLock(); } }
-  static from(items) { const it = items[Symbol.asyncIterator]?.() ?? items[iterator](); return new ReadableStream({ async pull(c) { const r = await it.next(); if (r.done) c.close(); else c.enqueue(await r.value); }, async cancel(e) { await it.return?.(e); } }, { highWaterMark: 0 }); }
-}
-defineProperty(ReadableStream.prototype, Symbol.asyncIterator, { value: ReadableStream.prototype.values, writable: true, configurable: true });
-function cancelStream(s, reason) { s.disturbed = true; if (s.state === 'errored') return Promise.reject(s.error); if (s.state === 'closed') return Promise.resolve(); s.queue = []; closeStream(s); return Promise.resolve(s.source.cancel?.(reason)).then(() => undefined); }
-function closeStream(s) { s.state = 'closed'; for (const w of s.waiting.splice(0)) w.resolve({ value: undefined, done: true }); s.closed.resolve(); }
-function pull(s) {
-  if (s.state !== 'readable' || !s.started || s.closing || !s.source.pull) return;
-  if (s.pulling) { s.again = true; return; }
-  if (!s.waiting.length && s.controller.desiredSize <= 0) return;
-  s.pulling = true;
-  new Promise(r => r(s.source.pull(s.controller))).then(() => { s.pulling = false; if (s.again) { s.again = false; pull(s); } }, e => s.controller.error(e));
-}
-class ReadableStreamDefaultController {
-  #s;
-  constructor(key, s) { if (key !== controllerKey) throw type('Illegal constructor'); this.#s = s; }
-  get desiredSize() { const s = this.#s; return s.state === 'errored' ? null : s.state === 'closed' ? 0 : s.high - s.queue.reduce((n, x) => n + x[1], 0); }
-  get byobRequest() { return null; }
-  enqueue(value) { const s = this.#s; if (s.state !== 'readable' || s.closing) throw type('Cannot enqueue a chunk into a closed or errored stream'); if (s.waiting.length) s.waiting.shift().resolve({ value, done: false }); else s.queue.push([value, s.size ? +s.size(value) : 1]); pull(s); }
-  close() { const s = this.#s; if (s.state !== 'readable' || s.closing) throw type('Cannot close a closed or errored stream'); if (s.queue.length) s.closing = true; else closeStream(s); }
-  error(e) { const s = this.#s; if (s.state !== 'readable') return; s.state = 'errored'; s.error = e; s.queue = []; for (const w of s.waiting.splice(0)) w.reject(e); s.closed.reject(e); }
-}
-class ReadableStreamDefaultReader {
-  #s;
-  constructor(stream) { if (!(stream instanceof ReadableStream)) throw type('The stream is not a ReadableStream'); const s = streamOf(stream); if (s.reader) throw type('ReadableStreamDefaultReader constructor can only accept readable streams that are not yet locked to a reader'); this.#s = s; s.reader = this; }
-  get closed() { return this.#s ? this.#s.closed.promise : Promise.reject(type('The reader was released')); }
-  read() {
-    const s = this.#s;
-    if (!s) return Promise.reject(type('The reader was released'));
-    s.disturbed = true;
-    if (s.queue.length) { const [value] = s.queue.shift(); if (s.closing && !s.queue.length) closeStream(s); else pull(s); return Promise.resolve({ value, done: false }); }
-    if (s.state === 'closed') return Promise.resolve({ value: undefined, done: true });
-    if (s.state === 'errored') return Promise.reject(s.error);
-    const w = Promise.withResolvers(); s.waiting.push(w); pull(s); return w.promise;
-  }
-  cancel(reason) { return this.#s ? cancelStream(this.#s, reason) : Promise.reject(type('The reader was released')); }
-  releaseLock() { if (!this.#s) return; for (const w of this.#s.waiting.splice(0)) w.reject(type('The reader was released')); this.#s.reader = null; this.#s = null; }
-}
-class WritableStream {
-  #sink; #state = 'writable'; #error; #chain; #writer = null; #controller; #closed = Promise.withResolvers();
-  constructor(sink = {}) { this.#sink = sink ?? {}; this.#closed.promise.catch(() => {}); const self = this; this.#controller = { error(e) { self.#fail(e); }, signal: newSignal() }; this.#chain = new Promise(r => r(this.#sink.start?.(this.#controller))); this.#chain.catch(e => this.#fail(e)); }
-  #fail(e) { if (this.#state !== 'writable') return; this.#state = 'errored'; this.#error = e; this.#closed.reject(e); }
-  get locked() { return this.#writer !== null; }
-  #step(f) { if (this.#state === 'errored') return Promise.reject(this.#error); if (this.#state === 'closed') return Promise.reject(type('The stream is closed')); const p = this.#chain.then(f); this.#chain = p.catch(() => {}); p.catch(e => this.#fail(e)); return p; }
-  #write(chunk) { return this.#step(() => this.#sink.write?.(chunk, this.#controller)).then(() => undefined); }
-  #close() { const p = this.#step(() => this.#sink.close?.()).then(() => { this.#state = 'closed'; this.#closed.resolve(); }); return p; }
-  #abort(e) { if (this.#state !== 'writable') return Promise.resolve(); this.#fail(e); return Promise.resolve(this.#sink.abort?.(e)).then(() => undefined); }
-  close() { return this.locked ? Promise.reject(type('The stream is locked')) : this.#close(); }
-  abort(e) { return this.locked ? Promise.reject(type('The stream is locked')) : this.#abort(e); }
-  getWriter() {
-    if (this.#writer) throw type('The stream is locked');
-    const self = this;
-    return this.#writer = { get closed() { return self.#closed.promise; }, get ready() { return self.#chain.then(() => undefined); }, get desiredSize() { return self.#state === 'writable' ? 1 : self.#state === 'closed' ? 0 : null; }, write: c => self.#write(c), close: () => self.#close(), abort: e => self.#abort(e), releaseLock() { self.#writer = null; } };
-  }
-}
-class TransformStream {
-  #readable; #writable;
-  constructor(t = {}) {
-    let c;
-    this.#readable = new ReadableStream({ start(x) { c = x; }, cancel(e) { return t.cancel?.(e); } }, { highWaterMark: 0 });
-    const controller = { enqueue: v => c.enqueue(v), error: e => c.error(e), terminate: () => c.close(), get desiredSize() { return c.desiredSize; } };
-    this.#writable = new WritableStream({ start: () => t.start?.(controller), async write(v) { if (t.transform) await t.transform(v, controller); else c.enqueue(v); }, async close() { await t.flush?.(controller); c.close(); }, abort(e) { c.error(e); } });
-  }
-  get readable() { return this.#readable; }
-  get writable() { return this.#writable; }
-}
-class TextDecoderStream extends TransformStream { constructor(label = 'utf-8', o) { const d = new TextDecoder(label, o); super({ transform(b, c) { const t = d.decode(b, { stream: true }); if (t) c.enqueue(t); }, flush(c) { const t = d.decode(); if (t) c.enqueue(t); } }); this.encoding = d.encoding; } }
-class TextEncoderStream extends TransformStream { constructor() { super({ transform(t, c) { c.enqueue(encode(str(t))); } }); } }
-class ByteLengthQueuingStrategy { constructor({ highWaterMark }) { this.highWaterMark = highWaterMark; } size(c) { return c.byteLength; } }
-class CountQueuingStrategy { constructor({ highWaterMark }) { this.highWaterMark = highWaterMark; } size() { return 1; } }
-for (const C of [ReadableStream, ReadableStreamDefaultController, ReadableStreamDefaultReader, WritableStream, TransformStream, TextDecoderStream, TextEncoderStream, ByteLengthQueuingStrategy, CountQueuingStrategy]) expose(C);
-
 // ---- Headers, Request, Response, fetch ----
 
 const isToken = s => /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/.test(s);
@@ -438,15 +339,15 @@ const bodyState = new WeakMap();
 const mimeOf = o => bodyState.get(o).headers.get('content-type');
 async function consume(o) {
   const b = bodyState.get(o);
-  if (b.stream ? streamOf(b.stream).disturbed || b.stream.locked : b.used) throw type('body stream already read');
-  if (b.stream) { const r = b.stream.getReader(), parts = []; for (;;) { const { value, done } = await r.read(); if (done) break; if (!(value instanceof Uint8Array)) throw type('Received a chunk that is not a Uint8Array'); parts.push(value); } return bytesOf(new Blob(parts)); }
+  if (b.stream ? isDisturbed(b.stream) || b.stream.locked : b.used) throw type('body stream already read');
+  if (b.stream) { const r = newReader(recordOf(b.stream, 'readable')), parts = []; for (;;) { const d = later(); read(r, askWith(d)); const { value, done } = await d.promise; if (done) break; if (!(value instanceof Uint8Array)) throw type('Received a chunk that is not a Uint8Array'); parts.push(value); } return bytesOf(new Blob(parts)); }
   b.used = b.bytes !== null;
   if (b.load) return await b.load;
   return b.bytes ?? new Uint8Array();
 }
 const bodyMembers = {
-  get body() { const b = bodyState.get(this); if (b.stream) return b.stream; if (b.bytes === null && !b.load) return null; const { bytes, load, live } = b; b.stream = live ? live() : new ReadableStream({ type: 'bytes', async start(c) { const x = load ? await load : bytes; if (x.length) c.enqueue(x); c.close(); } }); if (b.used) streamOf(b.stream).disturbed = true; return b.stream; },
-  get bodyUsed() { const b = bodyState.get(this); return b.stream ? streamOf(b.stream).disturbed : b.used; },
+  get body() { const b = bodyState.get(this); if (b.stream) return b.stream; if (b.bytes === null && !b.load) return null; const { bytes, load, live } = b; b.stream = live ? live() : new ReadableStream({ type: 'bytes', async start(c) { const x = load ? await load : bytes; if (x.length) c.enqueue(x); c.close(); } }); if (b.used) recordOf(b.stream, 'readable').disturbed = true; return b.stream; },
+  get bodyUsed() { const b = bodyState.get(this); return b.stream ? isDisturbed(b.stream) : b.used; },
   async arrayBuffer() { const b = await consume(this); return b.buffer.byteLength === b.length ? b.buffer : b.slice().buffer; },
   async bytes() { return consume(this); },
   async blob() { return new Blob([await consume(this)], { type: mimeOf(this) ?? '' }); },
@@ -494,7 +395,7 @@ class Request {
     if (d.body != null) {
       if (r.method === 'GET' || r.method === 'HEAD') throw type("Failed to construct 'Request': Request with GET/HEAD method cannot have body.");
       if (d.body instanceof ReadableStream) stream = d.body; else { const [b, t] = extract(d.body); bytes = b; if (t && !headers.has('content-type')) headers.append('Content-Type', t); }
-    } else if (old) { const b = bodyState.get(input); if (b.used || b.stream && streamOf(b.stream).disturbed) { if (b.bytes !== null) throw type("Failed to construct 'Request': Cannot construct a Request with a Request object that has already been used."); } bytes = b.bytes; stream = b.stream; b.used = bytes !== null; }
+    } else if (old) { const b = bodyState.get(input); if (b.used || b.stream && isDisturbed(b.stream)) { if (b.bytes !== null) throw type("Failed to construct 'Request': Cannot construct a Request with a Request object that has already been used."); } bytes = b.bytes; stream = b.stream; b.used = bytes !== null; }
     bodyState.set(this, { headers, bytes, stream, used: false });
   }
   get method() { return this.#r.method; }
@@ -544,7 +445,7 @@ class Response {
   clone() {
     if (this.bodyUsed || this.body?.locked) throw type("Failed to execute 'clone' on 'Response': Response body is already used");
     const b = bodyState.get(this), copy = { bytes: b.bytes, used: false };
-    if (b.load) copy.load = b.load.then(x => x.slice()); else if (b.stream && b.bytes === null) { const [x, y] = b.stream.tee(); b.stream = x; copy.stream = y; }
+    if (b.load) copy.load = b.load.then(x => x.slice()); else if (b.stream && b.bytes === null) { const [x, y] = teeReadable(recordOf(b.stream, 'readable'), true); b.stream = x.o; copy.stream = y.o; }
     return makeResponse({ ...this.#r, headers: headerListCopy(this.#r.headers) }, copy);
   }
 }
@@ -567,15 +468,15 @@ mix(G, {
       if (!request.headers.has('accept')) headers.push('Accept', '*/*');
       const whole = Promise.withResolvers(); whole.promise.catch(() => {});
       let parts = [], live = null, ended = null;
-      const id = H.request(request.method, request.url, JSON.stringify(headers), bytes ?? undefined, JSON.stringify([request.mode, request.credentials, request.cache, request.redirect]), '');
+      const id = H.request(request.method, request.url, JSON.stringify(headers), bytes ?? undefined, JSON.stringify([request.mode, request.credentials, request.cache, request.redirect, request.integrity]), '');
       const stop = onAbort(signal, () => { loads.delete(id); H.cancel(id); reject(signal.reason); whole.reject(signal.reason); live?.error(signal.reason); });
       loads.set(id, {
         start(url, status, statusText, flat, kind) {
           const none = [101, 103, 204, 205, 304].includes(status) || request.method === 'HEAD';
           resolve(makeResponse({ type: kind || 'basic', url: kind === 'opaque' ? '' : url.split('#')[0], redirected: url.split('#')[0] !== request.url.split('#')[0], status, statusText, headers: headersOf(flat) },
-            none ? {} : { load: whole.promise, live: () => new ReadableStream({ type: 'bytes', start(c) { live = c; for (const p of parts) c.enqueue(p); parts = null; if (ended === true) c.close(); else if (ended) c.error(ended); }, cancel() { H.cancel(id); } }) }));
+            none ? {} : { load: whole.promise, live: () => new ReadableStream({ type: 'bytes', start(c) { live = c; for (const p of parts) if (p.length) c.enqueue(p); parts = null; if (ended === true) c.close(); else if (ended) c.error(ended); }, cancel() { H.cancel(id); } }) }));
         },
-        data(b) { b = new Uint8Array(b); if (live) { try { live.enqueue(b); } catch {} } else parts.push(b); },
+        data(b) { b = new Uint8Array(b); if (!b.length) return; if (live) { try { live.enqueue(b); } catch {} } else parts.push(b); },
         end(error) {
           loads.delete(id); stop();
           if (error !== null) { const e = type('Failed to fetch'); ended = e; reject(e); whole.reject(e); live?.error(e); } else { ended = true; if (live) { try { live.close(); } catch {} } else { const all = join(parts); parts = [all]; whole.resolve(all); } }
@@ -643,7 +544,7 @@ class XMLHttpRequest extends XMLHttpRequestEventTarget {
     const up = bytes && this.#upload && heardAnything(this.#upload) ? bytes.length : 0;
     if (up) simplePut(this.#upload, 'loadstart', { lengthComputable: true, loaded: 0, total: up });
     if (this.#state !== 1 || !this.#sent) return;
-    const id = this.#id = H.request(this.#method, this.#url, headers, bytes ?? undefined, JSON.stringify(['cors', this.#credentials ? 'include' : 'same-origin', 'default', 'follow']), '');
+    const id = this.#id = H.request(this.#method, this.#url, headers, bytes ?? undefined, JSON.stringify(['cors', this.#credentials ? 'include' : 'same-origin', 'default', 'follow', '', 'xhr']), '');
     loads.set(id, {
       start: (url, status, statusText, flat) => {
         if (up) for (const n of ['progress', 'load', 'loadend']) simplePut(this.#upload, n, { lengthComputable: true, loaded: up, total: up });
@@ -695,7 +596,8 @@ class WebSocket extends G.EventTarget {
     if (isObject(protocols) && !protocols[Symbol.iterator]) protocols = protocols.protocols ?? [];
     const list = isObject(protocols) ? [...protocols].map(str) : [str(protocols)];
     if (new Set(list.map(x => x.toLowerCase())).size !== list.length || list.some(x => !isToken(x))) throw err('SyntaxError', 'The subprotocol is invalid.');
-    this.#url = u; this.#id = H.socket(u, list.join(', '));
+    this.#url = u; this.#id = H.mayConnect(u) ? H.socket(u, list.join(', ')) : -1;
+    if (this.#id < 0) { task(() => { this.#state = 3; simple(this, 'error'); fireAt(this, new CloseEvent('close', { code: 1006, reason: '', wasClean: false })); }); return; }
     sockets.set(this.#id, {
       open: (protocol, extensions) => { if (this.#state) return; this.#state = 1; this.#protocol = protocol; this.#extensions = extensions; simple(this, 'open'); },
       message: data => { if (this.#state !== 1) return; fireAt(this, new MessageEvent('message', { data: typeof data === 'string' ? data : this.#binary === 'blob' ? new Blob([data]) : data, origin: new URL(u).origin })); },
@@ -715,6 +617,33 @@ class WebSocket extends G.EventTarget {
 constants(WebSocket, { CONNECTING: 0, OPEN: 1, CLOSING: 2, CLOSED: 3 });
 onProperties(WebSocket, ['open', 'message', 'error', 'close']);
 expose(WebSocket);
+
+// ---- Reports ----
+
+const reports = [], watchers = new Set();
+class ReportingObserver {
+  #f; #types; #isOn = false; #list = []; #waits = false;
+  constructor(callback, options) {
+    need(1, arguments, 'ReportingObserver'); if (typeof callback !== 'function') throw type("Failed to construct 'ReportingObserver': parameter 1 is not of type 'Function'.");
+    const o = dictionary(options, "Failed to construct 'ReportingObserver'"); this.#f = callback; this.#types = o.types === undefined ? null : [...o.types].map(str); this.#buffered = !!o.buffered;
+  }
+  #buffered;
+  #take = r => { if (this.#types && !this.#types.includes(r.type)) return; this.#list.push(r); if (this.#waits) return; this.#waits = true; task(() => { this.#waits = false; if (this.#list.length) apply(this.#f, this, [this.takeRecords(), this]); }); };
+  observe() { if (this.#isOn) return; this.#isOn = true; watchers.add(this.#take); if (this.#buffered) { this.#buffered = false; reports.forEach(this.#take); } }
+  disconnect() { this.#isOn = false; watchers.delete(this.#take); }
+  takeRecords() { const l = this.#list; this.#list = []; return l; }
+}
+expose(ReportingObserver);
+const reportOf = (C, d) => { const o = create(C.prototype), names = Object.keys(d); for (const n of names) defineProperty(o, n, { value: d[n], enumerable: true }); defineProperty(o, 'toJSON', { value: () => { const j = {}; for (const n of names) j[n] = d[n]?.toJSON?.() ?? d[n]; return j; } }); return o; };
+class Report { constructor() { throw type('Illegal constructor'); } }
+class ReportBody { constructor() { throw type('Illegal constructor'); } }
+class CSPViolationReportBody extends ReportBody {}
+expose(Report); expose(ReportBody); expose(CSPViolationReportBody);
+function reported(kind, url, body) {
+  const r = reportOf(Report, { type: kind, url, body: reportOf(CSPViolationReportBody, body) });
+  reports.push(r); if (reports.length > 100) reports.shift();
+  for (const f of [...watchers]) f(r);
+}
 
 // ---- EventSource ----
 
@@ -792,10 +721,12 @@ function clone(value, transfer = []) {
     const s = portState(t); if (s) { if (s.moved || s.closed) throw gone('A MessagePort'); return 1; }
     if (t instanceof OffscreenCanvas) return 2;
     if (t instanceof ImageBitmap) { if (!t.width) throw gone('An ImageBitmap'); return 3; }
+    for (const [kind, n, lock] of [['readable', 4, 'reader'], ['writable', 5, 'writer']]) if (hasRecord(t, kind)) { if (recordOf(t, kind)[lock]) throw err('DataCloneError', 'A locked stream cannot be transferred.'); return n; }
+    if (hasRecord(t, 'transform')) { const r = recordOf(t, 'transform'); if (r.readable.reader || r.writable.writer) throw err('DataCloneError', 'A locked stream cannot be transferred.'); return 6; }
     throw err('DataCloneError', 'Value could not be transferred.');
   };
   // Each thing gets its place now, and moves when all the rest is copied, because a getter can still throw.
-  for (const t of transfer) { if (moved.has(t)) throw err('DataCloneError', 'The transfer list holds an object twice.'); if (!isObject(t)) throw type('The transfer list holds something that is no object.'); const k = check(t); moved.set(t, [k, k === 1 ? newPort() : k === 2 ? H.canvasMove(t) : k === 3 ? H.canvasBitmap(t, '- - - - - - - -') : null]); }
+  for (const t of transfer) { if (moved.has(t)) throw err('DataCloneError', 'The transfer list holds an object twice.'); if (!isObject(t)) throw type('The transfer list holds something that is no object.'); const k = check(t); moved.set(t, [k, k === 1 ? newPort() : k === 2 ? H.canvasMove(t) : k === 3 ? H.canvasBitmap(t, '- - - - - - - -') : k > 3 ? moveStream(t, k) : null]); }
   const buffer = b => {
     if (moved.has(b)) { const m = moved.get(b); return m[1] ??= b.byteLength > 1 << 20 ? b.transfer() : copyOf(b); }
     if (b.detached) throw gone('An ArrayBuffer');
@@ -841,7 +772,7 @@ function clone(value, transfer = []) {
       const stack = v.stack; if (typeof stack === 'string') defineProperty(r, 'stack', { value: stack, writable: true, configurable: true });
       const c = getOwnPropertyDescriptor(v, 'cause'); if (c) { seen.set(v, r); defineProperty(r, 'cause', { value: copy(v.cause), writable: true, configurable: true }); }
     }
-    else if (moved.has(v)) r = moved.get(v)[1];
+    else if (moved.has(v)) { r = moved.get(v); r = r[0] > 3 ? r[1][0] : r[1]; }
     else if (idOf(v) || k !== 'Object' || portState(v) || v instanceof Promise || v instanceof WeakMap || v instanceof WeakSet || v instanceof G.EventTarget || v instanceof Event || v instanceof WeakRef || isPlatform(v)) throw no(v);
     else { r = {}; later.push([v, r]); }
     seen.set(v, r);
@@ -851,7 +782,7 @@ function clone(value, transfer = []) {
   // In the order in which the objects stand, because getters can tell.
   for (let i = 0; i < later.length; i++) { const [from, to] = later[i]; for (const k of keys(from)) if (apply(Object.prototype.hasOwnProperty, from, [k])) defineProperty(to, k, { value: copy(from[k]), writable: true, enumerable: true, configurable: true }); }
   for (const t of moved.keys()) if (check(t) === 0) {}
-  for (const [t, m] of moved) if (m[0] === 0) { if (!t.detached) { m[1] ??= copyOf(t); t.transfer(); } } else if (m[0] === 1) movePort(t, m[1]); else if (m[0] === 3) t.close();
+  for (const [t, m] of moved) if (m[0] === 0) { if (!t.detached) { m[1] ??= copyOf(t); t.transfer(); } } else if (m[0] === 1) movePort(t, m[1]); else if (m[0] === 3) t.close(); else if (m[0] > 3) m[1][1]();
   return [top, [...moved.values()].filter(m => m[0] === 1).map(m => m[1])];
 }
 // Objects of classes that the prelude made have the name of an interface in their chain.
@@ -1021,39 +952,145 @@ defineProperty(G, 'console', { value: consoleObject, writable: true, configurabl
 
 // ---- Performance and random numbers ----
 
-const originTime = Date.now() - now(), entries = [];
-let performanceKey = {};
-class PerformanceEntry { #e; constructor(key, e) { if (key !== performanceKey) throw type('Illegal constructor'); this.#e = e; } get name() { return this.#e.name; } get entryType() { return this.#e.type; } get startTime() { return this.#e.start; } get duration() { return this.#e.duration; } toJSON() { return { name: this.name, entryType: this.entryType, startTime: this.startTime, duration: this.duration }; } }
-class PerformanceMark extends PerformanceEntry { #d; constructor(name, o = {}) { need(1, arguments, 'PerformanceMark'); super(performanceKey, { name: str(name), type: 'mark', start: o?.startTime ?? now(), duration: 0 }); this.#d = o?.detail === undefined ? null : clone(o.detail)[0]; } get detail() { return this.#d; } }
+const originTime = Date.now() - now(), entries = [], resourceEntries = [];
+let performanceKey = {}, resourceLimit = 250, resourcesAreFull = false, waitingResources = [];
+const noKey = key => { if (key !== performanceKey) throw type('Illegal constructor'); };
+class PerformanceEntry {
+  #e;
+  constructor(key, e) { noKey(key); this.#e = e; }
+  get name() { return this.#e.name; } get entryType() { return this.#e.type; } get startTime() { return this.#e.start; } get duration() { return this.#e.duration; }
+  toJSON() { const o = {}; for (let p = getPrototypeOf(this), all = []; p && p !== Object.prototype; p = getPrototypeOf(p)) all.unshift(p), p === PerformanceEntry.prototype && all.forEach(x => { for (const n of Object.keys(x)) { const d = getOwnPropertyDescriptor(x, n); if (d.get) { const v = this[n]; o[n] = v?.toJSON?.() ?? v; } } }); return o; }
+}
+const timingNames = ['navigationStart', 'unloadEventStart', 'unloadEventEnd', 'redirectStart', 'redirectEnd', 'fetchStart', 'domainLookupStart', 'domainLookupEnd', 'connectStart', 'connectEnd', 'secureConnectionStart', 'requestStart', 'responseStart', 'responseEnd', 'domLoading', 'domInteractive', 'domContentLoadedEventStart', 'domContentLoadedEventEnd', 'domComplete', 'loadEventStart', 'loadEventEnd'];
+class PerformanceMark extends PerformanceEntry {
+  #d;
+  constructor(name, options) {
+    need(1, arguments, 'PerformanceMark'); name = str(name);
+    const o = dictionary(options, "Failed to construct 'PerformanceMark'"), detail = o.detail, at = o.startTime;
+    if (!H.isWorker() && timingNames.includes(name)) throw err('SyntaxError', `'${name}' is part of the PerformanceTiming interface, and cannot be used as a mark name.`);
+    const start = at === undefined ? now() : +at;
+    if (!Number.isFinite(start)) throw type("Failed to construct 'PerformanceMark': The provided double value is non-finite.");
+    if (start < 0) throw type(`'${name}' cannot have a negative start time.`);
+    super(performanceKey, { name, type: 'mark', start, duration: 0 }); this.#d = detail == null ? null : clone(detail)[0];
+  }
+  get detail() { return this.#d; }
+}
 class PerformanceMeasure extends PerformanceEntry { #d; constructor(key, e, d) { super(key, e); this.#d = d ?? null; } get detail() { return this.#d; } }
-let makingPerformance = false;
+class PerformancePaintTiming extends PerformanceEntry { constructor(key, e) { super(key, e); } get paintTime() { return this.startTime; } get presentationTime() { return null; } }
+// [name, initiator, start, first byte, end, size, status, type, redirect end, whether the page may see all of it]
+class PerformanceResourceTiming extends PerformanceEntry {
+  #r;
+  constructor(key, r) { noKey(key); super(key, r.n ? { name: r.n, type: r.t ?? 'resource', start: r.s, duration: r.d ?? r.e - r.s } : r); this.#r = r; }
+  get initiatorType() { return this.#r.i; } get deliveryType() { return ''; } get nextHopProtocol() { return this.#r.o ? 'http/1.1' : ''; } get workerStart() { return 0; }
+  get redirectStart() { return this.#r.o && this.#r.x ? this.#r.s : 0; } get redirectEnd() { return this.#r.o && this.#r.x ? this.#r.x : 0; }
+  get fetchStart() { return this.#r.x || this.#r.s; }
+  get domainLookupStart() { return this.#r.o ? this.fetchStart : 0; } get domainLookupEnd() { return this.#r.o ? this.fetchStart : 0; }
+  get connectStart() { return this.#r.o ? this.fetchStart : 0; } get connectEnd() { return this.#r.o ? this.fetchStart : 0; } get secureConnectionStart() { return this.#r.o && this.name.startsWith('https:') ? this.fetchStart : 0; }
+  get requestStart() { return this.#r.o ? this.fetchStart : 0; } get finalResponseHeadersStart() { return this.responseStart; } get firstInterimResponseStart() { return 0; }
+  get responseStart() { return this.#r.o ? this.#r.f : 0; } get responseEnd() { return this.#r.e; }
+  get transferSize() { return this.#r.o ? this.#r.b + 300 : 0; } get encodedBodySize() { return this.#r.o ? this.#r.b : 0; } get decodedBodySize() { return this.#r.o ? this.#r.b : 0; }
+  get responseStatus() { return this.#r.o || this.#r.c ? this.#r.u : 0; } get renderBlockingStatus() { return this.#r.k ? 'blocking' : 'non-blocking'; }
+  get contentType() { return this.#r.o || this.#r.c ? this.#r.m : ''; } get contentEncoding() { return ''; } get serverTiming() { return this.#r.v ?? []; }
+}
+class PerformanceServerTiming { #t; constructor(key, t) { noKey(key); this.#t = t; } get name() { return this.#t[0]; } get duration() { return this.#t[1]; } get description() { return this.#t[2]; } toJSON() { return { name: this.name, duration: this.duration, description: this.description }; } }
+const pageTime = i => H.pageTimes()[i] ?? 0;
+class PerformanceNavigationTiming extends PerformanceResourceTiming {
+  constructor(key, r) { noKey(key); super(key, r); }
+  get duration() { return pageTime(5); } get startTime() { return 0; } get fetchStart() { return 0; }
+  get responseEnd() { return pageTime(7); }
+  get unloadEventStart() { return 0; } get unloadEventEnd() { return 0; } get domInteractive() { return pageTime(0); } get domContentLoadedEventStart() { return pageTime(1); } get domContentLoadedEventEnd() { return pageTime(2); }
+  get domComplete() { return pageTime(3); } get loadEventStart() { return pageTime(4); } get loadEventEnd() { return pageTime(5); } get type() { return ['navigate', 'reload', 'back_forward'][pageTime(8)]; } get redirectCount() { return 0; }
+}
+const serverTimes = h => { const out = []; for (const part of h.match(/(?:[^",]|"(?:[^"\\]|\\.)*")+/g) ?? []) { const [n, ...ps] = part.match(/(?:[^";]|"(?:[^"\\]|\\.)*")+/g) ?? []; const name = n?.trim(); if (!name || !isToken(name)) continue; let d, s; for (const p of ps) { const i = p.indexOf('='); const k = (i < 0 ? p : p.slice(0, i)).trim().toLowerCase(); let v = i < 0 ? '' : p.slice(i + 1).trim(); if (v[0] === '"') v = v.slice(1, v.endsWith('"') ? -1 : undefined).replace(/\\(.)/g, '$1'); if (k === 'dur') d ??= parseFloat(v) || 0; if (k === 'desc') s ??= v; } out.push(new PerformanceServerTiming(performanceKey, [name, d ?? 0, s ?? ''])); } return out; };
+const resourceOf = r => { const [n, i, s, f, e, b, u, m, x, flags, v] = r; return { n, i, s, f, e, b, u, m, x, o: !!(flags & 1), c: !!(flags & 2), k: !!(flags & 4), v: flags & 1 && v ? serverTimes(v) : [] }; };
+// Takes over what was loaded since the last time.
+let navigationEntry = null;
+function sync() {
+  const list = H.resources();
+  if (list) for (const r of JSON.parse(list)) {
+    const e = new PerformanceResourceTiming(performanceKey, resourceOf(r)); tellPerformance(e);
+    if (resourceEntries.length < resourceLimit && !resourcesAreFull) resourceEntries.push(e);
+    else { waitingResources.push(e); if (!resourcesAreFull) { resourcesAreFull = true; task(() => { while (waitingResources.length) { const before = waitingResources.length; if (resourceEntries.length >= resourceLimit) simple(performanceObject, 'resourcetimingbufferfull'); while (waitingResources.length && resourceEntries.length < resourceLimit) resourceEntries.push(waitingResources.shift()); if (waitingResources.length >= before) { waitingResources = []; break; } } resourcesAreFull = false; }); } }
+  }
+  if (!navigationEntry && !H.isWorker()) { const d = JSON.parse(H.navigationEntry()); navigationEntry = new PerformanceNavigationTiming(performanceKey, { ...resourceOf(d), t: 'navigation', d: 0 }); }
+}
+let paints = [];
+const allEntries = () => { sync(); return [...(navigationEntry ? [navigationEntry] : []), ...paints, ...resourceEntries, ...entries].map((e, i) => [e, i]).sort((a, b) => a[0].startTime - b[0].startTime || a[1] - b[1]).map(e => e[0]); };
+class PerformanceTiming { constructor(key) { noKey(key); } toJSON() { const o = {}; for (const n of timingNames) o[n] = this[n]; return o; } }
+mix(PerformanceTiming.prototype, Object.defineProperties({}, Object.fromEntries(timingNames.map(n => [n, { get() { sync(); if (n === 'navigationStart' || n === 'domLoading') return Math.floor(originTime) + (n === 'domLoading' ? Math.floor(pageTime(6)) : 0); const v = navigationEntry?.[n] ?? 0; return v ? Math.floor(originTime + v) : /^(fetch|domainLookup|connect|request)/.test(n) ? Math.floor(originTime) : 0; }, enumerable: true, configurable: true }]))));
+class PerformanceNavigation { constructor(key) { noKey(key); } get type() { return pageTime(8); } get redirectCount() { return 0; } toJSON() { return { type: this.type, redirectCount: 0 }; } }
+constants(PerformanceNavigation, { TYPE_NAVIGATE: 0, TYPE_RELOAD: 1, TYPE_BACK_FORWARD: 2, TYPE_RESERVED: 255 });
+let makingPerformance = false, legacyTiming, legacyNavigation;
 class Performance extends G.EventTarget {
   constructor() { if (!makingPerformance) throw type('Illegal constructor'); super(); }
   get timeOrigin() { return originTime; }
   now() { return now(); }
-  mark(name, o) { const m = new PerformanceMark(name, o); entries.push(m); tellPerformance(m); return m; }
+  mark(name, o) { need(1, arguments, "mark' on 'Performance"); const m = new PerformanceMark(name, o); entries.push(m); tellPerformance(m); return m; }
   measure(name, a, b) {
-    const time = v => { if (typeof v === 'number') return v; const m = entries.findLast(e => e.entryType === 'mark' && e.name === str(v)); if (!m) throw err('SyntaxError', `The mark '${v}' does not exist.`); return m.startTime; };
+    need(1, arguments, "measure' on 'Performance"); name = str(name);
+    const time = v => {
+      if (typeof v === 'number') { if (!Number.isFinite(v)) throw type('The provided double value is non-finite.'); if (v < 0) throw type(`'${v}' is negative, and a time stamp cannot be.`); return v; }
+      v = str(v); const m = entries.findLast(e => e.entryType === 'mark' && e.name === v); if (m) return m.startTime;
+      if (!H.isWorker() && timingNames.includes(v)) { if (v === 'navigationStart') return 0; const t = performanceObject.timing[v]; if (!t) throw err('InvalidAccessError', `'${v}' is empty: either the event hasn't happened yet, or it would provide cross-origin timing information.`); return t - Math.floor(originTime); }
+      throw err('SyntaxError', `Failed to execute 'measure' on 'Performance': The mark '${v}' does not exist.`);
+    };
     let start = 0, end, detail;
-    if (isObject(a)) { detail = a.detail; end = a.end !== undefined ? time(a.end) : a.start !== undefined && a.duration !== undefined ? time(a.start) + a.duration : now(); start = a.start !== undefined ? time(a.start) : a.duration !== undefined ? end - a.duration : 0; } else { end = b !== undefined ? time(b) : now(); if (a !== undefined) start = time(a); }
-    const m = new PerformanceMeasure(performanceKey, { name: str(name), type: 'measure', start, duration: end - start }, detail === undefined ? null : clone(detail)[0]);
+    if (isObject(a) && ['start', 'end', 'duration', 'detail'].some(k => a[k] !== undefined)) {
+      if (b !== undefined) throw type("Failed to execute 'measure' on 'Performance': If a non-empty PerformanceMeasureOptions object was passed, endMark must not be passed.");
+      if (a.start === undefined && a.end === undefined) throw type("Failed to execute 'measure' on 'Performance': If a non-empty PerformanceMeasureOptions object was passed, at least one of its 'start' or 'end' properties must be present.");
+      if (a.start !== undefined && a.end !== undefined && a.duration !== undefined) throw type("Failed to execute 'measure' on 'Performance': If a non-empty PerformanceMeasureOptions object was passed, it must not have all of its 'start', 'duration', and 'end' properties defined.");
+      const mark = v => typeof v === 'number' ? v : str(v), length = a.duration === undefined ? undefined : time(+a.duration); detail = a.detail;
+      end = a.end !== undefined ? time(mark(a.end)) : a.start !== undefined && length !== undefined ? time(mark(a.start)) + length : now();
+      start = a.start !== undefined ? time(mark(a.start)) : length !== undefined ? end - length : 0;
+    } else { end = b !== undefined ? time(str(b)) : now(); if (a !== undefined && !isObject(a)) start = a === null ? time('null') : time(typeof a === 'number' ? str(a) : a); }
+    const m = new PerformanceMeasure(performanceKey, { name, type: 'measure', start, duration: end - start }, detail == null ? null : clone(detail)[0]);
     entries.push(m); tellPerformance(m); return m;
   }
   clearMarks(name) { clearEntries('mark', name); }
   clearMeasures(name) { clearEntries('measure', name); }
-  getEntries() { return [...entries].sort((a, b) => a.startTime - b.startTime); }
-  getEntriesByType(t) { return this.getEntries().filter(e => e.entryType === str(t)); }
-  getEntriesByName(n, t) { return this.getEntries().filter(e => e.name === str(n) && (t === undefined || e.entryType === str(t))); }
-  clearResourceTimings() {}
-  setResourceTimingBufferSize() {}
-  toJSON() { return { timeOrigin: originTime }; }
+  getEntries() { return allEntries(); }
+  getEntriesByType(t) { need(1, arguments, "getEntriesByType' on 'Performance"); t = str(t); return allEntries().filter(e => e.entryType === t); }
+  getEntriesByName(n, t) { need(1, arguments, "getEntriesByName' on 'Performance"); n = str(n); if (t !== undefined) t = str(t); return allEntries().filter(e => e.name === n && (t === undefined || e.entryType === t)); }
+  clearResourceTimings() { sync(); resourceEntries.length = 0; }
+  setResourceTimingBufferSize(n) { need(1, arguments, "setResourceTimingBufferSize' on 'Performance"); sync(); resourceLimit = n >>> 0; }
+  get timing() { return legacyTiming ??= new PerformanceTiming(performanceKey); }
+  get navigation() { return legacyNavigation ??= new PerformanceNavigation(performanceKey); }
+  toJSON() { return H.isWorker() ? { timeOrigin: originTime } : { timeOrigin: originTime, timing: this.timing.toJSON(), navigation: this.navigation.toJSON() }; }
 }
-const clearEntries = (t, name) => { for (let i = entries.length - 1; i >= 0; i--) if (entries[i].entryType === t && (name === undefined || entries[i].name === str(name))) entries.splice(i, 1); };
-const performanceObservers = new Set();
-class PerformanceObserver { #f; #types = new Set(); #list = []; constructor(f) { if (typeof f !== 'function') throw type('parameter 1 is not a function'); this.#f = f; } static get supportedEntryTypes() { return ['mark', 'measure']; } observe(o = {}) { for (const t of o.entryTypes ?? [o.type]) this.#types.add(t); performanceObservers.add(this); if (o.buffered) for (const e of entries) this.put(e); } disconnect() { performanceObservers.delete(this); } takeRecords() { return this.#list.splice(0); } put(e) { if (!this.#types.has(e.entryType)) return; if (!this.#list.length) task(() => { const l = this.takeRecords(); if (l.length) this.#f.call(this, { getEntries: () => l, getEntriesByType: t => l.filter(e => e.entryType === t), getEntriesByName: n => l.filter(e => e.name === n) }, this); }); this.#list.push(e); } }
-const putEntry = PerformanceObserver.prototype.put; delete PerformanceObserver.prototype.put;
-const tellPerformance = e => { for (const o of performanceObservers) apply(putEntry, o, [e]); };
-for (const C of [PerformanceEntry, PerformanceMark, PerformanceMeasure, Performance, PerformanceObserver]) expose(C);
+if (H.isWorker()) { delete Performance.prototype.timing; delete Performance.prototype.navigation; }
+onProperties(Performance, ['resourcetimingbufferfull']);
+const clearEntries = (t, name) => { if (name !== undefined) name = str(name); for (let i = entries.length - 1; i >= 0; i--) if (entries[i].entryType === t && (name === undefined || entries[i].name === name)) entries.splice(i, 1); };
+class PerformanceObserverEntryList {
+  #l; constructor(key, l) { noKey(key); this.#l = l; }
+  getEntries() { return [...this.#l]; }
+  getEntriesByType(t) { need(1, arguments, "getEntriesByType' on 'PerformanceObserverEntryList"); t = str(t); return this.#l.filter(e => e.entryType === t); }
+  getEntriesByName(n, t) { need(1, arguments, "getEntriesByName' on 'PerformanceObserverEntryList"); n = str(n); if (t !== undefined) t = str(t); return this.#l.filter(e => e.name === n && (t === undefined || e.entryType === t)); }
+}
+const performanceObservers = new Map(), observedTypes = Object.freeze(H.isWorker() ? ['mark', 'measure', 'resource'] : ['mark', 'measure', 'navigation', 'paint', 'resource']);
+let observersWait = false;
+function flushObservers() { if (observersWait) return; observersWait = true; task(() => { observersWait = false; for (const [o, s] of [...performanceObservers]) { const l = s.list.splice(0).sort((a, b) => a.startTime - b.startTime); if (!l.length) continue; const first = s.first; s.first = false; try { apply(s.f, o, [new PerformanceObserverEntryList(performanceKey, l), o, first ? { droppedEntriesCount: 0 } : {}]); } catch (e) { report(e); } } }); }
+class PerformanceObserver {
+  #s;
+  constructor(f) { need(1, arguments, 'PerformanceObserver'); if (typeof f !== 'function') throw type("Failed to construct 'PerformanceObserver': parameter 1 is not of type 'Function'."); this.#s = { f, types: new Set(), list: [], mode: '', first: true }; }
+  static get supportedEntryTypes() { return observedTypes; }
+  observe(options) {
+    const o = dictionary(options, "Failed to execute 'observe' on 'PerformanceObserver'"), s = this.#s;
+    if (o.entryTypes === undefined && o.type === undefined) throw type("Failed to execute 'observe' on 'PerformanceObserver': An observe() call must not include neither entryTypes nor type arguments.");
+    if (o.entryTypes !== undefined && (o.type !== undefined || o.buffered !== undefined && o.type !== undefined)) throw type("Failed to execute 'observe' on 'PerformanceObserver': An observe() call must not include both entryTypes and type arguments.");
+    const mode = o.entryTypes !== undefined ? 'many' : 'one';
+    if (s.mode && s.mode !== mode) throw err('InvalidModificationError', `Failed to execute 'observe' on 'PerformanceObserver': This PerformanceObserver has performed observe({${s.mode === 'many' ? 'entryTypes' : 'type'}:...}), therefore it cannot perform observe({${s.mode === 'many' ? 'type' : 'entryTypes'}:...})`);
+    sync(); s.mode = mode;
+    if (mode === 'many') { const l = [...o.entryTypes].map(str).filter(t => observedTypes.includes(t)); if (!l.length) return; s.types = new Set(l); performanceObservers.set(this, s); }
+    else { const t = str(o.type); if (!observedTypes.includes(t)) return; s.types.add(t); performanceObservers.set(this, s); if (o.buffered) { for (const e of allEntries()) if (e.entryType === t) s.list.push(e); if (s.list.length) flushObservers(); } }
+    H.hearResources([...performanceObservers.values()].some(x => x.types.has('resource')));
+  }
+  disconnect() { performanceObservers.delete(this); this.#s.list = []; this.#s.types = new Set(); this.#s.mode = ''; }
+  takeRecords() { return this.#s.list.splice(0); }
+}
+const tellPerformance = e => { let any = false; for (const s of performanceObservers.values()) if (s.types.has(e.entryType)) { s.list.push(e); any = true; } if (any) flushObservers(); };
+function painted(at) { for (const name of ['first-paint', 'first-contentful-paint']) { const e = new PerformancePaintTiming(performanceKey, { name, type: 'paint', start: at, duration: 0 }); paints.push(e); tellPerformance(e); } }
+for (const C of [PerformanceEntry, PerformanceMark, PerformanceMeasure, PerformanceResourceTiming, PerformanceServerTiming, PerformanceObserverEntryList, Performance, PerformanceObserver]) expose(C);
+if (!H.isWorker()) for (const C of [PerformancePaintTiming, PerformanceNavigationTiming, PerformanceTiming, PerformanceNavigation]) expose(C);
 makingPerformance = true; const performanceObject = new Performance(); makingPerformance = false;
 defineProperty(G, 'performance', { get: { get() { return performanceObject; } }.get, set(v) { defineProperty(G, 'performance', { value: v, writable: true, configurable: true, enumerable: true }); }, enumerable: true, configurable: true });
 
@@ -1088,7 +1125,7 @@ assign(out, {
   evaluate(id, code) {
     const answer = v => { let j; try { j = JSON.stringify(v); } catch (e) { H.evaluated(id, null, describe(e)); return; } H.evaluated(id, j ?? null, null); }, fail = e => H.evaluated(id, null, describe(e));
     let v;
-    try { v = (0, eval)(code); } catch (e) { fail(e); return; }
+    try { ours = 1; v = (0, eval)(code); } catch (e) { fail(e); return; }
     if (v instanceof Promise) v.then(answer, fail); else answer(v);
   },
   storageEvent(key, oldValue, newValue, url) { fireAt(G, new StorageEvent('storage', { key, oldValue, newValue, url, storageArea: G.localStorage })); },
@@ -1099,6 +1136,7 @@ assign(out, {
   react(element, id, kind, a, b, c, d) { try { const f = definitions[id].f[kind]; if (kind === 3) apply(f, element, [a, b, c, d]); else apply(f, element, []); } catch (e) { report(e); } },
   click(element) { const x = extra(element, true); if (x.clicking) return; x.clicking = true; try { fireAt(element, new PointerEvent('click', { bubbles: true, cancelable: true, composed: true, view: G, pointerId: -1 }), false); } finally { x.clicking = false; } },
   fireSubmit: (form, submitter) => fireAt(form, new SubmitEvent('submit', { bubbles: true, cancelable: true, submitter })),
+  reported, painted, resourcesCame: sync,
   fireFormData(form, flat) { const f = new FormData(); formList(f, entriesOf(flat)); simpleWith(form, 'formdata', FormDataEvent, { formData: f, bubbles: true }); return true; },
   sendMultipart(url, target, flat) { const [b, t] = multipart(entriesOf(flat)); H.navigate(url, target, b, t); },
   closeDialog(d, value) { d.close?.(value ?? undefined); },

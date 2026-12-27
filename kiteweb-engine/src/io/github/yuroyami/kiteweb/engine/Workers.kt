@@ -23,16 +23,18 @@ internal class Workers(private val page: Page) {
     fun newLink(window: Window): Int = (++lastId).also { owners[it] = window }
     fun send(id: Int, kind: String, text: String, bytes: ByteArray?) { if (id <= 0 || id in owners) page.host.send(FromPage.Worker(id, kind, text, bytes)); if (kind == "stop") owners.remove(id) }
 
-    fun start(window: Window, id: Int, url: String, name: String, type: String) {
-        val target = KiteUrl.parse(url)!!
+    fun start(window: Window, id: Int, url0: String, name: String, type: String) {
+        val target = KiteUrl.parse(url0)!!
+        if (window.policy.upgrades && target.scheme == "http") target.scheme = "https"
+        val url = target.href()
         fun failed() = page.loop.post { window.call("link", id, "failed", "", null) }
-        if (!window.policy.allowsWorker(window, url)) { page.console(window, "error", "The content security policy does not allow the worker $url."); failed(); return }
+        if (!window.policy.allows("worker-src", url)) { page.console(window, "error", "The content security policy does not allow the worker $url."); failed(); return }
         val source = when (target.scheme) {
             "blob" -> page.blobs[target.href(true)]?.second ?: run { failed(); return }
             "data" -> Loads.dataUrl(url)?.second ?: run { failed(); return }
             else -> { if (KiteOrigin.of(target).toString() != window.origin.toString()) { failed(); return }; null }
         }
-        page.host.send(FromPage.Worker(id, "start", "$type\n$url\n$name", source))
+        page.host.send(FromPage.Worker(id, "start", "$type\n$url\n${window.policy}\n$name", source))
     }
 
     /** The window [window] is gone, and its workers with it. */
@@ -47,6 +49,7 @@ internal class Workers(private val page: Page) {
         page.loop.post {
             if (m.kind == "canvas") { canvas(m); return@post }
             if (m.id > 0 && page.frames.heard(m.id, m.kind)) return@post
+            if (m.kind == "csp") { if (m.id > 0) owners[m.id]?.policy?.toldBy(m.text); return@post }
             val h = held
             if (h != null) { h.add(m); return@post }
             val w = (if (m.id <= 0) self ?: page.top else owners[m.id])?.takeIf { !it.isClosed } ?: return@post
@@ -55,14 +58,19 @@ internal class Workers(private val page: Page) {
         }
     }
 
+    /** Tells those that wait for this worker to begin. */
+    fun toOwner(kind: String, text: String) { if (self?.workerKind?.startsWith("shared") == true) for (m in held.orEmpty()) send(m.id, kind, text, null) else send(0, kind, text, null) }
+
     /** Runs the script of this worker. [source] is there when the page had it already. */
-    fun run(window: Window, source: String?) {
+    fun run(window: Window, source: String?, owner: String? = null) {
         self = window; held = ArrayList()
         val url = window.document.url
+        if (source == null) window.ownerPolicy = owner?.let { o -> Policies(window, isOfOwner = true).also { it.inherit(o) } }
         fun failed() { if (window.workerKind.startsWith("shared")) for (m in held.orEmpty()) send(m.id, "failed", "", null) else send(0, "failed", "", null); isOver = true; tellEnd() }
         fun begun() { val all = held.orEmpty(); held = null; all.forEach(::receive); page.loop.post {} }
         if (window.workerKind.endsWith("module")) { page.scripts.worker(window, url, source) { if (it) begun() else failed() }; return }
         fun evaluate(text: String) {
+            window.ownerPolicy = null
             var isBroken = false
             page.script(window) { e ->
                 try { e.drop(e.evaluate(window.realm, text, url)) } catch (t: ScriptThrow) {
@@ -77,7 +85,7 @@ internal class Workers(private val page: Page) {
         }
         if (source != null) { page.loop.post { evaluate(source) }; return }
         page.loads.whole(window, url, "worker", blocks = false, mode = "same-origin", credentials = "same-origin") { a ->
-            a.header("content-security-policy")?.let { window.policy.add(it) }
+            window.policy.status = a.status; window.policy.headers(a.headers, a.url)
             if (!a.ok || a.mime?.essence !in Scripts.JAVASCRIPT) { page.console(window, "error", "The worker $url did not load: ${a.error ?: "${a.status} ${a.mime?.essence}"}"); failed() }
             else evaluate(WebEncoding.decode(a.body, "UTF-8"))
         }
@@ -86,11 +94,11 @@ internal class Workers(private val page: Page) {
     /** Loads a script while the worker waits, and runs it. False when it does not come. */
     fun import(window: Window, url: String): Boolean {
         val target = KiteUrl.parse(url) ?: return false
-        if (!window.policy.allowsScript(window, url)) return false
+        if (!window.policy.allows("script-src-elem", url)) return false
         val text = when (target.scheme) {
             "blob" -> page.blobs[target.href(true)]?.let { (type, b) -> if (MimeType.parse(type)?.essence in Scripts.JAVASCRIPT) WebEncoding.decode(b, "UTF-8") else null }
             "data" -> Loads.dataUrl(url)?.let { (type, b) -> if (MimeType.parse(type)?.essence in Scripts.JAVASCRIPT) WebEncoding.decode(b, "UTF-8") else null }
-            else -> (page.host.ask(Question.Fetch("GET", url, emptyList(), null, "no-cors", "script", window.origin.toString())) as? Answer.Response)?.let { r ->
+            else -> (page.host.ask(Question.Fetch("GET", url, emptyList(), null, "no-cors", "script", window.origin.toString(), window.policy.rules("script-src-elem", null))) as? Answer.Response)?.let { r ->
                 val mime = r.headers.lastOrNull { it.first.equals("content-type", true) }?.let { MimeType.parse(it.second) }
                 if (r.error != null || r.status !in 200..299 && r.status != 0 || mime != null && mime.essence !in Scripts.JAVASCRIPT) null else WebEncoding.decode(r.body, "UTF-8")
             }

@@ -1,0 +1,125 @@
+# subresource-integrity of the Web Platform Tests: 256 of 393 tests in 38 files pass. 7 files are clean, 7 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+subresource-integrity/integrity-policy/blocked-url-redirect.https.html 0/1 [timeout]
+  - blockedURL is the request URL, not the URL a cross-origin redirect led to: Test timed out
+subresource-integrity/integrity-policy/blocked-url-service-worker.https.html 0/1
+  - blockedURL is the request URL, not the URL of the opaque response the service worker provided: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistration' of undefined"
+subresource-integrity/integrity-policy/parsing.html?type=enforce 9/11
+  - Ensure that test is working with a valid destination: assert_equals: expected true but got false
+  - Ensure that test is working with a valid destination and source: assert_equals: expected true but got false
+subresource-integrity/integrity-policy/parsing.html?type=report 11/11
+subresource-integrity/integrity-policy/preload-script-with-integrity.https.html 1/1
+subresource-integrity/integrity-policy/script-import-map.https.html?reporting=false 0/0 [no result; https://web-platform.test:8443/subresource-integrity/integrity-policy/script-import-map.https.html?reporting=false]
+subresource-integrity/integrity-policy/script-import-map.https.html?reporting=true 0/0 [no result; https://web-platform.test:8443/subresource-integrity/integrity-policy/script-import-map.https.html?reporting=true]
+subresource-integrity/integrity-policy/script.https.html?reporting=false 0/0 [no result; https://web-platform.test:8443/subresource-integrity/integrity-policy/script.https.html?reporting=false]
+subresource-integrity/integrity-policy/script.https.html?reporting=true 0/0 [no result; https://web-platform.test:8443/subresource-integrity/integrity-policy/script.https.html?reporting=true]
+subresource-integrity/integrity-policy/style.https.html?reporting=false 0/0 [no result; https://web-platform.test:8443/subresource-integrity/integrity-policy/style.https.html?reporting=false]
+subresource-integrity/integrity-policy/style.https.html?reporting=true 0/0 [no result; https://web-platform.test:8443/subresource-integrity/integrity-policy/style.https.html?reporting=true]
+subresource-integrity/integrity-policy/tentative/signature.https.html 1/1
+subresource-integrity/signatures/tentative/accept-signature.parser-inserted.html 0/4
+  - Single, valid integrity assertion.: assert_equals: expected "true" but got "false"
+  - One matching + malformed integrity assertion.: assert_equals: expected "true" but got "false"
+  - One matching + one mismatching integrity assertion.: assert_equals: expected "true" but got "false"
+  - and 1 more
+subresource-integrity/signatures/tentative/accept-signature.window.html 0/7
+  - ed25519-JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=: assert_equals: expected "true" but got "false"
+  - ed25519-JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs= malformed-thing: assert_equals: expected "true" but got "false"
+  - ed25519-JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs= ed25519-JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=: assert_equals: expected "true" but got "false"
+  - and 4 more
+subresource-integrity/signatures/tentative/authority.https.window.html 0/0 [error: Unhandled rejection: not a function]
+subresource-integrity/signatures/tentative/client-initiated.cross-origin.window.html 7/14
+  - `fetch()`: No signature, valid integrity check, w/ cors: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - `fetch()`: Valid signature, matching integrity check, cors: loads.: assert_equals: `accept-signature` was set. expected "sig0=(\"unencoded-digest\";sf);keyid=\"JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=\";tag=\"ed25519-integrity\"" but got ""
+  - `fetch()`: Valid signature, mismatched integrity check, cors: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 4 more
+subresource-integrity/signatures/tentative/client-initiated.same-origin.window.html 2/10
+  - `fetch()`: No signature, valid integrity check: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - `fetch()`: Valid signature, matching integrity check: loads.: assert_equals: `accept-signature` was set. expected "sig0=(\"unencoded-digest\";sf);keyid=\"JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=\";tag=\"ed25519-integrity\"" but got ""
+  - `fetch()`: Valid signature, mismatched integrity check: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 5 more
+subresource-integrity/signatures/tentative/csp.window.html 12/14
+  - `<script>`: Valid signature, valid integrity check: loads.: assert_unreached: Script should not fail. Reached unreachable code
+  - `<script>`: Valid signatures, integrity check matches one: loads.: assert_unreached: Script should not fail. Reached unreachable code
+subresource-integrity/signatures/tentative/header-component.window.html 6/20
+  - `fetch()`: Valid signature (signature=("content-type" "unencoded-digest";sf);keyid="JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=";tag="ed25519-integri: assert_equals: `accept-signature` was set. expected "sig0=(\"unencoded-digest\";sf);keyid=\"JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=\";tag=\"ed25519-integrity\"" but got ""
+  - `fetch()`: Valid signature (signature=("content-type" "unencoded-digest";sf);keyid="JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=";tag="ed25519-integri: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - `<script>`: Valid signature (signature=("content-type" "unencoded-digest";sf);keyid="JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=";tag="ed25519-integr: assert_unreached: Script should not execute. Reached unreachable code
+  - and 11 more
+subresource-integrity/signatures/tentative/inline.html 15/21
+  - valid `signature`, no `integrity` => blocked: assert_unreached: Should be blocked. Reached unreachable code
+  - valid `signature`, invalid `integrity` => blocked: assert_unreached: Should be blocked. Reached unreachable code
+  - multiple `signature`, no `integrity` => blocked: assert_unreached: Should be blocked. Reached unreachable code
+  - and 3 more
+subresource-integrity/signatures/tentative/path.window.html 6/12
+  - `fetch()`: Valid signature (signature=:we4o7ZOhixcZjecSxyVr+N0Am7D/XQtKW0v/UjHXbtmMKmIiHxgmVnwv9OVOIcDBCXE9FrO4H8+MpRU5Ar1qAA==:), matching integrity : assert_equals: `accept-signature` was set. expected "sig0=(\"unencoded-digest\";sf);keyid=\"JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=\";tag=\"ed25519-integrity\"" but got ""
+  - `fetch()`: Valid signature (signature=:we4o7ZOhixcZjecSxyVr+N0Am7D/XQtKW0v/UjHXbtmMKmIiHxgmVnwv9OVOIcDBCXE9FrO4H8+MpRU5Ar1qAA==:), mismatched integrit: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - `<script>`: Valid signature (signature=:we4o7ZOhixcZjecSxyVr+N0Am7D/XQtKW0v/UjHXbtmMKmIiHxgmVnwv9OVOIcDBCXE9FrO4H8+MpRU5Ar1qAA==:), mismatched integri: assert_unreached: Script should not execute. Reached unreachable code
+  - and 3 more
+subresource-integrity/signatures/tentative/query.window.html 10/15
+  - `fetch()`: Query = "": mismatched integrity check: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - `fetch()`: Query = "test": mismatched integrity check: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - `fetch()`: Query = "test=a": mismatched integrity check: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 2 more
+subresource-integrity/signatures/tentative/scheme.window.html 2/6
+  - `fetch()`: Valid signature (signature=:Idt0SZ7kOVmVoAMroCIgIQFr5/POgBIZ8/tcv73eILJ+9VW6zwfPiA7D6zl1MdjKehcwRJ5uFKa2y9cvCfQyCA==:), matching integrity : assert_equals: `accept-signature` was set. expected "sig0=(\"unencoded-digest\";sf);keyid=\"JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=\";tag=\"ed25519-integrity\"" but got ""
+  - `fetch()`: Valid signature (signature=:Idt0SZ7kOVmVoAMroCIgIQFr5/POgBIZ8/tcv73eILJ+9VW6zwfPiA7D6zl1MdjKehcwRJ5uFKa2y9cvCfQyCA==:), mismatched integrit: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - `fetch()`: Valid signature (signature=:JlyZ8nQvWU8rG7GF4igLJhJEhvgLNlu+n6GIH/xOYzm1rIiX1Q2qkmxCkND2TR7JmhdV33vc5F8wkVzKN2quCg==:), matching integrity : assert_equals: `accept-signature` was set. expected "sig0=(\"unencoded-digest\";sf);keyid=\"JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=\";tag=\"ed25519-integrity\"" but got ""
+  - and 1 more
+subresource-integrity/signatures/tentative/script.window.html 11/14 [error: Uncaught Error: assert_unreached: This code should not execute. Reached unreachable code]
+  - `<script>`: No signature, integrity check: blocked.: assert_unreached: Script should not execute. Reached unreachable code
+  - `<script>`: Valid signature, mismatched integrity check: blocked.: assert_unreached: Script should not execute. Reached unreachable code
+  - `<script>`: Valid signatures, integrity check matches neither: blocked.: assert_unreached: Script should not execute. Reached unreachable code
+subresource-integrity/signatures/tentative/server-initiated.window.html 5/10
+  - `fetch()`: Invalid signature, same-origin: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - `fetch()`: Invalid signature, cross-origin w/o cors, mode: no-cors: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - `fetch()`: Invalid signature, same-origin w/ cors: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 2 more
+subresource-integrity/signatures/tentative/status.window.html 9/18
+  - `fetch()`: Valid signature (signature=:+qPl8K33EqJT6agku37x2QGH9aNTu0yQixJbDKBUv/FUQ8Xu8IeCfUxm7CMOgVuSH9YQOaFrAx5uqjuuBBk0Ag==:), matching integrity : assert_equals: `accept-signature` was set. expected "sig0=(\"unencoded-digest\";sf);keyid=\"JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=\";tag=\"ed25519-integrity\"" but got ""
+  - `fetch()`: Valid signature (signature=:+qPl8K33EqJT6agku37x2QGH9aNTu0yQixJbDKBUv/FUQ8Xu8IeCfUxm7CMOgVuSH9YQOaFrAx5uqjuuBBk0Ag==:), mismatched integrit: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - `<script>`: Valid signature (signature=:+qPl8K33EqJT6agku37x2QGH9aNTu0yQixJbDKBUv/FUQ8Xu8IeCfUxm7CMOgVuSH9YQOaFrAx5uqjuuBBk0Ag==:), mismatched integri: assert_unreached: Script should not execute. Reached unreachable code
+  - and 6 more
+subresource-integrity/signatures/tentative/unknown-parameter.window.html 6/12
+  - `fetch()`: Valid signature (signature=:OTrf8jGK6BeX856d0lFXR18qoWic/bQjQs5N+o+FpjF2x+l2EJHqZ9DpJCHQZv+w1kY/wk2HG/DaSi0IlJQkBw==:), matching integrity : assert_equals: `accept-signature` was set. expected "sig0=(\"unencoded-digest\";sf);keyid=\"JrQLj5P/89iXES9+vFgrIy29clF9CC/oPPsw3c5D0bs=\";tag=\"ed25519-integrity\"" but got ""
+  - `fetch()`: Valid signature (signature=:OTrf8jGK6BeX856d0lFXR18qoWic/bQjQs5N+o+FpjF2x+l2EJHqZ9DpJCHQZv+w1kY/wk2HG/DaSi0IlJQkBw==:), mismatched integrit: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - `<script>`: Valid signature (signature=:OTrf8jGK6BeX856d0lFXR18qoWic/bQjQs5N+o+FpjF2x+l2EJHqZ9DpJCHQZv+w1kY/wk2HG/DaSi0IlJQkBw==:), mismatched integri: assert_unreached: Script should not execute. Reached unreachable code
+  - and 3 more
+subresource-integrity/subresource-integrity-after-load-without-integrity.html 2/2
+subresource-integrity/subresource-integrity.html 57/62
+  - Script: Same-origin with non-Base64 hash.: assert_unreached: Good load fired error handler. Reached unreachable code
+  - Script: Same-origin with malformed integrity (no hash after -).: assert_unreached: Good load fired error handler. Reached unreachable code
+  - Script: Cross-origin, not CORS request, with unknown algorithm only.: assert_unreached: Good load fired error handler. Reached unreachable code
+  - and 2 more
+subresource-integrity/unencoded-digest/tentative/fetch.any.html?include=integrity-none 7/14
+  - No integrity metadata + Bad sha-256 header: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - No integrity metadata + Repeated sha-256 header: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - No integrity metadata + Multiple bad headers (previous += sha-256): blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 4 more
+subresource-integrity/unencoded-digest/tentative/fetch.any.html?include=integrity-pass 7/14
+  - Good integrity metadata + Bad sha-256 header: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Good integrity metadata + Repeated sha-256 header: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Good integrity metadata + Multiple bad headers (previous += sha-256): blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 4 more
+subresource-integrity/unencoded-digest/tentative/fetch.any.html?include=integrity-fail 14/14
+subresource-integrity/unencoded-digest/tentative/fetch.any.worker.html?include=integrity-none 7/14
+  - No integrity metadata + Bad sha-256 header: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - No integrity metadata + Repeated sha-256 header: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - No integrity metadata + Multiple bad headers (previous += sha-256): blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 4 more
+subresource-integrity/unencoded-digest/tentative/fetch.any.worker.html?include=integrity-pass 7/14
+  - Good integrity metadata + Bad sha-256 header: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Good integrity metadata + Repeated sha-256 header: blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Good integrity metadata + Multiple bad headers (previous += sha-256): blocked.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 4 more
+subresource-integrity/unencoded-digest/tentative/fetch.any.worker.html?include=integrity-fail 14/14
+subresource-integrity/unencoded-digest/tentative/script.window.html?include=integrity-none 7/14
+  - No `integrity` attribute + Bad sha-256 header: blocked.: assert_unreached: Script should not execute. Reached unreachable code
+  - No `integrity` attribute + Repeated sha-256 header: blocked.: assert_unreached: Script should not execute. Reached unreachable code
+  - No `integrity` attribute + Multiple bad headers (previous += sha-256): blocked.: assert_unreached: Script should not execute. Reached unreachable code
+  - and 4 more
+subresource-integrity/unencoded-digest/tentative/script.window.html?include=integrity-pass 7/14
+  - Matching `integrity` attribute + Bad sha-256 header: blocked.: assert_unreached: Script should not execute. Reached unreachable code
+  - Matching `integrity` attribute + Repeated sha-256 header: blocked.: assert_unreached: Script should not execute. Reached unreachable code
+  - Matching `integrity` attribute + Multiple bad headers (previous += sha-256): blocked.: assert_unreached: Script should not execute. Reached unreachable code
+  - and 4 more
+subresource-integrity/unencoded-digest/tentative/script.window.html?include=integrity-fail 14/14

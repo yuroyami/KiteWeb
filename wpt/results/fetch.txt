@@ -1,0 +1,1457 @@
+# fetch of the Web Platform Tests: 5271 of 7781 tests in 597 files pass. 231 files are clean, 13 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+fetch/api/abort/cache.https.any.html 0/2
+  - Signals are not stored in the cache API: promise_test: Unhandled rejection with value: object "ReferenceError: caches is not defined"
+  - Signals are not stored in the cache API, even if they're already aborted: promise_test: Unhandled rejection with value: object "ReferenceError: caches is not defined"
+fetch/api/abort/cache.https.any.worker.html 0/2
+  - Signals are not stored in the cache API: promise_test: Unhandled rejection with value: object "ReferenceError: caches is not defined"
+  - Signals are not stored in the cache API, even if they're already aborted: promise_test: Unhandled rejection with value: object "ReferenceError: caches is not defined"
+fetch/api/abort/destroyed-context.html 0/1 [timeout]
+  - aborting a fetch in a destroyed context should not crash: Test timed out
+fetch/api/abort/general.any.html 0/0 [no result; http://web-platform.test:8000/fetch/api/abort/general.any.html]
+fetch/api/abort/general.any.worker.html 0/0 [no result; http://web-platform.test:8000/fetch/api/abort/general.any.worker.html]
+fetch/api/abort/keepalive.html 1/2 [timeout]
+  - aborting a detached keepalive fetch should not do anything: Test timed out
+fetch/api/abort/request.any.html 18/18
+fetch/api/abort/request.any.worker.html 18/18
+fetch/api/abort/serviceworker-intercepted.https.html 0/12
+  - Already aborted request does not land in service worker: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'register' of undefined"
+  - response.arrayBuffer() rejects if already aborted: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'register' of undefined"
+  - response.blob() rejects if already aborted: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'register' of undefined"
+  - and 9 more
+fetch/api/basic/accept-header.any.html 4/4
+fetch/api/basic/accept-header.any.worker.html 4/4
+fetch/api/basic/block-mime-as-script.html 3/24
+  - Should fail loading non-empty script with text/csv MIME type: assert_unreached: Unexpected load event Reached unreachable code
+  - Should fail loading non-empty script with audio/aiff MIME type: assert_unreached: Unexpected load event Reached unreachable code
+  - Should fail loading non-empty script with audio/midi MIME type: assert_unreached: Unexpected load event Reached unreachable code
+  - and 18 more
+fetch/api/basic/conditional-get.any.html 0/1
+  - Testing conditional GET with ETags: assert_equals: expected 304 but got 200
+fetch/api/basic/conditional-get.any.worker.html 0/1
+  - Testing conditional GET with ETags: assert_equals: expected 304 but got 200
+fetch/api/basic/error-after-response.any.html 2/2
+fetch/api/basic/error-after-response.any.worker.html 2/2
+fetch/api/basic/fetch-in-popup-from-iframe.html 0/1
+  - Fetch from initial empty document in popup opened from iframe: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+fetch/api/basic/gc.any.html 5/6
+  - GC/CC should not discard a cloned FormData body's Blob before it is read: promise_test: Unhandled rejection with value: object "TypeError: ArrayBuffer is detached or resized"
+fetch/api/basic/gc.any.worker.html 5/6
+  - GC/CC should not discard a cloned FormData body's Blob before it is read: promise_test: Unhandled rejection with value: object "TypeError: ArrayBuffer is detached or resized"
+fetch/api/basic/header-value-combining.any.html 0/6
+  - response.headers.get('content-length') expects 0: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - response.headers.get('content-length') expects 0, 0: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - response.headers.get('double-trouble') expects , : promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - and 3 more
+fetch/api/basic/header-value-combining.any.worker.html 0/6
+  - response.headers.get('content-length') expects 0: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - response.headers.get('content-length') expects 0, 0: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - response.headers.get('double-trouble') expects , : promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - and 3 more
+fetch/api/basic/header-value-null-byte.any.html 0/1
+  - Ensure fetch() rejects null bytes in headers: assert_unreached: Should have rejected: undefined Reached unreachable code
+fetch/api/basic/header-value-null-byte.any.worker.html 0/1
+  - Ensure fetch() rejects null bytes in headers: assert_unreached: Should have rejected: undefined Reached unreachable code
+fetch/api/basic/historical.any.html 3/3
+fetch/api/basic/historical.any.worker.html 3/3
+fetch/api/basic/http-response-code.any.html 1/1
+fetch/api/basic/http-response-code.any.worker.html 1/1
+fetch/api/basic/integrity.sub.any.html 17/18
+  - Empty string integrity for opaque response: assert_equals: Opaque response's status is 0 expected 0 but got 200
+fetch/api/basic/integrity.sub.any.worker.html 17/18
+  - Empty string integrity for opaque response: assert_equals: Opaque response's status is 0 expected 0 but got 200
+fetch/api/basic/keepalive.any.html 9/14
+  - [keepalive] simple GET request on 'unload' [no payload]: assert_equals: token should be on (stashed). expected (string) "on" but got (object) null
+  - [keepalive] simple GET request on 'pagehide' [no payload]: assert_equals: token should be on (stashed). expected (string) "on" but got (object) null
+  - [keepalive] simple POST request on 'unload' [no payload]: assert_equals: token should be on (stashed). expected (string) "on" but got (object) null
+  - and 2 more
+fetch/api/basic/mediasource.window.html 0/1
+  - Cannot fetch blob: URL from a MediaSource: MediaSource is not defined
+fetch/api/basic/mode-no-cors.sub.any.html 2/4
+  - Fetch https://web-platform.test:8443/fetch/api/resources/top.txt with no-cors mode: assert_equals: Opaque filter: status is 0 expected 0 but got 200
+  - Fetch http://web-platform.test:8001/fetch/api/resources/top.txt with no-cors mode: assert_equals: Opaque filter: status is 0 expected 0 but got 200
+fetch/api/basic/mode-no-cors.sub.any.worker.html 2/4
+  - Fetch https://web-platform.test:8443/fetch/api/resources/top.txt with no-cors mode: assert_equals: Opaque filter: status is 0 expected 0 but got 200
+  - Fetch http://web-platform.test:8001/fetch/api/resources/top.txt with no-cors mode: assert_equals: Opaque filter: status is 0 expected 0 but got 200
+fetch/api/basic/mode-same-origin.any.html 8/8
+fetch/api/basic/mode-same-origin.any.worker.html 8/8
+fetch/api/basic/referrer.any.html 4/6
+  - Referrer with credentials should be stripped: assert_equals: Request's referrer is correct expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/fetch/api/basic/referrer.any.html"
+  - Referrer with fragment ID should be stripped: assert_equals: Request's referrer is correct expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/fetch/api/basic/referrer.any.html"
+fetch/api/basic/referrer.any.worker.html 3/6
+  - origin-when-cross-origin policy on a same-origin URL: assert_equals: Request's referrer is correct expected "http://web-platform.test:8000/fetch/api/basic/referrer.any.worker.js" but got "http://web-platform.test:8000/fetch/api/basic/referrer.any.worker.
+  - Referrer with credentials should be stripped: assert_equals: Request's referrer is correct expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/fetch/api/basic/referrer.any.worker.html"
+  - Referrer with fragment ID should be stripped: assert_equals: Request's referrer is correct expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/fetch/api/basic/referrer.any.worker.html"
+fetch/api/basic/request-forbidden-headers.any.html 54/96
+  - header x-http-method-override is forbidden to use value TRACE: assert_not_equals: x-http-method-override does not have the value we defined got disallowed value "TRACE"
+  - header x-http-method is forbidden to use value TRACE: assert_not_equals: x-http-method does not have the value we defined got disallowed value "TRACE"
+  - header x-method-override is forbidden to use value TRACE: assert_not_equals: x-method-override does not have the value we defined got disallowed value "TRACE"
+  - and 39 more
+fetch/api/basic/request-forbidden-headers.any.worker.html 54/96
+  - header x-http-method-override is forbidden to use value TRACE: assert_not_equals: x-http-method-override does not have the value we defined got disallowed value "TRACE"
+  - header x-http-method is forbidden to use value TRACE: assert_not_equals: x-http-method does not have the value we defined got disallowed value "TRACE"
+  - header x-method-override is forbidden to use value TRACE: assert_not_equals: x-method-override does not have the value we defined got disallowed value "TRACE"
+  - and 39 more
+fetch/api/basic/request-head.any.html 1/1
+fetch/api/basic/request-head.any.worker.html 1/1
+fetch/api/basic/request-headers-case.any.html 0/2
+  - Multiple headers with the same name, different case (THIS-is-A-test first): assert_regexp_match: expected object "/THIS-is-A-test: 1, 2/" but got "User-Agent: Mozilla/5.0 (X11; Linux x86_64) KiteWeb/0.1.0 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\n
+  - Multiple headers with the same name, different case (THIS-IS-A-TEST first): assert_regexp_match: expected object "/THIS-IS-A-TEST: 1, 2/" but got "User-Agent: Mozilla/5.0 (X11; Linux x86_64) KiteWeb/0.1.0 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\n
+fetch/api/basic/request-headers-case.any.worker.html 0/2
+  - Multiple headers with the same name, different case (THIS-is-A-test first): assert_regexp_match: expected object "/THIS-is-A-test: 1, 2/" but got "User-Agent: Mozilla/5.0 (X11; Linux x86_64) KiteWeb/0.1.0 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\n
+  - Multiple headers with the same name, different case (THIS-IS-A-TEST first): assert_regexp_match: expected object "/THIS-IS-A-TEST: 1, 2/" but got "User-Agent: Mozilla/5.0 (X11; Linux x86_64) KiteWeb/0.1.0 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36\n
+fetch/api/basic/request-headers-nonascii.any.html 0/1
+  - Non-ascii bytes in request headers: assert_equals: Accept Header expected "before-æøå-after" but got "before-Ã¦Ã¸Ã¥-after"
+fetch/api/basic/request-headers-nonascii.any.worker.html 0/1
+  - Non-ascii bytes in request headers: assert_equals: Accept Header expected "before-æøå-after" but got "before-Ã¦Ã¸Ã¥-after"
+fetch/api/basic/request-headers.any.html 24/25
+  - Fetch with Chicken: assert_equals: Request should have header content-length: null expected (object) null but got (string) "0"
+fetch/api/basic/request-headers.any.worker.html 24/25
+  - Fetch with Chicken: assert_equals: Request should have header content-length: null expected (object) null but got (string) "0"
+fetch/api/basic/request-referrer-redirected-worker.html 0/2
+  - about:client referrer: assert_equals: request's referer should be: http://web-platform.test:8000/fetch/api/resources/redirect.py?location=%2Ffetch%2Fapi%2Fbasic%2Frequest-referrer.any.worker.js expected "http://web-platform
+  - url referrer: assert_equals: request's referer should be: http://web-platform.test:8000/fetch/api/resources/foo expected "http://web-platform.test:8000/fetch/api/resources/foo" but got "http://web-platform.test:800
+fetch/api/basic/request-referrer.any.html 1/2
+  - url referrer: assert_equals: request's referer should be: http://web-platform.test:8000/fetch/api/basic/foo expected "http://web-platform.test:8000/fetch/api/basic/foo" but got "http://web-platform.test:8000/fetch/
+fetch/api/basic/request-referrer.any.worker.html 0/2
+  - about:client referrer: assert_equals: request's referer should be: http://web-platform.test:8000/fetch/api/basic/request-referrer.any.worker.js expected "http://web-platform.test:8000/fetch/api/basic/request-referrer.any.wo
+  - url referrer: assert_equals: request's referer should be: http://web-platform.test:8000/fetch/api/basic/foo expected "http://web-platform.test:8000/fetch/api/basic/foo" but got "http://web-platform.test:8000/fetch/
+fetch/api/basic/request-upload-421.any.html 0/1
+  - Fetch with POST with text body on 421 response should be retried once on new connection.: assert_equals: expected "ok. Request was sent 2 times. 2 connections were created." but got "ok. Request was sent 1 times. 1 connections were created."
+fetch/api/basic/request-upload-421.any.worker.html 0/1
+  - Fetch with POST with text body on 421 response should be retried once on new connection.: assert_equals: expected "ok. Request was sent 2 times. 2 connections were created." but got "ok. Request was sent 1 times. 1 connections were created."
+fetch/api/basic/request-upload.any.html 17/18
+  - Streaming upload shouldn't work on Http/1.1.: assert_unreached: Should have rejected: undefined Reached unreachable code
+fetch/api/basic/request-upload.any.worker.html 17/18
+  - Streaming upload shouldn't work on Http/1.1.: assert_unreached: Should have rejected: undefined Reached unreachable code
+fetch/api/basic/response-null-body.any.html 5/11
+  - Response.body is null for responses with status=204 (method=GET): promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - Response.body is null for responses with status=204 (method=POST): promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - Response.body is null for responses with status=204 (method=OPTIONS): promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - and 3 more
+fetch/api/basic/response-null-body.any.worker.html 5/11
+  - Response.body is null for responses with status=204 (method=GET): promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - Response.body is null for responses with status=204 (method=POST): promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - Response.body is null for responses with status=204 (method=OPTIONS): promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - and 3 more
+fetch/api/basic/response-url.sub.any.html 4/4
+fetch/api/basic/response-url.sub.any.worker.html 4/4
+fetch/api/basic/scheme-about.any.html 7/7
+fetch/api/basic/scheme-about.any.worker.html 7/7
+fetch/api/basic/scheme-blob.sub.any.html 11/18
+  - Fetching [POST] URL.createObjectURL(blob) is KO: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Fetching [OPTIONS] URL.createObjectURL(blob) is KO: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Fetching [HEAD] URL.createObjectURL(blob) is KO: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 4 more
+fetch/api/basic/scheme-blob.sub.any.worker.html 11/18
+  - Fetching [POST] URL.createObjectURL(blob) is KO: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Fetching [OPTIONS] URL.createObjectURL(blob) is KO: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Fetching [HEAD] URL.createObjectURL(blob) is KO: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 4 more
+fetch/api/basic/scheme-data.any.html 8/8
+fetch/api/basic/scheme-data.any.worker.html 8/8
+fetch/api/basic/scheme-others.sub.any.html 16/16
+fetch/api/basic/scheme-others.sub.any.worker.html 16/16
+fetch/api/basic/split-byte-order-mark.any.html 4/5
+  - json() strips a UTF-8 byte order mark split across chunks: promise_test: Unhandled rejection with value: object "SyntaxError: Unexpected token '\ufeff' in JSON"
+fetch/api/basic/split-byte-order-mark.any.worker.html 4/5
+  - json() strips a UTF-8 byte order mark split across chunks: promise_test: Unhandled rejection with value: object "SyntaxError: Unexpected token '\ufeff' in JSON"
+fetch/api/basic/stream-response.any.html 2/2
+fetch/api/basic/stream-response.any.worker.html 2/2
+fetch/api/basic/stream-safe-creation.any.html 63/63 [error: Uncaught Error: Object.prototype.type was accessed]
+fetch/api/basic/stream-safe-creation.any.worker.html 63/63 [error: Error in remote http://web-platform.test:8000/fetch/api/basic/stream-safe-creation.any.js: Uncaught Error: Object.prototype.type was accessed]
+fetch/api/basic/text-utf8.any.html 28/30
+  - UTF-8 with BOM with fetched data (UTF-8 charset): assert_equals: Fetched Response.text() should decode data as UTF-8 expected "三村かな子" but got "﻿三村かな子"
+  - UTF-8 with BOM with fetched data (UTF-16 charset): assert_equals: Fetched Response.text() should decode data as UTF-8 expected "三村かな子" but got "﻿三村かな子"
+fetch/api/basic/text-utf8.any.worker.html 28/30
+  - UTF-8 with BOM with fetched data (UTF-8 charset): assert_equals: Fetched Response.text() should decode data as UTF-8 expected "三村かな子" but got "﻿三村かな子"
+  - UTF-8 with BOM with fetched data (UTF-16 charset): assert_equals: Fetched Response.text() should decode data as UTF-8 expected "三村かな子" but got "﻿三村かな子"
+fetch/api/basic/url-parsing.sub.html?encoding=windows-1252 2/3
+  - Request's referrer uses the UTF-8 URL parser: assert_equals: expected "%C3%BF" but got "ÿ"
+fetch/api/basic/url-parsing.sub.html?encoding=x-cp1251 2/3
+  - Request's referrer uses the UTF-8 URL parser: assert_equals: expected "%C3%BF" but got "ÿ"
+fetch/api/basic/url-parsing.sub.html?encoding=utf8 2/3
+  - Request's referrer uses the UTF-8 URL parser: assert_equals: expected "%C3%BF" but got "ÿ"
+fetch/api/body/formdata.any.html 3/3
+fetch/api/body/formdata.any.worker.html 3/3
+fetch/api/body/mime-type.any.html 20/20
+fetch/api/body/mime-type.any.worker.html 20/20
+fetch/api/body/textstream.any.html 4/14
+  - textStream method existence: assert_true: textStream exists on Response.prototype expected true got false
+  - Response.textStream() basic functionality: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Request.textStream() basic functionality: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 7 more
+fetch/api/body/textstream.any.worker.html 4/14
+  - textStream method existence: assert_true: textStream exists on Response.prototype expected true got false
+  - Response.textStream() basic functionality: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Request.textStream() basic functionality: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 7 more
+fetch/api/cors/cors-basic.any.html 10/15
+  - Same domain different port [no-cors mode]: assert_equals: Opaque filter: status is 0 expected 0 but got 200
+  - Same domain different protocol different port [no-cors mode]: assert_equals: Opaque filter: status is 0 expected 0 but got 200
+  - Cross domain basic usage [no-cors mode]: assert_equals: Opaque filter: status is 0 expected 0 but got 200
+  - and 2 more
+fetch/api/cors/cors-basic.any.worker.html 10/15
+  - Same domain different port [no-cors mode]: assert_equals: Opaque filter: status is 0 expected 0 but got 200
+  - Same domain different protocol different port [no-cors mode]: assert_equals: Opaque filter: status is 0 expected 0 but got 200
+  - Cross domain basic usage [no-cors mode]: assert_equals: Opaque filter: status is 0 expected 0 but got 200
+  - and 2 more
+fetch/api/cors/cors-cookies-redirect.any.html 4/4
+fetch/api/cors/cors-cookies-redirect.any.worker.html 4/4
+fetch/api/cors/cors-cookies.any.html 6/6
+fetch/api/cors/cors-cookies.any.worker.html 6/6
+fetch/api/cors/cors-expose-star.sub.any.html 3/3
+fetch/api/cors/cors-expose-star.sub.any.worker.html 3/3
+fetch/api/cors/cors-filtering.sub.any.html 19/19
+fetch/api/cors/cors-filtering.sub.any.worker.html 19/19
+fetch/api/cors/cors-keepalive.any.html 90/95
+  - [keepalive] Same domain different port [no-cors mode]: assert_equals: Opaque filter: status is 0 expected 0 but got 200
+  - [keepalive] Same domain different protocol different port [no-cors mode]: assert_equals: Opaque filter: status is 0 expected 0 but got 200
+  - [keepalive] Cross domain basic usage [no-cors mode]: assert_equals: Opaque filter: status is 0 expected 0 but got 200
+  - and 2 more
+fetch/api/cors/cors-multiple-origins.sub.any.html 6/6
+fetch/api/cors/cors-multiple-origins.sub.any.worker.html 6/6
+fetch/api/cors/cors-no-preflight.any.html 15/15
+fetch/api/cors/cors-no-preflight.any.worker.html 15/15
+fetch/api/cors/cors-origin.any.html 17/17
+fetch/api/cors/cors-origin.any.worker.html 17/17
+fetch/api/cors/cors-preflight-cache-tainted.any.html 2/2
+fetch/api/cors/cors-preflight-cache-tainted.any.worker.html 2/2
+fetch/api/cors/cors-preflight-cache.any.html 2/3
+  - CORS preflight cache entries are cleared when request has network error: assert_equals: 2 OPTIONS requests observed in total expected "2" but got "1"
+fetch/api/cors/cors-preflight-cache.any.worker.html 2/3
+  - CORS preflight cache entries are cleared when request has network error: assert_equals: 2 OPTIONS requests observed in total expected "2" but got "1"
+fetch/api/cors/cors-preflight-not-cors-safelisted.any.html 10/12
+  - Need CORS-preflight for accept-language/ header: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - Need CORS-preflight for content-language/ header: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+fetch/api/cors/cors-preflight-not-cors-safelisted.any.worker.html 10/12
+  - Need CORS-preflight for accept-language/ header: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - Need CORS-preflight for content-language/ header: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+fetch/api/cors/cors-preflight-redirect.any.html 10/10
+fetch/api/cors/cors-preflight-redirect.any.worker.html 10/10
+fetch/api/cors/cors-preflight-referrer.any.html 0/12
+  - Referrer policy: no-referrer and referrer: default: assert_equals: Request's referrer is correct expected "" but got "http://web-platform.test:8000/"
+  - Referrer policy: no-referrer and referrer: 'myreferrer': assert_equals: Request's referrer is correct expected "" but got "http://web-platform.test:8000/"
+  - Referrer policy: "" and referrer: default: assert_equals: Preflight's referrer is correct expected "http://web-platform.test:8000/" but got ""
+  - and 9 more
+fetch/api/cors/cors-preflight-referrer.any.worker.html 0/12
+  - Referrer policy: no-referrer and referrer: default: assert_equals: Request's referrer is correct expected "" but got "http://web-platform.test:8000/"
+  - Referrer policy: no-referrer and referrer: 'myreferrer': assert_equals: Request's referrer is correct expected "" but got "http://web-platform.test:8000/"
+  - Referrer policy: "" and referrer: default: assert_equals: Preflight's referrer is correct expected "http://web-platform.test:8000/" but got ""
+  - and 9 more
+fetch/api/cors/cors-preflight-response-validation.any.html 0/2
+  - Preflight response with a bad Access-Control-Allow-Headers: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Preflight response with a bad Access-Control-Allow-Methods: assert_unreached: Should have rejected: undefined Reached unreachable code
+fetch/api/cors/cors-preflight-response-validation.any.worker.html 0/2
+  - Preflight response with a bad Access-Control-Allow-Headers: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Preflight response with a bad Access-Control-Allow-Methods: assert_unreached: Should have rejected: undefined Reached unreachable code
+fetch/api/cors/cors-preflight-safelist-value-size.any.html 4/5
+  - Combined safelisted value size of 1024 bytes does not need a CORS-preflight: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+fetch/api/cors/cors-preflight-safelist-value-size.any.worker.html 4/5
+  - Combined safelisted value size of 1024 bytes does not need a CORS-preflight: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+fetch/api/cors/cors-preflight-star.any.html 34/34
+fetch/api/cors/cors-preflight-star.any.worker.html 34/34
+fetch/api/cors/cors-preflight-status.any.html 27/27 [error: 1 duplicate test name: "Preflight answered with status "]
+fetch/api/cors/cors-preflight-status.any.worker.html 27/27
+fetch/api/cors/cors-preflight-unterminated-body.any.html 1/1
+fetch/api/cors/cors-preflight-unterminated-body.any.worker.html 1/1
+fetch/api/cors/cors-preflight.any.html 20/22
+  - CORS [GET] [several headers], server allows: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - CORS [PUT] [several headers], server allows: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+fetch/api/cors/cors-preflight.any.worker.html 20/22
+  - CORS [GET] [several headers], server allows: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - CORS [PUT] [several headers], server allows: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+fetch/api/cors/cors-redirect-credentials.any.html 50/65
+  - Redirect 301 from remote to same origin with user and password: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Redirect 301 from remote to same origin with user: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Redirect 301 from remote to same origin with password: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 12 more
+fetch/api/cors/cors-redirect-credentials.any.worker.html 50/65
+  - Redirect 301 from remote to same origin with user and password: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Redirect 301 from remote to same origin with user: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Redirect 301 from remote to same origin with password: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 12 more
+fetch/api/cors/cors-redirect-preflight.any.html 40/40
+fetch/api/cors/cors-redirect-preflight.any.worker.html 40/40
+fetch/api/cors/cors-redirect.any.html 20/20
+fetch/api/cors/cors-redirect.any.worker.html 20/20
+fetch/api/cors/data-url-iframe.html 3/3
+fetch/api/cors/data-url-shared-worker.html 2/3
+  - fetching "top.txt" without ACAO should be rejected.: assert_equals: expected "rejected" but got "allowed"
+fetch/api/cors/data-url-worker.html 2/3
+  - fetching "top.txt" without ACAO should be rejected.: assert_equals: expected "rejected" but got "allowed"
+fetch/api/cors/sandboxed-iframe.html 0/1 [timeout]
+  - CORS with sandboxed iframe: Test timed out
+fetch/api/credentials/authentication-basic.any.html 4/4
+fetch/api/credentials/authentication-basic.any.worker.html 4/4
+fetch/api/credentials/authentication-redirection-stored-credentials.window.html 0/2 [error: Error: Unexpected status 401]
+  - Stored credentials are sent after a same-origin redirect with credentials "include": 
+  - Stored credentials are not sent after a same-origin redirect with credentials "omit": 
+fetch/api/credentials/authentication-redirection.any.html 3/3
+fetch/api/credentials/authentication-redirection.any.worker.html 3/3
+fetch/api/credentials/cookies.any.html 7/7
+fetch/api/credentials/cookies.any.worker.html 7/7
+fetch/api/headers/header-setcookie.any.html 23/24
+  - Set-Cookie is a forbidden response header: assert_array_equals: lengths differ, expected array [] length 0, got ["foo=bar"] length 1
+fetch/api/headers/header-setcookie.any.worker.html 23/24
+  - Set-Cookie is a forbidden response header: assert_array_equals: lengths differ, expected array [] length 0, got ["foo=bar"] length 1
+fetch/api/headers/header-values-last-event-id.any.html 1/1
+fetch/api/headers/header-values-last-event-id.any.worker.html 1/1
+fetch/api/headers/header-values-normalize.any.html 8/62
+  - XMLHttpRequest with value %01: assert_unreached: XHR should not fail Reached unreachable code
+  - fetch() with value %01: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - XMLHttpRequest with value %02: assert_unreached: XHR should not fail Reached unreachable code
+  - and 51 more
+fetch/api/headers/header-values-normalize.any.worker.html 5/31
+  - fetch() with value %01: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - fetch() with value %02: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - fetch() with value %03: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - and 23 more
+fetch/api/headers/header-values.any.html 6/8
+  - XMLHttpRequest with all valid values: assert_unreached: XHR should not fail Reached unreachable code
+  - fetch() with all valid values: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+fetch/api/headers/header-values.any.worker.html 3/4
+  - fetch() with all valid values: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+fetch/api/headers/headers-basic.any.html 20/23
+  - Create headers with existing headers with custom iterator: assert_equals: expected (string) "test" but got (object) null
+  - Check append method: assert_equals: name: name5 has value: undefined expected "undefined" but got ""
+  - Check set method: assert_equals: name: name5 has value: undefined expected "undefined" but got ""
+fetch/api/headers/headers-basic.any.worker.html 20/23
+  - Create headers with existing headers with custom iterator: assert_equals: expected (string) "test" but got (object) null
+  - Check append method: assert_equals: name: name5 has value: undefined expected "undefined" but got ""
+  - Check set method: assert_equals: name: name5 has value: undefined expected "undefined" but got ""
+fetch/api/headers/headers-casing.any.html 4/4
+fetch/api/headers/headers-casing.any.worker.html 4/4
+fetch/api/headers/headers-combine.any.html 6/6
+fetch/api/headers/headers-combine.any.worker.html 6/6
+fetch/api/headers/headers-errors.any.html 18/18
+fetch/api/headers/headers-errors.any.worker.html 18/18
+fetch/api/headers/headers-forbidden-override.any.html 18/90
+  - header x-http-method-override is forbidden to use value TRACE: assert_false: expected false got true
+  - header x-http-method is forbidden to use value TRACE: assert_false: expected false got true
+  - header x-method-override is forbidden to use value TRACE: assert_false: expected false got true
+  - and 69 more
+fetch/api/headers/headers-forbidden-override.any.worker.html 18/90
+  - header x-http-method-override is forbidden to use value TRACE: assert_false: expected false got true
+  - header x-http-method is forbidden to use value TRACE: assert_false: expected false got true
+  - header x-method-override is forbidden to use value TRACE: assert_false: expected false got true
+  - and 69 more
+fetch/api/headers/headers-no-cors.any.html 1/27
+  - "no-cors" Headers object cannot have accept set to sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss: assert_equals: 1 expected "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss" but got "sssssssssssssssssssssssssssssssssss
+  - "no-cors" Headers object cannot have accept-language set to ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss: assert_equals: 1 expected "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss" but got "sssssssssssssssssssssssssssssssssss
+  - "no-cors" Headers object cannot have content-language set to sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss: assert_equals: 1 expected "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss" but got "sssssssssssssssssssssssssssssssssss
+  - and 23 more
+fetch/api/headers/headers-no-cors.any.worker.html 1/27
+  - "no-cors" Headers object cannot have accept set to sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss: assert_equals: 1 expected "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss" but got "sssssssssssssssssssssssssssssssssss
+  - "no-cors" Headers object cannot have accept-language set to ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss: assert_equals: 1 expected "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss" but got "sssssssssssssssssssssssssssssssssss
+  - "no-cors" Headers object cannot have content-language set to sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss: assert_equals: 1 expected "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss" but got "sssssssssssssssssssssssssssssssssss
+  - and 23 more
+fetch/api/headers/headers-normalize.any.html 3/3
+fetch/api/headers/headers-normalize.any.worker.html 3/3
+fetch/api/headers/headers-record.any.html 3/13
+  - Basic operation with one property: assert_equals: expected 4 but got 5
+  - Basic operation with one property and a proto: assert_equals: expected 4 but got 5
+  - Correct operation ordering with two properties: assert_equals: expected 6 but got 7
+  - and 7 more
+fetch/api/headers/headers-record.any.worker.html 3/13
+  - Basic operation with one property: assert_equals: expected 4 but got 5
+  - Basic operation with one property and a proto: assert_equals: expected 4 but got 5
+  - Correct operation ordering with two properties: assert_equals: expected 6 but got 7
+  - and 7 more
+fetch/api/headers/headers-structure.any.html 8/8
+fetch/api/headers/headers-structure.any.worker.html 8/8
+fetch/api/idlharness.https.any.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/dom.idl."
+fetch/api/idlharness.https.any.worker.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/fetch.idl."
+fetch/api/policies/csp-blocked-worker.html 1/1
+fetch/api/policies/csp-blocked.html 1/1
+fetch/api/policies/referrer-no-referrer-service-worker.https.html 0/1
+  - Fetch in service worker: referrer with no-referrer policy: cannot read property 'getRegistration' of undefined
+fetch/api/policies/referrer-no-referrer-worker.html 1/1
+fetch/api/policies/referrer-no-referrer.html 1/1
+fetch/api/policies/referrer-origin-service-worker.https.html 0/1
+  - Fetch in service worker: referrer with no-referrer policy: cannot read property 'getRegistration' of undefined
+fetch/api/policies/referrer-origin-when-cross-origin-service-worker.https.html 0/1
+  - Fetch in service worker: referrer with origin-when-cross-origin policy: cannot read property 'getRegistration' of undefined
+fetch/api/policies/referrer-origin-when-cross-origin-worker.html 1/1
+fetch/api/policies/referrer-origin-when-cross-origin.html 1/1
+fetch/api/policies/referrer-origin-worker.html 0/2
+  - Request's referrer is origin: assert_equals: request's referrer is http://web-platform.test:8000/ expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/fetch/api/policies/referrer-origin-worker.html"
+  - Cross-origin referrer is overridden by client origin: assert_equals: request's referrer is http://web-platform.test:8000/ expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/fetch/api/policies/referrer-origin-worker.html"
+fetch/api/policies/referrer-origin.html 0/2
+  - Request's referrer is origin: assert_equals: request's referrer is http://web-platform.test:8000/ expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/fetch/api/policies/referrer-origin.html"
+  - Cross-origin referrer is overridden by client origin: assert_equals: request's referrer is http://web-platform.test:8000/ expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/fetch/api/policies/referrer-origin.html"
+fetch/api/policies/referrer-unsafe-url-service-worker.https.html 0/1
+  - Fetch in worker: referrer with unsafe-url policy: cannot read property 'getRegistration' of undefined
+fetch/api/policies/referrer-unsafe-url-worker.html 0/1
+  - Request's referrer is the full url of current document/worker: assert_equals: request's referrer is http://web-platform.test:8000/fetch/api/policies/referrer-unsafe-url.js expected "http://web-platform.test:8000/fetch/api/policies/referrer-unsafe-url.js" but got 
+fetch/api/policies/referrer-unsafe-url.html 1/1
+fetch/api/redirect/redirect-back-to-original-origin.any.html 2/2
+fetch/api/redirect/redirect-back-to-original-origin.any.worker.html 2/2
+fetch/api/redirect/redirect-count.any.html 10/10
+fetch/api/redirect/redirect-count.any.worker.html 10/10
+fetch/api/redirect/redirect-empty-location.any.html 11/11
+fetch/api/redirect/redirect-empty-location.any.worker.html 11/11
+fetch/api/redirect/redirect-keepalive.any.html 8/12
+  - [keepalive][new window][unload] same-origin redirect: assert_equals: token should be on (stashed). expected (string) "on" but got (object) null
+  - [keepalive][new window][unload] same-origin redirect + preflight: assert_equals: token should be on (stashed). expected (string) "on" but got (object) null
+  - [keepalive][new window][unload] cross-origin redirect: assert_equals: token should be on (stashed). expected (string) "on" but got (object) null
+  - and 1 more
+fetch/api/redirect/redirect-keepalive.https.any.html 0/1 [timeout]
+  - [keepalive][iframe][load] mixed content redirect; setting up: Test timed out
+fetch/api/redirect/redirect-location.any.html 50/55
+  - Redirect 301 in "manual" mode without location: assert_equals: Response's status is 0 expected 0 but got 301
+  - Redirect 302 in "manual" mode without location: assert_equals: Response's status is 0 expected 0 but got 302
+  - Redirect 303 in "manual" mode without location: assert_equals: Response's status is 0 expected 0 but got 303
+  - and 2 more
+fetch/api/redirect/redirect-location.any.worker.html 50/55
+  - Redirect 301 in "manual" mode without location: assert_equals: Response's status is 0 expected 0 but got 301
+  - Redirect 302 in "manual" mode without location: assert_equals: Response's status is 0 expected 0 but got 302
+  - Redirect 303 in "manual" mode without location: assert_equals: Response's status is 0 expected 0 but got 303
+  - and 2 more
+fetch/api/redirect/redirect-method.any.html 15/15
+fetch/api/redirect/redirect-method.any.worker.html 15/15
+fetch/api/redirect/redirect-mode.any.html 60/61
+  - manual redirect with a CORS error should be rejected: assert_unreached: Should have rejected: undefined Reached unreachable code
+fetch/api/redirect/redirect-mode.any.worker.html 60/61
+  - manual redirect with a CORS error should be rejected: assert_unreached: Should have rejected: undefined Reached unreachable code
+fetch/api/redirect/redirect-origin.any.html 38/40
+  - [POST] Redirect 307 Same origin to same origin: assert_equals: Check origin header expected (object) null but got (string) "http://web-platform.test:8000"
+  - [POST] Redirect 308 Same origin to same origin: assert_equals: Check origin header expected (object) null but got (string) "http://web-platform.test:8000"
+fetch/api/redirect/redirect-origin.any.worker.html 38/40
+  - [POST] Redirect 307 Same origin to same origin: assert_equals: Check origin header expected (object) null but got (string) "http://web-platform.test:8000"
+  - [POST] Redirect 308 Same origin to same origin: assert_equals: Check origin header expected (object) null but got (string) "http://web-platform.test:8000"
+fetch/api/redirect/redirect-referrer-override.any.html 57/128
+  - Same origin redirection, no-referrer init, no-referrer redirect header : assert_equals: Check referrer header expected (object) null but got (string) "http://web-platform.test:8000/fetch/api/redirect/redirect-referrer-override.any.html"
+  - Cross origin redirection, no-referrer init, no-referrer redirect header : assert_equals: Check referrer header expected (object) null but got (string) "http://web-platform.test:8000/"
+  - Same origin redirection, no-referrer init, no-referrer-when-downgrade redirect header : assert_equals: Check referrer header expected (object) null but got (string) "http://web-platform.test:8000/fetch/api/redirect/redirect-referrer-override.any.html"
+  - and 68 more
+fetch/api/redirect/redirect-referrer-override.any.worker.html 32/128
+  - Same origin redirection, no-referrer init, no-referrer redirect header : assert_equals: Check referrer header expected (object) null but got (string) "http://web-platform.test:8000/fetch/api/redirect/redirect-referrer-override.any.worker.html"
+  - Cross origin redirection, no-referrer init, no-referrer redirect header : assert_equals: Check referrer header expected (object) null but got (string) "http://web-platform.test:8000/"
+  - Same origin redirection, no-referrer init, no-referrer-when-downgrade redirect header : assert_equals: Check referrer header expected (object) null but got (string) "http://web-platform.test:8000/fetch/api/redirect/redirect-referrer-override.any.worker.html"
+  - and 93 more
+fetch/api/redirect/redirect-referrer.any.html 18/32
+  - Same origin redirection, empty init, origin redirect header : assert_equals: Check referrer header expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/fetch/api/redirect/redirect-referrer.any.html"
+  - Same origin redirection, empty init, no-referrer redirect header : assert_equals: Check referrer header expected (object) null but got (string) "http://web-platform.test:8000/fetch/api/redirect/redirect-referrer.any.html"
+  - Same origin redirection, empty init, strict-origin redirect header : assert_equals: Check referrer header expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/fetch/api/redirect/redirect-referrer.any.html"
+  - and 11 more
+fetch/api/redirect/redirect-referrer.any.worker.html 8/32
+  - Same origin redirection, empty init, unsafe-url redirect header : assert_equals: Check referrer header expected "http://web-platform.test:8000/fetch/api/redirect/redirect-referrer.any.worker.js" but got "http://web-platform.test:8000/fetch/api/redirect/redirect-refe
+  - Same origin redirection, empty init, no-referrer-when-downgrade redirect header : assert_equals: Check referrer header expected "http://web-platform.test:8000/fetch/api/redirect/redirect-referrer.any.worker.js" but got "http://web-platform.test:8000/fetch/api/redirect/redirect-refe
+  - Same origin redirection, empty init, same-origin redirect header : assert_equals: Check referrer header expected "http://web-platform.test:8000/fetch/api/redirect/redirect-referrer.any.worker.js" but got "http://web-platform.test:8000/fetch/api/redirect/redirect-refe
+  - and 21 more
+fetch/api/redirect/redirect-schemes.any.html 6/6
+fetch/api/redirect/redirect-schemes.any.worker.html 6/6
+fetch/api/redirect/redirect-to-dataurl.any.html 5/5
+fetch/api/redirect/redirect-to-dataurl.any.worker.html 5/5
+fetch/api/request/destination/fetch-destination-frame.https.html 0/2
+  - Initialize global state: cannot read property 'getRegistration' of undefined
+  - frame fetches with a "frame" Request.destination: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'appendChild' of null"
+fetch/api/request/destination/fetch-destination-iframe.https.html 0/2
+  - Initialize global state: cannot read property 'getRegistration' of undefined
+  - iframe fetches with a "iframe" Request.destination: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'appendChild' of null"
+fetch/api/request/destination/fetch-destination-no-load-event.https.html 0/9
+  - Initialize global state: cannot read property 'getRegistration' of undefined
+  - Background image fetches with an "image" Request.destination: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'contentWindow' of undefined"
+  - SVG use element fetches with an "image" Request.destination: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'contentWindow' of undefined"
+  - and 6 more
+fetch/api/request/destination/fetch-destination-prefetch.https.html 0/2
+  - Initialize global state: cannot read property 'getRegistration' of undefined
+  - HTMLLinkElement with rel=prefetch fetches with an empty string Request.destination: assert_unreached: Fetch errored. Reached unreachable code
+fetch/api/request/destination/fetch-destination-worker.https.html 0/3
+  - Initialize global state: cannot read property 'getRegistration' of undefined
+  - DedicatedWorker fetches with a "worker" Request.destination: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'contentWindow' of undefined"
+  - SharedWorker fetches with a "sharedworker" Request.destination: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'contentWindow' of undefined"
+fetch/api/request/destination/fetch-destination.https.html 0/30
+  - Initialize global state: cannot read property 'getRegistration' of undefined
+  - HTMLImageElement fetches with an "image" Request.destination: assert_unreached: Fetch errored. Reached unreachable code
+  - HTMLImageElement with srcset attribute fetches with an "image" Request.destination: assert_unreached: Fetch errored. Reached unreachable code
+  - and 27 more
+fetch/api/request/forbidden-method.any.html 6/6
+fetch/api/request/forbidden-method.any.worker.html 6/6
+fetch/api/request/multi-globals/construct-in-detached-frame.window.html 1/1
+fetch/api/request/multi-globals/url-parsing.html 1/1
+fetch/api/request/request-bad-port.any.html 83/84
+  - Request on a port that is not bad should succeed through the proxy.: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+fetch/api/request/request-bad-port.any.worker.html 83/84
+  - Request on a port that is not bad should succeed through the proxy.: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+fetch/api/request/request-cache-default-conditional.any.html 20/40
+  - RequestCache "default" mode with an If-Modified-Since header (following a request without additional headers) is treated similarly to "no-store" with : assert_array_equals: expected property 0 to be 304 but got 200 (expected array [304, "Not Modified"] got [200, "OK"])
+  - RequestCache "default" mode with an If-Modified-Since header (following a request without additional headers) is treated similarly to "no-store" with : assert_equals: expected 2 but got 1
+  - RequestCache "default" mode with an If-Modified-Since header (following a request without additional headers) is treated similarly to "no-store" with : assert_array_equals: expected property 0 to be 304 but got 200 (expected array [304, "Not Modified"] got [200, "OK"])
+  - and 17 more
+fetch/api/request/request-cache-default-conditional.any.worker.html 20/40
+  - RequestCache "default" mode with an If-Modified-Since header (following a request without additional headers) is treated similarly to "no-store" with : assert_array_equals: expected property 0 to be 304 but got 200 (expected array [304, "Not Modified"] got [200, "OK"])
+  - RequestCache "default" mode with an If-Modified-Since header (following a request without additional headers) is treated similarly to "no-store" with : assert_equals: expected 2 but got 1
+  - RequestCache "default" mode with an If-Modified-Since header (following a request without additional headers) is treated similarly to "no-store" with : assert_array_equals: expected property 0 to be 304 but got 200 (expected array [304, "Not Modified"] got [200, "OK"])
+  - and 17 more
+fetch/api/request/request-cache-default.any.html 8/8
+fetch/api/request/request-cache-default.any.worker.html 8/8
+fetch/api/request/request-cache-force-cache.any.html 16/16
+fetch/api/request/request-cache-force-cache.any.worker.html 16/16
+fetch/api/request/request-cache-no-cache.any.html 4/4
+fetch/api/request/request-cache-no-cache.any.worker.html 4/4
+fetch/api/request/request-cache-no-store.any.html 8/8
+fetch/api/request/request-cache-no-store.any.worker.html 8/8
+fetch/api/request/request-cache-only-if-cached.any.html 10/14
+  - RequestCache "only-if-cached" (with "same-origin") uses cached same-origin redirects to same-origin content with Etag and fresh response: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - RequestCache "only-if-cached" (with "same-origin") uses cached same-origin redirects to same-origin content with Last-Modified and fresh response: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - RequestCache "only-if-cached" (with "same-origin") uses cached same-origin redirects to same-origin content with Etag and stale response: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - and 1 more
+fetch/api/request/request-cache-only-if-cached.any.worker.html 10/14
+  - RequestCache "only-if-cached" (with "same-origin") uses cached same-origin redirects to same-origin content with Etag and fresh response: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - RequestCache "only-if-cached" (with "same-origin") uses cached same-origin redirects to same-origin content with Last-Modified and fresh response: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - RequestCache "only-if-cached" (with "same-origin") uses cached same-origin redirects to same-origin content with Etag and stale response: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - and 1 more
+fetch/api/request/request-cache-reload.any.html 12/12
+fetch/api/request/request-cache-reload.any.worker.html 12/12
+fetch/api/request/request-clone-readable-stream-body.any.html 1/1
+fetch/api/request/request-clone-readable-stream-body.any.worker.html 1/1
+fetch/api/request/request-clone.sub.html 2/2
+fetch/api/request/request-constructor-init-body-override.any.html 2/2
+fetch/api/request/request-constructor-init-body-override.any.worker.html 2/2
+fetch/api/request/request-consume-empty.any.html 12/14
+  - Consume request's body as formData with correct multipart type (error case): assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Consume empty FormData request body as text: assert_equals: Resolved value should be empty expected 0 but got 45
+fetch/api/request/request-consume-empty.any.worker.html 12/14
+  - Consume request's body as formData with correct multipart type (error case): assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Consume empty FormData request body as text: assert_equals: Resolved value should be empty expected 0 but got 45
+fetch/api/request/request-consume.any.html 45/45
+fetch/api/request/request-consume.any.worker.html 45/45
+fetch/api/request/request-disturbed.any.html 7/9
+  - Input request used for creating new request became disturbed: assert_true: bodyUsed is true when request is disturbed expected true got false
+  - Request construction failure should not set "bodyUsed": assert_throws_js: A get request may not have body. function "function() { new Request(req, {method: 'GET'}); }" did not throw
+fetch/api/request/request-disturbed.any.worker.html 7/9
+  - Input request used for creating new request became disturbed: assert_true: bodyUsed is true when request is disturbed expected true got false
+  - Request construction failure should not set "bodyUsed": assert_throws_js: A get request may not have body. function "function() { new Request(req, {method: 'GET'}); }" did not throw
+fetch/api/request/request-error.any.html 15/22
+  - RequestInit's window is not null: assert_throws_js: Expect TypeError exception function "() => new Request(...args)" did not throw
+  - RequestInit's referrer is invalid: assert_throws_js: Expect TypeError exception function "() => new Request(...args)" did not throw
+  - RequestInit's mode is no-cors and method is not simple: assert_throws_js: Expect TypeError exception function "() => new Request(...args)" did not throw
+  - and 4 more
+fetch/api/request/request-error.any.worker.html 15/22
+  - RequestInit's window is not null: assert_throws_js: Expect TypeError exception function "() => new Request(...args)" did not throw
+  - RequestInit's referrer is invalid: assert_throws_js: Expect TypeError exception function "() => new Request(...args)" did not throw
+  - RequestInit's mode is no-cors and method is not simple: assert_throws_js: Expect TypeError exception function "() => new Request(...args)" did not throw
+  - and 4 more
+fetch/api/request/request-headers.any.html 52/61
+  - Adding invalid no-cors request header "Content-Type: KO": assert_equals: expected (object) null but got (string) "KO"
+  - Adding invalid no-cors request header "Potato: KO": assert_equals: expected (object) null but got (string) "KO"
+  - Adding invalid no-cors request header "proxy: KO": assert_equals: expected (object) null but got (string) "KO"
+  - and 6 more
+fetch/api/request/request-headers.any.worker.html 52/61
+  - Adding invalid no-cors request header "Content-Type: KO": assert_equals: expected (object) null but got (string) "KO"
+  - Adding invalid no-cors request header "Potato: KO": assert_equals: expected (object) null but got (string) "KO"
+  - Adding invalid no-cors request header "proxy: KO": assert_equals: expected (object) null but got (string) "KO"
+  - and 6 more
+fetch/api/request/request-init-001.sub.html 51/53
+  - Check referrer init value of /relative/ressource and associated getter: assert_equals: Expect request's referrer is http://web-platform.test:8000/relative/ressource when initialized with /relative/ressource expected "http://web-platform.test:8000/relative/ressource" but g
+  - Check referrer init value of http://test.url and associated getter: assert_equals: Expect request's referrer is about:client when initialized with http://test.url expected "about:client" but got "http://test.url"
+fetch/api/request/request-init-002.any.html 8/8
+fetch/api/request/request-init-002.any.worker.html 8/8
+fetch/api/request/request-init-003.sub.html 4/4
+fetch/api/request/request-init-contenttype.any.html 18/18
+fetch/api/request/request-init-contenttype.any.worker.html 18/18
+fetch/api/request/request-init-priority.any.html 6/8
+  - new Request() throws a TypeError if any of RequestInit's members' values are invalid: assert_throws_js: a new Request() must throw a TypeError if RequestInit's priority is an invalid value function "() => {     new Request("", {priority: 'invalid'});   }" did not throw
+  - fetch() with an invalid priority returns a rejected promise with a TypeError: assert_unreached: Should have rejected: undefined Reached unreachable code
+fetch/api/request/request-init-priority.any.worker.html 6/8
+  - new Request() throws a TypeError if any of RequestInit's members' values are invalid: assert_throws_js: a new Request() must throw a TypeError if RequestInit's priority is an invalid value function "() => {     new Request("", {priority: 'invalid'});   }" did not throw
+  - fetch() with an invalid priority returns a rejected promise with a TypeError: assert_unreached: Should have rejected: undefined Reached unreachable code
+fetch/api/request/request-init-stream.any.html 13/23
+  - Constructing a Request with a stream on which getReader() is called: assert_throws_js: function "() => new Request("...", { method, body, duplex })" did not throw
+  - Constructing a Request with a stream on which read() is called: assert_throws_js: function "() => new Request("...", { method, body, duplex })" did not throw
+  - Constructing a Request with a stream on which read() and releaseLock() are called: assert_throws_js: function "() => new Request("...", { method, body, duplex })" did not throw
+  - and 7 more
+fetch/api/request/request-init-stream.any.worker.html 13/23
+  - Constructing a Request with a stream on which getReader() is called: assert_throws_js: function "() => new Request("...", { method, body, duplex })" did not throw
+  - Constructing a Request with a stream on which read() is called: assert_throws_js: function "() => new Request("...", { method, body, duplex })" did not throw
+  - Constructing a Request with a stream on which read() and releaseLock() are called: assert_throws_js: function "() => new Request("...", { method, body, duplex })" did not throw
+  - and 7 more
+fetch/api/request/request-keepalive-quota.html?include=fast 2/3
+  - A Keep-Alive fetch() with a body over the Quota Limit should reject.: assert_unreached: Should have rejected: undefined Reached unreachable code
+fetch/api/request/request-keepalive-quota.html?include=slow-1 1/1
+fetch/api/request/request-keepalive-quota.html?include=slow-2 0/1
+  - A Keep-Alive fetch() should return only its allocated Quota upon promise resolution.: assert_unreached: Should have rejected: undefined Reached unreachable code
+fetch/api/request/request-keepalive-quota.html?include=slow-3 0/1
+  - A Keep-Alive fetch() should not be allowed if the Quota is used up.: assert_unreached: Should have rejected: undefined Reached unreachable code
+fetch/api/request/request-keepalive.any.html 1/2
+  - keepalive flag with stream body: assert_throws_js: function "() => {new Request('/', init)}" did not throw
+fetch/api/request/request-keepalive.any.worker.html 1/2
+  - keepalive flag with stream body: assert_throws_js: function "() => {new Request('/', init)}" did not throw
+fetch/api/request/request-reset-attributes.https.html 0/3
+  - Request.isReloadNavigation is reset with non-empty RequestInit: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistration' of undefined"
+  - Request.isHistoryNavigation is reset with non-empty RequestInit: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistration' of undefined"
+  - Request.mode is reset with non-empty RequestInit when it's "navigate": promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistration' of undefined"
+fetch/api/request/request-structure.any.html 22/24
+  - Check isReloadNavigation attribute: assert_true: request has isReloadNavigation attribute expected true got false
+  - Check isHistoryNavigation attribute: assert_true: request has isHistoryNavigation attribute expected true got false
+fetch/api/request/request-structure.any.worker.html 22/24
+  - Check isReloadNavigation attribute: assert_true: request has isReloadNavigation attribute expected true got false
+  - Check isHistoryNavigation attribute: assert_true: request has isHistoryNavigation attribute expected true got false
+fetch/api/request/url-encoding.html 2/2
+fetch/api/response/json.any.html 2/2
+fetch/api/response/json.any.worker.html 2/2
+fetch/api/response/multi-globals/url-parsing.html 1/1
+fetch/api/response/response-arraybuffer-realm.window.html 0/1
+  - realm of the ArrayBuffer from Response arrayBuffer(): promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'stream' of undefined"
+fetch/api/response/response-blob-realm.any.html 0/1
+  - realm of the Uint8Array from Response bytes(): promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'stream' of undefined"
+fetch/api/response/response-body-read-task-handling.html 2/2
+fetch/api/response/response-body-stashed-chunk.html 1/1
+fetch/api/response/response-cancel-stream.any.html 7/7
+fetch/api/response/response-cancel-stream.any.worker.html 7/7
+fetch/api/response/response-clone-iframe.window.html 1/1
+fetch/api/response/response-clone.any.html 4/21 [timeout]
+  - Check cloned response's body: assert_array_equals: Retrieve and verify stream lengths differ, expected array object "84,104,105,115,32,105,115,32,114,101,115,112,111,110,115,101,32,98,111,100,121" length 21, got object "" length 0
+  - Cloned responses should provide the same data: Test timed out
+  - Cancelling stream should not affect cloned one: 
+  - and 14 more
+fetch/api/response/response-clone.any.worker.html 4/21 [timeout]
+  - Check cloned response's body: assert_array_equals: Retrieve and verify stream lengths differ, expected array object "84,104,105,115,32,105,115,32,114,101,115,112,111,110,115,101,32,98,111,100,121" length 21, got object "" length 0
+  - Cloned responses should provide the same data: Test timed out
+  - Cancelling stream should not affect cloned one: 
+  - and 14 more
+fetch/api/response/response-consume-empty.any.html 12/14
+  - Consume response's body as formData with correct multipart type (error case): assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Consume empty FormData response body as text: assert_equals: Resolved value should be empty expected 0 but got 45
+fetch/api/response/response-consume-empty.any.worker.html 12/14
+  - Consume response's body as formData with correct multipart type (error case): assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Consume empty FormData response body as text: assert_equals: Resolved value should be empty expected 0 but got 45
+fetch/api/response/response-consume-stream.any.html 14/15
+  - Read blob response's body as readableStream with mode=byob: assert_array_equals: Retrieve and verify stream lengths differ, expected array object "32,105,115,32,114,101,115,112,111,110,115,101,39,115,32,98,111,100,121,34" length 25, got object "" length 0
+fetch/api/response/response-consume-stream.any.worker.html 14/15
+  - Read blob response's body as readableStream with mode=byob: assert_array_equals: Retrieve and verify stream lengths differ, expected array object "32,105,115,32,114,101,115,112,111,110,115,101,39,115,32,98,111,100,121,34" length 25, got object "" length 0
+fetch/api/response/response-consume.html 29/40
+  - Consume response's body: from text with correct multipart type to formData: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - Consume response's body: from text with correct multipart type to formData with BOM: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - Consume response's body: from blob with correct multipart type to formData: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - and 8 more
+fetch/api/response/response-error-from-stream.any.html 14/14
+fetch/api/response/response-error-from-stream.any.worker.html 14/14
+fetch/api/response/response-error.any.html 8/10
+  - Throws TypeError when responseInit's statusText is  : assert_throws_js: Expect TypeError exception   function "function() { new Response("", { "statusText" : statusText }); }" did not throw
+  - Throws TypeError when responseInit's statusText is Ā: assert_throws_js: Expect TypeError exception Ā function "function() { new Response("", { "statusText" : statusText }); }" did not throw
+fetch/api/response/response-error.any.worker.html 8/10
+  - Throws TypeError when responseInit's statusText is  : assert_throws_js: Expect TypeError exception   function "function() { new Response("", { "statusText" : statusText }); }" did not throw
+  - Throws TypeError when responseInit's statusText is Ā: assert_throws_js: Expect TypeError exception Ā function "function() { new Response("", { "statusText" : statusText }); }" did not throw
+fetch/api/response/response-form-data.html 13/14
+  - Validate buggy form data - boundary: assert_unreached: Should have rejected: undefined Reached unreachable code
+fetch/api/response/response-from-stream.any.html 0/3
+  - Constructing a Response with a stream on which getReader() is called: assert_throws_js: function "() => new Response(stream)" did not throw
+  - Constructing a Response with a stream on which read() is called: assert_throws_js: function "() => new Response(stream)" did not throw
+  - Constructing a Response with a stream on which read() and releaseLock() are called: assert_throws_js: function "() => new Response(stream)" did not throw
+fetch/api/response/response-from-stream.any.worker.html 0/3
+  - Constructing a Response with a stream on which getReader() is called: assert_throws_js: function "() => new Response(stream)" did not throw
+  - Constructing a Response with a stream on which read() is called: assert_throws_js: function "() => new Response(stream)" did not throw
+  - Constructing a Response with a stream on which read() and releaseLock() are called: assert_throws_js: function "() => new Response(stream)" did not throw
+fetch/api/response/response-headers-guard.any.html 1/1
+fetch/api/response/response-headers-guard.any.worker.html 1/1
+fetch/api/response/response-init-001.any.html 9/9
+fetch/api/response/response-init-001.any.worker.html 9/9
+fetch/api/response/response-init-002.any.html 8/8
+fetch/api/response/response-init-002.any.worker.html 8/8
+fetch/api/response/response-init-contenttype.any.html 18/18
+fetch/api/response/response-init-contenttype.any.worker.html 18/18
+fetch/api/response/response-static-error.any.html 2/2
+fetch/api/response/response-static-error.any.worker.html 2/2
+fetch/api/response/response-static-json.any.html 16/16
+fetch/api/response/response-static-json.any.worker.html 16/16
+fetch/api/response/response-static-redirect.any.html 11/11
+fetch/api/response/response-static-redirect.any.worker.html 11/11
+fetch/api/response/response-stream-bad-chunk.any.html 6/6
+fetch/api/response/response-stream-bad-chunk.any.worker.html 6/6
+fetch/api/response/response-stream-disturbed-1.any.html 12/12
+fetch/api/response/response-stream-disturbed-1.any.worker.html 12/12
+fetch/api/response/response-stream-disturbed-2.any.html 12/12
+fetch/api/response/response-stream-disturbed-2.any.worker.html 12/12
+fetch/api/response/response-stream-disturbed-3.any.html 12/12
+fetch/api/response/response-stream-disturbed-3.any.worker.html 12/12
+fetch/api/response/response-stream-disturbed-4.any.html 12/12
+fetch/api/response/response-stream-disturbed-4.any.worker.html 12/12
+fetch/api/response/response-stream-disturbed-5.any.html 4/12
+  - Getting a body reader after consuming as blob (body source: fetch): assert_throws_js: function "function () {           response.body.getReader();         }" did not throw
+  - Getting a body reader after consuming as text (body source: fetch): assert_throws_js: function "function () {           response.body.getReader();         }" did not throw
+  - Getting a body reader after consuming as json (body source: fetch): assert_throws_js: function "function () {           response.body.getReader();         }" did not throw
+  - and 5 more
+fetch/api/response/response-stream-disturbed-5.any.worker.html 4/12
+  - Getting a body reader after consuming as blob (body source: fetch): assert_throws_js: function "function () {           response.body.getReader();         }" did not throw
+  - Getting a body reader after consuming as text (body source: fetch): assert_throws_js: function "function () {           response.body.getReader();         }" did not throw
+  - Getting a body reader after consuming as json (body source: fetch): assert_throws_js: function "function () {           response.body.getReader();         }" did not throw
+  - and 5 more
+fetch/api/response/response-stream-disturbed-6.any.html 5/5
+fetch/api/response/response-stream-disturbed-6.any.worker.html 5/5
+fetch/api/response/response-stream-disturbed-by-pipe.any.html 2/2
+fetch/api/response/response-stream-disturbed-by-pipe.any.worker.html 2/2
+fetch/api/response/response-stream-with-broken-then.any.html 1/6
+  - Attempt to inject {done: false, value: bye} via Object.prototype.then.: assert_equals: The value should be "hello". expected "hello" but got "bye"
+  - Attempt to inject value: undefined via Object.prototype.then.: promise_test: Unhandled rejection with value: object "TypeError: Received a chunk that is not a Uint8Array"
+  - Attempt to inject undefined via Object.prototype.then.: promise_test: Unhandled rejection with value: object "TypeError: Cannot convert undefined or null to object"
+  - and 2 more
+fetch/api/response/response-stream-with-broken-then.any.worker.html 1/6
+  - Attempt to inject {done: false, value: bye} via Object.prototype.then.: assert_equals: The value should be "hello". expected "hello" but got "bye"
+  - Attempt to inject value: undefined via Object.prototype.then.: promise_test: Unhandled rejection with value: object "TypeError: Received a chunk that is not a Uint8Array"
+  - Attempt to inject undefined via Object.prototype.then.: promise_test: Unhandled rejection with value: object "TypeError: Cannot convert undefined or null to object"
+  - and 2 more
+fetch/connection-pool/network-partition-key.html 0/0 [no result; http://web-platform.test:8000/fetch/connection-pool/network-partition-key.html]
+fetch/content-encoding/br/bad-br-body.https.any.html 1/6
+  - Consuming the body of a resource with bad br content with arrayBuffer() should reject: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Consuming the body of a resource with bad br content with blob() should reject: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Consuming the body of a resource with bad br content with bytes() should reject: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 2 more
+fetch/content-encoding/br/big-br-body.https.any.html 0/2 [timeout]
+  - large br data should be decompressed successfully: assert_equals: uncompressed size should match expected 27000000 but got 49
+  - large br data should be decompressed successfully with byte stream: Test timed out
+fetch/content-encoding/br/big-br-body.https.any.worker.html 0/2 [timeout]
+  - large br data should be decompressed successfully: assert_equals: uncompressed size should match expected 27000000 but got 49
+  - large br data should be decompressed successfully with byte stream: Test timed out
+fetch/content-encoding/br/br-body.https.any.html 0/2
+  - fetched br data with content type text should be decompressed.: assert_equals: expected 10500 but got 15
+  - fetched br data with content type octetstream should be decompressed.: assert_equals: expected 10500 but got 15
+fetch/content-encoding/br/br-body.https.any.worker.html 0/2
+  - fetched br data with content type text should be decompressed.: assert_equals: expected 10500 but got 15
+  - fetched br data with content type octetstream should be decompressed.: assert_equals: expected 10500 but got 15
+fetch/content-encoding/br/br-navigation.https.window.html 0/1
+  - Naigation to br encoded page: assert_equals: expected "Hello world" but got "!(\x04Hello world\x03"
+fetch/content-encoding/gzip/bad-gzip-body.any.html 4/7 [timeout]
+  - Consuming the body of a resource with bad gzip content with formData() should reject: Test timed out
+  - Consuming the body of a resource with bad gzip content with json() should reject: 
+  - Consuming the body of a resource with bad gzip content with text() should reject: 
+fetch/content-encoding/gzip/bad-gzip-body.any.worker.html 7/7
+fetch/content-encoding/gzip/big-gzip-body.https.any.html 2/2
+fetch/content-encoding/gzip/big-gzip-body.https.any.worker.html 0/2 [timeout]
+  - large gzip data should be decompressed successfully: Test timed out
+  - large gzip data should be decompressed successfully with byte stream: 
+fetch/content-encoding/gzip/gzip-body.any.html 2/2
+fetch/content-encoding/gzip/gzip-body.any.worker.html 2/2
+fetch/content-encoding/gzip/gzip-navigation.https.window.html 1/1
+fetch/content-encoding/zstd/bad-zstd-body.https.any.html 2/7
+  - Consuming the body of a resource with bad zstd content with arrayBuffer() should reject: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Consuming the body of a resource with bad zstd content with blob() should reject: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Consuming the body of a resource with bad zstd content with bytes() should reject: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 2 more
+fetch/content-encoding/zstd/bad-zstd-body.https.any.worker.html 2/7
+  - Consuming the body of a resource with bad zstd content with arrayBuffer() should reject: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Consuming the body of a resource with bad zstd content with blob() should reject: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Consuming the body of a resource with bad zstd content with bytes() should reject: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 2 more
+fetch/content-encoding/zstd/big-zstd-body.https.any.html 0/2 [timeout]
+  - large zstd data should be decompressed successfully: assert_equals: uncompressed size should match expected 27000000 but got 2509
+  - large zstd data should be decompressed successfully with byte stream: Test timed out
+fetch/content-encoding/zstd/big-zstd-body.https.any.worker.html 0/2 [timeout]
+  - large zstd data should be decompressed successfully: assert_equals: uncompressed size should match expected 27000000 but got 2509
+  - large zstd data should be decompressed successfully with byte stream: Test timed out
+fetch/content-encoding/zstd/zstd-body.https.any.html 0/2
+  - fetched zstd data with content type text should be decompressed.: assert_equals: expected 10500 but got 25
+  - fetched zstd data with content type octetstream should be decompressed.: assert_equals: expected 10500 but got 25
+fetch/content-encoding/zstd/zstd-body.https.any.worker.html 0/2
+  - fetched zstd data with content type text should be decompressed.: assert_equals: expected 10500 but got 25
+  - fetched zstd data with content type octetstream should be decompressed.: assert_equals: expected 10500 but got 25
+fetch/content-encoding/zstd/zstd-navigation.https.window.html 0/1
+  - Naigation to zstd encoded page: assert_equals: expected "Hello world" but got "(µ/ý$\vYHello worldØv³\x12"
+fetch/content-length/api-and-duplicate-headers.any.html 2/2
+fetch/content-length/api-and-duplicate-headers.any.worker.html 2/2
+fetch/content-length/content-length.html 1/1
+fetch/content-length/parsing.window.html 18/36
+  - Input: "Content-Length: 30,30". Expected: 30.: assert_equals: expected 30 but got 42
+  - Input: "Content-Length: 30\r\nContent-Length: 30,30". Expected: 30.: assert_equals: expected 30 but got 42
+  - Input: "Content-Length: 30,30\r\nContent-Length: 30,30". Expected: 30.: assert_equals: expected 30 but got 42
+  - and 15 more
+fetch/content-length/too-long.window.html 1/1
+fetch/content-type/formdata.any.html 5/7
+  - formData() with Content-Type: multipart/form-data;boundary="a\"b": assert_equals: expected (string) "1" but got (object) null
+  - formData() with Content-Type: multipart/form-data;boundary= ;boundary=b: assert_equals: expected (string) "1" but got (object) null
+fetch/content-type/formdata.any.worker.html 5/7
+  - formData() with Content-Type: multipart/form-data;boundary="a\"b": assert_equals: expected (string) "1" but got (object) null
+  - formData() with Content-Type: multipart/form-data;boundary= ;boundary=b: assert_equals: expected (string) "1" but got (object) null
+fetch/content-type/multipart-malformed.any.html 0/1
+  - Invalid form data should not crash the browser: assert_unreached: Should have rejected: form data should fail to parse Reached unreachable code
+fetch/content-type/multipart-malformed.any.worker.html 0/1
+  - Invalid form data should not crash the browser: assert_unreached: Should have rejected: form data should fail to parse Reached unreachable code
+fetch/content-type/multipart.window.html 1/1
+fetch/content-type/response.window.html 3/121
+  - <iframe>: separate response Content-Type:  text/plain: assert_equals: expected "UTF-8" but got "WINDOWS-1252"
+  - <iframe>: combined response Content-Type:  text/plain: assert_equals: expected "UTF-8" but got "WINDOWS-1252"
+  - fetch(): separate response Content-Type:  text/plain: assert_equals: expected "text/plain" but got ", text/plain"
+  - and 115 more
+fetch/content-type/script.window.html 17/31
+  - separate text/javascript: assert_unreached: onload Reached unreachable code
+  - separate "text/javascript": assert_unreached: onload Reached unreachable code
+  - separate text/ javascript: assert_unreached: onload Reached unreachable code
+  - and 11 more
+fetch/corb/script-html-js-polyglot.sub.html 2/2
+fetch/corb/script-html-via-cross-origin-blob-url.sub.html 1/1
+fetch/corb/script-js-mislabeled-as-html-nosniff.sub.html 1/1
+fetch/corb/script-js-mislabeled-as-html.sub.html 1/1
+fetch/corb/style-css-mislabeled-as-html-nosniff.sub.html 1/1
+fetch/corb/style-css-mislabeled-as-html.sub.html 1/1
+fetch/corb/style-css-with-json-parser-breaker.sub.html 1/1
+fetch/corb/style-html-correctly-labeled.sub.html 1/1
+fetch/cross-origin-resource-policy/fetch-in-iframe.html 5/5
+fetch/cross-origin-resource-policy/fetch.any.html 11/12
+  - Cross-origin no-cors fetch with a 'Cross-Origin-Resource-Policy: same-origin' response header after a cross-origin redirection.: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+fetch/cross-origin-resource-policy/fetch.any.worker.html 11/12
+  - Cross-origin no-cors fetch with a 'Cross-Origin-Resource-Policy: same-origin' response header after a cross-origin redirection.: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+fetch/cross-origin-resource-policy/fetch.https.any.html 8/9
+  - Cross-origin no-cors fetch with a 'Cross-Origin-Resource-Policy: same-origin' response header after a cross-origin redirection.: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+fetch/cross-origin-resource-policy/fetch.https.any.worker.html 8/9
+  - Cross-origin no-cors fetch with a 'Cross-Origin-Resource-Policy: same-origin' response header after a cross-origin redirection.: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+fetch/cross-origin-resource-policy/iframe-loads.html 0/1 [timeout]
+  - Load an iframe that has Cross-Origin-Resource-Policy header: Test timed out
+fetch/cross-origin-resource-policy/image-loads.html 6/6
+fetch/cross-origin-resource-policy/scheme-restriction.any.html 1/1
+fetch/cross-origin-resource-policy/scheme-restriction.any.worker.html 1/1
+fetch/cross-origin-resource-policy/scheme-restriction.https.window.html 0/1
+  - Cross-Origin-Resource-Policy does not block Mixed Content <img>: promise_test: Unhandled rejection with value: object "[object Event]"
+fetch/cross-origin-resource-policy/script-loads.html 6/6
+fetch/cross-origin-resource-policy/syntax.any.html 7/7
+fetch/cross-origin-resource-policy/syntax.any.worker.html 7/7
+fetch/data-urls/base64.any.html 81/81
+fetch/data-urls/base64.any.worker.html 81/81
+fetch/data-urls/navigate.window.html 6/7
+  - Vertical tab in the input leads to an error: promise_test: Unhandled rejection with value: object "[object MessageEvent]"
+fetch/data-urls/processing.any.html 73/73
+fetch/data-urls/processing.any.worker.html 73/73
+fetch/fetch-later/activate-after.https.window.html 0/2
+  - fetchLater() sends out based on activateAfter.: assert_equals: Number of sent beacons does not match expected count: expected 1 but got 0
+  - fetchLater() sends out based on activateAfter, even if document is in BFCache.: fetchLater is not defined
+fetch/fetch-later/basic.https.window.html 0/23
+  - fetchLater() cannot be called without request.: assert_throws_js: function "() => fetchLater()" threw object "ReferenceError: fetchLater is not defined" ("ReferenceError") expected instance of function "function TypeError() {     [native code] }" (
+  - fetchLater() with same-origin (https) URL does not throw.: fetchLater is not defined
+  - fetchLater() with http://localhost URL does not throw.: fetchLater is not defined
+  - and 20 more
+fetch/fetch-later/basic.https.worker.html 1/1
+fetch/fetch-later/headers/header-referrer-no-referrer-when-downgrade.https.html 0/1
+  - Test referer header https://web-platform.test:8443: fetchLater is not defined
+fetch/fetch-later/headers/header-referrer-no-referrer.https.html 0/1
+  - Test referer header : fetchLater is not defined
+fetch/fetch-later/headers/header-referrer-origin-when-cross-origin.https.html 0/2
+  - Test referer header https://web-platform.test:8443: fetchLater is not defined
+  - Test referer header https://www1.web-platform.test:8443: fetchLater is not defined
+fetch/fetch-later/headers/header-referrer-origin.https.html 0/1
+  - Test referer header https://www1.web-platform.test:8443: fetchLater is not defined
+fetch/fetch-later/headers/header-referrer-same-origin.https.html 0/2
+  - Test referer header : fetchLater is not defined
+  - Test referer header https://www1.web-platform.test:8443: fetchLater is not defined
+fetch/fetch-later/headers/header-referrer-strict-origin-when-cross-origin.https.html 0/1
+  - Test referer header https://www1.web-platform.test:8443: fetchLater is not defined
+fetch/fetch-later/headers/header-referrer-strict-origin.https.html 0/1
+  - Test referer header https://web-platform.test:8443: fetchLater is not defined
+fetch/fetch-later/headers/header-referrer-unsafe-url.https.html 0/1
+  - Test referer header https://web-platform.test:8443: fetchLater is not defined
+fetch/fetch-later/iframe.https.window.html 0/1 [error: Uncaught ReferenceError: fetchLater is not defined]
+  - A blank iframe can trigger fetchLater.: assert_equals: Number of sent beacons does not match expected count: expected 1 but got 0
+fetch/fetch-later/new-window.https.window.html 0/12
+  - A blank window[target=''][features=''] can trigger fetchLater.: Failed to read a property from a window of another page: only messages go between them.
+  - A same-origin window[target=''][features=''] can trigger fetchLater.: iframe[src=https://web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%2Ffetch%2Ffetch-later%2Fresources%2Fset_beacon.py%3Fuuid%3D9520f26d-9041-4c41-9659-094ff77cfbb0&activateAfte
+  - A cross-origin window[target=''][features=''] can trigger fetchLater.: iframe[src=https://not-web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%2Ffetch%2Ffetch-later%2Fresources%2Fset_beacon.py%3Fuuid%3Da5ea202e-8676-4477-8140-466f37aa97c2&activate
+  - and 9 more
+fetch/fetch-later/non-secure.window.html 1/1
+fetch/fetch-later/permissions-policy/deferred-fetch-allowed-by-permissions-policy-attribute-redirect.https.window.html 0/2
+  - Permissions policy allow="deferred-fetch" allows fetchLater() from a redirected same-origin iframe.: test_feature_availability is not defined
+  - Permissions policy allow="deferred-fetch" disallows fetchLater() from a redirected cross-origin iframe.: test_feature_availability is not defined
+fetch/fetch-later/permissions-policy/deferred-fetch-allowed-by-permissions-policy-attribute.https.window.html 0/2
+  - Permissions policy "deferred-fetch" can be enabled in the same-origin iframe using allow="deferred-fetch" attribute.: test_feature_availability is not defined
+  - Permissions policy "deferred-fetch" can be enabled in the cross-origin iframe using allow="deferred-fetch" attribute.: test_feature_availability is not defined
+fetch/fetch-later/permissions-policy/deferred-fetch-allowed-by-permissions-policy.https.window.html 0/4
+  - Permissions policy header: "deferred-fetch=*" allows fetchLater() in the top-level document.: fetchLater is not defined
+  - Permissions policy header: "deferred-fetch=*" allows fetchLater() in the same-origin iframe.: test_feature_availability is not defined
+  - Permissions policy header: "deferred-fetch=*" allows fetchLater() in the cross-origin iframe.: test_feature_availability is not defined
+  - and 1 more
+fetch/fetch-later/permissions-policy/deferred-fetch-default-permissions-policy.https.window.html 0/3
+  - Default "deferred-fetch" permissions policy ["self"] allows fetchLater() in the top-level document.: fetchLater is not defined
+  - Default "deferred-fetch" permissions policy ["self"] allows fetchLater() in the same-origin iframe.: test_feature_availability is not defined
+  - Default "deferred-fetch-minimal" permissions policy ["*"] allows fetchLater() in the cross-origin iframe.: test_feature_availability is not defined
+fetch/fetch-later/permissions-policy/deferred-fetch-supported-by-permissions-policy.window.html 0/1
+  - document.permissionsPolicy.features should advertise deferred-fetch.: cannot read property 'features' of undefined
+fetch/fetch-later/policies/csp-allowed.https.window.html 0/1
+  - FetchLater allowed by CSP should succeed: promise_test: Unhandled rejection with value: object "ReferenceError: fetchLater is not defined"
+fetch/fetch-later/policies/csp-blocked.https.window.html 0/1
+  - FetchLater blocked by CSP should reject: promise_test: Unhandled rejection with value: object "ReferenceError: fetchLater is not defined"
+fetch/fetch-later/policies/csp-redirect-to-blocked-should-report-document-url.https.window.html 0/1
+  - A fetchLater() request whose redirect connect-src blocks should report the document's URL as documentURI: fetchLater is not defined
+fetch/fetch-later/policies/csp-redirect-to-blocked.https.window.html 0/1
+  - FetchLater redirect blocked by CSP should reject: promise_test: Unhandled rejection with value: object "ReferenceError: fetchLater is not defined"
+fetch/fetch-later/quota/accumulated-oversized-payload.https.window.html 0/1
+  - The 2nd fetchLater(same-origin) call in the top-level document is not allowed to exceed per-origin quota for its POST body of String.: fetchLater is not defined
+fetch/fetch-later/quota/cross-origin-iframe/accumulated-oversized-payload.https.window.html 0/1
+  - The 2nd fetchLater(same-origin) call in a default cross-origin child iframe has its owned per-origin quota for a request POST body of String.: promise_test: Unhandled rejection with value: object "ReferenceError: fetchLater is not defined"
+fetch/fetch-later/quota/cross-origin-iframe/empty-payload.https.window.html 0/6 [error: Unhandled rejection: iframe[src=https://not-web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253D283276ce-a7ab-4e9b-a91a-7c39e01a6f99&activateAfter=0&method=POST&bodyType=String&bodySize=0] threw ReferenceError, expected no error]
+  - fetchLater() accepts an empty POST request body of String in a default cross-origin iframe.: iframe[src=https://not-web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253D283276ce-a7ab-4e9b-a91a-7c39e01a6
+  - fetchLater() accepts an empty POST request body of ArrayBuffer in a default cross-origin iframe.: iframe[src=https://not-web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253Dd84d09e2-aaca-49c2-a65e-6719c2023
+  - fetchLater() accepts an empty POST request body of FormData in a default cross-origin iframe.: iframe[src=https://not-web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253D636ff6f7-2b66-4272-931f-dfe6c6db0
+  - and 3 more
+fetch/fetch-later/quota/cross-origin-iframe/max-payload.https.window.html 0/4 [error: Unhandled rejection: iframe[src=https://not-web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=https%253A%252F%252Fweb-platform.test%253A8443%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253D5cabbceb-21f5-47a8-864f-030a6d286533&activateAfter=0&referrer=&method=POST&bodyType=String&bodySize=8042] threw ReferenceError, expected no error]
+  - fetchLater() accepts max payload in a parent-frame-origin POST request body of String in a default cross-origin iframe.: promise_test: Unhandled rejection with value: object "Error: iframe[src=https://not-web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=https%253A%252F%252Fweb-platform.test%253A84
+  - fetchLater() rejects max+1 payload in a parent-frame-origin POST request body of String in a default cross-origin iframe.: Test timed out
+  - fetchLater() accepts max payload in a self-frame-origin POST request body of String in a default cross-origin iframe.: 
+  - and 1 more
+fetch/fetch-later/quota/cross-origin-iframe/multiple-iframes.https.window.html 0/1 [error: Unhandled rejection: iframe[src=https://not-web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=https%253A%252F%252Fweb-platform.test%253A8443%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253D7c4c28cc-8626-488b-a6cb-508c72a211e1&referrer=&method=POST&bodyType=String&bodySize=8042] threw ReferenceError, expected no error]
+  - fetchLater() request quota are delegated to cross-origin iframes and not shared, even if they are same origin.: promise_test: Unhandled rejection with value: object "Error: iframe[src=https://not-web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=https%253A%252F%252Fweb-platform.test%253A84
+fetch/fetch-later/quota/cross-origin-iframe/oversized-payload.https.window.html 0/6 [timeout]
+  - fetchLater() does not accept payload[size=8193] exceeding per-origin quota in a POST request body of String in a default cross-origin iframe.: Test timed out
+  - fetchLater() does not accept payload[size=8193] exceeding per-origin quota in a POST request body of ArrayBuffer in a default cross-origin iframe.: Test timed out
+  - fetchLater() does not accept payload[size=8193] exceeding per-origin quota in a POST request body of FormData in a default cross-origin iframe.: Test timed out
+  - and 3 more
+fetch/fetch-later/quota/cross-origin-iframe/sandboxed-iframe.https.window.html 0/1
+  - A sandboxed iframe (without allow-same-origin) should be treated as cross-origin and have its own minimal quota.: promise_test: Unhandled rejection with value: object "ReferenceError: fetchLater is not defined"
+fetch/fetch-later/quota/cross-origin-iframe/small-payload.https.window.html 0/6 [error: Unhandled rejection: iframe[src=https://not-web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253D50c790ed-b5cd-4fe1-a908-3a86b86bd383&activateAfter=0&method=POST&bodyType=URLSearchParams&bodySize=20] threw ReferenceError, expected no error]
+  - fetchLater() accepts payload[size=20] in a POST request body of String in a default cross-origin iframe.: iframe[src=https://not-web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253Dec0d05e7-82a7-4f0a-8412-dc58c39c7
+  - fetchLater() accepts payload[size=20] in a POST request body of ArrayBuffer in a default cross-origin iframe.: iframe[src=https://not-web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253Daa83c936-6a0c-4c55-acb9-b93fbc8ba
+  - fetchLater() accepts payload[size=20] in a POST request body of FormData in a default cross-origin iframe.: iframe[src=https://not-web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253D51fedade-84f3-4f1b-8f3c-b449c19c4
+  - and 3 more
+fetch/fetch-later/quota/empty-payload.https.window.html 6/9 [error: Unhandled rejection: fetchLater is not defined]
+  - fetchLater() accept a GET request.: fetchLater is not defined
+  - fetchLater() accept a DELETE request.: fetchLater is not defined
+  - fetchLater() accept a PUT request.: fetchLater is not defined
+fetch/fetch-later/quota/max-payload.https.window.html 0/2
+  - fetchLater() accepts max payload in a POST request body of String.: promise_test: Unhandled rejection with value: object "ReferenceError: fetchLater is not defined"
+  - fetchLater() rejects max+1 payload in a POST request body of String.: assert_throws_quotaexceedederror: function "() => {     fetchLater(requestUrl, {       activateAfter: 0,       method: 'POST',       body: generatePayload(           getRemainingQuota(QUOTA_PER_ORIGIN
+fetch/fetch-later/quota/multiple-origins.https.window.html 0/6
+  - fetchLater() has per-request-origin quota for its POST body of String.: fetchLater is not defined
+  - fetchLater() has per-request-origin quota for its POST body of ArrayBuffer.: fetchLater is not defined
+  - fetchLater() has per-request-origin quota for its POST body of FormData.: fetchLater is not defined
+  - and 3 more
+fetch/fetch-later/quota/oversized-payload.https.window.html 0/6
+  - fetchLater() does not accept payload[size=65537] exceeding per-origin quota in a POST request body of String.: assert_throws_quotaexceedederror: function "() => {       fetchLater('/', {         activateAfter: 0,         method: 'POST',         body: makeBeaconData(             generatePayload(OVERSIZED_REQUES
+  - fetchLater() does not accept payload[size=65537] exceeding per-origin quota in a POST request body of ArrayBuffer.: assert_throws_quotaexceedederror: function "() => {       fetchLater('/', {         activateAfter: 0,         method: 'POST',         body: makeBeaconData(             generatePayload(OVERSIZED_REQUES
+  - fetchLater() does not accept payload[size=65537] exceeding per-origin quota in a POST request body of FormData.: assert_throws_quotaexceedederror: function "() => {       fetchLater('/', {         activateAfter: 0,         method: 'POST',         body: makeBeaconData(             generatePayload(OVERSIZED_REQUES
+  - and 3 more
+fetch/fetch-later/quota/same-origin-iframe/accumulated-oversized-payload.https.window.html 0/1
+  - The 2nd fetchLater(same-origin) call in a same-origin child iframe is not allowed to exceed per-origin quota for its POST body of String.: promise_test: Unhandled rejection with value: object "ReferenceError: fetchLater is not defined"
+fetch/fetch-later/quota/same-origin-iframe/empty-payload.https.window.html 0/6 [error: Unhandled rejection: iframe[src=https://web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253Dd3a334d1-983a-4d2f-828b-b1b951745d2b&activateAfter=0&method=POST&bodyType=Blob&bodySize=0] threw ReferenceError, expected no error]
+  - fetchLater() accepts an empty POST request body of String in same-origin iframe.: iframe[src=https://web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253Dcf251f6e-f4cd-4eec-8ce6-2569bd3cf90e&
+  - fetchLater() accepts an empty POST request body of ArrayBuffer in same-origin iframe.: iframe[src=https://web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253Dcd3a3273-f31f-4b2e-a6a8-57af991bdd42&
+  - fetchLater() accepts an empty POST request body of FormData in same-origin iframe.: iframe[src=https://web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253D7af107c9-2558-4533-a2e9-adf079549539&
+  - and 3 more
+fetch/fetch-later/quota/same-origin-iframe/max-payload.https.window.html 0/2 [error: Unhandled rejection: iframe[src=https://web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=https%253A%252F%252Fweb-platform.test%253A8443%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253D078d49a2-7091-4fda-8db4-d4b1643e5806&activateAfter=0&referrer=&method=POST&bodyType=String&bodySize=65386] threw ReferenceError, expected no error]
+  - fetchLater() accepts max payload in a POST request body of String in same-origin iframe.: promise_test: Unhandled rejection with value: object "Error: iframe[src=https://web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=https%253A%252F%252Fweb-platform.test%253A8443%2
+  - fetchLater() rejects max+1 payload in a POST request body of String in same-origin iframe.: Test timed out
+fetch/fetch-later/quota/same-origin-iframe/multiple-iframes.https.window.html 0/1 [error: Unhandled rejection: iframe[src=https://web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=https%253A%252F%252Fweb-platform.test%253A8443%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253De46ab187-2b3d-4e69-b53b-99a3de14cb43&referrer=&method=POST&bodyType=String&bodySize=65386] threw ReferenceError, expected no error]
+  - fetchLater() request quota are shared by same-origin iframes and root.: promise_test: Unhandled rejection with value: object "Error: iframe[src=https://web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=https%253A%252F%252Fweb-platform.test%253A8443%2
+fetch/fetch-later/quota/same-origin-iframe/oversized-payload.https.window.html 0/6 [timeout]
+  - fetchLater() does not accept payload[size=65537] exceeding per-origin quota in a POST request body of String in same-origin iframe.: Test timed out
+  - fetchLater() does not accept payload[size=65537] exceeding per-origin quota in a POST request body of ArrayBuffer in same-origin iframe.: Test timed out
+  - fetchLater() does not accept payload[size=65537] exceeding per-origin quota in a POST request body of FormData in same-origin iframe.: Test timed out
+  - and 3 more
+fetch/fetch-later/quota/same-origin-iframe/sandboxed-iframe.https.window.html 0/1
+  - A sandboxed iframe with 'allow-same-origin' should be treated as same-origin and share the parent's quota.: promise_test: Unhandled rejection with value: object "ReferenceError: fetchLater is not defined"
+fetch/fetch-later/quota/same-origin-iframe/small-payload.https.window.html 0/6 [error: Unhandled rejection: iframe[src=https://web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253D4de9ce8b-c11d-489b-8612-747b2ae15cc0&activateAfter=0&method=POST&bodyType=File&bodySize=20] threw ReferenceError, expected no error]
+  - fetchLater() accepts payload[size=20] in a POST request body of String in same-origin iframe.: iframe[src=https://web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253D6e1ec823-ec7e-460d-9230-97604a71d8d4&
+  - fetchLater() accepts payload[size=20] in a POST request body of ArrayBuffer in same-origin iframe.: iframe[src=https://web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253D1cf6a03b-dccc-40a9-bc9e-9a693a8629fa&
+  - fetchLater() accepts payload[size=20] in a POST request body of FormData in same-origin iframe.: iframe[src=https://web-platform.test:8443/fetch/fetch-later/resources/fetch-later.html?url=%252Ffetch%252Ffetch-later%252Fresources%252Fset_beacon.py%253Fuuid%253Dc22963a2-79d0-4124-902b-66271a585719&
+  - and 3 more
+fetch/fetch-later/quota/small-payload.https.window.html 0/6
+  - fetchLater() accepts small payload in a POST request body of String.: fetchLater is not defined
+  - fetchLater() accepts small payload in a POST request body of ArrayBuffer.: fetchLater is not defined
+  - fetchLater() accepts small payload in a POST request body of FormData.: fetchLater is not defined
+  - and 3 more
+fetch/fetch-later/send-on-deactivate-with-background-sync.https.window.html 0/3
+  - fetchLater() does send on page entering BFCache even if BackgroundSync is on.: set_permission() is not implemented by testdriver-vendor.js
+  - fetchLater() with activateAfter=0 sends on page entering BFCache if BackgroundSync is on.: set_permission() is not implemented by testdriver-vendor.js
+  - fetchLater() with activateAfter=1m does send on page entering BFCache even if BackgroundSync is on.: set_permission() is not implemented by testdriver-vendor.js
+fetch/fetch-later/send-on-deactivate.https.window.html 0/5
+  - fetchLater() sends on page entering BFCache if BackgroundSync is off.: fetchLater is not defined
+  - Call fetchLater() when BFCached with activateAfter=0 sends immediately.: cannot read property 'persisted' of undefined
+  - fetchLater() sends on navigating away a page w/o BFCache.: fetchLater is not defined
+  - and 2 more
+fetch/fetch-later/send-on-discard/not-send-after-abort.https.window.html 0/1
+  - A discarded document does not send an already aborted fetchLater request.: assert_equals: Number of sent beacons does not match expected count: expected 1 but got 0
+fetch/fetch-later/send-on-discard/send-multiple-with-activate-after.https.window.html 0/1
+  - A discarded document sends all its fetchLater requests, no matter how much their activateAfter timeout remain.: assert_equals: Number of sent beacons does not match expected count: expected 40 but got 0
+fetch/fetch-later/send-on-discard/send-multiple.https.window.html 0/1
+  - A discarded document sends all its fetchLater requests.: assert_equals: Number of sent beacons does not match expected count: expected 40 but got 0
+fetch/h1-parsing/lone-cr.window.html 5/10
+  - Parsing response with a lone CR before message-body (HTTP/1.1 200 OK  Header: Value  BODY): assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Parsing response with a lone CR before message-body (HTTP/1.1 200 OK Header : Value  BODY): assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Parsing response with a lone CR before message-body (HTTP/1.1 200 OK Header:  Value  BODY): assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 2 more
+fetch/h1-parsing/resources-with-0x00-in-header.window.html 0/4
+  - Expect network error for script with 0x00 in a header: assert_unreached: Reached unreachable code
+  - Expect network error for frame navigation to resource with 0x00 in a header: assert_equals: expected (undefined) undefined but got (boolean) true
+  - Expect network error for image with 0x00 in a header: assert_unreached: Reached unreachable code
+  - and 1 more
+fetch/h1-parsing/status-code.window.html 9/16
+  - HTTP/1.1 0 OK : promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - HTTP/1.1 1 OK : promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - HTTP/1.1 99 NOT OK : promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - and 4 more
+fetch/http-cache/304-update.any.html 4/5
+  - Content-* header: assert_equals: Response 2 header Content-Test-Header is "A", not "B" expected "B" but got "A"
+fetch/http-cache/304-update.any.worker.html 4/5
+  - Content-* header: assert_equals: Response 2 header Content-Test-Header is "A", not "B" expected "B" but got "A"
+fetch/http-cache/cache-mode.any.html 2/5
+  - Fetch doesn't touch Cache-Control when cache mode is no-cache and Cache-Control is already present: assert_equals: request 1 header cache-control value is "foo,max-age=0", not "foo" expected "foo" but got "foo,max-age=0"
+  - Fetch doesn't touch Cache-Control when cache mode is no-store and Cache-Control is already present: assert_equals: request 1 header cache-control value is "foo,no-cache", not "foo" expected "foo" but got "foo,no-cache"
+  - Fetch doesn't touch Pragma when cache mode is no-store and Pragma is already present: assert_equals: request 1 header pragma value is "foo,no-cache", not "foo" expected "foo" but got "foo,no-cache"
+fetch/http-cache/cache-mode.any.worker.html 2/5
+  - Fetch doesn't touch Cache-Control when cache mode is no-cache and Cache-Control is already present: assert_equals: request 1 header cache-control value is "foo,max-age=0", not "foo" expected "foo" but got "foo,max-age=0"
+  - Fetch doesn't touch Cache-Control when cache mode is no-store and Cache-Control is already present: assert_equals: request 1 header cache-control value is "foo,no-cache", not "foo" expected "foo" but got "foo,no-cache"
+  - Fetch doesn't touch Pragma when cache mode is no-store and Pragma is already present: assert_equals: request 1 header pragma value is "foo,no-cache", not "foo" expected "foo" but got "foo,no-cache"
+fetch/http-cache/cc-request.any.html 3/12
+  - HTTP cache doesn't use aged but fresh response when request contains Cache-Control: max-age=0: assert_equals: Response 2 comes from cache expected 2 but got 1
+  - HTTP cache doesn't use aged but fresh response when request contains Cache-Control: max-age=1: assert_equals: Response 2 comes from cache expected 2 but got 1
+  - HTTP cache doesn't use fresh response with Age header when request contains Cache-Control: max-age that is greater than remaining freshness: assert_equals: Response 2 comes from cache expected 2 but got 1
+  - and 6 more
+fetch/http-cache/cc-request.any.worker.html 3/12
+  - HTTP cache doesn't use aged but fresh response when request contains Cache-Control: max-age=0: assert_equals: Response 2 comes from cache expected 2 but got 1
+  - HTTP cache doesn't use aged but fresh response when request contains Cache-Control: max-age=1: assert_equals: Response 2 comes from cache expected 2 but got 1
+  - HTTP cache doesn't use fresh response with Age header when request contains Cache-Control: max-age that is greater than remaining freshness: assert_equals: Response 2 comes from cache expected 2 but got 1
+  - and 6 more
+fetch/http-cache/freshness.any.html 17/17
+fetch/http-cache/freshness.any.worker.html 17/17
+fetch/http-cache/heuristic.any.html 11/17
+  - HTTP cache reuses an unknown response with Last-Modified based upon heuristic freshness when Cache-Control: public is present: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - HTTP cache reuses a 204 No Content response with Last-Modified based upon heuristic freshness: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - HTTP cache reuses a 404 Not Found response with Last-Modified based upon heuristic freshness: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - and 3 more
+fetch/http-cache/heuristic.any.worker.html 11/17
+  - HTTP cache reuses an unknown response with Last-Modified based upon heuristic freshness when Cache-Control: public is present: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - HTTP cache reuses a 204 No Content response with Last-Modified based upon heuristic freshness: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - HTTP cache reuses a 404 Not Found response with Last-Modified based upon heuristic freshness: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - and 3 more
+fetch/http-cache/invalidate.any.html 7/15
+  - HTTP cache invalidates Location URL after a successful response from a POST: assert_equals: Response 3 comes from cache expected 3 but got 1
+  - HTTP cache invalidates Location URL after a successful response from a PUT: assert_equals: Response 3 comes from cache expected 3 but got 1
+  - HTTP cache invalidates Location URL after a successful response from a DELETE: assert_equals: Response 3 comes from cache expected 3 but got 1
+  - and 5 more
+fetch/http-cache/invalidate.any.worker.html 7/15
+  - HTTP cache invalidates Location URL after a successful response from a POST: assert_equals: Response 3 comes from cache expected 3 but got 1
+  - HTTP cache invalidates Location URL after a successful response from a PUT: assert_equals: Response 3 comes from cache expected 3 but got 1
+  - HTTP cache invalidates Location URL after a successful response from a DELETE: assert_equals: Response 3 comes from cache expected 3 but got 1
+  - and 5 more
+fetch/http-cache/partial.any.html 0/9
+  - HTTP cache stores partial content and reuses it: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - HTTP cache stores complete response and serves smaller ranges from it (byte-range-spec): assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - HTTP cache stores complete response and serves smaller ranges from it (absent last-byte-pos): assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - and 6 more
+fetch/http-cache/partial.any.worker.html 0/9
+  - HTTP cache stores partial content and reuses it: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - HTTP cache stores complete response and serves smaller ranges from it (byte-range-spec): assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - HTTP cache stores complete response and serves smaller ranges from it (absent last-byte-pos): assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - and 6 more
+fetch/http-cache/post-patch.any.html 0/2
+  - HTTP cache uses content after PATCH request with response containing Content-Location and cache-allowing header: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - HTTP cache uses content after POST request with response containing Content-Location and cache-allowing header: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+fetch/http-cache/post-patch.any.worker.html 0/2
+  - HTTP cache uses content after PATCH request with response containing Content-Location and cache-allowing header: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - HTTP cache uses content after POST request with response containing Content-Location and cache-allowing header: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+fetch/http-cache/pragma-no-cache-with-cache-control.html 1/2
+  - Response with Cache-Control: max-age=2592000, public and Pragma: no-cache should not be cached: assert_not_equals: Responses should be different, indicating no cache use got disallowed value "Token: 1702992d-2f19-4f7c-a560-b2d5f465ff90"
+fetch/http-cache/split-cache.html 0/4
+  - HTTP cache is shared between same-site top-level frames: assert_equals: Response 3 header server-request-count is "1", not "2" expected "2" but got "1"
+  - HTTP cache is not shared between cross-site top-level frames: assert_equals: Response 3 header server-request-count is "1", not "3" expected "3" but got "1"
+  - HTTP cache is shared between same-site frames with same-site top-level frames: assert_equals: Response 3 header server-request-count is "1", not "2" expected "2" but got "1"
+  - and 1 more
+fetch/http-cache/status.any.html 17/26
+  - HTTP cache avoids going to the network if it has a fresh 204 response: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - HTTP cache avoids going to the network if it has a fresh 299 response: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - HTTP cache avoids going to the network if it has a fresh 400 response: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - and 6 more
+fetch/http-cache/status.any.worker.html 17/26
+  - HTTP cache avoids going to the network if it has a fresh 204 response: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - HTTP cache avoids going to the network if it has a fresh 299 response: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - HTTP cache avoids going to the network if it has a fresh 400 response: assert_less_than: Response 2 does not come from cache expected a number less than 2 but got 2
+  - and 6 more
+fetch/http-cache/vary.any.html 13/14
+  - HTTP cache doesn't invalidate existing Vary response: assert_less_than: Response 3 does not come from cache expected a number less than 3 but got 3
+fetch/http-cache/vary.any.worker.html 13/14
+  - HTTP cache doesn't invalidate existing Vary response: assert_less_than: Response 3 does not come from cache expected a number less than 3 but got 3
+fetch/images/canvas-remote-read-remote-image-redirect.html 1/1
+fetch/metadata/audio-worklet.https.html 0/1
+  - The fetch metadata for audio worklet: promise_test: Unhandled rejection with value: object "ReferenceError: AudioContext is not defined"
+fetch/metadata/fetch-preflight.https.sub.any.html 10/10
+fetch/metadata/fetch-preflight.https.sub.any.worker.html 10/10
+fetch/metadata/fetch.https.sub.any.html 30/30
+fetch/metadata/fetch.https.sub.any.worker.html 30/30
+fetch/metadata/generated/audioworklet.https.sub.html 0/19
+  - sec-fetch-site - Same origin: promise_test: Unhandled rejection with value: object "ReferenceError: AudioContext is not defined"
+  - sec-fetch-site - Cross-site: promise_test: Unhandled rejection with value: object "ReferenceError: AudioContext is not defined"
+  - sec-fetch-site - Same site: promise_test: Unhandled rejection with value: object "ReferenceError: AudioContext is not defined"
+  - and 16 more
+fetch/metadata/generated/element-a.https.sub.html 0/23
+  - sec-fetch-site - Same origin - no attributes: Failed to read a property from a window of another page: only messages go between them.
+  - sec-fetch-site - Cross-site - no attributes: Failed to read a property from a window of another page: only messages go between them.
+  - sec-fetch-site - Same site - no attributes: Failed to read a property from a window of another page: only messages go between them.
+  - and 20 more
+fetch/metadata/generated/element-a.sub.html 0/18
+  - sec-fetch-site - Not sent to non-trustworthy same-origin destination - no attributes: Failed to read a property from a window of another page: only messages go between them.
+  - sec-fetch-site - Not sent to non-trustworthy same-site destination - no attributes: Failed to read a property from a window of another page: only messages go between them.
+  - sec-fetch-site - Not sent to non-trustworthy cross-site destination - no attributes: Failed to read a property from a window of another page: only messages go between them.
+  - and 15 more
+fetch/metadata/generated/element-area.https.sub.html 0/23
+  - sec-fetch-site - Same origin - no attributes: Failed to read a property from a window of another page: only messages go between them.
+  - sec-fetch-site - Cross-site - no attributes: Failed to read a property from a window of another page: only messages go between them.
+  - sec-fetch-site - Same site - no attributes: Failed to read a property from a window of another page: only messages go between them.
+  - and 20 more
+fetch/metadata/generated/element-area.sub.html 0/18
+  - sec-fetch-site - Not sent to non-trustworthy same-origin destination - no attributes: Failed to read a property from a window of another page: only messages go between them.
+  - sec-fetch-site - Not sent to non-trustworthy same-site destination - no attributes: Failed to read a property from a window of another page: only messages go between them.
+  - sec-fetch-site - Not sent to non-trustworthy cross-site destination - no attributes: Failed to read a property from a window of another page: only messages go between them.
+  - and 15 more
+fetch/metadata/generated/element-audio.https.sub.html 20/23
+  - sec-fetch-mode - attributes: crossorigin: assert_array_equals: expected property 0 to be "cors" but got "no-cors" (expected array ["cors"] got ["no-cors"])
+  - sec-fetch-dest - no attributes: assert_array_equals: expected property 0 to be "audio" but got "video" (expected array ["audio"] got ["video"])
+  - sec-fetch-storage-access - Cross-site, no attributes: assert_own_property: expected property "sec-fetch-storage-access" missing
+fetch/metadata/generated/element-audio.sub.html 18/18
+fetch/metadata/generated/element-embed.https.sub.html 0/19 [timeout]
+  - sec-fetch-site - Same origin: Test timed out
+  - sec-fetch-site - Cross-site: 
+  - sec-fetch-site - Same site: 
+  - and 16 more
+fetch/metadata/generated/element-embed.sub.html 0/18 [timeout]
+  - sec-fetch-site - Not sent to non-trustworthy same-origin destination: Test timed out
+  - sec-fetch-site - Not sent to non-trustworthy same-site destination: 
+  - sec-fetch-site - Not sent to non-trustworthy cross-site destination: 
+  - and 15 more
+fetch/metadata/generated/element-frame.https.sub.html 0/20 [timeout]
+  - sec-fetch-site - Same origin: Test timed out
+  - sec-fetch-site - Cross-site: 
+  - sec-fetch-site - Same site: 
+  - and 17 more
+fetch/metadata/generated/element-frame.sub.html 0/18 [timeout]
+  - sec-fetch-site - Not sent to non-trustworthy same-origin destination: Test timed out
+  - sec-fetch-site - Not sent to non-trustworthy same-site destination: 
+  - sec-fetch-site - Not sent to non-trustworthy cross-site destination: 
+  - and 15 more
+fetch/metadata/generated/element-iframe.https.sub.html 0/20 [timeout]
+  - sec-fetch-site - Same origin: Test timed out
+  - sec-fetch-site - Cross-site: 
+  - sec-fetch-site - Same site: 
+  - and 17 more
+fetch/metadata/generated/element-iframe.sub.html 0/18 [timeout]
+  - sec-fetch-site - Not sent to non-trustworthy same-origin destination: Test timed out
+  - sec-fetch-site - Not sent to non-trustworthy same-site destination: 
+  - sec-fetch-site - Not sent to non-trustworthy cross-site destination: 
+  - and 15 more
+fetch/metadata/generated/element-img-environment-change.https.sub.html 0/22 [timeout]
+  - sec-fetch-site - Same origin, no attributes: Test timed out
+  - sec-fetch-site - Cross-site, no attributes: 
+  - sec-fetch-site - Same site, no attributes: 
+  - and 19 more
+fetch/metadata/generated/element-img-environment-change.sub.html 0/18 [timeout]
+  - sec-fetch-site - Not sent to non-trustworthy same-origin destination, no attributes: Test timed out
+  - sec-fetch-site - Not sent to non-trustworthy same-site destination, no attributes: 
+  - sec-fetch-site - Not sent to non-trustworthy cross-site destination, no attributes: 
+  - and 15 more
+fetch/metadata/generated/element-img.https.sub.html 43/45
+  - sec-fetch-storage-access - src - Cross-site, no attributes: assert_own_property: expected property "sec-fetch-storage-access" missing
+  - sec-fetch-storage-access - srcset - Cross-site, no attributes: assert_own_property: expected property "sec-fetch-storage-access" missing
+fetch/metadata/generated/element-img.sub.html 36/36
+fetch/metadata/generated/element-input-image.https.sub.html 19/20
+  - sec-fetch-storage-access - Cross-site, no attributes: assert_own_property: expected property "sec-fetch-storage-access" missing
+fetch/metadata/generated/element-input-image.sub.html 18/18
+fetch/metadata/generated/element-link-icon.https.sub.html 0/0 [no result; https://web-platform.test:8443/fetch/metadata/generated/element-link-icon.https.sub.html]
+fetch/metadata/generated/element-link-icon.sub.html 0/0 [no result; http://web-platform.test:8000/fetch/metadata/generated/element-link-icon.sub.html]
+fetch/metadata/generated/element-link-prefetch.https.optional.sub.html 0/0 [no result; https://web-platform.test:8443/fetch/metadata/generated/element-link-prefetch.https.optional.sub.html]
+fetch/metadata/generated/element-link-prefetch.optional.sub.html 0/0 [no result; http://web-platform.test:8000/fetch/metadata/generated/element-link-prefetch.optional.sub.html]
+fetch/metadata/generated/element-meta-refresh.https.optional.sub.html 0/20
+  - sec-fetch-site - Same origin: Failed to read a property from a window of another page: only messages go between them.
+  - sec-fetch-site - Cross-site: Failed to read a property from a window of another page: only messages go between them.
+  - sec-fetch-site - Same site: Failed to read a property from a window of another page: only messages go between them.
+  - and 17 more
+fetch/metadata/generated/element-meta-refresh.optional.sub.html 0/18
+  - sec-fetch-site - Not sent to non-trustworthy same-origin destination: Failed to read a property from a window of another page: only messages go between them.
+  - sec-fetch-site - Not sent to non-trustworthy same-site destination: Failed to read a property from a window of another page: only messages go between them.
+  - sec-fetch-site - Not sent to non-trustworthy cross-site destination: Failed to read a property from a window of another page: only messages go between them.
+  - and 15 more
+fetch/metadata/generated/element-picture.https.sub.html 63/66
+  - sec-fetch-storage-access - img[src] - Cross-site, no attributes: assert_own_property: expected property "sec-fetch-storage-access" missing
+  - sec-fetch-storage-access - img[srcset] - Cross-site, no attributes: assert_own_property: expected property "sec-fetch-storage-access" missing
+  - sec-fetch-storage-access - source[srcset] - Cross-site, no attributes: assert_own_property: expected property "sec-fetch-storage-access" missing
+fetch/metadata/generated/element-picture.sub.html 54/54
+fetch/metadata/generated/element-script.https.sub.html 36/37
+  - sec-fetch-storage-access - Cross-site, no attributes: assert_own_property: expected property "sec-fetch-storage-access" missing
+fetch/metadata/generated/element-script.sub.html 36/36
+fetch/metadata/generated/element-video-poster.https.sub.html 12/20 [timeout]
+  - sec-fetch-site - Same-Site -> Same-Site: Test timed out
+  - sec-fetch-site - Same-Site -> Cross-Site: 
+  - sec-fetch-site - HTTPS downgrade-upgrade: 
+  - and 5 more
+fetch/metadata/generated/element-video-poster.sub.html 0/18 [timeout]
+  - sec-fetch-site - Not sent to non-trustworthy same-origin destination: Test timed out
+  - sec-fetch-site - Not sent to non-trustworthy same-site destination: 
+  - sec-fetch-site - Not sent to non-trustworthy cross-site destination: 
+  - and 15 more
+fetch/metadata/generated/element-video.https.sub.html 21/23
+  - sec-fetch-mode - attributes: crossorigin: assert_array_equals: expected property 0 to be "cors" but got "no-cors" (expected array ["cors"] got ["no-cors"])
+  - sec-fetch-storage-access - Cross-site, no attributes: assert_own_property: expected property "sec-fetch-storage-access" missing
+fetch/metadata/generated/element-video.sub.html 18/18
+fetch/metadata/generated/fetch-via-serviceworker.https.sub.html 0/44
+  - sec-fetch-site - Same origin, init: mode=no-cors - respondWith: cannot read property 'getRegistration' of undefined
+  - sec-fetch-site - Same origin, init: mode=no-cors - fallback: cannot read property 'getRegistration' of undefined
+  - sec-fetch-site - Cross-site, init: mode=no-cors - respondWith: cannot read property 'getRegistration' of undefined
+  - and 41 more
+fetch/metadata/generated/fetch.https.sub.html 21/22
+  - sec-fetch-storage-access - Cross-site, init: mode=no-cors, credentials=include: assert_own_property: expected property "sec-fetch-storage-access" missing
+fetch/metadata/generated/fetch.sub.html 18/18
+fetch/metadata/generated/form-submission.https.sub.html 0/0 [no result; https://web-platform.test:8443/fetch/metadata/generated/form-submission.https.sub.html]
+fetch/metadata/generated/form-submission.sub.html 0/0 [no result; http://web-platform.test:8000/fetch/metadata/generated/form-submission.sub.html]
+fetch/metadata/generated/header-link.https.sub.html 0/37 [timeout]
+  - sec-fetch-site rel=icon - Same origin: Test timed out
+  - sec-fetch-site rel=stylesheet - Same origin: 
+  - sec-fetch-site rel=icon - Cross-site: 
+  - and 34 more
+fetch/metadata/generated/header-link.sub.html 0/36 [timeout]
+  - sec-fetch-site rel=icon - Not sent to non-trustworthy same-origin destination: Test timed out
+  - sec-fetch-site rel=stylesheet - Not sent to non-trustworthy same-origin destination: 
+  - sec-fetch-site rel=icon - Not sent to non-trustworthy same-site destination: 
+  - and 33 more
+fetch/metadata/generated/header-refresh.https.optional.sub.html 0/0 [no result; https://web-platform.test:8443/fetch/metadata/generated/header-refresh.https.optional.sub.html]
+fetch/metadata/generated/header-refresh.optional.sub.html 0/0 [no result; http://web-platform.test:8000/fetch/metadata/generated/header-refresh.optional.sub.html]
+fetch/metadata/generated/script-json-module-import-static.https.sub.html 17/17 [error: Uncaught TypeError: Failed to fetch dynamically imported module: https://web-platform.test:8443/fetch/metadata/resources/record-headers.py?key=1d519c4e-1637-4676-8c03-57329d38f24e&mime=application%2Fjson&body=%7B%7D]
+fetch/metadata/generated/script-json-module-import-static.sub.html 18/18 [error: Uncaught TypeError: Failed to fetch dynamically imported module: https://web-platform.test:8443/fetch/api/resources/redirect.py?location=http%3A%2F%2Fweb-platform.test%3A8000%2Ffetch%2Fapi%2Fresources%2Fredirect.py%3Flocation%3Dhttps%253A%252F%252Fweb-platform.test%253A8443%]
+fetch/metadata/generated/script-module-import-dynamic.https.sub.html 19/19
+fetch/metadata/generated/script-module-import-dynamic.sub.html 18/18
+fetch/metadata/generated/script-module-import-static.https.sub.html 19/19
+fetch/metadata/generated/script-module-import-static.sub.html 18/18
+fetch/metadata/generated/script-text-module-import-static.https.sub.html 16/17 [error: Uncaught TypeError: Failed to fetch dynamically imported module: https://web-platform.test:8443/fetch/metadata/resources/record-headers.py?key=1c4f7082-d775-4c86-afab-3aa6e55fc659&mime=text%2Fplain&body=%7B%7D]
+  - sec-fetch-dest: assert_array_equals: expected property 0 to be "text" but got "script" (expected array ["text"] got ["script"])
+fetch/metadata/generated/script-text-module-import-static.sub.html 18/18 [error: Uncaught TypeError: Failed to fetch dynamically imported module: https://web-platform.test:8443/fetch/api/resources/redirect.py?location=http%3A%2F%2Fweb-platform.test%3A8000%2Ffetch%2Fapi%2Fresources%2Fredirect.py%3Flocation%3Dhttps%253A%252F%252Fweb-platform.test%253A8443%]
+fetch/metadata/generated/serviceworker.https.sub.html 0/10
+  - sec-fetch-site - Same origin, no options - registration: cannot read property 'register' of undefined
+  - sec-fetch-site - Same origin, no options - updating: cannot read property 'register' of undefined
+  - sec-fetch-mode - options: type=classic - registration: cannot read property 'register' of undefined
+  - and 7 more
+fetch/metadata/generated/svg-image.https.sub.html 0/0 [no result; https://web-platform.test:8443/fetch/metadata/generated/svg-image.https.sub.html]
+fetch/metadata/generated/svg-image.sub.html 0/0 [no result; http://web-platform.test:8000/fetch/metadata/generated/svg-image.sub.html]
+fetch/metadata/generated/window-history.https.sub.html 0/16
+  - sec-fetch-site - Same origin - history.back: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - sec-fetch-site - Same origin - history.forward: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - sec-fetch-site - Cross-site - history.back: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - and 13 more
+fetch/metadata/generated/window-history.sub.html 0/30
+  - sec-fetch-site - Not sent to non-trustworthy same-origin destination - history.back: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - sec-fetch-site - Not sent to non-trustworthy same-origin destination - history.forward: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - sec-fetch-site - Not sent to non-trustworthy same-site destination - history.back: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - and 27 more
+fetch/metadata/generated/window-location.https.sub.html 39/84
+  - sec-fetch-site - Same origin - location: assert_array_equals: expected property 0 to be "same-origin" but got "cross-site" (expected array ["same-origin"] got ["cross-site"])
+  - sec-fetch-site - Same origin - location.href: assert_array_equals: expected property 0 to be "same-origin" but got "cross-site" (expected array ["same-origin"] got ["cross-site"])
+  - sec-fetch-site - Same origin - location.assign: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - and 42 more
+fetch/metadata/generated/window-location.sub.html 54/72
+  - sec-fetch-site - Not sent to non-trustworthy same-origin destination - location.assign: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - sec-fetch-site - Not sent to non-trustworthy same-site destination - location.assign: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - sec-fetch-site - Not sent to non-trustworthy cross-site destination - location.assign: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - and 15 more
+fetch/metadata/generated/worker-dedicated-constructor.https.sub.html 4/6
+  - sec-fetch-mode - options: type=module: assert_array_equals: expected property 0 to be "same-origin" but got "cors" (expected array ["same-origin"] got ["cors"])
+  - sec-fetch-dest - options: type=module: assert_array_equals: expected property 0 to be "worker" but got "script" (expected array ["worker"] got ["script"])
+fetch/metadata/generated/worker-dedicated-constructor.sub.html 5/5
+fetch/metadata/generated/worker-dedicated-importscripts.https.sub.html 16/19
+  - sec-fetch-user: promise_test: Unhandled rejection with value: object "[object Event]"
+  - sec-fetch-storage-access - Cross-site: promise_test: Unhandled rejection with value: object "[object Event]"
+  - sec-fetch-storage-access - Same site: promise_test: Unhandled rejection with value: object "[object Event]"
+fetch/metadata/generated/worker-dedicated-importscripts.sub.html 16/18
+  - sec-fetch-site - HTTPS upgrade: promise_test: Unhandled rejection with value: object "[object Event]"
+  - sec-fetch-site - HTTPS downgrade-upgrade: promise_test: Unhandled rejection with value: object "[object Event]"
+fetch/metadata/navigation.https.sub.html 5/5
+fetch/metadata/object.https.sub.html 0/3 [timeout]
+  - Same-Origin object: Test timed out
+  - Same-Site object: 
+  - Cross-Site object: 
+fetch/metadata/paint-worklet.https.html 0/1
+  - The fetch metadata for paint worklet: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'addModule' of undefined"
+fetch/metadata/preload.https.sub.html 91/91
+fetch/metadata/redirect/multiple-redirect-https-downgrade-upgrade.sub.html 5/10 [timeout]
+  - Https downgrade-upgrade embed: Test timed out
+  - Https downgrade-upgrade object: 
+  - Https downgrade-upgrade stylesheet: 
+  - and 2 more
+fetch/metadata/redirect/redirect-http-upgrade.sub.html 5/10 [timeout]
+  - Http upgrade embed: Test timed out
+  - Http upgrade object: 
+  - Http upgrade stylesheet: 
+  - and 2 more
+fetch/metadata/redirect/redirect-https-downgrade.sub.html 6/10 [timeout]
+  - Https downgrade embed: Test timed out
+  - Https downgrade object: 
+  - Https downgrade stylesheet: 
+  - and 1 more
+fetch/metadata/report.https.sub.html 15/15
+fetch/metadata/same-site-different-port.https.sub.html 4/5
+  - Same-host different-port window, forced: sec-fetch-user: assert_equals: expected "" but got "?1"
+fetch/metadata/serviceworker-accessors.https.sub.html 0/1
+  - Sec-Fetch headers in Service Worker fetch handler.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistration' of undefined"
+fetch/metadata/sharedworker.https.sub.html 4/5
+  - undefined: sec-fetch-dest: assert_equals: expected "sharedworker" but got "worker"
+fetch/metadata/style.https.sub.html 20/20
+fetch/metadata/text.https.html 4/5
+  - undefined: sec-fetch-dest: assert_equals: expected "text" but got "script"
+fetch/metadata/track.https.sub.html 16/20
+  - Same-Origin track: sec-fetch-dest: assert_equals: expected "track" but got "empty"
+  - Same-Site track: sec-fetch-dest: assert_equals: expected "track" but got "empty"
+  - Cross-Site track: sec-fetch-dest: assert_equals: expected "track" but got "empty"
+  - and 1 more
+fetch/metadata/trailing-dot.https.sub.any.html 0/3 [timeout]
+  - Fetching a resource from the same origin, but spelled with a trailing dot.: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - Fetching a resource from the same site, but spelled with a trailing dot.: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - Fetching a resource from a cross-site host, spelled with a trailing dot.: Test timed out
+fetch/metadata/trailing-dot.https.sub.any.worker.html 0/3 [timeout]
+  - Fetching a resource from the same origin, but spelled with a trailing dot.: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - Fetching a resource from the same site, but spelled with a trailing dot.: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch"
+  - Fetching a resource from a cross-site host, spelled with a trailing dot.: Test timed out
+fetch/metadata/unload.https.sub.html 5/5
+fetch/metadata/window-open.https.sub.html 39/45
+  - Cross-site window, forced: sec-fetch-user: assert_equals: expected "" but got "?1"
+  - Same-site window, forced: sec-fetch-user: assert_equals: expected "" but got "?1"
+  - Cross-site window, forced, reloaded: sec-fetch-user: assert_equals: expected "" but got "?1"
+  - and 3 more
+fetch/metadata/worker.https.sub.html 5/5
+fetch/nosniff/image.html 11/11
+fetch/nosniff/importscripts.html 0/1
+  - Test importScripts(): assert_equals: expected "PASS" but got "FAIL: Content-Type missing"
+fetch/nosniff/parsing-nosniff.window.html 11/16
+  - X-Content-Type-Options%3A%20NOSNIFF: assert_unreached: Script should not have loaded Reached unreachable code
+  - x-content-type-OPTIONS%3A%20nosniff: assert_unreached: Script should not have loaded Reached unreachable code
+  - X-Content-Type-Options%3A%20nosniff%2C%2C%40%23%24%23%25%25%26%5E%26%5E*()()11!: assert_unreached: Script should not have loaded Reached unreachable code
+  - and 2 more
+fetch/nosniff/script.html 4/10
+  - URL query: null: assert_unreached: Unexpected load event Reached unreachable code
+  - URL query: : assert_unreached: Unexpected load event Reached unreachable code
+  - URL query: x: assert_unreached: Unexpected load event Reached unreachable code
+  - and 3 more
+fetch/nosniff/stylesheet.html 14/22
+  - URL query: null: assert_unreached: Unexpected load event Reached unreachable code
+  - URL query: : assert_unreached: Unexpected load event Reached unreachable code
+  - URL query: x: assert_unreached: Unexpected load event Reached unreachable code
+  - and 5 more
+fetch/nosniff/worker.html 9/9
+fetch/orb/tentative/compressed-image-sniffing.sub.html 1/1
+fetch/orb/tentative/content-range.sub.any.html 1/2
+  - ORB should block opaque range of image/png not starting at zero, that isn't subsequent: fetch(..., {mode: "no-cors"}): assert_unreached: Should have rejected: fetch(..., {mode: "no-cors"}) Reached unreachable code
+fetch/orb/tentative/content-range.sub.any.worker.html 1/2
+  - ORB should block opaque range of image/png not starting at zero, that isn't subsequent: fetch(..., {mode: "no-cors"}): assert_unreached: Should have rejected: fetch(..., {mode: "no-cors"}) Reached unreachable code
+fetch/orb/tentative/hls.html 4/9
+  - ORB allows playing cross-origin HLS segment: assert_equals: ORB allows playing cross-origin HLS segment expected "played" but got "error"
+  - ORB allows playing same-origin media playlist, same-origin segment: assert_equals: ORB allows playing same-origin media playlist, same-origin segment expected "played" but got "error"
+  - ORB allows playing same-origin media playlist, cross-origin segment: assert_equals: ORB allows playing same-origin media playlist, cross-origin segment expected "played" but got "error"
+  - and 2 more
+fetch/orb/tentative/known-mime-type.sub.any.html 29/39 [error: Uncaught SyntaxError: expecting ';']
+  - ORB should block opaque font/ttf: fetch(..., {mode: "no-cors"}): assert_unreached: Should have rejected: fetch(..., {mode: "no-cors"}) Reached unreachable code
+  - ORB should block opaque font/ttf: <script src=...>: assert_unreached: Should have rejected: <script src=...> Reached unreachable code
+  - ORB should block opaque text/plain: fetch(..., {mode: "no-cors"}): assert_unreached: Should have rejected: fetch(..., {mode: "no-cors"}) Reached unreachable code
+  - and 7 more
+fetch/orb/tentative/known-mime-type.sub.any.worker.html 7/12
+  - ORB should block opaque font/ttf: fetch(..., {mode: "no-cors"}): assert_unreached: Should have rejected: fetch(..., {mode: "no-cors"}) Reached unreachable code
+  - ORB should block opaque text/plain: fetch(..., {mode: "no-cors"}): assert_unreached: Should have rejected: fetch(..., {mode: "no-cors"}) Reached unreachable code
+  - ORB should block opaque application/json (non-empty): fetch(..., {mode: "no-cors"}): assert_unreached: Should have rejected: fetch(..., {mode: "no-cors"}) Reached unreachable code
+  - and 2 more
+fetch/orb/tentative/nosniff.sub.any.html 15/17 [error: Uncaught SyntaxError: expecting ';']
+  - ORB should block opaque text/plain with nosniff: fetch(..., {mode: "no-cors"}): assert_unreached: Should have rejected: fetch(..., {mode: "no-cors"}) Reached unreachable code
+  - ORB should block opaque text/plain with nosniff: <script src=...>: assert_unreached: Should have rejected: <script src=...> Reached unreachable code
+fetch/orb/tentative/nosniff.sub.any.worker.html 3/4
+  - ORB should block opaque text/plain with nosniff: fetch(..., {mode: "no-cors"}): assert_unreached: Should have rejected: fetch(..., {mode: "no-cors"}) Reached unreachable code
+fetch/orb/tentative/ping.optional.html 0/4 [timeout]
+  - Cross-origin ping reaches the server and navigation succeeds with a 204 text/plain nosniff response: Test timed out
+  - Cross-origin ping reaches the server and navigation succeeds with a 200 text/html nosniff response: 
+  - Cross-origin ping reaches the server and navigation succeeds with a 200 application/json nosniff response: 
+  - and 1 more
+fetch/orb/tentative/script-js-unlabeled-gzipped.sub.html 1/1
+fetch/orb/tentative/script-unlabeled.sub.html 1/1
+fetch/orb/tentative/script-utf16-without-bom-hint-charset.sub.html 1/1
+fetch/orb/tentative/status.sub.any.html 7/10 [error: Uncaught SyntaxError: expecting ';']
+  - ORB should block opaque-response-blocklisted MIME type with status 206: fetch(..., {mode: "no-cors"}): assert_unreached: Should have rejected: fetch(..., {mode: "no-cors"}) Reached unreachable code
+  - ORB should block opaque-response-blocklisted MIME type with status 206: <script src=...>: assert_unreached: Should have rejected: <script src=...> Reached unreachable code
+  - ORB should block opaque response with non-ok status: fetch(..., {mode: "no-cors"}): assert_unreached: Should have rejected: fetch(..., {mode: "no-cors"}) Reached unreachable code
+fetch/orb/tentative/status.sub.any.worker.html 0/2
+  - ORB should block opaque-response-blocklisted MIME type with status 206: fetch(..., {mode: "no-cors"}): assert_unreached: Should have rejected: fetch(..., {mode: "no-cors"}) Reached unreachable code
+  - ORB should block opaque response with non-ok status: fetch(..., {mode: "no-cors"}): assert_unreached: Should have rejected: fetch(..., {mode: "no-cors"}) Reached unreachable code
+fetch/orb/tentative/status.sub.html 1/1
+fetch/orb/tentative/unknown-mime-type.sub.any.html 7/7
+fetch/orb/tentative/unknown-mime-type.sub.any.worker.html 5/5
+fetch/origin/assorted.window.html 36/43
+  - Origin header and POST navigation: assert_equals: expected "null" but got "http://web-platform.test:8000"
+  - Origin header and POST same-origin navigation with Referrer-Policy no-referrer: assert_equals: expected "null" but got "http://web-platform.test:8000"
+  - Origin header and POST same-origin fetch no-cors mode with Referrer-Policy no-referrer: assert_equals: expected "null" but got "http://web-platform.test:8000"
+  - and 4 more
+fetch/range/blob.any.html 0/35
+  - A simple blob range request.: assert_equals: HTTP status is 206 expected 206 but got 200
+  - A blob range request with no type.: assert_equals: HTTP status is 206 expected 206 but got 200
+  - A blob range request with no end.: assert_equals: HTTP status is 206 expected 206 but got 200
+  - and 32 more
+fetch/range/blob.any.worker.html 0/35
+  - A simple blob range request.: assert_equals: HTTP status is 206 expected 206 but got 200
+  - A blob range request with no type.: assert_equals: HTTP status is 206 expected 206 but got 200
+  - A blob range request with no end.: assert_equals: HTTP status is 206 expected 206 but got 200
+  - and 32 more
+fetch/range/cache-revalidate-construct-range-response.html 1/1
+fetch/range/data.any.html 2/2
+fetch/range/data.any.worker.html 2/2
+fetch/range/general.any.html 5/7
+  - Privileged header not allowed for guard type: request-no-cors: assert_false: expected false got true
+  - Fetch with range header will be sent with Accept-Encoding: identity: assert_equals: Expect identity accept-encoding if range header is "bytes=0-10" expected "identity" but got ""
+fetch/range/general.any.worker.html 5/7
+  - Privileged header not allowed for guard type: request-no-cors: assert_false: expected false got true
+  - Fetch with range header will be sent with Accept-Encoding: identity: assert_equals: Expect identity accept-encoding if range header is "bytes=0-10" expected "identity" but got ""
+fetch/range/general.window.html 1/2
+  - Fetch with range header will be sent with Accept-Encoding: identity: assert_equals: Expect identity accept-encoding on media request expected "identity" but got ""
+fetch/range/non-matching-range-response.html 2/3
+  - Range response out of range of request should succeed: assert_equals: expected "ok" but got "timeout"
+fetch/range/sw-416.https.window.html 0/2
+  - 416 response not allowed following no-cors ranged request: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistrations' of undefined"
+  - Cached 416 response not allowed following no-cors ranged request: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistrations' of undefined"
+fetch/range/sw-intercept-range.https.window.html 0/2
+  - Same-origin range request must be intercepted by the service worker: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistrations' of undefined"
+  - Cross-origin CORS range request must be intercepted by the service worker: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistrations' of undefined"
+fetch/range/sw-opaque.https.window.html 0/1
+  - Opaque range preload successes and failures should be indistinguishable: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistrations' of undefined"
+fetch/range/sw.https.window.html 0/6
+  - Defer range header filter tests to service worker: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistrations' of undefined"
+  - Defer range header passthrough tests to service worker: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistrations' of undefined"
+  - Ranged response not allowed following no-cors ranged request: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistrations' of undefined"
+  - and 3 more
+fetch/redirect-navigate/302-found-post.html 1/1
+fetch/redirect-navigate/preserve-fragment.html 0/120
+  - [HTTP - SameOrigin] Preserve fragment in 301 redirect: assert_equals: scrolls to fragment from initial navigation. expected 2000 but got 0
+  - [HTTP - SameOrigin] Preserve fragment in 302 redirect: assert_equals: scrolls to fragment from initial navigation. expected 2000 but got 0
+  - [HTTP - SameOrigin] Preserve fragment in 303 redirect: assert_equals: scrolls to fragment from initial navigation. expected 2000 but got 0
+  - and 117 more
+fetch/redirects/data.window.html 3/3
+fetch/redirects/subresource-fragments.html 0/4
+  - Control: assert_approx_equals: Green channel of the pixel at (40, 40) expected 255 +/- 4 but got 0
+  - Redirect with the original URL containing a fragment: assert_approx_equals: Green channel of the pixel at (40, 40) expected 255 +/- 4 but got 0
+  - Redirect with the response Location header containing a fragment: assert_approx_equals: Green channel of the pixel at (40, 40) expected 255 +/- 4 but got 0
+  - and 1 more
+fetch/security/1xx-response.any.html 4/4
+fetch/security/1xx-response.any.worker.html 4/4
+fetch/security/canvas-tainted-serviceworker-passthrough-redirect.https.html 0/1
+  - Canvas tainted by a pass-through service worker laundering a cross-origin image redirect (same-origin -> cross-origin -> same-origin): promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistration' of undefined"
+fetch/security/dangling-markup/dangling-markup-mitigation-allowed-apis.https.html 3/10
+  - Setup controlled frame: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'register' of undefined"
+  - Does not block xhr: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'active' of undefined"
+  - Does not block EventSource: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'active' of undefined"
+  - and 4 more
+fetch/security/dangling-markup/media.html 2/4
+  - Should not load audio with dangling markup in URL: assert_unreached: audio should not load Reached unreachable code
+  - Should not load video with dangling markup in URL: assert_unreached: video should not load Reached unreachable code
+fetch/security/dangling-markup/option.html 0/6
+  -       <form action="/resource-timing/resources/document-navigated.html" method="post">        <input type="submit">        <select name="dangling"><op: assert_equals: expected "error" but got "submit"
+  -       <div>        <form action="/resource-timing/resources/document-navigated.html" method="post">          <input type="submit">          <select na: assert_equals: expected "error" but got "submit"
+  -       <form action="/resource-timing/resources/document-navigated.html" method="post" id="form">        <input type="submit">      </form>      <selec: assert_equals: expected "error" but got "submit"
+  - and 3 more
+fetch/security/dangling-markup/textarea.html 0/3
+  -       <form action="/resource-timing/resources/document-navigated.html" method="post">        <input type="submit">        <textarea name="dangling"> : assert_equals: expected "error" but got "submit"
+  -       <div>        <form action="/resource-timing/resources/document-navigated.html" method="post">          <input type="submit">          <textarea : assert_equals: expected "error" but got "submit"
+  -       <form action="/resource-timing/resources/document-navigated.html" method="post" id="form">        <input type="submit">      </form>      <texta: assert_equals: expected "error" but got "submit"
+fetch/security/redirect-to-url-with-credentials.https.html 6/7 [timeout]
+  - Frame loading after a redirect with an URL containing credentials: Test timed out
+fetch/security/stylesheet-cssrules-serviceworker-passthrough-redirect.https.html 0/1
+  - Cross-origin stylesheet cssRules blocked when laundered through a pass-through service worker (same-origin -> cross-origin -> same-origin): promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistration' of undefined"
+fetch/stale-while-revalidate/fetch-sw.https.html 0/1 [error: Unhandled rejection: cannot set property 'oncontrollerchange' of undefined]
+  - Second fetch returns same response: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'register' of undefined"
+fetch/stale-while-revalidate/fetch.any.html 0/1
+  - Second fetch returns same response: assert_equals: expected "pgudzrvswqembvqyliyo" but got "drlukkazzodwclsqnqmr"
+fetch/stale-while-revalidate/fetch.any.worker.html 0/1
+  - Second fetch returns same response: assert_equals: expected "uluudwoczsblrvntqnnv" but got "kdeclzsvwyifmdgjgzhf"
+fetch/stale-while-revalidate/revalidate-not-blocked-by-csp.html 0/1
+  - Request revalidation aren't blocked by CSP: assert_unreached: CSP reports aren't sent for revalidation requests Reached unreachable code
+fetch/stale-while-revalidate/stale-css.html 0/1
+  - Cache returns stale resource: assert_equals: (stale version loaded) expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+fetch/stale-while-revalidate/stale-image.html 0/1 [timeout]
+  - Cache returns stale resource: Test timed out
+fetch/stale-while-revalidate/stale-script.html 0/1
+  - Cache returns stale resource: assert_equals: (stale version loaded) expected 1 but got 2

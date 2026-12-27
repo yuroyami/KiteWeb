@@ -46,7 +46,7 @@ public class Painter(private val layout: PageLayout, private val source: PaintSo
 
         fun paint(): PaintFrame {
             val top = layout.top ?: return PaintFrame(view.width, view.height, view.width, view.height, -1, emptyList(), emptyList())
-            val range = layout.scrollRange(null)
+            val range = layout.scrollRange(null); val all = layout.overflowRange(null)
             val still = Place(null, null, null, 0, 0, layout.viewWidth, layout.viewHeight, null, null)
             val scroll = SpaceNode.Scroll(null, null, layout.scrollX.toPx(), layout.scrollY.toPx(), range.x.toPx(), range.y.toPx(), (range.x + range.width).toPx(), (range.y + range.height).toPx(), view, layout)
             val moving = Place(scroll, null, scroll, 0, 0, layout.viewWidth, layout.viewHeight, null, null)
@@ -54,9 +54,9 @@ public class Painter(private val layout: PageLayout, private val source: PaintSo
             val context = Context(null, null)
             val group = Group(top, 0, 0, still, context, null); group.owns = true
             for (c in top.children) collect(c.fragment, c.x, c.y, if ((c.fragment as? BoxFragment)?.box?.position == Position.FIXED) still else moving, group)
-            val background = canvas(moving, range)
+            val background = canvas(moving, all)
             TreeLoop.run { with(this) { draw(group) } }
-            return PaintFrame(view.width, view.height, view.width + range.width.toPx(), view.height + range.height.toPx(), background, sink.finish(), hits, followsWindow)
+            return PaintFrame(view.width, view.height, view.width + all.width.toPx(), view.height + all.height.toPx(), background, sink.finish(), hits, followsWindow)
         }
 
         /** The order of the boxes in the page, for layers with the same `z-index`. */

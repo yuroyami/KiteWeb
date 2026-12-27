@@ -1,4 +1,4 @@
-# cookies of the Web Platform Tests: 1098 of 1150 tests in 76 files pass. 48 files are clean, 8 gave no result.
+# cookies of the Web Platform Tests: 1097 of 1150 tests in 76 files pass. 47 files are clean, 8 gave no result.
 # Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
 cookies/attributes/attributes-ctl.sub.html 428/429
   - Cookie with %x9 after Secure attribute is handled correctly.: assert_equals: The cookie was set as expected. expected "test9secure2=t" but got ""
@@ -17,7 +17,8 @@ cookies/domain/domain-attribute-host-with-and-without-leading-period.sub.https.h
 cookies/domain/domain-attribute-host-with-leading-period.sub.https.html 3/3
 cookies/domain/domain-attribute-idn-host.sub.https.html 6/6
 cookies/domain/domain-attribute-matches-host.sub.https.html 3/3
-cookies/domain/domain-attribute-missing.sub.html 3/3
+cookies/domain/domain-attribute-missing.sub.html 2/3 [timeout]
+  - No domain attribute => not sent with subdomain requests.: Test timed out
 cookies/encoding/charset.html 6/6
 cookies/meta-blocked.html 1/1
 cookies/name/name-ctl.html 63/66
@@ -62,9 +63,9 @@ cookies/samesite/about-blank-subresource.https.html 0/1
 cookies/samesite/about-blank-toplevel.https.html 0/1
   - SameSite cookies with top-level about:blank window: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
 cookies/samesite/fetch.https.html 8/12
-  - Cross-site fetches are cross-site: assert_equals: SameSite=None cookies are always sent. expected (string) "0.16988997368290493" but got (undefined) undefined
-  - Same-host redirecting to cross-site fetches are cross-site: assert_equals: SameSite=None cookies are always sent. expected (string) "0.7687934717008034" but got (undefined) undefined
-  - Subdomain redirecting to cross-site fetches are cross-site: assert_equals: SameSite=None cookies are always sent. expected (string) "0.8762731428659662" but got (undefined) undefined
+  - Cross-site fetches are cross-site: assert_equals: SameSite=None cookies are always sent. expected (string) "0.6646962139063319" but got (undefined) undefined
+  - Same-host redirecting to cross-site fetches are cross-site: assert_equals: SameSite=None cookies are always sent. expected (string) "0.4767766742231416" but got (undefined) undefined
+  - Subdomain redirecting to cross-site fetches are cross-site: assert_equals: SameSite=None cookies are always sent. expected (string) "0.8580786029735705" but got (undefined) undefined
   - and 1 more
 cookies/samesite/form-get-blank-reload.https.html 0/3 [timeout]
   - Reloaded same-host top-level form GETs are strictly same-site: Test timed out
@@ -82,9 +83,9 @@ cookies/samesite/iframe-reload.https.html 0/0 [no result; https://web-platform.t
 cookies/samesite/iframe.document.https.html 0/0 [no result; https://web-platform.test:8443/cookies/samesite/iframe.document.https.html]
 cookies/samesite/iframe.https.html 0/0 [no result; https://web-platform.test:8443/cookies/samesite/iframe.https.html]
 cookies/samesite/img.https.html 8/12
-  - Cross-site images are cross-site: promise_test: Unhandled rejection with value: "'samesite_none=0.7321916473760299' not present on https://not-web-platform.test:8443"
-  - Same-host redirecting to cross-site images are cross-site: promise_test: Unhandled rejection with value: "'samesite_none=0.2805716852310409' not present on https://web-platform.test:8443/cookies/resources/redirectWithCORSHeaders.py?status=307&location=https%3
-  - Subdomain redirecting to cross-site images are cross-site: promise_test: Unhandled rejection with value: "'samesite_none=0.24579471112895024' not present on https://www1.web-platform.test:8443/cookies/resources/redirectWithCORSHeaders.py?status=307&location=h
+  - Cross-site images are cross-site: promise_test: Unhandled rejection with value: "'samesite_none=0.1803589067112561' not present on https://not-web-platform.test:8443"
+  - Same-host redirecting to cross-site images are cross-site: promise_test: Unhandled rejection with value: "'samesite_none=0.9120724426300406' not present on https://web-platform.test:8443/cookies/resources/redirectWithCORSHeaders.py?status=307&location=https%3
+  - Subdomain redirecting to cross-site images are cross-site: promise_test: Unhandled rejection with value: "'samesite_none=0.49937745203439254' not present on https://www1.web-platform.test:8443/cookies/resources/redirectWithCORSHeaders.py?status=307&location=h
   - and 1 more
 cookies/samesite/multiple-samesite-attributes.https.html 12/12
 cookies/samesite/sandbox-iframe-nested.https.html 0/1 [timeout]
@@ -92,7 +93,7 @@ cookies/samesite/sandbox-iframe-nested.https.html 0/1 [timeout]
 cookies/samesite/sandbox-iframe-subresource.https.html 0/1 [timeout]
   - SameSite cookies with intervening sandboxed iframe and subresources: Test timed out
 cookies/samesite/setcookie-lax.https.html 1/2
-  - Cross-site window shouldn't be able to set `SameSite=Lax` or `SameSite=Strict` cookies.: assert_equals: `samesite_none=0.17253693321512342` in `document.cookie` expected true but got false
+  - Cross-site window shouldn't be able to set `SameSite=Lax` or `SameSite=Strict` cookies.: assert_equals: `samesite_none=0.6761551783807171` in `document.cookie` expected true but got false
 cookies/samesite/setcookie-navigation.https.html 0/8
   - Same-site top-level navigation should be able to set SameSite=* cookies.: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
   - Cross-site top-level navigation should be able to set SameSite=* cookies.: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."

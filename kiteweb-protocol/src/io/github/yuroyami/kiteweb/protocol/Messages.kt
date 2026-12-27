@@ -39,7 +39,7 @@ public sealed interface ToPage : Message {
         }
     }
 
-    /** The head of an answer. The kind is basic, cors, opaque and so on, as in the Fetch Standard. */
+    /** The head of an answer. The kind is basic, cors, opaque and so on, as in the Fetch Standard. A header :csp names the policies that a redirect broke. */
     @InternalKiteWebApi
     public class ResponseStart(public val id: Int, public val url: String, public val status: Int, public val statusText: String, public val headers: List<Pair<String, String>>, public val kind: String) : ToPage {
         override fun encode(to: ByteWriter) {
@@ -487,9 +487,9 @@ public sealed interface ToPage : Message {
 @InternalKiteWebApi
 public sealed interface FromPage : Message {
 
-    /** Asks for an address. */
+    /** Asks for an address. The rules are lines: what the content security policies say about redirects, and with I in front the hashes that the answer has to have. */
     @InternalKiteWebApi
-    public class Request(public val id: Int, public val method: String, public val url: String, public val headers: List<Pair<String, String>>, public val body: ByteArray?, public val destination: String, public val mode: String, public val credentials: String, public val cache: String, public val redirect: String, public val referrer: String, public val origin: String) : FromPage {
+    public class Request(public val id: Int, public val method: String, public val url: String, public val headers: List<Pair<String, String>>, public val body: ByteArray?, public val destination: String, public val mode: String, public val credentials: String, public val cache: String, public val redirect: String, public val referrer: String, public val origin: String, public val rules: String) : FromPage {
         override fun encode(to: ByteWriter) {
             to.byte(0)
             to.int(id)
@@ -504,6 +504,7 @@ public sealed interface FromPage : Message {
             to.text(redirect)
             to.text(referrer)
             to.text(origin)
+            to.text(rules)
         }
     }
 
@@ -1013,7 +1014,7 @@ public sealed interface FromPage : Message {
         public fun decode(bytes: ByteArray): FromPage {
             val from = ByteReader(bytes)
             val message = when (val number = from.byte()) {
-                0 -> Request(from.int(), from.text(), from.text(), from.pairs(), (if (from.flag()) from.bytes() else null), from.text(), from.text(), from.text(), from.text(), from.text(), from.text(), from.text())
+                0 -> Request(from.int(), from.text(), from.text(), from.pairs(), (if (from.flag()) from.bytes() else null), from.text(), from.text(), from.text(), from.text(), from.text(), from.text(), from.text(), from.text())
                 1 -> Cancel(from.int())
                 2 -> Paint(from.bytes())
                 3 -> Outlines(from.int(), from.float(), from.bytes())
@@ -1086,7 +1087,7 @@ public sealed interface Question : Message {
 
     /** An XMLHttpRequest that is not asynchronous, or a script that a worker imports. */
     @InternalKiteWebApi
-    public class Fetch(public val method: String, public val url: String, public val headers: List<Pair<String, String>>, public val body: ByteArray?, public val mode: String, public val destination: String, public val origin: String) : Question {
+    public class Fetch(public val method: String, public val url: String, public val headers: List<Pair<String, String>>, public val body: ByteArray?, public val mode: String, public val destination: String, public val origin: String, public val rules: String) : Question {
         override fun encode(to: ByteWriter) {
             to.byte(1)
             to.text(method)
@@ -1096,6 +1097,7 @@ public sealed interface Question : Message {
             to.text(mode)
             to.text(destination)
             to.text(origin)
+            to.text(rules)
         }
     }
 
@@ -1115,7 +1117,7 @@ public sealed interface Question : Message {
             val from = ByteReader(bytes)
             val message = when (val number = from.byte()) {
                 0 -> Dialog(from.text(), from.text(), from.text())
-                1 -> Fetch(from.text(), from.text(), from.pairs(), (if (from.flag()) from.bytes() else null), from.text(), from.text(), from.text())
+                1 -> Fetch(from.text(), from.text(), from.pairs(), (if (from.flag()) from.bytes() else null), from.text(), from.text(), from.text(), from.text())
                 2 -> Cookie(from.text())
                 else -> throw ProtocolException("no message $number")
             }

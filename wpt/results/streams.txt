@@ -1,0 +1,187 @@
+# streams of the Web Platform Tests: 2437 of 2470 tests in 153 files pass. 136 files are clean, 1 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+streams/callback-incumbent.html 0/5 [timeout]
+  - Cross-origin pipeTo abort via NavigateEvent.signal preserves cancel callback incumbent: Test timed out
+  - ReadableStream pull, cancel, and strategy.size preserve constructing incumbent: 
+  - ReadableStream byte source pull and cancel preserve constructing incumbent: 
+  - and 2 more
+streams/idlharness.any.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/dom.idl."
+streams/idlharness.any.worker.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/streams.idl."
+streams/piping/abort.any.html 33/33
+streams/piping/abort.any.worker.html 33/33
+streams/piping/close-propagation-backward.any.html 16/16
+streams/piping/close-propagation-backward.any.worker.html 16/16
+streams/piping/close-propagation-forward.any.html 30/30
+streams/piping/close-propagation-forward.any.worker.html 30/30
+streams/piping/error-propagation-backward.any.html 36/36
+streams/piping/error-propagation-backward.any.worker.html 36/36
+streams/piping/error-propagation-forward.any.html 32/32
+streams/piping/error-propagation-forward.any.worker.html 32/32
+streams/piping/flow-control.any.html 5/5
+streams/piping/flow-control.any.worker.html 5/5
+streams/piping/general-addition.any.html 1/1
+streams/piping/general-addition.any.worker.html 1/1
+streams/piping/general.any.html 14/14
+streams/piping/general.any.worker.html 14/14
+streams/piping/multiple-propagation.any.html 9/9
+streams/piping/multiple-propagation.any.worker.html 9/9
+streams/piping/pipe-through.any.html 43/43
+streams/piping/pipe-through.any.worker.html 43/43
+streams/piping/then-interception.any.html 2/2
+streams/piping/then-interception.any.worker.html 2/2
+streams/piping/throwing-options.any.html 8/8
+streams/piping/throwing-options.any.worker.html 8/8
+streams/piping/transform-streams.any.html 1/1
+streams/piping/transform-streams.any.worker.html 1/1
+streams/queuing-strategies-size-function-navigation.window.html 24/24
+streams/queuing-strategies-size-function-per-global.window.html 2/2
+streams/queuing-strategies.any.html 20/20
+streams/queuing-strategies.any.worker.html 20/20
+streams/readable-byte-streams/bad-buffers-and-views.any.html 24/24
+streams/readable-byte-streams/bad-buffers-and-views.any.worker.html 24/24
+streams/readable-byte-streams/construct-byob-request.any.html 16/16
+streams/readable-byte-streams/construct-byob-request.any.worker.html 16/16
+streams/readable-byte-streams/enqueue-with-detached-buffer.any.html 1/1
+streams/readable-byte-streams/enqueue-with-detached-buffer.any.worker.html 1/1
+streams/readable-byte-streams/general.any.html 101/101
+streams/readable-byte-streams/general.any.worker.html 101/101
+streams/readable-byte-streams/non-transferable-buffers.any.html 0/4
+  - ReadableStream with byte source: read() with a non-transferable buffer: promise_test: Unhandled rejection with value: object "ReferenceError: WebAssembly is not defined"
+  - ReadableStream with byte source: fill() with a non-transferable buffer: promise_test: Unhandled rejection with value: object "ReferenceError: WebAssembly is not defined"
+  - ReadableStream with byte source: enqueue() with a non-transferable buffer: WebAssembly is not defined
+  - and 1 more
+streams/readable-byte-streams/non-transferable-buffers.any.worker.html 0/4
+  - ReadableStream with byte source: read() with a non-transferable buffer: promise_test: Unhandled rejection with value: object "ReferenceError: WebAssembly is not defined"
+  - ReadableStream with byte source: fill() with a non-transferable buffer: promise_test: Unhandled rejection with value: object "ReferenceError: WebAssembly is not defined"
+  - ReadableStream with byte source: enqueue() with a non-transferable buffer: WebAssembly is not defined
+  - and 1 more
+streams/readable-byte-streams/patched-global.any.html 1/1
+streams/readable-byte-streams/patched-global.any.worker.html 1/1
+streams/readable-byte-streams/read-min.any.html 24/24
+streams/readable-byte-streams/read-min.any.worker.html 24/24
+streams/readable-byte-streams/respond-after-enqueue.any.html 3/3
+streams/readable-byte-streams/respond-after-enqueue.any.worker.html 3/3
+streams/readable-byte-streams/tee.any.html 40/40
+streams/readable-byte-streams/tee.any.worker.html 40/40
+streams/readable-byte-streams/templated.any.html 34/34
+streams/readable-byte-streams/templated.any.worker.html 34/34
+streams/readable-streams/async-iterator.any.html 40/41
+  - next() that succeeds; return() [no awaiting]: assert_equals: expected 2 but got 1
+streams/readable-streams/async-iterator.any.worker.html 40/41
+  - next() that succeeds; return() [no awaiting]: assert_equals: expected 2 but got 1
+streams/readable-streams/bad-strategies.any.html 8/8
+streams/readable-streams/bad-strategies.any.worker.html 8/8
+streams/readable-streams/bad-underlying-sources.any.html 22/22
+streams/readable-streams/bad-underlying-sources.any.worker.html 22/22
+streams/readable-streams/cancel.any.html 11/11
+streams/readable-streams/cancel.any.worker.html 11/11
+streams/readable-streams/constructor.any.html 1/1
+streams/readable-streams/constructor.any.worker.html 1/1
+streams/readable-streams/count-queuing-strategy-integration.any.html 4/4
+streams/readable-streams/count-queuing-strategy-integration.any.worker.html 4/4
+streams/readable-streams/cross-realm-crash.window.html 1/1
+streams/readable-streams/default-reader.any.html 29/29
+streams/readable-streams/default-reader.any.worker.html 29/29
+streams/readable-streams/floating-point-total-queue-size.any.html 4/4
+streams/readable-streams/floating-point-total-queue-size.any.worker.html 4/4
+streams/readable-streams/from.any.html 50/50
+streams/readable-streams/from.any.worker.html 50/50
+streams/readable-streams/garbage-collection.any.html 5/5
+streams/readable-streams/garbage-collection.any.worker.html 5/5
+streams/readable-streams/general.any.html 39/39
+streams/readable-streams/general.any.worker.html 39/39
+streams/readable-streams/global.html 6/9
+  - Stream objects created in expected globals: assert_equals: reader was created in this global (.call) expected true but got false
+  - Reader objects in correct global: assert_equals: Reader comes from this global expected true but got false
+  - Tee Branches in correct global: assert_equals: Branch created in this global (as stream is in this global) expected true but got false
+streams/readable-streams/patched-global.any.html 5/5
+streams/readable-streams/patched-global.any.worker.html 5/5
+streams/readable-streams/read-task-handling.window.html 1/1
+streams/readable-streams/reentrant-strategies.any.html 10/10
+streams/readable-streams/reentrant-strategies.any.worker.html 10/10
+streams/readable-streams/tee.any.html 26/26
+streams/readable-streams/tee.any.worker.html 26/26
+streams/readable-streams/templated.any.html 91/91
+streams/readable-streams/templated.any.worker.html 91/91
+streams/transferable/audioworklet.https.html 0/3
+  - A ReadableStream can be transferred to an AudioWorkletProcessor: promise_test: Unhandled rejection with value: object "ReferenceError: AudioContext is not defined"
+  - A WritableStream can be transferred to an AudioWorkletProcessor: promise_test: Unhandled rejection with value: object "ReferenceError: AudioContext is not defined"
+  - A TransformStream can be transferred to an AudioWorkletProcessor: promise_test: Unhandled rejection with value: object "ReferenceError: AudioContext is not defined"
+streams/transferable/deserialize-error.window.html 0/0 [no result; http://web-platform.test:8000/streams/transferable/deserialize-error.window.html]
+streams/transferable/locked-stream.any.html 2/2
+streams/transferable/locked-stream.any.worker.html 2/2
+streams/transferable/readable-stream.html 14/16
+  - cancel should be propagated to the original: assert_array_equals: cancel() should have been called lengths differ, expected array ["pull", "cancel", "message"] length 3, got ["pull", "pull", "cancel", "message"] length 4
+  - cancel should abort a pending read(): assert_array_equals: events should match lengths differ, expected array ["pull", "cancel", "done"] length 3, got ["pull", "pull", "cancel", "done"] length 4
+streams/transferable/reason.html 26/26
+streams/transferable/service-worker.https.html 0/1 [error: Unhandled rejection: cannot read property 'getRegistration' of undefined]
+  - service-worker: 
+streams/transferable/shared-worker.html 2/2
+streams/transferable/transfer-with-messageport.window.html 10/10
+streams/transferable/transform-stream-members.any.html 4/4
+streams/transferable/transform-stream-members.any.worker.html 4/4
+streams/transferable/transform-stream.html 5/5
+streams/transferable/window.html 4/4
+streams/transferable/worker.html 2/3 [error: Unhandled rejection: assert_equals: value should match expectation expected 45 but got 47]
+  - terminating a worker should not error the stream: assert_equals: value should match expectation expected 35 but got 36
+streams/transferable/writable-stream.html 8/8
+streams/transform-streams/backpressure.any.html 14/14
+streams/transform-streams/backpressure.any.worker.html 14/14
+streams/transform-streams/cancel.any.html 11/11
+streams/transform-streams/cancel.any.worker.html 11/11
+streams/transform-streams/errors.any.html 19/21
+  - abort should set the close reason for the writable when it happens before cancel during start, and cancel should reject: promise_test: Unhandled rejection with value: object "error1: bad things are happening!"
+  - controller.error() should close writable immediately after readable.cancel(): promise_test: Unhandled rejection with value: object "error1: bad things are happening!"
+streams/transform-streams/errors.any.worker.html 19/21
+  - abort should set the close reason for the writable when it happens before cancel during start, and cancel should reject: promise_test: Unhandled rejection with value: object "error1: bad things are happening!"
+  - controller.error() should close writable immediately after readable.cancel(): promise_test: Unhandled rejection with value: object "error1: bad things are happening!"
+streams/transform-streams/flush.any.html 6/6
+streams/transform-streams/flush.any.worker.html 6/6
+streams/transform-streams/general.any.html 25/26
+  - terminate() should abort writable immediately after readable.cancel(): promise_test: Unhandled rejection with value: object "TypeError: The stream was terminated."
+streams/transform-streams/general.any.worker.html 25/26
+  - terminate() should abort writable immediately after readable.cancel(): promise_test: Unhandled rejection with value: object "TypeError: The stream was terminated."
+streams/transform-streams/lipfuzz.any.html 20/20
+streams/transform-streams/lipfuzz.any.worker.html 20/20
+streams/transform-streams/patched-global.any.html 2/2
+streams/transform-streams/patched-global.any.worker.html 2/2
+streams/transform-streams/properties.any.html 6/6
+streams/transform-streams/properties.any.worker.html 6/6
+streams/transform-streams/reentrant-strategies.any.html 11/11
+streams/transform-streams/reentrant-strategies.any.worker.html 11/11
+streams/transform-streams/strategies.any.html 10/10
+streams/transform-streams/strategies.any.worker.html 10/10
+streams/transform-streams/terminate.any.html 6/6
+streams/transform-streams/terminate.any.worker.html 6/6
+streams/writable-streams/aborting.any.html 65/65
+streams/writable-streams/aborting.any.worker.html 65/65
+streams/writable-streams/bad-strategies.any.html 7/7
+streams/writable-streams/bad-strategies.any.worker.html 7/7
+streams/writable-streams/bad-underlying-sinks.any.html 14/14
+streams/writable-streams/bad-underlying-sinks.any.worker.html 14/14
+streams/writable-streams/byte-length-queuing-strategy.any.html 1/1
+streams/writable-streams/byte-length-queuing-strategy.any.worker.html 1/1
+streams/writable-streams/close.any.html 26/26
+streams/writable-streams/close.any.worker.html 26/26
+streams/writable-streams/constructor.any.html 13/13
+streams/writable-streams/constructor.any.worker.html 13/13
+streams/writable-streams/count-queuing-strategy.any.html 3/3
+streams/writable-streams/count-queuing-strategy.any.worker.html 3/3
+streams/writable-streams/error.any.html 5/5
+streams/writable-streams/error.any.worker.html 5/5
+streams/writable-streams/floating-point-total-queue-size.any.html 4/4
+streams/writable-streams/floating-point-total-queue-size.any.worker.html 4/4
+streams/writable-streams/garbage-collection.any.html 1/1
+streams/writable-streams/garbage-collection.any.worker.html 1/1
+streams/writable-streams/general.any.html 16/16
+streams/writable-streams/general.any.worker.html 16/16
+streams/writable-streams/properties.any.html 8/8
+streams/writable-streams/properties.any.worker.html 8/8
+streams/writable-streams/reentrant-strategy.any.html 7/7
+streams/writable-streams/reentrant-strategy.any.worker.html 7/7
+streams/writable-streams/start.any.html 8/8
+streams/writable-streams/start.any.worker.html 8/8
+streams/writable-streams/write.any.html 13/13
+streams/writable-streams/write.any.worker.html 13/13
