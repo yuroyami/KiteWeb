@@ -22,6 +22,7 @@ product:
 
 apply:
   - //library.module-template.yaml
+  - //android21.module-template.yaml
 
 aliases:
   - java: [ jvm, android ]

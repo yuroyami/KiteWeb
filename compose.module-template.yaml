@@ -1,0 +1,5 @@
+# The Compose Multiplatform version of kiteweb-compose and all that shows it. The $compose.* libraries follow it.
+settings:
+  compose:
+    enabled: true
+    version: 1.13.0

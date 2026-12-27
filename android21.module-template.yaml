@@ -1,0 +1,4 @@
+# Android 5, for the modules without a user interface. Compose needs Android 7, which is the default of the toolchain.
+settings:
+  android:
+    minSdk: 21

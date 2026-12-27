@@ -49,7 +49,6 @@ settings@android:
     compileSdk:
       apiLevel: 37
       minorApiLevel: 2
-    minSdk: 21
 
 # -Xexport-kdoc keeps the KDoc in the native klibs.
 settings@native:

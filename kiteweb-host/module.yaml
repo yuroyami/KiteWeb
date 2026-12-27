@@ -27,6 +27,7 @@ product:
 
 apply:
   - //library.module-template.yaml
+  - //android21.module-template.yaml
 
 # src@java holds what the JVM and Android share, src@single what runs without threads.
 aliases:

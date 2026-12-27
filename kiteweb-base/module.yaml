@@ -27,6 +27,7 @@ product:
 
 apply:
   - //library.module-template.yaml
+  - //android21.module-template.yaml
 
 test-dependencies@jvm:
   - $libs.kotlinx.serialization.json

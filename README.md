@@ -26,6 +26,7 @@ a page will be named `KiteWebView`.
 | `kiteweb-engine` | a page without a view: scripts, style sheets, events, timers, fetch, forms, custom elements, frames, pictures, network fonts, and the sizes that scripts read |
 | `kiteweb-host` | the app's side: which pages are its own, network rules, CORS, cookies, cache, storage, history, downloads, dialogs and typed calls between a page and Kotlin |
 | `kiteweb-net` | loading over the network with Ktor |
+| `kiteweb-compose` | the view for Compose Multiplatform; so far the part that draws what a page sends |
 
 The tree works alone, without a view and without scripts:
 

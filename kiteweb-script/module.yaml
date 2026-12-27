@@ -17,6 +17,7 @@ product:
 
 apply:
   - //library.module-template.yaml
+  - //android21.module-template.yaml
 
 # src@jni holds the JNI code that the JVM and Android share.
 aliases:

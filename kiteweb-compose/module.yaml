@@ -1,0 +1,68 @@
+# The view: draws pages in Compose and takes fingers, mice and keys. It does not depend on the engine.
+
+product:
+  type: kmp/lib
+  platforms:
+    - jvm
+    - android
+    - js
+    - wasmJs
+    - iosArm64
+    - iosSimulatorArm64
+    - macosArm64
+
+apply:
+  - //library.module-template.yaml
+  - //compose.module-template.yaml
+
+# Every target of Compose but Android draws with Skia.
+aliases:
+  - skiko: [ jvm, js, wasmJs, iosArm64, iosSimulatorArm64, macosArm64 ]
+
+dependencies:
+  - //kiteweb-base: exported
+  - //kiteweb-protocol: exported
+  - //kiteweb-host: exported
+  - $compose.runtime: exported
+  - $compose.foundation: exported
+  - $compose.ui: exported
+
+test-dependencies@jvm:
+  - //kiteweb-engine
+  - //kiteweb-script
+  - //kiteweb-testkit
+  - $libs.skiko.awt.runtime.macos.arm64
+  - $libs.skiko.awt.runtime.macos.x64
+  - $libs.skiko.awt.runtime.linux.x64
+  - $libs.skiko.awt.runtime.linux.arm64
+  - $libs.skiko.awt.runtime.windows.x64
+  - $libs.skiko.awt.runtime.windows.arm64
+
+settings:
+  kotlin:
+    optIns: [ androidx.compose.ui.ExperimentalComposeUiApi, androidx.compose.foundation.ExperimentalFoundationApi ]
+  jvm:
+    test:
+      systemProperties:
+        java.awt.headless: "true"
+  android:
+    namespace: io.github.yuroyami.kiteweb.compose
+  publishing:
+    pom:
+      name: KiteWeb Compose
+      description: >-
+        The view of KiteWeb for Compose Multiplatform.
+
+plugins:
+  abi-check:
+    enabled: true
+    # The klibAbi check reads the klibs of these platforms, so compile them first.
+    klibPlatforms: [ iosArm64, iosSimulatorArm64, js, macosArm64, wasmJs ]
+  dokka:
+    enabled: true
+    moduleName: kiteweb-compose
+    includes: [ Module.md ]
+    customStyleSheets: [ ../docs/api-theme/kite.css ]
+    templatesDir: ../dokka-templates
+    footerMessage: Apache-2.0 · KiteWeb is part of the Kite family.
+    sourceLinkUrl: https://github.com/yuroyami/KiteWeb/blob/main/kiteweb-compose/src
