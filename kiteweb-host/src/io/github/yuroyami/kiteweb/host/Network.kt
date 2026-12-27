@@ -286,6 +286,8 @@ internal class Network(private val engine: KiteWebEngine) {
             "html", "htm" -> "text/html"; "js", "mjs" -> "text/javascript"; "css" -> "text/css"; "json", "map" -> "application/json"; "svg" -> "image/svg+xml"; "png" -> "image/png"; "jpg", "jpeg" -> "image/jpeg"
             "gif" -> "image/gif"; "webp" -> "image/webp"; "avif" -> "image/avif"; "ico" -> "image/x-icon"; "woff" -> "font/woff"; "woff2" -> "font/woff2"; "ttf" -> "font/ttf"; "otf" -> "font/otf"; "xml" -> "application/xml"
             "xhtml" -> "application/xhtml+xml"; "txt", "md" -> "text/plain;charset=utf-8"; "mp4" -> "video/mp4"; "webm" -> "video/webm"; "mp3" -> "audio/mpeg"; "ogg" -> "audio/ogg"; "wav" -> "audio/wav"; "pdf" -> "application/pdf"; "wasm" -> "application/wasm"; "webmanifest" -> "application/manifest+json"
+            // Routes of an app such as app://shop/ or app://shop/cart have no ending, and are pages.
+            "" -> "text/html;charset=utf-8"
             else -> "application/octet-stream"
         }
     }

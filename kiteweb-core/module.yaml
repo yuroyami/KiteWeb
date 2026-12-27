@@ -1,0 +1,50 @@
+# The engine and the host in one process, without a view. The targets are those of the script engine.
+
+product:
+  type: kmp/lib
+  platforms:
+    - jvm
+    - android
+    - js
+    - wasmJs
+    - iosArm64
+    - iosSimulatorArm64
+    - iosX64
+    - macosArm64
+    - linuxX64
+    - linuxArm64
+    - mingwX64
+
+apply:
+  - //library.module-template.yaml
+
+dependencies:
+  - //kiteweb-host: exported
+  - //kiteweb-engine: exported
+  - //kiteweb-net: exported
+
+test-dependencies:
+  - $libs.kotlinx.coroutines.test
+
+settings:
+  android:
+    namespace: io.github.yuroyami.kiteweb.core
+  publishing:
+    pom:
+      name: KiteWeb Core
+      description: >-
+        The engine of KiteWeb with its scripts, the host and the network, for programs without a view.
+
+plugins:
+  abi-check:
+    enabled: true
+    # The klibAbi check reads the klibs of these platforms, so compile them first.
+    klibPlatforms: [ iosArm64, iosSimulatorArm64, iosX64, js, linuxArm64, linuxX64, macosArm64, mingwX64, wasmJs ]
+  dokka:
+    enabled: true
+    moduleName: kiteweb-core
+    includes: [ Module.md ]
+    customStyleSheets: [ ../docs/api-theme/kite.css ]
+    templatesDir: ../dokka-templates
+    footerMessage: Apache-2.0 · KiteWeb is part of the Kite family.
+    sourceLinkUrl: https://github.com/yuroyami/KiteWeb/blob/main/kiteweb-core/src

@@ -1,0 +1,9 @@
+public final class io/github/yuroyami/kiteweb/KiteWebKt {
+	public static final fun KiteWebEngine (Lio/github/yuroyami/kiteweb/host/KiteWebStorage;Lio/github/yuroyami/kiteweb/host/Foreign;Lkotlin/jvm/functions/Function1;)Lio/github/yuroyami/kiteweb/host/KiteWebEngine;
+	public static synthetic fun KiteWebEngine$default (Lio/github/yuroyami/kiteweb/host/KiteWebStorage;Lio/github/yuroyami/kiteweb/host/Foreign;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/host/KiteWebEngine;
+}
+
+public final class io/github/yuroyami/kiteweb/QuickJs : io/github/yuroyami/kiteweb/host/KiteWebScripts {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/QuickJs;
+}
+

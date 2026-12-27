@@ -1,0 +1,55 @@
+# One dependency for the usual set, for the targets of Compose. Other targets take kiteweb-core.
+
+product:
+  type: kmp/lib
+  platforms:
+    - jvm
+    - android
+    - js
+    - wasmJs
+    - iosArm64
+    - iosSimulatorArm64
+    - macosArm64
+
+apply:
+  - //library.module-template.yaml
+  - //compose.module-template.yaml
+
+dependencies:
+  - //kiteweb-core: exported
+  - //kiteweb-compose: exported
+
+test-dependencies@jvm:
+  - $libs.skiko.awt.runtime.macos.arm64
+  - $libs.skiko.awt.runtime.macos.x64
+  - $libs.skiko.awt.runtime.linux.x64
+  - $libs.skiko.awt.runtime.linux.arm64
+  - $libs.skiko.awt.runtime.windows.x64
+  - $libs.skiko.awt.runtime.windows.arm64
+
+settings:
+  jvm:
+    test:
+      systemProperties:
+        java.awt.headless: "true"
+  android:
+    namespace: io.github.yuroyami.kiteweb
+  publishing:
+    pom:
+      name: KiteWeb
+      description: >-
+        The usual set of KiteWeb: the Compose view, the engine, the host, scripts and the network.
+
+plugins:
+  abi-check:
+    enabled: true
+    # The klibAbi check reads the klibs of these platforms, so compile them first.
+    klibPlatforms: [ iosArm64, iosSimulatorArm64, js, macosArm64, wasmJs ]
+  dokka:
+    enabled: true
+    moduleName: kiteweb
+    includes: [ Module.md ]
+    customStyleSheets: [ ../docs/api-theme/kite.css ]
+    templatesDir: ../dokka-templates
+    footerMessage: Apache-2.0 · KiteWeb is part of the Kite family.
+    sourceLinkUrl: https://github.com/yuroyami/KiteWeb/blob/main/kiteweb/src

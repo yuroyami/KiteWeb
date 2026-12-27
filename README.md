@@ -10,8 +10,23 @@ direction and review of its author.</sub>
 
 ## State
 
-KiteWeb is being built, and nothing is published to Maven Central. It runs pages with their scripts and draws them into bitmaps, and there is no view yet. The composable that shows
-a page will be named `KiteWebView`.
+KiteWeb is being built, and nothing is published to Maven Central. It runs pages with their scripts and shows them in a
+Compose view. The view has run in tests on the JVM only, so nobody has scrolled it on a phone yet, and the Android and Apple
+builds are unchecked.
+
+```kotlin
+val web = KiteWebEngine(KiteWebStorage.inMemory(), Foreign.NoScripts) {
+    app("shop") { path -> readAsset(path) }   // app://shop/...
+    scripts(QuickJs)
+    loader(KtorLoader())
+}
+
+@Composable
+fun Shop() {
+    val state = rememberKiteWebViewState(web, "app://shop/index.html")
+    KiteWebView(state, Modifier.fillMaxSize())
+}
+```
 
 | Module | What works |
 |---|---|
@@ -27,6 +42,8 @@ a page will be named `KiteWebView`.
 | `kiteweb-host` | the app's side: which pages are its own, network rules, CORS, cookies, cache, storage, history, downloads, dialogs and typed calls between a page and Kotlin |
 | `kiteweb-net` | loading over the network with Ktor |
 | `kiteweb-compose` | the view for Compose Multiplatform: drawing, scrolling, zoom, touch, mouse, keyboard, selection, popups and the bar of foreign pages |
+| `kiteweb-core` | the engine, the host, scripts and the network in one dependency, for programs without a view |
+| `kiteweb` | the same with the Compose view, for the targets of Compose |
 
 The tree works alone, without a view and without scripts:
 

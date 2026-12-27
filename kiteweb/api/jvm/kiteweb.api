@@ -1,0 +1,4 @@
+public final class io/github/yuroyami/kiteweb/KiteWebViewKt {
+	public static final fun KiteWebView (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
