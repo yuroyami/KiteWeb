@@ -1,6 +1,7 @@
 package io.github.yuroyami.kiteweb.engine
 
 import io.github.yuroyami.kiteweb.base.*
+import io.github.yuroyami.kiteweb.css.P
 import io.github.yuroyami.kiteweb.dom.*
 import io.github.yuroyami.kiteweb.script.*
 
@@ -26,7 +27,7 @@ internal class SelectionObject(val window: Window) : WebObject("Selection") {
     }
 
     fun set(from: TreePoint, to: TreePoint) {
-        if (from.node.root !== window.document || to.node.root !== window.document) { if (range != null) take(null); return }
+        if (from.node.root !== window.document || to.node.root !== window.document) return
         val back = to < from
         window.page.account.charge(RangeObject.SIZE)
         val r = window.rangeSet(window.document).create()
@@ -62,7 +63,7 @@ internal fun Behaviours.selections() {
     get<SelectionObject>("Selection.rangeCount") { if (it.shown == null) 0 else 1 }
     get<SelectionObject>("Selection.type") { s -> val r = s.shown; if (r == null) "None" else if (r.isCollapsed) "Caret" else "Range" }
     get<SelectionObject>("Selection.direction") { s -> val r = s.shown; if (r == null || r.isCollapsed) "none" else if (s.isBackward) "backward" else "forward" }
-    on<SelectionObject>("Selection.toString") { s, _ -> s.shown?.text.orEmpty() }
+    on<SelectionObject>("Selection.toString") { s, _ -> s.shown?.let { if (it.isCollapsed) "" else if (s.window.isShown) page.editor.plain(s.window, it) else it.text }.orEmpty() }
     on<SelectionObject>("Selection.getRangeAt") { s, c -> if (unsigned(c, 0) != 0L || s.shown == null) throw ScriptError("IndexSizeError", "${unsigned(c, 0)} is not a valid index.") else s.range }
     on<SelectionObject>("Selection.addRange") { s, c -> val r = page.objectAt(c.host(0)) as RangeObject; if (r.range.start.node.root === s.window.document && s.shown == null) s.take(r) }
     on<SelectionObject>("Selection.removeRange") { s, c -> if (page.objectAt(c.host(0)) !== s.range || s.range == null) throw ScriptError("NotFoundError", "The given range isn't in the document."); s.take(null) }
@@ -81,6 +82,7 @@ internal fun Behaviours.selections() {
     }
     on<SelectionObject>("Selection.setBaseAndExtent") { s, c -> s.set(point(node(this, c, 0), offset(c, 1)), point(node(this, c, 2), offset(c, 3))) }
     on<SelectionObject>("Selection.selectAllChildren") { s, c -> val n = node(this, c, 0); point(n, 0); s.set(TreePoint(n, 0), TreePoint(n, n.children.count())) }
+    on<SelectionObject>("Selection.modify") { s, c -> if (c.has(2)) page.editor.modify(s, c.text(0).lowercaseAscii(), c.text(1).lowercaseAscii(), c.text(2).lowercaseAscii()); Undefined }
     on<SelectionObject>("Selection.deleteFromDocument") { s, _ -> s.shown?.deleteContents() }
     on<SelectionObject>("Selection.containsNode") { s, c ->
         val n = node(this, c, 0)
@@ -104,7 +106,14 @@ internal fun Behaviours.selections() {
     for (i in listOf("HTMLElement", "SVGElement")) {
         on<KiteElement>("$i.focus") { e, c ->
             val w = windowFor(e)
-            if (w != null) { val was = w.focused; w.focus(e); if (w.focused === e && was !== e && (c.any(0) as? ScriptHandle)?.let { page.engine!!.get(c.realm, it, "preventScroll") == true } != true) w.geometry.reveal(e, "needed", "needed") }
+            if (w != null) {
+                val was = w.focused
+                val shows = (c.any(0) as? ScriptHandle)?.let { page.engine!!.get(c.realm, it, "focusVisible") }
+                if (shows is Boolean) w.styles.states.showsFocus = shows else if (Input.field(e) != null) w.styles.states.showsFocus = true
+                w.focus(e)
+                val now = w.focused
+                if (now != null && now !== was && (now === e || e.shadowRoot != null) && (c.any(0) as? ScriptHandle)?.let { page.engine!!.get(c.realm, it, "preventScroll") == true } != true) w.geometry.reveal(now, "needed", "needed")
+            }
             Undefined
         }
         on<KiteElement>("$i.blur") { e, _ -> windowFor(e)?.let { if (it.focused === e) it.focus(null) } }
@@ -135,12 +144,34 @@ internal fun Window.windowFor(n: KiteNode): Window? = page.windows.firstOrNull {
 
 /** Whether an element can have the focus. */
 @OptIn(InternalKiteWebApi::class)
-internal fun Window.isFocusable(e: KiteElement): Boolean = e.isConnected && !isDisabled(e) && (isFocusableByNature(e) || e.attribute("tabindex")?.trim()?.toIntOrNull() != null || e.attribute("contenteditable").let { it != null && it.lowercaseAscii() != "false" })
+internal fun Window.isFocusable(e: KiteElement): Boolean = e.isConnected && !isDisabled(e) && e.shadowRoot?.delegatesFocus != true && (isFocusableByNature(e) || parseInteger(e.attribute("tabindex")) != null || e.attribute("contenteditable").let { it != null && it.lowercaseAscii() != "false" })
+
+/** Whether [e] can get the focus as things are: it is on the screen, and nothing blocks it. */
+@OptIn(InternalKiteWebApi::class)
+internal fun Window.canHoldFocus(e: KiteElement, force: Boolean = false): Boolean {
+    if (!(force || isFocusable(e) || e.isHtml("dialog") && e.attribute("open") != null && e === focused)) return false
+    val tree = styles.ready(); tree.update()
+    if (tree.style(e)?.word(P.VISIBILITY).let { it != "visible" }) return false
+    var x: KiteElement? = e; var below: KiteElement? = null
+    while (x != null) {
+        val s = tree.style(x) ?: return false
+        if (s.word(P.DISPLAY).let { it == "none" || it == "contents" && x === e }) return false
+        if (below != null && (s.word(P.CONTENT_VISIBILITY) == "hidden" || x.isHtml("details") && x.attribute("open") == null && x.children.firstOrNull { it is KiteElement && it.isHtml("summary") } !== below)) return false
+        // What stands in a canvas is there for the keyboard, though nobody sees it.
+        below = x; x = tree.flatParent(x) ?: if (x.parent is KiteElement) return false else null
+    }
+    return !layers.isInert(e)
+}
+/** The focused element cannot hold the focus any more. Nobody is told. */
+@OptIn(InternalKiteWebApi::class)
+internal fun Window.loseFocus() { val old = focused ?: return; focused = null; styles.states.focusChanged(old, null); page.editor.focusMoved(this, old, null); document.changed() }
 
 /** Moves the focus and tells both elements. */
 @OptIn(InternalKiteWebApi::class)
-internal fun Window.focus(e: KiteElement?) {
-    if (e != null && !isFocusable(e)) return
+internal fun Window.focus(wanted: KiteElement?, force: Boolean = false, isQuiet: Boolean = false) {
+    var e = wanted
+    if (e != null && e.shadowRoot?.delegatesFocus == true) { val f = focused; if (f != null && f.isConnected && generateSequence(f) { (it.root as? KiteShadowRoot)?.host }.any { it === e }) return; e = layers.delegate(e) ?: return }
+    if (e != null && !canHoldFocus(e, force)) return
     val old = focused?.takeIf { it.isConnected }
     if (old === e) return
     val before = focused
@@ -148,8 +179,10 @@ internal fun Window.focus(e: KiteElement?) {
     styles.states.focusChanged(before, e)
     page.editor.focusMoved(this, old, e)
     document.changed()
-    if (old != null) { fire(old, "blur", "FocusEvent", "{\"composed\":true}"); fire(old, "focusout", "FocusEvent", "{\"bubbles\":true,\"composed\":true}") }
+    if (old != null) { focusEvent(old, "blur", e); focusEvent(old, "focusout", e) }
     if (focused !== e || e == null) return
-    fire(e, "focus", "FocusEvent", "{\"composed\":true}")
-    if (focused === e) fire(e, "focusin", "FocusEvent", "{\"bubbles\":true,\"composed\":true}")
+    focusEvent(e, "focus", old)
+    if (focused === e) focusEvent(e, "focusin", old)
 }
+@OptIn(InternalKiteWebApi::class)
+private fun Window.focusEvent(e: KiteElement, name: String, other: KiteElement?) { if (hears(name)) mouse(e, "FocusEvent", name, "{\"bubbles\":${name.length > 5 || name == "focusin"},\"composed\":true}", other) }

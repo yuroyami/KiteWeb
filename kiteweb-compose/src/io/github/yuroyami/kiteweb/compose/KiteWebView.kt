@@ -3,6 +3,7 @@
 package io.github.yuroyami.kiteweb.compose
 
 import androidx.compose.animation.rememberSplineBasedDecay
+import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
@@ -37,6 +38,8 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.*
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import io.github.yuroyami.kiteweb.base.InternalKiteWebApi
 import io.github.yuroyami.kiteweb.host.*
 import io.github.yuroyami.kiteweb.protocol.FromPage
@@ -85,6 +88,8 @@ public class KiteWebViewOptions(
     public val bar: @Composable (KiteWebViewState) -> Unit = { KiteWebBar(it) },
     /** Shows a window that the page opened after a tap, for a payment or a sign-in, above the page. `page.close()` ends it. */
     public val window: @Composable (KiteWebViewState) -> Unit = { KiteWebWindow(it) },
+    /** Shows the page, which is the second value, while an element of it fills the screen, such as a video. [KiteWebFullscreen] is what KiteWeb has. */
+    public val fullscreen: @Composable (KiteWebViewState, @Composable () -> Unit) -> Unit = { state, page -> KiteWebFullscreen(state, page) },
 )
 
 /**
@@ -107,23 +112,51 @@ public fun KiteWebView(state: KiteWebViewState, modifier: Modifier = Modifier, o
     val isForeign = state.state.isForeign
     val windows by state.page.windows.collectAsState()
     val highest = LocalWindowInfo.current.containerSize.height
+    val latest = rememberUpdatedState(fills); val chosenOptions = rememberUpdatedState(options)
+    // The page moves to the window that fills the screen and back with all that it holds.
+    val body = remember(state) { movableContentOf { Page(state, Modifier, chosenOptions.value, latest.value) } }
+    val isFull = state.stage.isFull; val room = remember(state) { intArrayOf(0, 0) }
     // The bar first, and the page takes what is left. A column cannot do that when nothing limits its height.
-    Layout(contents = listOf({ if (isForeign) options.bar(state) }, { Page(state, Modifier, options, fills) }, { for (w in windows) key(w) { options.window(remember { KiteWebViewState(w) }) } }), modifier = modifier) { (bar, page, sheets), c ->
+    Layout(contents = listOf({ if (isForeign) options.bar(state) }, { if (!isFull) body() }, { for (w in windows) key(w) { options.window(remember { KiteWebViewState(w) }) } }), modifier = modifier) { (bar, page, sheets), c ->
         val top = bar.map { it.measure(c.copy(minHeight = 0)) }; val h = top.sumOf { it.height }
         val body = page.map { it.measure(Constraints(c.minWidth, c.maxWidth, (c.minHeight - h).coerceAtLeast(0), if (c.hasBoundedHeight) (c.maxHeight - h).coerceAtLeast(0) else Constraints.Infinity)) }
-        val width = body.maxOfOrNull { it.width } ?: c.minWidth; val height = h + body.sumOf { it.height }
+        // Its place stays while it is away.
+        if (body.isNotEmpty()) { room[0] = body.maxOf { it.width }; room[1] = body.sumOf { it.height } }
+        val width = c.constrainWidth(room[0]); val height = h + room[1]
         val over = sheets.map { it.measure(Constraints.fixed(width, if (c.hasBoundedHeight || highest <= 0) height else minOf(height, highest))) }
         layout(width, height) { var y = 0; for (p in top + body) { p.place(0, y); y += p.height }; for (p in over) p.place(0, 0) }
     }
+    if (isFull) options.fullscreen(state, body)
     val questions by state.page.questions.collectAsState()
     questions.firstOrNull()?.let { q -> key(q) { options.question(q) } }
+}
+
+/**
+ * A window as large as the screen for a page of which an element wants that. The back gesture and Escape leave it. The page
+ * of a stranger says at the beginning whose it is, so that it cannot pass for something else.
+ */
+@Composable
+public fun KiteWebFullscreen(state: KiteWebViewState, page: @Composable () -> Unit) {
+    fun leave() = state.page.send(ToPage.Edit("leaveFullscreen", ""))
+    Dialog(::leave, DialogProperties(dismissOnBackPress = true, dismissOnClickOutside = false, usePlatformDefaultWidth = false)) {
+        HideSystemBars()
+        Box(Modifier.fillMaxSize().background(Color.Black)) {
+            page()
+            if (state.state.isForeign) {
+                var isNew by remember { mutableStateOf(true) }
+                LaunchedEffect(Unit) { delay(4000); isNew = false }
+                if (isNew) KiteWebBar(state)
+            }
+        }
+    }
 }
 
 /** The page in a frame. What it asks stands on its own, with its host. */
 @Composable
 private fun Frame(state: KiteWebViewState, options: KiteWebViewOptions) {
     LaunchedEffect(state) { state.follow() }
-    Page(state, Modifier, options, emptyList())
+    val latest = rememberUpdatedState(options); val body = remember(state) { movableContentOf { Page(state, Modifier, latest.value, emptyList()) } }
+    if (state.stage.isFull) options.fullscreen(state, body) else body()
     val questions by state.page.questions.collectAsState()
     questions.firstOrNull()?.let { q -> key(q) { options.question(q) } }
 }
@@ -181,6 +214,8 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
 
     PageBack(options.takesBack && state.state.canGoBack) { stage.page.back() }
 
+    // The keys go with the page when it fills the screen.
+    LaunchedEffect(stage.isFull) { if (stage.isFull || hasFocus) { withFrameNanos { }; runCatching { self.requestFocus() } } }
     val input = stage.input
     LaunchedEffect(input, hasFocus) {
         if (input == null) return@LaunchedEffect

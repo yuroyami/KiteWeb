@@ -9,6 +9,7 @@ public class TreePoint(public val node: KiteNode, public val offset: Int) {
     public operator fun compareTo(other: TreePoint): Int {
         if (node === other.node) return offset.compareTo(other.offset)
         val position = node.compareDocumentPosition(other.node)
+        if (position and 1 != 0) return -1 // In two trees nothing comes first.
         if (position and 2 != 0) return -other.compareTo(this) // The other node comes first.
         if (position and 16 != 0) { // The other node is inside of this one.
             var child = other.node

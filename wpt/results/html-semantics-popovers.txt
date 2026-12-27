@@ -1,0 +1,130 @@
+# html/semantics/popovers of the Web Platform Tests: 3544 of 3624 tests in 86 files pass. 63 files are clean, 2 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+html/semantics/popovers/button-type-popovertarget.html 15/15
+html/semantics/popovers/hide-other-popover-side-effects.html 1/1
+html/semantics/popovers/imperative-invokers.html 10/10
+html/semantics/popovers/input-type-popovertarget.html 12/12
+html/semantics/popovers/label-in-invoker.html 1/1
+html/semantics/popovers/light-dismiss-event-ordering.html 11/11
+html/semantics/popovers/light-dismiss-remove-target.html 1/1
+html/semantics/popovers/popover-active-document.html 1/1
+html/semantics/popovers/popover-anchor-multicol-display.html 0/2
+  - .target 1: assert_equals:  <div class="target" popover="" data-expected-height="30"></div> height expected 30 but got 0
+  - .target 2: assert_equals:  <div class="target" popover="" data-expected-height="50"></div> height expected 50 but got 0
+html/semantics/popovers/popover-attribute-all-elements.html 1068/1101
+  - A <a> element without popover attr should *not* behave as a popover.: assert_equals: A non-popover should start out visible: Expected this element to be visible expected true but got false
+  - A <abbr> element without popover attr should *not* behave as a popover.: assert_equals: A non-popover should start out visible: Expected this element to be visible expected true but got false
+  - A <b> element without popover attr should *not* behave as a popover.: assert_equals: A non-popover should start out visible: Expected this element to be visible expected true but got false
+  - and 30 more
+html/semantics/popovers/popover-attribute-basic.html 0/0 [no result]
+html/semantics/popovers/popover-beforetoggle-opening-event.html 1/1
+html/semantics/popovers/popover-beforetoggle-removes-dialog.html 2/2
+html/semantics/popovers/popover-change-type.html 1/1
+html/semantics/popovers/popover-close-request.html 1/1
+html/semantics/popovers/popover-dialog-hide-events.html 3/3
+html/semantics/popovers/popover-document-open.html 1/1
+html/semantics/popovers/popover-events.html 5/6
+  - The toggle event is still fired if the popover is removed during focus/blur: assert_array_equals: lengths differ, expected array ["beforetoggle closed -> open", "button blur", "beforetoggle open -> closed", "focusElement focus", "toggle open -> closed", "toggle closed -> open"
+html/semantics/popovers/popover-focus-2.html 0/0 [error: Uncaught Error: assert_unreached: Invalid variant Reached unreachable code]
+html/semantics/popovers/popover-focus-3.html 9/9
+html/semantics/popovers/popover-focus-4.html 3/3
+html/semantics/popovers/popover-focus-5.html 5/6
+  - Focusing elements inside a popover with a details element inside, and the after button adjacent to invoker, using popovertarget: assert_equals: tab press should move to active element 1 expected "1" but got "close"
+html/semantics/popovers/popover-focus-across-slot.html 1/1
+html/semantics/popovers/popover-focus-form-control.html 1/1
+html/semantics/popovers/popover-focus-harness.html 1/1
+html/semantics/popovers/popover-focus-inert-invoker.html 0/1
+  - Popover focus navigation with an inert invoker: assert_equals: Focus should move into the popover expected Element node <button id="inside">Inside Popover</button> but got Element node <button id="after">After Popover</button>
+html/semantics/popovers/popover-focus-inside-shadow-dom.html 1/1
+html/semantics/popovers/popover-focus-inside-slot.html 1/1
+html/semantics/popovers/popover-focus-invoker-inside-popover.html 1/1
+html/semantics/popovers/popover-focus-overflow-visible.html 1/1
+html/semantics/popovers/popover-focus-slotted.html 2/2
+html/semantics/popovers/popover-focus-source-contenteditable.html 1/1
+html/semantics/popovers/popover-focus-tabindex.html 1/1
+html/semantics/popovers/popover-focus.html 27/30
+  - Popover focus test: Opening dialogs as popovers should use dialog initial focus algorithm.: assert_equals: Opening dialogs as popovers should use dialog initial focus algorithm. directly focus with popover.focus() expected Element node <dialog popover="auto" data-test="Opening dialogs as pop
+  - Popover button click focus test: Opening dialogs as popovers should use dialog initial focus algorithm.: assert_false: popover should start out hidden expected false got true
+  - Popover corner cases test: Opening dialogs as popovers should use dialog initial focus algorithm.: assert_false: popover should start out hidden expected false got true
+html/semantics/popovers/popover-hide-inactive-document.html 0/8 [timeout]
+  - hidePopover() hides a showing popover=auto once its iframe is removed: Test timed out
+  - togglePopover() hides a showing popover=auto once its iframe is removed: 
+  - hidePopover() hides a showing popover=auto once its iframe navigates away: 
+  - and 5 more
+html/semantics/popovers/popover-hint-hierarchy.html 4/5
+  - Clicking outside consistently closes both auto and hint popovers.: assert_array_equals: after hint click lengths differ, expected array [Element node <div id="hint1" popover="hint">Hint 1</div>] length 1, got [Element node <div id="auto1" popover="auto">Auto 1</div>,
+html/semantics/popovers/popover-hint-loseinterest-show-child.html 0/1
+  - Showing a child hint popover in loseinterest should function: assert_true: hint1 should be open via interest expected true got false
+html/semantics/popovers/popover-hover-active-ancestors.html 3/3
+html/semantics/popovers/popover-invoker-reset.html 1/1
+html/semantics/popovers/popover-invoking-attribute-hint.html 700/700
+html/semantics/popovers/popover-invoking-attribute.html 1402/1402
+html/semantics/popovers/popover-light-dismiss-command-edge-cases.html 11/11
+html/semantics/popovers/popover-light-dismiss-command.html 14/14
+html/semantics/popovers/popover-light-dismiss-contextmenu.html 0/1
+  - Popovers should not be light dismissed during contextmenu event.: assert_true: popover should be open. expected true got false
+html/semantics/popovers/popover-light-dismiss-disabled-button.html 3/3
+html/semantics/popovers/popover-light-dismiss-flat-tree-nested.html 1/1
+html/semantics/popovers/popover-light-dismiss-flat-tree.html 1/1
+html/semantics/popovers/popover-light-dismiss-hint.html 10/10
+html/semantics/popovers/popover-light-dismiss-input-button.html 14/14
+html/semantics/popovers/popover-light-dismiss-input-text.html 1/1
+html/semantics/popovers/popover-light-dismiss-on-scroll.html 1/1
+html/semantics/popovers/popover-light-dismiss-scroll-within.html 1/1
+html/semantics/popovers/popover-light-dismiss-touch-scroll.html 0/1
+  - Popovers should not be light dismissed when scrolling via touch.: assert_not_equals: The page should have been scrolled by touching and dragging. got disallowed value 0
+html/semantics/popovers/popover-light-dismiss.html 26/33 [error: Uncaught InvalidStateError: The popover is already being shown or hidden.]
+  - Hide the target popover during "hide all popovers until": assert_true: p13 should still be open expected true got false
+  - Show a sibling popover during "hide all popovers until": assert_array_equals: There should not be a hide event for p17 lengths differ, expected array ["hide p18", "hide p16"] length 2, got ["hide p18", "show p17", "hide p17", "hide p16"] length 4
+  - Show an unrelated popover during "hide popover": assert_array_equals: There should not be a second hide event for 19 lengths differ, expected array ["hide p19"] length 1, got ["hide p19", "show p20"] length 2
+  - and 4 more
+html/semantics/popovers/popover-manual-hide-does-not-close-auto.html 2/2
+html/semantics/popovers/popover-minimum-role.html 0/2
+  - The popover attribute, on an element with no implicit role, then the element's role instead maps to group.: assert_equals: role starts as none expected "none" but got "generic"
+  - Dynamic changes to popover attribute should change the role.: assert_equals: role starts as none expected "none" but got "generic"
+html/semantics/popovers/popover-move-documents-during-hide.html 0/3 [timeout]
+  - hidePopover() does not hide a popover moved and re-shown by its own beforetoggle: Test timed out
+  - hidePopover() does not hide a popover moved and re-shown by its child's beforetoggle: 
+  - A popover moved and re-shown in another document closes on Escape there: 
+html/semantics/popovers/popover-move-documents.html 3/3
+html/semantics/popovers/popover-nested-in-button.html 4/4
+html/semantics/popovers/popover-not-keyboard-focusable.html 1/1
+html/semantics/popovers/popover-open-in-beforetoggle.html 4/5 [error: Uncaught Error: assert_throws_dom: function \"() => p6.showPopover()\" did not throw]
+  - Showing a hint during a showPopover that hides an auto should throw InvalidStateError: assert_false: p6 should be closed expected false got true
+html/semantics/popovers/popover-open-overflow-display-2.html 6/6
+html/semantics/popovers/popover-overlay.html 4/4
+html/semantics/popovers/popover-removal-2.html 1/1
+html/semantics/popovers/popover-removal-hides.html 6/6
+html/semantics/popovers/popover-removal.html 1/1
+html/semantics/popovers/popover-remove-attribute-during-focusing-steps.html 0/1
+  - Remove popover attribute during the popover focusing steps: assert_equals: two toggle events should be dispatched expected 2 but got 1
+html/semantics/popovers/popover-self-invoke.html 3/3
+html/semantics/popovers/popover-shadow-dom.html 3/3
+html/semantics/popovers/popover-shadowhost-focus-navigation.html 1/1
+html/semantics/popovers/popover-shadowhost-focus.html 4/4
+html/semantics/popovers/popover-stacking.html 6/6
+html/semantics/popovers/popover-synthetic-keydown.html 1/1
+html/semantics/popovers/popover-target-element-disabled.html 7/7
+html/semantics/popovers/popover-toggle-event-reentrancy.html 3/3
+html/semantics/popovers/popover-toggle-source.html 7/8
+  - ToggleEvent.source stays retargeted to host when closed-shadow invoker is detached before queued toggle: assert_equals: beforetoggle.source should stay host after detaching invoker from closed shadow root expected Element node <div></div> but got Element node <button popovertarget=""></button>
+html/semantics/popovers/popover-top-layer-combinations.html 4/5
+  - Popover combination: Fullscreen Popover: assert_throws_dom: Calling showPopover() on an already-fullscreen element should throw InvalidStateError function "() => ex.showPopover()" did not throw
+html/semantics/popovers/popover-top-layer-interactions.html 9/9
+html/semantics/popovers/popover-top-layer-nesting-hints.html 14/20
+  - Single popover=hint ancestor with fullscreen: assert_equals: Incorrect behavior expected true but got false
+  - Nested auto/hint ancestors with fullscreen: assert_equals: Incorrect behavior expected true but got false
+  - Nested auto/hint ancestors, target is auto with fullscreen: assert_equals: Incorrect behavior expected true but got false
+  - and 3 more
+html/semantics/popovers/popover-top-layer-nesting.html 16/20
+  - Single popover=auto ancestor with fullscreen: assert_equals: Incorrect behavior expected true but got false
+  - Nested popover=auto ancestors with fullscreen: assert_equals: Incorrect behavior expected true but got false
+  - Nested popover=auto ancestors, target is outer with fullscreen: assert_equals: Incorrect behavior expected true but got false
+  - and 1 more
+html/semantics/popovers/popover-types-with-hints.html 7/7
+html/semantics/popovers/popover-types.html 1/1
+html/semantics/popovers/popovertarget-disabled-fieldset.html 1/1
+html/semantics/popovers/popovertarget-reflection.html 1/1
+html/semantics/popovers/togglePopover.html 3/3
+html/semantics/popovers/toggleevent-interface.html 39/40
+  - source retains legacy retargeting after dispatch in a shadow tree: assert_equals: expected Element node <div></div> but got Element node <button></button>

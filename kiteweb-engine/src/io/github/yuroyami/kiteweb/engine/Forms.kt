@@ -219,7 +219,7 @@ internal fun Window.submit(form: KiteElement, by: KiteElement?, quietly: Boolean
         if (call("fireSubmit", form, by) == false) return
     }
     val method = (by?.attribute("formmethod") ?: form.attribute("method"))?.lowercaseAscii() ?: "get"
-    if (method == "dialog") { var d = form.parentElement; while (d != null && !d.isHtml("dialog")) d = d.parentElement; d?.let { call("closeDialog", it, by?.attribute("value")) }; return }
+    if (method == "dialog") { var d = form.parentElement; while (d != null && !d.isHtml("dialog")) d = d.parentElement; d?.let { layers.close(it, by?.attribute("value")) }; return }
     val list = entries(form, by)
     if (call("fireFormData", form, list.flatMap { listOf(it.first, it.second) }) == false) return
     val target = by?.attribute("formtarget") ?: form.attribute("target") ?: "_self"

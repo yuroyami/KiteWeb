@@ -189,7 +189,15 @@ public final class io/github/yuroyami/kiteweb/host/KiteWebPage : java/lang/AutoC
 	public final fun setOpenOutside (Lkotlin/jvm/functions/Function1;)V
 	public final fun setPinned (Z)V
 	public final fun setViewOpens (Lkotlin/jvm/functions/Function2;)V
+	public final fun snapshot (IIFLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun snapshot$default (Lio/github/yuroyami/kiteweb/host/KiteWebPage;IIFLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun stop ()V
+}
+
+public final class io/github/yuroyami/kiteweb/host/KiteWebPicture {
+	public final fun getHeight ()I
+	public final fun getPng ()[B
+	public final fun getWidth ()I
 }
 
 public abstract class io/github/yuroyami/kiteweb/host/KiteWebQuestion {

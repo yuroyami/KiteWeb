@@ -274,6 +274,7 @@ offset-distance | C | 0 | <length-percentage>
 offset-rotate | C | auto | [ auto | reverse ] || <angle>
 offset-anchor | C | auto | auto | <position>
 offset-position | C | normal | normal | auto | <position>
+overlay | L | none | none | auto
 filter | C | none | none | <filter-list>
 backdrop-filter | C | none | none | <filter-list>
 mix-blend-mode | P | normal | <blend-mode> | plus-lighter

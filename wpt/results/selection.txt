@@ -1,0 +1,229 @@
+# selection of the Web Platform Tests: 33724 of 33956 tests in 109 files pass. 58 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+selection/Document-open.html 1/1
+selection/addRange-00.html 1624/1624
+selection/addRange-04.html 1624/1624
+selection/addRange-08.html 232/232
+selection/addRange-12.html 928/928
+selection/addRange-16.html 1276/1276
+selection/addRange-20.html 928/928
+selection/addRange-24.html 928/928
+selection/addRange-28.html 1624/1624
+selection/addRange-32.html 1276/1276
+selection/addRange-36.html 1624/1624
+selection/addRange-40.html 232/232
+selection/addRange-44.html 232/232
+selection/addRange-48.html 232/232
+selection/addRange-52.html 232/232
+selection/addRange-56.html 116/116
+selection/addRange.htm 1/1
+selection/anchor-removal.html 2/2
+selection/anonymous/details-ancestor.html 1/1
+selection/anonymous/details-mutate.html 1/1
+selection/anonymous/setBaseAndExtent-start-or-end-in-anonymous-shadow-container.html 11/11
+selection/bidi/modify-extend-by-character.html 18/28
+  - RTL text in LTR paragraph: extend right 2 chars: assert_equals: focusOffset after extend expected 2 but got 6
+  - RTL text in LTR paragraph: extend left 2 chars: assert_equals: focusOffset after extend expected 4 but got 0
+  - LTR text in RTL paragraph: extend right 2 chars: assert_equals: focusOffset after extend expected 5 but got 1
+  - and 7 more
+selection/bidi/modify-move-by-character.html 18/28
+  - RTL text in LTR paragraph: move right 2 chars: assert_equals: expected 2 but got 6
+  - RTL text in LTR paragraph: move left 2 chars: assert_equals: expected 4 but got 0
+  - LTR text in RTL paragraph: move right 2 chars: assert_equals: expected 5 but got 1
+  - and 7 more
+selection/canvas-click.html 1/1
+selection/canvas-drag.html 0/1
+  - Dragging on a text-selectable canvas should not select it: assert_true: Dragging a canvas shouldn't generate a non-collapsed selection expected true got false
+selection/caret-position-should-be-correct-while-moveup-movedown.html 10/24
+  - Caret position should be correct in moving up horizontal div when selection was right to left with line granularity: assert_equals: expected 0 but got 5
+  - Caret position should be correct in moving down horizontal div when selection was right to left with line granularity: assert_equals: expected 0 but got 5
+  - Caret position should be correct in moving up horizontal div when selection was left to right with paragraph granularity: assert_equals: expected 5 but got 0
+  - and 11 more
+selection/caret/empty-elements.html 1/1
+selection/caret/move-around-contenteditable-false.html 3/9
+  - Move caret from <br> following non-editable text to end of preceding editable text in next paragraph: assert_false: focus node should not be the non-editable nodes expected false got true
+  - Move caret from start of text following non-editable text to empty preceding editable paragraph: assert_false: focus node should not be the non-editable nodes expected false got true
+  - Move caret from end of editable text node to <br> following non-editable text in next paragraph: first arrow-right should move caret before non-editab: assert_equals: expected "(<p>, 0)" but got "(#text \"def\", 0)"
+  - and 3 more
+selection/caret/move-around-generated-content.html 3/15
+  - Moving caret between list items using arrow keys: caret should start at the beginning of the first line: 0 is not a valid index.
+  - Moving caret between list items using arrow keys: arrow-down should move the caret to the start of the first list item: 0 is not a valid index.
+  - Moving caret between list items using arrow keys: arrow-down should move the caret to the second list item: 0 is not a valid index.
+  - and 9 more
+selection/caret/move-through-overflow-scroll.html 0/2
+  - Down arrow key should move to the start of the container: assert_equals: Expected caret to be at #scrollable1 after 1 down arrow presses. expected Element node <p id="scrollable1">scrollable 1</p> but got Element node <p id="before">Before</p>
+  - Up arrow key should move to the end of the container: assert_equals: Expected caret to be at #scrollable2 after 1 up arrow presses. expected Element node <p id="scrollable2">scrollable 2</p> but got Element node <div contenteditable="" id="host">   <p id
+selection/collapse-00.html 2655/2655
+selection/collapse-15.html 2655/2655
+selection/collapse-30.html 5133/5133
+selection/collapse-45.html 2655/2655
+selection/collapse.htm 1/1
+selection/collapseToStartEnd.html 57/57
+selection/contenteditable/cefalse-on-boundaries.html 4/4
+selection/contenteditable/collapse.html 0/3
+  - Selection.collapse() must succeed across siblings: assert_equals: expected Element node <div contenteditable="" id="host1"></div> but got Element node <button id="button"></button>
+  - Selection.collapse() must succeed for the ancestor: assert_equals: expected Element node <div contenteditable="" id="host4"></div> but got Element node <button id="button"></button>
+  - Selection.collapse() must succeed for the descendant: assert_equals: expected Element node <div contenteditable="" id="host3">   <div contenteditabl... but got Element node <button id="button"></button>
+selection/contenteditable/initial-selection-during-focus-event-propagation.html 3/3
+selection/contenteditable/modify-around-non-editable-span.html 0/16
+  - getSelection().modify("move", "forward", "character") when " []<span contenteditable=false>": assert_in_array: value "(#text \"non-editable\", 1)" not in array ["(<div contenteditable=\"\">, 2)", "(#text \"editable\", 0)"]
+  - getSelection().modify("move", "forward", "character") when "editable[]<span contenteditable=false>": assert_in_array: value "(#text \"non-editable\", 1)" not in array ["(<div contenteditable=\"\">, 4)", "(#text \" \", 0)", "(<div contenteditable=\"\">, 5)", "(#text \" \", 1)"]
+  - getSelection().modify("move", "right", "character") when " []<span contenteditable=false>": assert_in_array: value "(#text \"non-editable\", 1)" not in array ["(<div contenteditable=\"\">, 2)", "(#text \"editable\", 0)"]
+  - and 13 more
+selection/deleteFromDocument-HTMLDetails.html 30/30
+selection/deleteFromDocument.html 39/60
+  - Range 12: [foreignPara1.firstChild, 0, foreignPara1.firstChild, 0]: assert_true: Range produced in actual iframe must be instanceof Range expected true got false
+  - Range 13: [foreignPara1.firstChild, 0, foreignPara1.firstChild, 1]: assert_true: Range produced in actual iframe must be instanceof Range expected true got false
+  - Range 14: [foreignPara1.firstChild, 2, foreignPara1.firstChild, 8]: assert_true: Range produced in actual iframe must be instanceof Range expected true got false
+  - and 18 more
+selection/document-selectionchange.html 1/5
+  - triggers selectionchange event on setBaseAndExtent: assert_equals: Should be 1 event because we called setBaseAndExtent with the same arguments expected 1 but got 2
+  - triggers selectionchange event on selectAllChildren: assert_equals: Should be 1 event because we called selectAllChildren with the same arguments expected 1 but got 2
+  - triggers selectionchange event on collapseToStart: assert_equals: Should be 2 events because we called collapseToStart with the same arguments expected 2 but got 3
+  - and 1 more
+selection/drag-disabled-textarea-shadow-dom.html 1/1
+selection/drag-out-of-floated-content.html 1/1
+selection/drag-selection-contenteditable-to-out-of-flow-user-select-none.html 0/1
+  - Drag from contenteditable into out-of-flow user-select:none extends selection to editable boundary.: assert_true: Focus node should be clamped inside the contenteditable expected true got false
+selection/drag-selection-extend-to-user-select-none.html 3/4
+  - Selection starts with user-select:text content and then extends selection to user-select:none content.: assert_true: Selection should be collapsed because it extends to user-select:none content before selecting any text. expected true got false
+selection/extend-00.html 2024/2024
+selection/extend-20.html 2376/2376
+selection/extend-40.html 176/176
+selection/extend-exception.html 1/1
+selection/extend-selection-backward-on-input.html 1/1
+selection/extend-selection-in-shadow-tree.html 0/1
+  - Extend selection in shadow tree: assert_equals: expected "some text" but got ""
+selection/fire-selectionchange-event-on-deleting-single-character-inside-inline-element.html 3/3
+selection/fire-selectionchange-event-on-document-if-textcontrol-element-is-in-shadow-tree.html 0/1
+  - selectionchange event fired on the document in case TextControl element is in Shadow Tree: assert_equals: expected 1 but got 0
+selection/fire-selectionchange-event-on-pressing-backspace.html 0/2
+  - Selectionchange event is fired after removing the character: assert_equals: target.innerHTML should match expected "<p>wo<i id=\"caret\">l</i>d</p>" but got "<p>wor<i id=\"caret\"></i>d</p>"
+  - Selectionchange event is fired after removing the range: assert_equals: target.innerHTML should match expected "<p>w<i id=\"caret\">l</i>d</p>" but got "<p>wo<i id=\"caret\"></i>d</p>"
+selection/fire-selectionchange-event-on-textcontrol-element-on-pressing-backspace.html 0/1
+  - selectionchange event fired on an input element: assert_equals: expected 1 but got 0
+selection/getRangeAt.html 4/4
+selection/getSelection.html 18/18
+selection/idlharness.window.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "ReferenceError: WebIDL2 is not defined"
+selection/isCollapsed.html 29/29
+selection/longpress-selection.html 1/4
+  - Gesture long-press with canceled selectstart should not change selection: assert_equals: selectstart should only be dispatched once expected 1 but got 0
+  - Gesture long-press with layout shift during selectstart should select target word: assert_equals: Selection should select the original target word despite layout shift expected "ShiftTarget" but got ""
+  - Gesture long-press with pending user-select change to text should select target word: assert_equals: Pending user-select: text style change should allow word selection expected "UnselectableTarget" but got ""
+selection/move-by-word-korean.html 0/4
+  - Korean/Latin transition should be considered a word boundary when moving forward: assert_equals: Caret should move after the Korean characters expected 2 but got 4
+  - Korean/Latin transition should be considered a word boundary when moving backward: assert_equals: Caret should move before the Latin characters expected 2 but got 0
+  - Latin/Korean transition should be considered a word boundary when moving forward: assert_equals: Caret should move after the Latin characters expected 2 but got 4
+  - and 1 more
+selection/move-by-word-with-symbol.html 6/6
+selection/onselectionchange-on-distinct-text-controls.html 0/2
+  - selectionchange event on each input element fires independently: assert_equals: expected 1 but got 0
+  - selectionchange event on each textarea element fires independently: assert_equals: expected 1 but got 0
+selection/onselectionchange-on-document.html 3/4
+  - has scheduled selectionchange event is set to false at the beginning of a task to fire selectionchange event: assert_equals: expected 1 but got 2
+selection/onselectstart-on-key-in-contenteditable.html 29/30
+  - Select All when d[e]f<br>: assert_equals: Select All when d[e]f<br>: "selectstart" shouldn't be fired because selection was not collapsed expected null but got object "[object Event]"
+selection/removeAllRanges.html 116/116
+selection/removeRange.html 29/29
+selection/script-and-style-elements.html 0/1
+  - Selection: STYLE and SCRIPT elements should be included in Selection.toString() if they are display!=none: assert_equals: expected "\nstyle { display:block; color: green; } script { color: blue; }\nfunction test_block_script() { let pre = document.createElement(\"pre\"); pre.append(document.createTextNode(
+selection/selectAllChildren.html 2242/2242
+selection/selection-content-visibility-hidden.html 0/1
+  - Text with content-visibility: hidden is not selected: assert_equals: Text with content-visibility: hidden should not be selected expected "" but got "This is hidden text."
+selection/selection-direction-on-single-click.html 1/1
+selection/selection-focused-element-becomes-nonfocusable.html 0/2 [timeout]
+  - Focused element is removed: assert_equals: button3 should be focused when pressing tab after button2 is removed expected Element node <button id="button3">button3</button> but got Element node <button id="button1">button1</butto
+  - Focused element is disabled: Test timed out
+selection/selection-modify-across-minimum-table.html 0/2
+  - modify("move", "forward", "null") should be reachable outside the table: assert_false: expected false got true
+  - modify("move", "backward", "null") should be reachable outside the table: assert_false: expected false got true
+selection/selection-modify-across-table-containing-caption.html 0/2
+  - modify("move", "forward", "null") should be reachable outside the table: assert_false: expected false got true
+  - modify("move", "backward", "null") should be reachable outside the table: assert_false: expected false got true
+selection/selection-modify-across-table-containing-col.html 0/2
+  - modify("move", "forward", "null") should be reachable outside the table: assert_false: expected false got true
+  - modify("move", "backward", "null") should be reachable outside the table: assert_false: expected false got true
+selection/selection-modify-across-table-containing-tfoot-after-tbody.html 0/2
+  - modify("move", "forward", "null") should be reachable outside the table: assert_false: expected false got true
+  - modify("move", "backward", "null") should be reachable outside the table: assert_false: expected false got true
+selection/selection-modify-across-table-containing-tfoot-before-tbody.html 0/2
+  - modify("move", "forward", "null") should be reachable outside the table: assert_false: expected false got true
+  - modify("move", "backward", "null") should be reachable outside the table: assert_false: expected false got true
+selection/selection-modify-across-table-containing-thead.html 0/2
+  - modify("move", "forward", "null") should be reachable outside the table: assert_false: expected false got true
+  - modify("move", "backward", "null") should be reachable outside the table: assert_false: expected false got true
+selection/selection-modify-extend-word-generated-content.html 2/2
+selection/selection-nested-video.html 0/1 [error: Uncaught Error: assert_equals: expected Element node <video id=\"b\"></video> but got null]
+  - selection have the same anchor and focus nodes because b and c are in different tree scopes.: Test timed out
+selection/selection-range-after-editinghost-removed.html 4/4
+selection/selection-range-after-textcontrol-removed.html 2/2
+selection/setBaseAndExtent.html 120/120
+selection/shadow-dom/cross-shadow-boundary-extend.html 0/1
+  - Test that extending Selection collapses it if crossing a shadow DOM boundary: assert_equals: Selection should be collapsed inside the shadow DOM after extending into shadow DOM. expected "(<p id=\"inside\">, 0)" but got "(<p id=\"before\">, 0)"
+selection/shadow-dom/selection-at-nodes-not-part-of-flattened-tree.html 13/24
+  - containsNode of non-assigned node should return false (when all children of the host is selected): assert_false: expected false got true
+  - containsNode of non-assigned node should return false (when the host is selected): assert_false: expected false got true
+  - containsNode of non-assigned node child should return false (when all children of the host is selected): assert_false: expected false got true
+  - and 8 more
+selection/shadow-dom/tentative/Range-isPointInRange.html 1/2
+  - isPointInRange() test for collapsed selection: cannot read property 'startContainer' of undefined
+selection/shadow-dom/tentative/Selection-collapse-and-extend.html 2/4
+  - collapse can set selection to a node inside a shadow tree: assert_equals: expected 1 but got 0
+  - extend can set selection to a node inside a shadow tree: assert_equals: expected 1 but got 0
+selection/shadow-dom/tentative/Selection-deleteFromDocument-around-shadow.html 33/33
+selection/shadow-dom/tentative/Selection-direction.html 3/7
+  - direction returns "forward" when there is a forward selection in the shadow tree: assert_equals: expected "forward" but got "none"
+  - direction returns "backward" when there is a backward selection in the shadow tree: assert_equals: expected "backward" but got "none"
+  - direction returns "forward" when there is a forward selection that crosses shadow boundaries: assert_equals: expected "forward" but got "none"
+  - and 1 more
+selection/shadow-dom/tentative/Selection-getComposedRanges-collapsed.html 0/1
+  - Setting the range to nodes in different shadow trees collapses ordinary ranges, but does not collapse composed ranges.: 0 is not a valid index.
+selection/shadow-dom/tentative/Selection-getComposedRanges-dom-mutations-removal.html 2/6
+  - Range is fully in shadow tree. Removing shadow host collapses composed StaticRange. Note it does not update previously returned composed StaticRange.: Failed to execute 'attachShadow' on 'Element': The provided value 'null' is not a valid enum value of type ShadowRootMode.
+  - Range is fully in shadow tree. Removing parent of shadow host collapses composed StaticRange.: Failed to execute 'attachShadow' on 'Element': The provided value 'null' is not a valid enum value of type ShadowRootMode.
+  - Range is across shadow trees. Replacing shadowRoot content rescopes new composed range to the shadowRoot.: Failed to execute 'attachShadow' on 'Element': The provided value 'null' is not a valid enum value of type ShadowRootMode.
+  - and 1 more
+selection/shadow-dom/tentative/Selection-getComposedRanges-range-update.html 3/9
+  - modify getRangeAt() range: setEnd() crosses shadow boundary into the shadow DOM and after start, which collapses live range. Composed selection range : assert_equals: expected Text node "innerHost       " but got null
+  - modify getRangeAt() range: setStart() crosses shadow boundary into the shadow DOM and before end, which collapses live range. Composed selection range: assert_equals: expected Text node "innerHost       " but got null
+  - modify getRangeAt() range: setStart() crosses shadow boundary into the shadow DOM and after end, which collapses both live range and composed selectio: assert_equals: expected Text node "innerHost       " but got null
+  - and 3 more
+selection/shadow-dom/tentative/Selection-getComposedRanges-slot.html 1/3
+  - Setting the range to start on slotted content and end in shadow tree, should follow DOM tree order.: 0 is not a valid index.
+  - Setting the range to start on unslotted content and end in shadow tree, should follow DOM tree order.: 0 is not a valid index.
+selection/shadow-dom/tentative/Selection-getComposedRanges.html 4/12
+  - getComposedRanges returns a sequence with a static range pointing to a shadow tree when there is a selection in the shadow tree and the shadow tree is: assert_equals: expected 1 but got 0
+  - getComposedRanges returns a sequence with a static range pointing to the shadow host when there is a selection in a shadow tree and the shadow tree is: assert_equals: expected 1 but got 0
+  - getComposedRanges a sequence with a static range pointing to the shadow host when there is a forward selection that crosses shadow boundaries and the : assert_equals: expected 1 but got 0
+  - and 5 more
+selection/shadow-dom/tentative/Selection-isCollapsed.html 1/4
+  - Selection in shadow tree is not collapsed: assert_equals: expected Text node "Inside shadow tree 1." but got Text node "Outside shadow tree."
+  - Selection between light and shadow tree is not valid and is collapsed. Composed range is not collapsed: assert_true: expected true got false
+  - Selection between two shadow trees is not valid and is collapsed. Composed range is not collapsed: assert_true: expected true got false
+selection/shadow-dom/tentative/Selection-later-become-slotted-content.html 1/1
+selection/textcontrols/click-input-after-iframe-focus.html 0/1
+  - Selection behavior when selection doesn't change: assert_true: Initial click expected true got false
+selection/textcontrols/focus.html 0/1
+  - focus() should cancel selection extension by pointer device: assert_equals: expected Element node <body><p id="p">   Lorem ipsum dolor sit amet, consectetu... but got Text node "   Lorem ipsum dolor sit amet, consectetur adipiscing eli..."
+selection/textcontrols/initial-selection-during-focus-event-propagation.html 3/3
+selection/textcontrols/onselectionchange-content-attribute.html 2/2
+selection/textcontrols/selectionchange-bubble.html 0/4 [timeout]
+  - selectionchange bubbles from input: Test timed out
+  - selectionchange bubbles from input when focused: 
+  - selectionchange bubbles from textarea: 
+  - and 1 more
+selection/textcontrols/selectionchange-on-shadow-dom.html 0/1
+  - selectionchange event fired on a shadow dom bubble to the document: assert_equals: expected 1 but got 0
+selection/textcontrols/selectionchange.html 16/60
+  - Modifying selectionStart value of the input element: assert_equals: expected 1 but got 0
+  - Modifying selectionEnd value of the input element: assert_equals: expected 1 but got 0
+  - Calling setSelectionRange() on the input element: assert_equals: expected 1 but got 0
+  - and 41 more
+selection/toString-ff-bug-001.html 1/1
+selection/toString-user-select-none.html 1/3
+  - Selection.toString() excludes basic user-select: none content: assert_equals: Basic user-select: none content should be excluded expected "ac" but got "ac "
+  - Selection.toString() excludes nested user-select: none content: assert_equals: Nested user-select: none content should be excluded expected "start  end" but got "start nested end "
+selection/type.html 29/29
+selection/user-select-on-input-and-contenteditable.html 4/5
+  - selection for none: assert_not_equals: Selection should've moved on click. got disallowed value 0

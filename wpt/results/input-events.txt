@@ -1,0 +1,49 @@
+# input-events of the Web Platform Tests: 167 of 259 tests in 18 files pass. 1 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+input-events/contenteditable-insertfrompaste-type-inputevent-data.html 0/1
+  - Input event data for inputType insertFromPaste should not be set for contenteditable: assert_equals: expected (object) null but got (undefined) undefined
+input-events/idlharness.window.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "ReferenceError: WebIDL2 is not defined"
+input-events/input-events-arrow-key-on-number-input-delete-document.html 0/1
+  - Number input should not crash and not fire subsequent events when event handler removes document: assert_array_equals: lengths differ, expected array ["beforeinput"] length 1, got [] length 0
+input-events/input-events-arrow-key-on-number-input-prevent-default.html 0/1
+  - Number input should not fire input and change event if the beforeinput event is default prevented: assert_array_equals: lengths differ, expected array ["beforeinput"] length 1, got ["input", "change"] length 2
+input-events/input-events-arrow-key-on-number-input.html 0/1
+  - Number input should fire beforeinput event before the input and change event: assert_array_equals: lengths differ, expected array ["beforeinput", "input", "change"] length 3, got ["input", "change"] length 2
+input-events/input-events-cut-paste.html 0/3 [timeout]
+  - Event order and data on textarea.: Test timed out
+  - Event order and dataTransfer on contenteditable.: 
+  - preventDefault() should prevent DOM modification but allow clipboard updates.: 
+input-events/input-events-delete-selection.html 4/6
+  - Ctrl+Backspace with non-collapsed selection should report deleteContentBackward: assert_equals: Ctrl+Backspace with selection should report deleteContentBackward expected "deleteContentBackward" but got "deleteWordBackward"
+  - Ctrl+Delete with non-collapsed selection should report deleteContentForward: assert_equals: Ctrl+Delete with selection should report deleteContentForward expected "deleteContentForward" but got "deleteWordForward"
+input-events/input-events-exec-command.html 153/219
+  - Calling execCommand("insertText", false, a) (shouldn't fire beforeinput): assert_equals: expected "NO_INPUT_EVENT_FIRED" but got "insertText"
+  - Calling execCommand("insertText", false, bc) (shouldn't fire beforeinput): assert_equals: expected "NO_INPUT_EVENT_FIRED" but got "insertText"
+  - Calling execCommand("insertOrderedList", false, null) (inputType value): assert_equals: expected "insertOrderedList" but got "NO_INPUT_EVENT_FIRED"
+  - and 63 more
+input-events/input-events-get-target-ranges-shadow-dom.html 0/3
+  - InputEvent.getTargetRanges() should not leak nodes from a shadow root during typing.: assert_equals: beforeinput getTargetRanges() inside shadow root should return target ranges expected 1 but got 0
+  - InputEvent.getTargetRanges() should not leak nodes across nested shadow roots.: assert_equals: getTargetRanges() inside inner shadow root should return target ranges expected 1 but got 0
+  - Synthetic InputEvent with targetRanges should not leak nodes from a shadow root.: assert_equals: Synthetic InputEvent getTargetRanges() inside shadow root should return target range expected 1 but got 0
+input-events/input-events-get-target-ranges.html 1/3
+  - getTargetRanges() returns correct range and cleared after dispatch.: assert_equals: expected 1 but got 0
+  - Actions other than deletion should have current selection as target ranges.: assert_equals: expected 1 but got 0
+input-events/input-events-spin-button-click-on-number-input-delete-document.html 0/1
+  - Number input should not crash and not fire subsequent events when event handler removes document: assert_array_equals: lengths differ, expected array ["beforeinput"] length 1, got [] length 0
+input-events/input-events-spin-button-click-on-number-input-prevent-default.html 0/1
+  - Number input should not fire input and change event if the beforeinput event is default prevented: assert_array_equals: lengths differ, expected array ["beforeinput"] length 1, got [] length 0
+input-events/input-events-spin-button-click-on-number-input.html 0/1
+  - Number input should fire beforeinput event before the input and change event: assert_array_equals: lengths differ, expected array ["beforeinput", "input", "change"] length 3, got [] length 0
+input-events/input-events-typing.html 8/13
+  - It triggers beforeinput and input events on typing DELETE with no pre-existing content: assert_equals: expected 2 but got 1
+  - Input events have correct inputType updated when different inputs are typed: assert_equals: expected 7 but got 5
+  - It triggers beforeinput and input events on typing BACK_SPACE with no pre-existing content: assert_equals: expected 2 but got 1
+  - and 2 more
+input-events/select-event-drag-remove.html 1/1
+input-events/textarea-insertfrompaste-type-inputevent-data-withnewline-atend.html 0/1
+  - Input event data for inputType insertFromPaste should be set: assert_equals: expected "Copying and pasting first line including interchange newline\n" but got ""
+input-events/textarea-insertfrompaste-type-inputevent-data-withnewline-atstart.html 0/1
+  - Input event data for inputType insertFromPaste should be set: assert_equals: expected "\nat the start should set the event.data with the selected part for inputType" but got ""
+input-events/textarea-insertfrompaste-type-inputevent-data.html 0/1
+  - Input event data for inputType insertFromPaste should be set: assert_equals: expected "Copying" but got ""

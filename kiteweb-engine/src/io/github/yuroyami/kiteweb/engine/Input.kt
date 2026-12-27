@@ -36,10 +36,15 @@ internal class Input(private val page: Page) {
     private var lastX = 0.0; private var lastY = 0.0; private var lastModifiers = 0
     private var cursor = ""
     /** When a person last did something on purpose, in the time of the page. */
-    var touchedAt = -1e9; private set(v) { field = v; page.wasTapped = true }
-    val isActive: Boolean get() = page.now() - touchedAt < 5000
+    var touchedAt = -1e9; private set(v) { field = v; keptAt = -1.0; page.wasTapped = true; for (w in page.windows.toList()) if (!w.isClosed) w.layers.touched() }
+    private var keptAt = -1.0
+    /** Whether something may stay open that a person wants to close: once for each time that they did something. */
+    val mayKeep: Boolean get() = touchedAt >= 0 && keptAt != touchedAt
+    fun keeps() { keptAt = touchedAt }
+    val isActive: Boolean get() = touchedAt != usedAt && page.now() - touchedAt < 5000
     /** One tap opens one window. */
-    fun use() { touchedAt = -1e9 }
+    fun use() { usedAt = touchedAt }
+    private var usedAt = -1.0
 
     /** The window that gets the keys. */
     val keyWindow: Window? get() { var w = page.top ?: return null; while (true) { val f = w.focused?.takeIf { it.isConnected } ?: return w; w = w.children.firstOrNull { it.frame === f && !it.isClosed } ?: return w } }
@@ -49,8 +54,8 @@ internal class Input(private val page: Page) {
         while (true) {
             val e = w.painting.at(px, py, w.document, false).firstOrNull()
             // Into the shadow trees, where the events start.
-            val inner = w.painting.hitTest().element(px, py) ?: e
-            val child = e?.let { f -> w.children.firstOrNull { it.frame === f && !it.isClosed } } ?: return Spot(w, inner ?: e, px, py)
+            val inner = w.painting.element(px, py) ?: e?.takeIf { !w.layers.isInert(it) }
+            val child = e?.takeIf { it === inner || inner == null }?.let { f -> w.children.firstOrNull { it.frame === f && !it.isClosed } } ?: return Spot(w, inner ?: e, px, py)
             val c = w.geometry.ready().contentPlace(e) ?: return Spot(w, e, px, py)
             px -= c.x; py -= c.y; w = child
         }
@@ -78,6 +83,7 @@ internal class Input(private val page: Page) {
                 p.window = s.window; p.pressed = s.element
                 s.window.styles.states.press(s.element)
                 val go = pointerEvent(p, s, "pointerdown", m, cancelable = true)
+                for (w in page.windows.toList()) if (!w.isClosed) if (w === s.window) w.layers.pressed(s.element, s.x, s.y) else w.layers.pressed(null, 0.0, 0.0)
                 if (isTouch) {
                     val first = touch("touchstart", s.window, s.element, p, m)
                     p.isQuiet = !go || !first; p.isTouchTaken = !first
@@ -103,6 +109,7 @@ internal class Input(private val page: Page) {
                 val w = p.window ?: s.window
                 val (wx, wy) = into(w, x, y)
                 val t = p.captor?.takeIf { it.isConnected }
+                if (m.buttons == 0 && (!p.hasMoved || !isTouch)) for (v in page.windows.toList()) if (!v.isClosed) if (v === s.window) v.layers.released(if (p.hasCapture) t ?: s.element else s.element, s.x, s.y) else v.layers.released(null, 0.0, 0.0)
                 pointerEvent(p, Spot(w, t ?: s.element, wx, wy), "pointerup", m, cancelable = true)
                 release(p)
                 if (isTouch) {
@@ -286,6 +293,7 @@ internal class Input(private val page: Page) {
         val target = around(e) { w.isFocusable(it) }
         // The windows around get the focus on the frame.
         var c = w; while (true) { val up = c.parent ?: break; if (up.isClosed) break; if (up.focused !== c.frame) up.focus(c.frame); c = up }
+        w.layers.start = e
         w.focus(target)
         if (target != null && (field(target) != null)) w.styles.states.showsFocus = true
     }
@@ -350,7 +358,7 @@ internal class Input(private val page: Page) {
         if (c != null) { if (!c.isConnected) return; val at = TextPlaces(w.geometry.ready()).at(c, x, y) ?: return; page.editor.choose(w, c, min(a.offset, at.offset), max(a.offset, at.offset)); return }
         val t = a.text ?: return
         if (!t.isConnected) { p.anchor = null; return }
-        val e = w.painting.hitTest().element(x, y) ?: return
+        val e = w.painting.element(x, y) ?: return
         val at = placeAt(w, e, x, y)?.text?.let { q -> TreePoint(q, placeAt(w, e, x, y)!!.offset) } ?: return
         val from = TreePoint(t, a.offset)
         if (from.node.root !== at.node.root) return
@@ -458,17 +466,27 @@ internal class Input(private val page: Page) {
             if (free && s != null && s === w.focused && m.key == " ") { w.styles.states.press(null); click(w, s, null, 0.0, 0.0) }
             return
         }
-        if (m.key !in setOf("Shift", "Control", "Alt", "Meta")) touchedAt = page.now()
+        if (m.key !in setOf("Shift", "Control", "Alt", "Meta", "Escape")) touchedAt = page.now()
         if (!event("keydown", m.keyCode)) return
         val hasCommand = m.modifiers and (2 or 8) != 0
         if (m.text.isNotEmpty() && !hasCommand || m.key == "Enter") { val c = if (m.key == "Enter") 13 else m.text[0].code; if (!event("keypress", c)) return }
         w.styles.states.showsFocus = true
+        if (m.modifiers and 4 != 0 && m.modifiers and (2 or 8) == 0 && m.key.length == 1 && accessKey(w, m.key)) return
         val e = w.focused?.takeIf { it.isConnected }
         if (m.key == "Tab" && !hasCommand && m.modifiers and 4 == 0) { step(w, m.modifiers and 1 == 0); return }
         if (e != null) { if (page.editor.key(w, e, m)) return; if (control(w, e, m)) return }
         else if (page.editor.key(w, null, m)) return
-        if (m.key == "Escape") { w.call("closeByEscape") ; return }
+        if (m.key == "Escape") { closeTop(); return }
         scrollKey(w, e, m)
+    }
+    /** Alt with a letter goes to the element whose `accesskey` it is. */
+    private fun accessKey(w: Window, key: String): Boolean {
+        val all = ArrayList<KiteElement>()
+        forEachShadowIncluding(w.document) { if (it is KiteElement && it.attribute("accesskey")?.split(' ', '\t', '\n')?.any { k -> k.equals(key, ignoreCase = true) } == true) all.add(it) }
+        val e = all.firstOrNull { !isDisabled(it) && !w.layers.isInert(it) } ?: return false
+        if (e.isHtml("option")) { val s = around(e) { it.isHtml("select") } ?: return false; w.focus(s); if (s.attribute("multiple") != null) { e.more.checked = !isSelected(e, s); e.ownerDocument.changed() } else { if (isSelected(e, s)) return true; select(s, e); showAgain(s) }; w.fire(s, "input", bubbles = true); w.fire(s, "change", bubbles = true); return true }
+        w.focus(e); if (field(e) == null && !e.isHtml("select")) click(w, e, null, 0.0, 0.0) else w.geometry.reveal(e, "needed", "needed")
+        return true
     }
     /** Keys on buttons, links, boxes to check and lists. True when it did something. */
     private fun control(w: Window, e: KiteElement, m: ToPage.Key): Boolean {
@@ -513,6 +531,8 @@ internal class Input(private val page: Page) {
         }
         return false
     }
+    /** Closes the dialog or the popover on top, in the window with the keys first. False when there was none. */
+    fun closeTop(): Boolean { var w: Window? = keyWindow; while (w != null) { if (w.layers.closeTop()) return true; w = w.parent }; return page.windows.toList().any { !it.isClosed && it.layers.closeTop() } }
     private fun scrollKey(w: Window, e: KiteElement?, m: ToPage.Key) {
         if (m.modifiers and (4 or 8) != 0) return
         val h = w.size.second
@@ -525,24 +545,52 @@ internal class Input(private val page: Page) {
         scrollKey(up, w.frame, m)
     }
 
+    /** The elements that Tab reaches, in its order. Each shadow tree, slot and open popover is a list of its own at the place of its owner. */
+    private fun tabOrder(w: Window): List<KiteElement> {
+        val tree = w.styles.ready(); val l = w.geometry.ready()
+        class Stop(val index: Int, val e: KiteElement, val isField: Boolean, val inside: List<KiteElement>?)
+        fun index(e: KiteElement) = parseInteger(e.attribute("tabindex"))?.toInt()
+        /** The stops among [starts] and below, as far as the list goes. */
+        fun scope(starts: List<KiteElement>, owner: KiteElement?): List<Stop> {
+            val out = ArrayList<Stop>(); val stack = ArrayList<KiteElement>(); stack.addAll(starts.asReversed())
+            while (stack.isNotEmpty()) {
+                val e = stack.removeAt(stack.size - 1)
+                val s = tree.style(e) ?: continue
+                if (s.word(P.DISPLAY) == "none" || e.isHtml && e.attribute("inert") != null) continue
+                if (w.layers.isOpenPopover(e) && w.layers.invokerOf(e) != null && e !== owner) continue
+                val i = index(e)
+                val isField = w.canHoldFocus(e) && (l.hasBox(e) || e.localName == "a" || e.localName == "area") && !(e.isHtml("input") && typeOfInput(e) == "radio" && radioGroup(e).let { g -> g.any { isChecked(it) } && !isChecked(e) })
+                fun elements(n: List<KiteNode>) = n.filterIsInstance<KiteElement>()
+                if (e.shadowRoot != null) { out.add(Stop(i ?: 0, e, isField, elements(tree.flatChildren(e)))); continue }
+                if (e.isHtml("slot") && e.root is KiteShadowRoot && e !== owner) { out.add(Stop(i ?: 0, e, false, elements(tree.flatChildren(e)))); continue }
+                if (isField) out.add(Stop(i ?: 0, e, true, null))
+                stack.addAll(elements(tree.flatChildren(e)).asReversed())
+            }
+            return out.withIndex().sortedWith(compareBy({ if (it.value.index > 0) it.value.index else Int.MAX_VALUE }, { it.index })).map { it.value }
+        }
+        val order = ArrayList<KiteElement>(); val rest = ArrayList<Stop>()
+        rest.addAll(scope(listOfNotNull(w.document.documentElement), null).asReversed())
+        val seen = HashSet<KiteElement>()
+        while (rest.isNotEmpty()) {
+            val s = rest.removeAt(rest.size - 1)
+            if (s.index < 0) continue
+            if (s.isField) order.add(s.e)
+            w.layers.openedBy(s.e)?.takeIf { seen.add(it) }?.let { rest.addAll(scope(listOf(it), it).asReversed()) }
+            s.inside?.let { rest.addAll(scope(it, s.e).asReversed()) }
+        }
+        return order
+    }
     /** Goes to the next field, or out of the page after the last. */
     private fun step(w: Window, forward: Boolean) {
-        val tree = w.styles.ready(); val l = w.geometry.ready()
-        val all = ArrayList<Pair<Int, KiteElement>>()
-        // In the order of the flat tree.
-        val stack = ArrayList<KiteElement>(); w.document.documentElement?.let { stack.add(it) }
-        while (stack.isNotEmpty()) {
-            val e = stack.removeAt(stack.size - 1)
-            val s = tree.style(e) ?: continue
-            if (s.word(P.DISPLAY) == "none" || e.attribute("inert") != null) continue
-            val index = e.attribute("tabindex")?.trim()?.toIntOrNull()
-            if (w.isFocusable(e) && (index ?: 0) >= 0 && s.word(P.VISIBILITY) == "visible" && (l.hasBox(e) || e.localName == "a" || e.localName == "area") && !(e.isHtml("input") && typeOfInput(e) == "radio" && radioGroup(e).let { g -> g.any { isChecked(it) } && !isChecked(e) })) all.add((index ?: 0) to e)
-            val c = tree.flatChildren(e)
-            for (i in c.indices.reversed()) (c[i] as? KiteElement)?.let { stack.add(it) }
+        val order = tabOrder(w)
+        val from = w.focused?.takeIf { it.isConnected } ?: w.layers.start?.takeIf { it.isConnected }
+        val at = order.indexOf(from)
+        // From an element that Tab does not reach, it goes on from its place in the page.
+        val n = if (at >= 0) at + (if (forward) 1 else -1) else if (from == null) (if (forward) 0 else order.size - 1) else {
+            val place = TreePoint(from, 0)
+            fun isAfter(e: KiteElement) = e.root === from.root && TreePoint(e, 0) > place
+            if (forward) order.indexOfFirst(::isAfter).let { if (it < 0) order.size else it } else order.indexOfLast { it.root === from.root && !isAfter(it) }
         }
-        val order = all.withIndex().sortedWith(compareBy({ if (it.value.first > 0) it.value.first else Int.MAX_VALUE }, { it.index })).map { it.value.second }
-        val at = order.indexOf(w.focused)
-        val n = if (forward) at + 1 else if (at < 0) order.size - 1 else at - 1
         val next = order.getOrNull(n)
         if (next == null) {
             val up = w.parent

@@ -91,6 +91,8 @@ public class PageLayout(
 
     /** The size of the content of [e] changed: a picture arrived, or a frame got another size. */
     public fun contentChanged(e: KiteElement) { builder.boxOf(e)?.markDirty() ?: return; dirty() }
+    /** Something came to stand above the page, or left. */
+    public fun layersChanged() { dirty() }
     /** [e] became another kind of thing, or a control shows another text. */
     public fun kindChanged(e: KiteElement) { if (e.isConnected) { builder.kindChanged(e); dirty() } }
 
@@ -412,7 +414,7 @@ public class PageLayout(
         return snap(p.x + f.border.left, f.paddingWidth + r.width) to snap(p.y + f.border.top, f.paddingHeight + r.height)
     }
     /** How far [e], or the window for null, is scrolled. */
-    public fun scrolled(e: KiteElement?): Pair<Double, Double> { if (e == null) return scrollX.px to scrollY.px; val b = builder.boxOf(e) ?: return 0.0 to 0.0; return b.scrollX.px to b.scrollY.px }
+    public fun scrolled(e: KiteElement?): Pair<Double, Double> { if (e == null) return scrollX.px to scrollY.px; val b = builder.boxOf(e) ?: return 0.0 to 0.0; if (!b.style.scrolls) { b.scrollX = 0; b.scrollY = 0 }; return b.scrollX.px to b.scrollY.px }
     /** Whether [e] has a box that scrolls. */
     public fun canScroll(e: KiteElement): Boolean = builder.boxOf(e)?.let { it.style.scrolls && it.kind != BoxKind.INLINE } == true
     /** Scrolls and returns whether something moved. */

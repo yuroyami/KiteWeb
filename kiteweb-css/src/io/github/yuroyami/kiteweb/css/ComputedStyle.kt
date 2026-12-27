@@ -375,6 +375,7 @@ public object P {
     public val OFFSET_ANCHOR: Int = Properties.id("offset-anchor")
     public val OFFSET_POSITION: Int = Properties.id("offset-position")
     public val FILTER: Int = Properties.id("filter")
+    public val OVERLAY: Int = Properties.id("overlay")
     public val BACKDROP_FILTER: Int = Properties.id("backdrop-filter")
     public val MIX_BLEND_MODE: Int = Properties.id("mix-blend-mode")
     public val BOX_SHADOW: Int = Properties.id("box-shadow")

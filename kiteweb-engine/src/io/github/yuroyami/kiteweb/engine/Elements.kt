@@ -51,6 +51,8 @@ internal class ElementState {
     var canvas: CanvasBits? = null
     /** What a `video` or an `audio` element plays. */
     var media: MediaState? = null
+    /** The elements that scripts gave in place of names, by attribute. */
+    var references: HashMap<String, List<KiteElement>>? = null
     var isPopoverOpen = false
     var isModal = false
 
@@ -230,7 +232,8 @@ internal class Elements(private val page: Page) : TreeListener {
                 if (it is KiteElement) { if (it.moreOrNull?.custom == 2) enqueue(it, CONNECTED) else if ((it.moreOrNull?.custom ?: 0) == 0) tryUpgrade(it) }
             }
         }
-        for (node in removed) page.frames.removed(node)
+        for (node in removed) { page.frames.removed(node); for (w in page.windows) w.layers.removed(node) }
+        if (parent.isConnected) for (node in added) page.windows.firstOrNull { it.document === (parent as? KiteDocument ?: parent.ownerDocument) }?.layers?.inserted(node)
         for (node in added) page.images.inserted(node)
         page.medias.changed(parent, added, removed, previous)
         if (parent is KiteElement && parent.isHtml("picture")) page.images.sourcesChanged(parent)
@@ -243,6 +246,10 @@ internal class Elements(private val page: Page) : TreeListener {
     override fun attributeChanged(element: KiteElement, attribute: KiteAttribute, old: String?, new: String?) {
         val s = element.moreOrNull
         if (new == null) s?.attributes?.remove(attribute)?.detach(old.orEmpty())
+        if (attribute.namespace == null) {
+            s?.references?.remove(attribute.localName)
+            if (attribute.localName in LAYERS && element.isHtml) page.windows.firstOrNull { it.document === element.ownerDocument }?.layers?.attributeChanged(element, attribute.localName, old, new)
+        }
         if (s != null && s.custom == 2) enqueue(element, ATTRIBUTE, attribute.localName, old, new, attribute.namespace)
         if (attribute.namespace == null && element.isFrame) page.frames.attributeChanged(element, attribute.localName, new)
         if (attribute.namespace == null && attribute.localName == "style") io.github.yuroyami.kiteweb.css.StyleTree.styleAttributeChanged(element, new)
@@ -262,6 +269,7 @@ internal class Elements(private val page: Page) : TreeListener {
     }
 
     internal companion object {
+        private val LAYERS = setOf("popover", "open", "name")
         const val CONNECTED = 0
         const val DISCONNECTED = 1
         const val ADOPTED = 2

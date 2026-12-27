@@ -1139,7 +1139,6 @@ assign(out, {
   reported, painted, resourcesCame: sync,
   fireFormData(form, flat) { const f = new FormData(); formList(f, entriesOf(flat)); simpleWith(form, 'formdata', FormDataEvent, { formData: f, bubbles: true }); return true; },
   sendMultipart(url, target, flat) { const [b, t] = multipart(entriesOf(flat)); H.navigate(url, target, b, t); },
-  closeDialog(d, value) { d.close?.(value ?? undefined); },
   matchesPattern(p, v) { try { return new RegExp(`^(?:${p})$`, 'v').test(v); } catch { return true; } },
   fileList: () => fileList([]),
   parseImportMap(text) {
@@ -1618,13 +1617,91 @@ assign(out, {
     e.files = fileList(files);
     simple(e, 'input', { bubbles: true, composed: true }); simple(e, 'change', { bubbles: true });
   },
-  closeByEscape() {
-    const open = [...G.document.querySelectorAll('dialog:modal')].pop();
-    if (open) { if (simple(open, 'cancel', { cancelable: true })) open.close(); return; }
-    const pop = [...G.document.querySelectorAll(':popover-open')].pop();
-    if (pop && pop.popover === 'auto') pop.hidePopover();
-  },
+  toggled(e, name, oldState, newState, cancelable, source) { return fireAt(e, new ToggleEvent(name, { oldState, newState, cancelable, source })); },
+  commands(e, command, source) { return fireAt(e, new CommandEvent('command', { command, source, cancelable: true })); },
+  closeWatched(id, mayStop) { closeWatchers.get(id)?.(mayStop); },
 });
+// Ranges that nothing moves, and looking for text
+if (G.NodeRange && G.Selection) {
+  const need4 = ['startContainer', 'startOffset', 'endContainer', 'endOffset'];
+  class StaticRange {
+    #d;
+    constructor(init) {
+      if (init === undefined) throw type("Failed to construct 'StaticRange': 1 argument required, but only 0 present.");
+      if (!isObject(init)) throw type("Failed to construct 'StaticRange': The provided value is not of type 'StaticRangeInit'.");
+      const d = {};
+      for (const n of need4) { const v = init[n]; if (v === undefined) throw type(`Failed to construct 'StaticRange': Failed to read the '${n}' property from 'StaticRangeInit': Required member is undefined.`); if (n.endsWith('Offset')) d[n] = v >>> 0; else { if (!is(v, 'Node')) throw type(`Failed to construct 'StaticRange': Failed to read the '${n}' property from 'StaticRangeInit': Failed to convert value to 'Node'.`); if (v.nodeType === 10 || v.nodeType === 2) throw new DOMException('The node provided is of an invalid type.', 'InvalidNodeTypeError'); d[n] = v; } }
+      this.#d = d;
+    }
+    get startContainer() { return this.#d.startContainer; } get startOffset() { return this.#d.startOffset; }
+    get endContainer() { return this.#d.endContainer; } get endOffset() { return this.#d.endOffset; }
+    get collapsed() { return this.#d.startContainer === this.#d.endContainer && this.#d.startOffset === this.#d.endOffset; }
+  }
+  Object.setPrototypeOf(StaticRange, G.AbstractRange); Object.setPrototypeOf(StaticRange.prototype, G.AbstractRange.prototype);
+  expose(StaticRange);
+  mix(Selection.prototype, { getComposedRanges(options) {
+    if (options != null) for (const r of options.shadowRoots ?? []) if (!is(r, 'ShadowRoot')) throw type("Failed to execute 'getComposedRanges' on 'Selection': Failed to convert value to 'ShadowRoot'.");
+    if (!this.rangeCount) return [];
+    return [new StaticRange(this.getRangeAt(0))];
+  } });
+  defineProperty(G, 'find', { value: function find(text = '', exact = false, back = false, wrap = false) { return H.find(str(text), !!exact, !!back, !!wrap); }, writable: true, enumerable: true, configurable: true });
+}
+// Fullscreen
+const fullWaits = new Map(); let lastFull = 0;
+const fullFails = (e, no) => { fireAt(e.isConnected ? e : G.document, new Event('fullscreenerror', { bubbles: true, composed: true })); return type(no); };
+Object.assign(out, { fullDone(id, no) { const w = fullWaits.get(id); fullWaits.delete(id); if (no === null) w?.yes(); else w?.no(fullFails(w.e, no)); } });
+if (G.Element) {
+  mix(Element.prototype, { requestFullscreen(options) {
+    if (!is(this, 'Element')) return rejected(type('Illegal invocation'));
+    if (options != null && !isObject(options)) return rejected(type("Failed to execute 'requestFullscreen' on 'Element': The provided value is not of type 'FullscreenOptions'."));
+    try { const n = options?.navigationUI; if (n !== undefined && !['auto', 'show', 'hide'].includes(str(n))) throw type(`Failed to execute 'requestFullscreen' on 'Element': Failed to read the 'navigationUI' property from 'FullscreenOptions': The provided value '${n}' is not a valid enum value of type FullscreenNavigationUI.`); } catch (e) { return rejected(e); }
+    const id = ++lastFull, no = H.goFull(this, id);
+    return new Promise((yes, fail) => {
+      if (no === null) fullWaits.set(id, { yes, no: fail, e: this });
+      else requestAnimationFrame(() => fail(fullFails(this, no)));
+    });
+  } });
+  mix(Document.prototype, { exitFullscreen() {
+    if (!this.fullscreen) return rejected(type('Document not active'));
+    const id = ++lastFull; H.leaveFull(id); return new Promise((yes, no) => { fullWaits.set(id, { yes, no, e: this }); });
+  } });
+  for (const [C, a, b] of [[Element, 'webkitRequestFullscreen', 'requestFullscreen'], [Element, 'webkitRequestFullScreen', 'requestFullscreen'], [Document, 'webkitExitFullscreen', 'exitFullscreen'], [Document, 'webkitCancelFullScreen', 'exitFullscreen']])
+    defineProperty(C.prototype, a, { value: { [a]() { this[b]().catch(() => {}); } }[a], writable: true, enumerable: true, configurable: true });
+  for (const [a, b] of [['webkitFullscreenElement', 'fullscreenElement'], ['webkitCurrentFullScreenElement', 'fullscreenElement'], ['webkitIsFullScreen', 'fullscreen'], ['webkitFullscreenEnabled', 'fullscreenEnabled']]) defineProperty(Document.prototype, a, { get() { return this[b]; }, enumerable: true, configurable: true });
+  defineProperty(G, 'HTMLDocument', { value: Document, writable: true, configurable: true });
+}
+// What a person did.
+class UserActivation {
+  constructor(key) { if (key !== H) throw type('Illegal constructor'); }
+  get isActive() { return H.activation(false); }
+  get hasBeenActive() { return H.activation(true); }
+}
+if (G.document && G.Navigator) {
+  expose(UserActivation); const own = new UserActivation(H);
+  defineProperty(Navigator.prototype, 'userActivation', { get() { return own; }, enumerable: true, configurable: true });
+}
+// CloseWatcher
+const closeWatchers = new Map(); let lastWatcher = 0;
+class CloseWatcher extends EventTarget {
+  #id = ++lastWatcher; #isBusy = false;
+  constructor(options = {}) {
+    super();
+    const signal = options?.signal; if (signal?.aborted) return;
+    closeWatchers.set(this.#id, m => this.#ask(m)); H.watchClose(this.#id);
+    signal?.addEventListener('abort', () => this.destroy(), { once: true });
+  }
+  #ask(mayStop) {
+    if (!closeWatchers.has(this.#id) || this.#isBusy) return;
+    this.#isBusy = true;
+    try { if (fireAt(this, new Event('cancel', { cancelable: mayStop }))) this.close(); } finally { this.#isBusy = false; }
+  }
+  requestClose() { this.#ask(true); }
+  close() { if (!closeWatchers.has(this.#id)) return; this.destroy(); fireAt(this, new Event('close')); }
+  destroy() { if (closeWatchers.delete(this.#id)) H.unwatchClose(this.#id); }
+  get oncancel() { return handler(this, 'oncancel'); } set oncancel(v) { handler(this, 'oncancel', v); }
+  get onclose() { return handler(this, 'onclose'); } set onclose(v) { handler(this, 'onclose', v); }
+}
+if (G.document) expose(CloseWatcher);
 class DataTransferItem {
   #k; #t; #v; constructor(k, t, v) { this.#k = k; this.#t = t; this.#v = v; }
   get kind() { return this.#k; } get type() { return this.#t; }

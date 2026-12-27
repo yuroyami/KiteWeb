@@ -1,0 +1,115 @@
+# fullscreen of the Web Platform Tests: 145 of 183 tests in 78 files pass. 50 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+fullscreen/api/document-exit-fullscreen-active-document.html 0/1
+  -      Document#exitFullscreen() when the document is not the active document : promise_rejects_js: Promise should be undefined after navigation function "function() { throw e; }" threw object "TypeError: Element is not connected" ("TypeError") expected instance of function "func
+fullscreen/api/document-exit-fullscreen-nested-in-direct-fullscreen-iframe.html 0/1
+  - Exit fullscreen for nested element inside a directly-fullscreened iframe: assert_equals: expected Element node <iframe allowfullscreen="" srcdoc="<div id='inner'></div>... but got null
+fullscreen/api/document-exit-fullscreen-nested-in-iframe.html 0/1
+  - Exit fullscreen for nested fullscreen inside an iframe: promise_test: Unhandled rejection with value: object "Error: element click intercepted error"
+fullscreen/api/document-exit-fullscreen-nested-shadow-dom.html 1/1
+fullscreen/api/document-exit-fullscreen-nested.html 1/1
+fullscreen/api/document-exit-fullscreen-timing.html 1/1
+fullscreen/api/document-exit-fullscreen-twice.html 0/1
+  - Document#exitFullscreen() called twice: assert_unreached: second event fired Reached unreachable code
+fullscreen/api/document-exit-fullscreen.html 1/1
+fullscreen/api/document-fullscreen-element.html 1/1
+fullscreen/api/document-fullscreen-enabled-active-document.html 0/1 [timeout]
+  -      Document#fullscreenEnabled when the document is not the active document : Test timed out
+fullscreen/api/document-fullscreen-enabled.html 1/1
+fullscreen/api/document-fullscreen-keyboard-lock-change.window.html 0/1
+  - Requesting fullscreen again without keyboard lock should disable it: assert_equals: fullscreen should stay expected Element node <body><div id="log"></div><script src="/fullscreen/api/do... but got null
+fullscreen/api/document-fullscreen-keyboard-lock-does-not-outlive-session.window.html 1/1
+fullscreen/api/document-fullscreen-keyboard-lock-escape.window.html 0/4 [timeout]
+  - Holding Escape with event.preventDefault() should cause fullscreen exit: Test timed out
+  - Tapping Escape with event.preventDefault() should not cause fullscreen exit: 
+  - Holding Escape without event.preventDefault() should cause fullscreen exit: 
+  - and 1 more
+fullscreen/api/document-fullscreen-keyboard-lock-multiple-elements.window.html 0/1 [timeout]
+  - Requesting fullscreen with keyboard lock, then on another element without keyboard lock, then exitFullscreen(): Test timed out
+fullscreen/api/document-fullscreen-keyboard-lock-shadowdom.window.html 0/1
+  - Requesting and exiting fullscreen with different keyboard lock options in Shadow DOM should work as expected: assert_equals: check document.fullscreen expected Element node <div></div> but got null
+fullscreen/api/document-onfullscreenchange.html 1/1
+fullscreen/api/document-onfullscreenerror.html 1/1
+fullscreen/api/element-ready-allowed.html 0/1
+  - Element ready check with enabled flag not set: assert_unreached: document fullscreenchange event Reached unreachable code
+fullscreen/api/element-ready-check-containing-iframe.html 0/1
+  - Element ready check for containing iframe: promise_test: Unhandled rejection with value: object "Error: element click intercepted error"
+fullscreen/api/element-ready-check-fullscreen-element-sibling.html 1/1
+fullscreen/api/element-ready-check-fullscreen-iframe-child.html 1/1
+fullscreen/api/element-ready-check-iframe-child.html 1/1
+fullscreen/api/element-ready-check-not-in-document.html 1/1
+fullscreen/api/element-request-fullscreen-active-document.html 0/1 [timeout]
+  -      Element#requestFullscreen() when the document is not the active document : Test timed out
+fullscreen/api/element-request-fullscreen-after-error.html 1/1
+fullscreen/api/element-request-fullscreen-and-exit-iframe.html 0/2 [error: Unhandled rejection: element click intercepted error]
+  - Checks that the fullscreenchange events fire in right order when entering fullscreen: Test timed out
+  - Checks that the fullscreenchange events fire in right order when exiting fullscreen: 
+fullscreen/api/element-request-fullscreen-and-move-to-iframe.html 0/1
+  - Element#requestFullscreen() followed by moving the element into an iframe: assert_unreached: fullscreenerror event in iframe Reached unreachable code
+fullscreen/api/element-request-fullscreen-and-move-to-inactive-document-should-fail.html 0/1 [timeout]
+  - Element#requestFullscreen() followed by moving the element into an inactive document should fail: Test timed out
+fullscreen/api/element-request-fullscreen-and-move.html 1/1
+fullscreen/api/element-request-fullscreen-and-remove-iframe.html 0/1
+  - requestFullscreen() in iframe followed by removing the iframe: assert_unreached: Promise didn't reject. Reached unreachable code
+fullscreen/api/element-request-fullscreen-and-remove.html 1/1
+fullscreen/api/element-request-fullscreen-consume-user-activation.html 1/1
+fullscreen/api/element-request-fullscreen-dialog.html 1/1
+fullscreen/api/element-request-fullscreen-namespaces.html 6/6
+fullscreen/api/element-request-fullscreen-non-top.html 1/1
+fullscreen/api/element-request-fullscreen-not-allowed.html 1/1
+fullscreen/api/element-request-fullscreen-options.html 2/2
+fullscreen/api/element-request-fullscreen-same-element.html 1/1
+fullscreen/api/element-request-fullscreen-svg-rect.html 1/1
+fullscreen/api/element-request-fullscreen-svg-svg.html 1/1
+fullscreen/api/element-request-fullscreen-svg-text.html 1/1
+fullscreen/api/element-request-fullscreen-timing.html 1/2
+  - Timing of fullscreenerror event: assert_true: promise executed expected true got false
+fullscreen/api/element-request-fullscreen-top.html 1/1
+fullscreen/api/element-request-fullscreen-twice.html 1/1
+fullscreen/api/element-request-fullscreen-two-elements.html 1/1
+fullscreen/api/element-request-fullscreen.html 0/1
+  - Element#requestFullscreen(): promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'target' of undefined"
+fullscreen/api/fullscreen-change-event-shape.html 3/3
+fullscreen/api/fullscreen-display-contents.html 0/1
+  -          Test that display:contents on fullscreen elements acts like         display:block     : assert_equals: fullscreen element's ::backdrop should have display:block expected "block" but got "contents"
+fullscreen/api/fullscreen-exit-errors-and-async.html 2/2
+fullscreen/api/fullscreen-hides-popovers.html 2/2
+fullscreen/api/fullscreen-idl-getters.html 3/3
+fullscreen/api/fullscreen-reordering.html 1/1
+fullscreen/api/fullscreen-request-preconditions.html 2/3
+  - requestFullscreen: rejects when the document is not allowed to use the fullscreen permission feature: promise_test: Unhandled rejection with value: object "Error: element click intercepted error"
+fullscreen/api/historical.html 78/85
+  - Document member must not be supported: webkitCurrentFullScreenElement (uppercase S): assert_false: expected false got true
+  - Document member must not be supported: webkitFullscreenElement: assert_false: expected false got true
+  - Document member must not be supported: webkitFullscreenEnabled: assert_false: expected false got true
+  - and 4 more
+fullscreen/api/promises-reject.html 1/1
+fullscreen/api/promises-resolve.html 1/1
+fullscreen/api/shadowroot-fullscreen-element.html 1/1
+fullscreen/idlharness.window.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "ReferenceError: WebIDL2 is not defined"
+fullscreen/model/fullscreen-exit-edges.html 1/1
+fullscreen/model/move-fullscreen-element.html 1/1
+fullscreen/model/move-to-fullscreen-iframe.html 0/1
+  - Moving fullscreen document's body into a fullscreen iframe: promise_test: Unhandled rejection with value: object "Error: element click intercepted error"
+fullscreen/model/move-to-iframe.html 1/1
+fullscreen/model/move-to-inactive-document.html 1/1
+fullscreen/model/remove-child.html 1/1
+fullscreen/model/remove-first-sibling.html 1/1
+fullscreen/model/remove-first.html 1/1
+fullscreen/model/remove-last-sibling.html 0/1
+  - Remove the last of two sibling elements in the fullscreen stack: assert_equals: fullscreen element after event expected null but got Element node <div id="a"></div>
+fullscreen/model/remove-last.html 0/1
+  - Remove the last element on the fullscreen element stack: assert_equals: fullscreen element after third event expected null but got Element node <div id="first">    </div>
+fullscreen/model/remove-parent.html 1/1
+fullscreen/model/remove-single.html 1/1
+fullscreen/rendering/fullscreen-css-invalidation.html 1/1
+fullscreen/rendering/fullscreen-css-transition.html 1/1
+fullscreen/rendering/fullscreen-pseudo-class.html 0/1 [timeout]
+  - :fullscreen pseudo-class: Test timed out
+fullscreen/rendering/fullscreen-root-block-scroll.html 0/1 [timeout]
+  - fullscreen root block scrolling: Test timed out
+fullscreen/rendering/fullscreen-root-block-size.html 0/1
+  - fullscreen root block sizing: assert_true: expected true got false
+fullscreen/rendering/fullscreen-ua-stylesheet.html 3/3
+fullscreen/rendering/ua-style-iframe.html 1/1

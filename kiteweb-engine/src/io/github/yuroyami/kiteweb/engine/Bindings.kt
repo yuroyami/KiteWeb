@@ -403,6 +403,12 @@ KiteInternals: n
  m canvasTake - 1 a
  m canvasMove - 1 a
  m canvasGone - 1 a
+ m watchClose - 1 i
+ m find - 4 Sbbb
+ m goFull - 2 ai
+ m leaveFull - 1 i
+ m activation - 1 b
+ m unwatchClose - 1 i
  m pathAdd - 3 aaS
  m matrixText - 1 S
 """
@@ -414,6 +420,7 @@ KiteInternals: n
 @OptIn(InternalKiteWebApi::class)
 private fun reflected(column: String, type: String): Pair<Behaviour, Behaviour>? {
     if (column == "-") return null
+    if (type == "a" && column.startsWith("aria-") || type == "?o(Element)" && (column.startsWith("aria-") || column in setOf("popovertarget", "commandfor"))) return references(column, type == "a")
     if (type.startsWith("a") || "o(" in type) return null
     var name = column.substringBefore('=')
     val standard = column.substringAfter('=', "").ifEmpty { null }
@@ -436,6 +443,24 @@ private fun reflected(column: String, type: String): Pair<Behaviour, Behaviour>?
         else -> return null
     }
     return read to writer(attribute, type, isPositive, standard)
+}
+
+/** Attributes that name other elements, as elements. */
+@OptIn(InternalKiteWebApi::class)
+private fun references(name: String, isList: Boolean): Pair<Behaviour, Behaviour> {
+    val read: Behaviour = if (isList) { self, _ -> references(self as KiteElement, name) } else { self, _ -> reference(self as KiteElement, name) }
+    val write: Behaviour = { self, c ->
+        val e = self as KiteElement
+        fun element(v: Any?) = (v as? HostObject)?.let { page.objectAt(it.id) as? KiteElement } ?: throw ScriptError("TypeError", "Failed to set the property: the provided value is not of type 'Element'.")
+        if (c.isNull(0)) { e.more.references?.remove(name); e.removeAttribute(name) }
+        else {
+            val list = if (!isList) listOf(element(c.any(0))) else { val h = c.any(0) as? ScriptHandle ?: throw ScriptError("TypeError", "Failed to set the property: the provided value cannot be converted to a sequence."); val s = page.engine!!; List(((s.get(c.realm, h, "length") as? Number)?.toInt() ?: 0).coerceIn(0, 10000)) { element(s.get(c.realm, h, it.toString())) } }
+            e.setAttribute(name, "")
+            (e.more.references ?: HashMap<String, List<KiteElement>>().also { m -> e.more.references = m })[name] = list
+        }
+        Undefined
+    }
+    return read to write
 }
 
 private val REFUSED: Behaviour = { _, _ -> "" }

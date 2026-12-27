@@ -75,6 +75,7 @@ internal class Geometry(private val window: Window, private val styles: Styles) 
     }
     private fun side(e: KiteElement, name: String, usual: Int): Double = (e.attribute(name)?.let { Images.nonNegative(it) } ?: usual).toDouble()
     override fun natural(image: CssValue): NaturalSize? = (image as? UrlValue)?.let { u -> page.images.load(window, u.href(window))?.let { p -> if (!p.isReady && !p.hasFailed) layout.waitForPicture(); page.images.natural(p, 1.0) } }
+    override val raised: List<KiteElement> get() = window.layers.top
     override fun controlText(e: KiteElement): String? = when (e.localName) {
         "input" -> when (typeOfInput(e)) {
             "checkbox", "radio", "range", "color", "hidden", "image" -> null
@@ -103,7 +104,10 @@ internal class Geometry(private val window: Window, private val styles: Styles) 
     private fun moved(e: KiteElement?) { scrolled.add(e); page.painter.scrolls++; window.painting.forget(); page.loop.wantFrame() }
 
     /** Scrolls [e], or the window for null. [how] is `auto`, `instant` or `smooth`. [dx] and [dy] say the way of a scroll that has one. */
+    /** Whether something scrolled the window already. */
+    var wasMoved = false; private set
     fun scroll(e: KiteElement?, x: Double, y: Double, how: String = "auto", dx: Int = 0, dy: Int = 0) {
+        if (e == null) wasMoved = true
         val l = ready()
         var tx = if (x.isFinite()) x else 0.0; var ty = if (y.isFinite()) y else 0.0
         val b = if (e == null) null else l.boxOf(e) ?: return
@@ -373,7 +377,7 @@ internal fun Behaviours.layout() {
     }
     fonts()
     images()
-    painting()
+    painting(); layers()
     animations()
 }
 private fun bounding(all: List<Box>): RectObject = (all.filter { it.width != 0.0 || it.height != 0.0 }.reduceOrNull(Box::covering) ?: all.firstOrNull())?.script() ?: RectObject(0.0, 0.0, 0.0, 0.0)

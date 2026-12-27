@@ -61,7 +61,9 @@ internal fun Behaviours.documents() {
     get<KiteDocument>("Document.hidden") { d -> windowFor(d)?.let { !it.isVisible } ?: true }
     get<KiteDocument>("Document.visibilityState") { d -> if (windowFor(d)?.isVisible == true) "visible" else "hidden" }
     get<KiteDocument>("Document.wasDiscarded") { false }
-    get<KiteDocument>("Document.fullscreenEnabled") { false }
+    get<KiteDocument>("Document.fullscreenEnabled") { d -> windowFor(d)?.layers?.mayBeFull() == true }
+    get<KiteDocument>("Document.fullscreen") { d -> windowFor(d)?.layers?.full != null }
+    for (i in listOf("Document", "ShadowRoot")) get<KiteNode>("$i.fullscreenElement") { n -> (if (n is KiteDocument) this.takeIf { it.document === n } ?: windowFor(n) else windowFor(n))?.layers?.fullIn(n) }
     on<KiteDocument>("Document.createElement") { d, c ->
         val name = c.text(0)
         if (d.isHtml) d.createElement(name).let { e -> isOption(c)?.let { e.more.builtIn = it }; page.elements.created(this, e) }

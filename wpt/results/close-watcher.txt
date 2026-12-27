@@ -1,0 +1,59 @@
+# close-watcher of the Web Platform Tests: 74 of 80 tests in 53 files pass. 49 files are clean, 3 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+close-watcher/abortsignal.html 9/9
+close-watcher/basic.html 7/7
+close-watcher/esc-key/keydown.html 1/1
+close-watcher/esc-key/keypress.html 1/1
+close-watcher/esc-key/keyup.html 1/1
+close-watcher/esc-key/not-user-activation.html 1/1
+close-watcher/esc-key/synthetic-keyboard-event.html 1/1
+close-watcher/event-properties.html 1/1
+close-watcher/frame-removal.html 0/6 [timeout]
+  - detaching the iframe during the cancel event: Test timed out
+  - detaching the iframe during the close event: 
+  - detaching the iframe then calling destroy(): 
+  - and 3 more
+close-watcher/iframes/dialog-cross-origin-nn.html 0/0 [no result]
+close-watcher/iframes/dialog-cross-origin-ynn.html 0/0 [no result]
+close-watcher/iframes/dialog-cross-origin-ynyn.html 0/0 [no result]
+close-watcher/iframes/dialog-same-origin-nn.html 1/1
+close-watcher/iframes/dialog-same-origin-ynn.html 1/1
+close-watcher/iframes/dialog-same-origin-ynyn.html 1/1
+close-watcher/inside-event-listeners.html 12/12
+close-watcher/user-activation/n-activate-preventDefault.html 1/1
+close-watcher/user-activation/n-activate.html 1/1
+close-watcher/user-activation/n-closerequest-n.html 1/1
+close-watcher/user-activation/n-destroy-n.html 1/1
+close-watcher/user-activation/n.html 1/1
+close-watcher/user-activation/nn-CloseWatcher.html 1/1
+close-watcher/user-activation/nn-activate-CloseWatcher.html 1/1
+close-watcher/user-activation/nn-activate-dialog.html 1/1
+close-watcher/user-activation/nn-dialog.html 1/1
+close-watcher/user-activation/nnn-CloseWatcher-dialog-popover.html 1/1
+close-watcher/user-activation/nnn-CloseWatcher.html 1/1
+close-watcher/user-activation/nnn-dialog.html 1/1
+close-watcher/user-activation/nnn-popovers.html 1/1
+close-watcher/user-activation/ny-activate-preventDefault.html 1/1
+close-watcher/user-activation/ny.html 1/1
+close-watcher/user-activation/nyn-popovers.html 1/1
+close-watcher/user-activation/nyn.html 1/1
+close-watcher/user-activation/nynn-destroy.html 1/1
+close-watcher/user-activation/nynn.html 1/1
+close-watcher/user-activation/nyyn-CloseWatcher.html 1/1
+close-watcher/user-activation/nyyn-dialog.html 1/1
+close-watcher/user-activation/nyyyn-CloseWatcher.html 1/1
+close-watcher/user-activation/nyyyn-dialog.html 1/1
+close-watcher/user-activation/y-dialog-disconnected.html 1/1
+close-watcher/user-activation/y-popover-disconnected.html 1/1
+close-watcher/user-activation/y-preventDefault-consume-transient-activation.html 1/1
+close-watcher/user-activation/y.html 1/1
+close-watcher/user-activation/yn-activate.html 1/1
+close-watcher/user-activation/yn.html 1/1
+close-watcher/user-activation/ynn-CloseWatcher.html 1/1
+close-watcher/user-activation/ynn-dialog.html 1/1
+close-watcher/user-activation/yy.html 1/1
+close-watcher/user-activation/yyn.html 1/1
+close-watcher/user-activation/yyy-CloseWatcher-dialog-popover.html 1/1
+close-watcher/user-activation/yyy-activate-CloseWatcher-dialog-popover.html 1/1
+close-watcher/user-activation/yyy-popovers.html 1/1
+close-watcher/user-activation/yyy.html 1/1

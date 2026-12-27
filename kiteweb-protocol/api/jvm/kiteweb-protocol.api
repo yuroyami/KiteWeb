@@ -413,12 +413,12 @@ public final class io/github/yuroyami/kiteweb/protocol/FromPage$Slots : io/githu
 }
 
 public final class io/github/yuroyami/kiteweb/protocol/FromPage$Snapshot : io/github/yuroyami/kiteweb/protocol/FromPage {
-	public fun <init> (I[BFF)V
+	public fun <init> (I[BII)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
-	public final fun getHeight ()F
+	public final fun getHeight ()I
 	public final fun getId ()I
-	public final fun getList ()[B
-	public final fun getWidth ()F
+	public final fun getPng ()[B
+	public final fun getWidth ()I
 	public fun toBytes ()[B
 }
 
@@ -1153,10 +1153,11 @@ public final class io/github/yuroyami/kiteweb/protocol/ToPage$Slot : io/github/y
 }
 
 public final class io/github/yuroyami/kiteweb/protocol/ToPage$Snapshot : io/github/yuroyami/kiteweb/protocol/ToPage {
-	public fun <init> (IFF)V
+	public fun <init> (IFFF)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
 	public final fun getHeight ()F
 	public final fun getId ()I
+	public final fun getScale ()F
 	public final fun getWidth ()F
 	public fun toBytes ()[B
 }

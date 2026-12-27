@@ -3,6 +3,8 @@ package io.github.yuroyami.kiteweb.host
 import io.github.yuroyami.kiteweb.protocol.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.selects.onTimeout
+import kotlinx.coroutines.selects.select
 import kotlin.concurrent.Volatile
 import kotlin.time.TimeSource
 
@@ -43,7 +45,9 @@ internal class Runner(private val maker: PageHalfMaker, private val settings: Pa
                 if (w == null) { h.receive(inbox.receive()); continue }
                 val wait = w - clock()
                 if (wait <= 0) { wake = null; continue }
-                val m = withTimeoutOrNull(kotlin.math.ceil(wait).toLong().coerceIn(1, 3_600_000)) { inbox.receive() }
+                // Not withTimeout around receive: that can take a message out of the channel and lose it when the time ends right then.
+                @OptIn(ExperimentalCoroutinesApi::class)
+                val m = select<ToPage?> { inbox.onReceive { it }; onTimeout(kotlin.math.ceil(wait).toLong().coerceIn(1, 3_600_000)) { null } }
                 if (m != null) h.receive(m)
             }
         } catch (e: CancellationException) { } catch (e: Throwable) { failure = e }

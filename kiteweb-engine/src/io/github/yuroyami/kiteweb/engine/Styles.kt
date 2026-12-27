@@ -245,10 +245,10 @@ internal class States(private val window: Window) : ElementStates {
     /** Whether the focus came from the keyboard. */
     var showsFocus = true
 
-    private fun chain(e: KiteElement?): List<KiteElement> { val out = ArrayList<KiteElement>(); var x = e; while (x != null) { out.add(x); x = window.styles.tree.flatParent(x) ?: x.parentElement }; return out }
+    private fun chain(e: KiteElement?, stops: Boolean = true): List<KiteElement> { val out = ArrayList<KiteElement>(); var x = e; while (x != null) { out.add(x); if (stops && window.layers.isRaised(x)) break; x = window.styles.tree.flatParent(x) ?: x.parentElement }; return out }
     private fun swap(old: KiteElement?, new: KiteElement?, name: String) {
         if (old === new) return
-        val a = chain(old).toSet(); val b = chain(new).toSet()
+        val stops = name != "focus-within"; val a = chain(old, stops).toSet(); val b = chain(new, stops).toSet()
         for (e in a) if (e !in b) window.styles.tree.stateChanged(e, name)
         for (e in b) if (e !in a) window.styles.tree.stateChanged(e, name)
     }
@@ -256,21 +256,23 @@ internal class States(private val window: Window) : ElementStates {
     fun press(e: KiteElement?) { val old = pressed; pressed = e; swap(old, e, "active") }
     fun focusChanged(old: KiteElement?, new: KiteElement?) { for (e in listOfNotNull(old, new)) { window.styles.tree.stateChanged(e, "focus"); window.styles.tree.stateChanged(e, "focus-visible") }; swap(old, new, "focus-within") }
 
-    private fun around(inner: KiteElement?, e: KiteElement): Boolean { var x: KiteElement? = inner; while (x != null) { if (x === e) return true; x = window.styles.tree.flatParent(x) ?: x.parentElement }; return false }
+    private fun around(inner: KiteElement?, e: KiteElement, stops: Boolean = true): Boolean { var x: KiteElement? = inner; while (x != null) { if (x === e) return true; if (stops && window.layers.isRaised(x)) return false; x = window.styles.tree.flatParent(x) ?: x.parentElement }; return false }
 
     override fun matches(element: KiteElement, name: String): Boolean? = when (name) {
         "hover" -> hovered != null && around(hovered, element)
         "active" -> pressed != null && around(pressed, element)
         "focus" -> window.focused === element || window.focused != null && (window.focused!!.root as? KiteShadowRoot)?.host === element
         "focus-visible" -> window.focused === element && showsFocus
-        "focus-within" -> window.focused != null && around(window.focused, element)
+        "focus-within" -> window.focused != null && around(window.focused, element, false)
         "target" -> window.url.fragment.let { f -> !f.isNullOrEmpty() && element.isConnected && window.target() === element }
         "defined" -> !element.isHtml || page(element)
         "checked" -> element.moreOrNull?.checked?.let { if (element.isHtml("input")) it && element.attribute("type")?.lowercaseAscii().let { t -> t == "checkbox" || t == "radio" } else if (element.isHtml("option")) it else null }
         "indeterminate" -> if (element.moreOrNull?.indeterminate == true && element.isHtml("input")) true else null
         "popover-open" -> element.moreOrNull?.isPopoverOpen == true
+        "-kite-raised" -> window.layers.isRaised(element)
         "modal" -> element.moreOrNull?.isModal == true
-        "fullscreen", "picture-in-picture", "autofill", "-webkit-autofill" -> false
+        "fullscreen", "-webkit-full-screen" -> window.layers.isFull(element)
+        "picture-in-picture", "autofill", "-webkit-autofill" -> false
         else -> null
     }
     private fun page(e: KiteElement): Boolean { val s = e.moreOrNull; return if (isCustomElementName(e.localName) || s?.builtIn != null || e.attribute("is")?.let { isCustomElementName(it) } == true) s?.custom == 2 else true }

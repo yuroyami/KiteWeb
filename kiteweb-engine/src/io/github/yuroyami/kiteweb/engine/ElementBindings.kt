@@ -7,7 +7,7 @@ import io.github.yuroyami.kiteweb.dom.*
 import io.github.yuroyami.kiteweb.script.*
 
 /** An attribute that takes one of a few words. [missing] is its value when it is not there, [invalid] when it is something else. */
-private fun Behaviours.words(member: String, attribute: String, words: String, missing: String?, invalid: String? = missing) {
+internal fun Behaviours.words(member: String, attribute: String, words: String, missing: String?, invalid: String? = missing) {
     val known = words.split(' ').toSet()
     get<KiteElement>(member) { e -> e.attribute(attribute).let { v -> if (v == null) missing else v.lowercaseAscii().takeIf { it in known } ?: invalid } }
     set<KiteElement>(member) { e, c -> if (c.isNull(0)) e.removeAttribute(attribute) else e.setAttribute(attribute, c.text(0)) }
@@ -164,7 +164,7 @@ internal fun Behaviours.elements() {
         get<KiteElement>("$i.dataset") { e -> page.elements.single(e, "dataset") { DataMap(e) } }
         get<KiteElement>("$i.nonce") { it.moreOrNull?.nonce ?: it.attribute("nonce") ?: "" }
         set<KiteElement>("$i.nonce") { e, c -> e.more.nonce = c.text(0) }
-        get<KiteElement>("$i.tabIndex") { e -> parseInteger(e.attribute("tabindex"))?.toInt() ?: if (isFocusableByNature(e)) 0 else -1 }
+        get<KiteElement>("$i.tabIndex") { e -> parseInteger(e.attribute("tabindex"))?.toInt() ?: if (isFocusableByNature(e) || e.isHtml && e.localName in TABS || e.isHtml("summary") && (e.parentElement?.isHtml("details") == true)) 0 else -1 }
     }
     on<KiteElement>("HTMLElement.click") { e, _ -> if (!isDisabled(e)) callInside("click", e); Undefined }
 
@@ -296,3 +296,6 @@ internal fun isFocusableByNature(e: KiteElement): Boolean = when {
     e.localName == "audio" || e.localName == "video" -> e.attribute("controls") != null
     else -> isEditable(e) && e.parentElement?.let { isEditable(it) } != true
 }
+
+/** Elements that say 0 without `tabindex`, whether they can get the focus or not. */
+private val TABS = setOf("a", "area", "button", "frame", "iframe", "input", "object", "select", "textarea")

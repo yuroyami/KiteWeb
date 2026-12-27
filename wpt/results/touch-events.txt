@@ -1,0 +1,22 @@
+# touch-events of the Web Platform Tests: 848 of 855 tests in 13 files pass. 9 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+touch-events/expose-legacy-touch-event-apis.html 16/16
+touch-events/historical.html 8/8
+touch-events/idlharness.window.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "ReferenceError: WebIDL2 is not defined"
+touch-events/multi-touch-interactions.html 73/73
+touch-events/multi-touch-interfaces.html 511/511
+touch-events/multi-touch-touchmove.html 1/1
+touch-events/pinch-zoom-change.html 0/1
+  - Pinch-zoom immediately followed by touch-up stability: assert_not_equals: Scale should have changed got disallowed value 1
+touch-events/single-tap-when-touchend-listener-use-sync-xhr.html 1/1
+touch-events/single-touch-vertical-rl.html 1/1
+touch-events/single-touch.html 227/227
+touch-events/touch-globaleventhandler-interface.html 3/3
+touch-events/touch-retargeting-dom-mutation.html 4/7
+  - Saved TouchEvent touch lists do not retain shadow DOM node after stopPropagation: assert_equals: savedEvent.touches[0].target should be retargeted to host expected Element node <div class="box"></div> but got Element node <div id="stop-prop-shadow-inner" style="width: 100%; heig...
+  - Removing touched node from closed Shadow DOM during multi-touch does not leak it: assert_in_array: Finger 1 should remain retargeted to host value Element node <div class="box"></div> not in array [Element node <div id="closed-shadow-inner" style="width: 100%; height:..., Element n
+  - Removing inner shadow host from outer closed Shadow DOM does not leak it: assert_in_array: Finger 1 should fall back to outerHost value Element node <div class="box"></div> not in array [Element node <div id="nested-shadow-leaf" style="width: 100%; height: ..., Element node
+touch-events/touch-touchevent-constructor.html 3/5
+  - Touch constructor with non-EventTarget target: assert_throws_js: Touch constructor with Location target function "function() {new Touch({         identifier: testIdentifier,         target: location     });}" did not throw
+  - TouchEvent constructor exists and creates a TouchEvent object with requested properties: assert_equals: touches attribute of type TouchList expected "[object TouchList]" but got "[object Array]"

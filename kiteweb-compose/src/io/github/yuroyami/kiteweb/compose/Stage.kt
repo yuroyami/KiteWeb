@@ -50,6 +50,8 @@ internal class Stage(val page: KiteWebPage) : PageView {
     var menu by mutableStateOf<FromPage.Menu?>(null)
     var heard by mutableStateOf<Heard?>(null)
     var cursor by mutableStateOf("default")
+    /** Whether an element of the page wants the whole screen. */
+    var isFull by mutableStateOf(false)
     /** The elements that the app fills, with the number of what it shows there. */
     var fills by mutableStateOf(emptyList<Fill>()); private set
     class Fill(val id: Int, val rule: Int, val media: Int = 0, val hasPicture: Boolean = false, val hasControls: Boolean = false, val fit: String = "") { var wanted: Size? = null
@@ -78,7 +80,7 @@ internal class Stage(val page: KiteWebPage) : PageView {
     private fun later(f: () -> Unit) { inbox.trySend(f) }
 
     override fun reset() = later {
-        assets = Assets(); offsets.clear(); lastScrolls = -1; marks = null; input = null; menu = null; heard = null; fills = emptyList(); cursor = "default"; tag = null; isStart = true; look = Offset.Zero
+        assets = Assets(); isFull = false; offsets.clear(); lastScrolls = -1; marks = null; input = null; menu = null; heard = null; fills = emptyList(); cursor = "default"; tag = null; isStart = true; look = Offset.Zero
     }
     override fun receive(message: FromPage) {
         // What takes long happens here, on the thread of the engine.
@@ -95,6 +97,7 @@ internal class Stage(val page: KiteWebPage) : PageView {
             is FromPage.Menu -> later { menu = message }
             is FromPage.Slots -> { val l = runCatching { Json.parseToJsonElement(message.json).jsonArray.map { it.jsonArray.let { p -> if (p.size < 6) Fill(p[0].jsonPrimitive.int, p[1].jsonPrimitive.int, p.getOrNull(2)?.jsonPrimitive?.int ?: 0) else Fill(p[0].jsonPrimitive.int, -1, p[2].jsonPrimitive.int, p[3].jsonPrimitive.int != 0, p[4].jsonPrimitive.int != 0, p[5].jsonPrimitive.content) } } }.getOrNull().orEmpty()
                 later { val old = fills; fills = l.map { n -> old.firstOrNull { it.isSame(n) } ?: n }; moves++ } }
+            is FromPage.Fullscreen -> later { isFull = message.isOn }
             is FromPage.Cursor -> later { cursor = message.name }
             is FromPage.Clipboard -> later { onClipboard(message.text) }
             is FromPage.WantPaste -> later { onPaste() }

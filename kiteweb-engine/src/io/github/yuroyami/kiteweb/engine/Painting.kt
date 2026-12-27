@@ -42,6 +42,9 @@ internal class Painting(private val window: Window) : PaintSource {
     /** Whether letters are under a point of the window. */
     fun isOverText(x: Double, y: Double): Boolean { var is_ = false; hitTest().at(x, y) { h -> is_ = h.node is KiteText; true }; return is_ }
 
+    /** The element in front at a place, among those that a person can reach. */
+    fun element(x: Double, y: Double): KiteElement? { var e: KiteElement? = null; hitTest().at(x, y) { h -> e = (h.node as? KiteElement ?: h.node.parent as? KiteElement)?.takeIf { !window.layers.isInert(it) }; e != null }; return e }
+
     /** The elements at a place of the window, from the front to the back, as `elementsFromPoint` gives them for [scope]. */
     fun at(x: Double, y: Double, scope: KiteNode, all: Boolean): List<KiteElement> {
         val size = window.size
@@ -49,10 +52,10 @@ internal class Painting(private val window: Window) : PaintSource {
         val out = LinkedHashSet<KiteElement>()
         hitTest().at(x, y) { h ->
             val e = h.node as? KiteElement ?: window.styles.tree.flatParent(h.node)
-            if (e != null) retarget(e, scope)?.let { out.add(it) }
+            if (e != null && !window.layers.isInert(e)) retarget(e, scope)?.let { out.add(it) }
             !all && out.isNotEmpty()
         }
-        window.document.documentElement?.let { if (scope is KiteDocument && (all || out.isEmpty())) out.add(it) }
+        window.document.documentElement?.let { if (scope is KiteDocument && (all || out.isEmpty()) && !window.layers.isInert(it)) out.add(it) }
         return out.toList()
     }
     /** The element that stands for [e] in the tree of [scope]. */

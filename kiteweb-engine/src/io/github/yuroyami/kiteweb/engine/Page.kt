@@ -101,6 +101,9 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     internal val canvasRaster by lazy { io.github.yuroyami.kiteweb.paint.Raster() }
     internal val medias = Medias(this)
     /** Whether a person ever touched the page. Sound may begin only then. */
+    internal val fulls = Fulls(this)
+    /** The element that a press began at, while it does what it does. */
+    internal var activatedFrom: KiteNode? = null
     internal var wasTapped = false
     internal val blobs = HashMap<String, Pair<String, ByteArray>>()
 
@@ -158,7 +161,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
         }
     }
 
-    private fun windowOf(node: KiteNode): Window = windows.firstOrNull { it.document === node.ownerDocument } ?: top!!
+    internal fun windowOf(node: KiteNode): Window = windows.firstOrNull { it.document === node.ownerDocument } ?: top!!
 
     /** The object for scripts. In a tree where one node has a script object, the top has one too. */
     internal fun wrap(node: KiteNode): HostObject {
@@ -442,7 +445,32 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     }
     /** Where an earlier visit was, until the page is as large again. */
     internal var goTo: ToPage.GoTo? = null
-    private fun snapshot(m: ToPage.Snapshot) = Unit
+    /** Lays the page out for the size of [m], draws all of it, and gives the view its own size back. Scripts hear nothing of it. */
+    private fun snapshot(m: ToPage.Snapshot) {
+        val w = top?.takeIf { !it.isClosed }
+        val old = viewport; val wasWhole = showsWholeHeight
+        var png = ByteArray(0); var columns = 0; var rows = 0
+        fun size(v: ToPage.Viewport, whole: Boolean) { viewport = v; showsWholeHeight = whole; w!!.geometry.layout.showsWholeHeight = whole; for (x in windows) if (!x.isClosed) { x.styles.viewportChanged(); x.document.changed() } }
+        try {
+            if (w != null) {
+                val width = if (m.width > 0) m.width else old.width; val height = if (m.height > 0) m.height else old.height
+                val scrolled = w.geometry.ready().scrolled(null)
+                try {
+                    size(ToPage.Viewport(width, height, m.scale, width, height, old.settings), m.height <= 0)
+                    w.geometry.ready().let { l -> if (scrolled != 0.0 to 0.0) w.geometry.scroll(null, 0.0, 0.0, "instant"); l }
+                    val f = w.painting.frame()
+                    // No picture is larger than what a page may hold in memory.
+                    val high = (if (m.height > 0) m.height.toDouble() else kotlin.math.max(f.pageHeight, 1.0)).coerceAtMost(CanvasBits.MOST / (width * m.scale).toDouble() / m.scale)
+                    val p = io.github.yuroyami.kiteweb.paint.Raster().draw(f, width.toDouble(), high, m.scale.toDouble())
+                    columns = p.width; rows = p.height
+                    png = io.github.yuroyami.imagekodec.ImageKodec.encodePng(io.github.yuroyami.imagekodec.KiteBitmap(columns, rows, p.ints.let { i -> IntArray(i.size) { n -> CanvasBits.straight(i[n]) } }))
+                } finally {
+                    size(old, wasWhole)
+                    if (scrolled != 0.0 to 0.0) w.geometry.scroll(null, scrolled.first, scrolled.second, "instant")
+                }
+            }
+        } finally { host.send(FromPage.Snapshot(m.id, png, columns, rows)) }
+    }
 
     private val storages = HashMap<Pair<Int, String>, StorageArea>()
     internal fun storage(area: Int, origin: String): StorageArea = storages.getOrPut(area to origin) { StorageArea(this, area, origin) }

@@ -25,6 +25,9 @@ public interface ContentSource {
     /** The text that a control shows, such as the value of an `input`, or null for none. */
     public fun controlText(e: KiteElement): String? = null
 
+    /** What stands above the page, from the lowest to the highest: the elements with `overlay: auto`. */
+    public val raised: List<KiteElement> get() = emptyList()
+
     /** Whether [controlText] is a hint and not the value. */
     public fun isHint(e: KiteElement): Boolean = false
 

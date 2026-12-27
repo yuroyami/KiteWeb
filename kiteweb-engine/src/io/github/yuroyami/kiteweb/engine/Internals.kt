@@ -300,6 +300,12 @@ internal fun Behaviours.internals() {
     h("resolveModule") { c -> page.scripts.resolveModule(realm, c.text(0), c.text(1)) }
     h("task") { page.loop.startTask(this) }
     h("source") { page.entry ?: this }
+    h("goFull") { c -> layers.enterFull(node(c, 0) as KiteElement, c.int(1)) }
+    h("leaveFull") { c -> layers.leaveFull(c.int(0)); Undefined }
+    h("activation") { c -> if (c.flag(0)) page.wasTapped else page.input.isActive }
+    h("find") { c -> page.editor.find(this, c.text(0), c.flag(1), c.flag(2), c.flag(3)) }
+    h("watchClose") { c -> layers.watches(c.int(0)); Undefined }
+    h("unwatchClose") { c -> layers.forgets(c.int(0)); Undefined }
     h("languages") { page.options.languages }
     h("navigate") { c -> sendTo(c.text(1), c.text(0), "POST", c.bytes(2), c.text(3), false); Undefined }
     h("evaluated") { c -> page.host.send(FromPage.Evaluated(c.int(0), c.textOrNull(1), c.textOrNull(2))); Undefined }
@@ -341,14 +347,21 @@ internal fun jsonList(text: String): List<String> {
 
 /** The element whose click does something, at or around [from]. */
 internal fun Window.activationTarget(from: KiteNode, bubbles: Boolean): KiteElement? {
-    var n: KiteNode? = from
+    var n: KiteNode? = from; var passed = false
+    page.activatedFrom = from
     while (n != null) {
-        if (n is KiteElement && n.isHtml && n.localName in ACTIVATES && (n.localName !in setOf("a", "area") || n.attribute("href") != null)) return n
+        if (n is KiteElement) {
+            val name = n.localName
+            if (n.isHtml && name in ACTIVATES && (name != "a" && name != "area" || n.attribute("href") != null) && !(name == "label" && labeled(n) == null) || n.isSvg && name == "a" && isFocusableByNature(n)) return if (passed && (name == "summary" || name == "label")) null else n
+            // What does something of its own keeps a press from what is around it.
+            if (n.isHtml && (name in INTERACTIVE || (name == "audio" || name == "video") && n.attribute("controls") != null)) passed = true
+        }
         if (!bubbles) return null
         n = n.parent ?: (n as? KiteShadowRoot)?.host
     }
     return null
 }
+private val INTERACTIVE = setOf("select", "textarea", "iframe", "embed")
 
 internal fun Window.preActivate(e: KiteElement): Int {
     if (!e.isHtml("input")) return 0
@@ -372,6 +385,9 @@ internal fun Window.activate(e: KiteElement, before: Int, isCanceled: Boolean) {
         return
     }
     if (isDisabled(e)) return
+    // In a form, buttons that send it or empty it do only that.
+    val hasForm = (e.localName == "button" && e.attribute("type")?.lowercaseAscii() != "button" || type == "submit" || type == "image" || type == "reset") && formOf(e) != null
+    if ((e.localName == "button" || type in setOf("button", "submit", "image", "reset")) && !hasForm) { layers.command(e, page.activatedFrom); return }
     when (e.localName) {
         "a", "area" -> followLink(e)
         "input" -> when (type) {
@@ -386,7 +402,7 @@ internal fun Window.activate(e: KiteElement, before: Int, isCanceled: Boolean) {
 }
 
 private fun Window.followLink(e: KiteElement) {
-    val address = page.resolve(e.ownerDocument, e.attribute("href").orEmpty()) ?: return
+    val address = page.resolve(e.ownerDocument, e.attribute("href") ?: e.getAttributeNS("http://www.w3.org/1999/xlink", "href").orEmpty()) ?: return
     if (e.attribute("download") != null) { page.host.send(FromPage.Download(address, e.attribute("download").orEmpty(), null)); return }
     val target = e.attribute("target").orEmpty()
     val w = page.frames.named(this, target)

@@ -469,7 +469,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
         runner = null; workers?.workers?.toList()?.forEach { it.drop() }; workers = null; main.drop()
         waiting?.job?.cancel(); waiting = null
         frameJob?.cancel(); frameJob = null
-        for (e in evaluations.values) e.completeExceptionally(KiteWebScriptException("The page is gone.")); evaluations.clear()
+        for (e in evaluations.values) e.completeExceptionally(KiteWebScriptException("The page is gone.")); evaluations.clear(); for (p in pictures.values) p.complete(null); pictures.clear()
         for (q in asked.value) if (q !is KiteWebQuestion.Download) q.refuse()
     }
     /** Tells the page half what its site stores now. */
@@ -609,7 +609,8 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
             is FromPage.WantFrame -> { val v = view; if (v != null) v.receive(m) else frameJob = lane.launch { delay(16); frame() } }
             is FromPage.ScriptsEnded -> { scriptsRun = false; refuse(documentUrl.href(), "The scripts of the page ended: ${m.reason}", null); mutable.update { it.copy(runsScripts = false) }; if (loadedStage < 2) mutable.update { it.copy(isLoading = false) } }
             is FromPage.Feature -> config.log("${documentUrl.href()} asked for ${m.name}, which KiteWeb does not have.")
-            is FromPage.Fullscreen, is FromPage.Snapshot, is FromPage.Wake -> view?.receive(m)
+            is FromPage.Snapshot -> pictures.remove(m.id)?.complete(if (m.png.isEmpty()) null else KiteWebPicture(m.png, m.width, m.height))
+            is FromPage.Fullscreen, is FromPage.Wake -> view?.receive(m)
             is FromPage.Clipboard -> if (isActive()) view?.receive(m) else refuse(documentUrl.href(), "A page wanted to write to the clipboard without a tap.", null)
             else -> view?.receive(m)
         }
@@ -824,6 +825,25 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
             try { r.send(ToPage.ExposedResult(m.id, g.third(m.json), null)) } catch (e: CancellationException) { throw e } catch (e: Exception) { r.send(ToPage.ExposedResult(m.id, null, e.message ?: "The app could not answer.")) }
         }
     }
+    private val pictures = HashMap<Int, CompletableDeferred<KiteWebPicture?>>()
+    /**
+     * Draws the page as it is now, without a window and the same on every platform. The page is laid out for a window of [width]
+     * CSS pixels, and its scripts do not hear of that. [height] cuts the picture there, and without it the picture holds the whole
+     * page, but at least what a window shows. A [width] of 0 is the width that the page has. [scale] is the number of pixels for each CSS pixel.
+     *
+     * Videos and frames of other origins stay empty. The picture of a page of a stranger may show what only the person should
+     * see, so think before you send it anywhere.
+     */
+    public suspend fun snapshot(width: Int = 0, height: Int = 0, scale: Float = 1f): KiteWebPicture {
+        require(width in 0..16384 && height in 0..65536 && scale > 0f && scale <= 8f) { "A picture of $width by $height with scale $scale is not possible." }
+        val d = CompletableDeferred<KiteWebPicture?>()
+        withContext(engine.lane) {
+            val r = checkNotNull(runner) { "The page shows nothing. Load an address first." }
+            val id = ++evaluated; pictures[id] = d
+            r.send(ToPage.Snapshot(id, width.toFloat(), height.toFloat(), scale))
+        }
+        return checkNotNull(d.await()) { "The page closed before its picture was done." }
+    }
     internal suspend fun evaluate(a: Address, code: String): String? {
         val d = CompletableDeferred<String?>()
         withContext(engine.lane) {
@@ -844,3 +864,6 @@ private const val WORKER_MEMORY = 64 shl 20
 
 /** On one thread a question is answered where it stands. */
 internal expect val isPageAlone: Boolean
+
+/** A picture of a page, from [KiteWebPage.snapshot]. [png] holds [width] by [height] pixels as a file, which every platform can read. */
+public class KiteWebPicture internal constructor(public val png: ByteArray, public val width: Int, public val height: Int)

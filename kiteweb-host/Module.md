@@ -6,3 +6,9 @@ person and the functions that the app gives to pages of its own.
 
 Every request of a page passes here, and the rules of the web are applied here: redirects, CORS, cookies, mixed content
 and private addresses. A `KiteWebLoader` below only sends bytes.
+
+A page works without a window too, for tests, pictures and servers:
+
+```kotlin
+web.open("app://shop/invoice.html").let { page -> file.writeBytes(page.snapshot(width = 1280).png); page.close() }
+```

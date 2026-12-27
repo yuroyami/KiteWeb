@@ -322,6 +322,11 @@ internal class StyleResolver(private val tree: StyleTree) {
         val ox = get(P.OVERFLOW_X); val oy = get(P.OVERFLOW_Y)
         fun scrolls(v: CssValue) = !v.isKeyword("visible") && !v.isKeyword("clip")
         if (scrolls(ox) != scrolls(oy)) { if (!scrolls(ox)) set(P.OVERFLOW_X, Keyword.of(if (ox.isKeyword("visible")) "auto" else "hidden")) else set(P.OVERFLOW_Y, Keyword.of(if (oy.isKeyword("visible")) "auto" else "hidden")) }
+        // What stands above the page is always out of the flow, and always has a box.
+        if (pseudo == null && get(P.OVERLAY).isKeyword("auto")) {
+            if (!get(P.POSITION).let { it.isKeyword("absolute") || it.isKeyword("fixed") }) set(P.POSITION, Keyword.of("absolute"))
+            if (get(P.DISPLAY).isKeyword("contents")) set(P.DISPLAY, Keyword.of("block"))
+        }
         val position = get(P.POSITION)
         val isOut = position.isKeyword("absolute") || position.isKeyword("fixed")
         val display = get(P.DISPLAY)

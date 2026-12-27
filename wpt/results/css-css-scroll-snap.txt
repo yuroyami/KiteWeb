@@ -1,4 +1,4 @@
-# css/css-scroll-snap of the Web Platform Tests: 708 of 800 tests in 166 files pass. 102 files are clean, 0 gave no result.
+# css/css-scroll-snap of the Web Platform Tests: 710 of 800 tests in 166 files pass. 104 files are clean, 0 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 css/css-scroll-snap/capturing-snap-positions.html 0/1
   - The third item should be snapped to by default, not the second's child.: assert_equals: expected 200 but got 100
@@ -144,8 +144,7 @@ css/css-scroll-snap/single-axis-010.html 0/1
   - Single-axis scroll container resolves inline-start of a propagated snap area against the outer scroller's direction: assert_equals: outer should align the target's right edge to its snapport's right edge expected -150 but got 0
 css/css-scroll-snap/single-axis-011.html 0/1
   - Changing scroll-snap-align of a snap area inside a single-axis scroll container re-snaps the outer scroller even when layout containment is in between: assert_equals: outer should drop target2 and snap to target1 at 0 expected 0 but got 200
-css/css-scroll-snap/smooth-anchor-scroll-in-snap-container.html 0/1 [timeout]
-  - smooth scroll to anchor link target in snap container works.: Test timed out
+css/css-scroll-snap/smooth-anchor-scroll-in-snap-container.html 1/1
 css/css-scroll-snap/snap-after-initial-layout/initial-snap-matches-scroll.html 0/1 [timeout]
   - initial scroll snap matches scrolling scroll snap position.: Test timed out
 css/css-scroll-snap/snap-after-relayout/adding-only-snap-area.html 1/1
@@ -204,8 +203,7 @@ css/css-scroll-snap/snap-after-relayout/two-consecutive-resnaps.html 1/1
 css/css-scroll-snap/snap-after-style-change-respects-scroll-behavior.html 0/1 [timeout]
   - Dynamically enabling scroll-snap should trigger a smooth scroll if scroll-behavior is smooth.: Test timed out
 css/css-scroll-snap/snap-area-capturing-add-scroll-container.html 2/2
-css/css-scroll-snap/snap-area-capturing-remove-scroll-container.html 0/1
-  - Making a snap container not scrollable should promote the next scrollable ancestor to become a snap container.: assert_equals: expected 0 but got 300
+css/css-scroll-snap/snap-area-capturing-remove-scroll-container.html 1/1
 css/css-scroll-snap/snap-area-clipped-by-ancestor.html 1/1
 css/css-scroll-snap/snap-at-user-scroll-end.html 1/1
 css/css-scroll-snap/snap-events/scrollsnapchange/scrollsnapchange-same-targets-after-layout-changed.html 0/2

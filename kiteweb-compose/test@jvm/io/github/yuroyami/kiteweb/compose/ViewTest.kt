@@ -22,6 +22,7 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.pointer.*
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.AnnotatedString
@@ -78,6 +79,16 @@ class ViewTest {
         // It scrolls for itself.
         s.swipe(100f, 130f, 60f); s.pass(200); assertEquals(red, s.pixel(60, 110)); assertEquals("0", s.js("scrollY"))
         s.js("f.remove()"); s.until("the frame goes") { s.page.frames.value.isEmpty() && s.pixel(60, 45) == red }
+    }
+
+    @Test fun fillsTheScreen() = Screen("<!doctype html><body style='margin:0;background:red'><div id=d style='background:lime;width:50px;height:50px' onclick='this.requestFullscreen()'></div><script>window.log = []; onfullscreenchange = document.onfullscreenchange = () => log.push(!!document.fullscreenElement); window.count = 7</script>",
+        around = { view -> androidx.compose.foundation.layout.Box(Modifier.padding(top = 100.dp)) { view() } }).use { s ->
+        val red = 0xFFFF0000.toInt(); val lime = 0xFF00FF00.toInt()
+        assertEquals(red, s.pixel(200, 200)); s.tap(20f, 120f)
+        s.until("it fills the screen") { s.pixel(200, 20) == lime && s.pixel(390, 290) == lime }
+        assertEquals("[true,300]", s.js("[document.fullscreenElement === d, innerHeight]"))
+        s.key(Key.Escape); s.until("it goes back") { s.pixel(200, 200) == red && s.pixel(20, 120) == lime }
+        assertEquals("[null,7]", s.js("[document.fullscreenElement, count]"))
     }
 
     @Test fun windowsAreSheets() = Screen("<!doctype html><body style='margin:0;background:red;height:300px' onclick='window.w = window.open(\"two.html\")'>").use { s ->

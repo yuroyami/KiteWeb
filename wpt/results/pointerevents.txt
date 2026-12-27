@@ -1,0 +1,299 @@
+# pointerevents of the Web Platform Tests: 500 of 658 tests in 164 files pass. 71 files are clean, 12 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+pointerevents/bugs/drag_on_added_range_input.html 1/1
+pointerevents/bugs/events_after_lostpointercapture_remove_setcapture_node.html 0/1
+  - setPointerCapture target removed by lostpointercapture: assert_equals: expected "lostpointercapture@target0, pointerup@button, pointerup@button" but got "lostpointercapture@target0, lostpointercapture@target0, pointerup@button"
+pointerevents/capturing_boundary_event_handler_at_ua_shadowdom.html 3/3
+pointerevents/compat/pointerevent_compat-mouse-events-when-removing-nodes.html 1/4
+  - Compat mouse events with node removal on pointermove: assert_array_equals: expected property 1 to be "mousemove@grey" but got "mousemove@green" (expected array ["pointermove@green", "mousemove@grey", "pointerdown@grey", "mousedown@grey", "pointerup@grey"
+  - Compat mouse events with node removal on pointerdown: assert_array_equals: expected property 3 to be "mousedown@grey" but got "mousedown@green" (expected array ["pointermove@green", "mousemove@green", "pointerdown@green", "mousedown@grey", "pointerup@gre
+  - Compat mouse events with node removal on pointerup: assert_array_equals: expected property 5 to be "mouseup@grey" but got "mouseup@green" (expected array ["pointermove@green", "mousemove@green", "pointerdown@green", "mousedown@green", "pointerup@green"
+pointerevents/compat/pointerevent_mouse-on-object.html 1/2
+  - Click and drag outside of object event sequence: assert_array_equals: Drag from object should result in the correct sequence of pointer events lengths differ, expected array ["pointermove", "pointerdown", "pointermove", "pointerup"] length 4, got ["
+pointerevents/compat/pointerevent_mouse-pointer-on-scrollbar.html 1/1
+pointerevents/compat/pointerevent_mouse-pointer-preventdefault-passive.html 1/1
+pointerevents/compat/pointerevent_mouse-pointer-preventdefault.html 6/7
+  - Effect of canceling pointerdown on compat mouse events: assert_array_equals: expected mouse events lengths differ, expected array ["mouseover", "mouseenter", "mousemove", "mouseout", "mouseleave", "mouseover", "mouseenter", "mouseout", "mouseleave"] length
+pointerevents/compat/pointerevent_mouse-pointer-updown-events.html 1/1
+pointerevents/compat/pointerevent_mouse_target_after_pointer_target_host_of_shadow_removed.html 0/3
+  - mousemove event should be fired on the host parent when pointermove event listener removes the shadow DOM: assert_equals: expected "pointermove@child, (shadow-host-removed), mousemove@parent" but got "pointermove@child, (shadow-host-removed)"
+  - mousedown event should be fired on the host parent when pointerdown event listener removes the shadow DOM: assert_equals: expected "pointerdown@child, (shadow-host-removed), mousedown@parent" but got "pointerdown@child, (shadow-host-removed)"
+  - mouseup event should be fired on the host parent when pointerup event listener removes the shadow DOM: assert_equals: expected "pointerup@child, (shadow-host-removed), mouseup@parent" but got "pointerup@child, (shadow-host-removed)"
+pointerevents/compat/pointerevent_mouse_target_after_pointer_target_root_element_in_shadow_removed.html 0/3
+  - mousemove event should be fired on the host when pointermove event listener removes the root element in the shadow DOM: assert_equals: expected "pointermove@child, (root-element-in-shadow-root-removed), mousemove@host" but got "pointermove@child, (root-element-in-shadow-root-removed)"
+  - mousedown event should be fired on the host when pointerdown event listener removes the root element in the shadow DOM: assert_equals: expected "pointerdown@child, (root-element-in-shadow-root-removed), mousedown@host" but got "pointerdown@child, (root-element-in-shadow-root-removed)"
+  - mouseup event should be fired on the host when pointerup event listener removes the root element in the shadow DOM: assert_equals: expected "pointerup@child, (root-element-in-shadow-root-removed), mouseup@host" but got "pointerup@child, (root-element-in-shadow-root-removed)"
+pointerevents/compat/pointerevent_mouse_target_after_pointer_target_slot_removed.html 0/3
+  - mousemove event should be fired on the slot parent when pointermove event listener removes the slot: assert_equals: expected "pointermove@child, (slot-removed), mousemove@slotParent" but got "pointermove@child, (slot-removed)"
+  - mousedown event should be fired on the slot parent when pointerdown event listener removes the slot: assert_equals: expected "pointerdown@child, (slot-removed), mousedown@slotParent" but got "pointerdown@child, (slot-removed)"
+  - mouseup event should be fired on the slot parent when pointerup event listener removes the slot: assert_equals: expected "pointerup@child, (slot-removed), mouseup@slotParent" but got "pointerup@child, (slot-removed)"
+pointerevents/compat/pointerevent_mouseevent_key_pressed.html 5/5
+pointerevents/compat/pointerevent_preventdefault_pointerdown_dblclick.html 0/0 [error: Uncaught Error: assert_true: Test URL should contain pointer_type expected true got false]
+pointerevents/compat/pointerevent_touch-action-verification.html 3/4
+  - explicit-pinch-zoom-pan-x-pan-y: assert_equals: expected "pan-x pan-y pinch-zoom" but got "manipulation"
+pointerevents/compat/pointerevent_touch-action_two-finger_interaction.html 1/2
+  - touch two-finger pan on 'touch-action: pinch-zoom': assert_equals: expected "pointerdown@grey, pointerdown@grey, pointercancel@grey, pointercancel@grey" but got "pointerdown@grey, pointerdown@grey, pointerup@grey, pointerup@grey"
+pointerevents/inheritance.html 2/2
+pointerevents/mouse-pointer-boundary-events-for-shadowdom.html 1/1
+pointerevents/parsing/touch-action-computed.html 6/6
+pointerevents/parsing/touch-action-invalid.html 3/3
+pointerevents/parsing/touch-action-valid.html 6/6
+pointerevents/pointer-events-none-skip-scroll-in-iframe.html 1/1
+pointerevents/pointer-events-none-skip-scroll-scrollbar.html 1/1
+pointerevents/pointer-events-none-skip-scroll-will-change-in-iframe.html 1/1
+pointerevents/pointer-events-none-skip-scroll-will-change-scrollbar.html 1/1
+pointerevents/pointer-events-none-skip-scroll-will-change.html 1/1
+pointerevents/pointer-events-none-skip-scroll.html 1/1
+pointerevents/pointer_boundary_events_after_removing_last_over_element_through_innerhtml.html 0/2
+  - pointer boundary events fired: assert_equals: expected "pointerover@div4,pointerenter@div1,pointerenter@div2,pointerenter@div3,pointerenter@div4,pointermove@div4,(empty-div2),pointerover@div2,pointerout@div2,pointerleave@div2,point
+  - mouse boundary events fired: assert_equals: expected "mouseover@div4,mouseenter@div1,mouseenter@div2,mouseenter@div3,mouseenter@div4,mousemove@div4,(empty-div2),mouseover@div2,mouseout@div2,mouseleave@div2,mouseleave@div1" but go
+pointerevents/pointerevent-boundary-event-target-when-hover-generates-content-under-pointer.html 1/1
+pointerevents/pointerevent-drag-interaction.html 0/0 [no result]
+pointerevents/pointerevent_after_target_appended.html 2/8
+  - pointer events from  received before/after child attached at pointerdown: assert_equals: events received expected "pointerover@parent,pointerenter@parent,pointerdown@parent,(child-attached),pointerout@parent,pointerover@child,pointerenter@child,pointerup@child,pointerdown@c
+  - pointer events from  received before/after child moved at pointerdown: assert_equals: events received expected "pointerover@child,pointerenter@parent,pointerenter@child,pointerdown@child,(child-moved),pointerover@child,pointerenter@child,pointerup@child,pointerdown@child
+  - pointer events from  received before/after child moved at pointerup: assert_equals: events received expected "pointerover@child,pointerenter@parent,pointerenter@child,pointerdown@child,pointerup@child,(child-moved),pointerover@child,pointerenter@child,pointerdown@child
+  - and 3 more
+pointerevents/pointerevent_after_target_removed.html 0/4
+  - pointer events from  received before/after child removal at pointerdown: assert_equals: events received expected "pointerover@child,pointerenter@parent,pointerenter@child,pointerdown@child,(child-removed),pointerover@parent,pointerup@parent,pointerdown@parent,pointerup@par
+  - pointer events from  received before/after child removal at pointerup: assert_equals: events received expected "pointerover@child,pointerenter@parent,pointerenter@child,pointerdown@child,pointerup@child,(child-removed),pointerover@parent,pointerdown@parent,pointerup@pare
+  - mouse events from  received before/after child removal at mousedown: assert_equals: events received expected "mouseover@child,mouseenter@parent,mouseenter@child,mousedown@child,(child-removed),mouseover@parent,mouseup@parent,mousedown@parent,mouseup@parent,mouseout@par
+  - and 1 more
+pointerevents/pointerevent_after_target_removed_from_slot.html 0/6
+  -  events with remove-slot at pointerdown: assert_equals: events received after removal expected "pointerout@filler,pointerleave@filler,pointerover@parent,pointerover@host,pointerup@parent,pointerup@host,pointerdown@parent,pointerdown@host,poi
+  -  events with remove-filler at pointerdown: assert_equals: events received after removal expected "pointerover@slot,pointerup@slot,pointerdown@slot,pointerup@slot,pointerout@slot,pointerleave@slot,pointerleave@parent,pointerleave@host" but got 
+  -  events with change-slotname at pointerdown: assert_equals: events received after removal expected "pointerout@filler,pointerleave@filler,pointerover@parent,pointerover@host,pointerup@parent,pointerup@host,pointerdown@parent,pointerdown@host,poi
+  - and 3 more
+pointerevents/pointerevent_attributes.html 0/0 [error: Uncaught Error: assert_true: Unexpected pointer type () expected true got false]
+pointerevents/pointerevent_attributes.optional.html 0/0 [error: Uncaught Error: assert_true: Unexpected pointer type () expected true got false]
+pointerevents/pointerevent_auxclick_is_a_pointerevent.html 0/2
+  - auxclick using  is a PointerEvent with correct properties: assert_equals: auxclick.pointerType should match test action pointerType expected "" but got "mouse"
+  - auxclick using  is a PointerEvent with correct properties when no other PointerEvent listeners are present: assert_equals: auxclick.pointerType should match test action pointerType expected "" but got "mouse"
+pointerevents/pointerevent_boundary_events_at_implicit_release_hoverable_pointers.html 0/1
+  - mouse Event sequence at implicit release on click: assert_equals: expected "pointerout@target, pointerleave@target, pointerover@capture-target, pointerenter@capture-target, gotpointercapture@capture-target, pointerup@capture-target, lostpointercapture
+pointerevents/pointerevent_boundary_events_attributes_during_drag.html 0/2
+  - Attributes of boundary events during dragging mouse: assert_equals: Pointer boundary events should have the state of primary button pressed expected "[{ type: \"pointerout\", target: <div id=\"div0\">, button: -1, buttons: 1, pointerId: 1, pointerType: 
+  - Attributes of boundary events during dragging mouse 1: assert_equals: Mouse boundary events should have the state of primary button pressed expected "[{ type: \"mouseout\", target: <div id=\"div0\">, button: 0, buttons: 1, { type: \"mouseleave\", target: 
+pointerevents/pointerevent_boundary_events_cross_origin.html 0/5 [timeout]
+  - Parent to iframe: relatedTarget in outer document is iframe, inner document is null: Test timed out
+  - Iframe to parent: relatedTarget in inner document is null, outer document is iframe: 
+  - Sibling iframes: relatedTarget is null for both documents: 
+  - and 2 more
+pointerevents/pointerevent_boundary_events_in_capturing.html 0/1
+  - Boundary events around pointer capture and release: assert_array_equals: expected property 0 to be "pointerout@target0" but got "gotpointercapture@capturer" (expected array ["pointerout@target0", "pointerleave@target0", "pointerover@capturer", "pointer
+pointerevents/pointerevent_boundary_events_modifier_no_pointer_movement.html 0/2
+  - Test undefined of pointer boundary events (modifiers are changed before move): promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'toUpperCase' of undefined"
+  - Test undefined of pointer boundary events (modifiers are changed after move): promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'toUpperCase' of undefined"
+pointerevents/pointerevent_boundary_events_on_image_map.html 0/8
+  - pointer boundary events when simple over/out: assert_equals: expected "[pointerover@area#area1-1, pointerenter@div#container, pointerenter@map#map1, pointerenter@area#area1-1, pointermove@area#area1-1, pointerout@area#area1-1, pointerleave@area#a
+  - pointer boundary events when moved from an <area> to the same <area> shared by another <img>: assert_equals: expected "[pointerover@area#area1-1, pointerenter@div#container, pointerenter@map#map1, pointerenter@area#area1-1, pointermove@area#area1-1, pointermove@area#area1-1, pointerout@area#ar
+  - pointer boundary events when the <area> is resized: assert_equals: expected "[pointerover@area#area1-1, pointerenter@div#container, pointerenter@map#map1, pointerenter@area#area1-1, pointermove@area#area1-1, pointerout@area#area1-1, pointerleave@area#a
+  - and 5 more
+pointerevents/pointerevent_bubble_ancestors_none.html 1/1
+pointerevents/pointerevent_bubble_display_none.html 1/1
+pointerevents/pointerevent_bubble_mousedown_mouseup_different_target.html 1/1
+pointerevents/pointerevent_capture_mouse.html 8/8
+pointerevents/pointerevent_capture_mouse_and_release_and_capture_again.html 0/1
+  - A pointerout should be fired on the capturing element after losing the capture: assert_equals: expected "[pointerdown@target(pointerType=mouse), pointerover@listener(pointerType=mouse), gotpointercapture@listener(pointerType=mouse), pointermove@listener(pointerType=mouse), lostpo
+pointerevents/pointerevent_capture_suppressing_mouse.html 1/2
+  - Test pointer capture.: assert_equals: Pointer down on button to trigger capture: Event  mismatch expected "pointerout@captureButton" but got "gotpointercapture@target0"
+pointerevents/pointerevent_capture_touch_and_release_at_got_capture.html 0/1
+  - A pointerout should be fired on the capturing element after losing the capture: assert_equals: expected "[pointerdown@target(pointerType=touch,isPrimary=true), pointerover@listener(pointerType=touch,isPrimary=true), gotpointercapture@listener(pointerType=touch,isPrimary=true), po
+pointerevents/pointerevent_change-touch-action-onpointerdown_touch.html 1/2
+  - scroll should be received before the test finishes: assert_true: scroll should be received before the test finishes expected true got false
+pointerevents/pointerevent_click_during_capture.html 0/0 [error: Uncaught Error: assert_true: expected true got false]
+pointerevents/pointerevent_click_during_parent_capture.html 5/9
+  - Test in the topmost document: all expected events should be fired: assert_array_equals: lengths differ, expected array ["pointerdown", "touchstart", "pointerup", "touchend", "mousedown", "mouseup", "click"] length 7, got ["pointerdown", "mousedown", "pointerup", "mou
+  - Test in the topmost document: "mouseup" event should be fired on expected target: assert_array_equals: lengths differ, expected array ["<div id=\"target\">", "<div id=\"parent\">", "<body>", "<html>", Document node with 2 children, object "[object global]"] length 6, got ["<div id=
+  - Test in the topmost document: "click" event should be fired on expected target: assert_array_equals: lengths differ, expected array ["<div id=\"parent\">", "<body>", "<html>", Document node with 2 children, object "[object global]"] length 5, got ["<div id=\"target\">", "<div id=
+  - and 1 more
+pointerevents/pointerevent_click_is_a_pointerevent.html 3/3
+pointerevents/pointerevent_click_is_a_pointerevent_multiple_clicks.html 1/1
+pointerevents/pointerevent_constructor.html 0/1
+  - PointerEvent: Constructor test: cannot read property 'clientX' of undefined
+pointerevents/pointerevent_contextmenu_is_a_pointerevent.html 0/2 [timeout]
+  - contextmenu using  is a PointerEvent with correct properties: Test timed out
+  - contextmenu using  is a PointerEvent with correct properties when no other PointerEvent listeners are present: 
+pointerevents/pointerevent_disabled_form_control.html 0/1 [timeout]
+  -  pointerevent attributes: 
+pointerevents/pointerevent_element_haspointercapture.html 0/1
+  - hasPointerCapture: assert_equals: before target0.setPointerCapture, target0.hasPointerCapture should be true expected true but got false
+pointerevents/pointerevent_element_haspointercapture_release_pending_capture.html 0/1
+  - hasPointerCapture test after the pending pointer capture element releases pointer capture: assert_true: target1 should never receive gotpointercapture in this test expected true got false
+pointerevents/pointerevent_fractional_coordinates.html 0/1 [timeout]
+  -  pointerevent events in capturing: 
+pointerevents/pointerevent_fractional_coordinates_untrusted.html 272/272
+pointerevents/pointerevent_hit_test_scroll.html 1/1
+pointerevents/pointerevent_hit_test_scroll_visible_descendant.html 1/1
+pointerevents/pointerevent_iframe-touch-action-none_touch.html 0/1
+  - touch iframe received pointercancel: assert_equals: expected "pointercancel" but got "pointerup"
+pointerevents/pointerevent_lostpointercapture_for_disconnected_node.html 1/2 [timeout]
+  - lostpointercapture event received: 
+pointerevents/pointerevent_lostpointercapture_for_disconnected_node_in_shadow_dom.html 0/1 [timeout]
+  - lostpointercapture is dispatched on the document when shadow dom capturing element is removed: Test timed out
+pointerevents/pointerevent_lostpointercapture_for_disconnected_shadow_host.html 0/1 [timeout]
+  - lostpointercapture is dispatched on the document when shadow host is removed: Test timed out
+pointerevents/pointerevent_lostpointercapture_is_first.html 1/1
+pointerevents/pointerevent_lostpointercapture_remove_setcapture_node.html 0/1
+  - setPointerCapture target removed by lostpointercapture: assert_equals: expected "pointerover@button, pointerenter@button, pointerdown@button, pointerout@button, pointerleave@button, pointerover@target0, pointerenter@target0, gotpointercapture@target0, lost
+pointerevents/pointerevent_mouse_capture_change_hover.html 0/3
+  - Mouse down and capture to green.: assert_equals: green should be red (hover). expected "rgb(255, 0, 0)" but got "rgb(0, 128, 0)"
+  - Mouse down at green and capture to blue.: assert_array_equals: Received events: green received pointermove,green received pointerdown,green received gotpointercapture,green received lostpointercapture,blue received gotpointercapture,green rec
+  - Mouse down and capture to green, move to blue and release capture: assert_array_equals: Received events: blue received pointermove,blue received pointerdown,blue received lostpointercapture,green received gotpointercapture,green received lostpointercapture,blue recei
+pointerevents/pointerevent_mouse_pointercapture_inactivate_pointer.html 0/2 [timeout]
+  - setPointerCapture: pointer active in outer frame, set capture to inner frame: Test timed out
+  - setPointerCapture: pointer active in inner frame, set capture to outer frame: 
+pointerevents/pointerevent_movementxy.html 0/1
+  -  pointerevent attributes: assert_equals: Use the instructed pointer type. expected "" but got "mouse"
+pointerevents/pointerevent_multi_touch_pointerdown_prevented.html 2/2
+pointerevents/pointerevent_multiple_pointerover_no_pointer_movement.html 0/1
+  - Pointer boundary events should be fired per pointer: assert_equals: expected "pointerover@div#target, pointerover@div#target, pointerover@div#container, pointerover@div#container" but got "pointerover@div#target"
+pointerevents/pointerevent_on_event_handlers.html 30/30
+pointerevents/pointerevent_pointerId_scope.html 1/1
+pointerevents/pointerevent_pointer_boundary_events_after_reappending_last_over_target.html 0/3
+  - After re-appending the last over element at pointerover, pointer boundary events should be fired on the original target again: assert_equals: expected "pointerover@div#child, pointerenter@body, pointerenter@div#grandparent, pointerenter@div#parent, pointerenter@div#child, pointermove@div#child, pointerover@div#child, pointere
+  - After re-appending the last over element at pointerenter, pointer boundary events should be fired on the original target again: assert_equals: expected "pointerover@div#child, pointerenter@body, pointerenter@div#grandparent, pointerenter@div#parent, pointerenter@div#child, pointermove@div#child, pointerover@div#child, pointere
+  - After re-appending the last over element after pointerover, pointer boundary events should be fired on the original target again: assert_equals: expected "pointerover@div#child, pointerenter@body, pointerenter@div#grandparent, pointerenter@div#parent, pointerenter@div#child, pointermove@div#child, pointerover@div#child, pointere
+pointerevents/pointerevent_pointer_boundary_events_after_removing_last_over_element.html 0/2
+  - After removing the last over element, redundant pointerenter events should not be fired on the ancestors: assert_equals: expected "pointerover@div#parent, pointerout@div#parent, pointerleave@div#parent, pointerleave@div#grandparent, pointerover@body, pointermove@body" but got "pointerover@body, pointerent
+  - After removing the root element in the shadow under the cursor, pointerleave events should be targeted outside the shadow, but redundant pointerenter : assert_equals: expected "pointerover@div#shadowHost, pointerout@div#shadowHost, pointerleave@div#shadowHost, pointerleave@div#containerOfShadowHost, pointerover@body, pointermove@body" but got "pointe
+pointerevents/pointerevent_pointercancel_touch.html 0/1
+  - pointercancel event received: assert_not_equals: pointercancel was received before pointerout:  got disallowed value null
+pointerevents/pointerevent_pointercapture-in-custom-element.html 1/1
+pointerevents/pointerevent_pointercapture-in-shadow-dom.html 1/1
+pointerevents/pointerevent_pointercapture-not-lost-in-chorded-buttons.html 0/2
+  - Pointer Events Capture Test - capture not lost due to chorded buttons interaction: assert_equals: Current Phase should be down expected "down" but got "up"
+  - Pointer Events Capture Test - capture not lost due to combination of left and right chorded buttons interaction.: assert_equals: pointerup should happen when all buttons are released. expected 0 but got 1
+pointerevents/pointerevent_pointercapture_in_frame.html 2/6 [timeout]
+  - Test pointer capture in same-origin frame: Pointer down at inner frame and set pointer capture to outer frame should not capture.: assert_true: Timed out waiting for pointerup expected true got false
+  - Test pointer capture in same-origin frame: Pointer down at outer frame body and set pointer capture in inner frame should not capture.: assert_true: Timed out waiting for pointerup expected true got false
+  - Test pointer capture in same-origin frame: Pointerdown with set capture at inner frame, then release on next pointermove.: Test timed out
+  - and 1 more
+pointerevents/pointerevent_pointerenter_does_not_bubble.html 1/1
+pointerevents/pointerevent_pointerleave_after_pointercancel_touch.html 0/1
+  - pointerleave event received: assert_unreached: pointerleave received before pointercancel Reached unreachable code
+pointerevents/pointerevent_pointerleave_descendant_over.html 1/1
+pointerevents/pointerevent_pointerleave_descendants.html 1/1
+pointerevents/pointerevent_pointerleave_does_not_bubble.html 1/1
+pointerevents/pointerevent_pointermove.html 1/1
+pointerevents/pointerevent_pointermove_after_pointerup_target_removed.html 1/2
+  - pointermove after pointerup which deletes the overlay and move focus to the button should not keep expanding selection: assert_true: expected true got false
+pointerevents/pointerevent_pointermove_isprimary_same_as_pointerdown.html 0/1 [error: Uncaught Error: assert_true: does support testing  input expected true got false]
+  - pointermove has same isPrimary as last pointerdown: 
+pointerevents/pointerevent_pointermove_on_chorded_mouse_button.html 0/1
+  - pointermove events received for button state changes: assert_equals: There must not be more than one pointer down event. expected 0 but got 1
+pointerevents/pointerevent_pointerout_after_pointercancel_touch.html 0/1
+  - pointerout event received: assert_true: pointercancel received before pointerout expected true got false
+pointerevents/pointerevent_pointerout_no_pointer_movement.html 0/2 [timeout]
+  - Layout change under a stationary pointer (a new element appears) fires boundary events and no pointermove event: Test timed out
+  - Layout change under a stationary pointer (the element disappears) fires boundary events and no pointermove event: 
+pointerevents/pointerevent_pointerout_pen.html 1/1
+pointerevents/pointerevent_pointerout_received_once.html 1/1
+pointerevents/pointerevent_pointerrawupdate.html 0/2
+  - pointerrawupdate event is not fired: assert_equals: events received expected "pointermove,pointerdown,pointermove,pointermove,pointerup" but got "pointermove,pointerdown,pointerdown,pointerup,pointerup"
+  - onpointerrawupdate is not exposed: assert_false: Window should not have event handler onpointerrawupdate expected false got true
+pointerevents/pointerevent_range_input.html 3/5
+  - Vertical drag on a vertical slider.: assert_equals: Should set slider3' value to 100. expected 100 but got 50
+  - Horizontal drag on a vertical slider.: assert_equals: Should not change slider3' value. expected 50 but got 40
+pointerevents/pointerevent_releasepointercapture_events_to_original_target.html 14/19
+  -  gotpointercapture.pointerType is correct.: assert_equals: expected "" but got "mouse"
+  -  gotpointercapture properties for pointerType = mouse: assert_true: gotpointercapture.isPrimary is true for mouse expected true got false
+  -  pointerover/enter should be received before the target receives gotpointercapture even when the pointer is not over it.: assert_false: pointerover/enter should be received before the target receives gotpointercapture even when the pointer is not over it. expected false got true
+  - and 2 more
+pointerevents/pointerevent_releasepointercapture_invalid_pointerid.html 1/1
+pointerevents/pointerevent_releasepointercapture_onpointercancel_touch.html 0/1
+  - pointer capture is released on pointercancel: assert_true: pointercancel was received before lostpointercapture expected true got false
+pointerevents/pointerevent_releasepointercapture_onpointerup_mouse.html 1/1
+pointerevents/pointerevent_releasepointercapture_pointerup_mouse.html 2/2
+pointerevents/pointerevent_releasepointercapture_pointerup_touch.html 1/1
+pointerevents/pointerevent_releasepointercapture_release_right_after_capture.html 0/1
+  - Release pointer capture right after setpointercapture: assert_true: target0 shouldn't receive gotpointercapture expected true got false
+pointerevents/pointerevent_root_computed_style.html 1/1
+pointerevents/pointerevent_root_hit_test.html 1/1
+pointerevents/pointerevent_sequence_at_implicit_release_on_click.html 2/2
+pointerevents/pointerevent_sequence_at_implicit_release_on_drag.html 0/1
+  - touch Event sequence at implicit release on drag: assert_equals: expected "pointercancel, lostpointercapture, pointerout, pointerleave" but got "pointerup, lostpointercapture, pointerout, pointerleave"
+pointerevents/pointerevent_setpointercapture_disconnected.html 1/1
+pointerevents/pointerevent_setpointercapture_inactive_button_mouse.html 1/1
+pointerevents/pointerevent_setpointercapture_invalid_pointerid.html 1/1
+pointerevents/pointerevent_setpointercapture_override_pending_capture_element.html 0/1
+  - setPointerCapture: override the pending pointer capture element: assert_true: target0 shouldn't receive gotpointercapture expected true got false
+pointerevents/pointerevent_setpointercapture_pointerup_mouse.html 2/4
+  - target0 shouldn't receive lostpointercapture: assert_true: target0 shouldn't receive lostpointercapture expected true got false
+  - target0 shouldn't receive gotpointercapture: assert_true: target0 shouldn't receive gotpointercapture expected true got false
+pointerevents/pointerevent_setpointercapture_pointerup_touch.html 1/1
+pointerevents/pointerevent_setpointercapture_relatedtarget.html 2/2
+pointerevents/pointerevent_setpointercapture_to_same_element_twice.html 2/2
+pointerevents/pointerevent_suppress_compat_events_on_click.html 4/4
+pointerevents/pointerevent_suppress_compat_events_on_drag_mouse.html 4/4
+pointerevents/pointerevent_target_at_clicking_link_in_image_map.html 0/1
+  - Event targets of clicking a link in an image map: assert_equals: expected "pointerdown@area, mousedown@area, pointerup@area, mouseup@area, click@area" but got "pointerdown@img, mousedown@img, pointerup@img, mouseup@img, click@img"
+pointerevents/pointerevent_tiltX_tiltY_to_azimuth_altitude.html 6/25
+  - tiltX,tiltY to azimuth/altitude when tiltX=0 and tiltY=0: assert_equals: altitude angle should be 1.5707963267948966 expected 1.5707963267948966 but got 0
+  - tiltX,tiltY to azimuth/altitude when tiltX=0 and tiltY=90: assert_equals: azimuth angle should be 1.5707963267948966 expected 1.5707963267948966 but got 0
+  - tiltX,tiltY to azimuth/altitude when tiltX=0 and tiltY=-90: assert_equals: azimuth angle should be 4.71238898038469 expected 4.71238898038469 but got 0
+  - and 16 more
+pointerevents/pointerevent_to_slotted_target.html 1/1
+pointerevents/pointerevent_touch-action-auto-css_touch.html 0/1 [timeout]
+  - touch-action attribute test: Test timed out
+pointerevents/pointerevent_touch-action-button-none-test_touch.html 1/1
+pointerevents/pointerevent_touch-action-illegal.html 3/3
+pointerevents/pointerevent_touch-action-inherit_child-auto-child-none_touch.html 1/1
+pointerevents/pointerevent_touch-action-inherit_child-none_touch.html 1/1
+pointerevents/pointerevent_touch-action-inherit_child-pan-x-child-pan-x_touch.html 0/1
+  - touch-action attribute test: assert_not_equals: scroll x offset should not be 0 in the end of the test got disallowed value 0
+pointerevents/pointerevent_touch-action-inherit_child-pan-x-child-pan-y_touch.html 1/1
+pointerevents/pointerevent_touch-action-inherit_highest-parent-none_touch.html 0/1 [timeout]
+  - touch-action attribute test: 
+pointerevents/pointerevent_touch-action-inherit_parent-none_touch.html 0/1 [timeout]
+  - touch-action attribute test: Test timed out
+pointerevents/pointerevent_touch-action-keyboard.html 0/0 [no result]
+pointerevents/pointerevent_touch-action-modified_touch.html 1/1
+pointerevents/pointerevent_touch-action-mouse.html 1/1
+pointerevents/pointerevent_touch-action-none-css_touch.html 1/1
+pointerevents/pointerevent_touch-action-none-on-body-when-style-propagates-to-viewport_touch.html 1/1
+pointerevents/pointerevent_touch-action-overflow-hidden_touch.html 0/0 [no result]
+pointerevents/pointerevent_touch-action-pan-down-css_touch.html 0/1
+  - touch-action attribute test: assert_greater_than: scroll y offset should be greater than 200 in the end of the test expected a number greater than 200 but got 200
+pointerevents/pointerevent_touch-action-pan-left-css_touch.html 0/1
+  - touch-action attribute test: assert_less_than: scroll x offset should be less than 200 in the end of the test expected a number less than 200 but got 200
+pointerevents/pointerevent_touch-action-pan-right-css_touch.html 0/1
+  - touch-action attribute test: assert_greater_than: scroll x offset should be greater than 200 in the end of the test expected a number greater than 200 but got 200
+pointerevents/pointerevent_touch-action-pan-up-css_touch.html 0/1
+  - touch-action attribute test: assert_less_than: scroll y offset should be less than 200 in the end of the test expected a number less than 200 but got 200
+pointerevents/pointerevent_touch-action-pan-x-css_touch.html 0/1
+  - touch-action attribute test: assert_not_equals: scroll x offset should not be 0 in the end of the test got disallowed value 0
+pointerevents/pointerevent_touch-action-pan-x-pan-y-pan-y_touch.html 0/1
+  - touch-action attribute test: assert_not_equals: scroll y offset should not be 0 in the end of the test got disallowed value 0
+pointerevents/pointerevent_touch-action-pan-x-pan-y_touch.html 0/1 [timeout]
+  - touch-action attribute test: 
+pointerevents/pointerevent_touch-action-pan-y-css_touch.html 0/1
+  - touch-action attribute test: assert_not_equals: scroll y offset should not be 0 in the end of the test got disallowed value 0
+pointerevents/pointerevent_touch-action-single-axis_touch.html 0/0 [no result]
+pointerevents/pointerevent_touch-action-span-none-test_touch.html 0/1
+  - touch-action attribute test in element: assert_not_equals: span scroll x offset should not be 0 in the end of the test got disallowed value 0
+pointerevents/pointerevent_touch-action-svg-none-test_touch.html 1/1
+pointerevents/pointerevent_touch-action-table-none-test_touch.html 0/0 [no result]
+pointerevents/pointerevent_touch-action-verification.html 37/37
+pointerevents/pointerevent_touch-action-visibility_touch.html 2/3
+  - The page can be panned without touch-action: assert_equals: expected "pointercancel" but got "pointerup"
+pointerevents/pointerevent_touch-adjustment_click_target.html 1/1
+pointerevents/pointerevent_touch-propagates-when-target-is-video_touch.html 1/1
+pointerevents/pointerlock/pointerevent_coordinates_when_locked.html 0/1 [error: Uncaught TypeError: not a function]
+  - mouse Test pointerevent coordinates when pointer is locked: 
+pointerevents/pointerlock/pointerevent_movementxy_with_pointerlock.html 0/1
+  - mouse pointerevent movementX/Y with pointerlock test: assert_equals: expected 0 but got 10
+pointerevents/pointerlock/pointerevent_pointerlock_after_pointercapture.html 0/1
+  - mouse no pointercapture while pointerlock: assert_equals: document.pointerLockElement should be div1. expected (object) Element node <div id="div1" style="width:800px;height:250px;background... but got (undefined) undefined
+pointerevents/pointerlock/pointerevent_pointerlock_supercedes_capture.html 0/1 [error: Uncaught TypeError: not a function]
+  - mouse no pointercapture while pointerlock: assert_equals: Pointer is unlocked expected 2 but got 0
+pointerevents/pointerlock/pointerevent_pointermove_in_pointerlock.html 0/2 [error: Unhandled rejection: not a function]
+  - pointermove event received: 
+  - pointermove event received inner frame: 
+pointerevents/pointerlock/pointerevent_pointermove_on_chorded_mouse_button_when_locked.html 0/1 [error: Uncaught TypeError: not a function]
+  - pointer locked pointermove events received for button state changes: 
+pointerevents/pointerup_after_pointerdown_target_removed.html 1/1
+pointerevents/pointerup_button_value_matches_corresponding_pointerdown.html 1/1
+pointerevents/predicted_events_attributes.html 0/0 [error: Uncaught Error: assert_true: Test URL should contain pointer_type expected true got false]
+pointerevents/touch-action-with-swipe-dir-change.html 0/0 [error: Uncaught Error: assert_true: Test URL has 'touch' pointer-type expected true got false]
+pointerevents/touch-scroll-axis-lock-with-scroll-chain.html 0/0 [error: Uncaught Error: assert_true: Test URL has 'touch' pointer-type expected true got false]

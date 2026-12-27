@@ -63,7 +63,7 @@ public class Painter(private val layout: PageLayout, private val source: PaintSo
         private fun number() {
             val stack = ArrayList<LayoutBox>(); layout.rootBox?.let { stack.add(it) }
             var n = 0
-            while (stack.isNotEmpty()) { val b = stack.removeAt(stack.size - 1); if (b.position != Position.STATIC || b.css[P.Z_INDEX] is NumberValue || isContext(b)) orders[b] = n; n++; for (i in b.children.indices.reversed()) stack.add(b.children[i]) }
+            while (stack.isNotEmpty()) { val b = stack.removeAt(stack.size - 1); if (b.position != Position.STATIC || b.css[P.Z_INDEX] is NumberValue || isContext(b) || b.parent === layout.rootBox) orders[b] = n; n++; for (i in b.children.indices.reversed()) stack.add(b.children[i]) }
         }
 
         /** The background of the first element, or of `body`, fills the window. */
@@ -129,7 +129,9 @@ public class Painter(private val layout: PageLayout, private val source: PaintSo
             val b = f.box
             var place = s.place; var x = s.x; var y = s.y
             var group = s.group
-            val isContext = isContext(b)
+            // What stands above the page comes after all of it.
+            val isRaised = b.parent != null && b.parent === layout.rootBox && b.element !== layout.styles.document.documentElement
+            val isContext = isRaised || isContext(b)
             val isPositioned = b.position != Position.STATIC
             if (isContext || isPositioned) {
                 // A box out of the flow stands under the box that holds it, but it belongs to the context of its parent.
@@ -143,7 +145,7 @@ public class Painter(private val layout: PageLayout, private val source: PaintSo
                     place = Place(SpaceNode.Transform(place.space, m, b.css.word(Q.TRANSFORM_STYLE) == "preserve-3d", b.css.word(Q.BACKFACE) == "hidden", b.element), place.clip, place.scroller, place.originX - x, place.originY - y, place.portWidth, place.portHeight, place.sticky, null)
                     x = 0; y = 0
                 }
-                val z = (b.css[P.Z_INDEX] as? NumberValue)?.value?.toInt()?.takeIf { isPositioned || b.parent?.holdsItems == true }
+                val z = if (isRaised) Int.MAX_VALUE else (b.css[P.Z_INDEX] as? NumberValue)?.value?.toInt()?.takeIf { isPositioned || b.parent?.holdsItems == true }
                 place = clipProperty(f, place, x, y)
                 val effect = if (isContext) effect(f, place, x, y, context.effect) else context.effect
                 val own = if (isContext) Context(context, effect).also { contexts[b] = it } else context

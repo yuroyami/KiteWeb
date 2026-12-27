@@ -786,6 +786,7 @@ public final class io/github/yuroyami/kiteweb/css/P {
 	public final fun getOVERFLOW_WRAP ()I
 	public final fun getOVERFLOW_X ()I
 	public final fun getOVERFLOW_Y ()I
+	public final fun getOVERLAY ()I
 	public final fun getOVERSCROLL_BEHAVIOR_BLOCK ()I
 	public final fun getOVERSCROLL_BEHAVIOR_INLINE ()I
 	public final fun getOVERSCROLL_BEHAVIOR_X ()I

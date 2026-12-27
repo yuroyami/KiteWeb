@@ -364,14 +364,15 @@ public sealed interface ToPage : Message {
         }
     }
 
-    /** Asks for a display list of the whole page. */
+    /** Asks for a picture of the page at that width. A width or a height of 0 is that of the page. */
     @InternalKiteWebApi
-    public class Snapshot(public val id: Int, public val width: Float, public val height: Float) : ToPage {
+    public class Snapshot(public val id: Int, public val width: Float, public val height: Float, public val scale: Float) : ToPage {
         override fun encode(to: ByteWriter) {
             to.byte(31)
             to.int(id)
             to.float(width)
             to.float(height)
+            to.float(scale)
         }
     }
 
@@ -480,7 +481,7 @@ public sealed interface ToPage : Message {
                 28 -> GoTo(from.float(), from.float())
                 29 -> Elements(from.texts())
                 30 -> Slot(from.int(), from.float(), from.float())
-                31 -> Snapshot(from.int(), from.float(), from.float())
+                31 -> Snapshot(from.int(), from.float(), from.float(), from.float())
                 32 -> Bytes(from.int(), from.text(), from.text(), from.bytes())
                 33 -> Ended(from.int())
                 34 -> Worker(from.int(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))
@@ -941,15 +942,15 @@ public sealed interface FromPage : Message {
         }
     }
 
-    /** The answer to Snapshot. */
+    /** The answer to Snapshot, empty when there is nothing to draw. */
     @InternalKiteWebApi
-    public class Snapshot(public val id: Int, public val list: ByteArray, public val width: Float, public val height: Float) : FromPage {
+    public class Snapshot(public val id: Int, public val png: ByteArray, public val width: Int, public val height: Int) : FromPage {
         override fun encode(to: ByteWriter) {
             to.byte(41)
             to.int(id)
-            to.bytes(list)
-            to.float(width)
-            to.float(height)
+            to.bytes(png)
+            to.int(width)
+            to.int(height)
         }
     }
 
@@ -1067,7 +1068,7 @@ public sealed interface FromPage : Message {
                 38 -> Menu(from.float(), from.float(), from.text(), from.text(), from.text(), from.flag())
                 39 -> Download(from.text(), from.text(), (if (from.flag()) from.bytes() else null))
                 40 -> Fullscreen(from.flag())
-                41 -> Snapshot(from.int(), from.bytes(), from.float(), from.float())
+                41 -> Snapshot(from.int(), from.bytes(), from.int(), from.int())
                 42 -> ScriptsEnded(from.text())
                 43 -> Feature(from.text())
                 44 -> Worker(from.int(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))

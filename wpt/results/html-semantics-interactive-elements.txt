@@ -1,0 +1,137 @@
+# html/semantics/interactive-elements of the Web Platform Tests: 521 of 559 tests in 104 files pass. 84 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+html/semantics/interactive-elements/commands/option/option-accesskey-dirtiness.html 0/2
+  - The access key of the selected option of a dropdown box sets its dirtiness: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'removeAttribute' of undefined"
+  - The access key of an option sets its dirtiness when it toggles the option in a select with multiple: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'setAttribute' of undefined"
+html/semantics/interactive-elements/commands/option/option-accesskey.html 0/3
+  - The access key of an option picks it in a dropdown box: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'selected' of undefined"
+  - The access key of an option picks it in a list box: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'selected' of undefined"
+  - The access key of an option toggles it in a select with multiple: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'selected' of undefined"
+html/semantics/interactive-elements/contextmenu-historical.html 11/11
+html/semantics/interactive-elements/the-details-element/auto-expand-details-element-fragment.html 1/1
+html/semantics/interactive-elements/the-details-element/details-content-user-modify.html 1/2
+  - Light-DOM contenteditable inside <details> remains editable: assert_true: expected true got false
+html/semantics/interactive-elements/the-details-element/details-keyboard-activation.html 1/1
+html/semantics/interactive-elements/the-details-element/details-name-exclusivity-fragment-insertion.html 0/1
+  - Test that inserting two open details elements with the same name via DocumentFragment results in exactly one being open.: assert_true: expected true got false
+html/semantics/interactive-elements/the-details-element/details-toggle-source.html 2/3
+  - ToggleEvent.source on <details> elements: click details.: assert_true: An opening toggle event should have been fired. expected true got false
+html/semantics/interactive-elements/the-details-element/details.html 5/5
+html/semantics/interactive-elements/the-details-element/display-table-with-rt-crash.html 1/1
+html/semantics/interactive-elements/the-details-element/name-attribute.html 8/18 [timeout]
+  - more complex handling of mutually exclusive details: assert_array_equals: initial states from open attribute expected property 0 to be true but got false (expected array [true, false, false] got [false, false, true])
+  - mutually exclusive details across multiple names and multiple tree scopes: assert_array_equals: after final mutation expected property 5 to be 1 but got 0 (expected array [1, 0, 0, 1, 0, 1, 0, 1] got [1, 0, 0, 1, 0, 0, 0, 1])
+  - mutation event and toggle event order: assert_array_equals: states before mutation expected property 0 to be 1 but got 0 (expected array [1, 0, 0, 0] got [0, 0, 0, 1])
+  - and 7 more
+html/semantics/interactive-elements/the-details-element/toggle-event-reentrancy.html 3/3
+html/semantics/interactive-elements/the-details-element/toggleEvent.html 9/11 [timeout]
+  - Adding open to 'details' and then removing open from that 'details' and then again adding open to that 'details' should fire only one toggle event at : assert_true: expected true got false
+  - Setting open from the parser fires a toggle event: Test timed out
+html/semantics/interactive-elements/the-dialog-element/abspos-dialog-layout.html 10/10
+html/semantics/interactive-elements/the-dialog-element/backdrop-receives-element-events.html 1/1
+html/semantics/interactive-elements/the-dialog-element/centering.html 22/23
+  - horizontal-tb: dialog and viewport match, default-sizes: false: assert_equals: expected 0 but got -4
+html/semantics/interactive-elements/the-dialog-element/child-sequential-focus.html 5/5
+html/semantics/interactive-elements/the-dialog-element/closed-dialog-does-not-block-mouse-events.html 1/1
+html/semantics/interactive-elements/the-dialog-element/default-color.html 2/2
+html/semantics/interactive-elements/the-dialog-element/dialog-active-document.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-autofocus-just-once.html 0/1
+  - An autofocus element in a dialog element should not try to get focus twice.: assert_equals: Non-dialog autofocus processing should be skipped. expected Element node <body> <dialog open=""> <input> <input autofocus=""> </di... but got Element node <input autofocus=""></input>
+html/semantics/interactive-elements/the-dialog-element/dialog-autofocus-multiple-times.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-autofocus.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-cancel-events.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-cancel-preventDefault.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-cancel-with-input.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-cancel-with-select.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-canceling.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-close-event-async.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-close-event.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-close-focus-no-previous.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-close.html 5/5
+html/semantics/interactive-elements/the-dialog-element/dialog-closedby-bounds-clicking.html 14/14
+html/semantics/interactive-elements/the-dialog-element/dialog-closedby-corner-cases.html 29/30
+  - Pressing escape, when focusin calls showModal, modeless: assert_equals: Dialog should respond to ESC expected true but got false
+html/semantics/interactive-elements/the-dialog-element/dialog-closedby-show-stacked.html 4/4
+html/semantics/interactive-elements/the-dialog-element/dialog-closedby-start-open.html 2/2
+html/semantics/interactive-elements/the-dialog-element/dialog-closedby.html 27/27
+html/semantics/interactive-elements/the-dialog-element/dialog-enabled.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-focus-previous-outside.html 6/6
+html/semantics/interactive-elements/the-dialog-element/dialog-focus-shadow-double-nested.html 2/2
+html/semantics/interactive-elements/the-dialog-element/dialog-focus-shadow.html 50/50
+html/semantics/interactive-elements/the-dialog-element/dialog-focusability.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-focusing-steps-disconnected.html 2/2
+html/semantics/interactive-elements/the-dialog-element/dialog-focusing-steps-inert.html 1/2
+  - dialog.showModal(): focusing steps should apply focus fixup rule when dialog is inert: assert_equals: dialog.showModal(): focusing steps should apply focus fixup rule when dialog is inert expected Element node <body> <input id="outer-input"> <dialog inert="" open="">... but got Element 
+html/semantics/interactive-elements/the-dialog-element/dialog-focusing-steps-prevent-autofocus.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-form-submission-unusual.html 2/2
+html/semantics/interactive-elements/the-dialog-element/dialog-form-submission.html 6/8 [error: Uncaught Error: assert_equals: dialog's returnValue remains the same expected \"\" but got \"undefined\"]
+  - input image button should return the coordinates: assert_not_equals: returnValue shouldn't be empty string got disallowed value ""
+  - calling form.submit() in click handler of submit button should start the submission synchronously: assert_equals: dialog's returnValue remains the same expected "" but got "undefined"
+html/semantics/interactive-elements/the-dialog-element/dialog-inert.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-keydown-preventDefault.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-light-dismiss-drag.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-light-dismiss-pointer-capture.html 2/2
+html/semantics/interactive-elements/the-dialog-element/dialog-light-dismiss-touch.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-no-throw-requested-state.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-open-2.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-open-movebefore-setup.html 0/1
+  - reparenting a dialog should not cause it to move in the open dialogs list: assert_true: the first open dialog remains open expected true got false
+html/semantics/interactive-elements/the-dialog-element/dialog-open.html 3/3
+html/semantics/interactive-elements/the-dialog-element/dialog-overlay.html 2/2
+html/semantics/interactive-elements/the-dialog-element/dialog-popover-closedby-complex.html 40/40
+html/semantics/interactive-elements/the-dialog-element/dialog-popover-closedby-simple.html 6/6
+html/semantics/interactive-elements/the-dialog-element/dialog-requestclose-2.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-requestclose-3.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-requestclose-recurse.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-requestclose.html 75/75
+html/semantics/interactive-elements/the-dialog-element/dialog-return-value.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-showModal-remove.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-showModal.html 10/10
+html/semantics/interactive-elements/the-dialog-element/dialog-synthetic-keydown.html 1/1
+html/semantics/interactive-elements/the-dialog-element/dialog-toggle-source.html 6/6
+html/semantics/interactive-elements/the-dialog-element/focus-after-close.html 7/7
+html/semantics/interactive-elements/the-dialog-element/form-submit-dialog-shadow.html 1/1
+html/semantics/interactive-elements/the-dialog-element/inert-does-not-match-disabled-selector.html 1/1
+html/semantics/interactive-elements/the-dialog-element/inert-focus-in-frames.html 1/1
+html/semantics/interactive-elements/the-dialog-element/inert-inlines.html 1/1
+html/semantics/interactive-elements/the-dialog-element/inert-label-focus.html 0/1
+  - Tests focusing of an inert label for a non-inert target.: assert_equals: label.focus() should send focus to the target. expected Element node <input id="submit" type="submit"></input> but got Element node <input id="text" type="text"></input>
+html/semantics/interactive-elements/the-dialog-element/inert-node-is-uneditable.html 1/1
+html/semantics/interactive-elements/the-dialog-element/inert-node-is-unfocusable.html 16/16
+html/semantics/interactive-elements/the-dialog-element/inert-node-is-unselectable.html 0/1
+  - Test that inert nodes cannot be selected. The test passes if the only text you can select is inside the dialog.: assert_equals: expected "I'm selectable." but got "I'm selectable.\n"
+html/semantics/interactive-elements/the-dialog-element/inert-svg-hittest.html 1/2
+  - Hit-testing can reach contents of a no longer inert SVG: assert_true: target is active expected true got false
+html/semantics/interactive-elements/the-dialog-element/inertness-with-modal-dialogs-and-iframes.html 8/8
+html/semantics/interactive-elements/the-dialog-element/modal-dialog-ancestor-is-inert.html 0/1
+  - Test that ancestors of modal dialog are inert.: assert_true: Clicking on ancestor. expected true got false
+html/semantics/interactive-elements/the-dialog-element/modal-dialog-blocks-mouse-events.html 0/1
+  - Ensure that mouse events are not dispatched to an inert node.: assert_equals: Clicking on inert box expected 5 but got 0
+html/semantics/interactive-elements/the-dialog-element/modal-dialog-in-visibility-hidden.html 3/3
+html/semantics/interactive-elements/the-dialog-element/modal-dialog-scroll-height.html 1/1
+html/semantics/interactive-elements/the-dialog-element/modal-dialog-selection.html 3/3
+html/semantics/interactive-elements/the-dialog-element/multiple-centered-dialogs.html 1/1
+html/semantics/interactive-elements/the-dialog-element/non-modal-canceling.html 1/1
+html/semantics/interactive-elements/the-dialog-element/non-modal-dialog-does-not-block-mouse-events.html 1/1
+html/semantics/interactive-elements/the-dialog-element/non-modal-dialog-layout.html 1/1
+html/semantics/interactive-elements/the-dialog-element/popover-dialog-does-not-block-mouse-events.html 1/1
+html/semantics/interactive-elements/the-dialog-element/remove-dialog-should-unblock-document.html 1/1
+html/semantics/interactive-elements/the-dialog-element/show-modal-focusing-steps.html 1/1
+html/semantics/interactive-elements/the-dialog-element/simulated-click-inert.html 1/1
+html/semantics/interactive-elements/the-dialog-element/submit-dialog-close-event.html 1/1
+html/semantics/interactive-elements/the-dialog-element/synthetic-click-inert.html 1/1
+html/semantics/interactive-elements/the-dialog-element/toggle-event-reentrancy.html 3/3
+html/semantics/interactive-elements/the-dialog-element/toggle-events.html 11/12
+  - dialog.show() should not open if beforetoggle calls showPopover: assert_true: Dialog did open expected true got false
+html/semantics/interactive-elements/the-dialog-element/top-layer-position.html 1/1
+html/semantics/interactive-elements/the-dialog-element/top-layer-removal-invalidates-ua-styles.html 1/1
+html/semantics/interactive-elements/the-summary-element/activation-behavior.html 9/9
+html/semantics/interactive-elements/the-summary-element/anchor-with-inline-element.html 5/5
+html/semantics/interactive-elements/the-summary-element/anchor-without-link.html 2/2
+html/semantics/interactive-elements/the-summary-element/display-table-with-rt-crash.html 1/1
+html/semantics/interactive-elements/the-summary-element/interactive-content.html 29/34
+  - Clicking an SVG <a> link doesn't open <details>: promise_test: Unhandled rejection with value: object "Error: element click intercepted error"
+  - Clicking an HTML <a> link in an SVG <foreignObject> doesn't open <details>: promise_test: Unhandled rejection with value: object "Error: element click intercepted error"
+  - Clicking an <img> with a 'usemap' attribute doesn't open <details>: assert_false: expected false got true
+  - and 2 more
+html/semantics/interactive-elements/the-summary-element/summary-untrusted-key-event.html 2/2

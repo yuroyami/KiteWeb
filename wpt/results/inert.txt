@@ -1,0 +1,53 @@
+# inert of the Web Platform Tests: 80 of 114 tests in 30 files pass. 20 files are clean, 0 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+inert/dynamic-inert-on-focused-element.html 6/6
+inert/inert-and-contenteditable.html 2/2
+inert/inert-and-find-flat-tree.html 2/2
+inert/inert-and-find.html 1/1
+inert/inert-canvas-fallback-content.html 12/12
+inert/inert-computed-style.html 1/1
+inert/inert-does-not-match-disabled-selector.html 1/1
+inert/inert-focus-in-frames.html 1/1
+inert/inert-form-control.html 1/1
+inert/inert-iframe-hittest.html 1/2
+  - Hit-testing can reach contents of a no longer inert iframe: assert_array_equals: target got all events lengths differ, expected array ["mousedown", "mouseenter", "mousemove", "mouseover", "pointerdown", "pointerenter", "pointermove", "pointerover"] length 8, g
+inert/inert-iframe-tabbing.html 1/6
+  - Sequential navigation can move within an inert iframe: assert_equals: #iframe got outer focus expected Element node <iframe id="iframe" srcdoc="       <div id="start" tabind... but got Element node <div id="after" tabindex="0">after</div>
+  - Sequential navigation can leave an inert iframe: assert_equals: #iframe got outer focus expected Element node <iframe id="iframe" srcdoc="       <div id="start" tabind... but got Element node <div id="after" tabindex="0">after</div>
+  - Sequential navigation can enter a no longer inert iframe: assert_true: iframeDoc has focus expected true got false
+  - and 2 more
+inert/inert-in-shadow-dom.html 1/1
+inert/inert-inlines-around-selection-range-in-contenteditable.html 1/13
+  - <span inert>a[bc</span><span>de]f</span>: assert_equals: execCommand("delete") at <span inert>a[bc</span><span>de]f</span>: <span> content should not be deleted because anchor node of Selection is in the <span inert> expected "<span inert=\"\
+  - <span>a[bc</span><span inert>de]f</span>: assert_equals: execCommand("delete") at <span>a[bc</span><span inert>de]f</span>: <span inert> content should not be deleted expected "def" but got "f"
+  - <span inert>d[ef</span><span>ab]c</span>: assert_equals: execCommand("delete") at <span inert>d[ef</span><span>ab]c</span> (selection range direction is inverted): <span inert> content should not be deleted expected "def" but got "d"
+  - and 9 more
+inert/inert-inlines.html 1/1
+inert/inert-label-focus.html 2/3
+  - Calling focus() on an inert label should still send focus to its target.: assert_equals: expected Element node <input id="submit" type="submit"></input> but got Element node <body>     <label inert="" id="for-submit" for="submit">L...
+inert/inert-node-is-uneditable.html 3/3
+inert/inert-node-is-unfocusable.html 6/6
+inert/inert-node-is-unselectable.html 1/1
+inert/inert-on-non-html.html 19/27
+  - <math inert=""><mi>non-inert</mi></math>: assert_equals: expected "non-inert" but got ""
+  - <math><mi inert="">non-inert</mi></math>: assert_equals: expected "non-inert" but got ""
+  - <svg inert=""><text>non-inert</text></svg>: assert_equals: expected "non-inert" but got ""
+  - and 5 more
+inert/inert-on-slots.html 1/1
+inert/inert-propagation-to-styled-descendants.html 1/1
+inert/inert-pseudo-element-hittest.html 2/2
+inert/inert-resize-handle.html 1/1
+inert/inert-scrollbar-hittest.html 0/1 [timeout]
+  - Scrollbar should not be interactive when the element is inert: Test timed out
+inert/inert-svg-hittest.html 1/2
+  - Hit-testing can reach contents of a no longer inert SVG: assert_true: target is active expected true got false
+inert/inert-with-fullscreen-element.html 0/3
+  - Inner nodes with 'inert' attribute become inert anyways: assert_false: expected false got true
+  - If the fullscreen element has the 'inert' attribute, everything becomes inert: assert_false: expected false got true
+  - If an ancestor of the fullscreen element has the 'inert' attribute, the fullscreen element escapes inertness: assert_true: expected true got false
+inert/inert-with-modal-dialog-001.html 3/4
+  - If an ancestor of the dialog has the 'inert' attribute, the dialog escapes inertness: assert_equals: expected "dialog child" but got ""
+inert/inert-with-modal-dialog-002.html 3/3
+inert/inert-with-modal-dialog-003.html 2/3
+  - If an ancestor of the dialog has the 'inert' attribute, the dialog escapes inertness: assert_true: expected true got false
+inert/nested-inert-unfocusable.html 3/3

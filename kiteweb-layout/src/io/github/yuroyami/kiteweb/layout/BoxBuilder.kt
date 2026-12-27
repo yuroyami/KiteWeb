@@ -123,8 +123,49 @@ internal class BoxBuilder(private val styles: StyleTree, private val source: Con
             fill(b, e)
             b.markDirty()
         }
+        raise(top)
         if (countsAgain) { countsAgain = false; counters.count(top) }
     }
+
+    /** The boxes above the page stand beside the box of the top element, each after its `::backdrop`. */
+    private val backdrops = HashMap<KiteElement, LayoutBox>()
+    private suspend fun TreeLoop.raise(top: KiteElement) {
+        val r = root ?: return
+        val first = boxOf(top) ?: return
+        val all = source.raised
+        if (all.isEmpty() && r.children.size == 1) return
+        val out = arrayListOf(first)
+        for (e in all) {
+            if (e === top || !e.isConnected || !isRendered(e)) { memory(e).let { if (it.box != null) { it.box = null; it.isStale = true } }; continue }
+            val m = memory(e)
+            val b = m.box?.takeIf { !m.isStale } ?: build(e).also { countsAgain = true } ?: continue
+            val css = styles.shownPseudo(e, "backdrop")
+            if (css != null && css.word(P.DISPLAY) != "none") {
+                val old = backdrops[e]
+                val shade = if (old != null && !isOtherKind(old.css, css)) old.also { if (it.css !== css) { if (it.css.difference(css) >= Effect.LAYOUT) it.markDirty(); it.changeStyle(css); isRepainted = true } } else LayoutBox(clock, e, css, BoxKind.BOX, "backdrop")
+                backdrops[e] = shade; out.add(shade)
+            }
+            out.add(b)
+        }
+        backdrops.keys.retainAll(all.toSet())
+        if (out == r.children) return
+        r.children = out
+        for (b in out) b.parent = r
+        r.markDirty()
+    }
+    /** Whether everything around [e] is shown. */
+    private fun isRendered(e: KiteElement): Boolean {
+        if (styles.shown(e)?.word(P.DISPLAY).let { it == null || it == "none" }) return false
+        var x = styles.flatParent(e); var below = e
+        while (x != null) {
+            if (styles.shown(x)?.word(P.DISPLAY).let { it == null || it == "none" }) return false
+            if (x.isHtml("details") && x.attribute("open") == null && x.children.firstOrNull { it is KiteElement && it.isHtml("summary") } !== below) return false
+            if (source.isReplaced(x)) return false
+            below = x; x = styles.flatParent(x)
+        }
+        return true
+    }
+    private fun isRaised(e: KiteElement): Boolean = styles.shown(e)?.get(P.OVERLAY)?.isKeyword("auto") == true && e in source.raised
 
     private suspend fun TreeLoop.build(e: KiteElement): LayoutBox? {
         val m = memory(e)
@@ -206,6 +247,7 @@ internal class BoxBuilder(private val styles: StyleTree, private val source: Con
                 texts[n] = t
                 out.add(t)
             } else if (n is KiteElement) {
+                if (isRaised(n)) continue
                 val cm = memory(n)
                 val known = cm.box
                 if (known != null && !cm.isStale) { out.add(known); continue }
@@ -413,7 +455,7 @@ private val PSEUDOS = listOf("before", "after", "marker", "first-letter", "first
 private val SYMBOLS = setOf("disc", "circle", "square", "disclosure-open", "disclosure-closed")
 private val VISIBLE = Keyword.of("visible")
 /** Properties that decide which boxes there are. */
-private val KIND = intArrayOf(P.DISPLAY, P.CONTENT, P.LIST_STYLE_POSITION, P.LIST_STYLE_TYPE, P.LIST_STYLE_IMAGE, P.APPEARANCE, P.WRITING_MODE, P.WEBKIT_LINE_CLAMP)
+private val KIND = intArrayOf(P.DISPLAY, P.CONTENT, P.LIST_STYLE_POSITION, P.LIST_STYLE_TYPE, P.LIST_STYLE_IMAGE, P.APPEARANCE, P.WRITING_MODE, P.WEBKIT_LINE_CLAMP, P.OVERLAY)
 
 internal fun String.isBlankText(): Boolean { for (c in this) if (c != ' ' && c != '\n' && c != '\t' && c != '\r' && c != '\u000C') return false; return true }
 

@@ -65,6 +65,8 @@ internal class EventLoop(private val page: Page) {
             val all = page.windows.toList()
             for (w in all) if (!w.isClosed) w.geometry.beforeFrame()
             for (w in all) if (!w.isClosed) w.animations.frame(frameTime)
+            page.fulls.run()
+            page.top?.takeIf { !it.isClosed && it.workerKind.isEmpty() }?.autofocus()
             for (w in all) if (!w.isClosed) page.script(w) { w.call("frame", frameTime) }
             for (w in all) if (!w.isClosed && w.workerKind.isEmpty()) w.render()
             page.workers.sendCanvases()

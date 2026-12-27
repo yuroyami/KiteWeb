@@ -133,6 +133,7 @@ internal class Editor(private val page: Page) {
             "undo", "redo" -> w.focused?.let { Input.field(it) }?.let { undo(w, it, m.command == "redo") }
             "delete" -> delete(w, w.focused, "deleteContentBackward")
             "selectAll" -> selectAll(w)
+            "leaveFullscreen" -> for (v in page.windows.toList()) if (!v.isClosed) if (v.layers.full != null) { v.layers.leaveFull(-1, all = true); break }
             // Numbers around the caret, from the keyboard: how much to delete before and after it.
             "around" -> { val f = w.focused?.let { Input.field(it) } ?: return; val (b, a) = m.text.split(' ').map { it.toIntOrNull() ?: 0 }; val (s, e) = range(f); val l = valueOf(f).length; if (a > 0 && e < l) replace(w, f, e, min(l, e + a), "", "deleteContentForward"); if (b > 0 && s > 0) replace(w, f, max(0, s - b), s, "", "deleteContentBackward") }
             "select" -> { val f = w.focused?.let { Input.field(it) } ?: return; val (a, b) = m.text.split(' ').map { it.toIntOrNull() ?: 0 }; choose(w, f, min(a, b), max(a, b)) }
@@ -145,7 +146,7 @@ internal class Editor(private val page: Page) {
         val f = w.focused?.let { Input.field(it) }
         if (f != null) { val at = places.at(f, x, y)?.offset ?: return; val (a, b) = range(f); if (a == b) choose(w, f, at, at) else if (isStart) choose(w, f, min(at, TextPlaces.previous(valueOf(f), b)), b) else choose(w, f, a, max(at, TextPlaces.next(valueOf(f), a))); return }
         val s = w.selection.shown ?: return
-        val h = w.painting.hitTest().element(x, y) ?: return
+        val h = w.painting.element(x, y) ?: return
         var e: KiteElement? = h; var p: TextPlace? = null
         while (e != null && p == null) { p = places.at(e, x, y); e = w.styles.tree.flatParent(e) }
         val at = TreePoint(p?.text ?: return, p.offset)
@@ -161,7 +162,7 @@ internal class Editor(private val page: Page) {
     }
     private fun chosen(w: Window): String { val f = w.focused?.let { Input.field(it) }; if (f != null) { val (a, b) = range(f); return if (typeOfInput(f) == "password" && f.isHtml("input")) "" else valueOf(f).substring(a, b) }; return w.selection.shown?.let { if (it.isCollapsed) "" else plain(w, it) } ?: "" }
     /** The text of a range with line breaks between its blocks. */
-    private fun plain(w: Window, r: KiteRange): String {
+    fun plain(w: Window, r: KiteRange): String {
         val out = StringBuilder(); var last: KiteElement? = null
         forEachInclusive(r.commonAncestor) { n ->
             if (n is KiteText) {
@@ -171,7 +172,7 @@ internal class Editor(private val page: Page) {
                     if (last != null && b !== last && out.isNotEmpty() && !out.endsWith("\n")) out.append('\n')
                     val t = n.data.substring(s.first, s.last)
                     val keeps = n.parentElement?.let { w.styles.tree.shown(it) }?.word(P.WHITE_SPACE_COLLAPSE).let { it != null && it != "collapse" }
-                    val hidden = n.parentElement?.let { w.styles.tree.shown(it) }?.let { it.word(P.DISPLAY) == "none" || it.word(P.VISIBILITY) != "visible" } ?: true
+                    val hidden = n.parentElement?.let { w.styles.tree.shown(it) }?.let { it.word(P.DISPLAY) == "none" || it.word(P.VISIBILITY) != "visible" || it.word(P.USER_SELECT) == "none" } ?: true || n.parentElement?.let { w.layers.isInert(it) } == true
                     if (!hidden) { val c = if (keeps) t else t.replace(Regex("[ \\t\\n\\r]+"), " ").let { if (out.isEmpty() || out.last().isWhitespace()) it.trimStart() else it }; if (c.isNotEmpty()) { out.append(c); last = b } }
                 }
             } else if (n is KiteElement && n.isHtml("br") && out.isNotEmpty()) out.append('\n')
@@ -298,11 +299,12 @@ internal class Editor(private val page: Page) {
     private fun texts(area: KiteElement): List<KiteText> { val out = ArrayList<KiteText>(); forEachInclusive(area) { if (it is KiteText && it.parentElement?.let { p -> p.isHtml("script") || p.isHtml("style") } != true) out.add(it) }; return out }
     /** The next place before or after [at] in [area]. */
     private fun near(area: KiteElement, at: TreePoint, back: Boolean, byWord: Boolean): TreePoint? {
-        val all = texts(area)
+        val all = texts(area).filter { it.data.isNotBlank() || it === at.node || !collapses(it) || it.data.isNotEmpty() && isInside(it) }
         val t = at.node as? KiteText
         if (t != null) {
             val o = if (back) (if (byWord) wordStart(t.data, at.offset) else TextPlaces.previous(t.data, at.offset)) else if (byWord) wordEnd(t.data, at.offset) else TextPlaces.next(t.data, at.offset)
-            if (o != at.offset) return TreePoint(t, o)
+            // Spaces that the page shows as one are one step.
+            if (o != at.offset) { var p = o; if (!byWord && t.data[minOf(p, at.offset)].isWhitespace()) while (if (back) p > 0 && t.data[p - 1].isWhitespace() else p < t.data.length && t.data[p].isWhitespace()) { if (!collapses(t)) break; if (back) p-- else p++ }; return TreePoint(t, p) }
         }
         val next = if (back) all.lastOrNull { it !== t && TreePoint(it, it.data.length).let { p -> !(at < p) } } else all.firstOrNull { it !== t && !(TreePoint(it, 0) < at) }
         return next?.let { n ->
@@ -431,6 +433,77 @@ internal class Editor(private val page: Page) {
         s.set(if (extends) anchor else to, to); wishX = wish
         w.document.changed()
         return true
+    }
+
+    private fun collapses(t: KiteText): Boolean = page.windowOf(t).styles.tree.shown(t.parentElement ?: return true)?.word(P.WHITE_SPACE_COLLAPSE).let { it == null || it == "collapse" }
+    /** Whether blank text stands between other things of a line. */
+    private fun isInside(t: KiteText): Boolean { val w = page.windowOf(t); val isBlock = { n: KiteNode? -> n == null || n is KiteElement && block(w, n) === n }; return !isBlock(t.previousSibling) && !isBlock(t.nextSibling) }
+
+    /** `Selection.modify`: what the arrow keys do, for a script. */
+    fun modify(s: SelectionObject, how: String, where: String, unit: String) {
+        if (how != "move" && how != "extend") return
+        val w = s.window; val at = s.focus ?: return; val r = s.shown ?: return
+        val area = (at.node as? KiteElement ?: at.node.parentElement)?.let { Input.editable(it) } ?: w.document.body ?: w.document.documentElement ?: return
+        val b = block(w, at.node) ?: area
+        val rtl = w.styles.tree.shown(b)?.word(P.DIRECTION) == "rtl"
+        val back = when (where) { "backward" -> true; "forward" -> false; "left" -> !rtl; "right" -> rtl; else -> return }
+        val extends = how == "extend"
+        fun ends(l: List<KiteText>): TreePoint? = (if (back) l.firstOrNull() else l.lastOrNull())?.let { TreePoint(it, if (back) 0 else it.data.length) }
+        fun shownTexts(e: KiteElement) = texts(e).filter { it.data.isNotBlank() }
+        val to: TreePoint = when (unit) {
+            "character", "word" -> if (!r.isCollapsed && !extends && unit == "character") (if (back) r.start else r.end) else near(area, at, back, unit == "word") ?: at
+            "line", "lineboundary" -> { moveOver(w, area, if (unit == "line") (if (back) "ArrowUp" else "ArrowDown") else if (back) "Home" else "End", extends, false); return }
+            "paragraphboundary" -> ends(shownTexts(b).filter { block(w, it) === b }) ?: at
+            "paragraph" -> {
+                val l = shownTexts(area); val own = l.filter { block(w, it) === b }
+                val i = if (own.isEmpty()) -1 else l.indexOf(if (back) own.first() else own.last())
+                val n = l.getOrNull(if (back) i - 1 else i + 1)
+                if (n == null) ends(own) ?: at else { val v = block(w, n); (if (back) l.first { block(w, it) === v } else n).let { TreePoint(it, 0) } }
+            }
+            "sentence", "sentenceboundary" -> {
+                val t = at.node as? KiteText ?: return
+                val marks = ".!?"
+                if (back) { var i = at.offset; while (i > 0 && (t.data[i - 1].isWhitespace() || (t.data[i - 1] in marks))) i--; while (i > 0 && (t.data[i - 1] !in marks)) i--; while (i < at.offset && t.data[i].isWhitespace()) i++; TreePoint(t, i) }
+                else { var i = at.offset
+                    while (i < t.data.length && (t.data[i] !in marks)) i++; while (i < t.data.length && (t.data[i] in marks)) i++; while (unit == "sentence" && i < t.data.length && t.data[i].isWhitespace()) i++; TreePoint(t, i) }
+            }
+            "documentboundary" -> ends(shownTexts(area)) ?: at
+            else -> return
+        }
+        s.set(if (extends) s.anchor!! else to, to); wishX = null
+    }
+
+    /** `window.find`: selects the next place that says [text]. */
+    fun find(w: Window, text: String, isExact: Boolean, back: Boolean, wraps: Boolean): Boolean {
+        if (text.isEmpty()) return false
+        val all = StringBuilder(); val nodes = ArrayList<Pair<Int, KiteText>>(); var last: KiteElement? = null
+        fun walk(root: KiteNode) = forEachFlat(w, root) { t ->
+            val p = t.parentElement ?: (t.parent as? KiteShadowRoot)?.host
+            val s = p?.let { w.styles.tree.shown(it) }
+            if (s != null && s.word(P.DISPLAY) != "none" && s.word(P.VISIBILITY) == "visible" && s.word(P.USER_SELECT) != "none" && !w.layers.isInert(p)) {
+                val b = block(w, t); if (b !== last && last != null) all.append('\n'); last = b
+                nodes.add(all.length to t); all.append(t.data)
+            }
+        }
+        walk(w.document.documentElement ?: return false)
+        fun place(n: Int, isEnd: Boolean): TreePoint { val (o, t) = nodes.last { if (isEnd) it.first < n else it.first <= n }; return TreePoint(t, (n - o).coerceAtMost(t.data.length)) }
+        fun number(p: TreePoint): Int = nodes.firstOrNull { it.second === p.node }?.let { it.first + p.offset } ?: 0
+        val r = w.selection.shown
+        var i = if (back) all.lastIndexOf(text, (if (r == null) all.length else number(r.start)) - 1, !isExact) else all.indexOf(text, if (r == null) 0 else number(r.end), !isExact)
+        if (i < 0 && wraps) i = if (back) all.lastIndexOf(text, all.length, !isExact) else all.indexOf(text, 0, !isExact)
+        if (i < 0) return false
+        w.selection.set(place(i, false), place(i + text.length, true))
+        (nodes.last { it.first <= i }.second.parentElement)?.let { w.geometry.reveal(it, "needed", "needed") }
+        return true
+    }
+    /** All text as it is shown, with the content of shadow trees and slots at their places. */
+    private fun forEachFlat(w: Window, root: KiteNode, act: (KiteText) -> Unit) {
+        val stack = ArrayList<KiteNode>(); stack.add(root)
+        while (stack.isNotEmpty()) {
+            val n = stack.removeAt(stack.size - 1)
+            if (n is KiteText) { act(n); continue }
+            if (n is KiteElement) { val l = w.styles.tree.flatChildren(n); for (c in l.asReversed()) stack.add(c) }
+        }
     }
 
     /** `document.execCommand`. False when it did nothing. */

@@ -63,6 +63,7 @@ public abstract interface class io/github/yuroyami/kiteweb/layout/ContentSource 
 	public static final field Companion Lio/github/yuroyami/kiteweb/layout/ContentSource$Companion;
 	public fun controlText (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Ljava/lang/String;
 	public fun fillsLine (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
+	public fun getRaised ()Ljava/util/List;
 	public fun isHint (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public fun isImage (Lio/github/yuroyami/kiteweb/css/CssValue;)Z
 	public fun isReplaced (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
@@ -76,6 +77,7 @@ public final class io/github/yuroyami/kiteweb/layout/ContentSource$Companion {
 public final class io/github/yuroyami/kiteweb/layout/ContentSource$DefaultImpls {
 	public static fun controlText (Lio/github/yuroyami/kiteweb/layout/ContentSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Ljava/lang/String;
 	public static fun fillsLine (Lio/github/yuroyami/kiteweb/layout/ContentSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
+	public static fun getRaised (Lio/github/yuroyami/kiteweb/layout/ContentSource;)Ljava/util/List;
 	public static fun isHint (Lio/github/yuroyami/kiteweb/layout/ContentSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public static fun isImage (Lio/github/yuroyami/kiteweb/layout/ContentSource;Lio/github/yuroyami/kiteweb/css/CssValue;)Z
 	public static fun isReplaced (Lio/github/yuroyami/kiteweb/layout/ContentSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
@@ -337,6 +339,7 @@ public final class io/github/yuroyami/kiteweb/layout/PageLayout : io/github/yuro
 	public final fun isScroller (Lio/github/yuroyami/kiteweb/layout/Piece;)Z
 	public final fun isWindow (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public final fun kindChanged (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public final fun layersChanged ()V
 	public final fun layout ()V
 	public final fun offsetParent (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/dom/KiteElement;
 	public final fun offsetPlace (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lkotlin/Pair;

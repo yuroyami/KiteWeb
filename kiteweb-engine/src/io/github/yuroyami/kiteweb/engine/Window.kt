@@ -128,6 +128,8 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
     /** The boxes of the present document. */
     lateinit var geometry: Geometry
         private set
+    lateinit var layers: Layers
+        private set
     lateinit var animations: Animations
         private set
     val painting: Painting by lazy { Painting(this) }
@@ -144,7 +146,7 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
         d.listeners += observers
         document = d
         styles = Styles(this)
-        geometry = Geometry(this, styles)
+        geometry = Geometry(this, styles); layers = Layers(this)
         animations = Animations(this)
         styles.tree.animator = animations
         styles.added(d)
@@ -331,6 +333,7 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
         if (!contentLoaded || loaded || blockLoad > 0) return
         loaded = true
         page.loop.post {
+            if (isShown) checkTarget()
             times[3] = page.now(); setReady("complete")
             times[4] = page.now(); fire(this, "load"); times[5] = page.now()
             fire(this, "pageshow", "PageTransitionEvent", "{\"persisted\":false}")
@@ -342,7 +345,35 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
         }
     }
 
-    fun render() { observers.beforeRender(); geometry.afterFrame() }
+    var hasAutofocused = false
+    /** Whether the fragment of the address led to an element. */
+    var hasTarget = false; private set
+    val waitsForStyles: Boolean get() = styles.blocking > 0
+    fun autofocus() { if (isShown) { checkTarget(); layers.autofocus() } }
+    private fun checkTarget() { if (targetWaits && contentLoaded) { targetWaits = false; if (!geometry.wasMoved) showTarget() else hasTarget = target() != null } }
+    /** Scrolls to what the fragment of the address names, and opens what hides it. */
+    fun showTarget() {
+        hasTarget = false
+        val f = url.fragment ?: return
+        val e = target()
+        if (e == null) { if (f.isEmpty() || f.equalsIgnoreAsciiCase("top")) geometry.scroll(null, 0.0, 0.0, "auto"); return }
+        hasTarget = true
+        open(e)
+        layers.start = e
+        geometry.reveal(e, "start", "nearest")
+        if (isFocusable(e)) focus(e)
+    }
+    /** Opens each `details` around [e], and each element that is hidden until somebody finds it. */
+    fun open(e: KiteElement) {
+        var x: KiteElement? = e; var below: KiteElement? = null
+        while (x != null) {
+            if (below != null && x.isHtml("details") && x.attribute("open") == null && x.children.firstOrNull { it is KiteElement && it.isHtml("summary") } !== below) x.setAttribute("open", "")
+            if (x.isHtml && x.attribute("hidden")?.equalsIgnoreAsciiCase("until-found") == true) { fire(x, "beforematch", bubbles = true); x.removeAttribute("hidden") }
+            below = x; x = styles.tree.flatParent(x)
+        }
+    }
+    private var targetWaits = true
+    fun render() { if (isShown) { checkTarget(); layers.settle() }; observers.beforeRender(); geometry.afterFrame() }
 
     /** The element that the fragment of the address names. */
     fun target(): KiteElement? {
@@ -364,8 +395,9 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
         if (target.fragment != null && target.href(true) == url.href(true)) {
             val old = url.href()
             val new = target.href()
-            if (old == new) return
+            if (old == new) { showTarget(); return }
             setAddress(new, null, replace)
+            showTarget()
             page.loop.post {
                 fire(this, "hashchange", "HashChangeEvent", "{\"oldURL\":${json(old)},\"newURL\":${json(new)}}")
             }

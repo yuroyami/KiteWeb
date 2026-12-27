@@ -534,7 +534,7 @@ public class SelectorParser(
             "active any-link autofill -webkit-autofill -webkit-any-link -webkit-full-screen buffering checked closed current default defined disabled empty enabled focus heading " +
                 "focus-visible focus-within fullscreen future hover in-range indeterminate invalid link modal muted only-child only-of-type open " +
                 "optional out-of-range past paused picture-in-picture placeholder-shown playing popover-open read-only read-write required root " +
-                "scope seeking stalled target user-invalid user-valid valid visited volume-locked"
+                "-kite-raised scope seeking stalled target user-invalid user-valid valid visited volume-locked"
             ).split(' ').toSet()
     }
 }

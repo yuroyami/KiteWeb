@@ -1,0 +1,295 @@
+# html/editing of the Web Platform Tests: 531 of 765 tests in 141 files pass. 47 files are clean, 3 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+html/editing/activation/click-bail-on-disabled.html 4/4
+html/editing/activation/click.html 1/1
+html/editing/activation/click_checkbox.html 1/1
+html/editing/dnd/canvas/001.html 0/1
+  - Dragging the canvas to the bottom div should turn it green: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/canvas/002.html 0/1
+  - Dragging the canvas to the bottom div should turn it green: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/canvas/003.html 0/1
+  - Dragging the canvas to the bottom iframe should turn it green: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/canvas/005.html 0/1
+  - Dragging the div to the bottom iframe should turn it green: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/canvas/007.html 0/1
+  - Dragging the iframe to the bottom iframe should turn it green: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/datastore/datatransfer-constructor-001.html 0/1
+  - Verify DataTransfer constructor: assert_equals: expected "none" but got "uninitialized"
+html/editing/dnd/datastore/datatransfer-getdata-url.html 2/11
+  - Only the first URL is returned, for LF line endings: assert_equals: expected "https://a.example/1" but got "https://a.example/1\nhttps://b.example/2"
+  - Only the first URL is returned, for CRLF line endings: assert_equals: expected "https://a.example/1" but got "https://a.example/1\r\nhttps://b.example/2"
+  - A trailing line ending is not part of the URL: assert_equals: expected "https://a.example/1" but got "https://a.example/1\n"
+  - and 6 more
+html/editing/dnd/datastore/datatransfer-text-plain-prefix-format.html 10/10
+html/editing/dnd/datastore/datatransfer-types.html 0/5
+  - type's state on DataTransfer creation: assert_equals: types must return the same object when the data store item list has not changed expected [] but got []
+  - Relationship between types and items: assert_equals: expected ["text/plain"] but got ["text/plain"]
+  - type's identity: assert_equals: expected ["text/plain"] but got ["text/plain"]
+  - and 2 more
+html/editing/dnd/datastore/datatransferitem-disabled-mode.html 0/5
+  - remove() puts a string item into the disabled mode: not a function
+  - remove() puts a File item into the disabled mode: not a function
+  - clear() puts every item into the disabled mode: not a function
+  - and 2 more
+html/editing/dnd/datastore/datatransferitemlist-clear-read-only.html 0/1
+  - DataTransferItemList.clear() is a no-op in the protected and read-only modes: assert_greater_than: dragover fired on the drop target expected a number greater than 0 but got 0
+html/editing/dnd/datastore/datatransferitemlist-clear.html 0/2
+  - clear() removes string items from a read/write drag data store: not a function
+  - clear() removes file items from a read/write drag data store: not a function
+html/editing/dnd/datastore/datatransferitemlist-dragstart-after-dispatch.html 0/1 [timeout]
+  - add() and remove() on a dragstart DataTransfer after the event has been dispatched: Test timed out
+html/editing/dnd/datastore/datatransferitemlist-indexed-getter.html 0/6
+  - DataTransferItemList.prototype exposes exactly length, add(), remove() and clear(): DataTransferItemList is not defined
+  - Supported property indices return a DataTransferItem: not a function
+  - Unsupported property indices return undefined: not a function
+  - and 3 more
+html/editing/dnd/datastore/datatransferitemlist-remove-file.html 0/3
+  - remove()ing a File item before accessing files: not a function
+  - clear()ing a File item before accessing files: not a function
+  - remove()ing a File item after accessing files: not a function
+html/editing/dnd/datastore/datatransferitemlist-remove.html 0/2
+  - remove()ing an out-of-bounds index does nothing: not a function
+  - remove()ing an item will put the associated DataTransferItem object in the disabled mode: not a function
+html/editing/dnd/dom/draggable.html 27/27
+html/editing/dnd/dom/events.html 7/7
+html/editing/dnd/dom/specials.html 21/21
+html/editing/dnd/drop/001.xhtml 0/3
+  - dropEffect should match effectAllowed on drop for copy: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+  - dropEffect should match effectAllowed on drop for move: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+  - dropEffect should match effectAllowed on drop for link: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/drop/002.xhtml 0/3
+  - Text input selection drag and drop: allowed effects     'copy','move','link': assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+  - Text input selection drag and drop: allowed effects     'copy','move','link' 1: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+  - Text input selection drag and drop: allowed effects     'copy','move','link' 2: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/drop/003.xhtml 0/3
+  - dropEffect should match effectAllowed on drop for copy: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+  - dropEffect should match effectAllowed on drop for move: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+  - dropEffect should match effectAllowed on drop for link: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/drop/004.xhtml 0/3
+  - dropEffect should match effectAllowed on drop for copy: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+  - dropEffect should match effectAllowed on drop for move: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+  - dropEffect should match effectAllowed on drop for link: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/drop/005.xhtml 0/3
+  - dropEffect should match effectAllowed on drop for copy: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+  - dropEffect should match effectAllowed on drop for move: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+  - dropEffect should match effectAllowed on drop for link: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/drop/006.xhtml 0/3
+  - dropEffect should match effectAllowed on drop for copy: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+  - dropEffect should match effectAllowed on drop for move: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+  - dropEffect should match effectAllowed on drop for link: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/drop/029.html 0/0 [error: Uncaught TypeError: cannot read property 'toLowerCase' of null]
+html/editing/dnd/drop/030.html 0/1
+  - null / null: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'addEventListener' of null"
+html/editing/dnd/events/datatransfer-per-event-realm.html 0/3 [timeout]
+  - Drag source and same-document target events each get a distinct DataTransfer: Test timed out
+  - Dragging from outer document into iframe isolates DataTransfer realms: 
+  - Dragging from iframe back to outer document isolates DataTransfer realms: 
+html/editing/dnd/events/dragenter-dragleave-related-target.html 0/1
+  - dragenter and dragleave events should set relatedTarget to the element being entered or exited: assert_not_equals: dragenter fired on zone A got disallowed value undefined
+html/editing/dnd/events/pointer-suppression.html 0/1 [timeout]
+  - verify that the pointer events stream is correctly suppressed when a drag starts: Test timed out
+html/editing/dnd/historical.html 1/1
+html/editing/dnd/images/001.html 0/1
+  - Dragging the image to the bottom div should copy the image there: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/images/002.html 0/1
+  - Dragging the dataURL PNG image to the bottom div should copy the image there: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/images/004.html 0/1
+  - Dragging the object to the bottom div should copy the image there: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/images/005.html 0/1
+  - Dragging the dataURL JPG image to the bottom div should copy the image there: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/images/006.html 0/1
+  - Dragging a dataURL image from an iframe to a div should copy it there: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/images/007.html 0/1
+  - Dragging a dataURL image to an iframe should copy it there: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/images/008.html 0/1
+  - Dragging a dataURL image within an iframe to another iframe should copy it there: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/images/009.html 0/1
+  - Dragging an image within an iframe to a div should copy it there: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/images/010.html 0/1
+  - Dragging an image to an iframe should copy it there: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/images/011.xhtml 0/1
+  - Dragging the image to the bottom div should copy the image there: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/images/012.xhtml 0/1
+  - Dragging the image to the bottom div should copy the image there: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/images/013.xhtml 0/1
+  - Dragging the image to the bottom div should copy the image there: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/images/014.xhtml 0/1
+  - Dragging the image to the bottom div should copy the image there: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/images/015.html 1/1
+html/editing/dnd/images/016.html 1/1
+html/editing/dnd/images/017.html 1/1
+html/editing/dnd/images/018.html 1/1
+html/editing/dnd/images/021.html 1/1
+html/editing/dnd/images/022.xhtml 1/1
+html/editing/dnd/images/023.html 0/0 [error: Unhandled rejection: cannot read property 'document' of undefined]
+html/editing/dnd/images/024.html 0/0 [error: Unhandled rejection: cannot read property 'document' of undefined]
+html/editing/dnd/interactiveelements/button_inside_draggable_element.html 0/2
+  - Draggable button should be draggable from border: assert_true: dragstart should not fire expected true got undefined
+  - Draggable button should be draggable from button text: assert_true: dragstart should not fire expected true got undefined
+html/editing/dnd/interactiveelements/contenteditable_inside_draggable_element.html 2/2
+html/editing/dnd/interactiveelements/disabled_input_text_inside_draggable_element.html 0/2 [timeout]
+  - Disabled text input with inside draggable element should not be draggable from border: Test timed out
+  - Disabled text input with inside draggable element should not be draggable while attempting to select text: 
+html/editing/dnd/interactiveelements/draggable_button.html 0/2
+  - Button inside draggable element should be draggable from border: assert_true: dragstart should not fire expected true got undefined
+  - Button inside draggable element should be draggable from button text: assert_true: dragstart should not fire expected true got undefined
+html/editing/dnd/interactiveelements/draggable_contenteditable.html 2/2
+html/editing/dnd/interactiveelements/draggable_disabled_input_text.html 0/2 [timeout]
+  - Disabled draggable text input should not be draggable from border: Test timed out
+  - Disabled draggable text input should not be draggable while attempting to select text: 
+html/editing/dnd/interactiveelements/draggable_input_button.html 0/2
+  - Draggable input button should be draggable from border: assert_true: dragstart should not fire expected true got undefined
+  - Draggable input button should be draggable from button text: assert_true: dragstart should not fire expected true got undefined
+html/editing/dnd/interactiveelements/draggable_input_image.html 1/3
+  - Draggable input image button should be draggable from border: assert_true: dragstart should not fire expected true got undefined
+  - Draggable input image button should be draggable from image: assert_true: dragstart should not fire expected true got undefined
+html/editing/dnd/interactiveelements/draggable_input_reset.html 0/2
+  - Draggable input reset button should be draggable from border: assert_true: dragstart should not fire expected true got undefined
+  - Draggable input reset button should be draggable from button text: assert_true: dragstart should not fire expected true got undefined
+html/editing/dnd/interactiveelements/draggable_input_submit.html 0/2
+  - Draggable input submit button should be draggable from border: assert_true: dragstart should not fire expected true got undefined
+  - Draggable input submit button should be draggable from button text: assert_true: dragstart should not fire expected true got undefined
+html/editing/dnd/interactiveelements/draggable_input_text.html 2/2
+html/editing/dnd/interactiveelements/draggable_readonly_input_text.html 2/2
+html/editing/dnd/interactiveelements/draggable_select.html 1/2 [timeout]
+  - Draggable select should not be draggable from select body: Test timed out
+html/editing/dnd/interactiveelements/draggable_select_multiple.html 1/1
+html/editing/dnd/interactiveelements/draggable_textarea.html 2/2
+html/editing/dnd/interactiveelements/input_button_inside_draggable_element.html 0/2
+  - Input button inside draggable element should be draggable from border: assert_true: dragstart should not fire expected true got undefined
+  - Input button inside draggable element should be draggable from button text: assert_true: dragstart should not fire expected true got undefined
+html/editing/dnd/interactiveelements/input_image_inside_draggable_element.html 1/3
+  - Input image button inside draggable element should be draggable from border: assert_true: dragstart should not fire expected true got undefined
+  - Input image button inside draggable element should be draggable from image: assert_true: dragstart should not fire expected true got undefined
+html/editing/dnd/interactiveelements/input_reset_inside_draggable_element.html 0/2
+  - Input reset button inside draggable element should be draggable from border: assert_true: dragstart should not fire expected true got undefined
+  - Input reset button inside draggable element should be draggable from button text: assert_true: dragstart should not fire expected true got undefined
+html/editing/dnd/interactiveelements/input_submit_inside_draggable_element.html 0/2
+  - Input submit button inside draggable element should be draggable from border: assert_true: dragstart should not fire expected true got undefined
+  - Input submit button inside draggable element should be draggable from button text: assert_true: dragstart should not fire expected true got undefined
+html/editing/dnd/interactiveelements/input_text_inside_draggable_element.html 2/2
+html/editing/dnd/interactiveelements/readonly_input_text_inside_draggable_element.html 2/2
+html/editing/dnd/interactiveelements/select_inside_draggable_element.html 1/2 [timeout]
+  - Select input inside draggable element should not be draggable from select body: Test timed out
+html/editing/dnd/interactiveelements/select_multiple_inside_draggable_element.html 1/1
+html/editing/dnd/interactiveelements/textarea_inside_draggable_element.html 2/2
+html/editing/dnd/js-file-fallback-text-only.html 0/1
+  - JS File falls back to text/plain filename when DragAndDropJSFileObjects is disabled: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/js-file-image-drag.html 0/1
+  - JS File with PNG bytes carries content to drop target: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/layoutshift/001.html 0/1
+  - Dragging and dropping an element that gets shifted right by a different canvas on dragStart should be possible: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/platform/mousedown-drag-select-input-display-change.html 3/3
+html/editing/dnd/platform/mousedown-move-inner-when-dragging-1.html 0/1 [timeout]
+  - dragstart should still fire when the mousedown event moves the inner element around: Test timed out
+html/editing/dnd/platform/mousedown-move-inner-when-dragging-2.html 0/1 [timeout]
+  - dragstart should still fire when the mousedown event moves the container of the inner element around: Test timed out
+html/editing/dnd/platform/pointerdown-add-display-none.html 0/1 [timeout]
+  - dragstart should still fire when the dragged element gets display:none in its pointerdown: Test timed out
+html/editing/dnd/platform/pointerdown-add-overflow-hidden.html 0/1 [timeout]
+  - dragstart should still fire when the dragged element gets overflow:hidden in its pointerdown: Test timed out
+html/editing/dnd/reload/001.html 0/1 [timeout]
+  - Reload during canvas drag and drop roundtrip: Test timed out
+html/editing/dnd/reload/002.html 0/1 [timeout]
+  - Reload during PNG image drag and drop roundtrip: Test timed out
+html/editing/dnd/reload/003.html 0/1 [timeout]
+  - Reload during SVG image drag and drop roundtrip: Test timed out
+html/editing/dnd/reload/004.html 0/1 [timeout]
+  - Reload during text input selection drag and drop roundtrip: Test timed out
+html/editing/dnd/reload/005.html 0/1 [timeout]
+  - Reload during selection drag and drop roundtrip: Test timed out
+html/editing/dnd/reload/006.html 0/1 [timeout]
+  - Reload during link drag and drop roundtrip: Test timed out
+html/editing/dnd/reload/007.html 0/1 [timeout]
+  - Reload during drag and drop roundtrip with text/plain data: Test timed out
+html/editing/dnd/reload/008.html 0/1 [timeout]
+  - Reload during drag and drop roundtrip with text/uri-list data: Test timed out
+html/editing/dnd/remove/001.html 0/1
+  - Removing canvas element during drag and drop: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/remove/002.html 0/1
+  - Removing image element during drag and drop of PNG image: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/remove/003.html 0/1
+  - Removing image element during drag and drop of SVG image: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/remove/004.html 0/1
+  - Removing input element during drag and drop of selection: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/remove/005.html 0/1
+  - Removing span element during drag and drop of selection: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/remove/006.html 0/1
+  - Removing a element during drag and drop of link: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/remove/007.html 0/1
+  - Removing div element during drag and drop with text/plain data: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/remove/008.html 0/1
+  - Removing div element during drag and drop with text/uri-list data: assert_unreached: No drop event fired within 1000ms of the input actions completing Reached unreachable code
+html/editing/dnd/synthetic/001.html 15/16
+  - DragEvent constructor with custom object as the dataTransfer parameter should throw TypeError: assert_throws_js: function "function() {     var evt = new DragEvent('dragstart', {dataTransfer:{}});   }" did not throw
+html/editing/dnd/target-origin/202.html 0/1
+  - allowTargetOrigin with fake dataTransfer should block events: not a function
+html/editing/dnd/the-draggable-attribute/draggable-enumerated-ascii-case-insensitive.html 1/1
+html/editing/dnd/the-draggable-attribute/draggable_attribute.html 302/302
+html/editing/dnd/the-dropzone-attribute/dropzone_attribute.html 2/4
+  - div.dropzone should not be null: assert_not_equals: div.dropzone should not be null got disallowed value null
+  - div dropzone idl attribute must reflect the content attribute of the same name: assert_equals: div dropzone idl attribute must reflect the content attribute of the same name expected (string) "copy file:image/png file:image/gif file:image/jpeg" but got (object) null
+html/editing/editing-0/autocapitalization/autocapitalize.html 4/8
+  - Test deprecated values of autocapitalize.: assert_equals: expected "sentences" but got ""
+  - Test reflection of autocapitalize.: assert_equals: expected "sentences" but got ""
+  - Test inheriting values from a form.: assert_equals: button element with form parent with "null" and form element with "on" expected "sentences" but got ""
+  - and 1 more
+html/editing/editing-0/autocorrection/autocorrection.html 1/9
+  - Test that the autocorrect attribute is available on HTMLInputElement.: assert_true: expected true got false
+  - Test that the autocorrect attribute is available on HTMLTextAreaElement.: assert_true: expected true got false
+  - Test that the autocorrect attribute is available on div.: assert_true: expected true got false
+  - and 5 more
+html/editing/editing-0/contenteditable/contentEditable-slotted-inherit.html 2/2
+html/editing/editing-0/contenteditable/contenteditable-enumerated-ascii-case-insensitive.html 24/24
+html/editing/editing-0/contenteditable/user-interaction-editing-contenteditable.html 9/9
+html/editing/editing-0/making-entire-documents-editable-the-designmode-idl-attribute/contenteditable-false-in-design-mode.html 2/2
+html/editing/editing-0/making-entire-documents-editable-the-designmode-idl-attribute/user-interaction-editing-designMode-svg.svg 0/3
+  - initial designMode attribute: assert_throws_dom: function "function() { document.queryCommandSupported("delete") }" did not throw
+  - set designMode = "on": assert_equals: check for designMode value expected "on" but got "off"
+  - set designMode = "off": assert_throws_dom: function "function() { document.queryCommandSupported("delete") }" did not throw
+html/editing/editing-0/making-entire-documents-editable-the-designmode-idl-attribute/user-interaction-editing-designMode-xml.xml 0/3
+  - initial designMode attribute: assert_throws_dom: function "function() { document.queryCommandSupported("delete") }" did not throw
+  - set designMode = "on": assert_equals: check for designMode value expected "on" but got "off"
+  - set designMode = "off": assert_throws_dom: function "function() { document.queryCommandSupported("delete") }" did not throw
+html/editing/editing-0/making-entire-documents-editable-the-designmode-idl-attribute/user-interaction-editing-designMode.html 2/3
+  - set designMode = "on": assert_equals: check for designMode value expected "on" but got "off"
+html/editing/editing-0/spelling-and-grammar-checking/spellcheck-default-behavior.html 2/5
+  - true-by-default elements under a spellcheck=false ancestor: assert_equals: textarea is true-by-default expected true but got false
+  - inherit-by-default under an editing host: assert_equals: span inherits true from its editing host parent expected true but got false
+  - password input default behavior: assert_equals: password input is false-by-default expected false but got true
+html/editing/editing-0/spelling-and-grammar-checking/spellcheck-enumerated-ascii-case-insensitive.html 1/1
+html/editing/editing-0/spelling-and-grammar-checking/user-interaction-editing-spellcheck.html 3/3
+html/editing/editing-0/writing-suggestions/writingsuggestions.html 7/80
+  - Test setting the `writingsuggestions` IDL attribute to `true` directly on the target element.: assert_equals: expected "true" but got ""
+  - Test setting the `writingsuggestions` content attribute to `true` directly on the target element.: assert_equals: expected "true" but got ""
+  - Test setting the `writingsuggestions` IDL attribute to boolean `true` directly on the target element.: assert_equals: expected "true" but got ""
+  - and 70 more
+html/editing/focus/focus-management/active-element.html 2/3
+  - re-adding the formerly active element to the document does not make it active again: assert_equals: expected Element node <body>   <script> "use strict";  test(() => {    assert_e... but got Element node <div id="parent" tabindex="0"></div>
+html/editing/focus/focus-management/focus-blur.html 1/1
+html/editing/focus/focus-management/focus-on-all-elements.html 1/1
+html/editing/focus/focus-management/focused-area-removal.html 0/1
+  - removing the activeElement keeps focus on its document: assert_equals: expected true but got false
+html/editing/focus/focus-management/focusing-disconnected-noop.html 0/1
+  - focusing a focused element must not dispatch focus events or change activeElement: assert_equals: expected null but got Element node <html><head><meta charset="utf-8"> <title>Focusing a disc...
+html/editing/focus/focus-management/focusing-focused-noop.html 1/1
+html/editing/focus/sequential-focus-navigation-and-the-tabindex-attribute/focus-tabindex-event.html 2/2
+html/editing/the-hidden-attribute/beforematch-attribute-removal-001.html 1/1
+html/editing/the-hidden-attribute/beforematch-attribute-removal-002.html 1/1
+html/editing/the-hidden-attribute/beforematch-element-fragment-navigation.html 10/10
+html/editing/the-hidden-attribute/beforematch-element-removal-001.html 1/1
+html/editing/the-hidden-attribute/beforematch-element-removal-002.html 1/1
+html/editing/the-hidden-attribute/beforematch-infinite-loop.html 0/1
+  - hidden=until-found revealing algorithm should collect elements to reveal before revealing them.: assert_false: beforematch should not have been fired on h2. expected false got true
+html/editing/the-hidden-attribute/beforematch-scroll-to-text-fragment.html 0/4
+  - Verifies that the beforematch event is fired on the matching element of a ScrollToTextFragment navigation.: promise_test: Unhandled rejection with value: object "ReferenceError: fetchResults is not defined"
+  - Verifies that beforematch is only fired on elements targeted by a text fragment when there is both a text fragment and an element fragment.: promise_test: Unhandled rejection with value: object "ReferenceError: fetchResults is not defined"
+  - Verifies that beforematch is fired on an element targeted by an element fragment when a text fragment fails to match.: promise_test: Unhandled rejection with value: object "ReferenceError: fetchResults is not defined"
+  - and 1 more
+html/editing/the-hidden-attribute/hidden-idl.html 17/17
+html/editing/the-hidden-attribute/hidden-ua-stylesheet.html 8/8
+html/editing/the-hidden-attribute/hidden-until-found-002.html 1/1
+html/editing/the-hidden-attribute/hidden-until-found-and-details.html 1/1
+html/editing/the-hidden-attribute/hidden-until-found-idl.html 1/1
+html/editing/the-hidden-attribute/hidden-until-found-text-fragment.html 0/1
+  - Verifies that the beforematch event is fired on the matching element of a ScrollToTextFragment navigation.: promise_test: Unhandled rejection with value: object "ReferenceError: fetchResults is not defined"

@@ -17,6 +17,10 @@ internal expect val hasSoftKeyboard: Boolean
 @Composable
 internal expect fun PageBack(isOn: Boolean, onBack: () -> Unit)
 
+/** Hides the bars of the system while the window around this fills the screen, where the platform lets an app do that. */
+@Composable
+internal expect fun HideSystemBars()
+
 /** Whether something reads the screen aloud or uses it for the person. Where nobody tells, the answer is yes. */
 @Composable
 internal expect fun platformReadsScreen(): Boolean

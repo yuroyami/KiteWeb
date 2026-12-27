@@ -30,7 +30,7 @@ Traverse(state: Int) # Goes to an entry of the history of this document.
 GoTo(x: Float, y: Float) # Scrolls the window as soon as the page is large enough, for a return to an earlier entry.
 Elements(selectors: Texts) # The app fills the places of the elements that match one of these selectors.
 Slot(id: Int, width: Float, height: Float) # The size that a composable in the page would like to have, in CSS pixels.
-Snapshot(id: Int, width: Float, height: Float) # Asks for a display list of the whole page.
+Snapshot(id: Int, width: Float, height: Float, scale: Float) # Asks for a picture of the page at that width. A width or a height of 0 is that of the page.
 Bytes(id: Int, name: String, kind: String, bytes: ByteArray) # A file that a person chose, or other data the page asked for.
 Ended(id: Int) # All files that belong to the request are there.
 Worker(id: Int, kind: String, text: String, bytes: Bytes?) # A worker of the page says something, or in a worker the page that made it, which has the number 0. Pages that share a worker have numbers below 0.
@@ -79,7 +79,7 @@ Picker(id: Int, kind: String, accept: String, value: String, options: String, is
 Menu(x: Float, y: Float, link: String, picture: String, text: String, isEditable: Boolean) # A long press or the right button, and what is there: the addresses of a link and a picture, and the selected text.
 Download(url: String, name: String, bytes: Bytes?) # A person wants to keep a file.
 Fullscreen(isOn: Boolean) # The page wants the whole screen or gives it back.
-Snapshot(id: Int, list: ByteArray, width: Float, height: Float) # The answer to Snapshot.
+Snapshot(id: Int, png: ByteArray, width: Int, height: Int) # The answer to Snapshot, empty when there is nothing to draw.
 ScriptsEnded(reason: String) # The script engine ended, and the page stands still.
 Feature(name: String) # The page asked for something that KiteWeb does not have.
 Worker(id: Int, kind: String, text: String, bytes: Bytes?) # Starts or ends a worker, or tells it something. In a worker the number 0 is the page that made it.

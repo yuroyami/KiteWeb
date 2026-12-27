@@ -1,0 +1,487 @@
+# html/interaction of the Web Platform Tests: 380 of 748 tests in 199 files pass. 65 files are clean, 4 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+html/interaction/focus/chrome-object-tab-focus-bug.html 0/1
+  - focus advances with tab key thorough object element: assert_equals: object got focus expected Element node <object type="text/html" data="data:text/html," width="16... but got Element node <input id="end"></input>
+html/interaction/focus/composed.window.html 1/1
+html/interaction/focus/document-level-focus-apis/document-has-system-focus.html 0/1 [timeout]
+  - Top-level document receives blur/focus events and loses system focus during opening/closing of a popup: Test timed out
+html/interaction/focus/document-level-focus-apis/document-level-apis.html 3/4
+  - When a child browsing context is focused, its browsing context container is also focused: assert_equals: The active element should be the iframe element. expected Element node <iframe id="fr" src="support/test.html" onload="frame_loa... but got Element node <input id="test"></input>
+html/interaction/focus/focus-01.html 3/3
+html/interaction/focus/focus-02.html 3/3
+html/interaction/focus/focus-file-input.html 1/1
+html/interaction/focus/focus-input-type-switch.html 1/1
+html/interaction/focus/focus-keyboard-js.html 1/1
+html/interaction/focus/focus-management/focus-event-targets-simple.html 1/1
+html/interaction/focus/focus-management/focus-event-view.html 2/5 [timeout]
+  - precondition: the test window has system focus: assert_true: the test window must have system focus expected true got false
+  - focus event fired at a Window has that Window as target and as view: Test timed out
+  - blur event fired at a Window has that Window as target and as view: 
+html/interaction/focus/focus-management/focus-events.html 1/2
+  - focusing on a focusable element fires a blur event at the previous focussed element: assert_equals: expected Element node <body><div id="log"></div> <input type="text" id="i1"> <i... but got Element node <input type="text" id="i2"></input>
+html/interaction/focus/focus-selection.html 0/2
+  - div has contenteditable=false: assert_equals: Selection range should have offset just before element after focusing input type = text expected 5 but got 0
+  - div has contenteditable=true: assert_equals: Selection range should have offset just before element after focusing input type = text expected 5 but got 0
+html/interaction/focus/focusgroup/tentative/ax-role-inference-children.html 5/20
+  - Tablist child gets implied tab role: assert_equals: expected "tab" but got "generic"
+  - Radiogroup child gets implied radio role: assert_equals: expected "radio" but got "generic"
+  - Listbox child gets implied option role: assert_equals: expected "option" but got "generic"
+  - and 12 more
+html/interaction/focus/focusgroup/tentative/ax-role-inference-item-elementinternals-nested.html 0/0 [error: Uncaught TypeError: not a function]
+html/interaction/focus/focusgroup/tentative/ax-role-inference-item-elementinternals-owner-implied.html 0/0 [error: Uncaught TypeError: not a function]
+html/interaction/focus/focusgroup/tentative/ax-role-inference-item-elementinternals.html 0/0 [error: Uncaught TypeError: not a function]
+html/interaction/focus/focusgroup/tentative/ax-role-inference-owner-elementinternals.html 0/0 [error: Uncaught TypeError: not a function]
+html/interaction/focus/focusgroup/tentative/ax-role-inference-owner.html 1/1
+html/interaction/focus/focusgroup/tentative/ax-role-inference-top-layer.html 1/2
+  - Sibling outside the popover still infers the implied tab role: assert_equals: item outside the popover infers tab role from ancestor focusgroup expected "tab" but got "generic"
+html/interaction/focus/focusgroup/tentative/backward-navigation/does-not-move-when-on-focusgroup-root.html 1/1
+html/interaction/focus/focusgroup/tentative/backward-navigation/does-not-move-when-on-non-focusgroup-item.html 1/1
+html/interaction/focus/focusgroup/tentative/backward-navigation/does-not-move-when-only-one-item-and-wraps.html 1/1
+html/interaction/focus/focusgroup/tentative/backward-navigation/does-not-move-when-only-one-item.html 1/1
+html/interaction/focus/focusgroup/tentative/backward-navigation/does-not-move-when-outside-focusgroup.html 1/1
+html/interaction/focus/focusgroup/tentative/backward-navigation/does-not-wrap-when-not-supported.html 1/1
+html/interaction/focus/focusgroup/tentative/backward-navigation/horizontal/does-not-ascend-out-of-focusgroup.html 1/1
+html/interaction/focus/focusgroup/tentative/backward-navigation/horizontal/does-not-move-when-axis-not-supported.html 1/1
+html/interaction/focus/focusgroup/tentative/backward-navigation/horizontal/does-not-wrap-in-orthogonal-axis.html 1/1
+html/interaction/focus/focusgroup/tentative/backward-navigation/horizontal/moves-when-only-current-axis-supported.html 0/1
+  - When the focus is set on an item of a focusgroup that only supports the axis of the directional input the focus should move.: assert_equals: expected Element node <span id="item1" tabindex="0">item1</span> but got Element node <span id="item2" tabindex="0">item2</span>
+html/interaction/focus/focusgroup/tentative/backward-navigation/horizontal/wraps-in-axis.html 0/1
+  - When the focus is set on the first item of a focusgroup that wraps and supports only the axis of the directional input, backward directional input sho: assert_equals: expected Element node <span id="item3" tabindex="0">item3</span> but got Element node <span id="item1" tabindex="0">item1</span>
+html/interaction/focus/focusgroup/tentative/backward-navigation/moves-to-previous-item-and-skips-focusable-item.html 0/1
+  - When the focus is set on a focusgroup item, directional input should move the focus to the previous item and skip non-focusable items.: assert_equals: expected Element node <span id="item1" tabindex="0">item1</span> but got Element node <span id="item3" tabindex="0">item3</span>
+html/interaction/focus/focusgroup/tentative/backward-navigation/moves-to-previous-item.html 0/1
+  - When the focus is set on a focusgroup item, directional input should move the focus to the previous item.: assert_equals: expected Element node <span id="item1" tabindex="0">item1</span> but got Element node <span id="item2" tabindex="0">item2</span>
+html/interaction/focus/focusgroup/tentative/backward-navigation/skips-non-focusgroup-subtree.html 0/1
+  - When the focus is set on the last item of a focusgroup and the previous item is located past a non-focusgroup subtree, backward directional input shou: assert_equals: expected Element node <span id="item1" tabindex="0">item1</span> but got Element node <span id="item4" tabindex="0">item4</span>
+html/interaction/focus/focusgroup/tentative/backward-navigation/skips-root-focusgroup-complex-case.html 0/1
+  - When the focus is set on the last item of a focusgroup and the previous item is located past an other (non-extending) focusgroup subtree, backward dir: assert_equals: expected Element node <span id="item1" tabindex="0">item1</span> but got Element node <span id="item5" tabindex="0">item5</span>
+html/interaction/focus/focusgroup/tentative/backward-navigation/skips-root-focusgroup.html 0/1
+  - When the focus is set on the last item of a focusgroup and the previous item is located past an other focusgroup subtree, backward directional input s: assert_equals: expected Element node <span id="item1" tabindex="0">item1</span> but got Element node <span id="item4" tabindex="0">item4</span>
+html/interaction/focus/focusgroup/tentative/backward-navigation/vertical/does-not-ascend-out-of-focusgroup.html 1/1
+html/interaction/focus/focusgroup/tentative/backward-navigation/vertical/does-not-move-when-axis-not-supported.html 1/1
+html/interaction/focus/focusgroup/tentative/backward-navigation/vertical/does-not-wrap-in-orthogonal-axis.html 1/1
+html/interaction/focus/focusgroup/tentative/backward-navigation/vertical/moves-when-only-current-axis-supported.html 0/1
+  - When the focus is set on an item of a focusgroup that only supports the axis of the directional input the focus should move.: assert_equals: expected Element node <span id="item1" tabindex="0">item1</span> but got Element node <span id="item2" tabindex="0">item2</span>
+html/interaction/focus/focusgroup/tentative/backward-navigation/vertical/wraps-in-axis.html 0/1
+  - When the focus is set on the first item of a focusgroup that wraps and supports only the axis of the directional input, backward directional input sho: assert_equals: expected Element node <span id="item3" tabindex="0">item3</span> but got Element node <span id="item1" tabindex="0">item1</span>
+html/interaction/focus/focusgroup/tentative/backward-navigation/wraps-successfully-complex-case.html 0/1
+  - When the focus is set on the first item of an extending focusgroup while there are other non-item elements before, we should still be able to wrap to : assert_equals: expected Element node <span id="item3" tabindex="0">item3</span> but got Element node <span id="item1" tabindex="0">item1</span>
+html/interaction/focus/focusgroup/tentative/backward-navigation/wraps-successfully.html 0/1
+  - When the focus is set on the first item of a focusgroup that wraps, backward directional input should move the focus to the last item within the focus: assert_equals: expected Element node <span id="item3" tabindex="0">item3</span> but got Element node <span id="item1" tabindex="0">item1</span>
+html/interaction/focus/focusgroup/tentative/behavior-first-requirement.html 3/6
+  - Valid behavior-first token 'toolbar' enables focusgroup navigation: assert_equals: Valid 'toolbar' behavior should enable navigation expected Element node <span id="item2" tabindex="0">item2</span> but got Element node <span id="item1" tabindex="0">item1</span>
+  - Valid behavior-first token 'tablist' with modifier enables focusgroup navigation: assert_equals: Valid 'tablist inline' behavior should enable navigation expected Element node <span id="item4" tabindex="0">item4</span> but got Element node <span id="item3" tabindex="0">item3</span>
+  - Valid behavior-first token 'radiogroup' with modifier enables focusgroup navigation: assert_equals: Valid 'radiogroup wrap' behavior should enable navigation expected Element node <span id="item6" tabindex="0">item6</span> but got Element node <span id="item5" tabindex="0">item5</span
+html/interaction/focus/focusgroup/tentative/behavior-token-anywhere.html 1/4
+  - Behavior token after a modifier enables focusgroup navigation: assert_equals: 'wrap toolbar' should parse toolbar as the behavior; arrow key should navigate expected Element node <span id="item2" tabindex="0">item2</span> but got Element node <span id="item1" tab
+  - Unrecognized token before behavior token does not prevent focusgroup: assert_equals: 'invalid toolbar' should find toolbar as the first recognized behavior expected Element node <span id="item4" tabindex="0">item4</span> but got Element node <span id="item3" tabindex="0
+  - Modifier before behavior token applies correctly (wrap works): assert_equals: 'wrap toolbar' should wrap from last item to first expected Element node <span id="item5" tabindex="0">item5</span> but got Element node <span id="item6" tabindex="0">item6</span>
+html/interaction/focus/focusgroup/tentative/behavior-tokens/grid.html 4/8
+  - grid: Right moves to next column: assert_equals: expected "g2" but got "g1"
+  - grid: Left moves to previous column: assert_equals: expected "g1" but got "g2"
+  - grid: Down moves to same column next row: assert_equals: expected "g3" but got "g1"
+  - and 1 more
+html/interaction/focus/focusgroup/tentative/behavior-tokens/listbox.html 5/10
+  - listbox: Down navigates to the next item: assert_equals: expected "lb2" but got "lb1"
+  - listbox: Up navigates to the previous item: assert_equals: expected "lb1" but got "lb2"
+  - listbox wrap: Down navigates to the next item: assert_equals: expected "lw2" but got "lw1"
+  - and 2 more
+html/interaction/focus/focusgroup/tentative/behavior-tokens/menu.html 6/15
+  - menu: Down navigates to the next item: assert_equals: expected "m2" but got "m1"
+  - menu: Up navigates to the previous item: assert_equals: expected "m1" but got "m2"
+  - menu: Down wraps at end: assert_equals: expected "m1" but got "m3"
+  - and 6 more
+html/interaction/focus/focusgroup/tentative/behavior-tokens/menubar.html 2/6
+  - menubar: Right navigates to the next item: assert_equals: expected "mb2" but got "mb1"
+  - menubar: Left navigates to the previous item: assert_equals: expected "mb1" but got "mb2"
+  - menubar: Right wraps at end: assert_equals: expected "mb1" but got "mb3"
+  - and 1 more
+html/interaction/focus/focusgroup/tentative/behavior-tokens/none.html 4/4
+html/interaction/focus/focusgroup/tentative/behavior-tokens/radiogroup.html 3/14
+  - radiogroup: Right navigates to the next item: assert_equals: expected "rg2" but got "rg1"
+  - radiogroup: Left navigates to the previous item: assert_equals: expected "rg1" but got "rg2"
+  - radiogroup: Down navigates to the next item: assert_equals: expected "rg2" but got "rg1"
+  - and 8 more
+html/interaction/focus/focusgroup/tentative/behavior-tokens/tablist.html 6/16
+  - tablist: Right navigates to the next item: assert_equals: expected "tl2" but got "tl1"
+  - tablist: Left navigates to the previous item: assert_equals: expected "tl1" but got "tl2"
+  - tablist: Right wraps at end: assert_equals: expected "tl1" but got "tl3"
+  - and 7 more
+html/interaction/focus/focusgroup/tentative/behavior-tokens/toolbar.html 5/10
+  - toolbar: Right navigates to the next item: assert_equals: expected "tb2" but got "tb1"
+  - toolbar: Left navigates to the previous item: assert_equals: expected "tb1" but got "tb2"
+  - toolbar wrap: Right navigates to the next item: assert_equals: expected "tw2" but got "tw1"
+  - and 2 more
+html/interaction/focus/focusgroup/tentative/descendant-navigation/deeply-nested-items.html 0/3
+  - Forward navigation should work with deeply nested focusgroup descendants: assert_equals: Should navigate to deeply nested button expected Element node <span id="item2" tabindex="0">Item 2 (deeply nested)</span> but got Element node <span id="item1" tabindex="0">Item 1</span
+  - Backward navigation should work with deeply nested focusgroup descendants: assert_equals: Should navigate backward to nested input expected Element node <span id="item4" tabindex="0">Item 4 (nested)</span> but got Element node <span id="item5" tabindex="0">Item 5</span>
+  - Vertical navigation should work with nested descendants: assert_equals: Vertical navigation should work with nested descendants expected Element node <span id="item2" tabindex="0">Item 2 (deeply nested)</span> but got Element node <span id="item1" tabindex=
+html/interaction/focus/focusgroup/tentative/descendant-navigation/mixed-content-navigation.html 0/3
+  - Navigation should skip non-focusable descendants and only move between focusable items: assert_equals: Should skip non-focusable content and navigate to item2 expected Element node <span id="item2" tabindex="0">Item 2</span> but got Element node <span id="item1" tabindex="0">Item 1</span
+  - Backward navigation should skip non-focusable descendants: assert_equals: Should navigate backward to link expected Element node <span id="item4" tabindex="0">Item 4</span> but got Element node <span id="item5" tabindex="0">Item 5</span>
+  - Vertical navigation should work correctly with mixed focusable/non-focusable content: assert_equals: Vertical navigation should work with mixed content expected Element node <span id="item2" tabindex="0">Item 2</span> but got Element node <span id="item1" tabindex="0">Item 1</span>
+html/interaction/focus/focusgroup/tentative/descendant-navigation/simple-descendant-test.html 0/1
+  - Simple descendant navigation should work: assert_equals: Should navigate to nested item2 expected Element node <button id="item2" tabindex="0">Item 2 (nested)</button> but got Element node <button id="item1" tabindex="0">Item 1</button>
+html/interaction/focus/focusgroup/tentative/descendant-navigation/various-element-types.html 1/4
+  - Navigation should work with items in various container types: assert_equals: Should navigate to nested item expected Element node <span id="item2" tabindex="0">Item 2 (nested)</span> but got Element node <span id="item1" tabindex="0">Item 1</span>
+  - Backward navigation should work with various container types: assert_equals: Should navigate backward from final item expected Element node <summary id="item8" tabindex="0">Item 8 (summary)</summary> but got Element node <span id="item9" tabindex="0">Item 9 (fin
+  - Vertical navigation should work with various container types: assert_equals: Vertical navigation should work with different container types expected Element node <span id="item2" tabindex="0">Item 2 (nested)</span> but got Element node <span id="item1" tabindex=
+html/interaction/focus/focusgroup/tentative/descendant-navigation/wrapping-with-descendants.html 0/4
+  - Forward wrapping should work from nested descendants to first item: assert_equals: Should wrap from last nested item to first item expected Element node <button id="first" tabindex="0">First Item</button> but got Element node <button id="last" tabindex="0">Last Item</
+  - Backward wrapping should work from first item to nested descendants: assert_equals: Should wrap from first item to last nested item expected Element node <button id="last" tabindex="0">Last Item</button> but got Element node <button id="first" tabindex="0">First Item</
+  - Normal navigation should still work correctly with nested items: assert_equals: Should navigate normally to middle nested item expected Element node <button id="middle" tabindex="0">Middle Item (nested)</bu... but got Element node <button id="first" tabindex="0">Fi
+  - and 1 more
+html/interaction/focus/focusgroup/tentative/feed-navigation.html 0/6
+  - Feed uses block-axis navigation with hard edges: assert_equals: expected Element node <button id="item2">item 2</button> but got Element node <button id="item1">item 1</button>
+  - Nested feeds retain independent navigation scopes: assert_equals: expected Element node <div id="outer2" tabindex="0">outer 2</div> but got Element node <div id="outer1" tabindex="0">     <div focusgroup="feed"...
+  - Feed recomputes directional items after mutation: assert_equals: expected Element node <button id="dynamic2">dynamic 2</button> but got Element node <button id="dynamic1">dynamic 1</button>
+  - and 3 more
+html/interaction/focus/focusgroup/tentative/feed-role-inference-item.html 3/5
+  - Generic feed item gets an implied article role: assert_equals: expected "article" but got "generic"
+  - Item role inference uses the nearest nested feed owner: assert_equals: expected "article" but got "generic"
+html/interaction/focus/focusgroup/tentative/feed-role-inference-owner.html 2/3
+  - Generic feed focusgroup owner gets an implied feed role: assert_equals: expected "feed" but got "generic"
+html/interaction/focus/focusgroup/tentative/focusgroupstart-basic.html 0/7
+  - Tab enters at focusgroupstart and exits the focusgroup: assert_equals: Tab from before should move to a2 expected Element node <button id="a2" focusgroupstart="">a2</button> but got Element node <button id="a1">a1</button>
+  - Shift+Tab enters at focusgroupstart and exits the focusgroup: assert_equals: Shift+Tab from after should move to a2 expected Element node <button id="a2" focusgroupstart="">a2</button> but got Element node <button id="a3">a3</button>
+  - focusgroupstart on shadow host: Tab enters at start element: assert_equals: Tab from tree_before should move to t2 expected Element node <tree-item id="t2" tabindex="0" focusgroupstart="">      ... but got Element node <tree-item id="t1" tabindex="0">          
+  - and 4 more
+html/interaction/focus/focusgroup/tentative/focusgroupstart-scope-owners.html 1/2
+  - Popover invoker: Shift+Tab from manual popover skips non-entry invoker: assert_not_equals: Shift+Tab should NOT stop on the non-entry invoker got disallowed value Element node <button id="pop_invoker" popovertarget="pop1">pop_invoker...
+html/interaction/focus/focusgroup/tentative/focusgroupstart-tree-pattern.html 0/5
+  - Slotted focusgroupstart in tree: Tab enters at start element: assert_equals: Tab from tree_before should move to tree3_1 expected Element node <div role="treeitem" tabindex="0" slot="item" focusgroups... but got Element node <div role="treeitem" tabindex="0" id=
+  - Slotted focusgroupstart in tree: Shift+Tab enters at start element: assert_equals: Shift+Tab from tree_after should move to tree3_1 expected Element node <div role="treeitem" tabindex="0" slot="item" focusgroups... but got Element node <div role="treeitem" tabindex="0
+  - Slotted focusgroupstart in tree: arrow navigation works: assert_equals: ArrowUp from tree3_1 should move to tree3 expected "tree3" but got "tree3_1"
+  - and 2 more
+html/interaction/focus/focusgroup/tentative/forward-navigation/does-not-move-when-on-focusgroup-root.html 1/1
+html/interaction/focus/focusgroup/tentative/forward-navigation/does-not-move-when-on-non-item.html 1/1
+html/interaction/focus/focusgroup/tentative/forward-navigation/does-not-move-when-only-one-item-and-wraps.html 1/1
+html/interaction/focus/focusgroup/tentative/forward-navigation/does-not-move-when-only-one-item.html 1/1
+html/interaction/focus/focusgroup/tentative/forward-navigation/does-not-move-when-outside-focusgroup.html 1/1
+html/interaction/focus/focusgroup/tentative/forward-navigation/does-not-wrap-when-not-supported.html 1/1
+html/interaction/focus/focusgroup/tentative/forward-navigation/horizontal/does-not-move-when-axis-not-supported.html 1/1
+html/interaction/focus/focusgroup/tentative/forward-navigation/horizontal/moves-when-only-current-axis-supported.html 0/1
+  - When the focus is set on an item of a focusgroup that only supports the axis of the directional input the focus should move.: assert_equals: expected Element node <span id="item2" tabindex="0">item2</span> but got Element node <span id="item1" tabindex="0">item1</span>
+html/interaction/focus/focusgroup/tentative/forward-navigation/horizontal/rtl-inline-only.html 1/3
+  - Left moves forward in RTL inline-only focusgroup.: assert_equals: Left should move forward inline in RTL inline-only focusgroup expected Element node <span id="item2" tabindex="0">item2</span> but got Element node <span id="item1" tabindex="0">item1</
+  - Right moves backward in RTL inline-only focusgroup.: assert_equals: Right should move backward inline in RTL inline-only focusgroup expected Element node <span id="item1" tabindex="0">item1</span> but got Element node <span id="item2" tabindex="0">item2
+html/interaction/focus/focusgroup/tentative/forward-navigation/mixed-ltr-rtl-visual-order.html 0/11
+  - LTR container: Left (forward in RTL) from item1 moves to item2.: assert_equals: Left should move forward from RTL item1 expected Element node <span id="item2" tabindex="0">Two</span> but got Element node <span id="item1" tabindex="0">One</span>
+  - LTR container: Left (forward in RTL) from item2 crosses to LTR item3.: assert_equals: Left should move forward from RTL item2 into LTR item3 expected Element node <span id="item3" tabindex="0">Three</span> but got Element node <span id="item2" tabindex="0">Two</span>
+  - LTR container: Right (backward in RTL) from item2 moves to item1.: assert_equals: Right should move backward from RTL item2 expected Element node <span id="item1" tabindex="0">One</span> but got Element node <span id="item2" tabindex="0">Two</span>
+  - and 8 more
+html/interaction/focus/focusgroup/tentative/forward-navigation/moves-to-next-item-and-skips-non-focusable.html 0/1
+  - When the focus is set on a focusgroup item, directional input should move the focus to the next item and skip non-focusable items.: assert_equals: expected Element node <span id="item3" tabindex="0">item3</span> but got Element node <span id="item1" tabindex="0">item1</span>
+html/interaction/focus/focusgroup/tentative/forward-navigation/moves-to-next-item.html 0/1
+  - When the focus is set on a focusgroup item, directional input should move the focus to the next item.: assert_equals: expected Element node <span id="item2" tabindex="0">item2</span> but got Element node <span id="item1" tabindex="0">item1</span>
+html/interaction/focus/focusgroup/tentative/forward-navigation/nested-focusgroup-is-item-of-parent.html 0/6
+  - Right navigates TO nested focusgroup element: assert_equals: Right from btn3 should move focus to nested focusgroup (inner) expected Element node <div id="inner" focusgroup="toolbar nomemory" tabindex="0... but got Element node <button tabindex="
+  - Left navigates TO nested focusgroup element: assert_equals: Left from btn4 should move focus to nested focusgroup (inner) expected Element node <div id="inner" focusgroup="toolbar nomemory" tabindex="0... but got Element node <button tabindex="0
+  - Right from nested focusgroup navigates to next sibling in parent focusgroup: assert_equals: Right from inner should move focus to btn4 (next item in outer), not enter nested focusgroup expected Element node <button tabindex="0" id="btn4">btn4</button> but got Element node <div
+  - and 3 more
+html/interaction/focus/focusgroup/tentative/forward-navigation/rtl-direction-reverses-inline.html 0/4
+  - Left moves focus to the next item in an RTL focusgroup.: assert_equals: Left should move forward inline in RTL expected Element node <span id="item2" tabindex="0">item2</span> but got Element node <span id="item1" tabindex="0">item1</span>
+  - Right moves focus to the previous item in an RTL focusgroup.: assert_equals: Right should move backward inline in RTL expected Element node <span id="item1" tabindex="0">item1</span> but got Element node <span id="item2" tabindex="0">item2</span>
+  - Down moves focus forward in an RTL focusgroup (block axis unaffected).: assert_equals: Down should move forward block in RTL (unchanged) expected Element node <span id="item2" tabindex="0">item2</span> but got Element node <span id="item1" tabindex="0">item1</span>
+  - and 1 more
+html/interaction/focus/focusgroup/tentative/forward-navigation/rtl-wraps-correctly.html 0/2
+  - Left at last item wraps to first item in RTL focusgroup.: assert_equals: Left from last item should wrap to first in RTL expected Element node <span id="item1" tabindex="0">item1</span> but got Element node <span id="item3" tabindex="0">item3</span>
+  - Right at first item wraps to last item in RTL focusgroup.: assert_equals: Right from first item should wrap to last in RTL expected Element node <span id="item3" tabindex="0">item3</span> but got Element node <span id="item1" tabindex="0">item1</span>
+html/interaction/focus/focusgroup/tentative/forward-navigation/vertical-writing-mode.html 1/5
+  - Down moves forward inline in vertical-rl inline-only focusgroup.: assert_equals: Down should move forward inline in vertical-rl expected Element node <span id="item2" tabindex="0">item2</span> but got Element node <span id="item1" tabindex="0">item1</span>
+  - Up moves backward inline in vertical-rl inline-only focusgroup.: assert_equals: Up should move backward inline in vertical-rl expected Element node <span id="item1" tabindex="0">item1</span> but got Element node <span id="item2" tabindex="0">item2</span>
+  - Down moves forward in both-axes vertical-rl focusgroup.: assert_equals: Down should move forward in both-axes vertical-rl focusgroup expected Element node <span id="b2" tabindex="0">b2</span> but got Element node <span id="b1" tabindex="0">b1</span>
+  - and 1 more
+html/interaction/focus/focusgroup/tentative/forward-navigation/vertical/does-not-move-when-axis-not-supported.html 1/1
+html/interaction/focus/focusgroup/tentative/forward-navigation/vertical/moves-when-only-current-axis-supported.html 0/1
+  - When the focus is set on an item of a focusgroup that only supports the axis of the directional input the focus should move.: assert_equals: expected Element node <span id="item2" tabindex="0">item2</span> but got Element node <span id="item1" tabindex="0">item1</span>
+html/interaction/focus/focusgroup/tentative/forward-navigation/wraps-successfully.html 0/1
+  - When the focus is set on the last item of a focusgroup that supports wrapping in the axis of the directional input, the focus should move back to the : assert_equals: expected Element node <span id="item1" tabindex="0">item1</span> but got Element node <span id="item2" tabindex="0">item2</span>
+html/interaction/focus/focusgroup/tentative/grid-navigation/col-flow-only.html 2/4
+  - When on the last row, navigating down should move the focus to first row and next column if the focusgroup flows horizontally.: assert_equals: expected Element node <td id="r1c2" tabindex="0">r1c2</td> but got Element node <td id="r2c1" tabindex="0">r2c1</td>
+  - When on the first row, navigating up should move the focus to last row and previous column if the focusgroup flows horizontally.: assert_equals: expected Element node <td id="r2c3" tabindex="0">r2c3</td> but got Element node <td id="r1c1" tabindex="0">r1c1</td>
+html/interaction/focus/focusgroup/tentative/grid-navigation/col-wrap-and-row-flow.html 0/4
+  - When on the last column, navigating right should move the focus to first column and next row if the focusgroup flows horizontally.: assert_equals: expected Element node <td id="r2c1" tabindex="0">r2c1</td> but got Element node <td id="r1c3" tabindex="0">r1c3</td>
+  - When on the last row, navigating down should move the focus to first row if the focusgroup wraps vertically.: assert_equals: expected Element node <td id="r1c1" tabindex="0">r1c1</td> but got Element node <td id="r2c1" tabindex="0">r2c1</td>
+  - When on the first column, navigating left should move the focus to last column and previous row if the focusgroup flows horizontally.: assert_equals: expected Element node <td id="r1c3" tabindex="0">r1c3</td> but got Element node <td id="r2c1" tabindex="0">r2c1</td>
+  - and 1 more
+html/interaction/focus/focusgroup/tentative/grid-navigation/col-wrap-only.html 2/4
+  - When on the last row, navigating down should move the focus to first row if the focusgroup wraps vertically.: assert_equals: expected Element node <td id="r1c1" tabindex="0">r1c1</td> but got Element node <td id="r2c1" tabindex="0">r2c1</td>
+  - When on the first row, navigating up should move the focus to last row if the focusgroup wraps vertically.: assert_equals: expected Element node <td id="r2c1" tabindex="0">r2c1</td> but got Element node <td id="r1c1" tabindex="0">r1c1</td>
+html/interaction/focus/focusgroup/tentative/grid-navigation/colspan.html 0/4
+  - Navigating right should move the focus to the next column, dealing correctly with colspans.: assert_equals: expected Element node <td id="r1c2" tabindex="0" colspan="2">r1c2</td> but got Element node <td id="r1c1" tabindex="0">r1c1</td>
+  - Navigating down should move the focus to the right cell on the next row, dealing correctly with colspans.: assert_equals: expected Element node <td id="r2c1" tabindex="0">r2c1</td> but got Element node <td id="r1c1" tabindex="0">r1c1</td>
+  - Navigating left should move to the previous column, dealing correctly with the colspans.: assert_equals: expected Element node <td id="r1c2" tabindex="0" colspan="2">r1c2</td> but got Element node <td id="r1c4" tabindex="0">r1c4</td>
+  - and 1 more
+html/interaction/focus/focusgroup/tentative/grid-navigation/css-table-not-focusgroup.html 1/1
+html/interaction/focus/focusgroup/tentative/grid-navigation/css-table.html 0/1
+  - Tests that grid focusgroups also work on CSS tables (i.e.: 'display: table'). The implementation relies on the layout objects, so the other tests that: assert_equals: expected Element node <div id="r1c2" style="display:table-cell" tabindex="0">r1... but got Element node <div id="r1c1" style="display:table-cell" tabindex="0">r1...
+html/interaction/focus/focusgroup/tentative/grid-navigation/does-not-wrap-or-flow.html 4/4
+html/interaction/focus/focusgroup/tentative/grid-navigation/empty-spaces.html 0/4
+  - Navigating right should move the focus to the next column, dealing correctly with the empty spaces.: assert_equals: expected Element node <td id="r1c4" tabindex="0" rowspan="3">r1c4</td> but got Element node <td id="r3c2" tabindex="0">r3c2</td>
+  - Navigating down should move the focus to the right cell on the next row, dealing correctly with empty spaces.: assert_equals: expected Element node <td id="r4c1" tabindex="0" colspan="5">r4c1</td> but got Element node <td id="r2c3" tabindex="0">r2c3</td>
+  - Navigating left should move to the previous column, dealing correctly with the empty spaces.: assert_equals: expected Element node <td id="r4c6" tabindex="0">r4c6</td> but got Element node <td id="r1c1" tabindex="0" rowspan="2" colspan="2">r1c1</td>
+  - and 1 more
+html/interaction/focus/focusgroup/tentative/grid-navigation/flows-in-both-axes.html 0/4
+  - When on the last column, navigating right should move the focus to first column and next row if the focusgroup flows horizontally.: assert_equals: expected Element node <td id="r2c1" tabindex="0">r2c1</td> but got Element node <td id="r1c3" tabindex="0">r1c3</td>
+  - When on the last row, navigating down should move the focus to first row and next column if the focusgroup flows horizontally.: assert_equals: expected Element node <td id="r1c2" tabindex="0">r1c2</td> but got Element node <td id="r2c1" tabindex="0">r2c1</td>
+  - When on the first column, navigating left should move the focus to last column and previous row if the focusgroup flows horizontally.: assert_equals: expected Element node <td id="r1c3" tabindex="0">r1c3</td> but got Element node <td id="r2c1" tabindex="0">r2c1</td>
+  - and 1 more
+html/interaction/focus/focusgroup/tentative/grid-navigation/grid-grammar-conflicts.html 3/4
+  - A row conflict preserves independent column wrapping: assert_equals: expected Element node <td id="axisConflict1" tabindex="0">1</td> but got Element node <td id="axisConflict3" tabindex="0">3</td>
+html/interaction/focus/focusgroup/tentative/grid-navigation/moves-across-table-sections.html 0/2
+  - Navigating down should move the focus to the next row even when that row is in another section.: assert_equals: expected Element node <td id="r2c1" tabindex="0">r2c1</td> but got Element node <td id="r1c1" tabindex="0">r1c1</td>
+  - Navigating up should move the focus to the previous row even when that row is in another section.: assert_equals: expected Element node <td id="r5c1" tabindex="0">r5c1</td> but got Element node <td id="r6c1" tabindex="0">r6c1</td>
+html/interaction/focus/focusgroup/tentative/grid-navigation/non-table.html 1/1
+html/interaction/focus/focusgroup/tentative/grid-navigation/relayout-before-navigation.html 0/1
+  - Since |item1| removes the middle row on directional input, the grid focusgroup should check for a relayout before navigating to the next row.: assert_equals: expected Element node <td id="item3" tabindex="0">item3</td> but got Element node <td id="item1" tabindex="0" onkeydown="removeMiddleRow()"...
+html/interaction/focus/focusgroup/tentative/grid-navigation/row-flow-only.html 2/4
+  - When on the last column, navigating right should move the focus to first column and next row if the focusgroup flows horizontally.: assert_equals: expected Element node <td id="r2c1" tabindex="0">r2c1</td> but got Element node <td id="r1c3" tabindex="0">r1c3</td>
+  - When on the first column, navigating left should move the focus to last column and previous row if the focusgroup flows horizontally.: assert_equals: expected Element node <td id="r1c3" tabindex="0">r1c3</td> but got Element node <td id="r2c1" tabindex="0">r2c1</td>
+html/interaction/focus/focusgroup/tentative/grid-navigation/row-wrap-and-col-flow.html 0/4
+  - When on the last column, navigating right should move the focus to first column if the focusgroup wraps horizontally.: assert_equals: expected Element node <td id="r1c1" tabindex="0">r1c1</td> but got Element node <td id="r1c3" tabindex="0">r1c3</td>
+  - When on the last row, navigating down should move the focus to first row and next column if the focusgroup flows vertically.: assert_equals: expected Element node <td id="r1c2" tabindex="0">r1c2</td> but got Element node <td id="r2c1" tabindex="0">r2c1</td>
+  - When on the first column, navigating left should move the focus to last column if the focusgroup wraps horizontally.: assert_equals: expected Element node <td id="r1c3" tabindex="0">r1c3</td> but got Element node <td id="r1c1" tabindex="0">r1c1</td>
+  - and 1 more
+html/interaction/focus/focusgroup/tentative/grid-navigation/row-wrap-only.html 2/4
+  - When on the last column, navigating right should move the focus to first column if the focusgroup wraps horizontally.: assert_equals: expected Element node <td id="r1c1" tabindex="0">r1c1</td> but got Element node <td id="r1c3" tabindex="0">r1c3</td>
+  - When on the first column, navigating left should move the focus to last column if the focusgroup wraps horizontally.: assert_equals: expected Element node <td id="r1c3" tabindex="0">r1c3</td> but got Element node <td id="r1c1" tabindex="0">r1c1</td>
+html/interaction/focus/focusgroup/tentative/grid-navigation/rowspan.html 0/4
+  - Navigating right should move the focus to the next column, dealing correctly with rowspans.: assert_equals: expected Element node <td id="r2c2" tabindex="0" rowspan="3">r2c2</td> but got Element node <td id="r2c1" tabindex="0">r2c1</td>
+  - Navigating down should move the focus to the right cell on the next row, dealing correctly with rowspans.: assert_equals: expected Element node <td id="r2c2" tabindex="0" rowspan="3">r2c2</td> but got Element node <td id="r1c2" tabindex="0">r1c2</td>
+  - Navigating left should move to the previous column, dealing correctly with the rowspans.: assert_equals: expected Element node <td id="r2c2" tabindex="0" rowspan="3">r2c2</td> but got Element node <td id="r2c3" tabindex="0">r3c3</td>
+  - and 1 more
+html/interaction/focus/focusgroup/tentative/grid-navigation/simple-case-with-non-focusable-cell-in-the-center.html 0/4
+  - Navigating right should move the focus to the next column, skipping the non-focusable cell.: assert_equals: expected Element node <td id="r2c3" tabindex="0">r2c3</td> but got Element node <td id="r2c1" tabindex="0">r2c1</td>
+  - Navigating down should move the focus to the next row, skipping the non-focusable cell.: assert_equals: expected Element node <td id="r3c2" tabindex="0">r3c2</td> but got Element node <td id="r1c2" tabindex="0">r1c2</td>
+  - Navigating left should move to the previous column, skipping the non-focusable cell.: assert_equals: expected Element node <td id="r2c1" tabindex="0">r2c1</td> but got Element node <td id="r2c3" tabindex="0">r2c3</td>
+  - and 1 more
+html/interaction/focus/focusgroup/tentative/grid-navigation/simple-case.html 0/4
+  - Navigating right should move the focus to the next column.: assert_equals: expected Element node <td id="r1c2" tabindex="0">r1c2</td> but got Element node <td id="r1c1" tabindex="0">r1c1</td>
+  - Navigating down should move the focus to the next row.: assert_equals: expected Element node <td id="r2c1" tabindex="0">r2c1</td> but got Element node <td id="r1c1" tabindex="0">r1c1</td>
+  - Navigating left should move to the previous column.: assert_equals: expected Element node <td id="r1c1" tabindex="0">r1c1</td> but got Element node <td id="r1c2" tabindex="0">r1c2</td>
+  - and 1 more
+html/interaction/focus/focusgroup/tentative/grid-navigation/wraps-in-both-axes.html 0/4
+  - When on the last column, navigating right should move the focus to first column if the focusgroup wraps horizontally.: assert_equals: expected Element node <td id="r1c1" tabindex="0">r1c1</td> but got Element node <td id="r1c3" tabindex="0">r1c3</td>
+  - When on the last row, navigating down should move the focus to first row if the focusgroup wraps vertically.: assert_equals: expected Element node <td id="r1c1" tabindex="0">r1c1</td> but got Element node <td id="r2c1" tabindex="0">r2c1</td>
+  - When on the first column, navigating left should move the focus to last column if the focusgroup wraps horizontally.: assert_equals: expected Element node <td id="r1c3" tabindex="0">r1c3</td> but got Element node <td id="r1c1" tabindex="0">r1c1</td>
+  - and 1 more
+html/interaction/focus/focusgroup/tentative/home-end-keys.optional.html 8/22
+  - Home moves focus to first item in toolbar: assert_equals: expected "tb1" but got "tb2"
+  - End moves focus to last item in toolbar: assert_equals: expected "tb3" but got "tb2"
+  - Home in tablist moves to first item: assert_equals: expected "tl1" but got "tl3"
+  - and 11 more
+html/interaction/focus/focusgroup/tentative/idl-reflection-v2.html 2/6
+  - focusGroupRow IDL attribute on an element without the focusgrouprow content attribute is false: assert_false: expected false got undefined
+  - focusGroupRow IDL attribute reflects presence of the focusgrouprow content attribute as true: assert_true: expected true got undefined
+  - Setting focusGroupRow IDL attribute to true adds the focusgrouprow content attribute: assert_true: expected true got false
+  - and 1 more
+html/interaction/focus/focusgroup/tentative/idl-reflection.html 1/21
+  - focusGroup IDL attribute is a DOMTokenList: assert_true: focusGroup should be a DOMTokenList instance expected true got false
+  - focusGroup.value on element without focusgroup content attribute is the empty string: cannot read property 'value' of undefined
+  - focusGroup.value reflects the focusgroup content attribute value: cannot read property 'value' of undefined
+  - and 17 more
+html/interaction/focus/focusgroup/tentative/none-anywhere-opts-out.html 3/3
+html/interaction/focus/focusgroup/tentative/opt-out-barriers/complex-nested-opt-out.html 2/5
+  - Outer focusgroup navigation skips opted-out subtree: assert_equals: Should navigate to item2 expected Element node <button id="item2" tabindex="0">Item 2</button> but got Element node <button id="item1" tabindex="0">Item 1</button>
+  - Nested focusgroup inside opted-out subtree still works internally: assert_equals: Nested focusgroup should allow forward navigation inside opt-out subtree expected Element node <button id="nested_optout_item2" tabindex="0">Nested in o... but got Element node <button 
+  - Backward outer navigation skips opted-out subtree: assert_equals: Should navigate backward to item3 expected Element node <button id="item3" tabindex="0">Item 3</button> but got Element node <button id="item4" tabindex="0">Item 4 (deeply nested)</b...
+html/interaction/focus/focusgroup/tentative/opt-out-barriers/none-creates-barriers.html 1/3
+  - Navigation should skip elements in opted-out focusgroup subtree: assert_equals: Should navigate to item2 expected Element node <button id="item2" tabindex="0">Item 2</button> but got Element node <button id="item1" tabindex="0">Item 1</button>
+  - Backward navigation should skip elements in opted-out focusgroup subtree: assert_equals: Should navigate to item3 expected Element node <button id="item3" tabindex="0">Item 3</button> but got Element node <button id="item4" tabindex="0">Item 4</button>
+html/interaction/focus/focusgroup/tentative/opt-out-barriers/none-opt-out-direct-child.html 2/3
+  - Directional navigation skips opted-out element: assert_equals: From first, right should move to last expected Element node <button tabindex="0" id="last">Last</button> but got Element node <button tabindex="0" id="first">First</button>
+html/interaction/focus/focusgroup/tentative/reading-flow-navigation/explicit-visual-reordering.html 0/1
+  - Focusgroup navigation should follow explicit visual reordering via CSS order property.: assert_equals: From item2, right should move to item4 expected Element node <span id="item4" tabindex="0">item4 (DOM 4th, visual 2nd)... but got Element node <span id="item2" tabindex="0">item2 (DOM 2
+html/interaction/focus/focusgroup/tentative/reading-flow-navigation/fallback-to-dom-order.html 0/1
+  - Focusgroup navigation should fall back to DOM order when no reading-flow is specified.: assert_equals: From item1, right should move to item2 expected Element node <span id="item2" tabindex="0">item2</span> but got Element node <span id="item1" tabindex="0">item1</span>
+html/interaction/focus/focusgroup/tentative/reading-flow-navigation/flex-visual-order-basic.html 0/1
+  - Focusgroup navigation should respect reading-flow: flex-visual order instead of DOM order.: assert_equals: From item3, right should move to item2 expected Element node <span id="item2" tabindex="0">item2</span> but got Element node <span id="item3" tabindex="0">item3</span>
+html/interaction/focus/focusgroup/tentative/reading-flow-navigation/nested-containers.html 0/1
+  - Focusgroup navigation with nested reading flow containers should follow the visual order.: assert_equals: From item3, right should move to item2 expected Element node <span id="item2" tabindex="0">item2 (DOM 2, inner order 2... but got Element node <span id="item3" tabindex="0">item3 (DOM 3
+html/interaction/focus/focusgroup/tentative/reading-flow-navigation/partial-reordering.html 0/1
+  - Focusgroup navigation with multiple reading-flow containers should follow visual order from CSS reading-flow properties.: assert_equals: From btn1, right should move to btn2 expected Element node <button id="btn2" tabindex="0">Button 2</button> but got Element node <button id="btn1" tabindex="0">Button 1</button>
+html/interaction/focus/focusgroup/tentative/reading-flow-navigation/simple-mixed.html 0/1
+  - Simple mixed reading flow test.: assert_equals: From btn1, right should move to btn2 expected Element node <button id="btn2" tabindex="0">Button 2</button> but got Element node <button id="btn1" tabindex="0">Button 1</button>
+html/interaction/focus/focusgroup/tentative/sequential-navigation/basic-tab-behavior.html 0/3
+  - Tab enters focusgroup at first item in tree order and exits normally: assert_equals: Tab should exit focusgroup to next focusable element expected Element node <div id="after" tabindex="0">After focusgroup</div> but got Element node <span id="item2" tabindex="0">Item 2<
+  - Shift+Tab enters focusgroup at first item in tree order and exits normally: assert_equals: Shift+Tab should enter focusgroup at first item in tree order expected Element node <span id="item1" tabindex="0">Item 1</span> but got Element node <span id="item3" tabindex="0">Item 3
+  - Directional input navigation continues to work normally within focusgroup: assert_equals: Directional input navigation should work within focusgroup expected Element node <span id="item2" tabindex="0">Item 2</span> but got Element node <span id="item1" tabindex="0">Item 1</s
+html/interaction/focus/focusgroup/tentative/sequential-navigation/directional-input-handler-contenteditable.html 1/2
+  - contenteditable: directional navigation TO element works: assert_equals: Right should navigate TO contenteditable expected Element node <div id="target" contenteditable="true" tabindex="0">Edit... but got Element node <button tabindex="0" id="btnBefore">Befo
+html/interaction/focus/focusgroup/tentative/sequential-navigation/directional-input-handler-multi-tab-stop.html 1/4
+  - Tab escape from video element inside focusgroup goes to adjacent item: assert_equals: Right from A should navigate to video expected Element node <video id="vid" controls=""></video> but got Element node <button tabindex="0" id="vid_A" type="button">A</button>
+  - Shift+Tab escape from video element inside focusgroup goes to adjacent item: assert_equals: Left from B should navigate to video expected Element node <video id="vid" controls=""></video> but got Element node <button tabindex="0" id="vid_B" type="button">B</button>
+  - Tab escape from inside video shadow DOM controls reaches adjacent focusgroup item: assert_equals: Right from A should navigate to video expected Element node <video id="vid" controls=""></video> but got Element node <button tabindex="0" id="vid_A" type="button">A</button>
+html/interaction/focus/focusgroup/tentative/sequential-navigation/directional-input-handler-multiple-in-segment.html 0/1
+  - Multiple native directional input handlers each block directional navigation independently: assert_equals: expected Element node <input id="input1" type="text" placeholder="First"></input> but got Element node <button tabindex="0" id="btn1">Button 1</button>
+html/interaction/focus/focusgroup/tentative/sequential-navigation/directional-input-handler-nested-focusgroup.html 0/2
+  - Native directional input handler detection respects nested focusgroup's enabled axes: assert_equals: expected Element node <input id="search" type="text" placeholder="Search"></input> but got Element node <button tabindex="0" id="btn2">Button 2</button>
+  - Directional navigation works in both outer and inner nested focusgroups: assert_equals: expected Element node <button tabindex="0" id="btn4">Button 4</button> but got Element node <button tabindex="0" id="btn1">Button 1</button>
+html/interaction/focus/focusgroup/tentative/sequential-navigation/directional-input-handler-number.html 1/2
+  - number input: directional navigation TO element works: assert_equals: Right should navigate TO number input expected Element node <input id="target" type="number" value="5"></input> but got Element node <button tabindex="0" id="btnBefore">Before</button>
+html/interaction/focus/focusgroup/tentative/sequential-navigation/directional-input-handler-only-item.html 2/2
+html/interaction/focus/focusgroup/tentative/sequential-navigation/directional-input-handler-radio.html 4/5
+  - Directional input can navigate TO radio button (entry): assert_equals: Right should navigate TO radio button (entry allowed) expected Element node <input id="r1" type="radio" name="group" checked=""></input> but got Element node <button tabindex="0" id="bt
+html/interaction/focus/focusgroup/tentative/sequential-navigation/directional-input-handler-range.html 1/2
+  - range input: directional navigation TO element works: assert_equals: Right should navigate TO range input expected Element node <input tabindex="0" id="target" type="range" value="50"><... but got Element node <button tabindex="0" id="btnBefore">Before</
+html/interaction/focus/focusgroup/tentative/sequential-navigation/directional-input-handler-scrollable-container.html 0/3
+  - Horizontal-only scroll container blocks inline axis but allows block axis navigation: assert_equals: Right should navigate to horizontal scroll container expected Element node <div id="t1_hscroll" class="scroll-container horizontal-s... but got Element node <button tabindex="0" id="t1_
+  - Vertical-only scroll container blocks block axis but allows inline axis navigation: assert_equals: Right should navigate to vertical scroll container expected Element node <div id="t2_vscroll" class="scroll-container vertical-scr... but got Element node <button tabindex="0" id="t2_bt
+  - Both-axis scroll container blocks all directional navigation: assert_equals: Right should navigate to both-axis scroll container expected Element node <div id="t3_bothscroll" class="scroll-container both-scro... but got Element node <button tabindex="0" id="t3_b
+html/interaction/focus/focusgroup/tentative/sequential-navigation/directional-input-handler-select.html 1/2
+  - select: directional navigation TO element works: assert_equals: Right should navigate TO select expected Element node <select id="target">     <option>A</option>     <option>B... but got Element node <button tabindex="0" id="btnBefore">Before</butto
+html/interaction/focus/focusgroup/tentative/sequential-navigation/directional-input-handler-tab-escape-adjacency.html 4/4
+html/interaction/focus/focusgroup/tentative/sequential-navigation/directional-input-handler-tab-escape.html 3/4
+  - Directional input can navigate TO native directional input handler (entry): assert_equals: Right should navigate TO native directional input handler (entry allowed) expected Element node <input id="search" type="text" value="Search"></input> but got Element node <button tabin
+html/interaction/focus/focusgroup/tentative/sequential-navigation/directional-input-handler-text.html 1/2
+  - text input: directional navigation TO element works: assert_equals: Right should navigate TO text input expected Element node <input id="target" type="text" value="test"></input> but got Element node <button tabindex="0" id="btnBefore">Before</button>
+html/interaction/focus/focusgroup/tentative/sequential-navigation/directional-input-handler-textarea.html 1/2
+  - textarea: directional navigation TO element works: assert_equals: Right should navigate TO textarea expected Element node <textarea id="target">Content</textarea> but got Element node <button tabindex="0" id="btnBefore">Before</button>
+html/interaction/focus/focusgroup/tentative/sequential-navigation/directional-input-handler-with-explicit-optout.html 2/3
+  - Explicit focusgroup=none excludes element from directional navigation: assert_equals: From btn1, right should move to btn2 expected Element node <button tabindex="0" id="btn2">Button 2</button> but got Element node <button tabindex="0" id="btn1">Button 1</button>
+html/interaction/focus/focusgroup/tentative/sequential-navigation/directional-input-handler-with-priority.html 0/1
+  - Tab entry respects focusgroupstart on native directional input handler: assert_equals: Tab from before should move to search expected Element node <input id="search" type="text" focusgroupstart="" placeho... but got Element node <button tabindex="0" id="btn1">Button 1</bu
+html/interaction/focus/focusgroup/tentative/sequential-navigation/dynamic-changes.html 1/2
+  - Dynamic focusgroupstart changes affect entry element selection: assert_equals: After adding focusgroupstart, new priority is respected expected Element node <span id="item2" tabindex="0" focusgroupstart="">Item 2</... but got Element node <span id="item1" tabindex
+html/interaction/focus/focusgroup/tentative/sequential-navigation/empty-and-non-focusable.html 4/4
+html/interaction/focus/focusgroup/tentative/sequential-navigation/focusgroup-segments.html 1/5
+  - Tab navigation through focusgroup segments - forward direction: assert_equals: Tab from Bold should focus Help (first opted-out element) expected Element node <button tabindex="0" id="help" type="button">Help</button> but got Element node <button tabindex="0" id="
+  - Shift+Tab navigation through focusgroup segments - backward direction: assert_equals: Shift+Tab from Help should focus Bold expected Element node <button tabindex="0" id="bold" type="button" focusgroupst... but got Element node <button tabindex="0" id="italic" type="butt
+  - Directional input navigation treats opted-out elements as if they don't exist: assert_equals: Right should move from Bold to Italic expected Element node <button tabindex="0" id="italic" type="button">Italic</bu... but got Element node <button tabindex="0" id="bold" type="button
+  - and 1 more
+html/interaction/focus/focusgroup/tentative/sequential-navigation/focusgroupstart-shadow-tabindex.html 1/5
+  - Tab into focusgroup with focusgroupstart inside tabindex=-1 shadow host: assert_equals: Tab from inner_before should move to inner_host expected Element node <div id="inner_host" tabindex="-1">        </div> but got Element node <button id="inner_light">inner_light</button
+  - Shift+Tab into focusgroup with focusgroupstart inside tabindex=-1 shadow host: assert_equals: Shift+Tab from inner_after should move to inner_host expected Element node <div id="inner_host" tabindex="-1">        </div> but got Element node <button id="inner_light">inner_light</b
+  - Tab through focusgroup enters at slotted focusgroupstart and exits: assert_equals: Tab from slot_before should move to slot_start expected Element node <button id="slot_start" focusgroupstart="">slot_start</bu... but got Element node <button id="slot_b1">slot_b1</butt
+  - and 1 more
+html/interaction/focus/focusgroup/tentative/sequential-navigation/guaranteed-tab-stop-priority.html 2/5
+  - Element with focusgroupstart is selected as entry element: assert_equals: Entry element is item with focusgroupstart expected Element node <span id="item2" tabindex="0" focusgroupstart="">Item 2 (... but got Element node <span id="item1" tabindex="0">Item 1 (
+  - focusgroupstart works with natively focusable elements: assert_equals: Priority attribute overrides tree order for native focusable elements expected Element node <button tabindex="0" id="btn2" focusgroupstart="">Button ... but got Element node <button tab
+  - Reverse navigation uses same priority algorithm: assert_equals: Reverse navigation respects same priority algorithm expected Element node <span id="item2" tabindex="0" focusgroupstart="">Item 2 (... but got Element node <span id="item3" tabindex="0"
+html/interaction/focus/focusgroup/tentative/sequential-navigation/memory-behavior.html 0/5
+  - Focusgroup with memory remembers last focused item on re-entry: assert_equals: First tab entry should use focusgroupstart element expected Element node <button tabindex="0" id="memory-item2" focusgroupstart=""... but got Element node <button tabindex="0" id="memor
+  - Focusgroup with no-memory does not remember last focused item: assert_equals: Entry should use focusgroupstart element expected Element node <button tabindex="0" id="no-memory-item2" focusgroupstart... but got Element node <button tabindex="0" id="no-memory-item1
+  - Memory behavior with focusgroup segments remembers per-segment: assert_equals: Should enter at focusgroupstart element expected Element node <button tabindex="0" id="seg-item2" focusgroupstart="">Se... but got Element node <button tabindex="0" id="seg-item1">Segme
+  - and 2 more
+html/interaction/focus/focusgroup/tentative/sequential-navigation/nested-focusgroups.html 0/2
+  - Forward Tab navigation through nested focusgroups: assert_equals: Tab moves to second segment of outer focusgroup expected Element node <span id="outer2" tabindex="0">Outer 2</span> but got Element node <span id="inner2" tabindex="0">Inner 2</span>
+  - Reverse Shift+Tab navigation through nested focusgroups: assert_equals: Shift+Tab enters nested focusgroup at focusgroupstart element expected Element node <span id="inner1" tabindex="0" focusgroupstart="">Inner 1... but got Element node <span id="inner2" t
+html/interaction/focus/focusgroup/tentative/sequential-navigation/segment-barrier-tabindex-minus1.html 6/6
+html/interaction/focus/focusgroup/tentative/sequential-navigation/tabindex-minus-one-home-end.optional.html 0/2
+  - Home from tabindex=-1 navigates to first item in focusgroup: assert_equals: Home from tabindex=-1 should move to first keyboard-focusable item expected Element node <button id="first" tabindex="0">First</button> but got Element node <div id="neg" tabindex="-1">
+  - End from tabindex=-1 navigates to last item in focusgroup: assert_equals: End from tabindex=-1 should move to last keyboard-focusable item expected Element node <button id="last" tabindex="0">Last</button> but got Element node <div id="neg" tabindex="-1">Nega
+html/interaction/focus/focusgroup/tentative/sequential-navigation/tabindex-minus-one-tab-escape.html 2/8
+  - Tab from tabindex=-1 exits focusgroup when focusgroupstart is present: assert_equals: Tab from tabindex=-1 should exit the focusgroup, not land on focusgroupstart entry expected Element node <button id="after1" tabindex="0">After</button> but got Element node <button id=
+  - Shift+Tab from tabindex=-1 exits focusgroup when focusgroupstart is present: assert_equals: Shift+Tab from tabindex=-1 should exit the focusgroup backward expected Element node <button id="before1" tabindex="0">Before</button> but got Element node <button id="a1" tabindex="0">
+  - Tab from tabindex=-1 exits focusgroup without focusgroupstart: assert_equals: Tab from tabindex=-1 should exit the focusgroup (no focusgroupstart) expected Element node <button id="after2" tabindex="0">After</button> but got Element node <button id="b2" tabindex=
+  - and 3 more
+html/interaction/focus/focusgroup/tentative/shadow/shadow-items-basic.html 0/1
+  - Shadow host focusgroup scopes shadow root items for navigation: assert_equals: Advance to item2 expected Element node <button id="item2" tabindex="0">Two</button> but got Element node <button id="item1" tabindex="0">One</button>
+html/interaction/focus/focusgroup/tentative/shadow/shadow-nested-scope.html 0/1
+  - Nested shadow focusgroup is isolated from outer scope navigation: assert_equals: Outer navigation skips inner shadow scope expected Element node <button id="outer2" tabindex="0">Outer 2</button> but got Element node <button id="outer1" tabindex="0">Outer 1</button>
+html/interaction/focus/focusgroup/tentative/shadow/shadow-reattach.html 0/1
+  - Moving a shadow host preserves its descendant focusgroup: assert_equals: expected Element node <button id="second" tabindex="0">Second</button> but got Element node <button id="first" tabindex="0">First</button>
+html/interaction/focus/focusgroup/tentative/top-layer-dialog-excluded.html 0/1
+  - Modal dialog's own focusgroup navigates in both directions while in the top layer: assert_equals: From dlg_x, right should move to dlg_y expected Element node <button id="dlg_y">Y</button> but got Element node <button id="dlg_x">X</button>
+html/interaction/focus/focusgroup/tentative/top-layer-dynamic-exclusion.html 1/6
+  - Top-layer exclusion is dynamic: show and hide cycles: assert_equals: With hidden popover, arrow right should go A to B expected Element node <button id="b">B</button> but got Element node <button id="a">A</button>
+  - Wrapping navigation skips shown popover subtree: assert_equals: From a, right should move to b expected Element node <button id="b">B</button> but got Element node <button id="a">A</button>
+  - Home and End keys skip shown popover subtree: assert_equals: End should skip shown popover and land on B expected Element node <button id="b">B</button> but got Element node <button id="a">A</button>
+  - and 2 more
+html/interaction/focus/focusgroup/tentative/top-layer-inner-focusgroup.html 0/3
+  - Popover with own focusgroup is excluded from ancestor arrow navigation: assert_equals: Outer focusgroup arrow should skip popover with own focusgroup expected Element node <button id="outer_b">B</button> but got Element node <button id="outer_a">A</button>
+  - Inner focusgroup on a shown popover operates independently: assert_equals: From inner_x, right should move to inner_y expected Element node <button id="inner_y">Y</button> but got Element node <button id="inner_x">X</button>
+  - Focusable top-layer element with own focusgroup is not an outer entry: assert_equals: From focusable_outer_a, right should move to focusable_outer_b expected Element node <button id="focusable_outer_b">B</button> but got Element node <button id="focusable_outer_a">A</but
+html/interaction/focus/focusgroup/tentative/top-layer-popover-excluded.html 1/6
+  - Arrow navigation skips a shown popover in ancestor focusgroup: assert_equals: From before_pop, right should move to after_pop expected Element node <button id="after_pop">After</button> but got Element node <button id="before_pop">Before</button>
+  - Popover as the first focusgroup child does not break Home/arrow navigation: assert_equals: From first_a, right should move to first_b expected Element node <button id="first_b">B</button> but got Element node <button id="first_a">A</button>
+  - Open popover splits an ancestor focusgroup into two segments: assert_equals: Tab from seg_a should move to seg_x expected Element node <button id="seg_x">X</button> but got Element node <button id="seg_b">B</button>
+  - and 2 more
+html/interaction/focus/focusgroup/tentative/top-layer-popover-invoker.html 5/7
+  - Arrow keys skip a popover opened by a focusgroup-item invoker: assert_equals: From before, right should move to invoker expected Element node <button id="invoker" popovertarget="pop">Invoker</button> but got Element node <button id="before">Before</button>
+  - Tab from a focusgroup-item invoker enters the open popover: assert_equals: Tab from pop_last should move to outside expected Element node <button id="outside">Outside</button> but got Element node <button id="after">After</button>
+html/interaction/focus/focusgroup/tentative/untraversable-tabindex-minus-one.html 0/3
+  - Elements with tabindex=-1 participate in focusgroup navigation when focused, but are skipped relative to other items.: assert_equals: Right from tabindex=-1 item should move to next item expected Element node <button tabindex="0" id="b3">Button 3</button> but got Element node <div id="b2" tabindex="-1">Button 2</div>
+  - Navigation respects bounds when edges are tabindex=-1.: assert_equals: Right from start (tabindex=-1) should go to mid expected Element node <button tabindex="0" id="mid">Mid</button> but got Element node <div id="start" tabindex="-1">Start</div>
+  - Wrapping logic skips items with tabindex=-1.: assert_equals: Wrapping forward should skip w4 and w1 (tabindex=-1) and land on w2 expected Element node <button tabindex="0" id="w2">W2</button> but got Element node <button tabindex="0" id="w3">W3</
+html/interaction/focus/processing-model/blur-non-focusable.html 2/3
+  - blur() on a focused textarea made non-focusable: hidden ancestor with layout flush: assert_equals: The textarea has no layout boxes expected 0 but got 1
+html/interaction/focus/processing-model/focus-fixup-rule-one-no-dialogs.html 1/8
+  - #button1: assert_equals: activeElement shouldn't have changed yet (ResizeObserver) expected Element node <button id="button1" disabled="">Button 1</button> but got Element node <body><div>   <button id="button1
+  - #button2: assert_equals: activeElement shouldn't have changed yet (ResizeObserver) expected Element node <button id="button2" hidden="">Button 2</button> but got Element node <body><div>   <button id="button1" 
+  - #button4: assert_equals: activeElement shouldn't have changed yet (ResizeObserver) expected Element node <button id="button4">Button 4</button> but got Element node <body><div>   <button id="button1" disabled="
+  - and 4 more
+html/interaction/focus/processing-model/focusVisible-already-focused.html 0/2
+  - focus({ focusVisible: true }) on the already focused element: assert_false: focusVisible: true on the focused element doesn't indicate focus expected false got true
+  - focus({ focusVisible: false }) on the already focused element: assert_true: focusVisible: false on the focused element doesn't stop indicating focus expected true got false
+html/interaction/focus/processing-model/focusVisible.html 4/5
+  - FocusOptions.focusVisible: #contenteditable: assert_equals: :focus-visible expected true but got false
+html/interaction/focus/processing-model/legend-focusable.html 1/1
+html/interaction/focus/processing-model/legend.html 1/1
+html/interaction/focus/processing-model/preventScroll-nested-scroll-elements.html 1/1
+html/interaction/focus/processing-model/preventScroll-textarea.html 1/1
+html/interaction/focus/processing-model/preventScroll.html 7/7
+html/interaction/focus/processing-model/textarea-scroll-selection.html 1/1
+html/interaction/focus/sequential-focus-navigation-after-disabled.html 0/1
+  - Tab after disabling a focused button moves focus to the next focusable element: assert_equals: Tab should move focus to the next element after the disabled button expected Element node <button id="third" tabindex="3">Third</button> but got Element node <button id="first" tabindex
+html/interaction/focus/sequential-focus-navigation-and-the-tabindex-attribute/focus-tabindex-default-value.html 2/2
+html/interaction/focus/sequential-focus-navigation-and-the-tabindex-attribute/focus-tabindex-negative.html 1/1
+html/interaction/focus/sequential-focus-navigation-and-the-tabindex-attribute/focus-tabindex-order.html 1/1
+html/interaction/focus/sequential-focus-navigation-and-the-tabindex-attribute/focus-tabindex-positive.html 1/1
+html/interaction/focus/sequential-focus-navigation-and-the-tabindex-attribute/focus-tabindex-zero.html 1/1
+html/interaction/focus/sequential-focus-navigation-and-the-tabindex-attribute/tabindex-getter-frame.html 8/8
+html/interaction/focus/sequential-focus-navigation-and-the-tabindex-attribute/tabindex-getter.html 117/120
+  - svg a.tabIndex should return 0 by default: assert_equals: expected 0 but got -1
+  - summary#secondsummary.tabIndex should return -1 by default: assert_equals: expected -1 but got 0
+  - div[contenteditable].tabIndex should return -1 by default: assert_equals: expected -1 but got 0
+html/interaction/focus/tab-table-caption.html 6/6
+html/interaction/focus/tabindex-focus-flag.html 35/35
+html/interaction/focus/the-autofocus-attribute/autofocus-area.html 0/1
+  - autofocus works on area element: assert_equals: expected Element node <area id="myarea" shape="circle" coords="100,100,80" href... but got Element node <body><map name="mymap">   <area id="myarea" shape="circl...
+html/interaction/focus/the-autofocus-attribute/autofocus-dialog.html 0/2
+  - <dialog> can contain autofocus, without stopping page autofocus content from working: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'addEventListener' of null"
+  - <dialog>-contained autofocus element gets focused when the dialog is shown: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'addEventListener' of null"
+html/interaction/focus/the-autofocus-attribute/autofocus-in-not-fully-active-document.html 1/1
+html/interaction/focus/the-autofocus-attribute/autofocus-not-processed-when-top-document-has-focused-element.html 1/1
+html/interaction/focus/the-autofocus-attribute/autofocus-on-stable-document.html 1/1
+html/interaction/focus/the-autofocus-attribute/document-with-fragment-empty.html 0/2
+  - Autofocus elements in iframed documents with empty fragments should work.: assert_equals: Autofocus elements in iframes should be focused. expected Element node <iframe src="resources/frame-with-autofocus-element.html#... but got Element node <body><iframe src="resources/fra
+  - Autofocus elements in top-level browsing context's documents with empty fragments should work.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'addEventListener' of null"
+html/interaction/focus/the-autofocus-attribute/document-with-fragment-nonexistent.html 0/2
+  - Autofocus elements in iframed documents with non-existent fragments should work.: assert_equals: Autofocus elements in iframes should be focused. expected Element node <iframe src="resources/frame-with-autofocus-element.html#... but got Element node <body><iframe src="resources/fra
+  - Autofocus elements in top-level browsing context's documents with non-existent fragments should work.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'addEventListener' of null"
+html/interaction/focus/the-autofocus-attribute/document-with-fragment-removed-target.html 0/1
+  - Autofocus should be skipped when the target element has been removed from the document.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'addEventListener' of null"
+html/interaction/focus/the-autofocus-attribute/document-with-fragment-top.html 0/2
+  - Autofocus elements in iframed documents with "top" fragments should work.: assert_equals: Autofocus elements in iframes should be focused. expected Element node <iframe src="resources/frame-with-autofocus-element.html#... but got Element node <body><iframe src="resources/fra
+  - Autofocus elements in top-level browsing context's documents with "top" fragments should work.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'addEventListener' of null"
+html/interaction/focus/the-autofocus-attribute/document-with-fragment-valid.html 1/3
+  - Autofocus elements in iframed documents with URL fragments should be skipped.(a element): assert_true: expected true got false
+  - Autofocus elements in top-level browsing context's documents with URL fragments should be skipped.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'addEventListener' of null"
+html/interaction/focus/the-autofocus-attribute/first-reconnected.html 1/1
+html/interaction/focus/the-autofocus-attribute/first-when-later-but-before.html 1/1
+html/interaction/focus/the-autofocus-attribute/first-when-later.html 1/1
+html/interaction/focus/the-autofocus-attribute/first.html 1/1
+html/interaction/focus/the-autofocus-attribute/focusable-area-in-top-document.html 0/1
+  - If topDocument's focused area is not topDocument, autofocus is not processed.: assert_equals: Prereq: IFRAME should be focused expected Element node <iframe srcdoc="<input><script>document.querySelector('in... but got Element node <body><iframe srcdoc="&lt;input&gt;&lt;script&gt
+html/interaction/focus/the-autofocus-attribute/no-autofocus-on-changing-input-type.html 1/1
+html/interaction/focus/the-autofocus-attribute/no-cross-origin-autofocus.html 0/1 [timeout]
+  - Autofocus shouldn't work in cross-origin iframe: Test timed out
+html/interaction/focus/the-autofocus-attribute/no-sandboxed-automatic-features.html 1/1
+html/interaction/focus/the-autofocus-attribute/not-on-first-task.html 1/1
+html/interaction/focus/the-autofocus-attribute/queue-non-focusable.html 1/1
+html/interaction/focus/the-autofocus-attribute/same-origin-autofocus.html 0/1 [timeout]
+  - Autofocus should not work in the same origin grand child iframe: Test timed out
+html/interaction/focus/the-autofocus-attribute/skip-another-top-level-browsing-context.html 0/1
+  - Autofocus elements queued in another top-level browsing context's documents should be skipped.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'addEventListener' of null"
+html/interaction/focus/the-autofocus-attribute/skip-non-focusable.html 1/1
+html/interaction/focus/the-autofocus-attribute/skip-not-fully-active.html 1/1
+html/interaction/focus/the-autofocus-attribute/spin-by-blocking-style-sheet.html 1/1
+html/interaction/focus/the-autofocus-attribute/supported-elements.html 0/6
+  - Contenteditable element should support autofocus: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'addEventListener' of null"
+  - Element with tabindex should support autofocus: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'addEventListener' of null"
+  - Non-HTMLElement should not support autofocus: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'addEventListener' of null"
+  - and 3 more
+html/interaction/focus/the-autofocus-attribute/update-the-rendering.html 0/1 [error: Test named '\"Flush autofocus candidates\" should be happen before a scroll event and animation frame callbacks' specified 1 'cleanup' function, and 1 failed.]
+  - "Flush autofocus candidates" should be happen before a scroll event and animation frame callbacks: cannot read property 'addEventListener' of null
