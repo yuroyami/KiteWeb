@@ -129,6 +129,71 @@ assign(out, {
   broadcast(name, text, bytes) { cast(name, () => unpack(text, bytes)[0], null); },
 });
 
+// ---- Windows that other pages show ----
+
+// Another page has a script engine of its own, so its window is an object that knows the few things which the web allows
+// between origins, also when the origin is the same.
+const closed = () => { throw err('SecurityError', 'Failed to read a property from a window of another page: only messages go between them.'); };
+const QUIET = new Set(['then', Symbol.toStringTag, Symbol.hasInstance, Symbol.isConcatSpreadable]);
+const guarded = own => new Proxy(create(null), {
+  get(_, k) { if (k in own) return own[k]; if (QUIET.has(k)) return undefined; closed(); },
+  set(_, k, v) { const d = getOwnPropertyDescriptor(own, k); if (!d?.set) closed(); own[k] = v; return true; },
+  has(_, k) { if (k in own) return true; if (QUIET.has(k)) return false; closed(); },
+  deleteProperty: closed, defineProperty: closed, getPrototypeOf: () => null, setPrototypeOf: (_, p) => p === null, preventExtensions: () => false,
+  ownKeys: () => [], getOwnPropertyDescriptor: (_, k) => { if (k in own || !QUIET.has(k)) closed(); },
+});
+const remotes = new WeakSet();
+function remoteWindow(id) {
+  let gone = false;
+  const go = v => { const p = H.url(str(v), H.base()); if (!p) throw err('SyntaxError', `'${v}' is not a valid URL.`); link.send('go', p[0]); };
+  const link = newLink(id, (kind, text, bytes) => {
+    if (kind === 'closed') { gone = true; links.delete(id); return; }
+    if (kind !== 'post') return;
+    const i = text.indexOf('\n'), origin = text.slice(0, i);
+    let data, ports;
+    try { [data, ports] = unpack(text.slice(i + 1), bytes, link); } catch { fireAt(G, new MessageEvent('messageerror', { origin })); return; }
+    fireAt(G, messageEvent(data, { ports, origin, source: self }));
+  });
+  const location = guarded({ replace: v => go(v), get href() { return closed(); }, set href(v) { go(v); } });
+  const own = {
+    postMessage(message, target, transfer) {
+      need(1, arguments, "postMessage' on 'Window");
+      if (isObject(target)) { transfer = target.transfer; target = target.targetOrigin; }
+      const [text, bytes] = messageOf('Window', message, transfer === undefined ? undefined : [...transfer], link), mine = H.source().origin;
+      if (!gone) link.send('post', `${originOf(target)}\n${mine}\n${text}`, bytes);
+    },
+    close() { if (id > 0) { gone = true; link.send('end'); } }, focus() {}, blur() {},
+    get closed() { return gone; }, get location() { return location; }, set location(v) { go(v); },
+    length: 0, opener: null, get self() { return self; }, get window() { return self; }, get frames() { return self; }, get top() { return self; }, get parent() { return self; },
+  };
+  const self = guarded(own);
+  remotes.add(self);
+  return self;
+}
+if (!H.isWorker()) {
+  let opener = H.hasOpener() ? remoteWindow(0) : null;
+  const named = new Map();
+  mix(G, {
+    get opener() { return opener; },
+    set opener(v) { if (v === null) opener = null; else defineProperty(G, 'opener', { value: v, writable: true, enumerable: true, configurable: true }); },
+    open(url = '', target = '_blank', features = '') {
+      url = well(url); target = well(target) || '_blank'; features = well(features);
+      const p = url === '' ? null : H.url(url, H.base());
+      if (url !== '' && !p) throw err('SyntaxError', `Unable to open a window with invalid URL '${url}'.`);
+      const words = new Map(features.toLowerCase().split(/[\s,]+/).filter(x => x).map(x => { const [k, v = ''] = x.split('='); return [k, !['0', 'no', 'false'].includes(v)]; }));
+      const isAlone = !!(words.get('noopener') || words.get('noreferrer'));
+      const here = H.frameNamed(target);
+      if (here) { if (p) here.location = p[0]; return isAlone ? null : here; }
+      const old = named.get(target);
+      if (old && !old.closed && !isAlone) { if (p) old.location = p[0]; return old; }
+      const free = H.mayOpen(), id = isAlone || !free ? 0 : H.newLink(), w = id ? remoteWindow(id) : null;
+      H.openWindow(p ? p[0] : 'about:blank', target, features, id);
+      if (w && !/^_blank$/i.test(target)) named.set(target, w);
+      return w;
+    },
+  });
+}
+
 // ---- Workers ----
 
 const messageOf = (what, message, options, link) => { const t = transferOf(options), [data, ports] = clone(message, t); return pack(data, ports, link); };

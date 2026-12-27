@@ -79,6 +79,8 @@ public class KiteWebViewOptions(
     public val question: @Composable (KiteWebQuestion) -> Unit = { KiteWebQuestionPopup(it) },
     /** Stands above a page of a stranger, and has to show its host. */
     public val bar: @Composable (KiteWebViewState) -> Unit = { KiteWebBar(it) },
+    /** Shows a window that the page opened after a tap, for a payment or a sign-in, above the page. `page.close()` ends it. */
+    public val window: @Composable (KiteWebViewState) -> Unit = { KiteWebWindow(it) },
 )
 
 /**
@@ -99,11 +101,15 @@ public fun KiteWebView(state: KiteWebViewState, modifier: Modifier = Modifier, o
     val chosen = fills.map { it.address to it.selector }
     LaunchedEffect(state, chosen) { state.page.fill(chosen) }
     val isForeign = state.state.isForeign
+    val windows by state.page.windows.collectAsState()
+    val highest = LocalWindowInfo.current.containerSize.height
     // The bar first, and the page takes what is left. A column cannot do that when nothing limits its height.
-    Layout(contents = listOf({ if (isForeign) options.bar(state) }, { Page(state, Modifier, options, fills) }), modifier = modifier) { (bar, page), c ->
+    Layout(contents = listOf({ if (isForeign) options.bar(state) }, { Page(state, Modifier, options, fills) }, { for (w in windows) key(w) { options.window(remember { KiteWebViewState(w) }) } }), modifier = modifier) { (bar, page, sheets), c ->
         val top = bar.map { it.measure(c.copy(minHeight = 0)) }; val h = top.sumOf { it.height }
         val body = page.map { it.measure(Constraints(c.minWidth, c.maxWidth, (c.minHeight - h).coerceAtLeast(0), if (c.hasBoundedHeight) (c.maxHeight - h).coerceAtLeast(0) else Constraints.Infinity)) }
-        layout(body.maxOfOrNull { it.width } ?: c.minWidth, h + body.sumOf { it.height }) { var y = 0; for (p in top + body) { p.place(0, y); y += p.height } }
+        val width = body.maxOfOrNull { it.width } ?: c.minWidth; val height = h + body.sumOf { it.height }
+        val over = sheets.map { it.measure(Constraints.fixed(width, if (c.hasBoundedHeight || highest <= 0) height else minOf(height, highest))) }
+        layout(width, height) { var y = 0; for (p in top + body) { p.place(0, y); y += p.height }; for (p in over) p.place(0, 0) }
     }
     val questions by state.page.questions.collectAsState()
     questions.firstOrNull()?.let { q -> key(q) { options.question(q) } }

@@ -26,6 +26,7 @@ public final class io/github/yuroyami/kiteweb/host/KiteWebConfig {
 	public final fun getMaker ()Lio/github/yuroyami/kiteweb/protocol/PageHalfMaker;
 	public final fun getPageMemory ()J
 	public final fun getScriptMemory ()I
+	public final fun getWindowsNeedNoTap ()Z
 	public final fun insecure (Ljava/lang/String;)V
 	public final fun loader (Lio/github/yuroyami/kiteweb/host/KiteWebLoader;)V
 	public final fun log (Lkotlin/jvm/functions/Function1;)V
@@ -41,6 +42,7 @@ public final class io/github/yuroyami/kiteweb/host/KiteWebConfig {
 	public final fun setMaker (Lio/github/yuroyami/kiteweb/protocol/PageHalfMaker;)V
 	public final fun setPageMemory (J)V
 	public final fun setScriptMemory (I)V
+	public final fun setWindowsNeedNoTap (Z)V
 	public final fun site (Ljava/lang/String;Z)V
 }
 
@@ -157,7 +159,7 @@ public final class io/github/yuroyami/kiteweb/host/KiteWebPage : java/lang/AutoC
 	public final fun getQuestions ()Lkotlinx/coroutines/flow/StateFlow;
 	public final fun getRefusals ()Lkotlinx/coroutines/flow/SharedFlow;
 	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
-	public final fun getWindows ()Lkotlinx/coroutines/flow/SharedFlow;
+	public final fun getWindows ()Lkotlinx/coroutines/flow/StateFlow;
 	public final fun isPinned ()Z
 	public final fun load (Ljava/lang/String;)V
 	public final fun loadHtml (Ljava/lang/String;Ljava/lang/String;)V
@@ -308,6 +310,7 @@ public abstract interface class io/github/yuroyami/kiteweb/host/LoadSocket {
 	public abstract fun close (ILjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getCloseCode ()I
 	public fun getCloseReason ()Ljava/lang/String;
+	public fun getHeaders ()Ljava/util/List;
 	public abstract fun getProtocol ()Ljava/lang/String;
 	public abstract fun receive (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun send (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -317,6 +320,7 @@ public abstract interface class io/github/yuroyami/kiteweb/host/LoadSocket {
 public final class io/github/yuroyami/kiteweb/host/LoadSocket$DefaultImpls {
 	public static fun getCloseCode (Lio/github/yuroyami/kiteweb/host/LoadSocket;)I
 	public static fun getCloseReason (Lio/github/yuroyami/kiteweb/host/LoadSocket;)Ljava/lang/String;
+	public static fun getHeaders (Lio/github/yuroyami/kiteweb/host/LoadSocket;)Ljava/util/List;
 }
 
 public final class io/github/yuroyami/kiteweb/host/LoaderKt {

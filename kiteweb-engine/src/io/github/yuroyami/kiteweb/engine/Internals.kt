@@ -383,5 +383,5 @@ private fun Window.followLink(e: KiteElement) {
     if (e.attribute("download") != null) { page.host.send(FromPage.Download(address, e.attribute("download").orEmpty(), null)); return }
     val target = e.attribute("target").orEmpty()
     val w = page.frames.named(this, target)
-    if (w != null && page.clickModifiers and (2 or 8) == 0) w.navigate(address, byPerson = page.isPerson) else page.host.send(FromPage.OpenWindow(address, e.attribute("target").orEmpty(), ""))
+    if (w != null && page.clickModifiers and (2 or 8) == 0) w.navigate(address, byPerson = page.isPerson) else page.host.send(FromPage.OpenWindow(address, e.attribute("target").orEmpty(), "", 0))
 }

@@ -310,9 +310,10 @@ public final class io/github/yuroyami/kiteweb/protocol/FromPage$Navigate : io/gi
 }
 
 public final class io/github/yuroyami/kiteweb/protocol/FromPage$OpenWindow : io/github/yuroyami/kiteweb/protocol/FromPage {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
 	public final fun getFeatures ()Ljava/lang/String;
+	public final fun getLink ()I
 	public final fun getName ()Ljava/lang/String;
 	public final fun getUrl ()Ljava/lang/String;
 	public fun toBytes ()[B

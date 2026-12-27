@@ -69,6 +69,25 @@ public fun KiteWebBar(state: KiteWebViewState, modifier: Modifier = Modifier) {
         Spacer(Modifier.fillMaxWidth().height(1.dp).background(i.line))
     }
 }
+
+/**
+ * A window that a page opened, as a sheet above that page. It has a line of its own to close it, and below that the page with
+ * its bar. The two pages can talk to each other, which a sign-in at another site needs.
+ */
+@Composable
+public fun KiteWebWindow(state: KiteWebViewState, modifier: Modifier = Modifier, options: KiteWebViewOptions = KiteWebViewOptions()) {
+    val i = ink(); val s = state.state
+    PageBack(true) { state.page.close() }
+    Column(modifier.fillMaxSize().background(Color(0x66000000)).clickable(null, null) { state.page.close() }.padding(top = 16.dp)) {
+        Column(Modifier.fillMaxSize().clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)).background(i.ground).clickable(null, null) {}) {
+            Row(Modifier.fillMaxWidth().height(44.dp), verticalAlignment = Alignment.CenterVertically) {
+                Words(s.title.ifEmpty { shortHost(s.host) }, i.text, Modifier.weight(1f).padding(horizontal = 16.dp), lines = 1, weight = FontWeight.Medium)
+                Sign("Close", i.text, true, { state.page.close() }) { moveTo(0.3f, 0.3f); lineTo(0.7f, 0.7f); moveTo(0.7f, 0.3f); lineTo(0.3f, 0.7f) }
+            }
+            KiteWebView(state, Modifier.fillMaxWidth().weight(1f), options)
+        }
+    }
+}
 internal fun shortHost(h: String): String = if (h.length <= 40) h else "…" + h.takeLast(39)
 
 @Composable

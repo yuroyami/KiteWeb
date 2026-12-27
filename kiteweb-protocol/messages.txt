@@ -57,7 +57,7 @@ Loading(state: Int) # 0 the page began to load, 1 the tree is complete, 2 everyt
 ContentSize(width: Float, height: Float) # The size of the whole page.
 Navigate(url: String, target: String, method: String, body: Bytes?, contentType: String, isReplacing: Boolean, byPerson: Boolean, referrer: String) # The page wants to go to another address.
 Traverse(delta: Int) # history.back and its relatives, beyond the entries of this document.
-OpenWindow(url: String, name: String, features: String) # window.open, or a link for a new tab.
+OpenWindow(url: String, name: String, features: String, link: Int) # window.open, or a link for a new tab. The link is the number under which the page talks to that window with Worker messages, or 0. In the window itself, the number of its opener is 0.
 CloseWindow() # window.close.
 Console(level: String, text: String, url: String, line: Int) # A line for the console.
 Uncaught(message: String, url: String, line: Int, stack: String) # An error that no script caught.

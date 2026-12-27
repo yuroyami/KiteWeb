@@ -6,6 +6,7 @@ import io.github.yuroyami.kiteweb.base.*
 import io.github.yuroyami.kiteweb.engine.EnginePages
 import io.github.yuroyami.kiteweb.protocol.*
 import io.github.yuroyami.kiteweb.testkit.SystemFonts
+import io.github.yuroyami.kiteweb.protocol.ToPage
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import java.nio.file.Files
@@ -70,6 +71,35 @@ class PageTest {
     }
 
     /** What the app gives belongs to an address. A redirect to a stranger leaves nothing of it. */
+    /** A sign-in at another site, in a window that answers the page and then closes itself. */
+    @Test fun signInWindow() = test {
+        val net = Servers { r -> when (r.url) {
+            "https://login.example/" -> html("<title>login</title><script>addEventListener('message', e => { e.source.postMessage({ token: e.data + 1, from: e.origin, name }, e.origin); }); opener.postMessage('ready', 'app://shop'); opener.postMessage('lost', 'https://other.example')</script>")
+            "https://shy.example/" -> Servers.Reply(200, "<title>-</title><script>document.title = String(opener)</script>", "Content-Type" to "text/html", "Cross-Origin-Opener-Policy" to "same-origin")
+            else -> html("<title>other</title>")
+        } }
+        val e = engine(net) { app("shop", "/index.html") { "<body onclick='run()'>shop".encodeToByteArray() }; site("https://login.example", scripts = true); site("https://shy.example", scripts = true) }
+        val p = e.newPage(); val r = p.on("app://shop")
+        val shown = launch { p.windows.collect { } }; yield()
+        p.load("app://shop/"); p.awaitLoaded()
+        suspend fun tap() { for (k in listOf("down", "up")) p.send(ToPage.Pointer(k, 1, "mouse", 15f, 15f, 0, if (k == "down") 1 else 0, 0.5f, 0, 1)); r.evaluate<Int>("0") }
+        // Without a tap there is no window.
+        assertEquals("null", r.evaluateJson("open('https://login.example/')")); assertEquals(0, p.windows.value.size)
+        r.evaluate<Int>("window.got = []; window.run = () => { window.w = open('https://login.example/', 'login'); }; onmessage = e => { got.push(e.data); if (e.data === 'ready') w.postMessage(41, 'https://login.example'); else done(got) }; window.all = new Promise(d => window.done = d); 0")
+        tap()
+        assertEquals("""["ready",{"token":42,"from":"app://shop","name":"login"}]""", r.evaluateJson("all"))
+        val w = p.windows.value.single(); assertTrue(w.state.value.url.startsWith("https://login.example/"))
+        assertEquals("""[false,"SecurityError",null]""", r.evaluateJson("(() => { let n; try { w.document } catch (e) { n = e.name } return [w.closed, n, open('https://login.example/', 'x', 'noopener')] })()"))
+        runCatching { w.on("https://login.example").evaluateJson("close()") }; p.windows.first { l -> w !in l }
+        assertEquals("true", r.evaluateJson("new Promise(d => { const i = setInterval(() => { if (w.closed) { clearInterval(i); d(true) } }, 5) })"))
+        // A page can refuse to know who opened it.
+        for (x in p.windows.value) x.close(); p.windows.first { it.isEmpty() }
+        r.evaluate<Int>("window.run = () => { window.w = open('https://shy.example/') }; 0"); tap()
+        assertEquals("null", p.windows.first { it.size == 1 }.single().state.first { it.title == "null" }.title)
+        assertEquals("true", r.evaluateJson("w.closed"))
+        shown.cancel(); e.close()
+    }
+
     @Test fun giftsStayAtHome() = test {
         val net = Servers { r -> when { r.url == "https://own.example/out" -> Servers.Reply(302, "", "Location" to "https://evil.example/"); r.url.startsWith("https://own.example/") -> html("own"); r.url == "https://evil.example/" -> html("<title>evil</title><script>document.title = typeof kite + ' ' + Object.keys(window).includes('kite')</script>"); else -> null } }
         val e = engine(net) { site("https://own.example", scripts = true) }

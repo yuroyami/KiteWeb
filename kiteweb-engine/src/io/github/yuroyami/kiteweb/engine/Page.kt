@@ -66,6 +66,10 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     internal val painter = Sender(this)
     /** The view shows the page, so frames go to the host. */
     internal var paints = false
+    /** Whether a page opened this one and may talk to it. */
+    internal var hasOpener = false; private set
+    /** Windows open without a tap, which only tests want. */
+    internal var opensFreely = false; private set
     /** A person did what happens now, and held these keys. */
     internal var isPerson = false
     internal var clickModifiers = 0
@@ -410,7 +414,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     private fun open(m: ToPage.Open) {
         check(top == null) { "a page opens one address" }
         scriptsAllowed = m.scripts
-        paints = "\"paints\":true" in m.options
+        paints = "\"paints\":true" in m.options; hasOpener = "\"opener\":true" in m.options; opensFreely = "\"windows\":true" in m.options
         Regex("\"media\":\"([^\"]*)\"").find(m.options)?.let { val (a, b, tap) = it.groupValues[1].split('|'); medias.kinds = MediaKinds(a.split(' ').toSet(), b.split(' ').toSet(), tap == "tap") }
         val worker = Regex("\"worker\":\"([a-z ]+)\"").find(m.options)?.groupValues?.get(1).orEmpty()
         val window = Window(this, KiteDocument.empty().also { it.url = m.url }, m.name, m.referrer, worker)

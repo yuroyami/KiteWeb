@@ -199,8 +199,6 @@ internal fun Behaviours.windows() {
     get<Window>("Window.top") { it.page.top }
     get<Window>("Window.parent") { it.parent ?: it }
     get<Window>("Window.document") { it.document }
-    get<Window>("Window.opener") { null }
-    set<Window>("Window.opener") { _, _ -> }
     get<Window>("Window.frameElement") { it.frame }
     get<Window>("Window.length") { it.children.size }
     get<Window>("Window.closed") { it.isClosed }
@@ -227,13 +225,9 @@ internal fun Behaviours.windows() {
         if (w.origin.isOpaque) throw ScriptError("SecurityError", "Access is denied for this document.")
         w.page.storage(area, w.origin.toString())
     }
-    on<Window>("Window.close") { w, _ -> w.page.host.send(FromPage.CloseWindow()) }
+    on<Window>("Window.close") { w, _ -> if (w === w.page.top) w.page.host.send(FromPage.CloseWindow()) }
     on<Window>("Window.stop") { w, _ -> w.parser?.abort() }
     for (n in listOf("focus", "blur", "print", "moveTo", "moveBy", "resizeTo", "resizeBy", "captureEvents", "releaseEvents")) on<Window>("Window.$n") { _, _ -> Undefined }
-    on<Window>("Window.open") { w, c ->
-        val address = if (c.has(0)) c.text(0) else ""
-        w.page.host.send(FromPage.OpenWindow(if (address.isEmpty()) "about:blank" else w.page.resolve(w.document, address) ?: throw ScriptError("SyntaxError", "Unable to open a window with invalid URL '$address'."), if (c.has(1)) c.text(1) else "_blank", if (c.has(2)) c.text(2) else "")); null
-    }
     on<Window>("Window.alert") { w, c -> w.page.host.ask(Question.Dialog("alert", if (c.has(0)) c.text(0) else "", "")); Undefined }
     on<Window>("Window.confirm") { w, c -> (w.page.host.ask(Question.Dialog("confirm", if (c.has(0)) c.text(0) else "", "")) as? Answer.Text)?.text != null }
     on<Window>("Window.prompt") { w, c -> (w.page.host.ask(Question.Dialog("prompt", if (c.has(0)) c.text(0) else "", if (c.has(1)) c.text(1) else "")) as? Answer.Text)?.text }

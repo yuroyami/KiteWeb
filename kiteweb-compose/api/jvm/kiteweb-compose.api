@@ -27,11 +27,12 @@ public final class io/github/yuroyami/kiteweb/compose/KiteWebViewKt {
 public final class io/github/yuroyami/kiteweb/compose/KiteWebViewOptions {
 	public static final field $stable I
 	public fun <init> ()V
-	public fun <init> (ZLkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;)V
-	public synthetic fun <init> (ZLkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (ZLkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;)V
+	public synthetic fun <init> (ZLkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getBar ()Lkotlin/jvm/functions/Function3;
 	public final fun getQuestion ()Lkotlin/jvm/functions/Function3;
 	public final fun getTakesBack ()Z
+	public final fun getWindow ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class io/github/yuroyami/kiteweb/compose/KiteWebViewState {
@@ -44,5 +45,6 @@ public final class io/github/yuroyami/kiteweb/compose/KiteWebViewState {
 public final class io/github/yuroyami/kiteweb/compose/PopupsKt {
 	public static final fun KiteWebBar (Lio/github/yuroyami/kiteweb/compose/KiteWebViewState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun KiteWebQuestionPopup (Lio/github/yuroyami/kiteweb/host/KiteWebQuestion;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun KiteWebWindow (Lio/github/yuroyami/kiteweb/compose/KiteWebViewState;Landroidx/compose/ui/Modifier;Lio/github/yuroyami/kiteweb/compose/KiteWebViewOptions;Landroidx/compose/runtime/Composer;II)V
 }
 

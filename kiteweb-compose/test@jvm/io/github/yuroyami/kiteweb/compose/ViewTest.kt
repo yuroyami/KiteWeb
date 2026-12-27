@@ -56,6 +56,16 @@ class ViewTest {
 
     private val long = "<!doctype html><body style='margin:0'><div style='height:200px;background:red'></div><div style='height:3000px;background:lime'></div>"
 
+    @Test fun windowsAreSheets() = Screen("<!doctype html><body style='margin:0;background:red;height:300px' onclick='window.w = window.open(\"two.html\")'>").use { s ->
+        val red = 0xFFFF0000.toInt()
+        assertEquals(red, s.pixel(200, 200)); s.tap(200f, 200f)
+        s.until("the window opens") { s.page.windows.value.singleOrNull()?.state?.value?.title == "two" }; s.pass(300); s.shot("sheet")
+        // The sheet leaves a strip of the page to see. Below is its own line and then the other page.
+        assertEquals("false", s.js("w.closed")); assertEquals(0xFF990000.toInt(), s.pixel(200, 5)); assertEquals(0xFFFFFFFF.toInt(), s.pixel(200, 200))
+        s.tap(378f, 38f); s.until("the window closes") { s.page.windows.value.isEmpty() && s.js("w.closed") == "true" }
+        s.pass(50); assertEquals(red, s.pixel(200, 200))
+    }
+
     @Test fun composablesStandInThePage() {
         var taps = 0; var made = 0
         val html = "<!doctype html><body style='margin:0;background:white'><div id=map style='height:100px;margin:20px'>nothing</div><div class=card></div><div style='position:absolute;left:0;top:60px;width:100px;height:20px;background:red' onclick='this.style.background=\"yellow\"'></div><div style='height:3000px;background:lime'></div>"

@@ -48,7 +48,7 @@ internal class Workers(private val page: Page) {
             if (m.kind == "canvas") { canvas(m); return@post }
             val h = held
             if (h != null) { h.add(m); return@post }
-            val w = (if (m.id <= 0) self else owners[m.id])?.takeIf { !it.isClosed } ?: return@post
+            val w = (if (m.id <= 0) self ?: page.top else owners[m.id])?.takeIf { !it.isClosed } ?: return@post
             if (m.kind == "connect") w.call("connect", m.id, m.text, m.bytes?.let { ScriptBytes(it) })
             else w.call("link", m.id, m.kind, m.text, m.bytes?.let { ScriptBytes(it) })
         }
@@ -165,6 +165,10 @@ internal fun Behaviours.workers() {
     fun h(name: String, run: Window.(CallFrame) -> Any?) = add("KiteInternals.$name") { _, c -> run(c) }
     h("link") { c -> page.workers.send(c.int(0), c.text(1), c.text(2), c.bytes(3)); Undefined }
     h("newLink") { page.workers.newLink(this) }
+    h("hasOpener") { page.hasOpener && this === page.top }
+    h("mayOpen") { page.opensFreely || page.input.isActive }
+    h("frameNamed") { c -> page.frames.named(this, c.text(0)) }
+    h("openWindow") { c -> page.host.send(FromPage.OpenWindow(c.text(0), c.text(1), c.text(2), c.int(3))); page.input.use(); Undefined }
     h("workerStart") { c -> page.workers.start(this, c.int(0), c.text(1), c.text(2), c.text(3)); Undefined }
     h("isWorker") { workerKind }
     h("address") { document.url }

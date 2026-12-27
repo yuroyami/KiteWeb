@@ -29,6 +29,8 @@ public interface LoadSocket {
     /** The next message, a [String] or a [ByteArray], or null when the other side has closed. */
     public suspend fun receive(): Any?
     public suspend fun close(code: Int, reason: String)
+    /** The headers of the answer that opened the socket, with its cookies. */
+    public val headers: List<Pair<String, String>> get() = emptyList()
     /** How the other side closed, once [receive] gave null. */
     public val closeCode: Int get() = 1005
     public val closeReason: String get() = ""

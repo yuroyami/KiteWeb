@@ -40,11 +40,11 @@ class HostWptTest {
             })
     }
 
-    private fun isHttps(path: String) = Regex("\\.(https|serviceworker|h2)\\.").containsMatchIn(path)
+    private fun isHttps(path: String) = Regex("\\.(https|serviceworker|h2)\\.|wpt_flags=https").containsMatchIn(path)
     private suspend fun run(net: KiteWebLoader, path: String): Result {
         val base = if (isHttps(path)) "https://$HOST:8443" else "http://$HOST:8000"
         val engine = KiteWebEngine(KiteWebStorage.inMemory(), KiteWebConfig(Foreign.Full).apply {
-            maker = EnginePages(SystemFonts); scripts(Scripts); System.getenv("KITEWEB_WPT_LOG")?.let { log { l -> println("$path: $l") } }; loader(net); media(KitePlayerMedia(needsTap = false)); livePages = 1000
+            maker = EnginePages(SystemFonts); scripts(Scripts); System.getenv("KITEWEB_WPT_LOG")?.let { log { l -> println("$path: $l") } }; loader(net); media(KitePlayerMedia(needsTap = false)); livePages = 1000; windowsNeedNoTap = true
             site("http://$HOST:8000", scripts = true); site("https://$HOST:8443", scripts = true)
             for (h in HOSTS) for (p in listOf(8000, 8001)) insecure("http://$h:$p")
             for (h in HOSTS) for (p in listOf(8443, 8444)) insecure("https://$h:$p")
@@ -57,6 +57,10 @@ class HostWptTest {
             page.on(base) { exposeJson("click") { a -> val (x, y) = Regex("-?[0-9.]+").findAll(a).map { it.value.toFloat() }.toList(); for (k in listOf("down", "up")) page.send(ToPage.Pointer(k, 1, "mouse", x, y, 0, if (k == "down") 1 else 0, if (k == "down") 0.5f else 0f, 1, 0)); "null" } }
             page.send(ToPage.Viewport(800f, 600f, 1f, 800f, 600f, "{}"))
             val frames = engine.scope0().launch { while (true) { delay(16); page.frame() } }
+            // Windows that a test opens, and those that they open.
+            val windows = java.util.concurrent.ConcurrentHashMap.newKeySet<KiteWebPage>()
+            fun shows(p: KiteWebPage) { engine.scope0().launch(frames) { p.windows.collect { l -> for (w in l) if (windows.add(w)) { launch { while (true) { delay(16); w.frame() } }; shows(w) } } } }
+            shows(page)
             page.load("$base/$path")
             val text = try { withTimeout(LIMIT) { answer.await() } } catch (e: TimeoutCancellationException) { return Result(path, 0, 0, "no result; ${page.state.value.error?.message ?: page.state.value.url}", emptyList()) } finally { frames.cancel() }
             val o = Json.parseToJsonElement(text).let { (it as? JsonArray)?.first() ?: it }.jsonObject
@@ -79,7 +83,7 @@ class HostWptTest {
             path.substringAfterLast('.') in setOf("html", "htm", "xhtml", "svg", "xml") && "testharness.js" in text -> listOf(path)
             else -> emptyList()
         }
-        return pages.flatMap { p -> all.map { p + it } }
+        return pages.flatMap { p -> all.filter { "wpt_flags=h2" !in it && "websocket-h3" !in it }.map { p + it } }
     }
 
     @Test fun runsTheFolders() {
@@ -93,7 +97,8 @@ class HostWptTest {
             val files = File(root, folder).walkTopDown().filter { it.isFile }.map { it.relativeTo(root).path }.sorted().filter { path ->
                 listOf("/resources/", "/support/", "/crashtests/", "/tools/").none { it in path } && !Regex("-(manual|ref|notref|support)\\.|\\.(tentative|h2)\\.|\\.(headers|py|md|yml|css|json)$").containsMatchIn(path)
             }.flatMap { variants(it) }.filter { only == null || only.containsMatchIn(it) }.toList()
-            val results = runBlocking { files.map { async(pool) { run(net, it) } }.awaitAll() }
+            val gate = kotlinx.coroutines.sync.Semaphore(WIDTH)
+            val results = runBlocking { files.map { async(pool) { gate.acquire(); try { run(net, it) } finally { gate.release() } } }.awaitAll() }
             val text = StringBuilder("# $folder of the Web Platform Tests: ${results.sumOf { it.passed }} of ${results.sumOf { it.total }} tests in ${results.size} files pass. ")
             text.append("${results.count { it.problem == null && it.failed.isEmpty() }} files are clean, ${results.count { it.total == 0 }} gave no result.\n")
             text.append("# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.\n")
@@ -113,6 +118,8 @@ class HostWptTest {
         val c = file.inputStream().use { java.security.cert.CertificateFactory.getInstance("X.509").generateCertificate(it) }
         val store = java.security.KeyStore.getInstance(java.security.KeyStore.getDefaultType()); store.load(null, null); store.setCertificateEntry("wpt", c)
         val f = File.createTempFile("trust", ".jks"); f.outputStream().use { store.store(it, "changeit".toCharArray()) }
+        // The hosts of the tests are this machine, so no proxy knows them.
+        System.setProperty("http.nonProxyHosts", listOfNotNull(System.getProperty("http.nonProxyHosts"), HOST, "*.$HOST", "not-$HOST", "*.not-$HOST").joinToString("|"))
         System.setProperty("javax.net.ssl.trustStore", f.path); System.setProperty("javax.net.ssl.trustStorePassword", "changeit")
     }
 

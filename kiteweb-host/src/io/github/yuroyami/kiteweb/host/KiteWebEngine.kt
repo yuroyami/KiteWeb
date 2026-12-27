@@ -32,6 +32,9 @@ public class KiteWebConfig @InternalKiteWebApi constructor(internal val foreign:
     internal var hasScripts = false
     internal var media: KiteWebMedia? = null
     @InternalKiteWebApi public var maker: PageHalfMaker? = null
+    /** Lets pages open windows without a tap. Only tests want that. */
+    @InternalKiteWebApi
+    public var windowsNeedNoTap: Boolean = false
     internal var rules: Pair<String, ByteArray>? = null
     internal var log: (String) -> Unit = {}
 

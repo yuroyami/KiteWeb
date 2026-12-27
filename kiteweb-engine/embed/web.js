@@ -684,15 +684,17 @@ expose(XMLHttpRequest);
 
 const sockets = new Map();
 class WebSocket extends G.EventTarget {
-  #id; #url; #state = 0; #protocol = ''; #extensions = ''; #binary = 'blob';
+  #id; #url; #state = 0; #protocol = ''; #extensions = ''; #binary = 'blob'; #waits = 0;
   constructor(url, protocols = []) {
     super(); need(1, arguments, 'WebSocket');
     const p = H.url(str(url), H.base()); if (!p) throw err('SyntaxError', `The URL '${url}' is invalid.`);
     let u = p[0].replace(/^http/, 'ws');
     if (!/^wss?:/.test(u)) throw err('SyntaxError', `The URL's scheme must be either 'http', 'https', 'ws', or 'wss'. '${p[2].slice(0, -1)}' is not allowed.`);
     if (p[10]) throw err('SyntaxError', 'The URL contains a fragment identifier. Fragment identifiers are not allowed in WebSocket URLs.');
+    // Newer pages pass an object with options.
+    if (isObject(protocols) && !protocols[Symbol.iterator]) protocols = protocols.protocols ?? [];
     const list = isObject(protocols) ? [...protocols].map(str) : [str(protocols)];
-    if (new Set(list).size !== list.length || list.some(x => !isToken(x))) throw err('SyntaxError', 'The subprotocol is invalid.');
+    if (new Set(list.map(x => x.toLowerCase())).size !== list.length || list.some(x => !isToken(x))) throw err('SyntaxError', 'The subprotocol is invalid.');
     this.#url = u; this.#id = H.socket(u, list.join(', '));
     sockets.set(this.#id, {
       open: (protocol, extensions) => { if (this.#state) return; this.#state = 1; this.#protocol = protocol; this.#extensions = extensions; simple(this, 'open'); },
@@ -702,13 +704,13 @@ class WebSocket extends G.EventTarget {
   }
   get url() { return this.#url; }
   get readyState() { return this.#state; }
-  get bufferedAmount() { return 0; }
+  get bufferedAmount() { return this.#waits; }
   get protocol() { return this.#protocol; }
   get extensions() { return this.#extensions; }
   get binaryType() { return this.#binary; }
   set binaryType(v) { v = str(v); if (v === 'blob' || v === 'arraybuffer') this.#binary = v; }
-  send(data) { need(1, arguments, "send' on 'WebSocket"); if (this.#state === 0) throw err('InvalidStateError', "Failed to execute 'send' on 'WebSocket': Still in CONNECTING state."); if (this.#state !== 1) return; const v = data instanceof Blob ? bytesOf(data) : view(data); if (v) H.socketSend(this.#id, v.slice()); else H.socketSend(this.#id, well(data)); }
-  close(code, reason = '') { if (code !== undefined && code !== 1000 && (code < 3000 || code > 4999)) throw err('InvalidAccessError', `The close code must be either 1000, or between 3000 and 4999. ${code} is neither.`); if (encode(str(reason)).length > 123) throw err('SyntaxError', 'The close reason must not be greater than 123 UTF-8 bytes.'); if (this.#state >= 2) return; this.#state = 2; H.socketClose(this.#id, code ?? 1005, str(reason)); }
+  send(data) { need(1, arguments, "send' on 'WebSocket"); if (this.#state === 0) throw err('InvalidStateError', "Failed to execute 'send' on 'WebSocket': Still in CONNECTING state."); const v = data instanceof Blob ? bytesOf(data) : view(data), n = v ? v.length : encode(well(data)).length; this.#waits += n; if (this.#state !== 1) return; task(() => { this.#waits -= n; }); if (v) H.socketSend(this.#id, v.slice()); else H.socketSend(this.#id, well(data)); }
+  close(code, reason = '') { if (code !== undefined) { code = +code; code = Number.isNaN(code) ? 0 : Math.round(Math.min(65535, Math.max(0, code))); } if (code !== undefined && code !== 1000 && (code < 3000 || code > 4999)) throw err('InvalidAccessError', `The close code must be either 1000, or between 3000 and 4999. ${code} is neither.`); if (encode(str(reason)).length > 123) throw err('SyntaxError', 'The close reason must not be greater than 123 UTF-8 bytes.'); if (this.#state >= 2) return; this.#state = 2; H.socketClose(this.#id, code ?? 1005, well(reason)); }
 }
 constants(WebSocket, { CONNECTING: 0, OPEN: 1, CLOSING: 2, CLOSED: 3 });
 onProperties(WebSocket, ['open', 'message', 'error', 'close']);
@@ -891,15 +893,23 @@ class BroadcastChannel extends G.EventTarget {
 }
 onProperties(BroadcastChannel, ['message', 'messageerror']);
 expose(BroadcastChannel);
+// Where a message may arrive: '*' or an origin.
+const originOf = target => {
+  target = target === undefined ? '/' : str(target);
+  if (target === '*') return target;
+  if (target === '/') return H.source().origin;
+  const p = H.url(target, null); if (!p) throw err('SyntaxError', `Invalid target origin '${target}' in a call to 'postMessage'.`);
+  // The addresses of an app have an origin, which the URL Standard does not know.
+  return p[2] === 'app:' ? /^app:\/\/[^/?#]*/.exec(p[0])[0] : p[1];
+};
 mix(G, {
   structuredClone(value, options) { need(1, arguments, 'structuredClone'); return clone(value, transferOf(options))[0]; },
   postMessage(message, target, transfer) {
     need(1, arguments, "postMessage' on 'Window");
     if (isObject(target)) { transfer = target.transfer; target = target.targetOrigin; }
-    target = target === undefined ? '/' : str(target);
-    if (target !== '*' && target !== '/') { const p = H.url(target, null); if (!p) throw err('SyntaxError', `Invalid target origin '${target}' in a call to 'postMessage'.`); target = p[1]; }
+    target = originOf(target);
     const [data, ports] = clone(message, transfer === undefined ? [] : [...transfer]), source = H.source(), origin = source.origin, mine = H.origin();
-    task(() => { if (target === '*' || target === '/' && origin === mine || target === mine) fireAt(G, messageEvent(data, { ports, origin, source })); });
+    task(() => { if (target === '*' || target === mine) fireAt(G, messageEvent(data, { ports, origin, source })); });
   },
 });
 

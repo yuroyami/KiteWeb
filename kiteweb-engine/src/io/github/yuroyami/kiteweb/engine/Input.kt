@@ -38,6 +38,8 @@ internal class Input(private val page: Page) {
     /** When a person last did something on purpose, in the time of the page. */
     var touchedAt = -1e9; private set(v) { field = v; page.wasTapped = true }
     val isActive: Boolean get() = page.now() - touchedAt < 5000
+    /** One tap opens one window. */
+    fun use() { touchedAt = -1e9 }
 
     /** The window that gets the keys. */
     val keyWindow: Window? get() { var w = page.top ?: return null; while (true) { val f = w.focused?.takeIf { it.isConnected } ?: return w; w = w.children.firstOrNull { it.frame === f && !it.isClosed } ?: return w } }
@@ -287,7 +289,7 @@ internal class Input(private val page: Page) {
         } finally { page.clickModifiers = 0; page.isPerson = false }
         if (e.isConnected) around(e) { it.isHtml("select") || it.isHtml("input") }?.let { if (!isDisabled(it)) open(w, it) }
     }
-    private fun middle(w: Window, e: KiteElement) { val a = around(e) { it.localName == "a" && it.attribute("href") != null } ?: return; page.resolve(w.document, a.attribute("href")!!)?.let { page.host.send(FromPage.OpenWindow(it, "_blank", "noopener")) } }
+    private fun middle(w: Window, e: KiteElement) { val a = around(e) { it.localName == "a" && it.attribute("href") != null } ?: return; page.resolve(w.document, a.attribute("href")!!)?.let { page.host.send(FromPage.OpenWindow(it, "_blank", "noopener", 0)) } }
     /** Tells the view what stands under the finger, for a menu. */
     private fun menu(s: Spot) {
         val e = s.element ?: return

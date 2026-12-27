@@ -695,14 +695,15 @@ public sealed interface FromPage : Message {
         }
     }
 
-    /** window.open, or a link for a new tab. */
+    /** window.open, or a link for a new tab. The link is the number under which the page talks to that window with Worker messages, or 0. In the window itself, the number of its opener is 0. */
     @InternalKiteWebApi
-    public class OpenWindow(public val url: String, public val name: String, public val features: String) : FromPage {
+    public class OpenWindow(public val url: String, public val name: String, public val features: String, public val link: Int) : FromPage {
         override fun encode(to: ByteWriter) {
             to.byte(20)
             to.text(url)
             to.text(name)
             to.text(features)
+            to.int(link)
         }
     }
 
@@ -1032,7 +1033,7 @@ public sealed interface FromPage : Message {
                 17 -> ContentSize(from.float(), from.float())
                 18 -> Navigate(from.text(), from.text(), from.text(), (if (from.flag()) from.bytes() else null), from.text(), from.flag(), from.flag(), from.text())
                 19 -> Traverse(from.int())
-                20 -> OpenWindow(from.text(), from.text(), from.text())
+                20 -> OpenWindow(from.text(), from.text(), from.text(), from.int())
                 21 -> CloseWindow()
                 22 -> Console(from.text(), from.text(), from.text(), from.int())
                 23 -> Uncaught(from.text(), from.text(), from.int(), from.text())

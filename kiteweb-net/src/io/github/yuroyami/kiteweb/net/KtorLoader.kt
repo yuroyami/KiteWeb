@@ -24,7 +24,7 @@ public class KtorLoader(engine: HttpClientEngine? = null) : KiteWebLoader, AutoC
         followRedirects = false
         expectSuccess = false
         install(HttpTimeout) { connectTimeoutMillis = 30_000; socketTimeoutMillis = 120_000 }
-        install(WebSockets) { maxFrameSize = 64L shl 20 }
+        install(WebSockets)
     }
     private val open = client(engine ?: platformEngine(null))
     private val lookups = Lookups()
@@ -75,14 +75,20 @@ public class KtorLoader(engine: HttpClientEngine? = null) : KiteWebLoader, AutoC
                 val session = this
                 take(object : LoadSocket {
                     override val protocol = call.response.headers[HttpHeaders.SecWebSocketProtocol].orEmpty()
+                    override val headers = call.response.headers.entries().flatMap { (n, all) -> all.map { n to it } }
                     override suspend fun send(text: String) { session.send(Frame.Text(text)) }
                     override suspend fun send(bytes: ByteArray) { session.send(Frame.Binary(true, bytes)) }
                     override suspend fun receive(): Any? {
-                        while (true) when (val f = incoming.receiveCatching().getOrNull()) { null -> { session.closeReason.await()?.let { why = it }; return null }; is Frame.Text -> return f.readText(); is Frame.Binary -> return f.readBytes(); else -> continue }
+                        while (true) when (val f = incoming.receiveCatching().getOrNull()) { null -> { session.closeReason.await()?.let { why = it }; return null }; else -> {
+                            // Most engines cannot limit this themselves.
+                            if (f.data.size > MESSAGE) { why = CloseReason(CloseReason.Codes.TOO_BIG, ""); session.close(CloseReason(CloseReason.Codes.TOO_BIG, "")); return null }
+                            if (f is Frame.Text) return f.readText() else if (f is Frame.Binary) return f.readBytes()
+                        } }
                     }
                     private var why: CloseReason? = null
-                    override suspend fun close(code: Int, reason: String) { session.close(CloseReason(if (code == 1005) 1000 else code.toShort(), reason)) }
-                    override val closeCode: Int get() = why?.code?.toInt() ?: 1005
+                    private var isBare = false
+                    override suspend fun close(code: Int, reason: String) { isBare = code == 1005; session.close(CloseReason(if (code == 1005) 1000 else code.toShort(), reason)) }
+                    override val closeCode: Int get() = why?.code?.toInt()?.takeIf { it != 1000 || !isBare } ?: 1005
                     override val closeReason: String get() = why?.message.orEmpty()
                 })
             }
@@ -120,3 +126,6 @@ internal expect class Lookups() { fun add(host: String); fun remove(host: String
 internal expect class PrivateAddress : Exception
 /** The engine for this platform. With [guard] it refuses names that lead to private addresses, where the platform shows them. */
 internal expect fun platformEngine(guard: Lookups?): HttpClientEngine
+
+/** The largest message of a socket. */
+private const val MESSAGE = 64 shl 20
