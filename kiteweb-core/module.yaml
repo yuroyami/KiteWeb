@@ -22,6 +22,7 @@ dependencies:
   - //kiteweb-host: exported
   - //kiteweb-engine: exported
   - //kiteweb-net: exported
+  - //kiteweb-hyphenation: exported
 
 test-dependencies:
   - $libs.kotlinx.coroutines.test

@@ -7,7 +7,8 @@ public final class io/github/yuroyami/kiteweb/engine/DeviceFonts : io/github/yur
 }
 
 public final class io/github/yuroyami/kiteweb/engine/EnginePages : io/github/yuroyami/kiteweb/protocol/PageHalfMaker {
-	public fun <init> (Lio/github/yuroyami/kiteweb/layout/FontSource;)V
+	public fun <init> (Lio/github/yuroyami/kiteweb/layout/FontSource;Lio/github/yuroyami/kiteweb/layout/Hyphenator;)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/layout/FontSource;Lio/github/yuroyami/kiteweb/layout/Hyphenator;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun make (Lio/github/yuroyami/kiteweb/protocol/PageHost;Lkotlin/jvm/functions/Function0;Lio/github/yuroyami/kiteweb/protocol/PageSettings;)Lio/github/yuroyami/kiteweb/protocol/PageHalf;
 }
 
@@ -41,9 +42,10 @@ public final class io/github/yuroyami/kiteweb/engine/Page : io/github/yuroyami/k
 
 public final class io/github/yuroyami/kiteweb/engine/PageOptions {
 	public fun <init> ()V
-	public fun <init> (IIJDLjava/lang/String;Lio/github/yuroyami/kiteweb/layout/FontSource;Ljava/util/List;)V
-	public synthetic fun <init> (IIJDLjava/lang/String;Lio/github/yuroyami/kiteweb/layout/FontSource;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (IIJDLjava/lang/String;Lio/github/yuroyami/kiteweb/layout/FontSource;Lio/github/yuroyami/kiteweb/layout/Hyphenator;Ljava/util/List;)V
+	public synthetic fun <init> (IIJDLjava/lang/String;Lio/github/yuroyami/kiteweb/layout/FontSource;Lio/github/yuroyami/kiteweb/layout/Hyphenator;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getFonts ()Lio/github/yuroyami/kiteweb/layout/FontSource;
+	public final fun getHyphenator ()Lio/github/yuroyami/kiteweb/layout/Hyphenator;
 	public final fun getLanguages ()Ljava/util/List;
 	public final fun getMemory ()J
 	public final fun getScriptMemory ()I

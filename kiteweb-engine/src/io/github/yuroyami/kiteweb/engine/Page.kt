@@ -20,6 +20,8 @@ public class PageOptions(
     public val userAgent: String = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) KiteWeb/0.1 Mobile Safari/537.36",
     /** The fonts of the device. */
     public val fonts: FontSource = FontSource.None,
+    /** Finds where words may be cut, for `hyphens: auto`. */
+    public val hyphenator: io.github.yuroyami.kiteweb.layout.Hyphenator? = null,
     public val languages: List<String> = listOf("en-US", "en"),
 )
 

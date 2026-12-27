@@ -17,6 +17,7 @@ modules:
   - kiteweb-compose
   - kiteweb
   - kiteweb-core
+  - kiteweb-hyphenation
 
 plugins:
   - //build-plugins/abi-check

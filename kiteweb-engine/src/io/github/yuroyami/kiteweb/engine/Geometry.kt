@@ -13,7 +13,7 @@ import kotlin.math.floor
 internal class Geometry(private val window: Window, private val styles: Styles) : ContentSource {
     private val page get() = window.page
     val fonts = Fonts(window, styles)
-    val layout = PageLayout(styles.tree, fonts.book, this)
+    val layout = PageLayout(styles.tree, fonts.book, this, hyphenator = window.page.options.hyphenator)
     /** What was scrolled since the last frame: elements, or null for the window. */
     private val scrolled = LinkedHashSet<KiteElement?>()
     private var lastSize = window.size

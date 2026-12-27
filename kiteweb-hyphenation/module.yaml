@@ -1,0 +1,56 @@
+# Where words may be cut, for 71 languages. Kept apart from the layout, so an app ships only the sets it names.
+
+product:
+  type: kmp/lib
+  platforms:
+    - jvm
+    - android
+    - js
+    - wasmJs
+    - wasmWasi
+    - iosArm64
+    - iosSimulatorArm64
+    - iosX64
+    - macosArm64
+    - tvosArm64
+    - tvosSimulatorArm64
+    - watchosArm64
+    - watchosDeviceArm64
+    - watchosSimulatorArm64
+    - linuxX64
+    - linuxArm64
+    - mingwX64
+    - androidNativeArm32
+    - androidNativeArm64
+    - androidNativeX86
+    - androidNativeX64
+
+apply:
+  - //library.module-template.yaml
+
+dependencies:
+  - //kiteweb-base
+  - //kiteweb-layout
+
+settings:
+  android:
+    namespace: io.github.yuroyami.kiteweb.hyphenation
+  publishing:
+    pom:
+      name: KiteWeb Hyphenation
+      description: >-
+        Hyphenation patterns for KiteWeb: 71 language sets of the hyph-utf8 project. An app ships only the sets that it names.
+
+plugins:
+  abi-check:
+    enabled: true
+    # The klibAbi check reads the klibs of these platforms, so compile them first.
+    klibPlatforms: [ androidNativeArm32, androidNativeArm64, androidNativeX64, androidNativeX86, iosArm64, iosSimulatorArm64, iosX64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, wasmJs, wasmWasi, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64 ]
+  dokka:
+    enabled: true
+    moduleName: kiteweb-hyphenation
+    includes: [ Module.md ]
+    customStyleSheets: [ ../docs/api-theme/kite.css ]
+    templatesDir: ../dokka-templates
+    footerMessage: Apache-2.0 · KiteWeb is part of the Kite family.
+    sourceLinkUrl: https://github.com/yuroyami/KiteWeb/blob/main/kiteweb-hyphenation/src

@@ -6,6 +6,7 @@ import io.github.yuroyami.kiteweb.base.InternalKiteWebApi
 import io.github.yuroyami.kiteweb.engine.DeviceFonts
 import io.github.yuroyami.kiteweb.engine.EnginePages
 import io.github.yuroyami.kiteweb.host.*
+import io.github.yuroyami.kiteweb.hyphenation.*
 
 /** The script engine of KiteWeb: QuickJS inside of a cage. Give it to `scripts(...)` in the settings of an engine. */
 public object QuickJs : KiteWebScripts
@@ -22,7 +23,8 @@ public object QuickJs : KiteWebScripts
  * ```
  *
  * [storage] keeps what pages save. [foreign] says what happens with pages of strangers. Without a `loader` only `app://`
- * addresses open, and without `scripts` no page runs any.
+ * addresses open, and without `scripts` no page runs any. [hyphenation] has the languages whose words a page may cut with
+ * `hyphens: auto`, such as `HyphenationSets.EnUs`. An app ships only those it names.
  */
-public fun KiteWebEngine(storage: KiteWebStorage = KiteWebStorage.inMemory(), foreign: Foreign = Foreign.NoScripts, settings: KiteWebConfig.() -> Unit = {}): KiteWebEngine =
-    KiteWebEngine(storage, KiteWebConfig(foreign).apply { maker = EnginePages(DeviceFonts) }.apply(settings))
+public fun KiteWebEngine(storage: KiteWebStorage = KiteWebStorage.inMemory(), foreign: Foreign = Foreign.NoScripts, hyphenation: List<HyphenationSet> = emptyList(), settings: KiteWebConfig.() -> Unit = {}): KiteWebEngine =
+    KiteWebEngine(storage, KiteWebConfig(foreign).apply { maker = EnginePages(DeviceFonts, if (hyphenation.isEmpty()) null else Hyphenation(hyphenation)) }.apply(settings))

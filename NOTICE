@@ -52,6 +52,16 @@ Data and algorithms from others
    npm package @webref/css 8.8.4.
    Copyright W3C, licensed MIT.
 
+10. Hyphenation patterns from the hyph-utf8 project
+   Used in: kiteweb-hyphenation .../hyphenation/ (one file for each set)
+   Knuth-Liang patterns and lists of exceptions from
+   https://github.com/hyphenation/tex-hyphen. Each Kotlin file re-wraps one
+   file of that project without a change to its data, and its header names the
+   authors, the copyright and the licence. The licences are permissive ones, the
+   LaTeX Project Public License (https://www.latex-project.org/lppl/), or, for
+   Hungarian, a choice that includes the Mozilla Public License 1.1. Their texts
+   are in kiteweb-hyphenation/resources/META-INF/LICENSE-HYPHENATION.
+
 The code for URLs, encodings, MIME types, host names and the bidirectional
 algorithm in kiteweb-base and the WOFF 1.0 reader in kiteweb-layout come from KitePDF (https://github.com/yuroyami/KitePDF),
 Apache License 2.0.
