@@ -26,6 +26,7 @@ dependencies:
   - $compose.runtime: exported
   - $compose.foundation: exported
   - $compose.ui: exported
+  - $libs.compose.ui.backhandler
 
 test-dependencies@jvm:
   - //kiteweb-engine

@@ -496,7 +496,7 @@ public sealed interface FromPage : Message {
         }
     }
 
-    /** Whether a script wants the finger for itself, asked with a Pointer in a region where scripts may. The wheel has the number -1. */
+    /** Whether a script wants the finger for itself. It answers each touch that goes down or moves, until a script takes it. The wheel has the number -1. */
     @InternalKiteWebApi
     public class Touched(public val id: Int, public val isTaken: Boolean) : FromPage {
         override fun encode(to: ByteWriter) {

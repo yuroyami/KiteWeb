@@ -1,0 +1,116 @@
+@file:OptIn(InternalKiteWebApi::class, androidx.compose.ui.InternalComposeUiApi::class)
+
+package io.github.yuroyami.kiteweb.compose
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.ImageComposeScene
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.toComposeImageBitmap
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.pointer.*
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import io.github.yuroyami.kiteweb.base.InternalKiteWebApi
+import io.github.yuroyami.kiteweb.engine.EnginePages
+import io.github.yuroyami.kiteweb.host.*
+import io.github.yuroyami.kiteweb.testkit.SystemFonts
+import kotlinx.coroutines.runBlocking
+import java.io.File
+import kotlin.test.*
+
+class ViewTest {
+    private object Js : KiteWebScripts
+    private inner class Screen(html: String, val width: Int = 400, val height: Int = 300, density: Float = 1f, around: @Composable (@Composable () -> Unit) -> Unit = { it() }) : AutoCloseable {
+        val web = KiteWebEngine(KiteWebStorage.inMemory(), KiteWebConfig(Foreign.Off).apply { scripts(Js); maker = EnginePages(SystemFonts); app("t") { p -> if (p.endsWith("two.html")) "<title>two</title>two".encodeToByteArray() else html.encodeToByteArray() } })
+        val state = KiteWebViewState(web.newPage().also { it.load("app://t/index.html") })
+        val page get() = state.page
+        val scene = ImageComposeScene((width * density).toInt(), (height * density).toInt(), Density(density)) { around { KiteWebView(state, Modifier.fillMaxWidth()) } }
+        var time = 0L
+        fun pass(ms: Long) { val end = System.nanoTime() + ms * 1_000_000; do { scene.render(time).close(); time += 16_000_000; Thread.sleep(8) } while (System.nanoTime() < end) }
+        fun until(what: String, limit: Long = 10_000, f: () -> Boolean) { val end = System.nanoTime() + limit * 1_000_000; while (!f()) { if (System.nanoTime() > end) { shot("failed"); fail("not in time: $what. ${page.state.value} ${js("document.body?.outerHTML?.slice(0, 300)")}") }; pass(16) } }
+        fun js(code: String): String? { var r: Result<String?>? = null; val t = Thread { r = runCatching { runBlocking { page.on("app://t").evaluateJson(code) } } }.also { it.start() }; val end = System.nanoTime() + 10_000_000_000; while (r == null && System.nanoTime() < end) pass(16); t.join(100); return r!!.getOrThrow() }
+        fun shot(name: String) { System.getenv("KITEWEB_OUT")?.let { save(scene.render(time).toComposeImageBitmap(), File(it, "view-$name.png")) } }
+        fun pixel(x: Int, y: Int): Int = scene.render(time).toComposeImageBitmap().toPixelMap()[x, y].toArgb()
+        private var clock = 1000L
+        fun finger(type: PointerEventType, x: Float, y: Float, id: Long = 1, ms: Long = 16) { clock += ms; scene.sendPointerEvent(type, listOf(ComposeScenePointer(id, x, y, type != PointerEventType.Release)), clock) }
+        private fun ImageComposeScene.sendPointerEvent(type: PointerEventType, p: List<ComposeScenePointer>, t: Long) = sendPointerEvent(type, p.map { androidx.compose.ui.scene.ComposeScenePointer(PointerId(it.id), Offset(it.x, it.y), it.pressed, PointerType.Touch) }, timeMillis = t)
+        fun tap(x: Float, y: Float) { finger(PointerEventType.Press, x, y, ms = 1000); pass(30); finger(PointerEventType.Release, x, y); pass(60) }
+        fun swipe(x: Float, y0: Float, y1: Float, steps: Int = 10, x1: Float = x) { finger(PointerEventType.Press, x, y0, ms = 1000); pass(40); for (i in 1..steps) { finger(PointerEventType.Move, x + (x1 - x) * i / steps, y0 + (y1 - y0) * i / steps); pass(16) }; pass(100); finger(PointerEventType.Move, x1, y1, ms = 200); finger(PointerEventType.Release, x1, y1, ms = 100); pass(60) }
+        fun key(k: Key, c: Char? = null) { for (t in listOf(KeyEventType.KeyDown, KeyEventType.KeyUp)) scene.sendKeyEvent(KeyEvent(k, t, c?.code ?: 0)); pass(30) }
+        init { until("the page loads") { !page.state.value.isLoading && page.state.value.url.startsWith("app") && state.stage.shown != null } ; pass(100) }
+        override fun close() { scene.close(); web.close() }
+    }
+    private class ComposeScenePointer(val id: Long, val x: Float, val y: Float, val pressed: Boolean)
+
+    private val long = "<!doctype html><body style='margin:0'><div style='height:200px;background:red'></div><div style='height:3000px;background:lime'></div>"
+
+    @Test fun showsAndScrolls() = Screen(long).use { s ->
+        assertEquals(0xFFFF0000.toInt(), s.pixel(200, 100)); assertEquals(0xFF00FF00.toInt(), s.pixel(200, 250))
+        s.swipe(200f, 250f, 100f)
+        val y = s.js("scrollY")!!.toFloat()
+        assertTrue(y in 130f..151f, "scrolled $y")
+        assertEquals(0xFF00FF00.toInt(), s.pixel(200, 100))
+        assertEquals("0", s.js("scrollTo(0, 0), new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(scrollY))))"))
+        s.pass(100); assertEquals(0xFFFF0000.toInt(), s.pixel(200, 100))
+        s.scene.sendPointerEvent(PointerEventType.Scroll, Offset(200f, 100f), Offset(0f, 1f), type = PointerType.Mouse); s.pass(60)
+        assertEquals("100", s.js("scrollY"))
+    }
+
+    /** A script that calls `preventDefault` keeps the finger, and one that only listens does not. */
+    @Test fun scriptsTakeFingers() = Screen("$long<style>#a,#b{position:absolute;left:0;top:0;width:200px;height:300px}#b{left:200px}</style><div id=a></div><div id=b></div><script>self.log=[]; a.addEventListener('touchmove', e => { e.preventDefault(); log.push('a') }, {passive:false}); b.addEventListener('touchmove', e => log.push('b'), {passive:false}); b.addEventListener('touchcancel', () => log.push('cancel'))</script>").use { s ->
+        s.swipe(100f, 250f, 150f)
+        assertEquals("0", s.js("scrollY")); assertEquals("true", s.js("log.length > 3 && log.every(x => x === 'a')"))
+        s.js("log = [], 0"); s.swipe(300f, 250f, 150f)
+        assertTrue(s.js("scrollY")!!.toFloat() > 80); assertEquals("\"cancel\"", s.js("log.at(-1)"))
+    }
+
+    @Test fun innerBoxesFirst() = Screen("$long<div id=i style='position:absolute;left:0;top:0;width:200px;height:200px;overflow:auto;background:white'><div style='height:260px'>x</div></div>").use { s ->
+        s.swipe(100f, 180f, 60f)
+        assertEquals("[60,true]", s.js("[i.scrollTop, scrollY > 30]"))
+    }
+
+    @Test fun tapsAndTyping() = Screen("<body style='margin:0'><input id=i style='display:block;width:200px;height:40px;font:16px Arial'><button id=b style='width:200px;height:40px'>go</button><script>self.n=0; b.onclick=()=>n++</script>").use { s ->
+        s.tap(50f, 60f); assertEquals("1", s.js("n"))
+        s.tap(50f, 20f); assertEquals("\"i\"", s.js("document.activeElement.id"))
+        s.key(Key.H, 'h'); s.key(Key.I, 'i'); assertEquals("\"hi\"", s.js("i.value"))
+        s.key(Key.Backspace); assertEquals("\"h\"", s.js("i.value"))
+        assertNotNull(s.state.stage.marks); s.shot("typing")
+    }
+
+    @Test fun questionsAndBack() = Screen("<a href=two.html style='display:block;width:200px;height:50px'>two</a><script>self.r = null</script>").use { s ->
+        s.tap(50f, 30f); s.until("the second page") { s.state.state.title == "two" && !s.state.state.isLoading }
+        assertTrue(s.state.state.canGoBack); s.page.back(); s.until("the first page") { s.state.state.url.endsWith("index.html") && !s.state.state.isLoading }
+        s.js("setTimeout(() => { r = confirm('Sure?') }, 0), 0")
+        s.until("a question") { s.page.questions.value.isNotEmpty() }
+        s.pass(100); s.shot("question")
+        (s.page.questions.value[0] as KiteWebQuestion.Dialog).accept(); s.pass(60)
+        assertEquals("true", s.js("r"))
+    }
+
+    @Test fun asHighAsThePage() = Screen(long, around = { v -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) { Spacer(Modifier.height(50.dp)); v() } }).use { s ->
+        s.until("the height") { s.state.stage.pageHeight == 3200f }; s.pass(150); s.shot("high")
+        assertEquals(0xFFFF0000.toInt(), s.pixel(200, 100))
+        s.swipe(200f, 250f, 50f)
+        assertEquals("0", s.js("scrollY")); assertEquals(0xFF00FF00.toInt(), s.pixel(200, 100))
+    }
+
+    @Test fun zoom() = Screen(long, density = 2f).use { s ->
+        s.state.stage.zoomBy(2f, Offset(400f, 300f)); s.pass(80)
+        assertEquals("[2,200,150,100,75]", s.js("[visualViewport.scale, visualViewport.width, visualViewport.height, visualViewport.offsetLeft, visualViewport.offsetTop]"))
+    }
+
+    @Test fun choosesFromAList() = Screen("<select id=q style='width:150px;height:40px'><option>one<option>two<option>three</select>").use { s ->
+        s.tap(50f, 25f); s.until("the list") { s.page.questions.value.isNotEmpty() }
+        s.pass(100); s.shot("select"); val p = s.page.questions.value[0] as KiteWebQuestion.Pick
+        assertEquals(listOf("one", "two", "three"), p.entries.map { it.text }); p.accept(p.entries[1]); s.pass(60)
+        assertEquals("\"two\"", s.js("q.value"))
+    }
+}

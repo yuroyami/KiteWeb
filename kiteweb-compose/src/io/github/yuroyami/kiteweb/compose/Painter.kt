@@ -14,12 +14,12 @@ internal class Assets {
     val fonts = HashMap<Int, Letters>()
     val pictures = HashMap<Int, ImageBitmap>()
     fun clear() { fonts.clear(); pictures.clear() }
-    /** Takes the outlines of a message. They count up from the baseline. */
-    fun outlines(font: Int, em: Float, list: ByteArray) {
-        val f = fonts.getOrPut(font) { Letters(if (em > 0) em else 1000f) }
-        val r = ByteReader(list)
-        repeat(r.int()) { val id = r.int(); f.paths[id] = path(r.bytes(), r.floats(), false, -1f) }
+    /** Reads the outlines of a message, on any thread. They count up from the baseline. */
+    class Outlines(val font: Int, val em: Float, list: ByteArray) {
+        val paths = ArrayList<Pair<Int, Path>>()
+        init { val r = ByteReader(list); repeat(r.int()) { val id = r.int(); paths.add(id to path(r.bytes(), r.floats(), false, -1f)) } }
     }
+    fun add(o: Outlines) { val f = fonts.getOrPut(o.font) { Letters(if (o.em > 0) o.em else 1000f) }; for ((id, p) in o.paths) f.paths[id] = p }
 }
 
 internal fun path(verbs: ByteArray, p: FloatArray, isEvenOdd: Boolean, up: Float = 1f): Path {

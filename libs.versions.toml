@@ -11,6 +11,8 @@ ktor = "3.6.3"
 skiko = "0.156.1"
 
 [libraries]
+# The same version as in compose.module-template.yaml.
+compose-ui-backhandler = { module = "org.jetbrains.compose.ui:ui-backhandler", version = "1.13.0" }
 kitecanvas-vector = { module = "io.github.yuroyami:kitecanvas-vector", version.ref = "kitecanvas" }
 imagekodec = { module = "io.github.yuroyami:imagekodec", version.ref = "imagekodec" }
 archivekodec = { module = "io.github.yuroyami:archivekodec", version.ref = "archivekodec" }

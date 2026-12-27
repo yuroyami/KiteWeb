@@ -38,7 +38,7 @@ Paint(list: ByteArray) # A new picture as the bytes of a SceneFrame.
 Outlines(font: Int, em: Float, list: ByteArray) # Letters that the next picture needs: a count, and for each its number and its outline with up as positive.
 Pixels(id: Int, columns: Int, rows: Int, pixels: ByteArray) # A bitmap that the next picture needs: blue, green, red and alpha for each pixel, with the alpha multiplied in.
 Forget(pictures: String) # Bitmaps that no picture needs any more, as numbers with commas.
-Touched(id: Int, isTaken: Boolean) # Whether a script wants the finger for itself, asked with a Pointer in a region where scripts may. The wheel has the number -1.
+Touched(id: Int, isTaken: Boolean) # Whether a script wants the finger for itself. It answers each touch that goes down or moves, until a script takes it. The wheel has the number -1.
 LeaveFocus(isForward: Boolean) # The Tab key went past the last field or before the first one.
 Selected(text: String, boxes: String) # The text that is selected now, and in JSON the boxes around it: left, top, right and bottom of each line.
 Reading(json: String) # What a screen reader reads: a list of elements with role, name, state and place.

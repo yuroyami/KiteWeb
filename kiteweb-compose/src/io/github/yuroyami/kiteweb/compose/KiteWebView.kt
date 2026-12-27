@@ -1,0 +1,248 @@
+@file:OptIn(InternalKiteWebApi::class)
+
+package io.github.yuroyami.kiteweb.compose
+
+import androidx.compose.animation.rememberSplineBasedDecay
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.*
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.*
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.*
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.*
+import io.github.yuroyami.kiteweb.base.InternalKiteWebApi
+import io.github.yuroyami.kiteweb.host.*
+import io.github.yuroyami.kiteweb.protocol.FromPage
+import io.github.yuroyami.kiteweb.protocol.ToPage
+import kotlinx.coroutines.delay
+import kotlin.math.max
+import kotlin.math.roundToInt
+import kotlin.time.TimeSource
+
+/**
+ * A page together with where its view stands. The [page] has all that an app can do with it: `load`, `back`, `on(address)`
+ * for functions and scripts, `onNavigate`, `questions` and more.
+ */
+@Stable
+public class KiteWebViewState(public val page: KiteWebPage) {
+    internal val stage = Stage(page)
+    private val shownState = mutableStateOf(page.state.value)
+    /** Address, title, progress and history of the page. Reading it in a composable draws that again after a change. */
+    public val state: PageState get() = shownState.value
+    internal suspend fun follow() { page.state.collect { shownState.value = it } }
+}
+
+/**
+ * A page of [web] that opens [url], and closes when it leaves the composition. [prepare] runs once before the page loads.
+ * That is the place for `on("app://shop") { expose(...) }` and `onNavigate`.
+ */
+@Composable
+public fun rememberKiteWebViewState(web: KiteWebEngine, url: String? = null, prepare: KiteWebPage.() -> Unit = {}): KiteWebViewState {
+    val state = remember(web) { KiteWebViewState(web.newPage().apply(prepare)) }
+    DisposableEffect(state) { onDispose { state.page.close() } }
+    LaunchedEffect(state, url) { if (url != null) state.page.load(url) }
+    return state
+}
+
+/** What a [KiteWebView] does around its page. */
+@Immutable
+public class KiteWebViewOptions(
+    /** Whether the back gesture goes back in the page while that has a history. */
+    public val takesBack: Boolean = true,
+    /** Shows something that the page asks, such as an alert or a list to choose from. [KiteWebQuestionPopup] is what KiteWeb has for all of them. */
+    public val question: @Composable (KiteWebQuestion) -> Unit = { KiteWebQuestionPopup(it) },
+    /** Stands above a page of a stranger, and has to show its host. */
+    public val bar: @Composable (KiteWebViewState) -> Unit = { KiteWebBar(it) },
+)
+
+/**
+ * Shows the page of [state].
+ *
+ * One CSS pixel is one dp. Where the parent gives no limit to the height, as in a column that scrolls, the view is as high
+ * as its page. A page that belongs to a stranger has a bar with its host above it, which an app can replace but not leave out.
+ */
+@Composable
+public fun KiteWebView(state: KiteWebViewState, modifier: Modifier = Modifier, options: KiteWebViewOptions = remember { KiteWebViewOptions() }) {
+    LaunchedEffect(state) { state.follow() }
+    val isForeign = state.state.isForeign
+    // The bar first, and the page takes what is left. A column cannot do that when nothing limits its height.
+    Layout(contents = listOf({ if (isForeign) options.bar(state) }, { Page(state, Modifier, options) }), modifier = modifier) { (bar, page), c ->
+        val top = bar.map { it.measure(c.copy(minHeight = 0)) }; val h = top.sumOf { it.height }
+        val body = page.map { it.measure(Constraints(c.minWidth, c.maxWidth, (c.minHeight - h).coerceAtLeast(0), if (c.hasBoundedHeight) (c.maxHeight - h).coerceAtLeast(0) else Constraints.Infinity)) }
+        layout(body.maxOfOrNull { it.width } ?: c.minWidth, h + body.sumOf { it.height }) { var y = 0; for (p in top + body) { p.place(0, y); y += p.height } }
+    }
+    val questions by state.page.questions.collectAsState()
+    questions.firstOrNull()?.let { q -> key(q) { options.question(q) } }
+}
+
+@Composable
+private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebViewOptions) {
+    val stage = state.stage
+    val scope = rememberCoroutineScope()
+    val density = LocalDensity.current
+    val dispatcher = remember { NestedScrollDispatcher() }
+    val hands = remember(stage) { Hands(stage, scope, dispatcher) }
+    val decay = rememberSplineBasedDecay<Float>()
+    val slop = LocalViewConfiguration.current.touchSlop
+    val focusManager = LocalFocusManager.current
+    @Suppress("DEPRECATION") val clipboard = LocalClipboardManager.current
+    val self = remember { FocusRequester() }
+    val fieldFocus = remember { FocusRequester() }
+    val clock = remember { TimeSource.Monotonic.markNow() }
+    val typing = remember(stage) { Typing { stage.page.send(it) }.also { t -> t.now = { clock.elapsedNow().inWholeMilliseconds } } }
+    var hasFocus by remember { mutableStateOf(false) }
+
+    SideEffect {
+        hands.decay = decay; hands.slop = slop; hands.near = with(density) { 24.dp.toPx() }
+        hands.onDown = { stage.menu = null; if (!hasFocus) self.requestFocus() }
+        stage.onTouched = hands::touched
+        stage.onClipboard = { clipboard.setText(AnnotatedString(it)) }
+        stage.onPaste = { clipboard.getText()?.let { stage.page.send(ToPage.Edit("paste", it.text)) } }
+        stage.onLeave = { forward -> focusManager.moveFocus(if (forward) FocusDirection.Next else FocusDirection.Previous) }
+    }
+    DisposableEffect(stage) { stage.page.attach(stage); stage.attached(); onDispose { hands.cancel(); stage.page.detach(stage) } }
+    LaunchedEffect(stage) { for (f in stage.inbox) f() }
+    // A frame for the page is due with the next one of the screen, when the page wants to draw.
+    LaunchedEffect(stage) { for (w in stage.wants) { withFrameNanos { }; stage.page.frame() } }
+
+    // What the platform prefers.
+    val isDark = isSystemInDarkTheme(); val isCalm = platformPrefersReducedMotion(); val direction = LocalLayoutDirection.current
+    val safe = WindowInsets.safeDrawing
+    val window = LocalWindowInfo.current.containerSize
+    val settings = remember(isDark, isCalm, density) { { w: IntSize, bounds: Rect ->
+        // Only what covers the view itself counts.
+        val l = max(0f, safe.getLeft(density, direction) - bounds.left); val t = max(0f, safe.getTop(density) - bounds.top)
+        val r = max(0f, safe.getRight(density, direction) - (w.width - bounds.right)); val b = max(0f, safe.getBottom(density) - (w.height - bounds.bottom))
+        val s = if (w.width <= 0 || bounds == Rect.Zero) "0,0,0,0" else listOf(t, r, b, l).joinToString(",") { (it / density.density).roundToInt().toString() }
+        "{\"dark\":$isDark,\"touch\":$isPhone,\"calm\":$isCalm,\"safe\":[$s]}"
+    } }
+
+    PageBack(options.takesBack && state.state.canGoBack) { stage.page.back() }
+
+    val input = stage.input
+    LaunchedEffect(input, hasFocus) {
+        if (input == null) return@LaunchedEffect
+        if (hasFocus) { if (input.isActive && input.kind != "none" && hasSoftKeyboard) runCatching { fieldFocus.requestFocus() } else runCatching { self.requestFocus() } }
+        while (!typing.take(input)) delay(100)
+    }
+
+    var bounds by remember { mutableStateOf(Rect.Zero) }
+    Layout(
+        modifier = modifier.clipToBounds()
+            .onFocusChanged { if (it.hasFocus != hasFocus) { hasFocus = it.hasFocus; stage.page.send(ToPage.Focus(it.hasFocus)) } }
+            .onPreviewKeyEvent { e ->
+                val m = Keys.message(e) ?: return@onPreviewKeyEvent false
+                // Android sends its back key as Escape on some devices, and the page does not need keys that nothing hears.
+                stage.page.send(m); true
+            }
+            .focusRequester(self).focusable()
+            .nestedScroll(NONE, dispatcher)
+            .pointerHoverIcon(iconOf(stage.cursor))
+            .pointerInput(stage) {
+                awaitPointerEventScope { try { while (true) hands.event(awaitPointerEvent()) } finally { hands.cancel() } }
+            }
+            .drawBehind {
+                stage.moves
+                val s = stage.shown ?: return@drawBehind
+                val f = s.frame
+                drawRect(Color(f.background))
+                drawIntoCanvas { c -> c.save(); s.painter.draw(c, f.scene, stage.matrix, Rect(Offset.Zero, size), stage::place); c.restore() }
+                val marks = stage.marks
+                if (marks != null && !marks.isCaret) for (b in marks.boxes) drawRect(SELECTED, placed(stage, marks, b).topLeft, placed(stage, marks, b).size)
+            },
+        content = {
+            if (hasSoftKeyboard) SystemField(input, typing, fieldFocus)
+            Caret(stage, hasFocus)
+            if (hands.isFinger) Handles(stage)
+            PageMenu(stage, hands.isFinger) { command ->
+                when (command) { "paste" -> stage.onPaste(); else -> stage.page.send(ToPage.Edit(command, "")) }
+            }
+        },
+    ) { measurables, constraints ->
+        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else 360.dp.roundToPx()
+        val isAsHigh = !constraints.hasBoundedHeight
+        if (isAsHigh) stage.shown
+        val height = if (isAsHigh) max(stage.pageHeight.roundToInt(), 1).coerceIn(constraints.minHeight, 1 shl 20) else constraints.maxHeight
+        val placeables = measurables.map { it.measure(Constraints(0, width, 0, height.coerceAtLeast(1))) to (it.parentData as? Place) }
+        layout(width, height) {
+            val at = coordinates?.let { c -> val p = c.localToWindow2(); Rect(p, Size(width.toFloat(), height.toFloat())) } ?: Rect.Zero
+            if (at != bounds) bounds = at
+            val w = IntSize(window.width, window.height)
+            stage.resize(Size(width.toFloat(), height.toFloat()), density.density, if (isAsHigh) (w.height.takeIf { it > 0 } ?: 800).toFloat() else null, if (w.width > 0) Size(w.width.toFloat(), w.height.toFloat()) else Size(width.toFloat(), height.toFloat()), settings(w, at))
+            for ((p, place) in placeables) { val o = place?.at?.invoke(p.width, p.height, width, height) ?: IntOffset.Zero; p.place(o) }
+        }
+    }
+}
+
+private fun androidx.compose.ui.layout.LayoutCoordinates.localToWindow2(): Offset = if (isAttached) localToWindow(Offset.Zero) else Offset.Zero
+
+/** Where a child of the page stands: a function of its size and that of the view. */
+internal class Place(val at: (Int, Int, Int, Int) -> IntOffset)
+internal fun Modifier.at(place: (width: Int, height: Int, viewWidth: Int, viewHeight: Int) -> IntOffset): Modifier = this.then(PlaceData(Place(place)))
+private class PlaceData(val place: Place) : androidx.compose.ui.layout.ParentDataModifier { override fun Density.modifyParentData(parentData: Any?): Any = place }
+
+/** Where a box of the selection is now. It moves with the page until the page tells a new place. */
+internal fun placed(stage: Stage, m: Marks, b: Rect): Rect { val d = m.at - stage.offsetOf(0); return Rect(stage.toView(b.topLeft + d), stage.toView(b.bottomRight + d)) }
+
+private val NONE = object : NestedScrollConnection {}
+private val SELECTED = Color(0x553B82F6)
+
+/** The field that the keyboard of the system writes into. Nobody sees it. */
+@Composable
+private fun SystemField(input: FromPage.Input?, typing: Typing, focus: FocusRequester) {
+    if (input == null || !input.isActive || input.kind == "none") return
+    val isLines = input.kind == "lines"
+    val type = when (input.kind) { "number", "numeric" -> KeyboardType.Number; "decimal" -> KeyboardType.Decimal; "tel" -> KeyboardType.Phone; "email" -> KeyboardType.Email; "url" -> KeyboardType.Uri; "password" -> KeyboardType.Password; else -> KeyboardType.Text }
+    val action = when (input.hint) { "go" -> ImeAction.Go; "search" -> ImeAction.Search; "send" -> ImeAction.Send; "next" -> ImeAction.Next; "previous" -> ImeAction.Previous; "done" -> ImeAction.Done; else -> if (isLines) ImeAction.Default else if (input.kind == "search") ImeAction.Search else ImeAction.Done }
+    key(input.kind, input.hint) {
+        BasicTextField(
+            typing.value, typing::change, Modifier.size(1.dp).alpha(0f).focusRequester(focus).clearAndSetSemantics { }.at { _, _, w, h -> IntOffset(input.x.roundToInt().coerceIn(0, w - 1), (input.y + input.height).roundToInt().coerceIn(0, h - 1)) },
+            singleLine = !isLines, cursorBrush = SolidColor(Color.Transparent),
+            keyboardOptions = KeyboardOptions(keyboardType = type, imeAction = action), keyboardActions = KeyboardActions(onAny = { typing.enter() }),
+        )
+        LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
+    }
+}
+
+@Composable
+private fun Caret(stage: Stage, hasFocus: Boolean) {
+    val m = stage.marks ?: return
+    if (!m.isCaret || !hasFocus) return
+    var isOn by remember(m) { mutableStateOf(true) }
+    LaunchedEffect(m) { while (true) { delay(530); isOn = !isOn } }
+    Spacer(Modifier.fillMaxSize().drawBehind {
+        stage.moves
+        if (!isOn) return@drawBehind
+        val b = placed(stage, m, m.boxes[0]); drawRect(if (m.color == 0) Color.Black else Color(m.color), b.topLeft, Size(max(1f, 1.dp.toPx()), b.height))
+    })
+}
+
+private fun iconOf(name: String): PointerIcon = when (name) {
+    "pointer", "grab", "grabbing" -> PointerIcon.Hand
+    "text", "vertical-text" -> PointerIcon.Text
+    "crosshair", "cell" -> PointerIcon.Crosshair
+    else -> PointerIcon.Default
+}

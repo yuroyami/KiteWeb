@@ -92,7 +92,7 @@ internal class Input(private val page: Page) {
                 val w = if (t != null) p.window ?: s.window else s.window
                 val at = if (w === s.window) s else into(w, x, y).let { Spot(w, t, it.first, it.second) }
                 pointerEvent(p, at, "pointermove", m, cancelable = true)
-                if (isTouch) { if (p.pressed != null) { val free = touch("touchmove", w, p.pressed, p, m); if (!free && !p.isTouchTaken) { p.isTouchTaken = true; page.host.send(FromPage.Touched(m.id, true)) } } }
+                if (isTouch) { if (p.pressed != null) { val free = touch("touchmove", w, p.pressed, p, m); if (!p.isTouchTaken) { p.isTouchTaken = !free; page.host.send(FromPage.Touched(m.id, !free)) } } }
                 else { mouseEvent(at.window, t ?: at.element, "mousemove", m, at.x, at.y); if (m.buttons and 1 != 0) drag(p, m) }
                 if (isTouch) p.slider?.let { slide(it, x, y) }
                 look(s)

@@ -21,7 +21,7 @@ internal class Still(html: String, val width: Int = 400, val height: Int = 300) 
     val assets = Assets(); var frame: SceneFrame? = null
     private var wants = false; private var time = 0.0
     override fun send(message: FromPage) { when (message) {
-        is FromPage.Paint -> frame = SceneFrame.of(message.list); is FromPage.Outlines -> assets.outlines(message.font, message.em, message.list)
+        is FromPage.Paint -> frame = SceneFrame.of(message.list); is FromPage.Outlines -> assets.add(Assets.Outlines(message.font, message.em, message.list))
         is FromPage.Pixels -> assets.pictures[message.id] = bitmapOf(message.columns, message.rows, message.pixels); is FromPage.WantFrame -> wants = true; else -> Unit
     } }
     override fun ask(question: Question): Answer = Answer.Text(null)
