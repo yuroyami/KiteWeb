@@ -181,6 +181,7 @@ if (G.BeforeUnloadEvent) defineProperty(BeforeUnloadEvent.prototype, 'returnValu
 // ---- EventTarget ----
 
 const listenersOf = (target, make) => { const x = extra(target, make); return x && (x.l ?? (make ? x.l = create(null) : undefined)); };
+const heardAnything = t => { syncHandlers(t); const all = listenersOf(t); return !!all && keys(all).some(x => all[x].length); };
 const passiveByDefault = new Set(['touchstart', 'touchmove', 'wheel', 'mousewheel']);
 const heard = new Set();
 const blocks = new Set(['touchstart', 'touchmove', 'wheel', 'mousewheel']);

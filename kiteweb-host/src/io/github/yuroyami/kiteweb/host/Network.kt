@@ -34,7 +34,10 @@ internal class Head(val url: KiteUrl, val status: Int, val statusText: String, v
 }
 
 /** A rule said no, or nothing answered. [setting] names what an app can change. */
-internal class FetchError(message: String, val reason: LoadException.Reason = LoadException.Reason.OTHER, val setting: String? = null, val url: KiteUrl? = null, val isHttpsFailure: Boolean = false) : Exception(message)
+internal class FetchError(message: String, val reason: LoadException.Reason = LoadException.Reason.OTHER, val setting: String? = null, val url: KiteUrl? = null, val isHttpsFailure: Boolean = false) : Exception(message) {
+    /** A rule said no, so asking again helps nothing. */
+    val isFinal: Boolean get() = url == null && (reason == LoadException.Reason.OTHER || reason == LoadException.Reason.PRIVATE)
+}
 
 /** Sends the requests of pages by the rules of the Fetch Standard: redirects, cookies, cache, CORS and mixed content. */
 internal class Network(private val engine: KiteWebEngine) {
@@ -47,7 +50,7 @@ internal class Network(private val engine: KiteWebEngine) {
     /** Runs [f]. [head] comes once, then [data] for each part of the body. */
     suspend fun fetch(f: Fetch, by: Asker, head: suspend (Head) -> Unit, data: suspend (ByteArray) -> Unit) {
         var url = f.url; var method = f.method; var body = f.body; var headers = f.headers
-        var hops = 0; var tainted = false
+        var hops = 0; var tainted = false; var wasCross = false; var far = 0
         // The origin of a request that went through strangers becomes "null".
         var origin: KiteOrigin = by.origin
         var kind = "basic"
@@ -57,6 +60,7 @@ internal class Network(private val engine: KiteWebEngine) {
             check(f, by, url)
             url = upgraded(f, by, url)
             val target = KiteOrigin.of(url)
+            if (by.chain.isNotEmpty()) far = maxOf(far, if (by.origin == target) 0 else if (by.origin.isSameSite(target)) 1 else 2)
             val isCross = target != by.origin && !f.isNavigation
             if (tainted || isCross) when (f.mode) {
                 "same-origin" -> throw FetchError("The address is on another origin, and the page asked for its own only.")
@@ -67,9 +71,11 @@ internal class Network(private val engine: KiteWebEngine) {
             if (kind == "cors") tainted = true
             val sends = f.isNavigation || f.credentials == "include" || f.credentials == "same-origin" && kind != "cors" && !tainted && !(isCross)
             if (kind == "cors" && needsAsking(method, headers)) ask(url, method, headers, origin, by, sends)
-            val isCrossSite = by.chain.any { !it.isSameSite(target) } && !(f.isNavigation && by.chain.isEmpty())
-            val out = headers(f, by, url, method, headers, origin, kind, isCrossSite)
-            if (sends) by.store.cookies.header(url, isCrossSite = isCrossSite, isTopNavigation = f.isNavigation && f.destination == "document", method = method).let { if (it.isNotEmpty()) out.add("Cookie" to it) }
+            // A stranger on the way makes the whole request one of strangers.
+            wasCross = wasCross || by.chain.isNotEmpty() && !by.origin.isSameSite(target)
+            val isCrossSite = wasCross || by.chain.any { !it.isSameSite(target) }
+            val out = headers(f, by, url, method, headers, origin, kind, isCrossSite, far)
+            if (sends) by.store.cookies.header(url, isCrossSite = isCrossSite, isTopNavigation = f.isNavigation && f.destination == "document", method = method).let { if (it.isNotEmpty()) out.add("Cookie" to headerBytes(it)) }
 
             // What is still fresh needs no server.
             val site = by.partition; val address = url.href(true)
@@ -92,9 +98,9 @@ internal class Network(private val engine: KiteWebEngine) {
                     loader.load(LoadRequest(address, method, out, body, by.isForeign && !config.isAllowedPrivate(url))) { r ->
                         status = r.status
                         val got = r.headers
-                        if (sends) for ((n, v) in got) if (n.equals("set-cookie", true)) by.store.cookies.set(at, v, false, isCrossSite && !f.isNavigation)
+                        if (sends) for ((n, v) in got) if (n.equals("set-cookie", true)) by.store.cookies.set(at, headerText(v), false, isCrossSite && !f.isNavigation)
                         val fresh = got.filter { !it.first.equals("set-cookie", true) && !it.first.equals("set-cookie2", true) }
-                        next = if (isRedirect(status)) fresh.firstOrNull { it.first.equals("location", true) }?.second else null
+                        next = if (isRedirect(status)) fresh.firstOrNull { it.first.equals("location", true) }?.second?.let(::headerText) else null
                         if (status == 304 && kept != null) {
                             // The server says that nothing changed, and may give new dates.
                             val names = fresh.map { it.first.lowercase() }.toSet()
@@ -177,7 +183,7 @@ internal class Network(private val engine: KiteWebEngine) {
             "accept" -> plain()
             "accept-language", "content-language" -> value.all { it in '0'..'9' || it in 'A'..'Z' || it in 'a'..'z' || it in " *,-.;=" }
             "content-type" -> plain() && MimeType.parse(value)?.essence in setOf("application/x-www-form-urlencoded", "multipart/form-data", "text/plain")
-            "range" -> Regex("bytes=\\d+-\\d*").matches(value)
+            "range" -> Regex("bytes=(\\d+)-(\\d*)").matchEntire(value)?.destructured?.let { (a, b) -> b.isEmpty() || (a.toLongOrNull() ?: return false) <= (b.toLongOrNull() ?: return false) } == true
             else -> false
         }
     }
@@ -205,12 +211,12 @@ internal class Network(private val engine: KiteWebEngine) {
         } catch (e: LoadException) { throw FetchError(e.message ?: "Nothing answered.", e.reason) }
     }
     private fun matchCors(headers: List<Pair<String, String>>, origin: KiteOrigin, sends: Boolean) {
-        val a = headers.filter { it.first.equals("access-control-allow-origin", true) }.map { it.second.trim() }
+        val a = headers.filter { it.first.equals("access-control-allow-origin", true) }.map { it.second.trim(' ', '\t') }
         if (a.isEmpty()) throw FetchError("The server has no Access-Control-Allow-Origin header, so the page cannot read the answer.")
         val v = a.singleOrNull() ?: throw FetchError("The server has more than one Access-Control-Allow-Origin header.")
         if (v == "*" && !sends) return
         if (v != origin.toString()) throw FetchError("The server allows $v to read the answer, and not $origin.")
-        if (sends && headers.none { it.first.equals("access-control-allow-credentials", true) && it.second.trim() == "true" }) throw FetchError("The server does not allow requests with cookies.")
+        if (sends && headers.none { it.first.equals("access-control-allow-credentials", true) && it.second.trim(' ', '\t') == "true" }) throw FetchError("The server does not allow requests with cookies.")
     }
     private fun corsOnRedirect(kind: String, headers: List<Pair<String, String>>, origin: KiteOrigin, sends: Boolean) { if (kind == "cors") matchCors(headers, origin, sends) }
 
@@ -219,7 +225,8 @@ internal class Network(private val engine: KiteWebEngine) {
         if (isRedirect(status) && f.redirect == "manual" && headers.any { it.first.equals("location", true) }) return Head(url, 0, "", emptyList(), "opaqueredirect", safe)
         if (kind == "cors") {
             matchCors(headers, origin, sends)
-            val shown = headers.filter { it.first.equals("access-control-expose-headers", true) }.flatMap { it.second.split(',') }.map { it.trim().lowercase() }.toSet()
+            val shown = headers.filter { it.first.equals("access-control-expose-headers", true) }.flatMap { it.second.split(',') }.map { it.trim(' ', '\t').lowercase() }.filter { it.isNotEmpty() }.toSet()
+                .let { l -> if (l.all { n -> n.all { it in 'a'..'z' || it in '0'..'9' || it in "!#$%&'*+-.^_`|~" } }) l else emptySet() }
             return Head(url, status, text, headers.filter { val n = it.first.lowercase(); n in SAFE_ANSWERS || n in shown || "*" in shown && !sends }, "cors", safe)
         }
         if (kind == "opaque") {
@@ -236,7 +243,7 @@ internal class Network(private val engine: KiteWebEngine) {
 
     // ---- Headers ----
 
-    private fun headers(f: Fetch, by: Asker, url: KiteUrl, method: String, own: List<Pair<String, String>>, origin: KiteOrigin, kind: String, isCrossSite: Boolean): ArrayList<Pair<String, String>> {
+    private fun headers(f: Fetch, by: Asker, url: KiteUrl, method: String, own: List<Pair<String, String>>, origin: KiteOrigin, kind: String, isCrossSite: Boolean, /** 0 while every address was of the asking origin, 1 for its site, 2 for others. */ site: Int): ArrayList<Pair<String, String>> {
         val out = ArrayList<Pair<String, String>>()
         val target = KiteOrigin.of(url)
         out.add("User-Agent" to engine.userAgent(url))
@@ -257,7 +264,7 @@ internal class Network(private val engine: KiteWebEngine) {
             out.add("Referer" to if (KiteOrigin.of(from) == target) from.href(true) else KiteOrigin.of(from).toString() + "/")
         }
         if (target.isTrustworthy) {
-            out.add("Sec-Fetch-Site" to if (f.isNavigation && by.chain.isEmpty()) "none" else if (by.origin == target) "same-origin" else if (by.origin.isSameSite(target)) "same-site" else "cross-site")
+            out.add("Sec-Fetch-Site" to if (f.isNavigation && by.chain.isEmpty()) "none" else if (isCrossSite && !by.origin.isSameSite(target) || site == 2) "cross-site" else if (by.origin == target && site == 0) "same-origin" else "same-site")
             out.add("Sec-Fetch-Mode" to if (f.isNavigation) "navigate" else f.mode)
             if (f.isNavigation && f.byPerson) out.add("Sec-Fetch-User" to "?1")
             out.add("Sec-Fetch-Dest" to f.destination.ifEmpty { "empty" })

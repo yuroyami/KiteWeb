@@ -3,7 +3,7 @@ Open(url: String, html: String?, referrer: String, name: String, scripts: Boolea
 Close() # The page ends, without asking it.
 ResponseStart(id: Int, url: String, status: Int, statusText: String, headers: Headers, kind: String) # The head of an answer. The kind is basic, cors, opaque and so on, as in the Fetch Standard.
 ResponseData(id: Int, bytes: ByteArray) # The next bytes of an answer.
-ResponseEnd(id: Int, error: String?) # The answer has ended, with an error or without.
+ResponseEnd(id: Int, error: String?) # The answer has ended, with an error or without. An error with ! in front will come again.
 Viewport(width: Float, height: Float, density: Float, screenWidth: Float, screenHeight: Float, settings: String) # The size of the view in CSS pixels, and in JSON what else media queries ask.
 Visual(x: Float, y: Float, width: Float, height: Float, scale: Float) # The part of the view that a person sees after zooming, for window.visualViewport.
 Frame(time: Double) # A picture is due. The time is in milliseconds since the page began.

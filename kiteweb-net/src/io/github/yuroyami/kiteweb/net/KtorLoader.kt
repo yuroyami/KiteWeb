@@ -1,5 +1,8 @@
+@file:OptIn(InternalKiteWebApi::class)
+
 package io.github.yuroyami.kiteweb.net
 
+import io.github.yuroyami.kiteweb.base.InternalKiteWebApi
 import io.github.yuroyami.kiteweb.host.*
 import io.ktor.client.*
 import io.ktor.client.engine.*
@@ -35,13 +38,13 @@ public class KtorLoader(engine: HttpClientEngine? = null) : KiteWebLoader, AutoC
         val host = Url(request.url).host
         if (request.refusesPrivateAddresses) lookups.add(host)
         try {
-            var inside: Throwable? = null
-            try {
+            var inside: Throwable? = null; var tries = 0
+            while (true) try {
                 return (if (request.refusesPrivateAddresses) guarded else open).prepareRequest {
                     url.takeFrom(request.url)
                     method = HttpMethod(request.method)
                     var type: String? = null
-                    for ((n, v) in request.headers) if (n.equals("content-type", true)) type = v else if (!n.equals("content-length", true)) headers.append(n, v)
+                    for ((n, v) in request.headers) if (n.equals("content-type", true) && request.body != null) type = v else if (!n.equals("content-length", true)) headers.append(n, outgoing(headerText(v)))
                     request.body?.let { b -> setBody(Body(b, type)) }
                 }.execute { r ->
                     val channel = r.bodyAsChannel(); val buffer = ByteArray(32 * 1024)
@@ -49,7 +52,7 @@ public class KtorLoader(engine: HttpClientEngine? = null) : KiteWebLoader, AutoC
                         override val status = r.status.value
                         override val statusText = r.status.description
                         // The body comes without its encoding, so its length on the way says nothing.
-                        override val headers = r.headers.entries().flatMap { (n, all) -> all.map { n to it } }.let { l -> if (l.any { it.first.equals("content-encoding", true) }) l.filter { !it.first.equals("content-encoding", true) && !it.first.equals("content-length", true) } else l }
+                        override val headers = r.headers.entries().flatMap { (n, all) -> all.map { n to incoming(it) } }.let { l -> if (l.any { it.first.equals("content-encoding", true) }) l.filter { !it.first.equals("content-encoding", true) && !it.first.equals("content-length", true) } else l }
                         override suspend fun read(): ByteArray? { val n = try { channel.readAvailable(buffer, 0, buffer.size) } catch (e: CancellationException) { throw e } catch (e: Throwable) { throw failure(e, host) }; return if (n < 0) null else buffer.copyOf(n) }
                     }
                     try { take(answer) } catch (e: Throwable) { inside = e; throw e }
@@ -58,7 +61,8 @@ public class KtorLoader(engine: HttpClientEngine? = null) : KiteWebLoader, AutoC
                 // What the caller threw goes on as it is.
                 inside?.let { throw it }
                 if (e is CancellationException && e !is HttpRequestTimeoutException) throw e
-                throw failure(e, host)
+                // What a server wrote after the end of its last answer spoils the connection for the next one. A new connection is fine.
+                if (tries++ > 2 || request.body != null || !generateSequence(e) { it.cause }.take(5).any { "status line" in it.message.orEmpty() }) throw failure(e, host)
             }
         } finally { if (request.refusesPrivateAddresses) lookups.remove(host) }
     }
@@ -69,13 +73,13 @@ public class KtorLoader(engine: HttpClientEngine? = null) : KiteWebLoader, AutoC
         try {
             (if (request.refusesPrivateAddresses) guarded else open).webSocket({
                 url.takeFrom(request.url)
-                for ((n, v) in request.headers) headers.append(n, v)
+                for ((n, v) in request.headers) headers.append(n, outgoing(headerText(v)))
                 if (protocols.isNotEmpty()) headers.append(HttpHeaders.SecWebSocketProtocol, protocols.joinToString(", "))
             }) {
                 val session = this
                 take(object : LoadSocket {
                     override val protocol = call.response.headers[HttpHeaders.SecWebSocketProtocol].orEmpty()
-                    override val headers = call.response.headers.entries().flatMap { (n, all) -> all.map { n to it } }
+                    override val headers = call.response.headers.entries().flatMap { (n, all) -> all.map { n to incoming(it) } }
                     override suspend fun send(text: String) { session.send(Frame.Text(text)) }
                     override suspend fun send(bytes: ByteArray) { session.send(Frame.Binary(true, bytes)) }
                     override suspend fun receive(): Any? {
@@ -126,6 +130,11 @@ internal expect class Lookups() { fun add(host: String); fun remove(host: String
 internal expect class PrivateAddress : Exception
 /** The engine for this platform. With [guard] it refuses names that lead to private addresses, where the platform shows them. */
 internal expect fun platformEngine(guard: Lookups?): HttpClientEngine
+
+/** Makes the value of a header one that the engine takes, when it has characters beyond ASCII. */
+internal expect fun outgoing(value: String): String
+/** The value of a header as the engine gives it, with one character for each byte. */
+internal expect fun incoming(value: String): String
 
 /** The largest message of a socket. */
 private const val MESSAGE = 64 shl 20

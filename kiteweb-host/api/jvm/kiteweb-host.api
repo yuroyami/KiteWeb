@@ -53,6 +53,7 @@ public final class io/github/yuroyami/kiteweb/host/KiteWebEngine : java/lang/Aut
 	public final fun clear (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun clearAll (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun close ()V
+	public final fun cookieFacts (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun cookies (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getStorage ()Lio/github/yuroyami/kiteweb/host/KiteWebStorage;
 	public final fun newPage ()Lio/github/yuroyami/kiteweb/host/KiteWebPage;
@@ -324,6 +325,8 @@ public final class io/github/yuroyami/kiteweb/host/LoadSocket$DefaultImpls {
 }
 
 public final class io/github/yuroyami/kiteweb/host/LoaderKt {
+	public static final fun headerBytes (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun headerText (Ljava/lang/String;)Ljava/lang/String;
 	public static final fun isPrivateAddress (Ljava/lang/String;)Z
 }
 

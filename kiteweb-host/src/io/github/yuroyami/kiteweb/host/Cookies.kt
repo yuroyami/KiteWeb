@@ -51,6 +51,7 @@ internal class CookieJar(private val now: () -> Long) {
         val host = url.host ?: return false
         var hostOnly = true
         domain?.let { d0 ->
+            if (d0.any { it.code > 126 }) return false
             val d = KiteUrl.domainToAscii(d0) ?: return false
             if (d == host) { if (PublicSuffixes.registrableDomain(host) != null) hostOnly = false }
             else { if (PublicSuffixes.registrableDomain(d) == null || !host.endsWith(".$d") || isAddress(host)) return false; hostOnly = false }
@@ -58,13 +59,14 @@ internal class CookieJar(private val now: () -> Long) {
         }
         val isSafe = url.scheme == "https" || url.scheme == "wss" || url.scheme == "app" || KiteOrigin.of(url).isTrustworthy
         if (secure && !isSafe) return false
-        if (httpOnly && fromScript) return false
+        if (httpOnly && fromScript || path?.any { it.code > 126 } == true) return false
         if (same == "None" && !secure) return false
         if (isCrossSite && same != "None") return false
         val low = name.lowercase()
         if (low.startsWith("__secure-") && !secure) return false
         if (low.startsWith("__host-") && (!secure || !hostOnly || path != "/")) return false
-        if (name.isEmpty() && (value.lowercase().startsWith("__secure-") || value.lowercase().startsWith("__host-"))) return false
+        if ((low.startsWith("__http-") || low.startsWith("__host-http-")) && (!secure || !httpOnly)) return false
+        if (name.isEmpty() && listOf("__secure-", "__host-", "__http-").any { value.startsWith(it, true) }) return false
         val d = if (hostOnly) host else domain!!
         val where = path ?: defaultPath(url)
         val old = all.firstOrNull { it.name == name && it.domain == d && it.isHostOnly == hostOnly && it.path == where }

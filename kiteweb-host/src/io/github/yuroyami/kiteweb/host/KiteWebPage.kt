@@ -332,7 +332,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
         view?.reset()
         r.send(viewport)
         if (scriptsRun && !origin.isOpaque) {
-            store!!.local[origin.toString()]?.let { m -> r.send(ToPage.Storage(0, origin.toString(), m.entries.map { it.key to it.value })) }
+            showStorage()
             session["$site $origin"]?.let { m -> r.send(ToPage.Storage(1, origin.toString(), m.entries.map { it.key to it.value })) }
         }
         if (own) config.media?.let { p -> media = MediaHub(p, MediaLoads(engine.network, engine.lane, engine.scope) { asker(null) }, { x -> r.send(x) }, players) }
@@ -372,6 +372,8 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
         for (q in asked.value) if (q !is KiteWebQuestion.Download) q.refuse()
     }
     /** Ends the page but keeps its address, so that it can come back. */
+    /** Tells the page half what its site stores now. */
+    internal fun showStorage() { val m = store?.local?.get(origin.toString()).orEmpty(); main.runner?.send(ToPage.Storage(0, origin.toString(), m.entries.map { it.key to it.value })) }
     internal fun sleep() { drop(); mutable.update { it.copy(isLoading = false) } }
     internal fun end() {
         if (isClosed) return
@@ -532,7 +534,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
                 r.send(ToPage.ResponseEnd(m.id, null))
             } catch (e: FetchError) {
                 if (e.reason == LoadException.Reason.PRIVATE || e.setting != null) refuse(m.url, e.message!!, e.setting)
-                r.send(ToPage.ResponseEnd(m.id, e.message))
+                r.send(ToPage.ResponseEnd(m.id, if (e.isFinal) "!" + e.message else e.message))
             } catch (e: CancellationException) { throw e } catch (e: Exception) { r.send(ToPage.ResponseEnd(m.id, e.message ?: "Nothing answered.")) }
             finally { loads.remove(m.id) }
         }
@@ -648,13 +650,13 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
         val twin = KiteUrl.parse(u.href())!!.also { it.scheme = if (u.scheme == "wss") "https" else "http" }
         val cross = !KiteOrigin.of(twin).isSameSite(origin)
         val headers = arrayListOf("User-Agent" to engine.userAgent(twin), "Origin" to origin.toString())
-        store!!.cookies.header(twin, isCrossSite = cross).let { if (it.isNotEmpty()) headers.add("Cookie" to it) }
+        store!!.cookies.header(twin, isCrossSite = cross).let { if (it.isNotEmpty()) headers.add("Cookie" to headerBytes(it)) }
         val j = lane.launch {
             var isTold = false
             try {
                 loader.connect(LoadRequest(u.href(true), headers = headers, refusesPrivateAddresses = isForeign && !config.isAllowedPrivate(u)), m.protocols.split(',').map { it.trim() }.filter { it.isNotEmpty() }) { s ->
                     if (m.protocols.isNotEmpty() && s.protocol !in m.protocols.split(',').map { it.trim() } || m.protocols.isEmpty() && s.protocol.isNotEmpty()) throw LoadException("The server chose a protocol that the page did not offer.")
-                    for ((n, v) in s.headers) if (n.equals("set-cookie", true)) store!!.cookies.set(twin, v, false, cross)
+                    for ((n, v) in s.headers) if (n.equals("set-cookie", true)) store!!.cookies.set(twin, headerText(v), false, cross)
                     r.send(ToPage.SocketOpen(m.id, s.protocol, ""))
                     coroutineScope {
                         val sends = launch { for (f in out) f(s) }

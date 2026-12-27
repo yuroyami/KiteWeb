@@ -142,12 +142,19 @@ public class KiteWebEngine @InternalKiteWebApi constructor(public val storage: K
     /** An engine with the same settings that keeps everything in memory and shares nothing with this one. */
     public fun privateSession(): KiteWebEngine = KiteWebEngine(KiteWebStorage.inMemory(), config)
 
+    /** The cookies that a page at [url] has, with all that is known of them, for tools and tests. */
+    @InternalKiteWebApi
+    public suspend fun cookieFacts(url: String): List<Map<String, String?>> = withContext(lane) { sites.of(siteOf(KiteUrl.parse(url)!!)).cookies.cookies.map { c ->
+        mapOf("name" to c.name, "value" to c.value, "domain" to (if (c.isHostOnly) c.domain else "." + c.domain), "path" to c.path, "secure" to c.isSecure.toString(), "httpOnly" to c.isHttpOnly.toString(), "expiry" to c.expires?.let { (it / 1000).toString() }, "sameSite" to if (c.sameSite == "Default") "Lax" else c.sameSite)
+    } }
+    /** Open pages have a copy of what their site stores. */
+    private fun forget() { for (p in pages) p.showStorage() }
     /** The sites that keep data, the last visited first. */
     public suspend fun sites(): List<SiteData> = withContext(lane) { sites.list() }
     /** Deletes the cookies, the storage and the cache of [site], such as `https://example.com`. */
-    public suspend fun clear(site: String): Unit = withContext(lane) { val s = KiteUrl.parse(site)?.let { siteOf(it) } ?: site; sites.clear(s); network.cache.clear(s) }
+    public suspend fun clear(site: String): Unit = withContext(lane) { val s = KiteUrl.parse(site)?.let { siteOf(it) } ?: site; sites.clear(s); network.cache.clear(s); forget() }
     /** Deletes the data of all sites. */
-    public suspend fun clearAll(): Unit = withContext(lane) { sites.clear(null); network.cache.clear(); httpAllowed.clear() }
+    public suspend fun clearAll(): Unit = withContext(lane) { sites.clear(null); network.cache.clear(); httpAllowed.clear(); forget() }
 
     /** Gives a page of the app a cookie, in the words of a `Set-Cookie` header, for example to hand over a sign-in. */
     public suspend fun setCookie(url: String, cookie: String): Boolean = withContext(lane) { own(url).let { sites.of(siteOf(it)).cookies.set(it, cookie, false, false) } }

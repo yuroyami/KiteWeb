@@ -71,9 +71,10 @@ internal class Sites(private val storage: KiteWebStorage, private val now: () ->
     fun visit(s: SiteStore, isForeign: Boolean) { s.visited = now(); s.isForeign = isForeign; if (s.bytes > 0) changed(s) }
     fun changed(s: SiteStore) { s.isChanged = true; onDirty() }
     private fun watch(s: SiteStore) { s.cookies.onChange = { changed(s) }; s.onDatabase = { onDirty() } }
+    /** Empties the stores and keeps the objects, because open pages hold them. */
     fun clear(site: String?) {
         read()
-        for (s in all.values.toList()) if (site == null || s.site == site) { s.cookies.onChange = {}; s.cookies.clear(); s.local.clear(); s.clearDatabases(); watch(s); s.isChanged = false; all.remove(s.site); for (it in listOfNotNull(file(s.site), file(s.site, DATABASES))) try { SystemFileSystem.delete(it, mustExist = false) } catch (e: Exception) { log("The data of ${s.site} is still on the disk: ${e.message}") } }
+        for (s in all.values.toList()) if (site == null || s.site == site) { s.cookies.onChange = {}; s.cookies.clear(); s.local.clear(); s.clearDatabases(); watch(s); s.isChanged = false; for (it in listOfNotNull(file(s.site), file(s.site, DATABASES))) try { SystemFileSystem.delete(it, mustExist = false) } catch (e: Exception) { log("The data of ${s.site} is still on the disk: ${e.message}") } }
     }
 
     private fun file(site: String, ending: String = ".kws"): Path? = storage.folder?.let { Path(it, "sites", KiteUrl.percentEncode(site, { c -> !(c in 'a'.code..'z'.code || c in '0'.code..'9'.code || c == '.'.code || c == '-'.code) }).take(200) + ending) }

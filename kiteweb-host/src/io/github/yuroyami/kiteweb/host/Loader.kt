@@ -1,9 +1,11 @@
 package io.github.yuroyami.kiteweb.host
 
+import io.github.yuroyami.kiteweb.base.InternalKiteWebApi
 /** One request to a server. A loader sends it as it is: it follows no redirect and adds no cookies and no cache. */
 public class LoadRequest(
     public val url: String,
     public val method: String = "GET",
+    /** Each character of a value stands for one byte. */
     public val headers: List<Pair<String, String>> = emptyList(),
     public val body: ByteArray? = null,
     /** The request comes from the page of a stranger. A loader that looks names up itself must then refuse private addresses, see [isPrivateAddress]. */
@@ -14,7 +16,7 @@ public class LoadRequest(
 public interface LoadResponse {
     public val status: Int
     public val statusText: String get() = ""
-    /** The headers in their order. Several `Set-Cookie` headers stay apart. */
+    /** The headers in their order. Several `Set-Cookie` headers stay apart. Each character of a value is one byte, as for a request. */
     public val headers: List<Pair<String, String>>
     /** The next bytes of the body, without a content encoding such as gzip, or null at the end. */
     public suspend fun read(): ByteArray?
@@ -79,3 +81,10 @@ private fun groups(h: String): List<Int>? {
     if (a.size + b.size > 7) return null
     return a + List(8 - a.size - b.size) { 0 } + b
 }
+
+/** The text that the bytes of a header mean in UTF-8. A value with other bytes stays as it is. */
+@InternalKiteWebApi
+public fun headerText(value: String): String = if (value.all { it.code < 128 } || value.any { it.code > 255 }) value else try { ByteArray(value.length) { value[it].code.toByte() }.decodeToString(throwOnInvalidSequence = true) } catch (_: CharacterCodingException) { value }
+/** The bytes of a text in UTF-8, one in each character. */
+@InternalKiteWebApi
+public fun headerBytes(text: String): String = if (text.all { it.code < 128 }) text else text.encodeToByteArray().let { b -> buildString(b.size) { for (x in b) append((x.toInt() and 255).toChar()) } }

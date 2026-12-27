@@ -46,6 +46,7 @@ class HostWptTest {
         val engine = KiteWebEngine(KiteWebStorage.inMemory(), KiteWebConfig(Foreign.Full).apply {
             maker = EnginePages(SystemFonts); scripts(Scripts); System.getenv("KITEWEB_WPT_LOG")?.let { log { l -> println("$path: $l") } }; loader(net); media(KitePlayerMedia(needsTap = false)); livePages = 1000; windowsNeedNoTap = true
             site("http://$HOST:8000", scripts = true); site("https://$HOST:8443", scripts = true)
+            site("http://www.$HOST:8000", scripts = true); site("https://www.$HOST:8443", scripts = true)
             for (h in HOSTS) for (p in listOf(8000, 8001)) insecure("http://$h:$p")
             for (h in HOSTS) for (p in listOf(8443, 8444)) insecure("https://$h:$p")
         })
@@ -54,13 +55,18 @@ class HostWptTest {
             val answer = CompletableDeferred<String>()
             page.on(base) { exposeJson("report") { answer.complete(it); "null" } }
             // The fingers of the test driver.
-            page.on(base) { exposeJson("click") { a -> val (x, y) = Regex("-?[0-9.]+").findAll(a).map { it.value.toFloat() }.toList(); for (k in listOf("down", "up")) page.send(ToPage.Pointer(k, 1, "mouse", x, y, 0, if (k == "down") 1 else 0, if (k == "down") 0.5f else 0f, 1, 0)); "null" } }
+            fun drives(page: KiteWebPage) { for (at in listOf(base, base.replace("//", "//www."))) {
+            page.on(at) { exposeJson("click") { a -> val (x, y) = Regex("-?[0-9.]+").findAll(a).map { it.value.toFloat() }.toList(); for (k in listOf("down", "up")) page.send(ToPage.Pointer(k, 1, "mouse", x, y, 0, if (k == "down") 1 else 0, if (k == "down") 0.5f else 0f, 1, 0)); "null" } }
+            page.on(at) { exposeJson("clearCookies") { engine.clearAll(); "null" }; exposeJson("cookieFacts") { JsonArray(engine.cookieFacts(base).map { m -> JsonObject(m.mapValues { (_, v) -> JsonPrimitive(v) }) }).toString() } }
+            } }
+            drives(page)
             page.send(ToPage.Viewport(800f, 600f, 1f, 800f, 600f, "{}"))
             val frames = engine.scope0().launch { while (true) { delay(16); page.frame() } }
             // Windows that a test opens, and those that they open.
             val windows = java.util.concurrent.ConcurrentHashMap.newKeySet<KiteWebPage>()
-            fun shows(p: KiteWebPage) { engine.scope0().launch(frames) { p.windows.collect { l -> for (w in l) if (windows.add(w)) { launch { while (true) { delay(16); w.frame() } }; shows(w) } } } }
+            fun shows(p: KiteWebPage) { engine.scope0().launch(frames) { p.windows.collect { l -> for (w in l) if (windows.add(w)) { drives(w); launch { while (true) { delay(16); w.frame() } }; shows(w) } } } }
             shows(page)
+            if (System.getenv("KITEWEB_WPT_LOG") != null) { fun hears(p: KiteWebPage, n: String) { engine.scope0().launch(frames) { p.console.collect { println("$n: $it") } } }; hears(page, "page"); engine.scope0().launch(frames) { page.windows.collect { l -> for (w in l) hears(w, "window ${w.state.value.url}") } } }
             page.load("$base/$path")
             val text = try { withTimeout(LIMIT) { answer.await() } } catch (e: TimeoutCancellationException) { return Result(path, 0, 0, "no result; ${page.state.value.error?.message ?: page.state.value.url}", emptyList()) } finally { frames.cancel() }
             val o = Json.parseToJsonElement(text).let { (it as? JsonArray)?.first() ?: it }.jsonObject
@@ -124,9 +130,11 @@ class HostWptTest {
     }
 
     private companion object {
-        val DRIVER = """
-            if (self.kite && kite.click) { const i = test_driver_internal; i.in_automation = true; i.click = async (e, at) => { await kite.click([at.x, at.y]); await new Promise(r => setTimeout(r, 30)); }; }
-        """.trimIndent()
+        val DRIVER = """{ let kite = self.kite; try { kite ??= top.kite; } catch {}
+            if (kite?.click) { const i = test_driver_internal; i.in_automation = true; i.click = async (e, at) => { await kite.click([at.x, at.y]); await new Promise(r => setTimeout(r, 30)); };
+                const facts = async () => (await kite.cookieFacts()).map(c => ({ ...c, secure: c.secure === 'true', httpOnly: c.httpOnly === 'true', expiry: c.expiry === null ? undefined : +c.expiry }));
+                i.delete_all_cookies = async () => { await kite.clearCookies(); }; i.get_all_cookies = facts; i.get_named_cookie = async n => (await facts()).find(c => c.name === n); }
+        }""".trimIndent()
         const val HOST = "web-platform.test"
         val HOSTS = listOf(HOST, "not-$HOST").flatMap { h -> listOf(h) + listOf("www", "www1", "www2", "xn--n8j6ds53lwwkrqhv28a", "xn--lve-6lad").map { "$it.$h" } }
         val MAX = System.getenv("KITEWEB_WPT_LINES")?.toInt() ?: 3

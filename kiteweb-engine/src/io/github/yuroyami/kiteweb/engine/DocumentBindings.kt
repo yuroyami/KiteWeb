@@ -226,7 +226,7 @@ internal fun Behaviours.windows() {
         w.page.storage(area, w.origin.toString())
     }
     on<Window>("Window.close") { w, _ -> if (w === w.page.top) w.page.host.send(FromPage.CloseWindow()) }
-    on<Window>("Window.stop") { w, _ -> w.parser?.abort() }
+    on<Window>("Window.stop") { w, _ -> w.parser?.abort(); w.call("stopLoads") }
     for (n in listOf("focus", "blur", "print", "moveTo", "moveBy", "resizeTo", "resizeBy", "captureEvents", "releaseEvents")) on<Window>("Window.$n") { _, _ -> Undefined }
     on<Window>("Window.alert") { w, c -> w.page.host.ask(Question.Dialog("alert", if (c.has(0)) c.text(0) else "", "")); Undefined }
     on<Window>("Window.confirm") { w, c -> (w.page.host.ask(Question.Dialog("confirm", if (c.has(0)) c.text(0) else "", "")) as? Answer.Text)?.text != null }

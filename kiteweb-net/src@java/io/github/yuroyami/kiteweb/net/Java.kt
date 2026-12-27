@@ -1,5 +1,9 @@
+@file:OptIn(InternalKiteWebApi::class)
+
 package io.github.yuroyami.kiteweb.net
 
+import io.github.yuroyami.kiteweb.base.InternalKiteWebApi
+import io.github.yuroyami.kiteweb.host.headerBytes
 import io.github.yuroyami.kiteweb.host.isPrivateAddress
 import io.ktor.client.engine.*
 import io.ktor.client.engine.okhttp.*
@@ -21,6 +25,12 @@ internal actual class Lookups {
 internal actual fun platformEngine(guard: Lookups?): HttpClientEngine = OkHttp.create {
     config {
         followRedirects(false); followSslRedirects(false); retryOnConnectionFailure(true)
+        // OkHttp takes only ASCII where Ktor hands the headers over, so other values travel in disguise until here.
+        addNetworkInterceptor { chain ->
+            val q = chain.request()
+            if (q.headers.none { it.second.startsWith(DISGUISE) }) chain.proceed(q)
+            else chain.proceed(q.newBuilder().headers(okhttp3.Headers.Builder().apply { for ((n, v) in q.headers) addUnsafeNonAscii(n, if (v.startsWith(DISGUISE)) java.net.URLDecoder.decode(v.substring(DISGUISE.length), "UTF-8") else v) }.build()).build())
+        }
         if (guard != null) dns(object : Dns {
             override fun lookup(hostname: String): List<InetAddress> {
                 val found = Dns.SYSTEM.lookup(hostname)
@@ -30,3 +40,7 @@ internal actual fun platformEngine(guard: Lookups?): HttpClientEngine = OkHttp.c
         })
     }
 }
+
+private const val DISGUISE = "=?kiteweb?"
+internal actual fun outgoing(value: String): String = if (value.all { it.code < 128 } && !value.startsWith(DISGUISE)) value else DISGUISE + java.net.URLEncoder.encode(value, "UTF-8")
+internal actual fun incoming(value: String): String = headerBytes(value)

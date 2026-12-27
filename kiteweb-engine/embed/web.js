@@ -640,7 +640,7 @@ class XMLHttpRequest extends XMLHttpRequestEventTarget {
       return;
     }
     this.#progress('loadstart');
-    const up = bytes && bytes.length;
+    const up = bytes && this.#upload && heardAnything(this.#upload) ? bytes.length : 0;
     if (up) simplePut(this.#upload, 'loadstart', { lengthComputable: true, loaded: 0, total: up });
     if (this.#state !== 1 || !this.#sent) return;
     const id = this.#id = H.request(this.#method, this.#url, headers, bytes ?? undefined, JSON.stringify(['cors', this.#credentials ? 'include' : 'same-origin', 'default', 'follow']), '');
@@ -724,17 +724,17 @@ class EventSource extends G.EventTarget {
     super(); need(1, arguments, 'EventSource');
     const u = H.url(str(url), H.base()); if (!u) throw err('SyntaxError', `Failed to construct 'EventSource': Cannot open an EventSource to '${url}'. The URL is invalid.`);
     this.#url = new URL(url, H.base()).href; this.#credentials = !!dictionary(init, "Failed to construct 'EventSource'").withCredentials;
-    this.#open();
+    if (/^https?:|^app:|^blob:|^data:/.test(this.#url)) this.#open(); else task(() => this.#fail());
   }
   #fail() { if (this.#state === 2) return; this.#state = 2; simple(this, 'error'); }
   #again() { if (this.#state === 2) return; this.#state = 0; simple(this, 'error'); if (this.#state === 0) this.#timer = setTimeout(() => this.#open(), this.#wait); }
   #open() {
-    const headers = ['Accept', 'text/event-stream', 'Cache-Control', 'no-cache'], decoder = new TextDecoder(); if (this.#last) headers.push('Last-Event-ID', encodeLatin(this.#last));
+    const headers = ['Accept', 'text/event-stream'], decoder = new TextDecoder(); if (this.#last) headers.push('Last-Event-ID', encodeLatin(this.#last));
     let rest = '', data = null, kind = '', last = this.#last, ok = false, origin = '', first = true;
     const line = l => {
       if (l === '') {
-        this.#last = last; const d = data, k = kind; data = null; kind = '';
-        if (d !== null) task(() => { if (this.#state !== 2) fireAt(this, new MessageEvent(k || 'message', { data: d, origin, lastEventId: last })); });
+        this.#last = last; const d = data, k = kind, lastEventId = last; data = null; kind = '';
+        if (d !== null) task(() => { if (this.#state !== 2) fireAt(this, new MessageEvent(k || 'message', { data: d, origin, lastEventId })); });
         return;
       }
       const c = l.indexOf(':'); if (c === 0) return;
@@ -753,7 +753,9 @@ class EventSource extends G.EventTarget {
         ok = true; origin = new URL(url).origin; this.#state = 1; simple(this, 'open');
       },
       data: b => { if (ok) take(decoder.decode(b, { stream: true })); },
-      end: () => { loads.delete(id); if (ok && rest.endsWith('\r')) take('\n'); this.#again(); },
+      // What was broken by the rules of the web will be broken again.
+      end: error => { loads.delete(id); if (ok && rest.endsWith('\r')) take('\n'); task(() => { if (this.#id === id) { if (!ok && error?.[0] === '!') this.#fail(); else this.#again(); } }); },
+      stop: () => this.#fail(),
     });
   }
   get url() { return this.#url; }
@@ -1076,6 +1078,7 @@ const calls = new Map(), bridge = {};
 defineProperty(bridge, 'postMessage', { value(m) { H.post(JSON.stringify(m) ?? 'null'); }, enumerable: true });
 
 assign(out, {
+  stopLoads() { for (const [id, l] of [...loads]) { H.cancel(id); if (l.stop) { loads.delete(id); l.stop(); } else l.end('!stopped'); } },
   responseStart(id, ...a) { loads.get(id)?.start(...a); }, responseData(id, b) { loads.get(id)?.data(b); }, responseEnd(id, e) { loads.get(id)?.end(e); },
   socketOpen(id, ...a) { sockets.get(id)?.open(...a); }, socketMessage(id, d) { sockets.get(id)?.message(d); }, socketClosed(id, ...a) { sockets.get(id)?.closed(...a); },
   bridge() { defineProperty(G, 'kite', { value: bridge, writable: true, configurable: true }); },
