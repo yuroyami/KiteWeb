@@ -54,6 +54,7 @@ internal class EventLoop(private val page: Page) {
 
     /** Runs one step. False when nothing is due. */
     private fun step(): Boolean {
+        if (page.workers.isOver) { clear(); page.workers.tellEnd(); return false }
         val now = page.now()
         if (frameIsDue) {
             frameIsDue = false
@@ -62,7 +63,8 @@ internal class EventLoop(private val page: Page) {
             for (w in all) if (!w.isClosed) w.geometry.beforeFrame()
             for (w in all) if (!w.isClosed) w.animations.frame(frameTime)
             for (w in all) if (!w.isClosed) page.script(w) { w.call("frame", frameTime) }
-            for (w in all) if (!w.isClosed) w.render()
+            for (w in all) if (!w.isClosed && w.workerKind.isEmpty()) w.render()
+            page.workers.sendCanvases()
             page.painter.send()
             page.tellName()
             return true

@@ -17,6 +17,8 @@ const isObject = v => typeof v === 'object' && v !== null || typeof v === 'funct
 const need = (n, args, what) => { if (args.length < n) throw type(`Failed to execute '${what}': ${n} argument${n > 1 ? 's' : ''} required, but only ${args.length} present.`); };
 const dictionary = (v, what) => { if (v == null) return {}; if (!isObject(v)) throw type(`Failed to execute '${what}': The provided value is not an object.`); return v; };
 
+// All classes that the prelude makes.
+const platform = new WeakSet();
 // Members of an interface are enumerable, and those of a class are not.
 function expose(C, name = C.name, on = G) {
   for (const o of [C.prototype, C]) for (const k of ownKeys(o)) {
@@ -25,6 +27,7 @@ function expose(C, name = C.name, on = G) {
     if (d.configurable) { d.enumerable = true; defineProperty(o, k, d); }
   }
   defineProperty(C.prototype, Symbol.toStringTag, { value: name, configurable: true });
+  platform.add(C);
   if (on) defineProperty(on, name, { value: C, writable: true, configurable: true, enumerable: false });
   return C;
 }
@@ -375,6 +378,8 @@ function place(error) {
 function describe(error) {
   try { if (error instanceof Error || error instanceof DOMException) return `Uncaught ${error.name}: ${error.message}`; return `Uncaught ${typeof error === 'symbol' ? error.toString() : error}`; } catch { return 'Uncaught exception'; }
 }
+// Where an error goes that nobody caught. A worker tells the page that made it.
+let uncaught = (message, filename, lineno, colno, stack) => H.uncaught(message, filename, lineno, stack);
 function report(error) {
   const message = describe(error), [filename, lineno, colno] = place(error);
   let handled = false;
@@ -382,7 +387,7 @@ function report(error) {
     reporting = true;
     try { handled = !fireAt(G, new ErrorEvent('error', { message, filename, lineno, colno, error, cancelable: true })); } finally { reporting = false; }
   }
-  if (!handled) H.uncaught(message, filename, lineno, isObject(error) && typeof error.stack === 'string' ? error.stack : '');
+  if (!handled) uncaught(message, filename, lineno, colno, isObject(error) && typeof error.stack === 'string' ? error.stack : '');
 }
 const reporters = H.shared();
 function reportTo(global, error) { const f = global === G ? report : reporters.get(idOf(global)); (f ?? report)(error); }

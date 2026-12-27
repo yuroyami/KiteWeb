@@ -1,0 +1,178 @@
+# webmessaging of the Web Platform Tests: 250 of 282 tests in 146 files pass. 123 files are clean, 2 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+webmessaging/Channel_postMessage_Blob.any.html 1/1
+webmessaging/Channel_postMessage_Blob.any.worker.html 1/1
+webmessaging/Channel_postMessage_DataCloneErr.any.html 1/1
+webmessaging/Channel_postMessage_DataCloneErr.any.worker.html 1/1
+webmessaging/Channel_postMessage_clone_port.any.html 2/2
+webmessaging/Channel_postMessage_clone_port.any.worker.html 2/2
+webmessaging/Channel_postMessage_clone_port_error.any.html 1/1
+webmessaging/Channel_postMessage_clone_port_error.any.worker.html 1/1
+webmessaging/Channel_postMessage_event_properties.any.html 1/1
+webmessaging/Channel_postMessage_event_properties.any.worker.html 1/1
+webmessaging/Channel_postMessage_ports_readonly_array.any.html 1/1
+webmessaging/Channel_postMessage_ports_readonly_array.any.worker.html 1/1
+webmessaging/Channel_postMessage_target_source.any.html 1/1
+webmessaging/Channel_postMessage_target_source.any.worker.html 1/1
+webmessaging/Channel_postMessage_transfer_target_port.any.html 3/3
+webmessaging/Channel_postMessage_transfer_target_port.any.worker.html 3/3
+webmessaging/Channel_postMessage_transfer_xsite_incoming_messages.window.html 0/1 [timeout]
+  - Tasks enqueued on the port-message-queue of an enabled port,   are transferred along with the port, when the transfer happens in the same task   durin: Test timed out
+webmessaging/Channel_postMessage_with_transfer_entangled.any.html 1/1
+webmessaging/Channel_postMessage_with_transfer_entangled.any.worker.html 1/1
+webmessaging/Channel_postMessage_with_transfer_incoming_messages.any.html 1/1
+webmessaging/Channel_postMessage_with_transfer_incoming_messages.any.worker.html 1/1
+webmessaging/Channel_postMessage_with_transfer_outgoing_messages.any.html 1/1
+webmessaging/Channel_postMessage_with_transfer_outgoing_messages.any.worker.html 1/1
+webmessaging/MessageEvent-trusted.any.html 2/2
+webmessaging/MessageEvent-trusted.any.worker.html 2/2
+webmessaging/MessageEvent-trusted.window.html 1/1
+webmessaging/MessageEvent.any.html 9/9
+webmessaging/MessageEvent.any.worker.html 9/9
+webmessaging/MessageEvent_onmessage_postMessage_infinite_loop.html 1/1
+webmessaging/MessageEvent_properties.htm 1/1
+webmessaging/MessagePort_initial_disabled.any.html 1/1
+webmessaging/MessagePort_initial_disabled.any.worker.html 1/1
+webmessaging/MessagePort_onmessage_start.any.html 1/1
+webmessaging/MessagePort_onmessage_start.any.worker.html 1/1
+webmessaging/broadcastchannel/after-navigation.window.html 0/0 [error: Uncaught TypeError: Cannot convert undefined or null to object]
+webmessaging/broadcastchannel/basics.any.html 7/7
+webmessaging/broadcastchannel/basics.any.worker.html 7/7
+webmessaging/broadcastchannel/blobs.html 2/2
+webmessaging/broadcastchannel/cross-origin-redirect.window.html 0/2
+  - BroadcastChannel messages from a frame redirected to another origin reach that origin: promise_test: Unhandled rejection with value: object "TypeError: Failed to construct 'URL': Invalid URL"
+  - BroadcastChannel messages from another origin reach a frame redirected to it: promise_test: Unhandled rejection with value: object "TypeError: Failed to construct 'URL': Invalid URL"
+webmessaging/broadcastchannel/cross-origin.html 0/1
+  - Messages aren't delivered across origins: promise_test: Unhandled rejection with value: object "ReferenceError: with_iframe is not defined"
+webmessaging/broadcastchannel/detached-iframe.html 0/6
+  - BroadcastChannel messages from detached iframe to parent should be ignored (BC created before detaching): promise_test: Unhandled rejection with value: object "ReferenceError: with_iframe is not defined"
+  - BroadcastChannel messages from detached iframe to parent should be ignored (BC created after detaching): promise_test: Unhandled rejection with value: object "ReferenceError: with_iframe is not defined"
+  - BroadcastChannel messages from parent to detached iframe should be ignored (BC created before detaching): promise_test: Unhandled rejection with value: object "ReferenceError: with_iframe is not defined"
+  - and 3 more
+webmessaging/broadcastchannel/inherited-origin.window.html 0/2 [error: ReferenceError: RemoteContextHelper is not defined]
+  - BroadcastChannel messages from a null frame are delivered: 
+  - BroadcastChannel messages are delivered to a null frame: 
+webmessaging/broadcastchannel/interface.any.html 13/13
+webmessaging/broadcastchannel/interface.any.worker.html 13/13
+webmessaging/broadcastchannel/messageerror-listener-gc.html 0/2 [timeout]
+  - BroadcastChannel with only a messageerror listener (onmessageerror) receives messageerror after garbage collection: Test timed out
+  - BroadcastChannel with only a messageerror listener (addEventListener('messageerror')) receives messageerror after garbage collection: 
+webmessaging/broadcastchannel/opaque-origin.html 0/0 [no result]
+webmessaging/broadcastchannel/ordering.html 0/1
+  - Messages are delivered in port creation order across multiple frames: promise_test: Unhandled rejection with value: object "ReferenceError: with_iframe is not defined"
+webmessaging/broadcastchannel/origin.window.html 0/1 [timeout]
+  - Serialization of BroadcastChannel origin: Test timed out
+webmessaging/broadcastchannel/sandbox.html 0/1 [timeout]
+  - Creating BroadcastChannel in an opaque origin: Test timed out
+webmessaging/broadcastchannel/workers.html 8/10
+  - BroadcastChannel messages from closed worker to parent should be ignored (BC created before closing): assert_equals: BroadcastChannel message should only be received from the second worker expected "done-worker done" but got "close-after-create-worker done"
+  - BroadcastChannel messages from closed worker to parent should be ignored (BC created after closing): assert_equals: BroadcastChannel message should only be received from the second worker expected "done-worker done" but got "close-before-create-worker done"
+webmessaging/event.source.htm 1/1
+webmessaging/global-postMessage.html 1/1
+webmessaging/message-channels/basics.any.html 1/1
+webmessaging/message-channels/basics.any.worker.html 1/1
+webmessaging/message-channels/close.any.html 6/6
+webmessaging/message-channels/close.any.worker.html 6/6
+webmessaging/message-channels/cross-document.html 1/1
+webmessaging/message-channels/detach-iframe-during-serialization.window.html 0/1
+  - A getter can detach the port's iframe during postMessage(): promise_test: Unhandled rejection with value: object "ReferenceError: with_iframe is not defined"
+webmessaging/message-channels/detached-iframe.window.html 0/2
+  - MessageChannel created from a detached iframe should not send messages (remove after create): promise_test: Unhandled rejection with value: object "ReferenceError: with_iframe is not defined"
+  - MessageChannel created from a detached iframe should not send messages (remove before create): promise_test: Unhandled rejection with value: object "ReferenceError: with_iframe is not defined"
+webmessaging/message-channels/dictionary-transferrable.any.html 1/1
+webmessaging/message-channels/dictionary-transferrable.any.worker.html 1/1
+webmessaging/message-channels/historical.any.html 3/3
+webmessaging/message-channels/historical.any.worker.html 3/3
+webmessaging/message-channels/implied-start.any.html 1/1
+webmessaging/message-channels/implied-start.any.worker.html 1/1
+webmessaging/message-channels/messageerror-listener-gc.html 0/2 [timeout]
+  - Entangled MessagePort with only a messageerror listener (onmessageerror) receives messageerror after garbage collection: Test timed out
+  - Entangled MessagePort with only a messageerror listener (addEventListener('messageerror')) receives messageerror after garbage collection: 
+webmessaging/message-channels/no-start.any.html 1/1
+webmessaging/message-channels/no-start.any.worker.html 1/1
+webmessaging/message-channels/transfer-from-closed-port.any.html 5/5
+webmessaging/message-channels/transfer-from-closed-port.any.worker.html 5/5
+webmessaging/message-channels/transfer-source-port-during-serialization.any.html 2/2
+webmessaging/message-channels/transfer-source-port-during-serialization.any.worker.html 2/2
+webmessaging/message-channels/worker-post-after-close.any.html 1/1
+webmessaging/message-channels/worker-post-after-close.any.worker.html 1/1
+webmessaging/message-channels/worker.any.html 1/1
+webmessaging/message-channels/worker.any.worker.html 1/1
+webmessaging/messageerror.html 3/3
+webmessaging/multi-globals/messageport-current.html 0/1 [timeout]
+  - Making the current page become non-active must prevent message transmission: Test timed out
+webmessaging/multi-globals/messageport-incumbent.html 0/1 [timeout]
+  - Making the incumbent page become non-active must not prevent message transmission: Test timed out
+webmessaging/postMessage-to-target-not-fully-active-on-reload.html 1/1
+webmessaging/postMessage_Document.htm 1/1
+webmessaging/postMessage_Function.htm 1/1
+webmessaging/postMessage_MessagePorts_sorigin.htm 2/2
+webmessaging/postMessage_dup_transfer_objects.htm 1/1
+webmessaging/postMessage_invalid_targetOrigin.htm 1/1
+webmessaging/postMessage_solidus_sorigin.htm 1/1
+webmessaging/with-options/broken-origin.html 1/1
+webmessaging/with-options/host-specific-origin.html 1/1
+webmessaging/with-options/message-channel-transferable.html 1/1
+webmessaging/with-options/no-target-origin.html 1/1
+webmessaging/with-options/null-transfer.html 1/1
+webmessaging/with-options/one-arg.html 1/1
+webmessaging/with-options/slash-origin.html 1/1
+webmessaging/with-options/undefined-transferable.html 1/1
+webmessaging/with-options/unknown-parameter.html 1/1
+webmessaging/with-ports/001.html 1/1
+webmessaging/with-ports/002.html 1/1
+webmessaging/with-ports/003.html 1/1
+webmessaging/with-ports/004.html 1/1
+webmessaging/with-ports/005.html 1/1
+webmessaging/with-ports/006.html 1/1
+webmessaging/with-ports/007.html 1/1
+webmessaging/with-ports/010.html 15/15
+webmessaging/with-ports/011.html 1/1
+webmessaging/with-ports/012.html 1/1
+webmessaging/with-ports/013.html 1/1
+webmessaging/with-ports/014.html 1/1
+webmessaging/with-ports/015.html 1/1
+webmessaging/with-ports/016.html 0/1 [timeout]
+  - origin of the script that invoked the method, data:: Test timed out
+webmessaging/with-ports/017.html 1/1
+webmessaging/with-ports/018.html 1/1
+webmessaging/with-ports/019.html 1/1
+webmessaging/with-ports/020.html 0/1 [timeout]
+  - cross-origin test: 
+webmessaging/with-ports/021.html 0/1 [timeout]
+  - cross-origin test: 
+webmessaging/with-ports/023.html 1/1
+webmessaging/with-ports/024.html 1/1
+webmessaging/with-ports/025.html 1/1
+webmessaging/with-ports/026.html 1/1
+webmessaging/with-ports/027.html 2/2
+webmessaging/without-ports/001.html 1/1
+webmessaging/without-ports/002.html 1/1
+webmessaging/without-ports/003.html 1/1
+webmessaging/without-ports/004.html 1/1
+webmessaging/without-ports/005.html 1/1
+webmessaging/without-ports/006.html 1/1
+webmessaging/without-ports/007.html 1/1
+webmessaging/without-ports/009.html 1/1
+webmessaging/without-ports/010.html 15/15
+webmessaging/without-ports/011.html 1/1
+webmessaging/without-ports/012.html 1/1
+webmessaging/without-ports/013.html 1/1
+webmessaging/without-ports/014.html 1/1
+webmessaging/without-ports/015.html 1/1
+webmessaging/without-ports/016.html 0/1 [timeout]
+  - origin of the script that invoked the method, data:: Test timed out
+webmessaging/without-ports/017.html 1/1
+webmessaging/without-ports/018.html 1/1
+webmessaging/without-ports/019.html 1/1
+webmessaging/without-ports/020.html 0/1 [timeout]
+  - cross-origin test: 
+webmessaging/without-ports/021.html 0/1 [timeout]
+  - cross-origin test: 
+webmessaging/without-ports/023.html 1/1
+webmessaging/without-ports/024.html 1/1
+webmessaging/without-ports/025.html 3/3
+webmessaging/without-ports/026.html 1/1
+webmessaging/without-ports/027.html 1/1
+webmessaging/without-ports/028.html 1/1
+webmessaging/without-ports/029.html 1/1

@@ -7,7 +7,7 @@ import io.github.yuroyami.kiteweb.script.*
 
 /** A window: a document with its global object, its address and its history. */
 @OptIn(InternalKiteWebApi::class)
-internal class Window(val page: Page, document: KiteDocument, var name: String, val referrer: String) : WebObject("Window") {
+internal class Window(val page: Page, document: KiteDocument, var name: String, val referrer: String, val workerKind: String = "") : WebObject(if (workerKind.isEmpty()) "Window" else if (workerKind.startsWith("shared")) "SharedWorkerGlobalScope" else "DedicatedWorkerGlobalScope") {
     var document: KiteDocument = document
         private set
     var realm = -1
@@ -66,12 +66,12 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
         if (!page.scriptsAllowed) return
         val e = page.requireEngine()
         page.number(this)
-        realm = e.newRealm(number, page.bindings.numbers.getValue("Window"))
+        realm = e.newRealm(number, page.bindings.numbers.getValue(iface))
         e.drop(e.handle(realm, page.value(document, realm)))
         // The document lives as long as the window, and so does all that hangs in it.
         e.pin(document.scriptHandle, true)
-        e.chain(realm, page.bindings.numbers.getValue("Window"), page.value(singles.getOrPut("names") { NamedWindow(this) }, realm) as HostObject)
-        val source = "(function(H,T,DATA){" + Embedded.preludeJs() + "\n" + Embedded.webJs() + "\n" + Embedded.graphicsJs() + "\nreturn out;})"
+        if (workerKind.isEmpty()) e.chain(realm, page.bindings.numbers.getValue("Window"), page.value(singles.getOrPut("names") { NamedWindow(this) }, realm) as HostObject)
+        val source = "(function(H,T,DATA){" + Embedded.preludeJs() + "\n" + Embedded.webJs() + "\n" + Embedded.graphicsJs() + "\n" + Embedded.workersJs() + "\nreturn out;})"
         val main = e.evaluate(realm, source, "kiteweb:prelude") as ScriptHandle
         val tools = e.tools(realm)
         out = try {
@@ -130,8 +130,8 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
     /** Calls a function of the prelude. */
     fun call(name: String, vararg arguments: Any?): Any? {
         val e = page.engine ?: return Undefined
-        val f = functions.getOrPut(name) { e.get(realm, out ?: return Undefined, name) as? ScriptHandle ?: error("the prelude has no $name") }
-        return page.script(this) { e.call(realm, f, Undefined, *Array(arguments.size) { page.value(arguments[it], realm) }) }
+        val all = out ?: return Undefined
+        return page.script(this) { e.call(realm, functions.getOrPut(name) { e.get(realm, all, name) as? ScriptHandle ?: error("the prelude has no $name") }, Undefined, *Array(arguments.size) { page.value(arguments[it], realm) }) }
     }
 
     fun function(name: String): ScriptHandle = functions.getOrPut(name) { page.engine!!.get(realm, out!!, name) as ScriptHandle }

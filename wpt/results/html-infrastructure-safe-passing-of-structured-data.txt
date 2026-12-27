@@ -1,0 +1,44 @@
+# html/infrastructure/safe-passing-of-structured-data of the Web Platform Tests: 343 of 373 tests in 15 files pass. 2 files are clean, 1 gave no result.
+# Made by WptTest. A line with a file gives what passed, the lines below it what did not.
+html/infrastructure/safe-passing-of-structured-data/cross-origin-transfer-resizable-arraybuffer.html 0/1 [timeout]
+  - postMessaging resizable ArrayBuffer to OOPIF: Test timed out
+html/infrastructure/safe-passing-of-structured-data/messagechannel.any.html 0/0 [error: Uncaught TypeError: cannot read property 'isWindow' of undefined]
+html/infrastructure/safe-passing-of-structured-data/messagechannel.any.worker.html 132/137
+  - Growable SharedArrayBuffer: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Serializing OOB TypedArray throws: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Length-tracking TypedArray is transferable: assert_equals: expected 32 but got 16
+  - and 2 more
+html/infrastructure/safe-passing-of-structured-data/shared-array-buffers/serialization-via-idb.any.html 0/2
+  - SharedArrayBuffer cloning via IndexedDB: basic case: cannot read property 'open' of undefined
+  - SharedArrayBuffer cloning via the IndexedDB: is interleaved correctly: cannot read property 'open' of undefined
+html/infrastructure/safe-passing-of-structured-data/shared-array-buffers/serialization-via-idb.any.worker.html 0/2
+  - SharedArrayBuffer cloning via IndexedDB: basic case: cannot read property 'open' of undefined
+  - SharedArrayBuffer cloning via the IndexedDB: is interleaved correctly: cannot read property 'open' of undefined
+html/infrastructure/safe-passing-of-structured-data/shared-array-buffers/serialization-via-notifications-api.any.html 0/2
+  - SharedArrayBuffer cloning via the Notifications API's data member: basic case: assert_throws_dom: function "() => {     // See https://github.com/whatwg/html/issues/5380 for why not `new SharedArrayBuffer()`     const sab = new WebAssembly.Memory({ shared:true, initial:1, maximu
+  - SharedArrayBuffer cloning via the Notifications API's data member: is interleaved correctly: WebAssembly is not defined
+html/infrastructure/safe-passing-of-structured-data/shared-array-buffers/serialization-via-notifications-api.any.worker.html 0/2
+  - SharedArrayBuffer cloning via the Notifications API's data member: basic case: assert_throws_dom: function "() => {     // See https://github.com/whatwg/html/issues/5380 for why not `new SharedArrayBuffer()`     const sab = new WebAssembly.Memory({ shared:true, initial:1, maximu
+  - SharedArrayBuffer cloning via the Notifications API's data member: is interleaved correctly: WebAssembly is not defined
+html/infrastructure/safe-passing-of-structured-data/structured-cloning-error-extra.html 2/2
+html/infrastructure/safe-passing-of-structured-data/structured-cloning-error-stack.window.html 7/10
+  - structuredClone() preserves .stack on DOMException: assert_equals: cloned stack must equal original stack expected "    at <anonymous> (http://web-platform.test:8000/html/infrastructure/safe-passing-of-structured-data/structured-cloning-error-stack.win
+  - structuredClone() preserves .stack on a thrown DOMException: assert_equals: cloned stack must equal original stack expected "    at <anonymous> (kiteweb:prelude:369:118)\n    at createElement (native)\n    at <anonymous> (http://web-platform.test:8000/html/infr
+  - structuredClone() preserves .stack via [[Stack]] internal slot, not as own property: assert_false: cloned error must not have an own stack property expected false got true
+html/infrastructure/safe-passing-of-structured-data/structuredclone_0.html 43/43
+html/infrastructure/safe-passing-of-structured-data/transfer-audiodata.html 0/1
+  - AudioData can be transferred through a MessageChannel: promise_test: Unhandled rejection with value: object "ReferenceError: AudioData is not defined"
+html/infrastructure/safe-passing-of-structured-data/transfer-errors.window.html 12/17
+  - Serialize should throw before a detached ArrayBuffer is found: assert_throws_exactly: function "() => self.postMessage({ get whatever() { throw customError } }, "*", [transferable])" threw object "DataCloneError: An ArrayBuffer is detached and could not be cloned
+  - Serialize should throw before a detached MessagePort is found: assert_throws_exactly: function "() => self.postMessage({ get whatever() { throw customError } }, "*", [transferable])" threw object "DataCloneError: A MessagePort is detached and could not be cloned.
+  - Serialize should throw before a detached ImageBitmap is found: assert_throws_exactly: function "() => self.postMessage({ get whatever() { throw customError } }, "*", [transferable])" threw object "DataCloneError: An ImageBitmap is detached and could not be cloned
+  - and 2 more
+html/infrastructure/safe-passing-of-structured-data/transfer-mediasourcehandle.html 0/1
+  - MediaSourceHandle can be transferred through a MessageChannel: promise_test: Unhandled rejection with value: "Uncaught ReferenceError: ManagedMediaSource is not defined"
+html/infrastructure/safe-passing-of-structured-data/transfer-videoframe.html 0/1
+  - VideoFrame can be transferred through a MessageChannel: promise_test: Unhandled rejection with value: object "ReferenceError: VideoFrame is not defined"
+html/infrastructure/safe-passing-of-structured-data/window-postmessage.window.html 147/152
+  - Growable SharedArrayBuffer: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Serializing OOB TypedArray throws: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - Length-tracking TypedArray is transferable: assert_equals: expected 32 but got 16
+  - and 2 more

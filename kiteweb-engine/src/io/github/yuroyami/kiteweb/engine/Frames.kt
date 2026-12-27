@@ -121,6 +121,7 @@ internal class Frames(private val page: Page) {
         w.parser?.abort()
         w.release()
         loop.stop(w)
+        page.workers.stop(w)
         w.parent?.children?.remove(w)
         page.windows.remove(w)
     }

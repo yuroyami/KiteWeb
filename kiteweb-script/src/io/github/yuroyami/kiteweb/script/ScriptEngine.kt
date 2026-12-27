@@ -223,7 +223,8 @@ public class ScriptEngine(
     private fun answer(status: Int): Any? = when (status) {
         0 -> any(io)
         1 -> throw ScriptThrow(ScriptHandle(int(io), false), aux(io) != 0)
-        else -> throw CageFault("status $status")
+        // The answer itself found no room.
+        else -> { if (fault == null) fault = "it has no memory left"; throw CageEnded(fault!!) }
     }
 
     // The life of pages.

@@ -31,6 +31,8 @@ Slot(id: Int, width: Float, height: Float) # The size of a composable that stand
 Snapshot(id: Int, width: Float, height: Float) # Asks for a display list of the whole page.
 Bytes(id: Int, name: String, kind: String, bytes: ByteArray) # A file that a person chose, or other data the page asked for.
 Ended(id: Int) # All files that belong to the request are there.
+Worker(id: Int, kind: String, text: String, bytes: Bytes?) # A worker of the page says something, or in a worker the page that made it, which has the number 0. Pages that share a worker have numbers below 0.
+Broadcast(origin: String, name: String, text: String, bytes: Bytes?) # A message for the BroadcastChannels of that name.
 == FromPage What a page tells the host half.
 Request(id: Int, method: String, url: String, headers: Headers, body: Bytes?, destination: String, mode: String, credentials: String, cache: String, redirect: String, referrer: String, origin: String) # Asks for an address.
 Cancel(id: Int) # The page does not want the answer any more.
@@ -76,9 +78,11 @@ Fullscreen(isOn: Boolean) # The page wants the whole screen or gives it back.
 Snapshot(id: Int, list: ByteArray, width: Float, height: Float) # The answer to Snapshot.
 ScriptsEnded(reason: String) # The script engine ended, and the page stands still.
 Feature(name: String) # The page asked for something that KiteWeb does not have.
+Worker(id: Int, kind: String, text: String, bytes: Bytes?) # Starts or ends a worker, or tells it something. In a worker the number 0 is the page that made it.
+Broadcast(origin: String, name: String, text: String, bytes: Bytes?) # A message of a BroadcastChannel for the other pages and workers of the origin.
 == Question What a page asks while it waits.
 Dialog(kind: String, text: String, value: String) # alert, confirm, prompt and beforeunload.
-Fetch(method: String, url: String, headers: Headers, body: Bytes?, origin: String) # An XMLHttpRequest that is not asynchronous.
+Fetch(method: String, url: String, headers: Headers, body: Bytes?, mode: String, destination: String, origin: String) # An XMLHttpRequest that is not asynchronous, or a script that a worker imports.
 Cookie(url: String) # Reads document.cookie.
 == Answer The answers to questions.
 Text(text: String?) # What the person entered, or null for no.

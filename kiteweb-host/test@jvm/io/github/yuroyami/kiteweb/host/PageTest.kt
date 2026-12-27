@@ -50,6 +50,25 @@ class PageTest {
         e.close()
     }
 
+    /** A worker has a thread of its own, so the page goes on while the worker counts. */
+    @Test fun workersRunBeside() = test {
+        val e = engine(null) { app("shop", "/index.html") { p -> when (p) { "/index.html" -> "<title>Shop</title>".encodeToByteArray(); "/lib.js" -> "function until(t) { const s = Date.now(); while (Date.now() - s < t); return t }".encodeToByteArray()
+            "/w.js" -> "importScripts('/lib.js'); onmessage = async e => { postMessage('begun'); const n = until(e.data); const t = await (await fetch('/lib.js')).text(); postMessage([n, t.length > 9]); close() }".encodeToByteArray(); else -> null } } }
+        val p = e.newPage(); p.load("app://shop/"); p.awaitLoaded(); val r = p.on("app://shop")
+        r.evaluate<Int>("window.w = new Worker('/w.js'); window.got = []; window.first = new Promise(d => w.onmessage = e => { got.push(e.data); d(1); if (got.length > 1) end() }); window.all = new Promise(d => window.end = d); w.postMessage(1500); 0")
+        r.evaluate<Int>("first")
+        val start = System.nanoTime()
+        for (i in 1..20) assertEquals(i, r.evaluate<Int>("$i"))
+        assertTrue(System.nanoTime() - start < 1_000_000_000, "the page waited for its worker")
+        assertEquals("[\"begun\",[1500,true]]", r.evaluateJson("all.then(() => got)"))
+        // Another page of the origin hears the channel.
+        val q = e.newPage(); q.load("app://shop/"); q.awaitLoaded()
+        q.on("app://shop").evaluate<Int>("window.heard = new Promise(d => new BroadcastChannel('n').onmessage = e => d(e.data)); 0")
+        r.evaluate<Int>("new BroadcastChannel('n').postMessage({ a: [1, 2] }); 0")
+        assertEquals("{\"a\":[1,2]}", q.on("app://shop").evaluateJson("heard"))
+        e.close()
+    }
+
     /** What the app gives belongs to an address. A redirect to a stranger leaves nothing of it. */
     @Test fun giftsStayAtHome() = test {
         val net = Servers { r -> when { r.url == "https://own.example/out" -> Servers.Reply(302, "", "Location" to "https://evil.example/"); r.url.startsWith("https://own.example/") -> html("own"); r.url == "https://evil.example/" -> html("<title>evil</title><script>document.title = typeof kite + ' ' + Object.keys(window).includes('kite')</script>"); else -> null } }

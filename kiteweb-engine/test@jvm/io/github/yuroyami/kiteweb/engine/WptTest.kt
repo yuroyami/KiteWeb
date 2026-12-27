@@ -30,12 +30,25 @@ class WptTest {
             meta.filter { it.startsWith("script=") }.joinToString("") { "<script src=\"${it.substringAfter('=')}\"></script>" } + "<div id=log></div><script src=\"/$path\"></script>"
     }
 
+    private fun meta(file: File): List<String> = file.readLines().filter { it.startsWith("// META:") }.map { it.removePrefix("// META:").trim() }
+    /** Whether a file for several kinds of global objects also runs in a worker. */
+    private fun runsInWorker(file: File): Boolean = meta(file).firstOrNull { it.startsWith("global=") }?.substringAfter('=')?.split(',')?.any { it == "worker" || it == "dedicatedworker" } ?: true
+    private fun worker(file: File, path: String): String = "self.GLOBAL = { isWindow: () => false, isWorker: () => true, isShadowRealm: () => false };\nimportScripts('/resources/testharness.js');\n" +
+        meta(file).filter { it.startsWith("script=") }.joinToString("") { "importScripts('${it.substringAfter('=')}');\n" } + "importScripts('/$path');\ndone();\n"
+
     private fun find(url: String): Any? {
         val path = java.net.URLDecoder.decode(url.removePrefix(HOST).substringBefore('?').substringBefore('#').replace("+", "%2B"), "UTF-8").removePrefix("/")
         if (!url.startsWith(HOST)) return null
         if (path == "resources/testharnessreport.js") return report
         val f = File(root, path)
-        if (f.isFile) return f.readBytes()
+        if (f.isFile) {
+            // The headers that the test server would send: from a file beside it, and from the address.
+            val lines = listOf(File(f.parentFile, "__dir__.headers"), File(f.path + ".headers")).filter { it.isFile }.flatMap { it.readLines() }.filter { ':' in it }.map { it.substringBefore(':').trim() to it.substringAfter(':').trim() } +
+                Regex("header\\(([^,]+),([^)]*)\\)").findAll(java.net.URLDecoder.decode(url.substringAfter('?', ""), "UTF-8")).map { it.groupValues[1] to it.groupValues[2] }
+            return if (lines.isEmpty()) f.readBytes() else Reply(f.readBytes(), lines)
+        }
+        if (path.endsWith(".any.worker.js")) File(root, path.removeSuffix(".worker.js") + ".js").takeIf { it.isFile }?.let { return worker(it, it.relativeTo(root!!).path) }
+        if (path.endsWith(".worker.html")) { val script = path.removeSuffix(".html") + ".js"; if (find("$HOST/$script") != null) return "<!DOCTYPE html><meta charset=utf-8><script src=/resources/testharness.js></script><script src=/resources/testharnessreport.js></script><div id=log></div><script>fetch_tests_from_worker(new Worker('/$script' + location.search))</script>" }
         for (kind in listOf(".any", ".window")) if (path.endsWith("$kind.html")) File(root, path.removeSuffix(".html") + ".js").takeIf { it.isFile }?.let { return wrapper(it, it.relativeTo(root!!).path) }
         return null
     }
@@ -66,13 +79,14 @@ class WptTest {
         val only = System.getenv("KITEWEB_WPT_ONLY")?.let { Regex(it) }
         val out = File(System.getenv("KITEWEB_WPT_OUT") ?: "../wpt/results").also { it.mkdirs() }
         for (folder in folders) {
-            val files = File(root, folder).walkTopDown().filter { it.isFile }.map { it.relativeTo(root).path }.sorted().mapNotNull { path ->
+            val files = File(root, folder).walkTopDown().filter { it.isFile }.map { it.relativeTo(root).path }.sorted().flatMap { path ->
                 val name = path.substringAfterLast('/')
                 when {
-                    listOf("/resources/", "/support/", "/crashtests/", "/tools/").any { it in path } || Regex("-(manual|ref|notref|support)\\.|\\.(sub|https|tentative)\\.|\\.(headers|py|md|yml|css|json)$").containsMatchIn(name) -> null
-                    path.endsWith(".any.js") || path.endsWith(".window.js") -> if (wrapper(File(root, path), path) == null) null else path.removeSuffix(".js") + ".html"
-                    name.substringAfterLast('.') in listOf("html", "htm", "xhtml", "xht", "svg", "xml") && "testharness.js" in File(root, path).readText(Charsets.ISO_8859_1) -> path
-                    else -> null
+                    listOf("/resources/", "/support/", "/crashtests/", "/tools/").any { it in path } || Regex("-(manual|ref|notref|support)\\.|\\.(sub|https|tentative)\\.|\\.(headers|py|md|yml|css|json)$").containsMatchIn(name) -> emptyList()
+                    path.endsWith(".any.js") || path.endsWith(".window.js") -> listOfNotNull(if (wrapper(File(root, path), path) == null) null else path.removeSuffix(".js") + ".html", if (path.endsWith(".any.js") && runsInWorker(File(root, path))) path.removeSuffix(".js") + ".worker.html" else null)
+                    path.endsWith(".worker.js") -> listOf(path.removeSuffix(".js") + ".html")
+                    name.substringAfterLast('.') in listOf("html", "htm", "xhtml", "xht", "svg", "xml") && "testharness.js" in File(root, path).readText(Charsets.ISO_8859_1) -> listOf(path)
+                    else -> emptyList()
                 }
             }.filter { only == null || only.containsMatchIn(it) }.toList()
             // The scripts of a page may use much stack.

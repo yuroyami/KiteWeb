@@ -43,6 +43,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     internal val scripts = Scripts(this)
     internal val loads = Loads(this)
     internal val frames = Frames(this)
+    internal val workers = Workers(this)
 
     /** The window whose script runs at the bottom of the stack. */
     internal var entry: Window? = null
@@ -355,6 +356,8 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
             is ToPage.GoTo -> { goTo = message; loop.wantFrame() }
             is ToPage.Slot -> loop.post { slotSize(message) }
             is ToPage.Snapshot -> loop.post { snapshot(message) }
+            is ToPage.Worker -> workers.receive(message)
+            is ToPage.Broadcast -> loop.post { workers.heard(message, null) }
         }
     }
     /** The view has moved a box. */
@@ -402,10 +405,12 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
         check(top == null) { "a page opens one address" }
         scriptsAllowed = m.scripts
         paints = "\"paints\":true" in m.options
-        val window = Window(this, KiteDocument.empty().also { it.url = m.url }, m.name, m.referrer)
+        val worker = Regex("\"worker\":\"([a-z ]+)\"").find(m.options)?.groupValues?.get(1).orEmpty()
+        val window = Window(this, KiteDocument.empty().also { it.url = m.url }, m.name, m.referrer, worker)
         top = window
         windows.add(window)
         window.start()
+        if (worker.isNotEmpty()) { workers.run(window, m.html); return }
         if (scriptsAllowed && "\"app\":true" in m.options) window.call("bridge")
         Regex("\"css\":(\"(?:[^\"\\\\]|\\\\.)*\")").find(m.options)?.let { window.styles.tree.setUserSheets(listOf(io.github.yuroyami.kiteweb.css.StyleSheet.parse(jsonList("[${it.groupValues[1]}]").first()))) }
         window.load(m.url, m.html)

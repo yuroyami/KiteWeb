@@ -47,13 +47,17 @@ internal class Bindings private constructor() {
     val bytes: ByteArray
     private val parents = HashMap<String, String>()
 
+    /** Interfaces that a window or a worker does not have. */
+    val onlyInWorkers = ArrayList<String>()
+    val onlyInWindows = ArrayList<String>()
+
     /** For the prelude: the events with their attributes. */
     val events = StringBuilder()
 
     private class Entry(val name: String, val parent: String, val flags: String) { val lines = ArrayList<String>() }
 
     init {
-        val known = Behaviours().apply { nodes(); elements(); collections(); windows(); internals(); documents(); network(); forms(); selections(); input(); editing(); styles(); innerText(); layout(); canvas() }.all
+        val known = Behaviours().apply { nodes(); elements(); collections(); windows(); internals(); documents(); network(); forms(); selections(); input(); editing(); styles(); innerText(); layout(); canvas(); workers() }.all
         val entries = LinkedHashMap<String, Entry>()
         var entry: Entry? = null
         for (line in (Embedded.interfacesTxt() + EXTRA + STYLE_LINES).lineSequence()) {
@@ -69,7 +73,7 @@ internal class Bindings private constructor() {
         val used = HashSet<String>()
         fun isElement(e: Entry): Boolean { var x: Entry? = e; while (x != null) { if (x.name == "HTMLElement" || x.name == "SVGElement") return true; x = entries[x.parent] }; return false }
         fun use(name: String) { var e = entries[name]; while (e != null && used.add(e.name)) e = entries[e.parent] }
-        for (name in listOf("CanvasPattern", "CDATASection", "ProcessingInstruction", "DocumentType", "XMLDocument", "NodeFilter")) use(name)
+        for (name in listOf("DedicatedWorkerGlobalScope", "SharedWorkerGlobalScope", "WorkerLocation", "WorkerNavigator", "CanvasPattern", "CDATASection", "ProcessingInstruction", "DocumentType", "XMLDocument", "NodeFilter")) use(name)
         for (name in known.keys) use(name.removePrefix("set ").substringBefore('.'))
         val events = HashSet<String>()
         fun isEvent(e: Entry): Boolean { var x: Entry? = e; while (x != null) { if (x.name == "Event") return true; x = entries[x.parent] }; return false }
@@ -85,6 +89,7 @@ internal class Bindings private constructor() {
         fun order(e: Entry) { if (e in ordered) return; entries[e.parent]?.let { order(it) }; ordered.add(e) }
         for (e in entries.values) if (e.name in used) order(e)
         ordered.forEachIndexed { i, e -> numbers[e.name] = i; names.add(e.name); parents[e.name] = e.parent }
+        for (e in entries.values) { if ('W' !in e.flags) onlyInWorkers.add(e.name); if ('K' !in e.flags) onlyInWindows.add(e.name) }
         events.let { writeEvents(entries.values.filter { e -> e.name in it }) }
 
         val list = ArrayList<Behaviour?>()
@@ -233,6 +238,21 @@ ShadowRoot:DocumentFragment W
 WindowProperties:EventTarget nh
  x name-get 1 S
 KiteInternals: n
+ m link - 3 iSS!z
+ m newLink - 0
+ m workerStart - 4 iSSS
+ m isWorker - 0
+ m address - 0
+ m workerName - 0
+ m isSecure - 0
+ m importScript - 1 S
+ m workerClose - 0
+ m hidden - 0
+ m broadcast - 2 SS!z
+ m bitmapOut - 1 a
+ m bitmapIn - 4 iibz
+ m canvasOut - 1 a
+ m canvasIn - 3 iii
  m now - 0
  m listening - 1 S
  m isTop - 1 a

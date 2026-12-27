@@ -96,8 +96,11 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     private val history = ArrayList<Entry>()
     private var at = -1
     private var navigation: Job? = null
-    private val loads = HashMap<Int, Job>()
-    private val sockets = HashMap<Int, Channel<suspend (LoadSocket) -> Unit>>()
+    /** What a page half has open: the page itself, or one of its workers. */
+    private class Part { var runner: Runner? = null; val loads = HashMap<Int, Job>(); val sockets = HashMap<Int, Channel<suspend (LoadSocket) -> Unit>>(); var frame: Job? = null
+        fun drop() { runner?.close(); runner = null; frame?.cancel(); for (j in loads.values.toList()) j.cancel(); loads.clear(); for (s in sockets.values) s.close(); sockets.clear() } }
+    private var main = Part()
+    private var workers: WorkerHub<Part>? = null
     /** The body of the document, which the page half asks for first. */
     private var waiting: Waiting? = null
     private val session = HashMap<String, LinkedHashMap<String, String>>()
@@ -149,7 +152,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     public fun loadHtml(html: String, baseUrl: String = "about:blank") { val u = requireNotNull(KiteUrl.parse(baseUrl)) { "'$baseUrl' is not an address." }; lane.launch { if (isClosed) return@launch; navigation?.cancel(); commitHtml(u, html, Way.NEW) } }
     public fun reload() { lane.launch { val e = history.getOrNull(at) ?: return@launch; restart(e, Way.STAY, "no-cache") } }
     /** Stops what loads. */
-    public fun stop() { lane.launch { navigation?.cancel(); for (j in loads.values.toList()) j.cancel(); mutable.update { it.copy(isLoading = false) } } }
+    public fun stop() { lane.launch { navigation?.cancel(); for (j in main.loads.values.toList()) j.cancel(); mutable.update { it.copy(isLoading = false) } } }
     /** Goes to the page before. It passes over entries that a script made without a tap. False when there is none. */
     public fun back(): Boolean { if (!state.value.canGoBack) return false; lane.launch { backTarget()?.let { traverse(it) } }; return true }
     public fun forward(): Boolean { if (!state.value.canGoForward) return false; lane.launch { if (at + 1 < history.size) traverse(at + 1) }; return true }
@@ -302,8 +305,10 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
         val maker = config.maker ?: throw IllegalStateException("The engine has nothing that shows pages. Make it with KiteWebEngine(...) of the module kiteweb.")
         if (scriptsRun) engine.makeRoom(this)
         val number = document
-        val r = Runner(maker, PageSettings(engine.userAgent(url), config.languages, scriptsRun, config.scriptMemory, scriptStack, config.pageMemory), Host(number)) { failure -> lane.launch { ended(number, failure) } }
-        runner = r
+        val part = Part(); main = part
+        workers = if (scriptsRun) hub(maker, number) else null
+        val r = Runner(maker, PageSettings(engine.userAgent(url), config.languages, scriptsRun, config.scriptMemory, scriptStack, config.pageMemory), Host(number, part)) { failure -> lane.launch { ended(number, failure) } }
+        runner = r; part.runner = r
         view?.reset()
         r.send(viewport)
         if (scriptsRun && !origin.isOpaque) {
@@ -320,6 +325,12 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
         watch(r)
     }
 
+    /** The workers of the document [number]. Each has a script engine and a thread of its own. */
+    private fun hub(maker: PageHalfMaker, number: Int): WorkerHub<Part> {
+        val rights = PageSettings(engine.userAgent(documentUrl), config.languages, true, minOf(config.scriptMemory, WORKER_MEMORY), scriptStack, config.pageMemory)
+        return WorkerHub(WORKERS, make = { _, open -> Part().also { p -> p.runner = Runner(maker, rights, Host(number, p)) { failure -> if (failure != null) lane.launch { config.log("A worker of ${documentUrl.href()} ended with an error: ${failure.stackTraceToString()}"); workers?.take(p, FromPage.Worker(0, "closed", "", null), "", "") } }.also { it.send(open) } } }, send = { to, m -> to.runner?.send(m) }, end = { it.drop() })
+    }
+
     private fun restart(e: Entry, way: Way, cache: String) { val h = e.html; if (h != null) commitHtml(KiteUrl.parse(e.url)!!, h, way, e) else go(KiteUrl.parse(e.url)!!, way, null, false, cache = cache, restores = e) }
     private fun traverse(to: Int) {
         val e = history.getOrNull(to) ?: return
@@ -331,11 +342,9 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     private fun tellHistory() { mutable.update { it.copy(canGoBack = backTarget() != null, canGoForward = at < history.size - 1) } }
 
     private fun drop() {
-        runner?.close(); runner = null
+        runner = null; workers?.workers?.toList()?.forEach { it.drop() }; workers = null; main.drop()
         waiting?.job?.cancel(); waiting = null
         frameJob?.cancel(); frameJob = null
-        for (j in loads.values.toList()) j.cancel(); loads.clear()
-        for (s in sockets.values) s.close(); sockets.clear()
         for (e in evaluations.values) e.completeExceptionally(KiteWebScriptException("The page is gone.")); evaluations.clear()
         for (q in asked.value) if (q !is KiteWebQuestion.Download) q.refuse()
     }
@@ -348,7 +357,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     private fun ended(number: Int, failure: Throwable?) {
         if (number != document || failure == null) return
         config.log("The page ${documentUrl.href()} ended with an error: ${failure.stackTraceToString()}")
-        runner = null
+        runner = null; workers?.workers?.toList()?.forEach { it.drop() }; workers = null
         mutable.update { it.copy(isLoading = false, hasCrashed = true) }; stages.value = document to 2
     }
     /** Looks whether the page still pauses now and then. */
@@ -391,15 +400,15 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     // ---- Answers to the page half ----
 
     /** Takes the messages of one page half. Nothing it says is believed. */
-    private inner class Host(private val number: Int) : PageHost {
+    private inner class Host(private val number: Int, private val part: Part) : PageHost {
         private val queue = Channel<FromPage>(Channel.UNLIMITED)
-        init { lane.launch { for (m in queue) { if (number != document) break; try { receive(m) } catch (e: ProtocolException) { refuse(documentUrl.href(), "A page sent a wrong message: ${e.message}", null) } } } }
+        init { lane.launch { for (m in queue) { if (number != document) break; try { if (part === main) receive(m) else fromWorker(m, part) } catch (e: ProtocolException) { refuse(documentUrl.href(), "A page sent a wrong message: ${e.message}", null) } } } }
         override fun send(message: FromPage) { queue.trySend(message) }
         override fun ask(question: Question): Answer = try {
             block { withContext(if (isPageAlone) currentCoroutineContext() else engine.lane) { answer(question) } }
         } catch (e: IllegalStateException) { if (question is Question.Fetch) Answer.Response(question.url, 0, "", emptyList(), ByteArray(0), "The page cannot wait here.") else Answer.Text(null) }
         private suspend fun answer(q: Question): Answer {
-            if (number != document) return Answer.Text(null)
+            if (number != document || part !== main && q !is Question.Fetch) return Answer.Text(null)
             return when (q) {
                 is Question.Cookie -> Answer.Text(own(q.url)?.let { store!!.cookies.header(it, forScript = true) } ?: "")
                 is Question.Dialog -> {
@@ -412,7 +421,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
                 is Question.Fetch -> {
                     val u = KiteUrl.parse(q.url) ?: return Answer.Response(q.url, 0, "", emptyList(), ByteArray(0), "No address.")
                     var head: Head? = null; val parts = ArrayList<ByteArray>()
-                    try { engine.network.fetch(Fetch(u, q.method, q.headers, q.body, "", "cors"), asker(u), { head = it }, { parts.add(it) }) } catch (e: FetchError) { return Answer.Response(q.url, 0, "", emptyList(), ByteArray(0), e.message) }
+                    try { engine.network.fetch(Fetch(u, q.method, q.headers, q.body, q.destination, if (q.mode == "no-cors") "no-cors" else "cors"), asker(u), { head = it }, { parts.add(it) }) } catch (e: FetchError) { return Answer.Response(q.url, 0, "", emptyList(), ByteArray(0), e.message) }
                     val all = ByteArray(parts.sumOf { it.size }); var i = 0; for (p in parts) { p.copyInto(all, i); i += p.size }
                     head!!.let { Answer.Response(it.url.href(), it.status, it.statusText, it.headers, all, null) }
                 }
@@ -422,10 +431,30 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     /** An address of the origin of this page, or null. */
     private fun own(url: String): KiteUrl? = KiteUrl.parse(url)?.takeIf { !origin.isOpaque && KiteOrigin.of(it) == origin }
 
-    private fun receive(m: FromPage) {
+    /** A worker loads and talks, but has nothing to show. */
+    private fun fromWorker(m: FromPage, part: Part) {
         when (m) {
-            is FromPage.Request -> request(m)
+            is FromPage.Request -> if (m.destination != "document") request(m, part)
+            is FromPage.WantFrame -> part.frame = lane.launch { delay(16); part.runner?.let { it.send(ToPage.Frame(it.clock())) } }
+            is FromPage.ScriptsEnded -> { refuse(documentUrl.href(), "The scripts of a worker ended: ${m.reason}", null); workers?.take(part, FromPage.Worker(0, "closed", "", null), "", "") }
+            is FromPage.Cancel, is FromPage.Console, is FromPage.Uncaught, is FromPage.SocketConnect, is FromPage.SocketSend, is FromPage.SocketClose, is FromPage.Worker, is FromPage.Broadcast, is FromPage.Feature -> receive(m, part)
+            else -> {}
+        }
+    }
+    /** Tells the other pages and workers of the origin, as far as they share their storage. */
+    private fun broadcast(m: FromPage.Broadcast, from: Part) {
+        if (origin.isOpaque || m.origin != origin.toString()) return
+        val all = ToPage.Broadcast(m.origin, m.name, m.text, m.bytes)
+        for (p in engine.pages) if (p.store === store && p.origin == origin) for (x in listOf(p.main) + p.workers?.workers.orEmpty()) if (x !== from) x.runner?.send(all)
+    }
+
+    private fun receive(m: FromPage, part: Part = main) {
+        val loads = part.loads; val sockets = part.sockets
+        when (m) {
+            is FromPage.Request -> request(m, part)
             is FromPage.Cancel -> loads.remove(m.id)?.cancel()
+            is FromPage.Worker -> workers?.take(part, m, "", documentUrl.href(true))
+            is FromPage.Broadcast -> broadcast(m, part)
             is FromPage.Title -> { val t = m.text.take(1000); history.getOrNull(at)?.title = t; mutable.update { it.copy(title = t) } }
             is FromPage.Icon -> mutable.update { it.copy(icon = m.url) }
             is FromPage.Address -> address(m)
@@ -441,7 +470,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
             is FromPage.Post -> if (!isForeign) for ((a, f) in listeners.toList()) if (a.covers(documentUrl)) f(m.json)
             is FromPage.StorageWrite -> storage(m)
             is FromPage.CookieWrite -> own(m.url)?.let { store!!.cookies.set(it, m.text, fromScript = true, isCrossSite = false) }
-            is FromPage.SocketConnect -> connect(m)
+            is FromPage.SocketConnect -> connect(m, part)
             is FromPage.SocketSend -> sockets[m.id]?.trySend { s -> m.text?.let { s.send(it) }; m.bytes?.let { s.send(it) } }
             is FromPage.SocketClose -> sockets[m.id]?.trySend { s -> s.close(m.code, m.reason) }
             is FromPage.Picker -> pick(m)
@@ -455,8 +484,8 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
         }
     }
 
-    private fun request(m: FromPage.Request) {
-        val r = runner ?: return
+    private fun request(m: FromPage.Request, part: Part) {
+        val r = part.runner ?: return; val loads = part.loads
         val url = KiteUrl.parse(m.url)
         if (url == null) { r.send(ToPage.ResponseEnd(m.id, "'${m.url}' is not an address.")); return }
         // The document that this page was made for has already begun to come.
@@ -555,8 +584,8 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
         }
     }
 
-    private fun connect(m: FromPage.SocketConnect) {
-        val r = runner ?: return
+    private fun connect(m: FromPage.SocketConnect, part: Part) {
+        val r = part.runner ?: return; val sockets = part.sockets
         fun failed() = r.send(ToPage.SocketClosed(m.id, 1006, "", false))
         val u = KiteUrl.parse(m.url)
         if (u == null || u.scheme != "ws" && u.scheme != "wss" || sockets.size >= 255) { failed(); return }
@@ -615,6 +644,10 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     }
     internal fun post(a: Address, json: String) { lane.launch { if (!isForeign && a.covers(documentUrl)) runner?.send(ToPage.Post(json, "app://")) } }
 }
+
+/** How many workers a document can have at once, and the memory of the script engine of each. */
+private const val WORKERS = 16
+private const val WORKER_MEMORY = 64 shl 20
 
 /** On one thread a question is answered where it stands. */
 internal expect val isPageAlone: Boolean

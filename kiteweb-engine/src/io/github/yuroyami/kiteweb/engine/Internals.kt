@@ -278,7 +278,7 @@ internal fun Behaviours.internals() {
     }
     h("cancel") { c -> page.loads.cancel(c.int(0)); Undefined }
     h("syncRequest") { c ->
-        val r = page.host.ask(Question.Fetch(c.text(0), c.text(1), jsonList(c.text(2)).chunked(2) { it[0] to it[1] }, c.bytes(3), origin.toString())) as? Answer.Response
+        val r = page.host.ask(Question.Fetch(c.text(0), c.text(1), jsonList(c.text(2)).chunked(2) { it[0] to it[1] }, c.bytes(3), "cors", "", origin.toString())) as? Answer.Response
         if (r == null || r.error != null) null else listOf(r.url, r.status, r.statusText, r.headers.flatMap { listOf(it.first, it.second) }, ScriptBytes(r.body))
     }
     h("parse") { c -> parseDocument(c.text(0), c.text(1)) }

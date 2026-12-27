@@ -161,7 +161,7 @@ internal class Scripts(private val page: Page) {
         } else {
             val m = p.module
             if (m == null || m.failed) { m?.error?.let { w.report(it) }; w.fire(p.element, "error"); return }
-            page.script(w) { runModule(it, m) }
+            page.script(w) { e -> w.callInside("moduleRan", runModule(e, m)) }
         }
         if (!p.isInline || p.type == Type.MODULE) w.fire(p.element, "load")
     }
@@ -285,6 +285,17 @@ internal class Scripts(private val page: Page) {
         }
     }
 
+    /** Runs the module that a worker begins with. */
+    fun worker(window: Window, address: String, source: String?, done: (Boolean) -> Unit) {
+        fun run(m: Module?) {
+            if (m == null || m.failed) { m?.error?.let { page.console(window, "error", page.engine?.string(window.realm, it).orEmpty()) }; done(false); return }
+            page.script(window) { e -> window.callInside("moduleRan", runModule(e, m)) }; done(true)
+        }
+        if (source == null) { graph(window, address, null, ::run); return }
+        val m = Module(window, address); compile(m, source)
+        page.loop.post { whenLoaded(m, HashSet()) { run(m) } }
+    }
+
     private fun runModule(e: ScriptEngine, m: Module): Any? {
         if (m.hasRun) return m.result
         m.hasRun = true
@@ -362,6 +373,7 @@ internal class Policy {
     private val styles = ArrayList<List<String>>()
     private val images = ArrayList<List<String>>()
     private val fonts = ArrayList<List<String>>()
+    private val workers = ArrayList<List<String>>()
 
     /** Adds the policy of a header or a `<meta>`. */
     fun add(text: String) {
@@ -370,11 +382,14 @@ internal class Policy {
             (directives["script-src"] ?: directives["default-src"])?.let { scripts.add(it) }
             (directives["style-src"] ?: directives["default-src"])?.let { styles.add(it) }
             (directives["img-src"] ?: directives["default-src"])?.let { images.add(it) }
+            (directives["worker-src"] ?: directives["child-src"] ?: directives["script-src"] ?: directives["default-src"])?.let { workers.add(it) }
             (directives["font-src"] ?: directives["default-src"])?.let { fonts.add(it) }
         }
     }
 
     fun allowsImage(window: Window, url: String): Boolean = images.all { from(window, it, url) }
+    fun allowsWorker(window: Window, url: String): Boolean = workers.all { from(window, it, url) }
+    fun allowsScript(window: Window, url: String): Boolean = scripts.all { from(window, it, url) }
     fun allowsFont(window: Window, url: String): Boolean = fonts.all { from(window, it, url) }
 
     /** Whether one of the sources in [list] covers [url]. */

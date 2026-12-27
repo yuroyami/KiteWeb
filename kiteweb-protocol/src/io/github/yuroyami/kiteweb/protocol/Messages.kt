@@ -376,6 +376,30 @@ public sealed interface ToPage : Message {
         }
     }
 
+    /** A worker of the page says something, or in a worker the page that made it, which has the number 0. Pages that share a worker have numbers below 0. */
+    @InternalKiteWebApi
+    public class Worker(public val id: Int, public val kind: String, public val text: String, public val bytes: ByteArray?) : ToPage {
+        override fun encode(to: ByteWriter) {
+            to.byte(32)
+            to.int(id)
+            to.text(kind)
+            to.text(text)
+            to.flag(bytes != null); if (bytes != null) to.bytes(bytes)
+        }
+    }
+
+    /** A message for the BroadcastChannels of that name. */
+    @InternalKiteWebApi
+    public class Broadcast(public val origin: String, public val name: String, public val text: String, public val bytes: ByteArray?) : ToPage {
+        override fun encode(to: ByteWriter) {
+            to.byte(33)
+            to.text(origin)
+            to.text(name)
+            to.text(text)
+            to.flag(bytes != null); if (bytes != null) to.bytes(bytes)
+        }
+    }
+
     @InternalKiteWebApi
     public companion object {
         /** Reads one message. Throws [ProtocolException] for anything else. */
@@ -414,6 +438,8 @@ public sealed interface ToPage : Message {
                 29 -> Snapshot(from.int(), from.float(), from.float())
                 30 -> Bytes(from.int(), from.text(), from.text(), from.bytes())
                 31 -> Ended(from.int())
+                32 -> Worker(from.int(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))
+                33 -> Broadcast(from.text(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))
                 else -> throw ProtocolException("no message $number")
             }
             if (!from.isAtEnd) throw ProtocolException("a message is too long")
@@ -896,6 +922,30 @@ public sealed interface FromPage : Message {
         }
     }
 
+    /** Starts or ends a worker, or tells it something. In a worker the number 0 is the page that made it. */
+    @InternalKiteWebApi
+    public class Worker(public val id: Int, public val kind: String, public val text: String, public val bytes: ByteArray?) : FromPage {
+        override fun encode(to: ByteWriter) {
+            to.byte(44)
+            to.int(id)
+            to.text(kind)
+            to.text(text)
+            to.flag(bytes != null); if (bytes != null) to.bytes(bytes)
+        }
+    }
+
+    /** A message of a BroadcastChannel for the other pages and workers of the origin. */
+    @InternalKiteWebApi
+    public class Broadcast(public val origin: String, public val name: String, public val text: String, public val bytes: ByteArray?) : FromPage {
+        override fun encode(to: ByteWriter) {
+            to.byte(45)
+            to.text(origin)
+            to.text(name)
+            to.text(text)
+            to.flag(bytes != null); if (bytes != null) to.bytes(bytes)
+        }
+    }
+
     @InternalKiteWebApi
     public companion object {
         /** Reads one message. Throws [ProtocolException] for anything else. */
@@ -946,6 +996,8 @@ public sealed interface FromPage : Message {
                 41 -> Snapshot(from.int(), from.bytes(), from.float(), from.float())
                 42 -> ScriptsEnded(from.text())
                 43 -> Feature(from.text())
+                44 -> Worker(from.int(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))
+                45 -> Broadcast(from.text(), from.text(), from.text(), (if (from.flag()) from.bytes() else null))
                 else -> throw ProtocolException("no message $number")
             }
             if (!from.isAtEnd) throw ProtocolException("a message is too long")
@@ -969,15 +1021,17 @@ public sealed interface Question : Message {
         }
     }
 
-    /** An XMLHttpRequest that is not asynchronous. */
+    /** An XMLHttpRequest that is not asynchronous, or a script that a worker imports. */
     @InternalKiteWebApi
-    public class Fetch(public val method: String, public val url: String, public val headers: List<Pair<String, String>>, public val body: ByteArray?, public val origin: String) : Question {
+    public class Fetch(public val method: String, public val url: String, public val headers: List<Pair<String, String>>, public val body: ByteArray?, public val mode: String, public val destination: String, public val origin: String) : Question {
         override fun encode(to: ByteWriter) {
             to.byte(1)
             to.text(method)
             to.text(url)
             to.pairs(headers)
             to.flag(body != null); if (body != null) to.bytes(body)
+            to.text(mode)
+            to.text(destination)
             to.text(origin)
         }
     }
@@ -998,7 +1052,7 @@ public sealed interface Question : Message {
             val from = ByteReader(bytes)
             val message = when (val number = from.byte()) {
                 0 -> Dialog(from.text(), from.text(), from.text())
-                1 -> Fetch(from.text(), from.text(), from.pairs(), (if (from.flag()) from.bytes() else null), from.text())
+                1 -> Fetch(from.text(), from.text(), from.pairs(), (if (from.flag()) from.bytes() else null), from.text(), from.text(), from.text())
                 2 -> Cookie(from.text())
                 else -> throw ProtocolException("no message $number")
             }

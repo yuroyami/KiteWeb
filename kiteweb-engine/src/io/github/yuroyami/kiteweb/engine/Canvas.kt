@@ -26,6 +26,8 @@ internal class CanvasBits(val window: Window, val element: KiteElement?, overrid
     override var isTainted = false
     /** Its pixels went to an `OffscreenCanvas`. */
     var isGiven = false
+    /** The number of the canvas on the other side, when this one belongs to a page and a worker draws it. */
+    var remote = 0
     private var version = Any()
     private var picture: BitmapPicture? = null
     private var charged = 0L
@@ -40,7 +42,15 @@ internal class CanvasBits(val window: Window, val element: KiteElement?, overrid
     }
     fun touched() {
         if (picture != null) { picture = null; version = Any() }
+        if (remote != 0) page.workers.changed(remote, this)
         if (element != null && element.isConnected) { page.drawings++; page.loop.wantFrame() }
+    }
+    /** Takes the picture that a worker drew. */
+    fun show(w: Int, h: Int, pixels: IntArray?, isForeign: Boolean) {
+        if (w != columns || h != rows) { surface = null; page.account.charge(-charged); charged = 0; columns = w; rows = h }
+        isTainted = isForeign
+        if (pixels != null) ready()?.asPixelBuffer()?.ints?.let { pixels.copyInto(it) }
+        touched()
     }
     fun resize(w: Int, h: Int) {
         surface = null; page.account.charge(-charged); charged = 0; columns = w; rows = h; isTainted = false
