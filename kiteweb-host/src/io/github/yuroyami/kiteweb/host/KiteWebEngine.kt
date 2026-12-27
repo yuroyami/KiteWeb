@@ -14,6 +14,14 @@ public enum class Foreign {
     Off,
 }
 
+/** Who shows the pages of strangers on an iPhone or iPad. Rule 2.5.6 of Apple's App Review asks apps that browse the web to use WebKit. */
+public enum class ForeignOnIos {
+    /** This engine, as everywhere else. The app then has to pass the review with it. */
+    SameEngine,
+    /** The sheet of the system, `SFSafariViewController`. The app cannot see or change what is in it. */
+    SystemSheet,
+}
+
 /** A script engine for pages. */
 public interface KiteWebScripts
 
@@ -40,6 +48,11 @@ public class KiteWebConfig @InternalKiteWebApi constructor(internal val foreign:
 
     /** The languages of the person, first choice first. */
     public var languages: List<String> = listOf("en-US", "en")
+    /**
+     * Who shows the pages of strangers on an iPhone or iPad. As long as an app has not said it, this engine shows them, and
+     * in debug builds the bar names the rule of Apple.
+     */
+    public var foreignOnIos: ForeignOnIos? = null
     /** How many pages with scripts live at once. When there are more, the hidden page that was shown longest ago closes. */
     public var livePages: Int = 8
     /** The largest answer that a page can load, in bytes. */
@@ -107,6 +120,8 @@ public class KiteWebEngine @InternalKiteWebApi constructor(public val storage: K
 
     init {
         sites.onDirty = { if (saving?.isActive != true) saving = scope.launch { delay(1000); withContext(NonCancellable) { sites.save() } } }
+        val age = (now() - BUILT) / 2_629_800_000L
+        if (age >= OLD) config.log("This version of KiteWeb, $VERSION, is $age months old. Newer ones close holes that strangers can know by now.")
         config.rules?.let { (address, key) -> scope.launch { loadRules(address, key) } }
     }
 
@@ -174,5 +189,11 @@ public class KiteWebEngine @InternalKiteWebApi constructor(public val storage: K
         scope.launch { for (p in pages.toList()) p.end(); sites.save(); job.cancel() }
     }
 
-    public companion object { public const val VERSION: String = "0.1.0" }
+    public companion object {
+        public const val VERSION: String = "0.1.0"
+        /** The day of this version, in milliseconds since 1970. It changes together with the version. */
+        private const val BUILT = 1_798_329_600_000L
+        /** After so many months the log warns. */
+        private const val OLD = 18
+    }
 }

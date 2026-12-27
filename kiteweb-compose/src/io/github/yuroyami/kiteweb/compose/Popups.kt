@@ -11,6 +11,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.*
@@ -24,7 +25,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
@@ -33,8 +33,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.Dialog
 import io.github.yuroyami.kiteweb.base.InternalKiteWebApi
+import io.github.yuroyami.kiteweb.host.KiteWebEngine
 import io.github.yuroyami.kiteweb.host.KiteWebQuestion
+import io.github.yuroyami.kiteweb.host.SiteData
 import io.github.yuroyami.kiteweb.protocol.ToPage
+import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 /** The colors of everything that stands around a page. */
@@ -62,6 +65,7 @@ public fun KiteWebBar(state: KiteWebViewState, modifier: Modifier = Modifier) {
                 // The end of a host says who owns it, so a long one loses its beginning.
                 Words(shortHost(s.host), i.text, lines = 1, weight = FontWeight.Medium)
                 if (!s.isEncrypted) Words("Not encrypted", Color(0xFFD93025), size = 11.sp, lines = 1)
+                else if (state.page.namesAppleRule) Words("Debug: see App Review rule 2.5.6, set foreignOnIos", i.faint, size = 11.sp, lines = 1)
             }
             if (s.isLoading) Sign("Stop", i.text, true, { state.page.stop() }) { moveTo(0.3f, 0.3f); lineTo(0.7f, 0.7f); moveTo(0.7f, 0.3f); lineTo(0.3f, 0.7f) }
             else Sign("Reload", i.text, true, { state.page.reload() }) { addArc(androidx.compose.ui.geometry.Rect(0.24f, 0.24f, 0.76f, 0.76f), -30f, 290f); moveTo(0.76f, 0.2f); lineTo(0.76f, 0.4f); lineTo(0.56f, 0.4f) }
@@ -113,7 +117,6 @@ private fun Lock(isClosed: Boolean, color: Color) = Spacer(Modifier.size(16.dp).
  */
 @Composable
 public fun KiteWebQuestionPopup(question: KiteWebQuestion, save: ((KiteWebQuestion.Download) -> Unit)? = null, files: ((KiteWebQuestion.Files) -> Unit)? = null) {
-    val uri = LocalUriHandler.current
     when (question) {
         is KiteWebQuestion.Dialog -> {
             var text by remember(question) { mutableStateOf(question.value) }
@@ -125,7 +128,7 @@ public fun KiteWebQuestionPopup(question: KiteWebQuestion, save: ((KiteWebQuesti
             Sheet(question, if (save != null) "Keep the file ${question.name}$size?" else "The file ${question.name}$size cannot be kept, because this app does not take files.", if (save != null) "Keep" else null, { save?.invoke(question) }, if (save != null) "Cancel" else "Close")
         }
         is KiteWebQuestion.NoEncryption -> Sheet(question, "This page has no encryption. Others in the network can read and change what you see and what you enter.", "Open anyway", { question.accept() }, "Go back", isRisky = true)
-        is KiteWebQuestion.OtherApp -> Sheet(question, "Open another app for this address?\n${question.url.take(200)}", "Open", { val u = question.url; question.accept(); runCatching { uri.openUri(u) } }, "Cancel")
+        is KiteWebQuestion.OtherApp -> Sheet(question, "Open another app for this address?\n${question.url.take(200)}", "Open", { question.accept() }, "Cancel")
         is KiteWebQuestion.TooSlow -> Sheet(question, "This page does not react.", "Stop its scripts", { question.stopScripts() }, "Wait")
         is KiteWebQuestion.Pick -> Pick(question)
         is KiteWebQuestion.Files -> if (files != null) LaunchedEffect(question) { files(question) } else Sheet(question, "This app does not give files to pages.", null, {}, "Close")
@@ -215,6 +218,42 @@ private val SWATCHES = listOf("#000000", "#5f6368", "#9aa0a6", "#dadce0", "#ffff
 @Composable
 private fun Colors(value: String, i: Ink, onPick: (String) -> Unit) {
     for (row in SWATCHES.chunked(8)) Row(Modifier.fillMaxWidth().padding(8.dp, 4.dp)) { for (c in row) Box(Modifier.weight(1f).aspectRatio(1f).padding(3.dp).clip(CircleShape).background(Color(0xFF000000 or c.drop(1).toLong(16))).border(if (c.equals(value, true)) 3.dp else 1.dp, if (c.equals(value, true)) i.accent else i.line, CircleShape).clickable(role = Role.Button) { onPick(c) }.semantics { contentDescription = c }) }
+}
+
+// ---- What sites keep ----
+
+/**
+ * Lists the sites that keep data on this device, the last visited first, and lets the person delete the data of one or of all.
+ * It is a dialog, which [onClose] takes away. Pages of the app itself are not in the list unless [withOwn] says so.
+ */
+@Composable
+public fun KiteWebSitesPopup(web: KiteWebEngine, withOwn: Boolean = false, onClose: () -> Unit) {
+    val scope = rememberCoroutineScope()
+    var sites by remember(web) { mutableStateOf<List<SiteData>?>(null) }
+    var asksAll by remember { mutableStateOf(false) }
+    suspend fun read() { sites = web.sites().filter { withOwn || it.isForeign } }
+    LaunchedEffect(web, withOwn) { read() }
+    Card(onClose) { i ->
+        val list = sites
+        Words("Data of sites", i.text, Modifier.padding(12.dp, 12.dp, 12.dp, 4.dp).semantics { heading() }, 17.sp, FontWeight.Medium)
+        if (list != null && list.isEmpty()) Words("No site keeps data here.", i.faint, Modifier.padding(12.dp))
+        LazyColumn(Modifier.weight(1f, fill = false)) { items(list.orEmpty(), key = { it.site }) { s ->
+            Row(Modifier.fillMaxWidth().padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Words(shortHost(s.site.substringAfter("://")), i.text, lines = 1)
+                    Words(if (s.bytes > 0) sizeText(s.bytes) else "Nothing yet", i.faint, size = 13.sp, lines = 1)
+                }
+                Box(Modifier.semantics { contentDescription = "Delete the data of ${s.site.substringAfter("://")}" }) { Press("Delete", Color(0xFFD93025)) { scope.launch { web.clear(s.site); read() } } }
+            }
+        } }
+        Row(Modifier.align(Alignment.End)) {
+            val isAny = !list.isNullOrEmpty()
+            if (isAny) Press(if (asksAll) "Really delete all" else "Delete all", Color(0xFFD93025)) {
+                if (!asksAll) asksAll = true else { asksAll = false; scope.launch { if (withOwn) web.clearAll() else for (s in list!!) web.clear(s.site); read() } }
+            }
+            Press("Close", i.accent, onClick = onClose)
+        }
+    }
 }
 
 // ---- Selection ----

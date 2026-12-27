@@ -5,6 +5,8 @@ import kotlin.coroutines.*
 
 internal actual val systemWords: String = "Linux; Android 10; K"
 internal actual val isPhone: Boolean = true
+internal actual val isIos: Boolean = false
+internal actual val isDebug: Boolean = false
 internal actual val scriptStack: Int = 512 shl 10
 internal actual fun newPageLane(): PageLane = PageLane(Dispatchers.Default) {}
 internal actual fun <T> block(work: suspend () -> T): T {

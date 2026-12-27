@@ -4,6 +4,7 @@ public final class io/github/yuroyami/kiteweb/net/KtorLoader : io/github/yuroyam
 	public synthetic fun <init> (Lio/ktor/client/engine/HttpClientEngine;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun close ()V
 	public fun connect (Lio/github/yuroyami/kiteweb/host/LoadRequest;Ljava/util/List;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun isInBrowser ()Z
 	public fun load (Lio/github/yuroyami/kiteweb/host/LoadRequest;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 

@@ -44,3 +44,4 @@ internal actual fun platformEngine(guard: Lookups?): HttpClientEngine = OkHttp.c
 private const val DISGUISE = "=?kiteweb?"
 internal actual fun outgoing(value: String): String = if (value.all { it.code < 128 } && !value.startsWith(DISGUISE)) value else DISGUISE + java.net.URLEncoder.encode(value, "UTF-8")
 internal actual fun incoming(value: String): String = headerBytes(value)
+internal actual val runsInBrowser: Boolean = false

@@ -15,6 +15,10 @@ internal actual val systemWords: String = when (os) {
     OsFamily.ANDROID -> "Linux; Android 10; K"
     else -> "X11; Linux x86_64"
 }
+@OptIn(ExperimentalNativeApi::class)
+internal actual val isIos: Boolean = os == OsFamily.IOS
+@OptIn(ExperimentalNativeApi::class)
+internal actual val isDebug: Boolean = Platform.isDebugBinary
 // Threads beside the first have 512 KB of stack on Apple systems and 1 MB or more elsewhere.
 @OptIn(ExperimentalNativeApi::class)
 internal actual val scriptStack: Int = when (os) { OsFamily.LINUX -> 4 shl 20; OsFamily.WINDOWS, OsFamily.ANDROID -> 512 shl 10; else -> 256 shl 10 }

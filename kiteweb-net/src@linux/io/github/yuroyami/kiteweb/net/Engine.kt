@@ -14,3 +14,4 @@ internal actual fun platformEngine(guard: Lookups?): HttpClientEngine = Curl.cre
 
 internal actual fun outgoing(value: String): String = value
 internal actual fun incoming(value: String): String = headerBytes(value)
+internal actual val runsInBrowser: Boolean = false

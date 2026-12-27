@@ -82,7 +82,16 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
     /** Decides about each address that the page or the app wants to open. It runs on a thread of the engine. */
     public var onNavigate: (NavigationRequest) -> Navigation = { Navigation.Default }
     /** Opens an address outside of KiteWeb. A view sets it. */
-    public var openOutside: (url: String) -> Unit = { config.log("Nothing opens $it, because the page has no view.") }
+    public var openOutside: ((url: String) -> Unit)? = null
+    /** How a view opens an address with the system, and whether in the sheet of the system. */
+    @InternalKiteWebApi
+    public var viewOpens: ((url: String, isSheet: Boolean) -> Unit)? = null
+    private fun openAway(url: String, isSheet: Boolean = false) {
+        (root.openOutside ?: root.viewOpens?.let { w -> { u: String -> w(u, isSheet) } } ?: { config.log("Nothing opens $it, because the page has no view.") })(url)
+    }
+    /** The app runs on an iPhone, was built for debugging and has not said who shows the pages of strangers there. */
+    @InternalKiteWebApi
+    public val namesAppleRule: Boolean get() = isIos && isDebug && config.foreignOnIos == null
 
     private val gifts = ArrayList<Triple<Address, String, suspend (String) -> String>>()
     internal val listeners = ArrayList<Pair<Address, (String) -> Unit>>()
@@ -248,7 +257,11 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
         val target = url.href(); val foreign = !engine.isOwn(url) && url.scheme != "about"
         val w = if (restores != null) Navigation.Default else onNavigate(NavigationRequest(target, if (from != null) documentUrl.href() else null, byPerson, isSecondWindow, foreign))
         if (w == Navigation.Refuse) return
-        if (w == Navigation.Browser) { openOutside(target); return }
+        if (w == Navigation.Browser) { openAway(target); return }
+        if (foreign && restores == null && (url.scheme == "http" || url.scheme == "https")) {
+            if (config.loader?.isInBrowser == true) { openAway(target); return }
+            if (isIos && config.foreignOnIos == ForeignOnIos.SystemSheet) { openAway(target, true); return }
+        }
         when (url.scheme) {
             "http", "https", "app" -> {}
             "about" -> { if (from == null || url.pathname == "blank") commitHtml(url, "", way); return }
@@ -256,8 +269,8 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
             else -> {
                 // Another app. A page of the app may call and write mail after a tap. A stranger has to ask.
                 if (from != null && !byPerson && !isActive()) { refuse(target, "A page wanted to open another app without a tap.", null); return }
-                if (from == null || !isForeign && url.scheme in setOf("tel", "mailto", "sms")) openOutside(target)
-                else ask(KiteWebQuestion.OtherApp(documentUrl.hostname, target) { if (it) openOutside(target) })
+                if (from == null || !isForeign && url.scheme in setOf("tel", "mailto", "sms")) openAway(target)
+                else ask(KiteWebQuestion.OtherApp(documentUrl.hostname, target) { if (it) openAway(target) })
                 return
             }
         }
@@ -283,7 +296,7 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
                 mutable.update { it.copy(isLoading = true, error = null) }
                 navigation = lane.launch { fetchDocument(url, Way.REPLACE, from, asks.asker(url), false, cache, null) }
             }
-            "tel", "mailto", "sms" -> if (isActive()) { if (root.isForeign || isForeign) ask(KiteWebQuestion.OtherApp(documentUrl.hostname, target) { if (it) root.openOutside(target) }) else root.openOutside(target) }
+            "tel", "mailto", "sms" -> if (isActive()) { if (root.isForeign || isForeign) ask(KiteWebQuestion.OtherApp(documentUrl.hostname, target) { if (it) openAway(target) }) else openAway(target) }
             else -> { refuse(target, "A frame cannot open an address with ${url.scheme}:.", null); shows("") }
         }
     }
@@ -707,10 +720,10 @@ public class KiteWebPage internal constructor(public val engine: KiteWebEngine) 
         if (u.scheme != "http" && u.scheme != "https" && u.scheme != "app" && u.scheme != "about") { go(u, Way.NEW, m, true, true); return }
         val w = onNavigate(NavigationRequest(u.href(), documentUrl.href(), true, true, !engine.isOwn(u)))
         if (w == Navigation.Refuse) return
-        if (w == Navigation.Browser) { openOutside(u.href()); return }
+        if (w == Navigation.Browser) { openAway(u.href()); return }
         if (root.opened.subscriptionCount.value == 0) { root.go(u, Way.NEW, m, true, asks = this); return }
         if (u.scheme == "app" && isForeign) { refuse(u.href(), "A foreign page cannot open pages of the app.", null); return }
-        val p = engine.newPage(); p.opener = this; p.onNavigate = root.onNavigate; p.openOutside = root.openOutside; p.viewport = root.viewport; if (sandbox?.contains("allow-popups-to-escape-sandbox") == false) p.frameSandbox = sandbox; p.windowName = m.target.takeIf { !it.startsWith("_") }.orEmpty()
+        val p = engine.newPage(); p.opener = this; p.onNavigate = root.onNavigate; p.openOutside = root.openOutside; p.viewOpens = root.viewOpens; p.viewport = root.viewport; if (sandbox?.contains("allow-popups-to-escape-sandbox") == false) p.frameSandbox = sandbox; p.windowName = m.target.takeIf { !it.startsWith("_") }.orEmpty()
         if (link > 0) { ties[link] = p; p.openerLink = link; p.openerDocument = document }
         if (u.scheme == "about") p.commitHtml(u, "", Way.NEW) else { val by = asker(u); p.mutable.update { it.copy(isLoading = true) }; p.navigation = lane.launch { p.fetchDocument(u, Way.NEW, m, by, true, "default", null) } }
         root.opened.update { it + p }

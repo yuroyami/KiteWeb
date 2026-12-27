@@ -136,6 +136,7 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
     val slop = LocalViewConfiguration.current.touchSlop
     val focusManager = LocalFocusManager.current
     @Suppress("DEPRECATION") val clipboard = LocalClipboardManager.current
+    val opener = LocalUriHandler.current
     val self = remember { FocusRequester() }
     val fieldFocus = remember { FocusRequester() }
     val clock = remember { TimeSource.Monotonic.markNow() }
@@ -144,6 +145,11 @@ private fun Page(state: KiteWebViewState, modifier: Modifier, options: KiteWebVi
     /** The composable of the app that has the focus. The keys belong to it then. */
     var focusedFill by remember(stage) { mutableStateOf<Int?>(null) }
 
+    DisposableEffect(stage, opener) {
+        // The page asks on a thread of the engine, and only the thread of the screen may open something.
+        val way: (String, Boolean) -> Unit = { u, isSheet -> stage.inbox.trySend { if (isSheet) KiteWebSheet.open(u) else runCatching { opener.openUri(u) } } }
+        stage.page.viewOpens = way; onDispose { if (stage.page.viewOpens === way) stage.page.viewOpens = null }
+    }
     SideEffect {
         hands.decay = decay; hands.slop = slop; hands.near = with(density) { 24.dp.toPx() }
         hands.onDown = { stage.menu = null; if (!hasFocus) self.requestFocus() }

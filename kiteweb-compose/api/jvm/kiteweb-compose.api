@@ -11,6 +11,12 @@ public final class io/github/yuroyami/kiteweb/compose/KiteWebElements {
 	public final fun element (Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V
 }
 
+public final class io/github/yuroyami/kiteweb/compose/KiteWebSheet {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/compose/KiteWebSheet;
+	public final fun open (Ljava/lang/String;)Z
+}
+
 public abstract interface class io/github/yuroyami/kiteweb/compose/KiteWebVideo : io/github/yuroyami/kiteweb/host/KiteWebMediaSession {
 	public abstract fun Show (ZZLjava/lang/String;Landroidx/compose/runtime/Composer;I)V
 }
@@ -45,6 +51,7 @@ public final class io/github/yuroyami/kiteweb/compose/KiteWebViewState {
 public final class io/github/yuroyami/kiteweb/compose/PopupsKt {
 	public static final fun KiteWebBar (Lio/github/yuroyami/kiteweb/compose/KiteWebViewState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun KiteWebQuestionPopup (Lio/github/yuroyami/kiteweb/host/KiteWebQuestion;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun KiteWebSitesPopup (Lio/github/yuroyami/kiteweb/host/KiteWebEngine;ZLkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
 	public static final fun KiteWebWindow (Lio/github/yuroyami/kiteweb/compose/KiteWebViewState;Landroidx/compose/ui/Modifier;Lio/github/yuroyami/kiteweb/compose/KiteWebViewOptions;Landroidx/compose/runtime/Composer;II)V
 }
 

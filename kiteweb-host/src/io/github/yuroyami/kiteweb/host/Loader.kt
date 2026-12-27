@@ -40,6 +40,11 @@ public interface LoadSocket {
 
 /** Brings answers from the network. All rules of the web sit above it, so an own loader cannot lose them. */
 public interface KiteWebLoader {
+    /**
+     * Whether a browser stands around the app and lets this loader read only sites that allow it. The view then opens the
+     * pages of strangers in a new tab. A loader that goes through a server of the app says false.
+     */
+    public val isInBrowser: Boolean get() = false
     /** Sends [request] and gives the answer to [take] while the body arrives. Throws a [LoadException] when there is none. */
     public suspend fun <T> load(request: LoadRequest, take: suspend (LoadResponse) -> T): T
     /** Opens a WebSocket at an address with `ws` or `wss`. */

@@ -5,6 +5,9 @@ import kotlinx.coroutines.CoroutineDispatcher
 /** The words for the system in the name for sites. They are the frozen ones of Chrome. */
 internal expect val systemWords: String
 internal expect val isPhone: Boolean
+internal expect val isIos: Boolean
+/** Whether the app was built to find mistakes, where the platform knows that. */
+internal expect val isDebug: Boolean
 /** How much of the stack of a page thread scripts can use, in bytes. */
 internal expect val scriptStack: Int
 

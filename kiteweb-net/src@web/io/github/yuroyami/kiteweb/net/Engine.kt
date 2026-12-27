@@ -14,3 +14,4 @@ internal actual fun platformEngine(guard: Lookups?): HttpClientEngine = Js.creat
 
 internal actual fun outgoing(value: String): String = value
 internal actual fun incoming(value: String): String = if (value.all { it.code < 256 }) value else headerBytes(value)
+internal actual val runsInBrowser: Boolean = true

@@ -23,6 +23,7 @@ import kotlinx.coroutines.CancellationException
  * network through a name that leads there.
  */
 public class KtorLoader(engine: HttpClientEngine? = null) : KiteWebLoader, AutoCloseable {
+    override val isInBrowser: Boolean get() = runsInBrowser
     private fun client(e: HttpClientEngine) = HttpClient(e) {
         followRedirects = false
         expectSuccess = false
@@ -138,3 +139,4 @@ internal expect fun incoming(value: String): String
 
 /** The largest message of a socket. */
 private const val MESSAGE = 64 shl 20
+internal expect val runsInBrowser: Boolean

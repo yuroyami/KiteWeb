@@ -15,12 +15,21 @@ public final class io/github/yuroyami/kiteweb/host/Foreign : java/lang/Enum {
 	public static fun values ()[Lio/github/yuroyami/kiteweb/host/Foreign;
 }
 
+public final class io/github/yuroyami/kiteweb/host/ForeignOnIos : java/lang/Enum {
+	public static final field SameEngine Lio/github/yuroyami/kiteweb/host/ForeignOnIos;
+	public static final field SystemSheet Lio/github/yuroyami/kiteweb/host/ForeignOnIos;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/host/ForeignOnIos;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/host/ForeignOnIos;
+}
+
 public final class io/github/yuroyami/kiteweb/host/KiteWebConfig {
 	public fun <init> (Lio/github/yuroyami/kiteweb/host/Foreign;)V
 	public final fun app (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V
 	public static synthetic fun app$default (Lio/github/yuroyami/kiteweb/host/KiteWebConfig;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
 	public final fun getAnswerLimit ()J
 	public final fun getCacheSize ()J
+	public final fun getForeignOnIos ()Lio/github/yuroyami/kiteweb/host/ForeignOnIos;
 	public final fun getLanguages ()Ljava/util/List;
 	public final fun getLivePages ()I
 	public final fun getMaker ()Lio/github/yuroyami/kiteweb/protocol/PageHalfMaker;
@@ -37,6 +46,7 @@ public final class io/github/yuroyami/kiteweb/host/KiteWebConfig {
 	public final fun serve (Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V
 	public final fun setAnswerLimit (J)V
 	public final fun setCacheSize (J)V
+	public final fun setForeignOnIos (Lio/github/yuroyami/kiteweb/host/ForeignOnIos;)V
 	public final fun setLanguages (Ljava/util/List;)V
 	public final fun setLivePages (I)V
 	public final fun setMaker (Lio/github/yuroyami/kiteweb/protocol/PageHalfMaker;)V
@@ -68,11 +78,13 @@ public final class io/github/yuroyami/kiteweb/host/KiteWebEngine$Companion {
 
 public abstract interface class io/github/yuroyami/kiteweb/host/KiteWebLoader {
 	public fun connect (Lio/github/yuroyami/kiteweb/host/LoadRequest;Ljava/util/List;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun isInBrowser ()Z
 	public abstract fun load (Lio/github/yuroyami/kiteweb/host/LoadRequest;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class io/github/yuroyami/kiteweb/host/KiteWebLoader$DefaultImpls {
 	public static fun connect (Lio/github/yuroyami/kiteweb/host/KiteWebLoader;Lio/github/yuroyami/kiteweb/host/LoadRequest;Ljava/util/List;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun isInBrowser (Lio/github/yuroyami/kiteweb/host/KiteWebLoader;)Z
 }
 
 public abstract interface class io/github/yuroyami/kiteweb/host/KiteWebMedia {
@@ -156,11 +168,13 @@ public final class io/github/yuroyami/kiteweb/host/KiteWebPage : java/lang/AutoC
 	public final fun getEngine ()Lio/github/yuroyami/kiteweb/host/KiteWebEngine;
 	public final fun getFrames ()Lkotlinx/coroutines/flow/StateFlow;
 	public final fun getMediaSessions ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getNamesAppleRule ()Z
 	public final fun getOnNavigate ()Lkotlin/jvm/functions/Function1;
 	public final fun getOpenOutside ()Lkotlin/jvm/functions/Function1;
 	public final fun getQuestions ()Lkotlinx/coroutines/flow/StateFlow;
 	public final fun getRefusals ()Lkotlinx/coroutines/flow/SharedFlow;
 	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getViewOpens ()Lkotlin/jvm/functions/Function2;
 	public final fun getWindows ()Lkotlinx/coroutines/flow/StateFlow;
 	public final fun isFramed ()Z
 	public final fun isPinned ()Z
@@ -174,6 +188,7 @@ public final class io/github/yuroyami/kiteweb/host/KiteWebPage : java/lang/AutoC
 	public final fun setOnNavigate (Lkotlin/jvm/functions/Function1;)V
 	public final fun setOpenOutside (Lkotlin/jvm/functions/Function1;)V
 	public final fun setPinned (Z)V
+	public final fun setViewOpens (Lkotlin/jvm/functions/Function2;)V
 	public final fun stop ()V
 }
 

@@ -78,6 +78,35 @@ class ViewTest {
         s.pass(50); assertEquals(red, s.pixel(200, 200))
     }
 
+    @Test fun linksToOtherApps() {
+        val opened = ArrayList<String>()
+        val hand = object : androidx.compose.ui.platform.UriHandler { override fun openUri(uri: String) { opened += uri } }
+        Screen("<!doctype html><body style='margin:0'><a href='mailto:a@b.example' style='display:block;height:200px'>mail</a>", around = { view -> androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalUriHandler provides hand) { view() } }).use { s ->
+            s.tap(100f, 100f); s.until("the mail opens") { opened == listOf("mailto:a@b.example") }
+        }
+        assertFailsWith<IllegalArgumentException> { KiteWebSheet.open("javascript:alert(1)") }
+    }
+
+    @Test fun sitesCanBeCleared() {
+        fun <T> wait(f: suspend () -> T): T = runBlocking { f() }
+        val web = KiteWebEngine(KiteWebStorage.inMemory(), KiteWebConfig(Foreign.Off).apply { for (n in listOf("one", "two")) site("https://$n.example", scripts = false) })
+        for (n in listOf("one", "two")) assertTrue(wait { web.setCookie("https://$n.example/", "a=1") })
+        var closed = 0
+        val scene = ImageComposeScene(500, 600, Density(1f)) { KiteWebSitesPopup(web, withOwn = true) { closed++ } }
+        var time = 0L
+        fun pass(ms: Long) { val end = System.nanoTime() + ms * 1_000_000; do { androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications(); scene.render(time).close(); time += 16_000_000; Thread.sleep(8) } while (System.nanoTime() < end) }
+        fun walk(n: androidx.compose.ui.semantics.SemanticsNode): List<androidx.compose.ui.semantics.SemanticsNode> = listOf(n) + n.children.flatMap { walk(it) }
+        fun nodes() = scene.semanticsOwners.flatMap { walk(it.rootSemanticsNode) }
+        fun until(what: String, f: () -> Boolean) { val end = System.nanoTime() + 10_000_000_000; while (!f()) { if (System.nanoTime() > end) fail("not in time: $what"); pass(20) } }
+        fun press(name: String) { fun find() = nodes().firstOrNull { x -> x.config.any { e -> e.key == androidx.compose.ui.semantics.SemanticsProperties.Text && (e.value as List<*>).any { it.toString() == name } } }
+            until(name) { find() != null }; val n = find()!!; n.config.first { it.key == androidx.compose.ui.semantics.SemanticsActions.OnClick }.let { (it.value as androidx.compose.ui.semantics.AccessibilityAction<*>).action!! as () -> Boolean }(); pass(300) }
+        until("the list") { nodes().any { n -> n.config.any { "one.example" in it.value.toString() } } }; System.getenv("KITEWEB_OUT")?.let { save(scene.render(time).toComposeImageBitmap(), File(it, "view-sites.png")) }
+        press("Delete"); until("one goes") { wait { web.sites() }.size == 1 }
+        press("Delete all"); assertEquals(1, wait { web.sites() }.size); press("Really delete all"); until("all go") { wait { web.sites() }.isEmpty() }
+        press("Close"); assertEquals(1, closed)
+        scene.close(); web.close()
+    }
+
     @Test fun composablesStandInThePage() {
         var taps = 0; var made = 0
         val html = "<!doctype html><body style='margin:0;background:white'><div id=map style='height:100px;margin:20px'>nothing</div><div class=card></div><div style='position:absolute;left:0;top:60px;width:100px;height:20px;background:red' onclick='this.style.background=\"yellow\"'></div><div style='height:3000px;background:lime'></div>"
