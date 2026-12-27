@@ -9,6 +9,8 @@ import io.github.yuroyami.kiteweb.script.*
 
 private fun number(v: Double?) = if (v == null) "null" else if (v.isInfinite()) (if (v > 0) "1e999" else "-1e999") else v.toString()
 
+private val UNMOVED = setOf("contain", "direction", "text-combine-upright", "text-orientation", "unicode-bidi", "will-change", "writing-mode")
+
 /** What the animation classes in `web.js` ask. They know animations and effects by number. */
 internal fun Behaviours.animations() {
     fun Window.motion(c: CallFrame) = animations.motions[c.int(0)] ?: throw ScriptError("InvalidStateError", "The animation is gone.")
@@ -38,8 +40,9 @@ internal fun Behaviours.animations() {
             "id" -> m.id = v.toString(); "timeline" -> a.setTimeline(m, v == true); "effect" -> a.setEffect(m, n?.let { a.effects[it.toInt()] })
             "persist" -> if (m.replaceState != "persisted") { m.replaceState = "persisted"; a.touch(m) }
         }
-        Undefined
+        a.news() ?: Undefined
     }
+    on<Internals>("KiteInternals.motionNews") { _, _ -> animations.news() ?: Undefined }
     on<Internals>("KiteInternals.motionList") { _, c ->
         val e = if (c.isNull(0)) null else page.objectAt(c.host(0)) as KiteElement
         val how = if (c.isNull(1)) null else c.text(1)
@@ -72,7 +75,7 @@ internal fun Behaviours.animations() {
             "computed" -> {
                 val local = e.animation?.let { animations.current(it) }
                 val p = e.at(local, e.animation?.rate ?: 1.0)
-                ScriptJson("""{"activeDuration":${number(t.active)},"currentIteration":${number(p.iteration)},"delay":${number(t.delay)},"direction":"${t.direction}","duration":${number(t.length)},"easing":${json(t.easing.toString())},"endDelay":${number(t.endDelay)},"endTime":${number(t.end)},"fill":"${if (t.fill == "auto") "none" else t.fill}","iterationStart":${number(t.iterationStart)},"iterations":${number(t.iterations)},"localTime":${number(local)},"progress":${number(p.progress)}}""")
+                ScriptJson("""{"activeDuration":${number(t.active)},"currentIteration":${number(p.iteration)},"startTime":0,"delay":${number(t.delay)},"direction":"${t.direction}","duration":${number(t.length)},"easing":${json(t.easing.toString())},"endDelay":${number(t.endDelay)},"endTime":${number(t.end)},"fill":"${if (t.fill == "auto") "none" else t.fill}","iterationStart":${number(t.iterationStart)},"iterations":${number(t.iterations)},"localTime":${number(local)},"progress":${number(p.progress)}}""")
             }
             else -> null
         }
@@ -80,7 +83,7 @@ internal fun Behaviours.animations() {
     on<Internals>("KiteInternals.effectWrite") { _, c -> val e = effect(c); val (k, v) = c.text(1).split('='); if (k == "composite") e.composite = v else e.iterationComposite = v; e.animation?.fixed?.add(k); animations.changed(e); Undefined }
     on<Internals>("KiteInternals.motionEasing") { _, c -> Easing.parse(c.text(0))?.toString() }
     // The names out of a list, with commas, that are properties which animations can change.
-    on<Internals>("KiteInternals.motionNames") { _, c -> c.text(0).split(',').filter { n -> n.startsWith("--") && n.length > 2 || Properties[n]?.let { p -> (p.name == n || n.startsWith("-webkit-") ) && p.longhands.none { it in Effect.FIXED } } == true } }
+    on<Internals>("KiteInternals.motionNames") { _, c -> c.text(0).split(',').filter { n -> n.startsWith("--") && n.length > 2 || Properties[n]?.let { p -> (p.name == n || n.startsWith("-webkit-") ) && p.name !in UNMOVED && p.longhands.none { it in Effect.FIXED } } == true } }
     // Name and value by turns.
     on<Internals>("KiteInternals.effectTiming") { _, c ->
         val e = effect(c); val t = e.timing; val l = c.text(1).split('\u0000')

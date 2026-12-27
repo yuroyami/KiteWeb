@@ -1316,7 +1316,7 @@ const setupEffect = (n, target, keyframes, options) => {
   H.effectSet(n, frames);
 };
 expose(KeyframeEffect);
-let motionNumber, motionObject, motionTold;
+let motionNumber, motionObject, motionTold; const motionNews = () => { const l = H.motionNews(); if (l) motionTold(l); };
 class Animation extends G.EventTarget {
   #n; #timeline = mainTimeline; #ready; #finished; #isDone = false;
   constructor(effect = null, timeline = mainTimeline) {
@@ -1346,16 +1346,18 @@ class Animation extends G.EventTarget {
           case 'wait': motionKept.add(a); if (a.#isReady) { a.#renew('ready'); a.#isReady = false; } break;
           case 'ready': a.#isReady = true; a.#ready.resolve(a); break;
           case 'cancelReady': abort(a.#ready); a.#renew('ready'); a.#isReady = true; a.#ready.resolve(a); break;
-          case 'finish': case 'finishNow': if (!a.#isDone) { a.#isDone = true; a.#finished.resolve(a); later('finish'); } motionKept.delete(a); break;
-          case 'again': if (a.#isDone) { a.#isDone = false; a.#renew('finished'); motionKept.add(a); } break;
-          case 'cancel': abort(a.#finished); a.#renew('finished'); a.#isDone = false; later('cancel'); motionKept.delete(a); break;
+          case 'finishNow': a.#end(later); break;
+          case 'finish': { const t = a.#ending = {}; motionKept.add(a); microtask(() => { if (a.#ending === t) a.#end(later); }); break; }
+          case 'again': a.#ending = null; if (a.#isDone) { a.#isDone = false; a.#renew('finished'); motionKept.add(a); } break;
+          case 'cancel': a.#ending = null; abort(a.#finished); a.#renew('finished'); a.#isDone = false; later('cancel'); motionKept.delete(a); break;
           case 'remove': later('remove'); break;
         }
       }
     };
   }
-  #isReady = true;
-  #do(name, v = null) { H.motionDo(this.#n, name, v); }
+  #isReady = true; #ending = null;
+  #end(later) { this.#ending = null; if (!this.#isDone) { this.#isDone = true; this.#finished.resolve(this); later('finish'); } motionKept.delete(this); }
+  #do(name, v = null) { const l = H.motionDo(this.#n, name, v); if (l) motionTold(l); }
   #read(name) { return H.motionRead(this.#n, name); }
   get id() { return this.#read('id'); } set id(v) { this.#do('id', str(v)); }
   get effect() { return effectObject(this.#read('effect')); } set effect(v) { if (v != null && !(v instanceof AnimationEffect)) throw type("Failed to set 'effect'"); this.#do('effect', v ? effectNumber(v) : null); }
@@ -1365,7 +1367,7 @@ class Animation extends G.EventTarget {
   get playbackRate() { return this.#read('playbackRate'); } set playbackRate(v) { v = +v; if (!Number.isFinite(v)) throw type("Failed to set the 'playbackRate' property on 'Animation': The provided double value is non-finite."); this.#do('playbackRate', v); }
   get playState() { return this.#read('playState'); } get replaceState() { return this.#read('replaceState'); } get pending() { return this.#read('pending'); }
   get overallProgress() { const t = this.currentTime, e = this.effect?.getComputedTiming().endTime; if (t === null || e === undefined) return null; return e === 0 ? (t < 0 ? 0 : 1) : e === Infinity ? 0 : Math.min(1, Math.max(0, t / e)); }
-  get ready() { return this.#ready.promise; } get finished() { return this.#finished.promise; }
+  get ready() { motionNews(); return this.#ready.promise; } get finished() { motionNews(); return this.#finished.promise; }
   cancel() { this.#do('cancel'); } finish() { this.#do('finish'); } play() { this.#do('play'); } pause() { this.#do('pause'); } reverse() { this.#do('reverse'); } persist() { this.#do('persist'); }
   updatePlaybackRate(rate) { need(1, arguments, "updatePlaybackRate' on 'Animation"); rate = +rate; if (!Number.isFinite(rate)) throw type('The provided double value is non-finite.'); this.#do('updateRate', rate); }
   commitStyles() { H.motionCommit(this.#n); }

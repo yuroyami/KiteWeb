@@ -13,6 +13,10 @@ public class StyleData {
     public var style: ComputedStyle? = null; internal set
     /** The style without animations. */
     internal var base: ComputedStyle? = null
+    /** Whether the element had a box or could have one at the last look. */
+    public val isShown: Boolean get() = wasShown
+    /** The style of the parent when this one was computed. */
+    public val above: ComputedStyle? get() = parent
     /** The style by the rules alone, without what animations put over it. */
     public val own: ComputedStyle? get() = base
     internal var parent: ComputedStyle? = null
@@ -47,6 +51,10 @@ public interface StyleAnimator {
     public fun styled(e: KiteElement, pseudo: String?, before: ComputedStyle?, base: ComputedStyle, isNew: Boolean): StyleOverlay?
     /** [e] is not shown any more. */
     public fun gone(e: KiteElement)
+    /** The pseudo-element [pseudo] of [e] has gone away. */
+    public fun gone(e: KiteElement, pseudo: String)
+    /** Whether something acts on [e], so that it looks at every change of its parent. */
+    public fun actsOn(e: KiteElement): Boolean
 }
 
 /** A custom property that was registered with `@property` or by a script. */
@@ -212,7 +220,7 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
         val a = animator
         if (a != null) {
             val before = d.pseudosBefore?.get(name)
-            val base = s ?: return null.also { all[name] = null; d.pseudosBefore?.remove(name) }
+            val base = s ?: return null.also { all[name] = null; if (d.pseudosBefore?.remove(name) != null) a.gone(e, name) }
             if (d.wasShown) { a.styled(e, name, before, base, true)?.let { s = overlaid(e, name, own, root, base, it) }; (d.pseudosBefore ?: HashMap<String, ComputedStyle?>().also { d.pseudosBefore = it })[name] = base }
         }
         all[name] = s
@@ -223,7 +231,7 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
         val d = data(e)
         val old = d.style
         if (old != null && !d.isDirty && !d.isTicking && d.parent === parent && d.wasShown == isShown) return old
-        if (old != null && !d.isDirty && !d.isTicking && d.wasShown == isShown && d.parent!!.inheritsLike(parent) && !(parentMatters(d.parent!!, parent))) { d.parent = parent; return old }
+        if (old != null && !d.isDirty && !d.isTicking && d.wasShown == isShown && d.parent!!.inheritsLike(parent) && !(parentMatters(d.parent!!, parent)) && animator?.actsOn(e) != true) { d.parent = parent; return old }
         val ticks = d.isTicking
         val same = d.base?.takeIf { !d.isDirty && d.parent === parent }
         val base = same ?: resolver.resolve(e, null, parent, root, filter)!!.also { computations++ }
@@ -237,6 +245,8 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
         d.wasShown = isShown
         if (!isShown) d.pseudosBefore = null
         d.style = s
+        // A pseudo-element with a transition must start it although nobody looks.
+        if (a != null && isShown && !ticks && index(rootOf(e))?.movesPseudos == true) for (n in MOVING) pseudoOf(e, n, s)
         if (old !== s || ticks) { val effect = if (old == null) Effect.LAYOUT else old.difference(s); onRestyle?.invoke(e, old, s, effect) }
         return s
     }
@@ -606,6 +616,7 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
 
     public companion object {
         /** Properties that others hang on, so that a change of them needs the whole cascade. */
+        private val MOVING = listOf("before", "after")
         private val ENTANGLED: Set<Int> by lazy { ((0 until Properties.computedCount).filter { ComputedStyle.GROUP[it] == ComputedStyle.GROUP[P.FONT_SIZE] && it != P.COLOR } + listOf(P.ZOOM, P.COLOR_SCHEME, P.WRITING_MODE, P.POSITION, P.FLOAT, P.DISPLAY, P.OVERFLOW_X, P.OVERFLOW_Y, P.CONTENT)).toSet() }
         /** Takes the new text of a `style` attribute, also in a page that nobody shows. */
         public fun styleAttributeChanged(e: KiteElement, text: String?) { val d = e.renderData as? StyleData ?: return; if (!d.writesAttribute) d.inline?.replace(text ?: "") }

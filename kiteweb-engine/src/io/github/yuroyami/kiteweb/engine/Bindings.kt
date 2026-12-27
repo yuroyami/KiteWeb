@@ -310,6 +310,7 @@ KiteInternals: n
  m motionDo - 3 iSa
  m motionList - 3 ?o(Element)?So(Node)
  m motionTime - 0
+ m motionNews - 0
  m motionDrop - 1 i
  m effectMake - 0
  m effectRead - 2 iS

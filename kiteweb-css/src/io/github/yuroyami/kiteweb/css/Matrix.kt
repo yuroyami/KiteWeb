@@ -64,6 +64,10 @@ public class Matrix(public val m: DoubleArray) {
         /** One function of a transform list for a box of this size. */
         public fun of(f: FunctionValue, w: Double, h: Double): Matrix {
             val a = f.argument?.commaItems ?: emptyList()
+            if (f.name == Interpolation.MIXED) {
+                fun all(v: CssValue): Matrix { var m = IDENTITY; for (x in v.spaceItems) m = m * of(x as FunctionValue, w, h); return m }
+                return Interpolation.mixMatrices(all(a[0]), all(a[1]), number(a[2]), number(a[3]))
+            }
             fun n(i: Int, other: Double = 0.0) = if (i < a.size) number(a[i]) else other
             fun x(i: Int) = length(a.getOrNull(i), w)
             fun y(i: Int) = length(a.getOrNull(i), h)

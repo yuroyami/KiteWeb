@@ -77,6 +77,8 @@ public object Interpolation {
         }
     }
 
+    /** Their numbers name something, so nothing stands between two of them. */
+    private val JUMPING = setOf("grid-row-start", "grid-row-end", "grid-column-start", "grid-column-end", "grid-auto-rows", "grid-auto-columns", "initial-letter", "font-feature-settings", "math-depth")
     private val NOT_ADDED = setOf("font-weight", "font-stretch", "font-style", "font-variation-settings", "visibility")
     private val REPEATED = setOf("background-position-x", "background-position-y", "background-size", "mask-position", "mask-size", "stroke-dasharray")
     private val NOT_MIXED = setOf("url", "linear-gradient", "radial-gradient", "conic-gradient", "repeating-linear-gradient", "repeating-radial-gradient", "repeating-conic-gradient", "-webkit-gradient",
@@ -97,7 +99,9 @@ public object Interpolation {
         val isSum = p == 1.0 && q == 1.0
 
         fun property(a: CssValue, b: CssValue): CssValue? {
+            if (name in JUMPING) return null
             when (name) {
+                "vertical-align" -> if (a != b) { val zero = Dimension.ZERO; val x = if (a.isKeyword("baseline")) zero else a; val y = if (b.isKeyword("baseline")) zero else b; return if (x is Keyword || y is Keyword) null else value(x, y) }
                 "transform" -> return transforms(a, b)
                 "filter", "backdrop-filter" -> return filters(a, b)
                 "box-shadow", "text-shadow" -> return shadows(a, b)
@@ -164,7 +168,7 @@ public object Interpolation {
             if (!legacy) return x.mix(y, q, ColorSpace.OKLAB)
             // Colors of the old kind are mixed with their alpha multiplied in, and stay in their range.
             val u = x.to(ColorSpace.SRGB); val v = y.to(ColorSpace.SRGB)
-            val alpha = number(u.alpha, v.alpha).coerceIn(0.0, 1.0)
+            val alpha = number(u.alpha, v.alpha).coerceIn(0.0, 1.0).let { if (it > 1 - 1e-9) 1.0 else it }
             if (alpha <= 0) return CssColor.TRANSPARENT
             fun c(m: Double, n: Double) = (number(m * u.alpha, n * v.alpha) / alpha).coerceIn(0.0, 1.0)
             return CssColor(ColorSpace.SRGB, c(u.a, v.a), c(u.b, v.b), c(u.c, v.c), alpha, true)
@@ -540,7 +544,7 @@ public abstract class Easing(private val text: String) {
             if (v is FunctionValue) {
                 val a = v.argument?.commaItems ?: emptyList()
                 when (v.name) {
-                    "cubic-bezier" -> { val n = a.map { Matrix.number(it) }; if (n.size == 4) return Bezier(n[0], n[1], n[2], n[3], text) }
+                    "cubic-bezier" -> { val n = a.map { Matrix.number(it) }; if (n.size == 4) return if (n[0] == n[1] && n[2] == n[3]) object : Easing(text) { override fun at(t: Double, isBefore: Boolean) = t } else Bezier(n[0], n[1], n[2], n[3], text) }
                     "steps" -> return Steps(max(1, Matrix.number(a.getOrNull(0)).toInt()), (a.getOrNull(1) as? Keyword)?.name ?: "end", text)
                     "linear" -> {
                         val x = ArrayList<Double>(); val y = ArrayList<Double>()

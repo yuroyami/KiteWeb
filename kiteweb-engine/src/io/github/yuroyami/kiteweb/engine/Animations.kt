@@ -39,13 +39,15 @@ internal class Effect(var target: KiteElement?, var pseudo: String?) {
     var composite = "replace"; var iterationComposite = "replace"
     var animation: Motion? = null
     private var madeFor: ComputedStyle? = null
+    private var madeUnder: ComputedStyle? = null
     private var made: List<Map<Any, Any>>? = null
     fun forget() { made = null }
 
     /** The values of each frame for an element with the style [base]: by the id of a property, or by the name of a custom one. */
     fun values(tree: StyleTree, base: ComputedStyle): List<Map<Any, Any>> {
-        made?.let { if (madeFor === base) return it }
-        madeFor = base
+        val parent = target?.let { tree.data(it).above }
+        made?.let { if (madeFor === base && madeUnder === parent) return it }
+        madeFor = base; madeUnder = parent
         return frames.map { f ->
             f.ready ?: HashMap<Any, Any>().also { out ->
                 val b = f.block!!
@@ -61,12 +63,12 @@ internal class Effect(var target: KiteElement?, var pseudo: String?) {
         }.also { made = it }
     }
 
-    fun at(local: Double?, rate: Double): Place {
+    fun at(local: Double?, rate: Double, fills: Boolean = false): Place {
         val t = timing
         if (local == null) return Place(IDLE, null, null, null, false)
         val before = max(min(t.delay, t.end), 0.0); val after = max(min(t.delay + t.active, t.end), 0.0)
         val phase = if (local < before || rate < 0 && local == before) BEFORE else if (local > after || rate >= 0 && local == after) AFTER else ACTIVE
-        val fill = if (t.fill == "auto") "none" else t.fill
+        val fill = if (fills) "both" else if (t.fill == "auto") "none" else t.fill
         val active = when (phase) {
             BEFORE -> if (fill == "backwards" || fill == "both") max(local - t.delay, 0.0) else null
             ACTIVE -> local - t.delay
@@ -200,11 +202,13 @@ internal class Animations(private val window: Window) : StyleAnimator {
         if (!isFinished && m.isDoneTold) { m.isDoneTold = false; tell(m, "again") }
         touch(m)
     }
+    private var mayReplace = false
     /** Something about [m] changed that its element can show. */
     fun touch(m: Motion) {
         val s = state(m)
         if (m.pending != 0 || s == "running" && m.hasTimeline) running.add(m) else if (s == "paused" || s == "idle") running.remove(m)
-        if (m.kind != Motion.SCRIPT || m in running) page.loop.wantFrame()
+        if (s == "finished") mayReplace = true
+        if (m.kind != Motion.SCRIPT || m in running || mayReplace) page.loop.wantFrame()
         attach(m)
         m.effect?.target?.let { if (it.ownerDocument === window.document) tree.animationChanged(it) }
     }
@@ -354,6 +358,13 @@ internal class Animations(private val window: Window) : StyleAnimator {
 
     // ---- The style asks ----
 
+    override fun actsOn(e: KiteElement): Boolean = targets[e] != null
+    override fun gone(e: KiteElement, pseudo: String) {
+        val t = find(e, pseudo) ?: return
+        for (m in t.css.toList() + t.transitions.values) cancel(m, false)
+        t.css.clear(); t.transitions.clear(); t.finished.clear()
+        clean(t)
+    }
     override fun gone(e: KiteElement) {
         val all = targets[e] ?: return
         for (t in all.values.toList()) {
@@ -369,12 +380,12 @@ internal class Animations(private val window: Window) : StyleAnimator {
         if (isNew) {
             if (t != null) for (m in t.all) if (m.kind != Motion.TRANSITION) m.effect?.forget()
             if (base.isAnimated || t != null && t.css.isNotEmpty()) { t = t ?: target(e, pseudo); declared(t, base) }
-            if (base.word(P.DISPLAY) == "none" && t != null && t.all.none { it.kind != Motion.TRANSITION && it.effect?.values(tree, base)?.any { v -> P.DISPLAY in v } == true }) {
+            val old = before ?: if (pseudo == null && base.isAnimated) tree.startingStyle(e) else null
+            if (old != null && old !== base && (base.isAnimated || t != null)) { t = t ?: target(e, pseudo); transit(t, old, base) }
+            // An element that is not shown has no animations, but `display` itself can hold it a little longer.
+            if (t != null && base.word(P.DISPLAY) == "none" && (overlay(t, base)?.let { it.values[P.DISPLAY] ?: it.transitions[P.DISPLAY] } ?: base[P.DISPLAY]).isKeyword("none")) {
                 for (m in t.css + t.transitions.values) cancel(m, false)
                 t.css.clear(); t.transitions.clear()
-            } else {
-                val old = before ?: if (pseudo == null && base.isAnimated) tree.startingStyle(e) else null
-                if (old != null && old !== base && (base.isAnimated || t != null)) { t = t ?: target(e, pseudo); transit(t, old, base) }
             }
         }
         if (t == null) return null
@@ -424,11 +435,11 @@ internal class Animations(private val window: Window) : StyleAnimator {
     /** Writes what [m] shows now into the `style` attribute of its element. */
     fun commit(m: Motion) {
         val e = m.effect ?: return; val el = e.target ?: return
-        if (e.pseudo != null) throw ScriptError("NoModificationAllowedError", "Target element has a pseudo-element.")
+        if (e.pseudo != null || !el.isHtml && el.namespace != Namespaces.SVG && el.namespace != Namespaces.MATHML) throw ScriptError("NoModificationAllowedError", "The target has no style attribute.")
         val base = tree.style(el)?.let { tree.data(el).own } 
-        if (base == null || tree.shown(el)?.let { it.word(P.DISPLAY) == "none" } == true) throw ScriptError("InvalidStateError", "Target element is not rendered.")
+        if (base == null || !el.isConnected || !tree.data(el).isShown) throw ScriptError("InvalidStateError", "Target element is not rendered.")
         val out = HashMap<Any, Any>()
-        for (x in (find(el, null)?.all?.toList() ?: emptyList()).let { if (m in it) it else it + m }) { val f = x.effect ?: continue; val p = f.at(current(x), x.rate); p.progress?.let { apply(f, it, p, base, out, out) }; if (x === m) break }
+        for (x in (find(el, null)?.all?.toList() ?: emptyList()).let { if (m in it) it else it + m }) { val f = x.effect ?: continue; val p = f.at(current(x), x.rate, x === m); p.progress?.let { apply(f, it, p, base, out, out) }; if (x === m) break }
         val keys = e.values(tree, base).flatMap { it.keys }.toSet()
         val s = base.with(HashMap<Int, CssValue>().also { for ((k, v) in out) if (k is Int) it[k] = v as CssValue })
         val block = tree.inline(el)
@@ -477,6 +488,8 @@ internal class Animations(private val window: Window) : StyleAnimator {
         generation++
         for ((k, m) in t.transitions.entries.toList()) if (k !in byKey) { cancel(m, false); t.transitions.remove(k) }
         if (byKey.values.toSet().none { combined(it) > 0 } && t.transitions.isEmpty()) { t.finished.clear(); return }
+        // Where an animation already sets the value, a transition would not be seen.
+        var moved: Set<Any>? = null
         for ((k, i) in byKey.entries.sortedBy { if (it.key is Int) Properties[it.key as Int].name else it.key as String }) {
             val end: Any? = if (k is Int) new[k] else new.custom[k as String]
             val running = t.transitions[k]
@@ -487,6 +500,8 @@ internal class Animations(private val window: Window) : StyleAnimator {
                 if (start == null || end == null || start == end || done == end) continue
                 val total = combined(i)
                 if (total <= 0) continue
+                if (moved == null) moved = t.all.filter { it.kind != Motion.TRANSITION }.flatMap { m -> m.effect?.let { e -> if (e.at(current(m), m.rate).progress != null) e.values(tree, new).flatMap { it.keys } else null } ?: emptyList() }.toSet()
+                if (k in moved) continue
                 if (!mixes(k, start, end, new) && !item(P.TRANSITION_BEHAVIOR, i).isKeyword("allow-discrete")) continue
                 begin(t, k, start, end, start, 1.0, new, i, ::item)
                 continue
@@ -585,7 +600,7 @@ internal class Animations(private val window: Window) : StyleAnimator {
     fun frame(time: Double) {
         hasTime = true
         now = max(now, time)
-        if (running.isEmpty() && events.isEmpty() && !hasPlayback) return
+        if (running.isEmpty() && events.isEmpty() && !hasPlayback && !mayReplace) return
         for (m in running.toList()) {
             if (m !in running) continue
             if (m.pending == 1 && m.hasTimeline) {
@@ -606,7 +621,7 @@ internal class Animations(private val window: Window) : StyleAnimator {
                 if (m.kind == Motion.TRANSITION) m.owner?.let { o -> find(o, m.ownerPseudo)?.let { t -> if (t.transitions[m.key] === m) { t.transitions.remove(m.key); t.finished[m.key] = m.to!! } } }
             }
         }
-        replace()
+        if (mayReplace) { mayReplace = false; replace() }
         flush()
         if (running.isNotEmpty()) page.loop.wantFrame()
     }
@@ -676,13 +691,13 @@ internal class Animations(private val window: Window) : StyleAnimator {
         waiting.add(m to what)
         if (!isPosted) { isPosted = true; page.soon { isPosted = false; flushPromises() } }
     }
-    fun flushPromises() {
-        while (waiting.isNotEmpty()) {
-            val list = waiting.filter { (m, w) -> (w != "finish" || m.isDoneTold) }; waiting.clear()
-            if (list.isEmpty()) return
+    fun flushPromises() { while (waiting.isNotEmpty()) news()?.let { window.call("motionTold", it) } }
+    /** What the objects of scripts do not know yet. */
+    fun news(): ScriptJson? {
+            if (waiting.isEmpty()) return null
+            val list = waiting.toList(); waiting.clear()
             if (list.any { it.second in PLAYBACK }) { hasPlayback = true; page.loop.wantFrame() }
-            window.call("motionTold", ScriptJson(list.joinToString(",", "[", "]") { (m, w) -> "[${m.number},\"$w\",${m.kind},${current(m) ?: "null"},${if (m.hasTimeline) time() else "null"}]" }))
-        }
+            return ScriptJson(list.joinToString(",", "[", "]") { (m, w) -> "[${m.number},\"$w\",${m.kind},${current(m) ?: "null"},${if (m.hasTimeline) time() else "null"}]" })
     }
     private var hasPlayback = false
     private fun flush() {

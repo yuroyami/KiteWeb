@@ -217,11 +217,14 @@ public object Shorthands {
     private fun animation(p: Property, m: Matcher): List<CssValue>? {
         val ids = p.longhands
         val columns = List(ids.size) { ArrayList<CssValue>() }
+        // A name fits almost every word, so it is tried last.
+        val first = if (p.name == "transition") 1 else 0
+        val order = IntArray(ids.size) { ids[(it + first) % ids.size] }
         var from = 0
         while (true) {
             val end = (from until m.tokens.size).firstOrNull { m.tokens[it].type == CssTokenType.COMMA } ?: m.tokens.size
-            val part = any(ids, m, from, end, item = true) ?: return null
-            part.forEachIndexed { i, v -> columns[i].add(v) }
+            val part = any(order, m, from, end, item = true) ?: return null
+            part.forEachIndexed { i, v -> columns[(i + first) % ids.size].add(v) }
             if (end == m.tokens.size) break
             from = end + 1
         }

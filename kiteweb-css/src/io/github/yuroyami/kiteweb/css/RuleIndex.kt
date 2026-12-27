@@ -114,6 +114,8 @@ internal class RuleIndex(environment: MediaEnvironment, sheets: List<Pair<StyleS
     val adjacent = ChangeSet()
     var usesSiblings = false
     var usesStarting = false
+    /** Whether a pseudo-element has a transition or an animation. */
+    var movesPseudos = false
     private var order = 0
 
     init {
@@ -167,6 +169,7 @@ internal class RuleIndex(environment: MediaEnvironment, sheets: List<Pair<StyleS
         register(s)
         if (!usesAttr && style.declarations.any { it.value is TokenValue && "attr(" in (it.value as TokenValue).text }) usesAttr = true
         val pseudo = s.pseudoElement
+        if (pseudo != null && !movesPseudos && style.declarations.any { it.id == P.TRANSITION_DURATION || it.id == P.TRANSITION_DELAY || it.id == P.ANIMATION_NAME }) movesPseudos = true
         if (pseudo != null) {
             when { pseudo.startsWith("slotted") -> slotted.add(r); pseudo.startsWith("part") -> parts.add(r); else -> byPseudo.getOrPut(if (pseudo == "highlight" || pseudo == "picker") "$pseudo(${s.pseudoArgumentText})" else pseudo) { ArrayList() }.add(r) }
             return

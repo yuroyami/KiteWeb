@@ -128,6 +128,7 @@ for (const line of DATA.split('\n')) {
       const v = valuesOf(this), d = init ?? {};
       for (const k of names) {
         const given = d[k], standard = defaults[k];
+        if (k === 'elapsedTime' && given !== undefined && !Number.isFinite(+given)) throw type(`Failed to construct '${name}': The provided double value is non-finite.`);
         if (given === undefined) v[k] = standard;
         else if (typeof standard === 'number') { const n = +given; if (n !== n && k !== 'deltaX') v[k] = 0; else v[k] = n; }
         else if (typeof standard === 'boolean') v[k] = !!given;

@@ -148,6 +148,7 @@ public final class io/github/yuroyami/kiteweb/css/ComputedStyle {
 	public final fun getTextColor ()Lio/github/yuroyami/kiteweb/css/CssColor;
 	public final fun getWasInline ()Z
 	public final fun getZoom ()D
+	public final fun isAnimated ()Z
 	public final fun isDark ()Z
 	public final fun isRtl ()Z
 	public final fun isVertical ()Z
@@ -274,6 +275,7 @@ public final class io/github/yuroyami/kiteweb/css/DeclarationBlock {
 
 public final class io/github/yuroyami/kiteweb/css/DeclarationBlock$Companion {
 	public final fun empty ()Lio/github/yuroyami/kiteweb/css/DeclarationBlock;
+	public final fun of (Ljava/util/List;)Lio/github/yuroyami/kiteweb/css/DeclarationBlock;
 	public final fun parse (Ljava/lang/String;ZLjava/lang/String;)Lio/github/yuroyami/kiteweb/css/DeclarationBlock;
 	public static synthetic fun parse$default (Lio/github/yuroyami/kiteweb/css/DeclarationBlock$Companion;Ljava/lang/String;ZLjava/lang/String;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/css/DeclarationBlock;
 }
@@ -300,6 +302,21 @@ public final class io/github/yuroyami/kiteweb/css/Dimension : io/github/yuroyami
 public final class io/github/yuroyami/kiteweb/css/Dimension$Companion {
 	public final fun getZERO ()Lio/github/yuroyami/kiteweb/css/Dimension;
 	public final fun px (D)Lio/github/yuroyami/kiteweb/css/Dimension;
+}
+
+public abstract class io/github/yuroyami/kiteweb/css/Easing {
+	public static final field Companion Lio/github/yuroyami/kiteweb/css/Easing$Companion;
+	public fun <init> (Ljava/lang/String;)V
+	public abstract fun at (DZ)D
+	public static synthetic fun at$default (Lio/github/yuroyami/kiteweb/css/Easing;DZILjava/lang/Object;)D
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/css/Easing$Companion {
+	public final fun getEASE ()Lio/github/yuroyami/kiteweb/css/Easing;
+	public final fun getLINEAR ()Lio/github/yuroyami/kiteweb/css/Easing;
+	public final fun of (Lio/github/yuroyami/kiteweb/css/CssValue;)Lio/github/yuroyami/kiteweb/css/Easing;
+	public final fun parse (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/Easing;
 }
 
 public final class io/github/yuroyami/kiteweb/css/Effect : java/lang/Enum {
@@ -349,6 +366,16 @@ public final class io/github/yuroyami/kiteweb/css/ImportRule : io/github/yuroyam
 	public final fun getUrl ()Ljava/lang/String;
 	public final fun isSupported ()Z
 	public final fun setImported (Lio/github/yuroyami/kiteweb/css/StyleSheet;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/Interpolation {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/css/Interpolation;
+	public final fun between (ILio/github/yuroyami/kiteweb/css/CssValue;Lio/github/yuroyami/kiteweb/css/CssValue;DLio/github/yuroyami/kiteweb/css/ComputedStyle;)Lio/github/yuroyami/kiteweb/css/CssValue;
+	public final fun between (Lio/github/yuroyami/kiteweb/css/RegisteredProperty;Lio/github/yuroyami/kiteweb/css/CustomValue;Lio/github/yuroyami/kiteweb/css/CustomValue;DLio/github/yuroyami/kiteweb/css/ComputedStyle;)Lio/github/yuroyami/kiteweb/css/CustomValue;
+	public final fun canMix (ILio/github/yuroyami/kiteweb/css/CssValue;Lio/github/yuroyami/kiteweb/css/CssValue;Lio/github/yuroyami/kiteweb/css/ComputedStyle;)Z
+	public final fun step (ILio/github/yuroyami/kiteweb/css/CssValue;Lio/github/yuroyami/kiteweb/css/CssValue;D)Lio/github/yuroyami/kiteweb/css/CssValue;
+	public final fun sum (ILio/github/yuroyami/kiteweb/css/CssValue;Lio/github/yuroyami/kiteweb/css/CssValue;ZLio/github/yuroyami/kiteweb/css/ComputedStyle;)Lio/github/yuroyami/kiteweb/css/CssValue;
+	public final fun sum (Lio/github/yuroyami/kiteweb/css/RegisteredProperty;Lio/github/yuroyami/kiteweb/css/CustomValue;Lio/github/yuroyami/kiteweb/css/CustomValue;ZLio/github/yuroyami/kiteweb/css/ComputedStyle;)Lio/github/yuroyami/kiteweb/css/CustomValue;
 }
 
 public final class io/github/yuroyami/kiteweb/css/KeyframeRule : io/github/yuroyami/kiteweb/css/CssRule {
@@ -1007,11 +1034,29 @@ public final class io/github/yuroyami/kiteweb/css/StringValue : io/github/yuroya
 	public fun write (Ljava/lang/StringBuilder;)V
 }
 
+public abstract interface class io/github/yuroyami/kiteweb/css/StyleAnimator {
+	public abstract fun actsOn (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
+	public abstract fun gone (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public abstract fun gone (Lio/github/yuroyami/kiteweb/dom/KiteElement;Ljava/lang/String;)V
+	public abstract fun styled (Lio/github/yuroyami/kiteweb/dom/KiteElement;Ljava/lang/String;Lio/github/yuroyami/kiteweb/css/ComputedStyle;Lio/github/yuroyami/kiteweb/css/ComputedStyle;Z)Lio/github/yuroyami/kiteweb/css/StyleOverlay;
+}
+
 public final class io/github/yuroyami/kiteweb/css/StyleData {
 	public fun <init> ()V
+	public final fun getAbove ()Lio/github/yuroyami/kiteweb/css/ComputedStyle;
 	public final fun getLayout ()Ljava/lang/Object;
+	public final fun getOwn ()Lio/github/yuroyami/kiteweb/css/ComputedStyle;
 	public final fun getStyle ()Lio/github/yuroyami/kiteweb/css/ComputedStyle;
+	public final fun isShown ()Z
 	public final fun setLayout (Ljava/lang/Object;)V
+}
+
+public final class io/github/yuroyami/kiteweb/css/StyleOverlay {
+	public fun <init> (Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;)V
+	public final fun getCustom ()Ljava/util/Map;
+	public final fun getCustomTransitions ()Ljava/util/Map;
+	public final fun getTransitions ()Ljava/util/Map;
+	public final fun getValues ()Ljava/util/Map;
 }
 
 public final class io/github/yuroyami/kiteweb/css/StyleRule : io/github/yuroyami/kiteweb/css/CssRule, io/github/yuroyami/kiteweb/css/RuleHolder {
@@ -1081,7 +1126,7 @@ public final class io/github/yuroyami/kiteweb/css/StyleTree : io/github/yuroyami
 	public final fun fontFaces ()Ljava/util/List;
 	public final fun fontsChanged ()V
 	public final fun getAllowsInlineStyles ()Z
-	public final fun getAnimator ()Lkotlin/jvm/functions/Function4;
+	public final fun getAnimator ()Lio/github/yuroyami/kiteweb/css/StyleAnimator;
 	public final fun getComputations ()I
 	public final fun getContainerSizes ()Lkotlin/jvm/functions/Function1;
 	public final fun getDocument ()Lio/github/yuroyami/kiteweb/dom/KiteDocument;
@@ -1095,6 +1140,7 @@ public final class io/github/yuroyami/kiteweb/css/StyleTree : io/github/yuroyami
 	public final fun getStates ()Lio/github/yuroyami/kiteweb/dom/ElementStates;
 	public final fun inline (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/css/DeclarationBlock;
 	public final fun isQuirks ()Z
+	public final fun keyframe (Lio/github/yuroyami/kiteweb/dom/KiteElement;Ljava/lang/String;Lio/github/yuroyami/kiteweb/css/DeclarationBlock;)Lio/github/yuroyami/kiteweb/css/ComputedStyle;
 	public final fun keyframes (Lio/github/yuroyami/kiteweb/dom/KiteElement;Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/KeyframesRule;
 	public final fun layerNames (Lio/github/yuroyami/kiteweb/dom/KiteNode;)Ljava/util/List;
 	public final fun length (Ljava/lang/String;)Ljava/lang/Double;
@@ -1102,9 +1148,10 @@ public final class io/github/yuroyami/kiteweb/css/StyleTree : io/github/yuroyami
 	public fun parserFinished (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
 	public final fun pseudo (Lio/github/yuroyami/kiteweb/dom/KiteElement;Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/ComputedStyle;
 	public final fun register (Ljava/lang/String;Lio/github/yuroyami/kiteweb/css/RegisteredProperty;)Z
+	public final fun registration (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/RegisteredProperty;
 	public fun removing (Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
 	public final fun setAllowsInlineStyles (Z)V
-	public final fun setAnimator (Lkotlin/jvm/functions/Function4;)V
+	public final fun setAnimator (Lio/github/yuroyami/kiteweb/css/StyleAnimator;)V
 	public final fun setContainerSizes (Lkotlin/jvm/functions/Function1;)V
 	public final fun setEnvironment (Lio/github/yuroyami/kiteweb/css/MediaEnvironment;)V
 	public final fun setFonts (Lio/github/yuroyami/kiteweb/css/FontMeasures;)V
