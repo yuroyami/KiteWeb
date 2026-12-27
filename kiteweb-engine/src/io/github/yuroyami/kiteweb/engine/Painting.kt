@@ -35,7 +35,12 @@ internal class Painting(private val window: Window) : PaintSource {
     private fun stamp(l: PageLayout): Long { var n = l.version.toLong() * 31 + page.images.arrivals; n = n * 31 + window.document.version; for (w in window.children) if (!w.isClosed) n = n * 31 + w.painting.stampNow(); return n }
     private fun stampNow() = stamp(window.geometry.ready())
 
-    fun hitTest(): HitTest { val f = frame(); return hits ?: HitTest(f).also { hits = it } }
+    fun hitTest(): HitTest { val f = frame(); return hits ?: HitTest(f, Spaces { s -> placeOf(s) }).also { hits = it } }
+    /** Scrolling alone changes where things are, but not the frame. */
+    fun moved() { hits = null; var w = window.parent; while (w != null) { w.painting.hits = null; w = w.parent } }
+    private fun placeOf(s: SpaceNode.Scroll): Pair<Double, Double> = window.geometry.layout.scrolled(s.element)
+    /** Whether letters are under a point of the window. */
+    fun isOverText(x: Double, y: Double): Boolean { var is_ = false; hitTest().at(x, y) { h -> is_ = h.node is KiteText; true }; return is_ }
 
     /** The elements at a place of the window, from the front to the back, as `elementsFromPoint` gives them for [scope]. */
     fun at(x: Double, y: Double, scope: KiteNode, all: Boolean): List<KiteElement> {
@@ -108,6 +113,15 @@ internal class Painting(private val window: Window) : PaintSource {
     }
 
     override fun frame(e: KiteElement, width: Double, height: Double): PaintFrame? = window.children.firstOrNull { it.frame === e && !it.isClosed }?.painting?.frame()
+    override fun selection(node: KiteText): IntRange? {
+        val r = window.selection.shown ?: return null
+        return if (r.isCollapsed) null else page.editor.part(node, r)
+    }
+    override fun selection(control: KiteElement): IntRange? {
+        if (window.focused !== control || Input.field(control) == null || valueOf(control).isEmpty()) return null
+        val s = control.moreOrNull ?: return null
+        return if (s.selectionEnd > s.selectionStart) s.selectionStart..s.selectionEnd else null
+    }
     override fun isChecked(e: KiteElement): Boolean = io.github.yuroyami.kiteweb.engine.isChecked(e)
     override fun isSelected(e: KiteElement): Boolean = io.github.yuroyami.kiteweb.engine.isSelected(e)
     override fun isIndeterminate(e: KiteElement): Boolean = e.moreOrNull?.indeterminate == true

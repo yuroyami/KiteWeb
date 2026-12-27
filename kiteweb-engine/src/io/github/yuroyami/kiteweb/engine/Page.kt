@@ -56,6 +56,15 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     public val document: KiteDocument? get() = top?.document
     internal var viewport: ToPage.Viewport = ToPage.Viewport(1280f, 720f, 1f, 1280f, 720f, "{}")
 
+    internal val input = Input(this)
+    internal val editor = Editor(this)
+    internal val scenes = Scenes(this)
+    internal val painter = Sender(this)
+    /** The view shows the page, so frames go to the host. */
+    internal var paints = false
+    /** A person did what happens now, and held these keys. */
+    internal var isPerson = false
+    internal var clickModifiers = 0
     internal var isDark = false
     internal var isTouch = false
     internal var reducesMotion = false
@@ -326,9 +335,30 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
             is ToPage.Traverse -> loop.post { top?.traverse(message.state) }
             is ToPage.Focus -> loop.post { top?.let { it.isFocused = message.isFocused; it.fire(it, if (message.isFocused) "focus" else "blur", "FocusEvent") } }
             is ToPage.Visible -> loop.post { top?.let { it.isVisible = message.isVisible; it.fire(it.document, "visibilitychange", "Event", bubbles = true) } }
-            else -> Unit
+            is ToPage.Pointer -> loop.post { input.pointer(message) }
+            is ToPage.Wheel -> loop.post { input.wheel(message) }
+            is ToPage.Key -> loop.post { input.key(message) }
+            is ToPage.Text -> loop.post { editor.text(message) }
+            is ToPage.Edit -> loop.post { editor.edit(message) }
+            is ToPage.Bytes -> input.file(message)
+            is ToPage.Ended -> loop.post { input.filesEnded(message.id) }
+            is ToPage.Scroll -> scrolled(message)
+            is ToPage.Slot -> loop.post { slotSize(message) }
+            is ToPage.Snapshot -> loop.post { snapshot(message) }
         }
     }
+    /** The view has moved a box. */
+    private fun scrolled(m: ToPage.Scroll) {
+        val w: Window; val e: KiteElement?
+        when (val s = if (m.node == 0) null else scenes.scroller(m.node) ?: return) {
+            null -> { w = top ?: return; e = null }
+            is KiteElement -> { w = windows.firstOrNull { it.document === s.ownerDocument && !it.isClosed } ?: return; e = s }
+            else -> { w = windows.firstOrNull { it.geometry.layout === s && !it.isClosed } ?: return; e = null }
+        }
+        w.geometry.scrolledByView(e, m.x.toDouble(), m.y.toDouble())
+    }
+    private fun slotSize(m: ToPage.Slot) = Unit
+    private fun snapshot(m: ToPage.Snapshot) = Unit
 
     private val storages = HashMap<Pair<Int, String>, StorageArea>()
     internal fun storage(area: Int, origin: String): StorageArea = storages.getOrPut(area to origin) { StorageArea(this, area, origin) }
@@ -336,6 +366,7 @@ public class Page(internal val host: PageHost, private val clock: () -> Double, 
     private fun open(m: ToPage.Open) {
         check(top == null) { "a page opens one address" }
         scriptsAllowed = m.scripts
+        paints = "\"paints\":true" in m.options
         val window = Window(this, KiteDocument.empty().also { it.url = m.url }, m.name, m.referrer)
         top = window
         windows.add(window)

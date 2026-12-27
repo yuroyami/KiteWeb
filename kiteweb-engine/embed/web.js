@@ -1404,3 +1404,79 @@ assign(out, {
   },
   motionEvents() { const list = motionEvents; motionEvents = []; for (const f of list) f(); },
 });
+
+// ---- Fingers, keys and the clipboard ----
+
+class Touch {
+  #d;
+  constructor(o) { need(1, arguments, 'Touch'); o = dictionary(o, 'Touch'); if (o.identifier === undefined || !o.target) throw type("Failed to construct 'Touch': the identifier and the target are needed."); this.#d = o; }
+  static {
+    for (const n of ['identifier', 'target']) defineProperty(this.prototype, n, { get() { return this.#d[n]; }, enumerable: true, configurable: true });
+    for (const n of ['screenX', 'screenY', 'clientX', 'clientY', 'pageX', 'pageY', 'radiusX', 'radiusY', 'rotationAngle', 'force', 'altitudeAngle', 'azimuthAngle']) defineProperty(this.prototype, n, { get() { return +this.#d[n] || 0; }, enumerable: true, configurable: true });
+  }
+}
+let makingTouches = false;
+class TouchList {
+  constructor() { if (!makingTouches) throw type('Illegal constructor'); }
+  get length() { return keys(this).length; }
+  item(i) { return this[i >>> 0] ?? null; }
+}
+defineProperty(TouchList.prototype, iterator, { value: Array.prototype.values, writable: true, configurable: true });
+const touchList = all => { makingTouches = true; try { const l = new TouchList(); all.forEach((t, i) => defineProperty(l, i, { value: t, enumerable: true, configurable: true })); return l; } finally { makingTouches = false; } };
+expose(Touch); expose(TouchList);
+const fingers = new Map();
+assign(out, {
+  pointed(target, kind, name, init, related) { init.view = G; if (related) init.relatedTarget = related; return fireAt(target, new G[kind](name, init)); },
+  touch(name, target, id, x, y, sx, sy, force, init, fires) {
+    const t = new Touch({ identifier: id, target, clientX: x, clientY: y, pageX: x + G.scrollX, pageY: y + G.scrollY, screenX: sx, screenY: sy, force, radiusX: 10, radiusY: 10 });
+    const ends = name === 'touchend' || name === 'touchcancel';
+    if (ends) fingers.delete(id); else fingers.set(id, t);
+    if (!fires && name !== 'touchcancel') return true;
+    const all = [...fingers.values()];
+    init.touches = touchList(all); init.targetTouches = touchList(all.filter(f => f.target === target)); init.changedTouches = touchList([t]);
+    init.bubbles = init.composed = true; init.cancelable = name !== 'touchcancel'; init.view = G;
+    return fireAt(target, new TouchEvent(name, init));
+  },
+  // A copy that a script fills comes back as the two texts. For a paste, false when a script did it itself.
+  clipboard(target, name, text) {
+    const data = new DataTransfer();
+    if (text !== null) data.setData('text/plain', text);
+    const free = fireAt(target, new ClipboardEvent(name, { bubbles: true, cancelable: true, composed: true, clipboardData: data }));
+    if (name === 'paste') return free;
+    return free ? null : JSON.stringify([data.getData('text/plain'), data.getData('text/html')]);
+  },
+  choseFiles(e, ...all) {
+    const files = [];
+    for (let i = 0; i < all.length; i += 3) files.push(new File([all[i + 2]], all[i], { type: all[i + 1] }));
+    e.files = fileList(files);
+    simple(e, 'input', { bubbles: true, composed: true }); simple(e, 'change', { bubbles: true });
+  },
+  closeByEscape() {
+    const open = [...G.document.querySelectorAll('dialog:modal')].pop();
+    if (open) { if (simple(open, 'cancel', { cancelable: true })) open.close(); return; }
+    const pop = [...G.document.querySelectorAll(':popover-open')].pop();
+    if (pop && pop.popover === 'auto') pop.hidePopover();
+  },
+});
+class DataTransferItem {
+  #k; #t; #v; constructor(k, t, v) { this.#k = k; this.#t = t; this.#v = v; }
+  get kind() { return this.#k; } get type() { return this.#t; }
+  getAsString(f) { if (f && this.#k === 'string') { const v = this.#v; setTimeout(() => f(v)); } }
+  getAsFile() { return this.#k === 'file' ? this.#v : null; }
+}
+class DataTransfer {
+  #d = new Map(); #f = []; dropEffect = 'none'; effectAllowed = 'uninitialized';
+  static #name(t) { t = str(t).toLowerCase(); return t === 'text' ? 'text/plain' : t === 'url' ? 'text/uri-list' : t; }
+  get types() { return Object.freeze([...this.#d.keys(), ...this.#f.length ? ['Files'] : []]); }
+  get files() { return fileList(this.#f); }
+  get items() { return [...[...this.#d].map(([t, v]) => new DataTransferItem('string', t, v)), ...this.#f.map(f => new DataTransferItem('file', f.type, f))]; }
+  getData(t) { return this.#d.get(DataTransfer.#name(t)) ?? ''; }
+  setData(t, v) { need(2, arguments, 'DataTransfer', 'setData'); this.#d.set(DataTransfer.#name(t), str(v)); }
+  clearData(t) { if (t === undefined) this.#d.clear(); else this.#d.delete(DataTransfer.#name(t)); }
+  setDragImage() {}
+}
+expose(DataTransferItem); expose(DataTransfer);
+if (!G.ClipboardEvent) {
+  class ClipboardEvent extends Event { #d; constructor(name, o) { super(name, o); this.#d = dictionary(o, 'ClipboardEvent').clipboardData ?? null; } get clipboardData() { return this.#d; } }
+  expose(ClipboardEvent);
+}

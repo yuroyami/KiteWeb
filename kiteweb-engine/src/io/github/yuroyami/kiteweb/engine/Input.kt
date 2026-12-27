@@ -1,0 +1,567 @@
+@file:OptIn(InternalKiteWebApi::class)
+
+package io.github.yuroyami.kiteweb.engine
+
+import io.github.yuroyami.kiteweb.base.*
+import io.github.yuroyami.kiteweb.css.*
+import io.github.yuroyami.kiteweb.dom.*
+import io.github.yuroyami.kiteweb.layout.*
+import io.github.yuroyami.kiteweb.protocol.*
+import io.github.yuroyami.kiteweb.script.*
+import kotlin.math.*
+
+/** Turns fingers, mice, wheels and keys into events, and does what the browser does after them. */
+internal class Input(private val page: Page) {
+    /** Where a point of the view is: the innermost window, the element there, and the place in that window. */
+    private class Spot(val window: Window, val element: KiteElement?, val x: Double, val y: Double)
+    private inner class Pointer(val id: Int, val device: String) {
+        var over: KiteElement? = null
+        var window: Window? = null
+        /** The element of the last press, and where that was. */
+        var pressed: KiteElement? = null
+        var downX = 0.0; var downY = 0.0
+        var hasMoved = false
+        var isHeld = false
+        /** A script said no to the first event, so no mouse events follow. */
+        var isQuiet = false
+        var isTouchTaken = false
+        var captor: KiteElement? = null
+        var nextCaptor: KiteElement? = null
+        /** Where a selection with the mouse began. */
+        var anchor: TextPlace? = null
+        var grain = 1
+        var slider: KiteElement? = null
+    }
+    private val pointers = HashMap<Int, Pointer>()
+    private var lastX = 0.0; private var lastY = 0.0; private var lastModifiers = 0
+    private var cursor = ""
+    /** When a person last did something on purpose, in the time of the page. */
+    var touchedAt = -1e9; private set
+    val isActive: Boolean get() = page.now() - touchedAt < 5000
+
+    /** The window that gets the keys. */
+    val keyWindow: Window? get() { var w = page.top ?: return null; while (true) { val f = w.focused?.takeIf { it.isConnected } ?: return w; w = w.children.firstOrNull { it.frame === f && !it.isClosed } ?: return w } }
+
+    private fun spot(x: Double, y: Double): Spot? {
+        var w = page.top ?: return null; var px = x; var py = y
+        while (true) {
+            val e = w.painting.at(px, py, w.document, false).firstOrNull()
+            // Into the shadow trees, where the events start.
+            val inner = w.painting.hitTest().element(px, py) ?: e
+            val child = e?.let { f -> w.children.firstOrNull { it.frame === f && !it.isClosed } } ?: return Spot(w, inner ?: e, px, py)
+            val c = w.geometry.ready().contentPlace(e) ?: return Spot(w, e, px, py)
+            px -= c.x; py -= c.y; w = child
+        }
+    }
+    /** A place of the view in [w]. */
+    private fun into(w: Window, x: Double, y: Double): Pair<Double, Double> {
+        var px = x; var py = y; var c: Window? = w
+        while (c != null) { val f = c.frame; val p = c.parent; if (f != null && p != null && !p.isClosed) p.geometry.ready().contentPlace(f)?.let { px -= it.x; py -= it.y }; c = p }
+        return px to py
+    }
+
+    // ---- Pointers ----
+
+    fun pointer(m: ToPage.Pointer) {
+        val x = m.x.toDouble(); val y = m.y.toDouble()
+        lastX = x; lastY = y; lastModifiers = m.modifiers
+        val p = pointers.getOrPut(m.id) { Pointer(m.id, m.device) }
+        val s = spot(x, y) ?: return
+        val isTouch = m.device == "touch"
+        when (m.kind) {
+            "down" -> {
+                p.isQuiet = false; p.hasMoved = false; p.isHeld = false; p.downX = x; p.downY = y
+                move(p, s, m)
+                if (isTouch) s.element?.let { p.captor = it }
+                p.window = s.window; p.pressed = s.element
+                s.window.styles.states.press(s.element)
+                val go = pointerEvent(p, s, "pointerdown", m, cancelable = true)
+                if (isTouch) {
+                    val first = touch("touchstart", s.window, s.element, p, m)
+                    p.isQuiet = !go || !first; p.isTouchTaken = !first
+                    page.host.send(FromPage.Touched(m.id, !first))
+                } else {
+                    p.isQuiet = !go
+                    if (go) press(p, s, m)
+                }
+            }
+            "move" -> {
+                if (abs(x - p.downX) > 10 || abs(y - p.downY) > 10) p.hasMoved = true
+                move(p, s, m)
+                val t = p.captor?.takeIf { it.isConnected }
+                val w = if (t != null) p.window ?: s.window else s.window
+                val at = if (w === s.window) s else into(w, x, y).let { Spot(w, t, it.first, it.second) }
+                pointerEvent(p, at, "pointermove", m, cancelable = true)
+                if (isTouch) { if (p.pressed != null) { val free = touch("touchmove", w, p.pressed, p, m); if (!free && !p.isTouchTaken) { p.isTouchTaken = true; page.host.send(FromPage.Touched(m.id, true)) } } }
+                else { mouseEvent(at.window, t ?: at.element, "mousemove", m, at.x, at.y); if (m.buttons and 1 != 0) drag(p, m) }
+                if (isTouch) p.slider?.let { slide(it, x, y) }
+                look(s)
+            }
+            "up" -> {
+                val w = p.window ?: s.window
+                val (wx, wy) = into(w, x, y)
+                val t = p.captor?.takeIf { it.isConnected }
+                pointerEvent(p, Spot(w, t ?: s.element, wx, wy), "pointerup", m, cancelable = true)
+                release(p)
+                if (isTouch) {
+                    val free = touch("touchend", w, p.pressed, p, m)
+                    pointers.remove(m.id)
+                    leave(p, s.window, m)
+                    val isTap = free && !p.isQuiet && !p.hasMoved && !p.isHeld && m.clicks > 0
+                    if (isTap) tap(p, s, m)
+                    p.slider?.let { settled(w, it) }; p.slider = null
+                } else {
+                    if (!p.isQuiet) mouseEvent(s.window, t ?: s.element, "mouseup", m, s.x, s.y)
+                    p.slider?.let { settled(w, it) }; p.slider = null
+                    p.anchor = null
+                    val e = common(p.pressed, s.element)
+                    if (e != null && w === s.window) {
+                        if (m.button == 0) { touchedAt = page.now(); click(w, e, m, s.x, s.y); if (m.clicks % 2 == 0 && m.clicks > 0) mouseEvent(w, e, "dblclick", m, s.x, s.y) }
+                        else { pointerLike(w, e, "auxclick", m, s.x, s.y); if (m.button == 1) middle(w, e) }
+                    }
+                }
+                p.pressed = null
+                w.styles.states.press(null)
+            }
+            // A finger that stays, or the right button of a mouse.
+            "hold" -> {
+                p.isHeld = true
+                val free = pointerLike(s.window, s.element, "contextmenu", m, s.x, s.y)
+                if (free && isTouch && s.element != null && canSelect(s.window, s.element)) selectAround(s, 2)
+                if (free) menu(s)
+            }
+            "cancel" -> {
+                val w = p.window ?: s.window
+                pointerEvent(p, Spot(w, p.captor?.takeIf { it.isConnected } ?: s.element, s.x, s.y), "pointercancel", m)
+                if (isTouch && p.pressed != null) touch("touchcancel", w, p.pressed, p, m)
+                release(p); pointers.remove(m.id); leave(p, w, m)
+                w.styles.states.press(null)
+            }
+            "leave" -> { leave(p, p.window ?: s.window, m); pointers.remove(m.id); cursor = "" }
+        }
+        page.top?.document?.changed()
+    }
+    private fun release(p: Pointer) { val c = p.captor; p.captor = null; p.nextCaptor = null; if (c != null && p.hasCapture && c.isConnected) p.window?.let { w -> capture(w, c, p, "lostpointercapture") }; p.hasCapture = false }
+    private val captured = HashSet<Int>()
+    private var Pointer.hasCapture: Boolean get() = id in captured; set(v) { if (v) captured.add(id) else captured.remove(id) }
+
+    fun setCapture(e: KiteElement, id: Int) {
+        val p = pointers[id] ?: throw ScriptError("NotFoundError", "No active pointer with the given id is found.")
+        if (!e.isConnected) throw ScriptError("InvalidStateError", "The element is not in a document.")
+        if (p.pressed == null) return
+        val old = p.captor; val w = e.ownerDocument.let { d -> page.windows.firstOrNull { it.document === d } } ?: return
+        if (p.hasCapture && old != null && old !== e) page.loop.post { capture(w, old, p, "lostpointercapture") }
+        p.captor = e; p.hasCapture = true
+        page.loop.post { capture(w, e, p, "gotpointercapture") }
+    }
+    fun releaseCapture(e: KiteElement, id: Int) {
+        val p = pointers[id] ?: throw ScriptError("NotFoundError", "No active pointer with the given id is found.")
+        if (p.captor === e && p.hasCapture) { p.captor = null; p.hasCapture = false; page.windows.firstOrNull { it.document === e.ownerDocument }?.let { w -> page.loop.post { capture(w, e, p, "lostpointercapture") } } }
+    }
+    fun hasCapture(e: KiteElement, id: Int): Boolean = pointers[id]?.let { it.captor === e && it.hasCapture } == true
+    private fun capture(w: Window, e: KiteElement, p: Pointer, name: String) { if (!w.isClosed && e.isConnected) w.mouse(e, "PointerEvent", name, "{\"bubbles\":true,\"composed\":true,\"pointerId\":${p.id},\"pointerType\":${json(p.device)}}", null) }
+
+    /** Tells the elements that the pointer left and entered. */
+    private fun move(p: Pointer, s: Spot, m: ToPage.Pointer) {
+        val target = p.captor?.takeIf { it.isConnected && p.hasCapture } ?: s.element
+        val old = p.over; val oldWindow = p.window
+        if (m.device != "touch" || m.kind == "down") hover(s)
+        if (target === old) return
+        val w = s.window
+        p.over = target
+        if (old != null && oldWindow != null && !oldWindow.isClosed && old.isConnected) {
+            val (x, y) = into(oldWindow, m.x.toDouble(), m.y.toDouble()); val r = target.takeIf { oldWindow === w }
+            boundary(oldWindow, old, r, false, m, x, y)
+        }
+        if (p.pressed == null) p.window = w
+        if (target != null) boundary(w, target, old.takeIf { oldWindow === w && it?.isConnected == true }, true, m, s.x, s.y)
+    }
+    private fun leave(p: Pointer, w: Window, m: ToPage.Pointer) {
+        val old = p.over; p.over = null
+        val (x, y) = into(w, m.x.toDouble(), m.y.toDouble())
+        if (old != null && old.isConnected && !w.isClosed) boundary(w, old, null, false, m, x, y)
+        if (m.device != "touch") for (v in page.windows) v.styles.states.hover(null)
+    }
+    private fun boundary(w: Window, e: KiteElement, other: KiteElement?, isIn: Boolean, m: ToPage.Pointer, x: Double, y: Double) {
+        val hears = listOf("over", "out", "enter", "leave").any { w.hears("pointer$it") || w.hears("mouse$it") }
+        if (!hears) return
+        val chain = ArrayList<KiteElement>(); var n: KiteElement? = e
+        while (n != null) { chain.add(n); n = w.styles.tree.flatParent(n) ?: n.parentElement }
+        val around = HashSet<KiteElement>(); n = other
+        while (n != null) { around.add(n); n = w.styles.tree.flatParent(n) ?: n.parentElement }
+        val own = chain.filter { it !in around }
+        for (cls in if (m.device == "touch") listOf("pointer") else listOf("pointer", "mouse")) {
+            val kind = if (cls == "pointer") "PointerEvent" else "MouseEvent"
+            fun fire(t: KiteElement, name: String, bubbles: Boolean) { if (t.isConnected && w.hears(name)) w.mouse(t, kind, name, details(m, x, y, bubbles, bubbles, m.buttons, if (cls == "pointer") -1 else 0), other) }
+            if (isIn) { fire(e, "${cls}over", true); for (t in own.asReversed()) fire(t, "${cls}enter", false) } else { fire(e, "${cls}out", true); for (t in own) fire(t, "${cls}leave", false) }
+        }
+    }
+    private fun hover(s: Spot) { for (w in page.windows) if (!w.isClosed) w.styles.states.hover(if (w === s.window) s.element else s.window.frameIn(w)) }
+    private fun Window.frameIn(up: Window): KiteElement? { var w: Window? = this; while (w != null) { if (w.parent === up) return w.frame; w = w.parent }; return null }
+
+    private fun details(m: ToPage.Pointer, x: Double, y: Double, bubbles: Boolean, cancelable: Boolean, buttons: Int = m.buttons, button: Int = m.button, detail: Int = 0): String =
+        "{\"bubbles\":$bubbles,\"cancelable\":$cancelable,\"composed\":$bubbles,\"clientX\":$x,\"clientY\":$y,\"screenX\":${m.x},\"screenY\":${m.y},\"button\":$button,\"buttons\":$buttons,\"detail\":$detail," +
+            "\"pointerId\":${m.id},\"pointerType\":${json(m.device)},\"isPrimary\":${pointers.values.none { it.device == m.device && it.id < m.id }},\"pressure\":${if (buttons != 0 && m.pressure == 0f) 0.5f else m.pressure},\"width\":${if (m.device == "touch") 20 else 1},\"height\":${if (m.device == "touch") 20 else 1}," + modifiers(m.modifiers) + "}"
+    private fun modifiers(m: Int) = "\"shiftKey\":${m and 1 != 0},\"ctrlKey\":${m and 2 != 0},\"altKey\":${m and 4 != 0},\"metaKey\":${m and 8 != 0}"
+
+    private fun pointerEvent(p: Pointer, s: Spot, name: String, m: ToPage.Pointer, cancelable: Boolean = false): Boolean {
+        val e = p.captor?.takeIf { it.isConnected } ?: s.element ?: return true
+        if (!s.window.hears(name)) return true
+        return s.window.mouse(e, "PointerEvent", name, details(m, s.x, s.y, true, cancelable, button = if (name == "pointermove") -1 else m.button), null)
+    }
+    private fun pointerLike(w: Window, e: KiteElement?, name: String, m: ToPage.Pointer, x: Double, y: Double): Boolean = e == null || !w.hears(name) || w.mouse(e, "PointerEvent", name, details(m, x, y, true, true, detail = m.clicks), null)
+    private fun mouseEvent(w: Window, e: KiteElement?, name: String, m: ToPage.Pointer, x: Double, y: Double): Boolean {
+        if (e == null || !w.hears(name) || isDisabled(e)) return true
+        return w.mouse(e, "MouseEvent", name, details(m, x, y, true, true, detail = if (name == "mousemove") 0 else m.clicks), null)
+    }
+    private fun touch(name: String, w: Window, e: KiteElement?, p: Pointer, m: ToPage.Pointer): Boolean {
+        if (e == null || w.realm < 0) return true
+        val (x, y) = into(w, m.x.toDouble(), m.y.toDouble())
+        return w.call("touch", name, e, m.id, x, y, m.x.toDouble(), m.y.toDouble(), m.pressure.toDouble(), ScriptJson("{${modifiers(m.modifiers)}}"), name != "touchcancel" && w.hears(name)) != false
+    }
+    private fun common(a: KiteElement?, b: KiteElement?): KiteElement? {
+        if (a == null || b == null || !a.isConnected) return null
+        val around = HashSet<KiteNode>(); var n: KiteNode? = a
+        while (n != null) { around.add(n); n = n.parent ?: (n as? KiteShadowRoot)?.host }
+        n = b
+        while (n != null) { if (n in around) return n as? KiteElement; n = n.parent ?: (n as? KiteShadowRoot)?.host }
+        return null
+    }
+
+    // ---- What a press does ----
+
+    private fun press(p: Pointer, s: Spot, m: ToPage.Pointer) {
+        touchedAt = page.now()
+        val free = mouseEvent(s.window, s.element, "mousedown", m, s.x, s.y)
+        val e = s.element ?: return
+        if (!e.isConnected) return
+        if (free) {
+            focusAt(s.window, e)
+            if (m.button == 0) {
+                val slider = around(e) { it.isHtml("input") && typeOfInput(it) == "range" && !isDisabled(it) }
+                if (slider != null) { p.slider = slider; slide(slider, m.x.toDouble(), m.y.toDouble()) }
+                else if (canSelect(s.window, e)) {
+                    p.grain = when { m.clicks % 3 == 2 -> 2; m.clicks > 0 && m.clicks % 3 == 0 -> 3; else -> 1 }
+                    p.anchor = begin(s, p.grain, m.modifiers and 1 != 0)
+                } else if (!isDisabled(e)) s.window.selection.let { if (it.shown?.isCollapsed == false) it.take(null) }
+            }
+        }
+        if (m.button == 2) { if (pointerLike(s.window, e, "contextmenu", m, s.x, s.y)) menu(s) }
+    }
+    private fun tap(p: Pointer, s: Spot, m: ToPage.Pointer) {
+        touchedAt = page.now()
+        val e = s.element ?: return
+        if (!e.isConnected) return
+        val w = s.window
+        val down = ToPage.Pointer("down", m.id, "mouse", m.x, m.y, 0, 1, m.pressure, m.modifiers, m.clicks); val up = ToPage.Pointer("up", m.id, "mouse", m.x, m.y, 0, 0, 0f, m.modifiers, m.clicks)
+        mouseEvent(w, e, "mousemove", up, s.x, s.y)
+        val free = mouseEvent(w, e, "mousedown", down, s.x, s.y)
+        if (free && e.isConnected) {
+            focusAt(w, e)
+            val field = field(e)
+            if (field != null || editable(e) != null) { if (m.clicks == 2) selectAround(s, 2) else if (m.clicks == 3) selectAround(s, 3) else begin(s, 1, false) }
+            else if (w.selection.shown?.isCollapsed == false) w.selection.take(null)
+            around(e) { it.isHtml("input") && typeOfInput(it) == "range" && !isDisabled(it) }?.let { slide(it, m.x.toDouble(), m.y.toDouble()); settled(w, it) }
+        }
+        mouseEvent(w, e, "mouseup", up, s.x, s.y)
+        if (e.isConnected) click(w, e, m, s.x, s.y)
+        if (m.clicks == 2 && e.isConnected) mouseEvent(w, e, "dblclick", up, s.x, s.y)
+    }
+    private inline fun around(e: KiteElement, fits: (KiteElement) -> Boolean): KiteElement? { var x: KiteElement? = e; while (x != null) { if (fits(x)) return x; x = x.parentElement ?: (x.root as? KiteShadowRoot)?.host }; return null }
+    private fun focusAt(w: Window, e: KiteElement) {
+        w.styles.states.showsFocus = false
+        val target = around(e) { w.isFocusable(it) }
+        // The windows around get the focus on the frame.
+        var c = w; while (true) { val up = c.parent ?: break; if (up.isClosed) break; if (up.focused !== c.frame) up.focus(c.frame); c = up }
+        w.focus(target)
+        if (target != null && (field(target) != null)) w.styles.states.showsFocus = true
+    }
+    /** Clicks on [e], and does what a link or a button does. */
+    fun click(w: Window, e: KiteElement, m: ToPage.Pointer?, x: Double, y: Double) {
+        if (isDisabled(e)) return
+        val init = if (m != null) details(m, x, y, true, true, 0, 0, max(1, m.clicks)) else "{\"bubbles\":true,\"cancelable\":true,\"composed\":true,\"detail\":0,\"pointerId\":-1}"
+        page.clickModifiers = m?.modifiers ?: 0; page.isPerson = true
+        try {
+            if (w.realm < 0) { val a = w.activationTarget(e, true); if (a != null) { val before = w.preActivate(a); w.activate(a, before, false) } }
+            else w.mouse(e, "PointerEvent", "click", init, null)
+        } finally { page.clickModifiers = 0; page.isPerson = false }
+        if (e.isConnected) around(e) { it.isHtml("select") || it.isHtml("input") }?.let { if (!isDisabled(it)) open(w, it) }
+    }
+    private fun middle(w: Window, e: KiteElement) { val a = around(e) { it.localName == "a" && it.attribute("href") != null } ?: return; page.resolve(w.document, a.attribute("href")!!)?.let { page.host.send(FromPage.OpenWindow(it, "_blank", "noopener")) } }
+    /** Tells the view what stands under the finger, for a menu. */
+    private fun menu(s: Spot) {
+        val e = s.element ?: return
+        val link = around(e) { it.localName == "a" && it.attribute("href") != null }?.let { page.resolve(s.window.document, it.attribute("href")!!) }
+        val picture = e.takeIf { it.isHtml("img") }?.let { page.images.currentUrl(it) }
+        page.host.send(FromPage.Menu(lastX.toFloat(), lastY.toFloat(), link.orEmpty(), picture.orEmpty(), s.window.selection.shown?.text ?: "", field(e) != null || editable(e) != null))
+    }
+
+    private fun canSelect(w: Window, e: KiteElement): Boolean {
+        if (field(e) != null) return true
+        var x: KiteElement? = e
+        while (x != null) { val v = w.styles.tree.shown(x)?.word(P.USER_SELECT) ?: "auto"; if (v == "none") return false; if (v != "auto") return true; if (x.isHtml("button") || x.isHtml("select") || x.isHtml("img")) return false; x = w.styles.tree.flatParent(x) }
+        return true
+    }
+    private fun placeAt(w: Window, e: KiteElement, x: Double, y: Double): TextPlace? {
+        val places = TextPlaces(w.geometry.ready())
+        // The nearest box around that has text. A big one would take long, so it stops at the block that holds lines.
+        var n: KiteElement? = field(e) ?: e
+        while (n != null) { places.at(n, x, y)?.let { return it }; n = w.styles.tree.flatParent(n) }
+        return null
+    }
+    private fun begin(s: Spot, grain: Int, extends: Boolean): TextPlace? {
+        val e = s.element ?: return null
+        val at = placeAt(s.window, e, s.x, s.y) ?: return null
+        if (grain > 1) { selectAround(s, grain); return at }
+        val c = at.control
+        if (c != null) { val st = c.more; if (extends) page.editor.choose(s.window, c, min(st.selectionStart, at.offset), max(st.selectionEnd, at.offset)) else page.editor.choose(s.window, c, at.offset, at.offset) }
+        else at.text?.let { t -> val p = TreePoint(t, at.offset); val sel = s.window.selection; val a = sel.anchor; if (extends && a != null) sel.set(a, p) else sel.set(p, p) }
+        return at
+    }
+    /** Selects a word, or for 3 a whole block. */
+    private fun selectAround(s: Spot, grain: Int) {
+        val at = placeAt(s.window, s.element ?: return, s.x, s.y) ?: return
+        val c = at.control
+        if (c != null) { val v = shownText(c); val r = if (grain == 2) TextPlaces.word(v, at.offset) else line(v, at.offset); page.editor.choose(s.window, c, r.first, r.last); return }
+        val t = at.text ?: return
+        if (grain == 2) { val r = TextPlaces.word(t.data, at.offset); s.window.selection.set(TreePoint(t, r.first), TreePoint(t, r.last)) }
+        else { val b = page.editor.block(s.window, t) ?: return; s.window.selection.set(TreePoint(b, 0), TreePoint(b, b.children.count())) }
+    }
+    private fun line(v: String, at: Int): IntRange { val a = v.lastIndexOf('\n', (at - 1).coerceAtLeast(-1)).let { if (at == 0) 0 else it + 1 }; val b = v.indexOf('\n', at).let { if (it < 0) v.length else it }; return a..b }
+    private fun drag(p: Pointer, m: ToPage.Pointer) {
+        p.slider?.let { slide(it, m.x.toDouble(), m.y.toDouble()); return }
+        val a = p.anchor ?: return
+        val w = p.window ?: return
+        val (x, y) = into(w, m.x.toDouble(), m.y.toDouble())
+        val c = a.control
+        if (c != null) { if (!c.isConnected) return; val at = TextPlaces(w.geometry.ready()).at(c, x, y) ?: return; page.editor.choose(w, c, min(a.offset, at.offset), max(a.offset, at.offset)); return }
+        val t = a.text ?: return
+        if (!t.isConnected) { p.anchor = null; return }
+        val e = w.painting.hitTest().element(x, y) ?: return
+        val at = placeAt(w, e, x, y)?.text?.let { q -> TreePoint(q, placeAt(w, e, x, y)!!.offset) } ?: return
+        val from = TreePoint(t, a.offset)
+        if (from.node.root !== at.node.root) return
+        if (p.grain == 2 && at.node is KiteText) {
+            val r = TextPlaces.word(t.data, a.offset); val q = TextPlaces.word((at.node as KiteText).data, at.offset)
+            if (at < from) w.selection.set(TreePoint(t, r.last), TreePoint(at.node, q.first)) else w.selection.set(TreePoint(t, r.first), TreePoint(at.node, q.last))
+        } else w.selection.set(from, at)
+    }
+
+    // ---- Controls ----
+
+    private fun slide(e: KiteElement, x: Double, y: Double) {
+        val w = page.windows.firstOrNull { it.document === e.ownerDocument } ?: return
+        val (px, _) = into(w, x, y)
+        val c = w.geometry.ready().contentPlace(e) ?: return
+        fun n(a: String, d: Double) = e.attribute(a)?.toDoubleOrNull() ?: d
+        val lo = n("min", 0.0); val hi = max(lo, n("max", 100.0))
+        val knob = min(16.0, c.width)
+        var part = if (c.width > knob) ((px - c.x - knob / 2) / (c.width - knob)).coerceIn(0.0, 1.0) else 0.0
+        if (w.styles.tree.shown(e)?.word(P.DIRECTION) == "rtl") part = 1 - part
+        val old = valueOf(e)
+        setValue(e, numberText(lo + (hi - lo) * part)); e.more.isEdited = true
+        if (valueOf(e) != old) { e.more.valueBefore = e.more.valueBefore ?: old; w.fire(e, "input", bubbles = true) }
+    }
+    private fun settled(w: Window, e: KiteElement) { val b = e.more.valueBefore; e.more.valueBefore = null; if (b != null && b != valueOf(e) && e.isConnected) w.fire(e, "change", bubbles = true) }
+
+    private val picking = HashMap<Int, KiteElement>(); private var pickings = 0
+    /** Asks the person for a value that a popup gives. */
+    fun open(w: Window, e: KiteElement) {
+        val kind = if (e.isHtml("select")) "select" else typeOfInput(e).takeIf { it in POPUPS } ?: return
+        if (e.isHtml("select") && (e.attribute("multiple") != null || (parseInteger(e.attribute("size")) ?: 1L) > 1)) {
+            // The list stands in the page.
+            val s = spot(lastX, lastY) ?: return
+            val o = s.element?.let { x -> around(x) { it.isHtml("option") } } ?: return
+            if (isDisabled(o)) return
+            if (e.attribute("multiple") != null) { o.more.checked = !isSelected(o, e); e.ownerDocument.changed() } else select(e, o)
+            w.fire(e, "input", bubbles = true); w.fire(e, "change", bubbles = true); return
+        }
+        if (e.attribute("readonly") != null) return
+        val id = ++pickings; picking[id] = e
+        val options = if (kind != "select") "[]" else optionsOf(e).withIndex().joinToString(",", "[", "]") { (i, o) ->
+            val g = o.parentElement?.takeIf { it.isHtml("optgroup") }?.attribute("label")
+            "{\"index\":$i,\"text\":${json(o.attribute("label")?.ifEmpty { null } ?: optionText(o))},\"isDisabled\":${isDisabled(o)},\"isSelected\":${isSelected(o, e)},\"group\":${if (g == null) "null" else json(g)}}"
+        }
+        page.host.send(FromPage.Picker(id, kind, e.attribute("accept") ?: "", if (kind == "select") "" else valueOf(e), options, e.attribute("multiple") != null))
+    }
+    /** What a person chose, or null for nothing. */
+    fun picked(id: Int, value: String?) {
+        val e = picking.remove(id) ?: return
+        val w = page.windows.firstOrNull { it.document === e.ownerDocument && !it.isClosed } ?: return
+        if (value == null) { if (typeOfInput(e) == "file") w.fire(e, "cancel", bubbles = true); return }
+        if (e.isHtml("select")) { val o = optionsOf(e).getOrNull(value.toIntOrNull() ?: -1) ?: return; if (isSelected(o, e)) return; select(e, o); showAgain(e) }
+        else { if (valueOf(e) == value) return; setValue(e, value); e.more.isEdited = true }
+        w.fire(e, "input", bubbles = true); w.fire(e, "change", bubbles = true)
+    }
+    private val files = HashMap<Int, ArrayList<ToPage.Bytes>>()
+    fun file(m: ToPage.Bytes) { files.getOrPut(m.id) { ArrayList() }.add(m) }
+    fun filesEnded(id: Int) {
+        val all = files.remove(id) ?: return
+        val e = picking.remove(id) ?: return
+        val w = page.windows.firstOrNull { it.document === e.ownerDocument && !it.isClosed } ?: return
+        val args = ArrayList<Any?>(); args.add(e)
+        for (f in all) { args.add(f.name); args.add(f.kind); args.add(ScriptBytes(f.bytes)) }
+        w.call("choseFiles", *args.toTypedArray())
+    }
+
+    // ---- The wheel ----
+
+    fun wheel(m: ToPage.Wheel) {
+        val s = spot(m.x.toDouble(), m.y.toDouble()) ?: return
+        lastX = m.x.toDouble(); lastY = m.y.toDouble()
+        val e = s.element
+        val free = e == null || !s.window.hears("wheel") && !s.window.hears("mousewheel") || s.window.mouse(e, "WheelEvent", "wheel", "{\"bubbles\":true,\"cancelable\":true,\"composed\":true,\"clientX\":${s.x},\"clientY\":${s.y},\"screenX\":${m.x},\"screenY\":${m.y},\"deltaX\":${m.deltaX},\"deltaY\":${m.deltaY},\"deltaMode\":0,${modifiers(m.modifiers)}}", null)
+        page.host.send(FromPage.Touched(-1, !free))
+    }
+
+    /** The pointer stays where it is while the page moves under it. */
+    fun lookAgain() {
+        val p = pointers.values.firstOrNull { it.device == "mouse" } ?: return
+        if (p.pressed != null) return
+        val s = spot(lastX, lastY) ?: return
+        if (s.element === p.over) return
+        val m = ToPage.Pointer("move", p.id, "mouse", lastX.toFloat(), lastY.toFloat(), 0, 0, 0f, lastModifiers, 0)
+        move(p, s, m); look(s)
+    }
+    private fun look(s: Spot) {
+        val e = s.element
+        var c = e?.let { s.window.styles.tree.shown(it)?.get(P.CURSOR)?.toString() } ?: "auto"
+        if (',' in c) c = c.substringAfterLast(',').trim()
+        if (c == "auto") c = if (e == null) "default" else if (field(e) != null) "text" else if (around(e) { it.localName == "a" && it.attribute("href") != null } != null) "pointer" else if (canSelect(s.window, e) && s.window.painting.isOverText(s.x, s.y)) "text" else "default"
+        if (c != cursor) { cursor = c; page.host.send(FromPage.Cursor(c)) }
+    }
+
+    // ---- Keys ----
+
+    private var spacePressed: KiteElement? = null
+    fun key(m: ToPage.Key) {
+        val w = keyWindow ?: return
+        val target = w.focused?.takeIf { it.isConnected } ?: w.document.body ?: w.document.documentElement ?: return
+        val location = when { m.code.startsWith("Numpad") -> 3; m.code.endsWith("Left") && !m.code.startsWith("Arrow") && !m.code.startsWith("Bracket") -> 1; m.code.endsWith("Right") && !m.code.startsWith("Arrow") && !m.code.startsWith("Bracket") -> 2; else -> 0 }
+        fun event(name: String, code: Int): Boolean = !w.hears(name) || w.mouse(target, "KeyboardEvent", name, "{\"bubbles\":true,\"cancelable\":true,\"composed\":true,\"key\":${json(m.key)},\"code\":${json(m.code)},\"keyCode\":$code,\"which\":$code,\"charCode\":${if (name == "keypress") code else 0},\"location\":$location,\"repeat\":${m.isRepeat},${modifiers(m.modifiers)}}", null)
+        if (!m.isDown) {
+            val free = event("keyup", m.keyCode)
+            val s = spacePressed; spacePressed = null
+            if (free && s != null && s === w.focused && m.key == " ") { w.styles.states.press(null); click(w, s, null, 0.0, 0.0) }
+            return
+        }
+        if (m.key !in setOf("Shift", "Control", "Alt", "Meta")) touchedAt = page.now()
+        if (!event("keydown", m.keyCode)) return
+        val hasCommand = m.modifiers and (2 or 8) != 0
+        if (m.text.isNotEmpty() && !hasCommand || m.key == "Enter") { val c = if (m.key == "Enter") 13 else m.text[0].code; if (!event("keypress", c)) return }
+        w.styles.states.showsFocus = true
+        val e = w.focused?.takeIf { it.isConnected }
+        if (m.key == "Tab" && !hasCommand && m.modifiers and 4 == 0) { step(w, m.modifiers and 1 == 0); return }
+        if (e != null) { if (page.editor.key(w, e, m)) return; if (control(w, e, m)) return }
+        else if (page.editor.key(w, null, m)) return
+        if (m.key == "Escape") { w.call("closeByEscape") ; return }
+        scrollKey(w, e, m)
+    }
+    /** Keys on buttons, links, boxes to check and lists. True when it did something. */
+    private fun control(w: Window, e: KiteElement, m: ToPage.Key): Boolean {
+        val type = if (e.isHtml("input")) typeOfInput(e) else ""
+        val isButton = e.isHtml("button") || e.isHtml("summary") || type in setOf("button", "submit", "reset", "image", "color", "file")
+        when (m.key) {
+            "Enter" -> {
+                if (isButton || e.localName == "a" && e.attribute("href") != null) { click(w, e, null, 0.0, 0.0); return true }
+                if (e.isHtml("select")) { open(w, e); return true }
+                if (e.isHtml("input")) { page.editor.submitImplicitly(w, e); return true }
+            }
+            " " -> {
+                if (isButton || type == "checkbox" || type == "radio") { spacePressed = e; w.styles.states.press(e); return true }
+                if (e.isHtml("select")) { open(w, e); return true }
+            }
+            "ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "Home", "End" -> {
+                val by = if (m.key == "ArrowDown" || m.key == "ArrowRight") 1 else -1
+                if (type == "radio") {
+                    val all = radioGroup(e).filter { !isDisabled(it) }.ifEmpty { return false }
+                    val next = all[(all.indexOf(e) + by).mod(all.size)]
+                    w.focus(next); click(w, next, null, 0.0, 0.0); return true
+                }
+                if (type == "range" || type == "number") {
+                    if (type == "number" && (m.key == "ArrowLeft" || m.key == "ArrowRight" || m.key == "Home" || m.key == "End")) return false
+                    if (e.attribute("readonly") != null) return true
+                    val lo = e.attribute("min")?.toDoubleOrNull() ?: if (type == "range") 0.0 else -Double.MAX_VALUE; val hi = e.attribute("max")?.toDoubleOrNull() ?: if (type == "range") 100.0 else Double.MAX_VALUE
+                    val step = e.attribute("step")?.toDoubleOrNull()?.takeIf { it > 0 } ?: if (e.attribute("step") == "any" && type == "range") (hi - lo) / 100 else 1.0
+                    val up = if (m.key == "ArrowUp" || m.key == "ArrowRight") 1 else -1
+                    val v = when (m.key) { "Home" -> lo; "End" -> hi; else -> ((valueOf(e).toDoubleOrNull() ?: 0.0) + up * step).coerceIn(lo, max(lo, hi)) }
+                    val old = valueOf(e); setValue(e, numberText(v)); e.more.isEdited = true
+                    if (valueOf(e) != old) { w.fire(e, "input", bubbles = true); w.fire(e, "change", bubbles = true) }
+                    return true
+                }
+                if (e.isHtml("select")) {
+                    val all = optionsOf(e).filter { !isDisabled(it) }.ifEmpty { return true }
+                    val at = all.indexOfFirst { isSelected(it, e) }
+                    val n = when (m.key) { "Home" -> 0; "End" -> all.size - 1; else -> (at + by).coerceIn(0, all.size - 1) }
+                    if (n != at) { select(e, all[n]); showAgain(e); w.fire(e, "input", bubbles = true); w.fire(e, "change", bubbles = true) }
+                    return true
+                }
+            }
+        }
+        return false
+    }
+    private fun scrollKey(w: Window, e: KiteElement?, m: ToPage.Key) {
+        if (m.modifiers and (4 or 8) != 0) return
+        val h = w.size.second
+        var dx = 0.0; var dy = 0.0
+        when (m.key) { "ArrowDown" -> dy = 40.0; "ArrowUp" -> dy = -40.0; "ArrowLeft" -> dx = -40.0; "ArrowRight" -> dx = 40.0; "PageDown" -> dy = h * 0.875; "PageUp" -> dy = -h * 0.875; " " -> dy = if (m.modifiers and 1 != 0) -h * 0.875 else h * 0.875; "Home" -> dy = -1e8; "End" -> dy = 1e8; else -> return }
+        val l = w.geometry.ready()
+        val chain: List<KiteElement?> = (if (e == null) emptyList() else listOf(e) + l.scrollers(e)) + null
+        for (s in chain) { val (x, y) = l.scrolled(s); if (s != null && l.boxOf(s) == null) continue; w.geometry.scroll(s, x + dx, y + dy); if (l.scrolled(s) != x to y) return }
+        val up = w.parent ?: return
+        scrollKey(up, w.frame, m)
+    }
+
+    /** Goes to the next field, or out of the page after the last. */
+    private fun step(w: Window, forward: Boolean) {
+        val tree = w.styles.ready(); val l = w.geometry.ready()
+        val all = ArrayList<Pair<Int, KiteElement>>()
+        // In the order of the flat tree.
+        val stack = ArrayList<KiteElement>(); w.document.documentElement?.let { stack.add(it) }
+        while (stack.isNotEmpty()) {
+            val e = stack.removeAt(stack.size - 1)
+            val s = tree.style(e) ?: continue
+            if (s.word(P.DISPLAY) == "none" || e.attribute("inert") != null) continue
+            val index = e.attribute("tabindex")?.trim()?.toIntOrNull()
+            if (w.isFocusable(e) && (index ?: 0) >= 0 && s.word(P.VISIBILITY) == "visible" && (l.hasBox(e) || e.localName == "a" || e.localName == "area") && !(e.isHtml("input") && typeOfInput(e) == "radio" && radioGroup(e).let { g -> g.any { isChecked(it) } && !isChecked(e) })) all.add((index ?: 0) to e)
+            val c = tree.flatChildren(e)
+            for (i in c.indices.reversed()) (c[i] as? KiteElement)?.let { stack.add(it) }
+        }
+        val order = all.withIndex().sortedWith(compareBy({ if (it.value.first > 0) it.value.first else Int.MAX_VALUE }, { it.index })).map { it.value.second }
+        val at = order.indexOf(w.focused)
+        val n = if (forward) at + 1 else if (at < 0) order.size - 1 else at - 1
+        val next = order.getOrNull(n)
+        if (next == null) {
+            val up = w.parent
+            if (up != null) { w.focus(null); step(up, forward); return }
+            w.focus(null); page.host.send(FromPage.LeaveFocus(forward)); return
+        }
+        w.focus(next)
+        if (w.focused !== next) return
+        w.geometry.reveal(next, "nearest", "nearest")
+        field(next)?.let { f -> if (f.isHtml("input")) page.editor.choose(w, f, 0, valueOf(f).length) }
+        w.children.firstOrNull { it.frame === next && !it.isClosed }?.let { inner -> inner.focus(null); step(inner, forward) }
+    }
+
+    companion object {
+        private val POPUPS = setOf("date", "time", "month", "week", "datetime-local", "color", "file")
+        /** The field for text at or around [e]. */
+        fun field(e: KiteElement): KiteElement? = e.takeIf { it.isHtml("textarea") || it.isHtml("input") && typeOfInput(it) in FIELDS }?.takeIf { !isDisabled(it) }
+        private val FIELDS = setOf("text", "search", "tel", "url", "password", "email", "number")
+        /** The element that a person can edit and that holds [e]. */
+        fun editable(e: KiteElement): KiteElement? {
+            if (!isEditable(e)) return null
+            var x = e; while (true) { val p = x.parentElement ?: return x; if (!isEditable(p)) return x; x = p }
+        }
+        fun shownText(c: KiteElement): String = if (c.isHtml("input") && typeOfInput(c) == "password") "\u2022".repeat(valueOf(c).length) else valueOf(c)
+    }
+}
+
+/** Fires an event of a pointer or a key. False when a listener said no. */
+internal fun Window.mouse(e: KiteElement, kind: String, name: String, init: String, related: KiteElement?): Boolean = realm < 0 || call("pointed", e, kind, name, ScriptJson(init), related) != false
+
+internal fun Behaviours.input() {
+    on<KiteElement>("Element.setPointerCapture") { e, c -> page.input.setCapture(e, c.int(0)); Undefined }
+    on<KiteElement>("Element.releasePointerCapture") { e, c -> page.input.releaseCapture(e, c.int(0)); Undefined }
+    on<KiteElement>("Element.hasPointerCapture") { e, c -> page.input.hasCapture(e, c.int(0)) }
+}

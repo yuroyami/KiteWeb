@@ -25,6 +25,8 @@ internal class ElementState {
     var indeterminate = false
     var customError = ""
     var isEdited = false
+    /** What a field held before a person changed it. */
+    var valueBefore: String? = null
     var selectionStart = 0
     var selectionEnd = 0
     var files: ScriptHandle? = null

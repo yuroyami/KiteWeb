@@ -23,6 +23,10 @@ public final class io/github/yuroyami/kiteweb/paint/ClipNode {
 	public final fun getSpace ()Lio/github/yuroyami/kiteweb/paint/SpaceNode;
 }
 
+public final class io/github/yuroyami/kiteweb/paint/DisplayListKt {
+	public static final fun mixColors (IID)I
+}
+
 public final class io/github/yuroyami/kiteweb/paint/EffectNode {
 	public fun <init> (Lio/github/yuroyami/kiteweb/paint/EffectNode;Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lio/github/yuroyami/kiteweb/paint/ClipNode;DLio/github/yuroyami/kitecanvas/vector/KiteBlendMode;Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/paint/RoundRect;Lio/github/yuroyami/kiteweb/paint/MaskNode;Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
 	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/paint/EffectNode;Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lio/github/yuroyami/kiteweb/paint/ClipNode;DLio/github/yuroyami/kitecanvas/vector/KiteBlendMode;Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/paint/RoundRect;Lio/github/yuroyami/kiteweb/paint/MaskNode;Lio/github/yuroyami/kiteweb/dom/KiteElement;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -397,6 +401,7 @@ public abstract interface class io/github/yuroyami/kiteweb/paint/PaintSource {
 	public fun picture (Lio/github/yuroyami/kiteweb/css/CssValue;)Lio/github/yuroyami/kiteweb/paint/Picture;
 	public fun picture (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/paint/Picture;
 	public fun progress (Lio/github/yuroyami/kiteweb/dom/KiteElement;)D
+	public fun selection (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lkotlin/ranges/IntRange;
 	public fun selection (Lio/github/yuroyami/kiteweb/dom/KiteText;)Lkotlin/ranges/IntRange;
 }
 
@@ -410,6 +415,7 @@ public final class io/github/yuroyami/kiteweb/paint/PaintSource$DefaultImpls {
 	public static fun picture (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/css/CssValue;)Lio/github/yuroyami/kiteweb/paint/Picture;
 	public static fun picture (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/paint/Picture;
 	public static fun progress (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)D
+	public static fun selection (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lkotlin/ranges/IntRange;
 	public static fun selection (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteText;)Lkotlin/ranges/IntRange;
 }
 
@@ -500,12 +506,14 @@ public abstract class io/github/yuroyami/kiteweb/paint/SpaceNode {
 }
 
 public final class io/github/yuroyami/kiteweb/paint/SpaceNode$Scroll : io/github/yuroyami/kiteweb/paint/SpaceNode {
-	public fun <init> (Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lio/github/yuroyami/kiteweb/dom/KiteElement;DDDDDDLio/github/yuroyami/kiteweb/paint/RoundRect;)V
+	public fun <init> (Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lio/github/yuroyami/kiteweb/dom/KiteElement;DDDDDDLio/github/yuroyami/kiteweb/paint/RoundRect;Ljava/lang/Object;)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lio/github/yuroyami/kiteweb/dom/KiteElement;DDDDDDLio/github/yuroyami/kiteweb/paint/RoundRect;Ljava/lang/Object;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getElement ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
 	public final fun getMaxX ()D
 	public final fun getMaxY ()D
 	public final fun getMinX ()D
 	public final fun getMinY ()D
+	public final fun getOwner ()Ljava/lang/Object;
 	public final fun getPort ()Lio/github/yuroyami/kiteweb/paint/RoundRect;
 	public final fun getX ()D
 	public final fun getY ()D

@@ -153,7 +153,7 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
     private var handlerVersion = -1
     private val handlerNames = HashSet<String>()
 
-    fun hears(name: String) = mayHaveHandler(name)
+    fun hears(name: String) = name in heard || "on$name" in heard || mayHaveHandler(name)
     private fun mayHaveHandler(name: String): Boolean {
         val version = document.version
         if (handlerVersion != version) {

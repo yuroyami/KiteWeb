@@ -467,6 +467,28 @@ public final class io/github/yuroyami/kiteweb/layout/TextFragment : io/github/yu
 	public final fun range (II)Lio/github/yuroyami/kiteweb/layout/Rect;
 }
 
+public final class io/github/yuroyami/kiteweb/layout/TextPlace {
+	public fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteText;Lio/github/yuroyami/kiteweb/dom/KiteElement;I)V
+	public final fun getControl ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun getOffset ()I
+	public final fun getText ()Lio/github/yuroyami/kiteweb/dom/KiteText;
+}
+
+public final class io/github/yuroyami/kiteweb/layout/TextPlaces {
+	public static final field Companion Lio/github/yuroyami/kiteweb/layout/TextPlaces$Companion;
+	public fun <init> (Lio/github/yuroyami/kiteweb/layout/PageLayout;)V
+	public final fun at (Lio/github/yuroyami/kiteweb/dom/KiteElement;DD)Lio/github/yuroyami/kiteweb/layout/TextPlace;
+	public final fun caret (Lio/github/yuroyami/kiteweb/dom/KiteElement;I)Lio/github/yuroyami/kiteweb/layout/Box;
+	public final fun caret (Lio/github/yuroyami/kiteweb/dom/KiteText;I)Lio/github/yuroyami/kiteweb/layout/Box;
+	public final fun rects (Lio/github/yuroyami/kiteweb/dom/KiteElement;II)Ljava/util/List;
+}
+
+public final class io/github/yuroyami/kiteweb/layout/TextPlaces$Companion {
+	public final fun next (Ljava/lang/String;I)I
+	public final fun previous (Ljava/lang/String;I)I
+	public final fun word (Ljava/lang/String;I)Lkotlin/ranges/IntRange;
+}
+
 public final class io/github/yuroyami/kiteweb/layout/UnitsKt {
 	public static final fun getPx (I)D
 }

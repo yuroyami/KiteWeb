@@ -62,6 +62,7 @@ internal class EventLoop(private val page: Page) {
             for (w in all) if (!w.isClosed) w.animations.frame(frameTime)
             for (w in all) if (!w.isClosed) page.script(w) { w.call("frame", frameTime) }
             for (w in all) if (!w.isClosed) w.render()
+            page.painter.send()
             return true
         }
         val timer = timers.values.filter { it.due <= now }.minWithOrNull(compareBy({ it.due }, { it.order }))

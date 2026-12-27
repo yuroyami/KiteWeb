@@ -180,6 +180,7 @@ if (G.BeforeUnloadEvent) defineProperty(BeforeUnloadEvent.prototype, 'returnValu
 const listenersOf = (target, make) => { const x = extra(target, make); return x && (x.l ?? (make ? x.l = create(null) : undefined)); };
 const passiveByDefault = new Set(['touchstart', 'touchmove', 'wheel', 'mousewheel']);
 const heard = new Set();
+const blocks = new Set(['touchstart', 'touchmove', 'wheel', 'mousewheel']);
 function hear(t, name) { if (!heard.has(name)) { heard.add(name); H.listening(name); } }
 
 function addListener(target, name, callback, options) {
@@ -190,6 +191,7 @@ function addListener(target, name, callback, options) {
   const l = { f: callback, capture: options.capture, once: options.once, passive, gone: false, handler: false };
   // A dispatch that runs goes over the old list.
   all[name] = [...list, l];
+  if (!passive && blocks.has(name)) H.blocks(target);
   hear(target, name);
   if (options.signal) onAbort(options.signal, () => removeListener(target, name, l));
 }
@@ -315,6 +317,7 @@ function setHandler(target, name, value) {
   if (old) { old.value = value; return; }
   const lists = listenersOf(target, true), l = all[name] = { f: G, capture: false, once: false, passive: false, gone: false, handler: true, value };
   lists[type] = [...lists[type] ?? [], l];
+  if (blocks.has(type)) H.blocks(target);
   hear(target, type);
 }
 function compile(target, name, l) {

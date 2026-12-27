@@ -180,7 +180,7 @@ public sealed class SpaceNode(public val parent: SpaceNode?) {
     public val depth: Int = (parent?.depth ?: 0) + 1
     public class Transform(parent: SpaceNode?, public val matrix: Matrix, /** Whether children keep their depth in space. */ public val keepsDepth: Boolean = false, public val hidesBack: Boolean = false, public val element: KiteElement? = null) : SpaceNode(parent)
     /** Content that scrolls: null stands for the window. */
-    public class Scroll(parent: SpaceNode?, public val element: KiteElement?, /** Where the content is now. */ public val x: Double, public val y: Double, public val minX: Double, public val minY: Double, public val maxX: Double, public val maxY: Double, /** The box that shows it. */ public val port: RoundRect) : SpaceNode(parent)
+    public class Scroll(parent: SpaceNode?, public val element: KiteElement?, /** Where the content is now. */ public val x: Double, public val y: Double, public val minX: Double, public val minY: Double, public val maxX: Double, public val maxY: Double, /** The box that shows it. */ public val port: RoundRect, /** For the window of a document: what stands for it. */ public val owner: Any? = null) : SpaceNode(parent)
     /** `position: sticky`. */
     public class Sticky(parent: SpaceNode?, public val rule: StickyRule) : SpaceNode(parent)
 }
@@ -252,3 +252,7 @@ public class PaintFrame(
     /** Whether something in it follows the window when it scrolls in a way that a view cannot do alone. */
     public val needsRepaintOnScroll: Boolean = false,
 )
+
+/** The color between two others as gradients mix them, with the alpha multiplied in. */
+@InternalKiteWebApi
+public fun mixColors(from: Int, to: Int, part: Double): Int = Gradients.mix(from, to, part)

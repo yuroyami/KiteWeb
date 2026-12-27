@@ -53,7 +53,7 @@ internal class Bindings private constructor() {
     private class Entry(val name: String, val parent: String, val flags: String) { val lines = ArrayList<String>() }
 
     init {
-        val known = Behaviours().apply { nodes(); elements(); collections(); windows(); internals(); documents(); network(); forms(); selections(); styles(); innerText(); layout() }.all
+        val known = Behaviours().apply { nodes(); elements(); collections(); windows(); internals(); documents(); network(); forms(); selections(); input(); editing(); styles(); innerText(); layout() }.all
         val entries = LinkedHashMap<String, Entry>()
         var entry: Entry? = null
         for (line in (Embedded.interfacesTxt() + EXTRA + STYLE_LINES).lineSequence()) {
@@ -240,6 +240,8 @@ KiteInternals: n
  m path - 4 o(Node)baa
  m composedPath - 4 o(Node)abb
  m activationTarget - 2 o(Node)b
+ m isTouch - 0
+ m blocks - 1 o
  m preActivate - 1 o(Element)
  m activate - 4 o(Element)iba
  m checkpoint - 0

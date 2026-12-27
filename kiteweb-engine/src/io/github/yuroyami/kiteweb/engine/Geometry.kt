@@ -87,8 +87,11 @@ internal class Geometry(private val window: Window, private val styles: Styles) 
 
     fun scroll(e: KiteElement?, x: Double, y: Double) {
         val l = ready()
-        if (l.scrollTo(e, if (x.isFinite()) x else 0.0, if (y.isFinite()) y else 0.0)) { scrolled.add(e); page.loop.wantFrame() }
+        if (l.scrollTo(e, if (x.isFinite()) x else 0.0, if (y.isFinite()) y else 0.0)) { scrolled.add(e); page.painter.scrolls++; window.painting.forget(); page.loop.wantFrame() }
     }
+
+    /** The view moved a box itself, so it needs no news about it. */
+    fun scrolledByView(e: KiteElement?, x: Double, y: Double) { if (ready().scrollTo(e, x, y)) { scrolled.add(e); window.painting.moved(); page.loop.wantFrame() } }
 
     /** The first part of a frame: tells about new sizes, scrolling and media queries. */
     fun beforeFrame() {

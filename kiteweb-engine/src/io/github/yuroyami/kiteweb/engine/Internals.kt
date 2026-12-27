@@ -178,17 +178,9 @@ internal fun Behaviours.internals() {
             visible
         } }
     }
-    h("activationTarget") { c ->
-        var n: KiteNode? = node(c, 0)
-        val bubbles = c.flag(1)
-        var found: KiteElement? = null
-        while (n != null) {
-            if (n is KiteElement && n.isHtml && n.localName in ACTIVATES && (n.localName !in setOf("a", "area") || n.attribute("href") != null)) { found = n; break }
-            if (!bubbles) break
-            n = n.parent ?: (n as? KiteShadowRoot)?.host
-        }
-        found
-    }
+    h("activationTarget") { c -> activationTarget(node(c, 0), c.flag(1)) }
+    h("blocks") { c -> page.painter.blocking.add(when (val o = page.objectAt(c.host(0))) { is Window -> o.document; is KiteNode -> o; else -> return@h Undefined }); Undefined }
+    h("isTouch") { page.isTouch }
     h("preActivate") { c -> preActivate(element(c, 0)) }
     h("activate") { c -> activate(element(c, 0), c.int(1), c.flag(2)); Undefined }
     h("checkpoint") { page.checkpointInside(); Undefined }
@@ -340,7 +332,18 @@ internal fun jsonList(text: String): List<String> {
 
 // ---- What a click does ----
 
-private fun Window.preActivate(e: KiteElement): Int {
+/** The element whose click does something, at or around [from]. */
+internal fun Window.activationTarget(from: KiteNode, bubbles: Boolean): KiteElement? {
+    var n: KiteNode? = from
+    while (n != null) {
+        if (n is KiteElement && n.isHtml && n.localName in ACTIVATES && (n.localName !in setOf("a", "area") || n.attribute("href") != null)) return n
+        if (!bubbles) return null
+        n = n.parent ?: (n as? KiteShadowRoot)?.host
+    }
+    return null
+}
+
+internal fun Window.preActivate(e: KiteElement): Int {
     if (!e.isHtml("input")) return 0
     when (typeOfInput(e)) {
         "checkbox" -> { val before = (if (isChecked(e)) 1 else 0) or (if (e.more.indeterminate) 2 else 0); e.more.checked = !isChecked(e); e.more.indeterminate = false; e.ownerDocument.changed(); return before }
@@ -354,7 +357,7 @@ private fun Window.preActivate(e: KiteElement): Int {
     return 0
 }
 
-private fun Window.activate(e: KiteElement, before: Int, isCanceled: Boolean) {
+internal fun Window.activate(e: KiteElement, before: Int, isCanceled: Boolean) {
     val type = if (e.isHtml("input")) typeOfInput(e) else ""
     if (isCanceled) {
         if (type == "checkbox") { e.more.checked = before and 1 != 0; e.more.indeterminate = before and 2 != 0; e.ownerDocument.changed() }
@@ -380,5 +383,5 @@ private fun Window.followLink(e: KiteElement) {
     if (e.attribute("download") != null) { page.host.send(FromPage.Download(address, e.attribute("download").orEmpty(), null)); return }
     val target = e.attribute("target").orEmpty()
     val w = page.frames.named(this, target)
-    if (w != null) w.navigate(address, byPerson = true) else page.host.send(FromPage.OpenWindow(address, e.attribute("target").orEmpty(), ""))
+    if (w != null && page.clickModifiers and (2 or 8) == 0) w.navigate(address, byPerson = page.isPerson) else page.host.send(FromPage.OpenWindow(address, e.attribute("target").orEmpty(), ""))
 }

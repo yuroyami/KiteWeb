@@ -58,4 +58,6 @@ public interface PaintSource {
     public fun progress(e: KiteElement): Double = -1.0
     /** The part of the text of [node] that is selected, as two offsets, or null. */
     public fun selection(node: io.github.yuroyami.kiteweb.dom.KiteText): IntRange? = null
+    /** The same for the text that a control shows. */
+    public fun selection(control: KiteElement): IntRange? = null
 }

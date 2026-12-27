@@ -32,7 +32,14 @@ Ended(id: Int) # All files that belong to the request are there.
 == FromPage What a page tells the host half.
 Request(id: Int, method: String, url: String, headers: Headers, body: Bytes?, destination: String, mode: String, credentials: String, cache: String, redirect: String, referrer: String, origin: String) # Asks for an address.
 Cancel(id: Int) # The page does not want the answer any more.
-Paint(list: ByteArray) # A new picture as a display list.
+Paint(list: ByteArray) # A new picture as the bytes of a SceneFrame.
+Outlines(font: Int, em: Float, list: ByteArray) # Letters that the next picture needs: a count, and for each its number and its outline with up as positive.
+Pixels(id: Int, columns: Int, rows: Int, pixels: ByteArray) # A bitmap that the next picture needs: blue, green, red and alpha for each pixel, with the alpha multiplied in.
+Forget(pictures: String) # Bitmaps that no picture needs any more, as numbers with commas.
+Touched(id: Int, isTaken: Boolean) # Whether a script wants the finger for itself, asked with a Pointer in a region where scripts may. The wheel has the number -1.
+LeaveFocus(isForward: Boolean) # The Tab key went past the last field or before the first one.
+Selected(text: String, boxes: String) # The text that is selected now, and in JSON the boxes around it: left, top, right and bottom of each line.
+Reading(json: String) # What a screen reader reads: a list of elements with role, name, state and place.
 WantFrame() # The page wants to draw, and asks for a Frame.
 Wake(time: Double) # The page has something to do at that time, in milliseconds since it began.
 Title(text: String) # The title changed.
@@ -57,8 +64,10 @@ SocketClose(id: Int, code: Int, reason: String) # Closes a WebSocket.
 Cursor(name: String) # The pointer should look like this.
 Input(isActive: Boolean, kind: String, hint: String, x: Float, y: Float, width: Float, height: Float, text: String, start: Int, end: Int) # A field has the focus or not: its keyboard, its place, its text and selection.
 Clipboard(text: String, html: String) # The page put something on the clipboard.
+WantPaste() # A person pressed the keys to paste. The answer is an Edit with the clipboard.
 Slots(json: String) # The places of the composables in the page.
 Picker(id: Int, kind: String, accept: String, value: String, options: String, isMultiple: Boolean) # Asks a person for a file, a date, a color or an entry of a list.
+Menu(x: Float, y: Float, link: String, picture: String, text: String, isEditable: Boolean) # A long press or the right button, and what is there: the addresses of a link and a picture, and the selected text.
 Download(url: String, name: String, bytes: Bytes?) # A person wants to keep a file.
 Fullscreen(isOn: Boolean) # The page wants the whole screen or gives it back.
 Snapshot(id: Int, list: ByteArray, width: Float, height: Float) # The answer to Snapshot.

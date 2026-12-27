@@ -48,7 +48,7 @@ public class Painter(private val layout: PageLayout, private val source: PaintSo
             val top = layout.top ?: return PaintFrame(view.width, view.height, view.width, view.height, -1, emptyList(), emptyList())
             val range = layout.scrollRange(null)
             val still = Place(null, null, null, 0, 0, layout.viewWidth, layout.viewHeight, null, null)
-            val scroll = SpaceNode.Scroll(null, null, layout.scrollX.toPx(), layout.scrollY.toPx(), range.x.toPx(), range.y.toPx(), (range.x + range.width).toPx(), (range.y + range.height).toPx(), view)
+            val scroll = SpaceNode.Scroll(null, null, layout.scrollX.toPx(), layout.scrollY.toPx(), range.x.toPx(), range.y.toPx(), (range.x + range.width).toPx(), (range.y + range.height).toPx(), view, layout)
             val moving = Place(scroll, null, scroll, 0, 0, layout.viewWidth, layout.viewHeight, null, null)
             number()
             val context = Context(null, null)
@@ -298,7 +298,7 @@ public class Painter(private val layout: PageLayout, private val source: PaintSo
 
         private fun text(f: TextFragment, e: Entry) {
             val node = f.box.node as? KiteText
-            val chosen = node?.let { source.selection(it) }?.let { f.part(it.first, it.last) }
+            val chosen = (if (node != null) source.selection(node) else if (f.box.pseudo == "control") closest(f.box)?.let { source.selection(it) } else null)?.let { f.part(it.first, it.last) }
             texts.text(f, e.x.toPx(), e.y.toPx(), e.lineBase.toPx(), chosen)
             if (f.css.word(Q.POINTER_EVENTS) == "none" || !isSeen(f.css) || f.width <= 0 && f.height <= 0) return
             hits.add(HitArea(node ?: closest(f.box) ?: return, RoundRect(e.x.toPx(), e.y.toPx(), (e.x + f.width).toPx(), (e.y + f.height).toPx()), e.place.space, e.place.clip, pseudo = pseudoOf(f.box)))

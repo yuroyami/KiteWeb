@@ -188,6 +188,13 @@ public final class io/github/yuroyami/kiteweb/protocol/FromPage$Feature : io/git
 	public fun toBytes ()[B
 }
 
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Forget : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getPictures ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
 public final class io/github/yuroyami/kiteweb/protocol/FromPage$Fullscreen : io/github/yuroyami/kiteweb/protocol/FromPage {
 	public fun <init> (Z)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
@@ -218,10 +225,29 @@ public final class io/github/yuroyami/kiteweb/protocol/FromPage$Input : io/githu
 	public fun toBytes ()[B
 }
 
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$LeaveFocus : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Z)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun isForward ()Z
+	public fun toBytes ()[B
+}
+
 public final class io/github/yuroyami/kiteweb/protocol/FromPage$Loading : io/github/yuroyami/kiteweb/protocol/FromPage {
 	public fun <init> (I)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
 	public final fun getState ()I
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Menu : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (FFLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getLink ()Ljava/lang/String;
+	public final fun getPicture ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public final fun getX ()F
+	public final fun getY ()F
+	public final fun isEditable ()Z
 	public fun toBytes ()[B
 }
 
@@ -248,6 +274,15 @@ public final class io/github/yuroyami/kiteweb/protocol/FromPage$OpenWindow : io/
 	public fun toBytes ()[B
 }
 
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Outlines : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (IF[B)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getEm ()F
+	public final fun getFont ()I
+	public final fun getList ()[B
+	public fun toBytes ()[B
+}
+
 public final class io/github/yuroyami/kiteweb/protocol/FromPage$Paint : io/github/yuroyami/kiteweb/protocol/FromPage {
 	public fun <init> ([B)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
@@ -267,7 +302,24 @@ public final class io/github/yuroyami/kiteweb/protocol/FromPage$Picker : io/gith
 	public fun toBytes ()[B
 }
 
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Pixels : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (III[B)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getColumns ()I
+	public final fun getId ()I
+	public final fun getPixels ()[B
+	public final fun getRows ()I
+	public fun toBytes ()[B
+}
+
 public final class io/github/yuroyami/kiteweb/protocol/FromPage$Post : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getJson ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Reading : io/github/yuroyami/kiteweb/protocol/FromPage {
 	public fun <init> (Ljava/lang/String;)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
 	public final fun getJson ()Ljava/lang/String;
@@ -296,6 +348,14 @@ public final class io/github/yuroyami/kiteweb/protocol/FromPage$ScriptsEnded : i
 	public fun <init> (Ljava/lang/String;)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
 	public final fun getReason ()Ljava/lang/String;
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Selected : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getBoxes ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
 	public fun toBytes ()[B
 }
 
@@ -361,6 +421,14 @@ public final class io/github/yuroyami/kiteweb/protocol/FromPage$Title : io/githu
 	public fun toBytes ()[B
 }
 
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$Touched : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> (IZ)V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public final fun getId ()I
+	public final fun isTaken ()Z
+	public fun toBytes ()[B
+}
+
 public final class io/github/yuroyami/kiteweb/protocol/FromPage$Traverse : io/github/yuroyami/kiteweb/protocol/FromPage {
 	public fun <init> (I)V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
@@ -386,6 +454,12 @@ public final class io/github/yuroyami/kiteweb/protocol/FromPage$Wake : io/github
 }
 
 public final class io/github/yuroyami/kiteweb/protocol/FromPage$WantFrame : io/github/yuroyami/kiteweb/protocol/FromPage {
+	public fun <init> ()V
+	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
+	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/FromPage$WantPaste : io/github/yuroyami/kiteweb/protocol/FromPage {
 	public fun <init> ()V
 	public fun encode (Lio/github/yuroyami/kiteweb/protocol/ByteWriter;)V
 	public fun toBytes ()[B
@@ -446,6 +520,306 @@ public final class io/github/yuroyami/kiteweb/protocol/Question$Fetch : io/githu
 	public final fun getOrigin ()Ljava/lang/String;
 	public final fun getUrl ()Ljava/lang/String;
 	public fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/Scene {
+	public static final field Companion Lio/github/yuroyami/kiteweb/protocol/Scene$Companion;
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public final fun getChunks ()Ljava/util/List;
+	public final fun getClips ()Ljava/util/List;
+	public final fun getLayers ()Ljava/util/List;
+	public final fun getRules ()Ljava/util/List;
+	public final fun getSpaces ()Ljava/util/List;
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/Scene$Companion {
+	public final fun getBLENDS ()Ljava/util/List;
+	public final fun getEMPTY ()Lio/github/yuroyami/kiteweb/protocol/Scene;
+}
+
+public abstract class io/github/yuroyami/kiteweb/protocol/SceneBrush {
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneBrush$Flat : io/github/yuroyami/kiteweb/protocol/SceneBrush {
+	public fun <init> (I)V
+	public final fun getArgb ()I
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneBrush$Linear : io/github/yuroyami/kiteweb/protocol/SceneBrush {
+	public fun <init> (FFFF[F[II[F)V
+	public final fun getColors ()[I
+	public final fun getMatrix ()[F
+	public final fun getOffsets ()[F
+	public final fun getTile ()I
+	public final fun getX0 ()F
+	public final fun getX1 ()F
+	public final fun getY0 ()F
+	public final fun getY1 ()F
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneBrush$Radial : io/github/yuroyami/kiteweb/protocol/SceneBrush {
+	public fun <init> (FFFFFF[F[II[F)V
+	public final fun getColors ()[I
+	public final fun getCx ()F
+	public final fun getCy ()F
+	public final fun getFr ()F
+	public final fun getFx ()F
+	public final fun getFy ()F
+	public final fun getMatrix ()[F
+	public final fun getOffsets ()[F
+	public final fun getR ()F
+	public final fun getTile ()I
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneBrush$Sweep : io/github/yuroyami/kiteweb/protocol/SceneBrush {
+	public fun <init> (FFF[F[I)V
+	public final fun getAngle ()F
+	public final fun getColors ()[I
+	public final fun getCx ()F
+	public final fun getCy ()F
+	public final fun getOffsets ()[F
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneBrush$Tiles : io/github/yuroyami/kiteweb/protocol/SceneBrush {
+	public fun <init> (IFFFFFFZ[F)V
+	public final fun getHeight ()F
+	public final fun getMatrix ()[F
+	public final fun getPicture ()I
+	public final fun getStepX ()F
+	public final fun getStepY ()F
+	public final fun getWidth ()F
+	public final fun getX ()F
+	public final fun getY ()F
+	public final fun isSmooth ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneChunk {
+	public fun <init> (IIILjava/util/List;)V
+	public final fun getClip ()I
+	public final fun getItems ()Ljava/util/List;
+	public final fun getLayer ()I
+	public final fun getSpace ()I
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneClip {
+	public fun <init> (IILjava/util/List;)V
+	public final fun getParent ()I
+	public final fun getShapes ()Ljava/util/List;
+	public final fun getSpace ()I
+}
+
+public abstract class io/github/yuroyami/kiteweb/protocol/SceneFilter {
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneFilter$Blur : io/github/yuroyami/kiteweb/protocol/SceneFilter {
+	public fun <init> (FF)V
+	public final fun getX ()F
+	public final fun getY ()F
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneFilter$Colors : io/github/yuroyami/kiteweb/protocol/SceneFilter {
+	public fun <init> ([F)V
+	public final fun getMatrix ()[F
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneFilter$Shadow : io/github/yuroyami/kiteweb/protocol/SceneFilter {
+	public fun <init> (FFFI)V
+	public final fun getArgb ()I
+	public final fun getDx ()F
+	public final fun getDy ()F
+	public final fun getSigma ()F
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneFrame {
+	public static final field Companion Lio/github/yuroyami/kiteweb/protocol/SceneFrame$Companion;
+	public fun <init> (IFFFFIFFLio/github/yuroyami/kiteweb/protocol/Scene;Ljava/util/List;)V
+	public final fun getBackground ()I
+	public final fun getFrom ()F
+	public final fun getHeight ()F
+	public final fun getPageHeight ()F
+	public final fun getPageWidth ()F
+	public final fun getRegions ()Ljava/util/List;
+	public final fun getScene ()Lio/github/yuroyami/kiteweb/protocol/Scene;
+	public final fun getScrolls ()I
+	public final fun getTo ()F
+	public final fun getWidth ()F
+	public final fun toBytes ()[B
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneFrame$Companion {
+	public final fun of ([B)Lio/github/yuroyami/kiteweb/protocol/SceneFrame;
+}
+
+public abstract class io/github/yuroyami/kiteweb/protocol/SceneItem {
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneItem$Drawing : io/github/yuroyami/kiteweb/protocol/SceneItem {
+	public fun <init> (Lio/github/yuroyami/kiteweb/protocol/Scene;Lio/github/yuroyami/kiteweb/protocol/SceneShape$Box;[F)V
+	public final fun getBox ()Lio/github/yuroyami/kiteweb/protocol/SceneShape$Box;
+	public final fun getMatrix ()[F
+	public final fun getScene ()Lio/github/yuroyami/kiteweb/protocol/Scene;
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneItem$Fill : io/github/yuroyami/kiteweb/protocol/SceneItem {
+	public fun <init> (Lio/github/yuroyami/kiteweb/protocol/SceneShape;Lio/github/yuroyami/kiteweb/protocol/SceneBrush;Z)V
+	public final fun getBrush ()Lio/github/yuroyami/kiteweb/protocol/SceneBrush;
+	public final fun getShape ()Lio/github/yuroyami/kiteweb/protocol/SceneShape;
+	public final fun isSmooth ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneItem$Glyphs : io/github/yuroyami/kiteweb/protocol/SceneItem {
+	public fun <init> (IF[I[F[FLio/github/yuroyami/kiteweb/protocol/SceneBrush;IZFLio/github/yuroyami/kiteweb/protocol/ScenePen;F[F)V
+	public final fun getBold ()F
+	public final fun getBrush ()Lio/github/yuroyami/kiteweb/protocol/SceneBrush;
+	public final fun getFont ()I
+	public final fun getIds ()[I
+	public final fun getMatrix ()[F
+	public final fun getPen ()Lio/github/yuroyami/kiteweb/protocol/ScenePen;
+	public final fun getSigma ()F
+	public final fun getSize ()F
+	public final fun getTurns ()I
+	public final fun getXs ()[F
+	public final fun getYs ()[F
+	public final fun isSlanted ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneItem$Image : io/github/yuroyami/kiteweb/protocol/SceneItem {
+	public fun <init> (IFFFFLio/github/yuroyami/kiteweb/protocol/SceneShape$Box;Z)V
+	public final fun getBox ()Lio/github/yuroyami/kiteweb/protocol/SceneShape$Box;
+	public final fun getPicture ()I
+	public final fun getSh ()F
+	public final fun getSw ()F
+	public final fun getSx ()F
+	public final fun getSy ()F
+	public final fun isSmooth ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneItem$Shadow : io/github/yuroyami/kiteweb/protocol/SceneItem {
+	public fun <init> (Lio/github/yuroyami/kiteweb/protocol/SceneShape$Box;FILio/github/yuroyami/kiteweb/protocol/SceneShape$Box;Z)V
+	public final fun getArgb ()I
+	public final fun getCut ()Lio/github/yuroyami/kiteweb/protocol/SceneShape$Box;
+	public final fun getShape ()Lio/github/yuroyami/kiteweb/protocol/SceneShape$Box;
+	public final fun getSigma ()F
+	public final fun isInner ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneItem$Slot : io/github/yuroyami/kiteweb/protocol/SceneItem {
+	public fun <init> (ILio/github/yuroyami/kiteweb/protocol/SceneShape$Box;)V
+	public final fun getBox ()Lio/github/yuroyami/kiteweb/protocol/SceneShape$Box;
+	public final fun getId ()I
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneItem$Stroke : io/github/yuroyami/kiteweb/protocol/SceneItem {
+	public fun <init> (Lio/github/yuroyami/kiteweb/protocol/SceneShape$Outline;Lio/github/yuroyami/kiteweb/protocol/ScenePen;Lio/github/yuroyami/kiteweb/protocol/SceneBrush;Z)V
+	public final fun getBrush ()Lio/github/yuroyami/kiteweb/protocol/SceneBrush;
+	public final fun getPen ()Lio/github/yuroyami/kiteweb/protocol/ScenePen;
+	public final fun getShape ()Lio/github/yuroyami/kiteweb/protocol/SceneShape$Outline;
+	public final fun isFixed ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneLayer {
+	public fun <init> (IIIFILjava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/protocol/SceneShape$Box;Ljava/util/List;)V
+	public final fun getBackdrop ()Ljava/util/List;
+	public final fun getBackdropBox ()Lio/github/yuroyami/kiteweb/protocol/SceneShape$Box;
+	public final fun getBlend ()I
+	public final fun getClip ()I
+	public final fun getFilters ()Ljava/util/List;
+	public final fun getMasks ()Ljava/util/List;
+	public final fun getOpacity ()F
+	public final fun getParent ()I
+	public final fun getSpace ()I
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneMask {
+	public fun <init> (Lio/github/yuroyami/kiteweb/protocol/Scene;Z)V
+	public final fun getScene ()Lio/github/yuroyami/kiteweb/protocol/Scene;
+	public final fun isLuminance ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/ScenePen {
+	public fun <init> (FIIF[FF)V
+	public final fun getCap ()I
+	public final fun getDashes ()[F
+	public final fun getJoin ()I
+	public final fun getMiter ()F
+	public final fun getPhase ()F
+	public final fun getWidth ()F
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneRegion {
+	public fun <init> (ILio/github/yuroyami/kiteweb/protocol/SceneShape$Box;I)V
+	public final fun getBox ()Lio/github/yuroyami/kiteweb/protocol/SceneShape$Box;
+	public final fun getFlags ()I
+	public final fun getSpace ()I
+}
+
+public abstract class io/github/yuroyami/kiteweb/protocol/SceneShape {
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneShape$Box : io/github/yuroyami/kiteweb/protocol/SceneShape {
+	public fun <init> (FFFF[F)V
+	public synthetic fun <init> (FFFF[FILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBottom ()F
+	public final fun getHeight ()F
+	public final fun getLeft ()F
+	public final fun getRadii ()[F
+	public final fun getRight ()F
+	public final fun getTop ()F
+	public final fun getWidth ()F
+	public final fun isEmpty ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneShape$Outline : io/github/yuroyami/kiteweb/protocol/SceneShape {
+	public fun <init> ([B[FZ)V
+	public final fun getPoints ()[F
+	public final fun getVerbs ()[B
+	public final fun isEvenOdd ()Z
+}
+
+public abstract class io/github/yuroyami/kiteweb/protocol/SceneSpace {
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getParent ()I
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneSpace$Scroll : io/github/yuroyami/kiteweb/protocol/SceneSpace {
+	public fun <init> (IIFFFFFFLio/github/yuroyami/kiteweb/protocol/SceneShape$Box;I[F[F)V
+	public final fun getFlags ()I
+	public final fun getId ()I
+	public final fun getMaxX ()F
+	public final fun getMaxY ()F
+	public final fun getMinX ()F
+	public final fun getMinY ()F
+	public final fun getPort ()Lio/github/yuroyami/kiteweb/protocol/SceneShape$Box;
+	public final fun getSnapX ()[F
+	public final fun getSnapY ()[F
+	public final fun getX ()F
+	public final fun getY ()F
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneSpace$Sticky : io/github/yuroyami/kiteweb/protocol/SceneSpace {
+	public fun <init> (II)V
+	public final fun getRule ()I
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneSpace$Transform : io/github/yuroyami/kiteweb/protocol/SceneSpace {
+	public fun <init> (I[FZZ)V
+	public final fun getHidesBack ()Z
+	public final fun getKeepsDepth ()Z
+	public final fun getMatrix ()[F
+}
+
+public final class io/github/yuroyami/kiteweb/protocol/SceneSticky {
+	public fun <init> (IFFLio/github/yuroyami/kiteweb/protocol/SceneShape$Box;Lio/github/yuroyami/kiteweb/protocol/SceneShape$Box;FFFFI)V
+	public final fun getArea ()Lio/github/yuroyami/kiteweb/protocol/SceneShape$Box;
+	public final fun getBottom ()F
+	public final fun getBox ()Lio/github/yuroyami/kiteweb/protocol/SceneShape$Box;
+	public final fun getLeft ()F
+	public final fun getOuter ()I
+	public final fun getRight ()F
+	public final fun getScroller ()I
+	public final fun getTop ()F
+	public final fun getViewHeight ()F
+	public final fun getViewWidth ()F
 }
 
 public abstract interface class io/github/yuroyami/kiteweb/protocol/ToPage : io/github/yuroyami/kiteweb/protocol/Message {

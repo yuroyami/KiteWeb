@@ -184,6 +184,7 @@ public class PageLayout(
     // ---- Places ----
 
     public fun boxOf(e: KiteElement): LayoutBox? = builder.boxOf(e)
+    internal fun textBox(t: KiteText): LayoutBox? = builder.boxOf(t)
 
     /** The scrolling box around [p], with the way to it. */
     public fun isScroller(p: Piece): Boolean = p.box.style.scrolls && p.box.kind != BoxKind.INLINE && p.fragment is BoxFragment
