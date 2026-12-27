@@ -1,45 +1,54 @@
 package io.github.yuroyami.kiteweb.layout
 
+import io.github.yuroyami.kiteweb.base.InternalKiteWebApi
 import io.github.yuroyami.kiteweb.css.ComputedStyle
 
 /** A rectangle on the page, in units. */
-internal class Rect(val x: Int, val y: Int, val width: Int, val height: Int) {
-    val right get() = x plusSafe width
-    val bottom get() = y plusSafe height
-    fun moved(dx: Int, dy: Int) = if (dx == 0 && dy == 0) this else Rect(x plusSafe dx, y plusSafe dy, width, height)
-    fun covering(o: Rect): Rect { val l = minOf(x, o.x); val t = minOf(y, o.y); return Rect(l, t, (maxOf(right, o.right).toLong() - l).coerceAtMost(MAX_UNITS.toLong()).toInt(), (maxOf(bottom, o.bottom).toLong() - t).coerceAtMost(MAX_UNITS.toLong()).toInt()) }
-    fun contains(px: Int, py: Int) = px in x until right && py in y until bottom
-    override fun equals(other: Any?) = other is Rect && other.x == x && other.y == y && other.width == width && other.height == height
-    override fun hashCode() = x * 31 + y * 17 + width * 7 + height
-    override fun toString() = "${x.px},${y.px} ${width.px}x${height.px}"
+@InternalKiteWebApi
+public class Rect internal constructor(public val x: Int, public val y: Int, public val width: Int, public val height: Int) {
+    public val right: Int get() = x plusSafe width
+    public val bottom: Int get() = y plusSafe height
+    public fun moved(dx: Int, dy: Int): Rect = if (dx == 0 && dy == 0) this else Rect(x plusSafe dx, y plusSafe dy, width, height)
+    public fun covering(o: Rect): Rect { val l = minOf(x, o.x); val t = minOf(y, o.y); return Rect(l, t, (maxOf(right, o.right).toLong() - l).coerceAtMost(MAX_UNITS.toLong()).toInt(), (maxOf(bottom, o.bottom).toLong() - t).coerceAtMost(MAX_UNITS.toLong()).toInt()) }
+    public fun contains(px: Int, py: Int): Boolean = px in x until right && py in y until bottom
+    public override fun equals(other: Any?): Boolean = other is Rect && other.x == x && other.y == y && other.width == width && other.height == height
+    public override fun hashCode(): Int = x * 31 + y * 17 + width * 7 + height
+    public override fun toString(): String = "${x.px},${y.px} ${width.px}x${height.px}"
 }
 
 /** The finished layout of a box or of a part of it. It never changes, so two pages of a history can share it. */
-internal sealed class Fragment(val width: Int, val height: Int) {
-    class Child(val fragment: Fragment, /** The place in the border box of the parent. */ val x: Int, val y: Int)
-    open val children: List<Child> get() = emptyList()
+@InternalKiteWebApi
+public sealed class Fragment protected constructor(public val width: Int, public val height: Int) {
+    public class Child internal constructor(public val fragment: Fragment, /** The place in the border box of the parent. */ public val x: Int, public val y: Int)
+    public open val children: List<Child> get() = emptyList()
     /** The boxes with `position: absolute` or `fixed` that still look for the box that they belong to. */
-    open val seekers: List<Seeker> get() = emptyList()
+    internal open val seekers: List<Seeker> get() = emptyList()
     /** What the content covers, in the place of this fragment, or null when it stays inside. */
-    open val overflow: Rect? get() = null
+    public open val overflow: Rect? get() = null
 }
 
 /** One line, as tall as its content asks. */
-internal class LineFragment(width: Int, height: Int, override val children: List<Child>, val baseline: Int, override val seekers: List<Seeker>, override val overflow: Rect?, val start: Int, val end: Int, /** Whether text can stand here though nothing is in it. */ val isEmpty: Boolean) : Fragment(width, height)
+@InternalKiteWebApi
+public class LineFragment internal constructor(width: Int, height: Int, override public val children: List<Child>, public val baseline: Int, override internal val seekers: List<Seeker>, override public val overflow: Rect?, public val start: Int, public val end: Int, /** Whether text can stand here though nothing is in it. */ public val isEmpty: Boolean) : Fragment(width, height)
 
 /** A part of a text on one line, in one font and one direction. */
-internal class TextFragment(
-    width: Int, height: Int, val box: LayoutBox, val content: InlineContent, val start: Int, val end: Int, val shape: Shape?, val pick: FontPick?, val css: ComputedStyle,
+@InternalKiteWebApi
+public class TextFragment internal constructor(
+    width: Int, height: Int, public val box: LayoutBox, internal val content: InlineContent, public val start: Int, public val end: Int, public val shape: Shape?, public val pick: FontPick?, public val css: ComputedStyle,
     /** From the top of the fragment to the baseline. */
-    val baseline: Int,
+    public val baseline: Int,
     /** Space after each cluster of letters, and after each space on top of that. */
-    val letterSpace: Double, val wordSpace: Double,
-    val isRtl: Boolean, val orientation: Orientation, /** Text that is not in the page: an ellipsis or a hyphen. */ val isAdded: Boolean = false,
+    public val letterSpace: Double, public val wordSpace: Double,
+    public val isRtl: Boolean, public val orientation: Orientation, /** Text that is not in the page: an ellipsis or a hyphen. */ public val isAdded: Boolean = false,
     /** More space after each space and each wide letter, to fill the line. */
-    val spread: Double = 0.0,
+    public val spread: Double = 0.0,
 ) : Fragment(width, height) {
+    /** The text of the whole block, which [start] and [end] count in. */
+    public val blockText: String get() = content.text
+    /** The part of this text that the characters from [from] to [to] of its node are, as places in [blockText], or null. */
+    public fun part(from: Int, to: Int): IntRange? { val m = content.maps[box] ?: return null; val a = maxOf(m.contentOf(from), start); val b = minOf(m.contentOf(to), end); return if (a >= b) null else a..b }
     /** Where the character [at] of the content starts, from the line-left side, in pixels. */
-    fun edge(at: Int): Double {
+    public fun edge(at: Int): Double {
         val s = shape; val p = pick
         if (s == null || p == null) return if ((at > start) != isRtl) (if (box.direction.isVertical) height else width).px else 0.0
         val n = (at - start).coerceIn(0, end - start)
@@ -51,7 +60,7 @@ internal class TextFragment(
         return if (isRtl) (if (box.direction.isVertical) height else width).px - x else x
     }
     /** The part from [from] to [to] of the text of the node, or null when none of it is here. */
-    fun range(from: Int, to: Int): Rect? {
+    public fun range(from: Int, to: Int): Rect? {
         val a = (content.maps[box]?.contentOf(from) ?: return null); val b = (content.maps[box]?.contentOf(to) ?: return null)
         if (a > end || b < start || (a == end || b == start) && a != b && end > start && !(b == start && a == start)) return null
         val x = edge(maxOf(a, start)); val y = edge(minOf(b, end))
@@ -59,33 +68,39 @@ internal class TextFragment(
         return if (box.direction.isVertical) Rect(0, if (box.direction.mode.isFlippedInline) height - l - w else l, width, w) else Rect(l, 0, w, height)
     }
 }
-internal enum class Orientation { HORIZONTAL, /** Letters that lie on their side. */ TURNED, UPRIGHT, TURNED_LEFT }
+@InternalKiteWebApi
+public enum class Orientation { HORIZONTAL, /** Letters that lie on their side. */ TURNED, UPRIGHT, TURNED_LEFT }
 
 /** A box, or the part of an inline box on one line. */
-internal class BoxFragment(
-    width: Int, height: Int, val box: LayoutBox, override val children: List<Child>,
-    val border: Sides, val padding: Sides,
+@InternalKiteWebApi
+public class BoxFragment internal constructor(
+    width: Int, height: Int, public val box: LayoutBox, override public val children: List<Child>,
+    public val border: Sides, public val padding: Sides,
     /** The first and the last baseline, from the block start of the box in its own direction, or [INDEFINITE]. */
-    val firstBaseline: Int, val lastBaseline: Int,
-    override val seekers: List<Seeker>, override val overflow: Rect?,
+    public val firstBaseline: Int, public val lastBaseline: Int,
+    override internal val seekers: List<Seeker>, override public val overflow: Rect?,
     /** For a part of a box: whether the start and the end of the box are in it. */
-    val hasStart: Boolean = true, val hasEnd: Boolean = true,
+    public val hasStart: Boolean = true, public val hasEnd: Boolean = true,
     /** The place of the lines of a grid or a table, for the painter and for scripts. */
-    val extra: Any? = null,
+    public val extra: Any? = null,
     /** Which borders of a cell a table with joined borders lets the cell draw. */
-    val style: ComputedStyle = box.css,
+    public val style: ComputedStyle = box.css,
 ) : Fragment(width, height) {
+    /** How far below its block start the border of a fieldset begins, and the legend that interrupts it. */
+    public var frameStart: Int = 0
+    public var legend: Child? = null
     /** The margins that a flex box or a grid gave to `auto`: top, right, bottom, left. */
-    var autoMargins: IntArray? = null
-    val isInlineBox get() = box.kind == BoxKind.INLINE
+    public var autoMargins: IntArray? = null
+    public val isInlineBox: Boolean get() = box.kind == BoxKind.INLINE
     /** The area inside of the borders. */
-    val paddingWidth get() = (width - border.left - border.right).atLeastZero()
-    val paddingHeight get() = (height - border.top - border.bottom).atLeastZero()
+    public val paddingWidth: Int get() = (width - border.left - border.right).atLeastZero()
+    public val paddingHeight: Int get() = (height - border.top - border.bottom).atLeastZero()
 }
 /** Physical sides. */
-internal class Sides(val top: Int, val right: Int, val bottom: Int, val left: Int) {
-    operator fun plus(o: Sides) = Sides(top + o.top, right + o.right, bottom + o.bottom, left + o.left)
-    companion object { val NONE = Sides(0, 0, 0, 0); fun of(e: Edges, d: Direction) = if (e === Edges.NONE) NONE else Sides(e.physical(d, TOP), e.physical(d, RIGHT), e.physical(d, BOTTOM), e.physical(d, LEFT)) }
+@InternalKiteWebApi
+public class Sides internal constructor(public val top: Int, public val right: Int, public val bottom: Int, public val left: Int) {
+    public operator fun plus(o: Sides): Sides = Sides(top + o.top, right + o.right, bottom + o.bottom, left + o.left)
+    public companion object { public val NONE: Sides = Sides(0, 0, 0, 0); internal fun of(e: Edges, d: Direction) = if (e === Edges.NONE) NONE else Sides(e.physical(d, TOP), e.physical(d, RIGHT), e.physical(d, BOTTOM), e.physical(d, LEFT)) }
 }
 
 /** A box out of the flow, on its way up to the box that holds it. */
@@ -191,10 +206,11 @@ internal class Result(
 )
 internal class Remembered(val space: Space, val result: Result)
 /** Where a fragment stands: the fragments never change, so what a layout moves is only here. */
-internal class Piece(val fragment: Fragment, /** The box that shows the text or that the fragment belongs to. */ val box: LayoutBox) {
+@InternalKiteWebApi
+public class Piece internal constructor(public val fragment: Fragment, /** The box that shows the text or that the fragment belongs to. */ public val box: LayoutBox) {
     /** The place in the border box of [parent], before anything scrolls. */
-    var x = 0; var y = 0
-    var parent: Piece? = null
+    public var x: Int = 0; public var y: Int = 0
+    public var parent: Piece? = null
 }
 
 /** The floats of one flow root, by their margin boxes: inline from line-left, block from the top of the root. */

@@ -167,6 +167,8 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
 
     /** The style of [e] by the last whole [update], without a look at its parents. Only for elements that are shown. */
     public fun shown(e: KiteElement): ComputedStyle? = data(e).style ?: style(e)
+    /** The style that [e] has when it stands under something with the style [parent], as the content of an SVG `use` does. */
+    public fun styleUnder(e: KiteElement, parent: ComputedStyle): ComputedStyle = shown(e).let { own -> if (own != null && data(e).parent === parent) own else resolver.resolve(e, null, parent, document.documentElement?.let { data(it).style }, null) ?: own ?: parent }
     public fun shownPseudo(e: KiteElement, name: String): ComputedStyle? = shown(e)?.let { pseudoOf(e, name, it) }
 
     /** The style of a pseudo-element such as `before` or `highlight(name)`, or null when nothing makes it. */
@@ -543,8 +545,13 @@ public class StyleTree(public val document: KiteDocument, environment: MediaEnvi
     public companion object {
         /** Takes the new text of a `style` attribute, also in a page that nobody shows. */
         public fun styleAttributeChanged(e: KiteElement, text: String?) { val d = e.renderData as? StyleData ?: return; if (!d.writesAttribute) d.inline?.replace(text ?: "") }
-        private val BROWSER: StyleSheet by lazy { StyleSheet.parse(Embedded.browserCss()) }
-        private val QUIRKS: StyleSheet by lazy { StyleSheet.parse(Embedded.quirksCss()) }
+        private val BROWSER: StyleSheet by lazy { shared(Embedded.browserCss()) }
+        private val QUIRKS: StyleSheet by lazy { shared(Embedded.quirksCss()) }
+        /** A sheet for the pages of all threads. Blocks are read when somebody looks, so everything is read before the sheet is shared. */
+        private fun shared(text: String): StyleSheet {
+            fun read(rules: List<CssRule>) { for (r in rules) when (r) { is StyleRule -> { r.style.size; read(r.rules) }; is MediaRule -> read(r.rules); is SupportsRule -> read(r.rules); is NestedDeclarations -> r.style.size; else -> Unit } }
+            return StyleSheet.parse(text).also { read(it.rules) }
+        }
         /** States that hang on an attribute. */
         private val STATES: Map<String, List<String>> = mapOf(
             "disabled" to listOf("disabled", "enabled", "read-only", "read-write", "valid", "invalid", "user-valid", "user-invalid"), "checked" to listOf("checked", "default", "indeterminate"), "href" to listOf("link", "any-link", "visited"), "open" to listOf("open", "modal"), "dir" to listOf("dir"), "lang" to listOf("lang"),

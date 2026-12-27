@@ -227,6 +227,9 @@ internal class Bindings private constructor() {
 
         /** Interfaces of KiteWeb itself. */
         const val EXTRA = """
+ShadowRoot:DocumentFragment W
+ m elementFromPoint - 2 dd
+ m elementsFromPoint - 2 dd
 WindowProperties:EventTarget nh
  x name-get 1 S
 KiteInternals: n

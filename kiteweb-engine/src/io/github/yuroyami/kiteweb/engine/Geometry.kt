@@ -81,6 +81,8 @@ internal class Geometry(private val window: Window, private val styles: Styles) 
         else -> null
     }
 
+    override fun isHint(e: KiteElement): Boolean = (e.localName == "input" || e.localName == "textarea") && valueOf(e).isEmpty() && e.attribute("placeholder") != null
+
     // ---- Scrolling ----
 
     fun scroll(e: KiteElement?, x: Double, y: Double) {
@@ -320,6 +322,7 @@ internal fun Behaviours.layout() {
     }
     fonts()
     images()
+    painting()
 }
 private fun bounding(all: List<Box>): RectObject = (all.filter { it.width != 0.0 || it.height != 0.0 }.reduceOrNull(Box::covering) ?: all.firstOrNull())?.script() ?: RectObject(0.0, 0.0, 0.0, 0.0)
 

@@ -23,9 +23,9 @@ public class Box(public val x: Double, public val y: Double, public val width: D
  */
 @InternalKiteWebApi
 public class PageLayout(
-    private val styles: StyleTree,
+    public val styles: StyleTree,
     public val fonts: FontBook,
-    internal val source: ContentSource = object : ContentSource {},
+    public val source: ContentSource = object : ContentSource {},
     private val hyphenator: Hyphenator? = null,
 ) : TreeListener {
     private val clock = Clock()
@@ -35,10 +35,16 @@ public class PageLayout(
     private var running: TreeLoop.Task<Unit>? = null
     private var dropped = 0
     /** The fragment of the first box, which is as big as the window. */
-    internal var top: BoxFragment? = null; private set
-    internal var topPiece: Piece? = null; private set
+    public var top: BoxFragment? = null; private set
+    public var topPiece: Piece? = null; private set
     /** How far the window is scrolled, in units. */
-    internal var scrollX = 0; internal var scrollY = 0
+    public var scrollX: Int = 0; internal set
+    public var scrollY: Int = 0; internal set
+    /** The size of the window, in units. */
+    public val viewWidth: Int get() = width
+    public val viewHeight: Int get() = height
+    /** The box around the first element of the page. */
+    public val rootBox: LayoutBox? get() = builder.root
     /** Whether something changed since the last layout. */
     public var isDirty: Boolean = true; private set
     /** Changes with each finished layout. */
@@ -177,11 +183,11 @@ public class PageLayout(
 
     // ---- Places ----
 
-    internal fun boxOf(e: KiteElement): LayoutBox? = builder.boxOf(e)
+    public fun boxOf(e: KiteElement): LayoutBox? = builder.boxOf(e)
 
     /** The scrolling box around [p], with the way to it. */
-    internal fun isScroller(p: Piece) = p.box.style.scrolls && p.box.kind != BoxKind.INLINE && p.fragment is BoxFragment
-    private fun isFixedToWindow(p: Piece) = p.box.style.position == Position.FIXED && p.parent === topPiece
+    public fun isScroller(p: Piece): Boolean = p.box.style.scrolls && p.box.kind != BoxKind.INLINE && p.fragment is BoxFragment
+    public fun isFixedToWindow(p: Piece): Boolean = p.box.style.position == Position.FIXED && p.parent === topPiece
 
     /** How far `position: sticky` moves [p] now. */
     internal fun stickyOffset(p: Piece): Pair<Int, Int> {
@@ -212,7 +218,8 @@ public class PageLayout(
     }
 
     /** The transform of [p] around its origin, in its own border box, or null. */
-    internal fun transform(p: Piece): Matrix? {
+    public fun transform(f: BoxFragment): Matrix? = if (f.box.kind == BoxKind.INLINE || !f.box.style.isTransformed) null else Matrix.of(f.box.css, 0.0, 0.0, f.width.px, f.height.px)
+    public fun transform(p: Piece): Matrix? {
         if (p.box.kind == BoxKind.INLINE || p.fragment !is BoxFragment || !p.box.style.isTransformed) return null
         return Matrix.of(p.box.css, 0.0, 0.0, p.fragment.width.px, p.fragment.height.px)
     }
@@ -380,7 +387,7 @@ public class PageLayout(
     public fun isWindow(e: KiteElement): Boolean = e.parent is KiteDocument && !styles.isQuirks || styles.isQuirks && e.isHtml("body") && e.parent === styles.document.documentElement && !(builder.boxOf(e)?.style?.scrolls == true && builder.boxOf(styles.document.documentElement!!)?.style?.scrolls == true)
 
     /** The area that can be scrolled, in units: how far left and up, and how far right and down, from the padding box. */
-    internal fun scrollRange(b: LayoutBox?): Rect {
+    public fun scrollRange(b: LayoutBox?): Rect {
         val f: BoxFragment; val w: Int; val h: Int; val d: Direction
         if (b == null) { f = top ?: return Rect(0, 0, 0, 0); w = width; h = height; d = f.box.direction } else { f = b.firstFragment ?: return Rect(0, 0, 0, 0); w = f.paddingWidth; h = f.paddingHeight; d = b.direction }
         val o = f.overflow ?: return Rect(0, 0, 0, 0)

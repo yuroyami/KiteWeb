@@ -7,7 +7,7 @@ internal open class Frame(val e: Engine, val box: LayoutBox, val s: Space) {
     val st = box.style
     val d = st.direction
     val border: Edges = (s.table as? CellEdges)?.border ?: st.border
-    var padding = st.padding(s.percentInline.orZero())
+    var padding = st.padding(s.percentInline.orZero()).let { if (box.legendRoom > 0) it + Edges(0, 0, box.legendRoom, 0) else it }
     var bp = border + padding
     var inlineSize = 0
     val contentInline get() = (inlineSize - bp.inline).atLeastZero()

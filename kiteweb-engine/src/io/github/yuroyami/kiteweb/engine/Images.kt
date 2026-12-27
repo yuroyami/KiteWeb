@@ -20,11 +20,17 @@ internal class Picture(val url: String) {
     var svg: KiteDocument? = null
     var size: NaturalSize? = null
     val waiting = ArrayList<() -> Unit>()
+    /** What the painter draws, by density. */
+    val drawn = HashMap<Double, io.github.yuroyami.kiteweb.paint.Picture>()
 }
 
 /** The pictures of a page: one for each address, and the choice between several files for one element. */
 internal class Images(private val page: Page) {
     private val all = HashMap<String, Picture>()
+    private val cache = PixelCache()
+    fun pixels(p: Picture, width: Int, height: Int) = cache.get(p, width, height)
+    /** Grows when a picture arrives. */
+    var arrivals = 0L; private set
     private class Choice(var url: String?, var picture: Picture?, var density: Double, var generation: Int)
 
     private fun choice(e: KiteElement): Choice? = e.moreOrNull?.image as Choice?
@@ -51,6 +57,7 @@ internal class Images(private val page: Page) {
         if (done != null) p.waiting.add(done)
         page.loads.whole(window, url, "image", blocks, if (cors == null) "no-cors" else "cors", if (cors == "use-credentials" || cors == null) "include" else "same-origin") { a ->
             if (a.error != null) p.hasFailed = true else read(p, a.body, a.header("content-type").orEmpty())
+            arrivals++
             val list = p.waiting.toList(); p.waiting.clear()
             for (f in list) f()
             for (w in page.windows) w.geometry.layout.pictureArrived()

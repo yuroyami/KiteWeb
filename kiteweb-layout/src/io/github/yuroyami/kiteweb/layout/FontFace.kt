@@ -83,7 +83,7 @@ public class FontFace(
     internal fun allows(c: Int): Boolean = ranges == null || ranges.any { c in it }
 
     /** The advance from top to bottom of glyph [gid] in vertical text. */
-    internal fun verticalAdvance(gid: Int): Double {
+    public fun verticalAdvance(gid: Int): Double {
         val v = vmtx ?: return if (ascent + descent > 0) 1.0 else 0.0
         val n = longVertical
         if (n == 0) return 1.0
@@ -116,9 +116,9 @@ public class Shape internal constructor(
     /** The first character that a glyph stands for, and -1 for a glyph that stands for none. */
     public val starts: IntArray,
     /** The width of the text before each character. */
-    internal val before: DoubleArray,
+    public val before: DoubleArray,
     /** Whether a cluster of letters starts at a character. */
-    internal val isStart: BooleanArray,
+    public val isStart: BooleanArray,
 ) {
     public val width: Double get() = before[text.length]
     internal val clusters: Int = isStart.count { it }

@@ -23,6 +23,7 @@ dependencies:
   - //kiteweb-dom: exported
   - //kiteweb-css: exported
   - //kiteweb-layout: exported
+  - //kiteweb-paint: exported
   - //kiteweb-protocol: exported
   - //kiteweb-script
   - $libs.imagekodec

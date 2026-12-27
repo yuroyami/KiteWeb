@@ -75,7 +75,7 @@ internal class Computer(
         is CalcValue -> { val n = Calc.simplify(v.node, resolver); Calc.toValue(v, n) ?: CalcValue(n, v.type, v.min, v.max, v.isInteger) }
         is ListValue -> each(v.items)?.let { ListValue(it, v.separator) } ?: v
         is FunctionValue -> { val a = v.argument?.let { walk(it) }; if (a === v.argument) v else FunctionValue(v.name, a) }
-        is UrlValue -> if (v.resolved != null) v else UrlValue(v.text, if (v.text.startsWith("#") || v.text.isEmpty()) v.text else (v.base ?: pageUrl)?.let { KiteUrl.parse(v.text, it)?.toString() } ?: v.text, v.base)
+        is UrlValue -> if (v.resolved != null) v else UrlValue(v.text, if (v.text.startsWith("#") || v.text.isEmpty()) v.text else (v.base ?: pageUrl)?.let { KiteUrl.parse(v.text, it)?.href() } ?: v.text, v.base)
         is CssColor -> v.without()
         is LightDark -> walk(if (isDark) v.dark else v.light)
         is ColorMix -> {

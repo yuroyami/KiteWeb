@@ -1,9 +1,12 @@
 package io.github.yuroyami.kiteweb.layout
 
+import io.github.yuroyami.kiteweb.base.InternalKiteWebApi
 import io.github.yuroyami.kiteweb.css.*
 
 /** What the painter has to know about columns: where the lines between them go. */
-internal class ColumnRules(val width: Int, val gap: Int, val rows: List<Row>) { class Row(val top: Int, val height: Int, val count: Int) }
+/** Where the lines between columns go. */
+@InternalKiteWebApi
+public class ColumnRules internal constructor(public val width: Int, public val gap: Int, public val rows: List<Row>) { public class Row internal constructor(public val top: Int, public val height: Int, public val count: Int) }
 
 /** A box with columns (CSS Multi-column Layout 1): rows of columns, with elements that go across between the rows. */
 internal class Columns(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {

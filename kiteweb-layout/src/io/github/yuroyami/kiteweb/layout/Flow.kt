@@ -290,14 +290,16 @@ internal class Flow(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
         val own = if (r.fragment.firstBaseline == INDEFINITE) d.block(r.fragment.width, r.fragment.height) else r.fragment.firstBaseline
         val gap = markerGap(m)
         val text = m.children.firstOrNull()
-        val isPicture = text?.kind == BoxKind.REPLACED
+        val isPicture = text?.pseudo == "image"
         placed.add(Placed(r.fragment, bp.inlineStart - w - if (isPicture) 0 else gap, baseline - own))
         return maxOf(0, own - baseline)
     }
     private fun markerGap(m: LayoutBox): Int {
         // Discs and the like stand a bit away from the text. Numbers end with a space of their own.
-        val t = m.children.firstOrNull()?.text ?: return 0
-        return if (t.length == 1 && t[0] in SYMBOLS) (e.book.font(m.css).ascent * 0.0).units() else 0
+        val t = m.children.firstOrNull()?.takeIf { it.pseudo == "symbol" } ?: return 0
+        if (t.text.startsWith("disclosure")) return (8 * m.css.zoom).units()
+        val off = e.book.font(m.css).ascent * 2 / 3
+        return (off + 8 - ((off + 1) / 2 + 2)) * 64
     }
 
     // ---- The end ----
@@ -328,9 +330,17 @@ internal class Flow(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
         content = maxOf(content, start)
         if (isRoot && floats.count > 0 && !isBroken) content = maxOf(content, floats.bottom)
         if (control != null && box.control!!.type.let { it == "text" || it == "textarea" || it == "list" }) content = start + if (box.css.word(P.FIELD_SIZING) == "content") maxOf(control, content - start) else control
+        // An empty control still has a line that others can stand on.
+        fun line() { val f = e.book.font(box.css); val h = e.lineHeight(box.css, f); if (content == start) content += h; firstBaseline = start + (h - (f.ascent + f.descent) * 64) / 2 + f.ascent * 64; lastBaseline = firstBaseline }
+        if (firstBaseline == INDEFINITE) when (box.control?.type) {
+            "text", "select" -> line()
+            "button" -> if (box.element?.isHtml("input") == true) line() else { firstBaseline = content; lastBaseline = content }
+            "color" -> { firstBaseline = content + endEdge - (6 * box.css.zoom).units(); lastBaseline = firstBaseline }
+            else -> {}
+        }
         content += endEdge
         val inner = content
-        var size = if (st.containsSize) e.blockSize(box, s, bp, inlineSize, bp.block) else e.blockSize(box, s, bp, inlineSize, content + consumed)
+        var size = if (st.containsSize && box.control?.type != "select") e.blockSize(box, s, bp, inlineSize, bp.block) else e.blockSize(box, s, bp, inlineSize, content + consumed)
         if (joins && size > content + consumed) strut = Strut.ZERO
         // Content that does not stand at the start of a box with more room.
         val p = pages
@@ -369,5 +379,5 @@ internal class Flow(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {
     val known get() = childBlock
     fun touch() { meetsFloats = true }
 
-    companion object { val FORCED = setOf("always", "all", "page", "left", "right", "recto", "verso", "column"); const val SYMBOLS = "\u2022\u25E6\u25AA\u25B8\u25BE" }
+    companion object { val FORCED = setOf("always", "all", "page", "left", "right", "recto", "verso", "column") }
 }

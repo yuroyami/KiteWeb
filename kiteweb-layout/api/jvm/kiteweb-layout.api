@@ -11,9 +11,58 @@ public final class io/github/yuroyami/kiteweb/layout/Box {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class io/github/yuroyami/kiteweb/layout/BoxFragment : io/github/yuroyami/kiteweb/layout/Fragment {
+	public final fun getAutoMargins ()[I
+	public final fun getBorder ()Lio/github/yuroyami/kiteweb/layout/Sides;
+	public final fun getBox ()Lio/github/yuroyami/kiteweb/layout/LayoutBox;
+	public fun getChildren ()Ljava/util/List;
+	public final fun getExtra ()Ljava/lang/Object;
+	public final fun getFirstBaseline ()I
+	public final fun getFrameStart ()I
+	public final fun getHasEnd ()Z
+	public final fun getHasStart ()Z
+	public final fun getLastBaseline ()I
+	public final fun getLegend ()Lio/github/yuroyami/kiteweb/layout/Fragment$Child;
+	public fun getOverflow ()Lio/github/yuroyami/kiteweb/layout/Rect;
+	public final fun getPadding ()Lio/github/yuroyami/kiteweb/layout/Sides;
+	public final fun getPaddingHeight ()I
+	public final fun getPaddingWidth ()I
+	public final fun getStyle ()Lio/github/yuroyami/kiteweb/css/ComputedStyle;
+	public final fun isInlineBox ()Z
+	public final fun setAutoMargins ([I)V
+	public final fun setFrameStart (I)V
+	public final fun setLegend (Lio/github/yuroyami/kiteweb/layout/Fragment$Child;)V
+}
+
+public final class io/github/yuroyami/kiteweb/layout/BoxKind : java/lang/Enum {
+	public static final field BOX Lio/github/yuroyami/kiteweb/layout/BoxKind;
+	public static final field BREAK Lio/github/yuroyami/kiteweb/layout/BoxKind;
+	public static final field INLINE Lio/github/yuroyami/kiteweb/layout/BoxKind;
+	public static final field REPLACED Lio/github/yuroyami/kiteweb/layout/BoxKind;
+	public static final field SVG Lio/github/yuroyami/kiteweb/layout/BoxKind;
+	public static final field TEXT Lio/github/yuroyami/kiteweb/layout/BoxKind;
+	public static final field WORD_BREAK Lio/github/yuroyami/kiteweb/layout/BoxKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/layout/BoxKind;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/layout/BoxKind;
+}
+
+public final class io/github/yuroyami/kiteweb/layout/ColumnRules {
+	public final fun getGap ()I
+	public final fun getRows ()Ljava/util/List;
+	public final fun getWidth ()I
+}
+
+public final class io/github/yuroyami/kiteweb/layout/ColumnRules$Row {
+	public final fun getCount ()I
+	public final fun getHeight ()I
+	public final fun getTop ()I
+}
+
 public abstract interface class io/github/yuroyami/kiteweb/layout/ContentSource {
 	public static final field Companion Lio/github/yuroyami/kiteweb/layout/ContentSource$Companion;
 	public fun controlText (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Ljava/lang/String;
+	public fun isHint (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public fun isImage (Lio/github/yuroyami/kiteweb/css/CssValue;)Z
 	public fun isReplaced (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public fun natural (Lio/github/yuroyami/kiteweb/css/CssValue;)Lio/github/yuroyami/kiteweb/layout/NaturalSize;
@@ -25,10 +74,43 @@ public final class io/github/yuroyami/kiteweb/layout/ContentSource$Companion {
 
 public final class io/github/yuroyami/kiteweb/layout/ContentSource$DefaultImpls {
 	public static fun controlText (Lio/github/yuroyami/kiteweb/layout/ContentSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Ljava/lang/String;
+	public static fun isHint (Lio/github/yuroyami/kiteweb/layout/ContentSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public static fun isImage (Lio/github/yuroyami/kiteweb/layout/ContentSource;Lio/github/yuroyami/kiteweb/css/CssValue;)Z
 	public static fun isReplaced (Lio/github/yuroyami/kiteweb/layout/ContentSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public static fun natural (Lio/github/yuroyami/kiteweb/layout/ContentSource;Lio/github/yuroyami/kiteweb/css/CssValue;)Lio/github/yuroyami/kiteweb/layout/NaturalSize;
 	public static fun natural (Lio/github/yuroyami/kiteweb/layout/ContentSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/layout/NaturalSize;
+}
+
+public final class io/github/yuroyami/kiteweb/layout/Control {
+	public final fun getColumns ()I
+	public final fun getRows ()I
+	public final fun getType ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/layout/Direction {
+	public static final field Companion Lio/github/yuroyami/kiteweb/layout/Direction$Companion;
+	public final fun block (II)I
+	public final fun blockOf (IIIIII)I
+	public final fun getBlockEnd ()I
+	public final fun getBlockStart ()I
+	public final fun getInlineEnd ()I
+	public final fun getInlineStart ()I
+	public final fun getLineLeft ()I
+	public final fun getMode ()Lio/github/yuroyami/kiteweb/layout/WritingMode;
+	public final fun height (II)I
+	public final fun inline (II)I
+	public final fun inlineOf (IIIIII)I
+	public final fun isAcross (Lio/github/yuroyami/kiteweb/layout/Direction;)Z
+	public final fun isRtl ()Z
+	public final fun isVertical ()Z
+	public final fun width (II)I
+	public final fun x (IIII)I
+	public final fun y (IIII)I
+}
+
+public final class io/github/yuroyami/kiteweb/layout/Direction$Companion {
+	public final fun getDEFAULT ()Lio/github/yuroyami/kiteweb/layout/Direction;
+	public final fun of (Lio/github/yuroyami/kiteweb/layout/WritingMode;Z)Lio/github/yuroyami/kiteweb/layout/Direction;
 }
 
 public final class io/github/yuroyami/kiteweb/layout/FontBook : io/github/yuroyami/kiteweb/css/FontMeasures {
@@ -37,7 +119,15 @@ public final class io/github/yuroyami/kiteweb/layout/FontBook : io/github/yuroya
 	public final fun getVersion ()I
 	public fun measure (Lio/github/yuroyami/kiteweb/css/ComputedStyle;Ljava/lang/String;)Ljava/lang/Double;
 	public fun normalLineHeight (Lio/github/yuroyami/kiteweb/css/ComputedStyle;)Ljava/lang/Double;
+	public final fun runs (Lio/github/yuroyami/kiteweb/css/ComputedStyle;Ljava/lang/String;ZLjava/lang/String;)Ljava/util/List;
+	public static synthetic fun runs$default (Lio/github/yuroyami/kiteweb/layout/FontBook;Lio/github/yuroyami/kiteweb/css/ComputedStyle;Ljava/lang/String;ZLjava/lang/String;ILjava/lang/Object;)Ljava/util/List;
 	public final fun setWebFonts (Ljava/util/List;)V
+}
+
+public final class io/github/yuroyami/kiteweb/layout/FontBook$Run {
+	public final fun getPick ()Lio/github/yuroyami/kiteweb/layout/FontPick;
+	public final fun getShape ()Lio/github/yuroyami/kiteweb/layout/Shape;
+	public final fun getWidth ()D
 }
 
 public final class io/github/yuroyami/kiteweb/layout/FontFace {
@@ -66,6 +156,7 @@ public final class io/github/yuroyami/kiteweb/layout/FontFace {
 	public final fun getXHeight ()D
 	public final fun getZeroWidth ()D
 	public fun toString ()Ljava/lang/String;
+	public final fun verticalAdvance (I)D
 }
 
 public final class io/github/yuroyami/kiteweb/layout/FontFace$Companion {
@@ -101,8 +192,90 @@ public final class io/github/yuroyami/kiteweb/layout/FontSource$None : io/github
 	public fun local (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/layout/FontFace;
 }
 
+public abstract class io/github/yuroyami/kiteweb/layout/Fragment {
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getChildren ()Ljava/util/List;
+	public final fun getHeight ()I
+	public fun getOverflow ()Lio/github/yuroyami/kiteweb/layout/Rect;
+	public final fun getWidth ()I
+}
+
+public final class io/github/yuroyami/kiteweb/layout/Fragment$Child {
+	public final fun getFragment ()Lio/github/yuroyami/kiteweb/layout/Fragment;
+	public final fun getX ()I
+	public final fun getY ()I
+}
+
 public abstract interface class io/github/yuroyami/kiteweb/layout/Hyphenator {
 	public abstract fun points (Ljava/lang/String;Ljava/lang/String;)[I
+}
+
+public final class io/github/yuroyami/kiteweb/layout/JoinedEdge {
+	public final fun getRank ()I
+	public final fun getSide ()I
+	public final fun getSource ()Lio/github/yuroyami/kiteweb/css/ComputedStyle;
+	public final fun getStyle ()Ljava/lang/String;
+	public final fun getWidth ()I
+}
+
+public final class io/github/yuroyami/kiteweb/layout/LayoutBox {
+	public final fun getChildren ()Ljava/util/List;
+	public final fun getControl ()Lio/github/yuroyami/kiteweb/layout/Control;
+	public final fun getCss ()Lio/github/yuroyami/kiteweb/css/ComputedStyle;
+	public final fun getDirection ()Lio/github/yuroyami/kiteweb/layout/Direction;
+	public final fun getElement ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun getFirstFragment ()Lio/github/yuroyami/kiteweb/layout/BoxFragment;
+	public final fun getKind ()Lio/github/yuroyami/kiteweb/layout/BoxKind;
+	public final fun getLegend ()Lio/github/yuroyami/kiteweb/layout/LayoutBox;
+	public final fun getMarker ()Lio/github/yuroyami/kiteweb/layout/LayoutBox;
+	public final fun getNode ()Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun getParent ()Lio/github/yuroyami/kiteweb/layout/LayoutBox;
+	public final fun getPieces ()Ljava/util/List;
+	public final fun getPseudo ()Ljava/lang/String;
+	public final fun getScrollX ()I
+	public final fun getScrollY ()I
+	public final fun getText ()Ljava/lang/String;
+	public final fun isAnonymous ()Z
+	public final fun isAtomic ()Z
+	public final fun isGenerated ()Z
+	public final fun isInlineLevel ()Z
+	public final fun isReplaced ()Z
+	public final fun isText ()Z
+	public final fun setChildren (Ljava/util/List;)V
+	public final fun setControl (Lio/github/yuroyami/kiteweb/layout/Control;)V
+	public final fun setCss (Lio/github/yuroyami/kiteweb/css/ComputedStyle;)V
+	public final fun setGenerated (Z)V
+	public final fun setLegend (Lio/github/yuroyami/kiteweb/layout/LayoutBox;)V
+	public final fun setMarker (Lio/github/yuroyami/kiteweb/layout/LayoutBox;)V
+	public final fun setParent (Lio/github/yuroyami/kiteweb/layout/LayoutBox;)V
+	public final fun setPieces (Ljava/util/List;)V
+	public final fun setScrollX (I)V
+	public final fun setScrollY (I)V
+	public final fun setText (Ljava/lang/String;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/layout/LayoutBoxKt {
+	public static final fun getClipsX (Lio/github/yuroyami/kiteweb/layout/LayoutBox;)Z
+	public static final fun getClipsY (Lio/github/yuroyami/kiteweb/layout/LayoutBox;)Z
+	public static final fun getContainsPaint (Lio/github/yuroyami/kiteweb/layout/LayoutBox;)Z
+	public static final fun getHoldsItems (Lio/github/yuroyami/kiteweb/layout/LayoutBox;)Z
+	public static final fun getPosition (Lio/github/yuroyami/kiteweb/layout/LayoutBox;)Lio/github/yuroyami/kiteweb/layout/Position;
+	public static final fun getRole (Lio/github/yuroyami/kiteweb/layout/LayoutBox;)Lio/github/yuroyami/kiteweb/layout/Role;
+	public static final fun getScrolls (Lio/github/yuroyami/kiteweb/layout/LayoutBox;)Z
+	public static final fun isFloat (Lio/github/yuroyami/kiteweb/layout/LayoutBox;)Z
+	public static final fun isOutOfFlow (Lio/github/yuroyami/kiteweb/layout/LayoutBox;)Z
+	public static final fun isTableWithJoinedBorders (Lio/github/yuroyami/kiteweb/layout/LayoutBox;)Z
+	public static final fun isTransformed (Lio/github/yuroyami/kiteweb/layout/LayoutBox;)Z
+}
+
+public final class io/github/yuroyami/kiteweb/layout/LineFragment : io/github/yuroyami/kiteweb/layout/Fragment {
+	public final fun getBaseline ()I
+	public fun getChildren ()Ljava/util/List;
+	public final fun getEnd ()I
+	public fun getOverflow ()Lio/github/yuroyami/kiteweb/layout/Rect;
+	public final fun getStart ()I
+	public final fun isEmpty ()Z
 }
 
 public final class io/github/yuroyami/kiteweb/layout/NaturalSize {
@@ -113,12 +286,23 @@ public final class io/github/yuroyami/kiteweb/layout/NaturalSize {
 	public final fun getWidth ()Ljava/lang/Double;
 }
 
+public final class io/github/yuroyami/kiteweb/layout/Orientation : java/lang/Enum {
+	public static final field HORIZONTAL Lio/github/yuroyami/kiteweb/layout/Orientation;
+	public static final field TURNED Lio/github/yuroyami/kiteweb/layout/Orientation;
+	public static final field TURNED_LEFT Lio/github/yuroyami/kiteweb/layout/Orientation;
+	public static final field UPRIGHT Lio/github/yuroyami/kiteweb/layout/Orientation;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/layout/Orientation;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/layout/Orientation;
+}
+
 public final class io/github/yuroyami/kiteweb/layout/PageLayout : io/github/yuroyami/kiteweb/dom/TreeListener {
 	public fun <init> (Lio/github/yuroyami/kiteweb/css/StyleTree;Lio/github/yuroyami/kiteweb/layout/FontBook;Lio/github/yuroyami/kiteweb/layout/ContentSource;Lio/github/yuroyami/kiteweb/layout/Hyphenator;)V
 	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/css/StyleTree;Lio/github/yuroyami/kiteweb/layout/FontBook;Lio/github/yuroyami/kiteweb/layout/ContentSource;Lio/github/yuroyami/kiteweb/layout/Hyphenator;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun adopted (Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteDocument;)V
 	public fun attributeChanged (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/KiteAttribute;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun begin ()Lio/github/yuroyami/kiteweb/base/TreeLoop$Task;
+	public final fun boxOf (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/layout/LayoutBox;
 	public fun childrenChanged (Lio/github/yuroyami/kiteweb/dom/KiteNode;Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
 	public final fun client (Lio/github/yuroyami/kiteweb/dom/KiteElement;)[I
 	public final fun clipped (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/layout/Box;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/layout/Box;
@@ -129,10 +313,21 @@ public final class io/github/yuroyami/kiteweb/layout/PageLayout : io/github/yuro
 	public final fun getBoxesLaidOut ()I
 	public final fun getFonts ()Lio/github/yuroyami/kiteweb/layout/FontBook;
 	public final fun getOnDirty ()Lkotlin/jvm/functions/Function0;
+	public final fun getRootBox ()Lio/github/yuroyami/kiteweb/layout/LayoutBox;
+	public final fun getScrollX ()I
+	public final fun getScrollY ()I
+	public final fun getSource ()Lio/github/yuroyami/kiteweb/layout/ContentSource;
+	public final fun getStyles ()Lio/github/yuroyami/kiteweb/css/StyleTree;
+	public final fun getTop ()Lio/github/yuroyami/kiteweb/layout/BoxFragment;
+	public final fun getTopPiece ()Lio/github/yuroyami/kiteweb/layout/Piece;
 	public final fun getVersion ()I
+	public final fun getViewHeight ()I
+	public final fun getViewWidth ()I
 	public final fun hasBox (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public final fun isDirty ()Z
+	public final fun isFixedToWindow (Lio/github/yuroyami/kiteweb/layout/Piece;)Z
 	public final fun isInside (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
+	public final fun isScroller (Lio/github/yuroyami/kiteweb/layout/Piece;)Z
 	public final fun isWindow (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
 	public final fun kindChanged (Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
 	public final fun layout ()V
@@ -147,6 +342,7 @@ public final class io/github/yuroyami/kiteweb/layout/PageLayout : io/github/yuro
 	public fun removing (Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/dom/KiteNode;)V
 	public final fun resolved (Lio/github/yuroyami/kiteweb/dom/KiteElement;Ljava/lang/String;)Lio/github/yuroyami/kiteweb/css/ResolvedBox;
 	public static synthetic fun resolved$default (Lio/github/yuroyami/kiteweb/layout/PageLayout;Lio/github/yuroyami/kiteweb/dom/KiteElement;Ljava/lang/String;ILjava/lang/Object;)Lio/github/yuroyami/kiteweb/css/ResolvedBox;
+	public final fun scrollRange (Lio/github/yuroyami/kiteweb/layout/LayoutBox;)Lio/github/yuroyami/kiteweb/layout/Rect;
 	public final fun scrollSize (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lkotlin/Pair;
 	public final fun scrollTo (Lio/github/yuroyami/kiteweb/dom/KiteElement;DD)Z
 	public final fun scrolled (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lkotlin/Pair;
@@ -156,11 +352,68 @@ public final class io/github/yuroyami/kiteweb/layout/PageLayout : io/github/yuro
 	public fun textChanged (Lio/github/yuroyami/kiteweb/dom/KiteCharacterData;Ljava/lang/String;III)V
 	public fun textSplit (Lio/github/yuroyami/kiteweb/dom/KiteText;Lio/github/yuroyami/kiteweb/dom/KiteText;I)V
 	public fun textsJoining (Lio/github/yuroyami/kiteweb/dom/KiteText;Lio/github/yuroyami/kiteweb/dom/KiteText;I)V
+	public final fun transform (Lio/github/yuroyami/kiteweb/layout/BoxFragment;)Lio/github/yuroyami/kiteweb/css/Matrix;
+	public final fun transform (Lio/github/yuroyami/kiteweb/layout/Piece;)Lio/github/yuroyami/kiteweb/css/Matrix;
 	public final fun waitForPicture ()V
+}
+
+public final class io/github/yuroyami/kiteweb/layout/Piece {
+	public final fun getBox ()Lio/github/yuroyami/kiteweb/layout/LayoutBox;
+	public final fun getFragment ()Lio/github/yuroyami/kiteweb/layout/Fragment;
+	public final fun getParent ()Lio/github/yuroyami/kiteweb/layout/Piece;
+	public final fun getX ()I
+	public final fun getY ()I
+	public final fun setParent (Lio/github/yuroyami/kiteweb/layout/Piece;)V
+	public final fun setX (I)V
+	public final fun setY (I)V
+}
+
+public final class io/github/yuroyami/kiteweb/layout/Position : java/lang/Enum {
+	public static final field ABSOLUTE Lio/github/yuroyami/kiteweb/layout/Position;
+	public static final field FIXED Lio/github/yuroyami/kiteweb/layout/Position;
+	public static final field RELATIVE Lio/github/yuroyami/kiteweb/layout/Position;
+	public static final field STATIC Lio/github/yuroyami/kiteweb/layout/Position;
+	public static final field STICKY Lio/github/yuroyami/kiteweb/layout/Position;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/layout/Position;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/layout/Position;
+}
+
+public final class io/github/yuroyami/kiteweb/layout/Rect {
+	public final fun contains (II)Z
+	public final fun covering (Lio/github/yuroyami/kiteweb/layout/Rect;)Lio/github/yuroyami/kiteweb/layout/Rect;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBottom ()I
+	public final fun getHeight ()I
+	public final fun getRight ()I
+	public final fun getWidth ()I
+	public final fun getX ()I
+	public final fun getY ()I
+	public fun hashCode ()I
+	public final fun moved (II)Lio/github/yuroyami/kiteweb/layout/Rect;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/layout/Role : java/lang/Enum {
+	public static final field NONE Lio/github/yuroyami/kiteweb/layout/Role;
+	public static final field RUBY_BASE Lio/github/yuroyami/kiteweb/layout/Role;
+	public static final field RUBY_TEXT Lio/github/yuroyami/kiteweb/layout/Role;
+	public static final field TABLE_CAPTION Lio/github/yuroyami/kiteweb/layout/Role;
+	public static final field TABLE_CELL Lio/github/yuroyami/kiteweb/layout/Role;
+	public static final field TABLE_COLUMN Lio/github/yuroyami/kiteweb/layout/Role;
+	public static final field TABLE_COLUMN_GROUP Lio/github/yuroyami/kiteweb/layout/Role;
+	public static final field TABLE_FOOTER_GROUP Lio/github/yuroyami/kiteweb/layout/Role;
+	public static final field TABLE_HEADER_GROUP Lio/github/yuroyami/kiteweb/layout/Role;
+	public static final field TABLE_ROW Lio/github/yuroyami/kiteweb/layout/Role;
+	public static final field TABLE_ROW_GROUP Lio/github/yuroyami/kiteweb/layout/Role;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/layout/Role;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/layout/Role;
 }
 
 public final class io/github/yuroyami/kiteweb/layout/Shape {
 	public final fun getAdvances ()[F
+	public final fun getBefore ()[D
 	public final fun getFace ()Lio/github/yuroyami/kiteweb/layout/FontFace;
 	public final fun getGlyphs ()[I
 	public final fun getStarts ()[I
@@ -169,6 +422,49 @@ public final class io/github/yuroyami/kiteweb/layout/Shape {
 	public final fun getX ()[F
 	public final fun getY ()[F
 	public final fun isRtl ()Z
+	public final fun isStart ()[Z
+}
+
+public final class io/github/yuroyami/kiteweb/layout/Sides {
+	public static final field Companion Lio/github/yuroyami/kiteweb/layout/Sides$Companion;
+	public final fun getBottom ()I
+	public final fun getLeft ()I
+	public final fun getRight ()I
+	public final fun getTop ()I
+	public final fun plus (Lio/github/yuroyami/kiteweb/layout/Sides;)Lio/github/yuroyami/kiteweb/layout/Sides;
+}
+
+public final class io/github/yuroyami/kiteweb/layout/Sides$Companion {
+	public final fun getNONE ()Lio/github/yuroyami/kiteweb/layout/Sides;
+}
+
+public final class io/github/yuroyami/kiteweb/layout/TableExtra {
+	public final fun getAcross ()[[Lio/github/yuroyami/kiteweb/layout/JoinedEdge;
+	public final fun getAlong ()[[Lio/github/yuroyami/kiteweb/layout/JoinedEdge;
+	public final fun getColumns ()[I
+	public final fun getGridHeight ()I
+	public final fun getGridTop ()I
+	public final fun getRows ()[I
+}
+
+public final class io/github/yuroyami/kiteweb/layout/TextFragment : io/github/yuroyami/kiteweb/layout/Fragment {
+	public final fun edge (I)D
+	public final fun getBaseline ()I
+	public final fun getBlockText ()Ljava/lang/String;
+	public final fun getBox ()Lio/github/yuroyami/kiteweb/layout/LayoutBox;
+	public final fun getCss ()Lio/github/yuroyami/kiteweb/css/ComputedStyle;
+	public final fun getEnd ()I
+	public final fun getLetterSpace ()D
+	public final fun getOrientation ()Lio/github/yuroyami/kiteweb/layout/Orientation;
+	public final fun getPick ()Lio/github/yuroyami/kiteweb/layout/FontPick;
+	public final fun getShape ()Lio/github/yuroyami/kiteweb/layout/Shape;
+	public final fun getSpread ()D
+	public final fun getStart ()I
+	public final fun getWordSpace ()D
+	public final fun isAdded ()Z
+	public final fun isRtl ()Z
+	public final fun part (II)Lkotlin/ranges/IntRange;
+	public final fun range (II)Lio/github/yuroyami/kiteweb/layout/Rect;
 }
 
 public final class io/github/yuroyami/kiteweb/layout/UnitsKt {
@@ -191,5 +487,20 @@ public final class io/github/yuroyami/kiteweb/layout/WebFont {
 	public final fun setFace (Lio/github/yuroyami/kiteweb/layout/FontFace;)V
 	public final fun setHasFailed (Z)V
 	public final fun setHidesText (Z)V
+}
+
+public final class io/github/yuroyami/kiteweb/layout/WritingMode : java/lang/Enum {
+	public static final field HORIZONTAL Lio/github/yuroyami/kiteweb/layout/WritingMode;
+	public static final field SIDEWAYS_LR Lio/github/yuroyami/kiteweb/layout/WritingMode;
+	public static final field SIDEWAYS_RL Lio/github/yuroyami/kiteweb/layout/WritingMode;
+	public static final field VERTICAL_LR Lio/github/yuroyami/kiteweb/layout/WritingMode;
+	public static final field VERTICAL_RL Lio/github/yuroyami/kiteweb/layout/WritingMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun isFlippedBlocks ()Z
+	public final fun isFlippedInline ()Z
+	public final fun isFlippedLines ()Z
+	public final fun isVertical ()Z
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/layout/WritingMode;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/layout/WritingMode;
 }
 

@@ -66,7 +66,7 @@ input[dir=auto i]:is([type=search i], [type=tel i], [type=url i], [type=email i]
 :any-link:active { color: -webkit-activelink }
 :focus-visible { outline: auto 1px -webkit-focus-ring-color }
 
-table { display: table; box-sizing: border-box; border-spacing: 2px; border-collapse: separate; text-indent: initial; border-color: gray }
+table { display: table; box-sizing: border-box; border-spacing: 2px; border-collapse: separate; text-indent: initial }
 caption { display: table-caption; text-align: -webkit-center }
 colgroup { display: table-column-group }
 col { display: table-column }
@@ -79,22 +79,22 @@ td, th { display: table-cell; vertical-align: inherit; padding: 1px }
 th { font-weight: bold; text-align: -internal-center }
 table > form, thead > form, tbody > form, tfoot > form, tr > form { display: none !important }
 
-input, select, button, textarea { display: inline-block; letter-spacing: initial; word-spacing: initial; line-height: initial; text-transform: initial; text-indent: initial; text-shadow: initial; text-align: start; margin: 0; font: 13.3333px Arial; color: fieldtext; cursor: text }
+input, select, button, textarea { display: inline-block; appearance: auto; letter-spacing: initial; word-spacing: initial; line-height: initial; text-transform: initial; text-indent: initial; text-shadow: initial; text-align: start; margin: 0; font: 13.3333px Arial; color: fieldtext; cursor: text }
 input, textarea { padding: 1px 2px; background-color: field; border: 2px inset light-dark(#767676, #858585) }
 input:not([type=image i], [type=range i], [type=checkbox i], [type=radio i]) { overflow: clip }
-input[type=image i] { cursor: pointer; padding: 0; border: none; background: none }
+input[type=image i] { appearance: none; cursor: pointer; padding: 0; border: none; background: none }
 input:is([type=checkbox i], [type=radio i]) { margin: 3px 3px 3px 4px; padding: 0; border: none; background: none; box-sizing: border-box; width: 13px; height: 13px; cursor: default }
 input[type=radio i] { margin: 3px 3px 0 5px }
 input[type=range i] { margin: 2px; padding: 0; border: none; background: none; width: 129px; height: 16px; cursor: default }
 input[type=color i] { width: 50px; height: 27px; padding: 1px 2px; border: 1px solid buttonborder; background-color: buttonface; box-sizing: border-box; cursor: default }
-input[type=file i] { border: none; background: none; padding: 0; cursor: default; text-align: start; overflow: hidden }
+input[type=file i] { appearance: none; border: none; background: none; padding: 0; cursor: default; text-align: start; overflow: hidden }
 input[type=search i] { box-sizing: border-box }
-textarea { white-space: pre-wrap; overflow-wrap: break-word; overflow: auto; resize: both; border: 1px solid light-dark(#767676, #858585); padding: 2px; font-family: monospace; vertical-align: text-bottom }
-select { box-sizing: border-box; border: 1px solid light-dark(#767676, #858585); border-radius: 0; background-color: field; white-space: pre; cursor: default; align-items: center; overflow: visible }
-select:is([multiple], [size]:not([size=""], [size="0"], [size="1"])) { overflow-x: hidden; overflow-y: scroll; vertical-align: text-bottom; white-space: nowrap }
+textarea { white-space: pre-wrap; overflow-wrap: break-word; overflow: auto; resize: both; border: 1px solid light-dark(#767676, #858585); padding: 2px; font-family: monospace }
+select { box-sizing: border-box; border: 1px solid light-dark(#767676, #858585); border-radius: 0; background-color: buttonface; white-space: pre; cursor: default; align-items: center; overflow: visible }
+select:is([multiple], [size]:not([size=""], [size="0"], [size="1"])) { overflow-x: hidden; overflow-y: scroll; background-color: field; border-radius: 2px; vertical-align: text-bottom; white-space: nowrap }
 optgroup { font-weight: bolder }
 option { font-weight: normal; padding: 0 2px 1px; white-space: nowrap; min-height: 1.2em }
-button, input:is([type=button i], [type=submit i], [type=reset i]), ::file-selector-button { display: inline-block; box-sizing: border-box; padding: 1px 6px; text-align: center; cursor: default; color: buttontext; background-color: buttonface; border: 2px outset buttonborder }
+button, input:is([type=button i], [type=submit i], [type=reset i]), ::file-selector-button { appearance: auto; display: inline-block; box-sizing: border-box; padding: 1px 6px; text-align: center; cursor: default; color: buttontext; background-color: buttonface; border: 2px outset buttonborder }
 input:is([type=button i], [type=submit i], [type=reset i]) { white-space: pre; user-select: none }
 input:disabled, textarea:disabled { cursor: default; color: light-dark(#545454, #aaaaaa); background-color: light-dark(rgba(239, 239, 239, 0.3), rgba(59, 59, 59, 0.3)); border-color: rgba(118, 118, 118, 0.3) }
 select:disabled { opacity: 0.7 }

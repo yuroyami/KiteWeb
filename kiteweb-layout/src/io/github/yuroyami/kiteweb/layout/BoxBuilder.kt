@@ -128,11 +128,17 @@ internal class BoxBuilder(private val styles: StyleTree, private val source: Con
 
     private suspend fun TreeLoop.build(e: KiteElement): LayoutBox? {
         val m = memory(e)
-        val css = shown(e, styles.shown(e) ?: return null)
+        var css = shown(e, styles.shown(e) ?: return null)
         val style = LayoutStyle.of(css)
         m.isStale = false
         if (style.isNone || style.isContents) { m.box = null; return null }
         val control = controlOf(e, css)
+        if (control?.type == "select" && css.word(P.APPEARANCE) != "none") {
+            // Air around the text, and room for the arrow at its end.
+            val isRtl = css.word(P.DIRECTION) == "rtl"; val z = css.zoom
+            fun more(id: Int, by: Double) = id to (css[id] as? Dimension).let { Dimension.px((it?.value ?: 0.0) + by * z) }
+            css = css.with(mapOf(more(P.PADDING_TOP, 1.0), more(P.PADDING_BOTTOM, 1.0), more(P.PADDING_LEFT, if (isRtl) 16.0 else 4.0), more(P.PADDING_RIGHT, if (isRtl) 4.0 else 16.0)))
+        }
         val kind = when {
             control != null -> BoxKind.BOX
             e.isSvg && e.localName == "svg" -> BoxKind.SVG
@@ -162,8 +168,14 @@ internal class BoxBuilder(private val styles: StyleTree, private val source: Con
     private suspend fun TreeLoop.fill(b: LayoutBox, e: KiteElement) {
         val out = ArrayList<LayoutBox>()
         val control = b.control
-        if (control != null && !e.isHtml("button")) {
-            source.controlText(e)?.let { t -> out.add(LayoutBox(clock, null, textStyle(b.css), BoxKind.TEXT, "control").also { it.text = t; it.isGenerated = true }) }
+        if (control != null && control.type != "button" && control.type != "list" || control != null && e.isHtml("input")) {
+            if (control.type == "file") styles.shownPseudo(e, "file-selector-button")?.let { own ->
+                val s = own.with(mapOf((if (b.css.word(P.DIRECTION) == "rtl") P.MARGIN_LEFT else P.MARGIN_RIGHT) to Dimension.px(4 * b.css.zoom)))
+                val button = LayoutBox(clock, e, s, BoxKind.BOX, "file-selector-button"); button.control = Control("button", 0, 0)
+                adopt(button, arrayListOf(LayoutBox(clock, null, textStyle(s), BoxKind.TEXT, "text").also { it.text = if (e.attribute("multiple") != null) "Choose Files" else "Choose File"; it.isGenerated = true }))
+                out.add(button)
+            }
+            source.controlText(e)?.let { t -> out.add(LayoutBox(clock, null, textStyle((if (source.isHint(e)) styles.shownPseudo(e, "placeholder") else null) ?: b.css), BoxKind.TEXT, "control").also { it.text = t; it.isGenerated = true }) }
         } else {
             b.marker = null
             val memory = memory(e)
@@ -173,6 +185,8 @@ internal class BoxBuilder(private val styles: StyleTree, private val source: Con
             gather(e, out)
             pseudo(e, "after", out)
         }
+        b.legend = null
+        if (b.kind == BoxKind.BOX && e.isHtml("fieldset")) out.firstOrNull { it.element?.isHtml("legend") == true && !it.style.isOutOfFlow && !it.style.isFloat }?.let { out.remove(it); it.parent = b; b.legend = it }
         b.firstLine = if (b.kind == BoxKind.BOX) styles.shownPseudo(e, "first-line") else null
         adopt(b, out)
         if (b.kind == BoxKind.BOX && !b.style.inner.let { it == Inner.FLEX || it == Inner.GRID || it == Inner.TABLE || it == Inner.OLD_BOX }) styles.shownPseudo(e, "first-letter")?.let { firstLetter(b, it) }
@@ -256,7 +270,15 @@ internal class BoxBuilder(private val styles: StyleTree, private val source: Con
             val type = item.css[P.LIST_STYLE_TYPE]
             if (source.isImage(image) && source.natural(image) != null) inside = arrayListOf(LayoutBox(clock, null, textStyle(b.css).with(mapOf(P.CONTENT to image, P.MARGIN_RIGHT to Dimension.px(7.0))), BoxKind.REPLACED, "image"))
             else if (type == Keyword.NONE) return null
-            else {
+            else if ((type as? Keyword ?: type as? Ident)?.toString().let { it in SYMBOLS }) {
+                var s = textStyle(b.css)
+                if (isInside) {
+                    val z = css.zoom; val isOpen = type.toString().startsWith("disclosure"); val isRtl = css.word(P.DIRECTION) == "rtl"
+                    val before = Dimension.px(if (isOpen) 0.0 else -z); val after = Dimension.px(if (isOpen) css.fontSize * 0.4 else css.fontSize)
+                    s = s.with(mapOf(P.MARGIN_LEFT to if (isRtl) after else before, P.MARGIN_RIGHT to if (isRtl) before else after))
+                }
+                inside = arrayListOf(LayoutBox(clock, null, s, BoxKind.REPLACED, "symbol").also { it.text = type.toString() })
+            } else {
                 val t = LayoutBox(clock, null, textStyle(b.css), BoxKind.TEXT, "text"); t.isGenerated = true
                 if (type is StringValue) t.text = type.text else t.waits = type
                 inside = arrayListOf(t)
@@ -388,6 +410,7 @@ internal class BoxBuilder(private val styles: StyleTree, private val source: Con
 }
 
 private val PSEUDOS = listOf("before", "after", "marker", "first-letter", "first-line")
+private val SYMBOLS = setOf("disc", "circle", "square", "disclosure-open", "disclosure-closed")
 private val VISIBLE = Keyword.of("visible")
 /** Properties that decide which boxes there are. */
 private val KIND = intArrayOf(P.DISPLAY, P.CONTENT, P.LIST_STYLE_POSITION, P.LIST_STYLE_TYPE, P.LIST_STYLE_IMAGE, P.APPEARANCE, P.WRITING_MODE, P.WEBKIT_LINE_CLAMP)

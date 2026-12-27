@@ -1,0 +1,561 @@
+public final class io/github/yuroyami/kiteweb/paint/BitmapPicture : io/github/yuroyami/kiteweb/paint/Picture {
+	public fun <init> (Ljava/lang/Object;IIDDLkotlin/jvm/functions/Function2;)V
+	public final fun getColumns ()I
+	public final fun getId ()Ljava/lang/Object;
+	public final fun getLoad ()Lkotlin/jvm/functions/Function2;
+	public final fun getRows ()I
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Chunk {
+	public fun <init> (Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lio/github/yuroyami/kiteweb/paint/ClipNode;Lio/github/yuroyami/kiteweb/paint/EffectNode;Ljava/util/List;)V
+	public final fun getClip ()Lio/github/yuroyami/kiteweb/paint/ClipNode;
+	public final fun getEffect ()Lio/github/yuroyami/kiteweb/paint/EffectNode;
+	public final fun getItems ()Ljava/util/List;
+	public final fun getSpace ()Lio/github/yuroyami/kiteweb/paint/SpaceNode;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/ClipNode {
+	public fun <init> (Lio/github/yuroyami/kiteweb/paint/ClipNode;Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lio/github/yuroyami/kiteweb/paint/Figure;Ljava/util/List;)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/paint/ClipNode;Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lio/github/yuroyami/kiteweb/paint/Figure;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getFigure ()Lio/github/yuroyami/kiteweb/paint/Figure;
+	public final fun getMore ()Ljava/util/List;
+	public final fun getParent ()Lio/github/yuroyami/kiteweb/paint/ClipNode;
+	public final fun getSpace ()Lio/github/yuroyami/kiteweb/paint/SpaceNode;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/EffectNode {
+	public fun <init> (Lio/github/yuroyami/kiteweb/paint/EffectNode;Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lio/github/yuroyami/kiteweb/paint/ClipNode;DLio/github/yuroyami/kitecanvas/vector/KiteBlendMode;Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/paint/RoundRect;Lio/github/yuroyami/kiteweb/paint/MaskNode;Lio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/paint/EffectNode;Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lio/github/yuroyami/kiteweb/paint/ClipNode;DLio/github/yuroyami/kitecanvas/vector/KiteBlendMode;Ljava/util/List;Ljava/util/List;Lio/github/yuroyami/kiteweb/paint/RoundRect;Lio/github/yuroyami/kiteweb/paint/MaskNode;Lio/github/yuroyami/kiteweb/dom/KiteElement;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBackdrop ()Ljava/util/List;
+	public final fun getBackdropFigure ()Lio/github/yuroyami/kiteweb/paint/RoundRect;
+	public final fun getBlend ()Lio/github/yuroyami/kitecanvas/vector/KiteBlendMode;
+	public final fun getClip ()Lio/github/yuroyami/kiteweb/paint/ClipNode;
+	public final fun getDepth ()I
+	public final fun getElement ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun getFilters ()Ljava/util/List;
+	public final fun getMask ()Lio/github/yuroyami/kiteweb/paint/MaskNode;
+	public final fun getOpacity ()D
+	public final fun getParent ()Lio/github/yuroyami/kiteweb/paint/EffectNode;
+	public final fun getSpace ()Lio/github/yuroyami/kiteweb/paint/SpaceNode;
+}
+
+public abstract class io/github/yuroyami/kiteweb/paint/Figure {
+	public abstract fun getBottom ()D
+	public abstract fun getLeft ()D
+	public abstract fun getRight ()D
+	public abstract fun getTop ()D
+}
+
+public abstract class io/github/yuroyami/kiteweb/paint/Filter {
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Filter$Blur : io/github/yuroyami/kiteweb/paint/Filter {
+	public fun <init> (DD)V
+	public synthetic fun <init> (DDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getSigmaX ()D
+	public final fun getSigmaY ()D
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Filter$Colors : io/github/yuroyami/kiteweb/paint/Filter {
+	public fun <init> ([DZ)V
+	public synthetic fun <init> ([DZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getMatrix ()[D
+	public final fun isLinear ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Filter$Graph : io/github/yuroyami/kiteweb/paint/Filter {
+	public fun <init> (Ljava/util/List;Lio/github/yuroyami/kiteweb/paint/RoundRect;)V
+	public final fun getArea ()Lio/github/yuroyami/kiteweb/paint/RoundRect;
+	public final fun getSteps ()Ljava/util/List;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Filter$Shadow : io/github/yuroyami/kiteweb/paint/Filter {
+	public fun <init> (DDDI)V
+	public final fun getArgb ()I
+	public final fun getDx ()D
+	public final fun getDy ()D
+	public final fun getSigma ()D
+}
+
+public abstract class io/github/yuroyami/kiteweb/paint/FilterOp {
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterOp$Blend : io/github/yuroyami/kiteweb/paint/FilterOp {
+	public fun <init> (Lio/github/yuroyami/kitecanvas/vector/KiteBlendMode;)V
+	public final fun getMode ()Lio/github/yuroyami/kitecanvas/vector/KiteBlendMode;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterOp$Blur : io/github/yuroyami/kiteweb/paint/FilterOp {
+	public fun <init> (DD)V
+	public final fun getX ()D
+	public final fun getY ()D
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterOp$Colors : io/github/yuroyami/kiteweb/paint/FilterOp {
+	public fun <init> ([D)V
+	public final fun getMatrix ()[D
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterOp$Composite : io/github/yuroyami/kiteweb/paint/FilterOp {
+	public fun <init> (Ljava/lang/String;DDDD)V
+	public final fun getK1 ()D
+	public final fun getK2 ()D
+	public final fun getK3 ()D
+	public final fun getK4 ()D
+	public final fun getOperator ()Ljava/lang/String;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterOp$Convolve : io/github/yuroyami/kiteweb/paint/FilterOp {
+	public fun <init> (II[DDDIILjava/lang/String;Z)V
+	public final fun getBias ()D
+	public final fun getColumns ()I
+	public final fun getDivisor ()D
+	public final fun getEdge ()Ljava/lang/String;
+	public final fun getKeepsAlpha ()Z
+	public final fun getKernel ()[D
+	public final fun getRows ()I
+	public final fun getTargetX ()I
+	public final fun getTargetY ()I
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterOp$Displace : io/github/yuroyami/kiteweb/paint/FilterOp {
+	public fun <init> (DII)V
+	public final fun getScale ()D
+	public final fun getX ()I
+	public final fun getY ()I
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterOp$Drawing : io/github/yuroyami/kiteweb/paint/FilterOp {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getChunks ()Ljava/util/List;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterOp$DropShadow : io/github/yuroyami/kiteweb/paint/FilterOp {
+	public fun <init> (DDDDI)V
+	public final fun getArgb ()I
+	public final fun getDx ()D
+	public final fun getDy ()D
+	public final fun getX ()D
+	public final fun getY ()D
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterOp$Flood : io/github/yuroyami/kiteweb/paint/FilterOp {
+	public fun <init> (I)V
+	public final fun getArgb ()I
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterOp$Light {
+	public fun <init> (I[D)V
+	public final fun getKind ()I
+	public final fun getV ()[D
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterOp$Lighting : io/github/yuroyami/kiteweb/paint/FilterOp {
+	public fun <init> (ZDDDILio/github/yuroyami/kiteweb/paint/FilterOp$Light;)V
+	public final fun getArgb ()I
+	public final fun getConstant ()D
+	public final fun getExponent ()D
+	public final fun getLight ()Lio/github/yuroyami/kiteweb/paint/FilterOp$Light;
+	public final fun getSurface ()D
+	public final fun isDiffuse ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterOp$Merge : io/github/yuroyami/kiteweb/paint/FilterOp {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/paint/FilterOp$Merge;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterOp$Morph : io/github/yuroyami/kiteweb/paint/FilterOp {
+	public fun <init> (ZDD)V
+	public final fun getX ()D
+	public final fun getY ()D
+	public final fun isDilate ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterOp$Offset : io/github/yuroyami/kiteweb/paint/FilterOp {
+	public fun <init> (DD)V
+	public final fun getX ()D
+	public final fun getY ()D
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterOp$Tile : io/github/yuroyami/kiteweb/paint/FilterOp {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/paint/FilterOp$Tile;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterOp$Transfer : io/github/yuroyami/kiteweb/paint/FilterOp {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getTables ()Ljava/util/List;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterOp$Turbulence : io/github/yuroyami/kiteweb/paint/FilterOp {
+	public fun <init> (DDIDZZ)V
+	public final fun getOctaves ()I
+	public final fun getSeed ()D
+	public final fun getStitches ()Z
+	public final fun getX ()D
+	public final fun getY ()D
+	public final fun isFractal ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterStep {
+	public static final field Companion Lio/github/yuroyami/kiteweb/paint/FilterStep$Companion;
+	public static final field NOTHING I
+	public static final field SOURCE I
+	public static final field SOURCE_ALPHA I
+	public fun <init> (Lio/github/yuroyami/kiteweb/paint/FilterOp;[ILio/github/yuroyami/kiteweb/paint/RoundRect;Z)V
+	public final fun getArea ()Lio/github/yuroyami/kiteweb/paint/RoundRect;
+	public final fun getInputs ()[I
+	public final fun getOp ()Lio/github/yuroyami/kiteweb/paint/FilterOp;
+	public final fun isLinear ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FilterStep$Companion {
+}
+
+public final class io/github/yuroyami/kiteweb/paint/FreePicture : io/github/yuroyami/kiteweb/paint/Picture {
+	public fun <init> (DDLjava/lang/Double;Lkotlin/jvm/functions/Function2;)V
+	public fun at (DD)Lio/github/yuroyami/kiteweb/paint/Picture;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/HitArea {
+	public fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/paint/Figure;Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lio/github/yuroyami/kiteweb/paint/ClipNode;DLjava/lang/String;)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteNode;Lio/github/yuroyami/kiteweb/paint/Figure;Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lio/github/yuroyami/kiteweb/paint/ClipNode;DLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getClip ()Lio/github/yuroyami/kiteweb/paint/ClipNode;
+	public final fun getFigure ()Lio/github/yuroyami/kiteweb/paint/Figure;
+	public final fun getNode ()Lio/github/yuroyami/kiteweb/dom/KiteNode;
+	public final fun getPen ()D
+	public final fun getPseudo ()Ljava/lang/String;
+	public final fun getSpace ()Lio/github/yuroyami/kiteweb/paint/SpaceNode;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/HitTest {
+	public static final field Companion Lio/github/yuroyami/kiteweb/paint/HitTest$Companion;
+	public fun <init> (Lio/github/yuroyami/kiteweb/paint/PaintFrame;Lio/github/yuroyami/kiteweb/paint/Spaces;)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/paint/PaintFrame;Lio/github/yuroyami/kiteweb/paint/Spaces;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun at (DDLkotlin/jvm/functions/Function1;)V
+	public final fun element (DD)Lio/github/yuroyami/kiteweb/dom/KiteElement;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/HitTest$Companion {
+	public final fun covers (Lio/github/yuroyami/kiteweb/paint/Figure;DD)Z
+}
+
+public abstract class io/github/yuroyami/kiteweb/paint/Ink {
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Ink$Conic : io/github/yuroyami/kiteweb/paint/Ink {
+	public fun <init> (DDDLio/github/yuroyami/kiteweb/paint/Ink$Stops;Lio/github/yuroyami/kiteweb/paint/Repeat;)V
+	public final fun getAngle ()D
+	public final fun getCx ()D
+	public final fun getCy ()D
+	public final fun getSpread ()Lio/github/yuroyami/kiteweb/paint/Repeat;
+	public final fun getStops ()Lio/github/yuroyami/kiteweb/paint/Ink$Stops;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Ink$Flat : io/github/yuroyami/kiteweb/paint/Ink {
+	public fun <init> (I)V
+	public final fun getArgb ()I
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Ink$Linear : io/github/yuroyami/kiteweb/paint/Ink {
+	public fun <init> (DDDDLio/github/yuroyami/kiteweb/paint/Ink$Stops;Lio/github/yuroyami/kiteweb/paint/Repeat;Lio/github/yuroyami/kitecanvas/vector/KiteMatrix;)V
+	public synthetic fun <init> (DDDDLio/github/yuroyami/kiteweb/paint/Ink$Stops;Lio/github/yuroyami/kiteweb/paint/Repeat;Lio/github/yuroyami/kitecanvas/vector/KiteMatrix;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getMatrix ()Lio/github/yuroyami/kitecanvas/vector/KiteMatrix;
+	public final fun getSpread ()Lio/github/yuroyami/kiteweb/paint/Repeat;
+	public final fun getStops ()Lio/github/yuroyami/kiteweb/paint/Ink$Stops;
+	public final fun getX0 ()D
+	public final fun getX1 ()D
+	public final fun getY0 ()D
+	public final fun getY1 ()D
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Ink$Radial : io/github/yuroyami/kiteweb/paint/Ink {
+	public fun <init> (DDDDDDLio/github/yuroyami/kiteweb/paint/Ink$Stops;Lio/github/yuroyami/kiteweb/paint/Repeat;Lio/github/yuroyami/kitecanvas/vector/KiteMatrix;)V
+	public synthetic fun <init> (DDDDDDLio/github/yuroyami/kiteweb/paint/Ink$Stops;Lio/github/yuroyami/kiteweb/paint/Repeat;Lio/github/yuroyami/kitecanvas/vector/KiteMatrix;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCx ()D
+	public final fun getCy ()D
+	public final fun getFr ()D
+	public final fun getFx ()D
+	public final fun getFy ()D
+	public final fun getMatrix ()Lio/github/yuroyami/kitecanvas/vector/KiteMatrix;
+	public final fun getR ()D
+	public final fun getSpread ()Lio/github/yuroyami/kiteweb/paint/Repeat;
+	public final fun getStops ()Lio/github/yuroyami/kiteweb/paint/Ink$Stops;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Ink$Stops {
+	public fun <init> ([D[I)V
+	public final fun getColors ()[I
+	public final fun getOffsets ()[D
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Ink$Tiles : io/github/yuroyami/kiteweb/paint/Ink {
+	public fun <init> (Lio/github/yuroyami/kiteweb/paint/Picture;DDDDDDLio/github/yuroyami/kiteweb/paint/Scaling;Lio/github/yuroyami/kitecanvas/vector/KiteMatrix;)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/paint/Picture;DDDDDDLio/github/yuroyami/kiteweb/paint/Scaling;Lio/github/yuroyami/kitecanvas/vector/KiteMatrix;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getHeight ()D
+	public final fun getMatrix ()Lio/github/yuroyami/kitecanvas/vector/KiteMatrix;
+	public final fun getPicture ()Lio/github/yuroyami/kiteweb/paint/Picture;
+	public final fun getScaling ()Lio/github/yuroyami/kiteweb/paint/Scaling;
+	public final fun getStepX ()D
+	public final fun getStepY ()D
+	public final fun getWidth ()D
+	public final fun getX ()D
+	public final fun getY ()D
+}
+
+public abstract class io/github/yuroyami/kiteweb/paint/Item {
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Item$Fill : io/github/yuroyami/kiteweb/paint/Item {
+	public fun <init> (Lio/github/yuroyami/kiteweb/paint/Figure;Lio/github/yuroyami/kiteweb/paint/Ink;Z)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/paint/Figure;Lio/github/yuroyami/kiteweb/paint/Ink;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getFigure ()Lio/github/yuroyami/kiteweb/paint/Figure;
+	public final fun getInk ()Lio/github/yuroyami/kiteweb/paint/Ink;
+	public final fun isSmooth ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Item$Glyphs : io/github/yuroyami/kiteweb/paint/Item {
+	public fun <init> (Lio/github/yuroyami/kiteweb/layout/FontFace;D[I[D[DLio/github/yuroyami/kiteweb/paint/Ink;IZDLio/github/yuroyami/kitecanvas/vector/StrokeStyle;Ljava/lang/String;DLio/github/yuroyami/kitecanvas/vector/KiteMatrix;)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/layout/FontFace;D[I[D[DLio/github/yuroyami/kiteweb/paint/Ink;IZDLio/github/yuroyami/kitecanvas/vector/StrokeStyle;Ljava/lang/String;DLio/github/yuroyami/kitecanvas/vector/KiteMatrix;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBold ()D
+	public final fun getFace ()Lio/github/yuroyami/kiteweb/layout/FontFace;
+	public final fun getGlyphs ()[I
+	public final fun getInk ()Lio/github/yuroyami/kiteweb/paint/Ink;
+	public final fun getMatrix ()Lio/github/yuroyami/kitecanvas/vector/KiteMatrix;
+	public final fun getSigma ()D
+	public final fun getSize ()D
+	public final fun getStroke ()Lio/github/yuroyami/kitecanvas/vector/StrokeStyle;
+	public final fun getText ()Ljava/lang/String;
+	public final fun getTurns ()I
+	public final fun getXs ()[D
+	public final fun getYs ()[D
+	public final fun isSlanted ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Item$Image : io/github/yuroyami/kiteweb/paint/Item {
+	public fun <init> (Lio/github/yuroyami/kiteweb/paint/Picture;DDDDLio/github/yuroyami/kiteweb/paint/RoundRect;Lio/github/yuroyami/kiteweb/paint/Scaling;)V
+	public final fun getPicture ()Lio/github/yuroyami/kiteweb/paint/Picture;
+	public final fun getScaling ()Lio/github/yuroyami/kiteweb/paint/Scaling;
+	public final fun getSh ()D
+	public final fun getSw ()D
+	public final fun getSx ()D
+	public final fun getSy ()D
+	public final fun getTo ()Lio/github/yuroyami/kiteweb/paint/RoundRect;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Item$Shadow : io/github/yuroyami/kiteweb/paint/Item {
+	public fun <init> (Lio/github/yuroyami/kiteweb/paint/RoundRect;DILio/github/yuroyami/kiteweb/paint/RoundRect;Z)V
+	public final fun getArgb ()I
+	public final fun getCut ()Lio/github/yuroyami/kiteweb/paint/RoundRect;
+	public final fun getFigure ()Lio/github/yuroyami/kiteweb/paint/RoundRect;
+	public final fun getSigma ()D
+	public final fun isInner ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Item$Slot : io/github/yuroyami/kiteweb/paint/Item {
+	public fun <init> (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/paint/RoundRect;)V
+	public final fun getBox ()Lio/github/yuroyami/kiteweb/paint/RoundRect;
+	public final fun getElement ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Item$Stroke : io/github/yuroyami/kiteweb/paint/Item {
+	public fun <init> (Lio/github/yuroyami/kitecanvas/vector/KitePath;Lio/github/yuroyami/kitecanvas/vector/StrokeStyle;Lio/github/yuroyami/kiteweb/paint/Ink;Z)V
+	public synthetic fun <init> (Lio/github/yuroyami/kitecanvas/vector/KitePath;Lio/github/yuroyami/kitecanvas/vector/StrokeStyle;Lio/github/yuroyami/kiteweb/paint/Ink;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getInk ()Lio/github/yuroyami/kiteweb/paint/Ink;
+	public final fun getPath ()Lio/github/yuroyami/kitecanvas/vector/KitePath;
+	public final fun getStyle ()Lio/github/yuroyami/kitecanvas/vector/StrokeStyle;
+	public final fun isFixed ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/paint/MaskNode {
+	public fun <init> (Ljava/util/List;ZLio/github/yuroyami/kiteweb/paint/MaskNode;)V
+	public synthetic fun <init> (Ljava/util/List;ZLio/github/yuroyami/kiteweb/paint/MaskNode;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getChunks ()Ljava/util/List;
+	public final fun getNext ()Lio/github/yuroyami/kiteweb/paint/MaskNode;
+	public final fun isLuminance ()Z
+}
+
+public final class io/github/yuroyami/kiteweb/paint/PaintFrame {
+	public fun <init> (DDDDILjava/util/List;Ljava/util/List;Z)V
+	public synthetic fun <init> (DDDDILjava/util/List;Ljava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBackground ()I
+	public final fun getChunks ()Ljava/util/List;
+	public final fun getHeight ()D
+	public final fun getHits ()Ljava/util/List;
+	public final fun getNeedsRepaintOnScroll ()Z
+	public final fun getPageHeight ()D
+	public final fun getPageWidth ()D
+	public final fun getWidth ()D
+}
+
+public abstract interface class io/github/yuroyami/kiteweb/paint/PaintSource {
+	public fun frame (Lio/github/yuroyami/kiteweb/dom/KiteElement;DD)Lio/github/yuroyami/kiteweb/paint/PaintFrame;
+	public fun isBroken (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
+	public fun isChecked (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
+	public fun isIndeterminate (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
+	public fun isSelected (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
+	public fun isSlot (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
+	public fun picture (Lio/github/yuroyami/kiteweb/css/CssValue;)Lio/github/yuroyami/kiteweb/paint/Picture;
+	public fun picture (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/paint/Picture;
+	public fun progress (Lio/github/yuroyami/kiteweb/dom/KiteElement;)D
+	public fun selection (Lio/github/yuroyami/kiteweb/dom/KiteText;)Lkotlin/ranges/IntRange;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/PaintSource$DefaultImpls {
+	public static fun frame (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;DD)Lio/github/yuroyami/kiteweb/paint/PaintFrame;
+	public static fun isBroken (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
+	public static fun isChecked (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
+	public static fun isIndeterminate (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
+	public static fun isSelected (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
+	public static fun isSlot (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
+	public static fun picture (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/css/CssValue;)Lio/github/yuroyami/kiteweb/paint/Picture;
+	public static fun picture (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Lio/github/yuroyami/kiteweb/paint/Picture;
+	public static fun progress (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteElement;)D
+	public static fun selection (Lio/github/yuroyami/kiteweb/paint/PaintSource;Lio/github/yuroyami/kiteweb/dom/KiteText;)Lkotlin/ranges/IntRange;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Painter {
+	public fun <init> (Lio/github/yuroyami/kiteweb/layout/PageLayout;Lio/github/yuroyami/kiteweb/paint/PaintSource;D)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/layout/PageLayout;Lio/github/yuroyami/kiteweb/paint/PaintSource;DILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun paint ()Lio/github/yuroyami/kiteweb/paint/PaintFrame;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/PathFigure : io/github/yuroyami/kiteweb/paint/Figure {
+	public fun <init> (Lio/github/yuroyami/kitecanvas/vector/KitePath;Lio/github/yuroyami/kitecanvas/vector/FillRule;)V
+	public synthetic fun <init> (Lio/github/yuroyami/kitecanvas/vector/KitePath;Lio/github/yuroyami/kitecanvas/vector/FillRule;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getBottom ()D
+	public fun getLeft ()D
+	public final fun getPath ()Lio/github/yuroyami/kitecanvas/vector/KitePath;
+	public fun getRight ()D
+	public final fun getRule ()Lio/github/yuroyami/kitecanvas/vector/FillRule;
+	public fun getTop ()D
+}
+
+public abstract class io/github/yuroyami/kiteweb/paint/Picture {
+	public synthetic fun <init> (DDLjava/lang/Double;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun at (DD)Lio/github/yuroyami/kiteweb/paint/Picture;
+	public final fun getHeight ()D
+	public final fun getRatio ()Ljava/lang/Double;
+	public final fun getWidth ()D
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Raster {
+	public fun <init> ()V
+	public final fun draw (Lio/github/yuroyami/kiteweb/paint/PaintFrame;DDDDDLjava/lang/Integer;Lio/github/yuroyami/kiteweb/paint/Spaces;)Lio/github/yuroyami/kitecanvas/pixels/PixelBuffer;
+	public final fun draw (Ljava/util/List;Lio/github/yuroyami/kitecanvas/vector/RasterSurface;Lio/github/yuroyami/kiteweb/css/Matrix;)V
+	public static synthetic fun draw$default (Lio/github/yuroyami/kiteweb/paint/Raster;Lio/github/yuroyami/kiteweb/paint/PaintFrame;DDDDDLjava/lang/Integer;Lio/github/yuroyami/kiteweb/paint/Spaces;ILjava/lang/Object;)Lio/github/yuroyami/kitecanvas/pixels/PixelBuffer;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Repeat : java/lang/Enum {
+	public static final field PAD Lio/github/yuroyami/kiteweb/paint/Repeat;
+	public static final field REFLECT Lio/github/yuroyami/kiteweb/paint/Repeat;
+	public static final field REPEAT Lio/github/yuroyami/kiteweb/paint/Repeat;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/paint/Repeat;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/paint/Repeat;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/RoundRect : io/github/yuroyami/kiteweb/paint/Figure {
+	public static final field Companion Lio/github/yuroyami/kiteweb/paint/RoundRect$Companion;
+	public fun <init> (DDDD[D)V
+	public synthetic fun <init> (DDDD[DILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun addTo (Lio/github/yuroyami/kitecanvas/vector/KitePath$Builder;Z)V
+	public final fun contains (DD)Z
+	public final fun fitted ()Lio/github/yuroyami/kiteweb/paint/RoundRect;
+	public fun getBottom ()D
+	public final fun getHeight ()D
+	public fun getLeft ()D
+	public final fun getRadii ()[D
+	public fun getRight ()D
+	public fun getTop ()D
+	public final fun getWidth ()D
+	public final fun inset (DDDD)Lio/github/yuroyami/kiteweb/paint/RoundRect;
+	public final fun isEmpty ()Z
+	public final fun isRect ()Z
+	public final fun moved (DD)Lio/github/yuroyami/kiteweb/paint/RoundRect;
+	public final fun spread (D)Lio/github/yuroyami/kiteweb/paint/RoundRect;
+	public final fun toPath ()Lio/github/yuroyami/kitecanvas/vector/KitePath;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/RoundRect$Companion {
+	public final fun clean ([D)[D
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Scaling : java/lang/Enum {
+	public static final field NEAREST Lio/github/yuroyami/kiteweb/paint/Scaling;
+	public static final field SMOOTH Lio/github/yuroyami/kiteweb/paint/Scaling;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/yuroyami/kiteweb/paint/Scaling;
+	public static fun values ()[Lio/github/yuroyami/kiteweb/paint/Scaling;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Shapes {
+	public static final field INSTANCE Lio/github/yuroyami/kiteweb/paint/Shapes;
+	public final fun path (Ljava/lang/String;)Lio/github/yuroyami/kitecanvas/vector/KitePath;
+}
+
+public abstract class io/github/yuroyami/kiteweb/paint/SpaceNode {
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getDepth ()I
+	public final fun getParent ()Lio/github/yuroyami/kiteweb/paint/SpaceNode;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/SpaceNode$Scroll : io/github/yuroyami/kiteweb/paint/SpaceNode {
+	public fun <init> (Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lio/github/yuroyami/kiteweb/dom/KiteElement;DDDDDDLio/github/yuroyami/kiteweb/paint/RoundRect;)V
+	public final fun getElement ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun getMaxX ()D
+	public final fun getMaxY ()D
+	public final fun getMinX ()D
+	public final fun getMinY ()D
+	public final fun getPort ()Lio/github/yuroyami/kiteweb/paint/RoundRect;
+	public final fun getX ()D
+	public final fun getY ()D
+}
+
+public final class io/github/yuroyami/kiteweb/paint/SpaceNode$Sticky : io/github/yuroyami/kiteweb/paint/SpaceNode {
+	public fun <init> (Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lio/github/yuroyami/kiteweb/paint/StickyRule;)V
+	public final fun getRule ()Lio/github/yuroyami/kiteweb/paint/StickyRule;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/SpaceNode$Transform : io/github/yuroyami/kiteweb/paint/SpaceNode {
+	public fun <init> (Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lio/github/yuroyami/kiteweb/css/Matrix;ZZLio/github/yuroyami/kiteweb/dom/KiteElement;)V
+	public synthetic fun <init> (Lio/github/yuroyami/kiteweb/paint/SpaceNode;Lio/github/yuroyami/kiteweb/css/Matrix;ZZLio/github/yuroyami/kiteweb/dom/KiteElement;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getElement ()Lio/github/yuroyami/kiteweb/dom/KiteElement;
+	public final fun getHidesBack ()Z
+	public final fun getKeepsDepth ()Z
+	public final fun getMatrix ()Lio/github/yuroyami/kiteweb/css/Matrix;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/Spaces {
+	public fun <init> ()V
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun inside (Lio/github/yuroyami/kiteweb/paint/SpaceNode;DD)Lkotlin/Pair;
+	public final fun isTurnedAway (Lio/github/yuroyami/kiteweb/paint/SpaceNode;)Z
+	public final fun of (Lio/github/yuroyami/kiteweb/paint/SpaceNode;)Lio/github/yuroyami/kiteweb/css/Matrix;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/StickyRule {
+	public fun <init> (Lio/github/yuroyami/kiteweb/paint/SpaceNode$Scroll;DDLio/github/yuroyami/kiteweb/paint/RoundRect;Lio/github/yuroyami/kiteweb/paint/RoundRect;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Double;Lio/github/yuroyami/kiteweb/paint/StickyRule;)V
+	public final fun getArea ()Lio/github/yuroyami/kiteweb/paint/RoundRect;
+	public final fun getBottom ()Ljava/lang/Double;
+	public final fun getBox ()Lio/github/yuroyami/kiteweb/paint/RoundRect;
+	public final fun getLeft ()Ljava/lang/Double;
+	public final fun getOuter ()Lio/github/yuroyami/kiteweb/paint/StickyRule;
+	public final fun getRight ()Ljava/lang/Double;
+	public final fun getScroller ()Lio/github/yuroyami/kiteweb/paint/SpaceNode$Scroll;
+	public final fun getTop ()Ljava/lang/Double;
+	public final fun getViewHeight ()D
+	public final fun getViewWidth ()D
+	public final fun offset (DD)Lkotlin/Pair;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/SvgPainterKt {
+	public static final fun drawSvg (Lio/github/yuroyami/kiteweb/css/StyleTree;Lio/github/yuroyami/kiteweb/layout/FontBook;DDDLio/github/yuroyami/kiteweb/paint/PaintSource;)Ljava/util/List;
+	public static synthetic fun drawSvg$default (Lio/github/yuroyami/kiteweb/css/StyleTree;Lio/github/yuroyami/kiteweb/layout/FontBook;DDDLio/github/yuroyami/kiteweb/paint/PaintSource;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class io/github/yuroyami/kiteweb/paint/VectorPicture : io/github/yuroyami/kiteweb/paint/Picture {
+	public fun <init> (DDLjava/util/List;)V
+	public final fun getChunks ()Ljava/util/List;
+}
+

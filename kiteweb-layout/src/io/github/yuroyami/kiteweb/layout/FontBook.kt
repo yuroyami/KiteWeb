@@ -53,6 +53,23 @@ public class FontBook(private val source: FontSource) : FontMeasures {
     private data class Key(val family: CssValue, val weight: Int, val slant: Int, val stretch: Double, val size: Double, val adjust: CssValue, val language: String?, val caps: String, val synthesis: Int)
     private data class ShapeKey(val face: FontFace, val text: String, val flags: Int, val language: String?)
 
+    /** A piece of a text in one font. */
+    public class Run internal constructor(public val shape: Shape, public val pick: FontPick) { public val width: Double get() = shape.width * pick.size }
+    /** The glyphs of [text] in [style], for text that does not stand in a line: marks, and text in drawings. */
+    public fun runs(style: ComputedStyle, text: String, isRtl: Boolean = false, language: String? = null): List<Run> {
+        val f = font(style, language)
+        val out = ArrayList<Run>()
+        var i = 0; var from = 0; var now: FontPick? = null
+        while (i < text.length) {
+            val c = if (text[i].isHighSurrogate() && i + 1 < text.length && text[i + 1].isLowSurrogate()) 0x10000 + ((text[i].code - 0xD800) shl 10) + (text[i + 1].code - 0xDC00) else text[i].code
+            val p = if (now != null && (now.face.has(c) || Characters.has(c, Characters.MARK or Characters.IGNORABLE))) now else f.pick(c)
+            if (p != null && p !== now) { if (now != null && i > from) out.add(Run(shape(now.face, text.substring(from, i), isRtl, true, language), now)); if (now != null) from = i; now = p }
+            i += if (c > 0xFFFF) 2 else 1
+        }
+        if (now != null && from < text.length) out.add(Run(shape(now.face, text.substring(from), isRtl, true, language), now))
+        return if (isRtl) out.asReversed() else out
+    }
+
     /** Sets the fonts of the page, in the order of the style sheets. A later one wins. */
     public fun setWebFonts(list: List<WebFont>) {
         web.clear()

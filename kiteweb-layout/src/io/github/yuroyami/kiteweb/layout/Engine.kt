@@ -3,6 +3,7 @@ package io.github.yuroyami.kiteweb.layout
 import io.github.yuroyami.kiteweb.base.TreeLoop
 import io.github.yuroyami.kiteweb.css.*
 import io.github.yuroyami.kiteweb.dom.KiteElement
+import kotlin.math.ceil
 import kotlin.math.floor
 
 /**
@@ -47,7 +48,33 @@ internal class Engine(val loop: TreeLoop, val book: FontBook, val source: Conten
             pages = null, cellBaseline = INDEFINITE, table = s.table)
     }
 
-    private suspend fun run(box: LayoutBox, s: Space): Result = when {
+    private suspend fun run(box: LayoutBox, s: Space): Result = if (box.legend != null && s.token == null) fieldset(box, box.legend!!, s) else { box.legendRoom = 0; runNow(box, s) }
+
+    /** A fieldset: the legend lies in the middle of the border at the block start, and the rest starts below it. */
+    private suspend fun fieldset(box: LayoutBox, legend: LayoutBox, s: Space): Result {
+        val d = box.direction; val st = box.style
+        box.legendRoom = 0
+        val bp = edges(box, s.percentInline)
+        val room = (inlineSize(box, s, bp) - bp.inline).atLeastZero()
+        val r = layout(legend, Space(d, room, INDEFINITE, room, INDEFINITE))
+        val m = legend.style.margins(d, room)
+        val inline = d.inline(r.fragment.width, r.fragment.height); val block = d.block(r.fragment.width, r.fragment.height)
+        val line = st.border.blockStart
+        box.legendRoom = (block + m.blockEnd - line).atLeastZero()
+        val out = runNow(box, s)
+        val f = out.fragment
+        val free = (room - inline - m.inline).atLeastZero()
+        val word = legend.element?.attribute("align")?.lowercase()?.takeIf { it == "center" || it == "right" || it == "left" } ?: legend.style.justifySelf.word
+        val startAuto = legend.style.margin(d.inlineStart).isAuto; val endAuto = legend.style.margin(d.inlineEnd).isAuto
+        val move = when { startAuto && endAuto -> free / 2; startAuto -> free; endAuto -> 0; word == "center" -> free / 2; word == "end" || word == "flex-end" -> free; word == "right" -> if (d.isRtl) 0 else free; word == "left" -> if (d.isRtl) free else 0; else -> 0 }
+        val y = ((line - block) / 2).atLeastZero()
+        val i = bp.inlineStart + m.inlineStart + move
+        val at = Fragment.Child(r.fragment, d.x(i, y, r.fragment.width, f.width), d.y(i, y, r.fragment.height, f.height))
+        val g = BoxFragment(f.width, f.height, box, f.children + at, f.border, f.padding, f.firstBaseline, f.lastBaseline, f.seekers + r.fragment.seekers.map { it.moved(at.x, at.y) }, f.overflow, f.hasStart, f.hasEnd, f.extra, f.style)
+        g.autoMargins = f.autoMargins; g.legend = at; g.frameStart = ((block - line) / 2).atLeastZero()
+        return Result(g, out.flowBlock, out.end, out.token, out.retry, out.meetsFloats, out.isBad, out.contentBlock)
+    }
+    private suspend fun runNow(box: LayoutBox, s: Space): Result = when {
         box.isReplaced -> replaced(box, s)
         box.isInlineLevel && !box.isAtomic -> Flow(this, box, s).run()
         box.style.inner == Inner.FLEX || box.style.inner == Inner.OLD_BOX && box.css.word(P.WEBKIT_LINE_CLAMP) == "none" -> Flex(this, box, s).run()
@@ -59,7 +86,7 @@ internal class Engine(val loop: TreeLoop, val book: FontBook, val source: Conten
 
     // ---- Inline sizes ----
 
-    fun edges(box: LayoutBox, percent: Int): Edges = box.style.border + box.style.padding(if (percent == INDEFINITE) 0 else percent)
+    fun edges(box: LayoutBox, percent: Int): Edges = (box.style.border + box.style.padding(if (percent == INDEFINITE) 0 else percent)).let { if (box.legendRoom > 0) it + Edges(0, 0, box.legendRoom, 0) else it }
 
     /** The border box size that [l] asks for on the inline axis, or null for `auto`. */
     suspend fun inlineOf(box: LayoutBox, l: Length, s: Space, bp: Edges, margins: Int): Int? = when (l) {
@@ -125,7 +152,7 @@ internal class Engine(val loop: TreeLoop, val book: FontBook, val source: Conten
 
     /** The border box size that [l] asks for on the block axis without a look at the content, or null. */
     fun blockOf(box: LayoutBox, l: Length, s: Space, bp: Edges): Int? = when (l) {
-        is Length.Fixed, is Length.Percent, is Length.Calc -> l.of(percentBlock(box, s))?.let { if (box.style.isBorderBox) maxOf(it, bp.block) else it.atLeastZero() plusSafe bp.block }
+        is Length.Fixed, is Length.Percent, is Length.Calc -> l.of(percentBlock(box, s))?.let { if (box.style.isBorderBox) maxOf(it, bp.block) else it.atLeastZero() plusSafe (bp.block - box.legendRoom) }
         Length.Stretch -> if (s.block == INDEFINITE) null else maxOf(s.block - box.style.margins(box.direction, s.percentInline.orZero()).block, bp.block)
         else -> null
     }
@@ -168,7 +195,8 @@ internal class Engine(val loop: TreeLoop, val book: FontBook, val source: Conten
     }
     private suspend fun contentNow(box: LayoutBox, s: Space?): MinMax {
         controlWidth(box)?.let { return MinMax(it, it) }
-        return when {
+        val legend = box.legend?.let { outerSizes(it, box.direction) }
+        val own = when {
             box.isReplaced -> replacedContent(box).let { MinMax(it, it) }
             box.style.inner == Inner.FLEX || box.style.inner == Inner.OLD_BOX && box.css.word(P.WEBKIT_LINE_CLAMP) == "none" -> Flex(this, box, OPEN).contentSizes()
             box.style.inner == Inner.GRID -> Grid(this, box, OPEN).contentSizes()
@@ -176,6 +204,7 @@ internal class Engine(val loop: TreeLoop, val book: FontBook, val source: Conten
             box.style.isMultiColumn -> Columns.sizes(this, box, flowSizes(box))
             else -> flowSizes(box)
         }
+        return if (legend != null) own.covering(legend) else own
     }
     private suspend fun flowSizes(box: LayoutBox): MinMax {
         if (box.hasInlineChildren) return InlineSizes(this, box).run()
@@ -240,12 +269,19 @@ internal class Engine(val loop: TreeLoop, val book: FontBook, val source: Conten
 
     /** The size that a picture has of itself, in the zoom of the style. Without any, a box of 300 by 150. */
     fun natural(box: LayoutBox): NaturalSize {
-        val n = if (box.style.containsSize) NaturalSize(0.0, 0.0, null) else if (box.pseudo == "image") source.natural(box.css[P.CONTENT]) else box.element?.let { e ->
+        val n = if (box.style.containsSize) NaturalSize(0.0, 0.0, null) else if (box.pseudo == "symbol") symbol(box) else if (box.pseudo == "image") source.natural(box.css[P.CONTENT]) else box.element?.let { e ->
             val image = box.css[P.CONTENT].takeIf { source.isImage(it) }
             if (image != null) source.natural(image) else source.natural(e)
         }
         val z = box.css.zoom
         return if (n == null) NaturalSize(0.0, 0.0, null) else if (z == 1.0) n else NaturalSize(n.width?.times(z), n.height?.times(z), n.ratio)
+    }
+    /** The size of a disc and the like in front of a list item. It stands on the baseline and is as high as the letters can be. */
+    private fun symbol(box: LayoutBox): NaturalSize {
+        val f = book.font(box.css); val z = box.css.zoom
+        val w = if (box.text.startsWith("disclosure")) f.size * 0.66 / z else ((f.ascent * 2 / 3 + 1) / 2 + 2) / z
+        val h = f.ascent / z
+        return if (box.direction.isVertical) NaturalSize(h, w, null) else NaturalSize(w, h, null)
     }
     /** The ratio of width to height that a box with content of its own keeps, or 0. */
     private fun shapeOf(box: LayoutBox, n: NaturalSize): Double { val own = box.style.aspectRatio; return if (own > 0 && !(box.style.hasAutoRatio && n.ratio != null)) own else n.ratio ?: 0.0 }
@@ -311,14 +347,15 @@ internal class Engine(val loop: TreeLoop, val book: FontBook, val source: Conten
         val c = box.control ?: return null
         if (box.css.word(P.FIELD_SIZING) == "content") return null
         val f = book.font(box.css)
-        val letter = f.primary?.let { it.averageWidth * f.sizeOf(it) } ?: (f.size / 2)
+        val letter = f.primary?.let { it.averageWidth * f.sizeOf(it) }?.let { maxOf(it, floor(it + 0.5)) } ?: (f.size / 2)
         val zoom = box.css.zoom
         return when (c.type) {
             "text" -> kotlin.math.ceil(letter * c.columns + maxOf(0.0, (f.primary?.let { it.widest * f.sizeOf(it) } ?: 0.0).let { floor(it + 0.5) } - letter)).units()
-            "textarea" -> kotlin.math.ceil(letter * c.columns).units() + (if (zoom > 0) 0 else 0)
+            "textarea" -> kotlin.math.ceil(letter * c.columns).units() + (15 * zoom).units()
             "checkbox", "radio" -> (13 * zoom).units()
             "range" -> (129 * zoom).units()
             "color" -> (44 * zoom).units()
+            "file" -> kotlin.math.ceil(34 * (f.primary?.let { it.zeroWidth * f.sizeOf(it) } ?: letter)).units()
             "progress" -> (box.css.fontSize * 10).units()
             "meter" -> (box.css.fontSize * 5).units()
             else -> null
@@ -332,7 +369,7 @@ internal class Engine(val loop: TreeLoop, val book: FontBook, val source: Conten
         return when (c.type) {
             "textarea" -> if (box.css.word(P.FIELD_SIZING) == "content") null else lineHeight(box.css, f) * c.rows
             "text" -> lineHeight(box.css, f)
-            "list" -> c.rows * (f.lineHeight * 64)
+            "list" -> c.rows * (if (box.children.isEmpty()) (f.ascent + f.descent + 1) * 64 else (if (box.children[0].style.isBorderBox) maxOf(lineHeight(box.css, f) + 64, ceil(box.css.fontSize * 1.2 - 0.01).units()) else maxOf(lineHeight(box.css, f), ceil(box.css.fontSize * 1.2 - 0.01).units()) + 64))
             "checkbox", "radio" -> (13 * zoom).units()
             "range" -> (16 * zoom).units()
             "color" -> (23 * zoom).units()

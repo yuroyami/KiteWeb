@@ -40,13 +40,14 @@ internal fun Int.atLeastZero(): Int = if (this < 0) 0 else this
 internal fun Int.shrink(by: Int): Int = if (this == INDEFINITE) INDEFINITE else (this - by).atLeastZero()
 
 /** The four modes of `writing-mode`, and the two sideways ones. */
-internal enum class WritingMode(val isVertical: Boolean, /** Whether blocks go to the left. */ val isFlippedBlocks: Boolean) {
+@InternalKiteWebApi
+public enum class WritingMode(public val isVertical: Boolean, /** Whether blocks go to the left. */ public val isFlippedBlocks: Boolean) {
     HORIZONTAL(false, false), VERTICAL_RL(true, true), VERTICAL_LR(true, false), SIDEWAYS_RL(true, true), SIDEWAYS_LR(true, false);
 
     /** Whether the line runs from bottom to top. */
-    val isFlippedInline get() = this == SIDEWAYS_LR
+    public val isFlippedInline: Boolean get() = this == SIDEWAYS_LR
     /** Whether the top of the letters points to the block start: `vertical-lr` is the one mode where it does not. */
-    val isFlippedLines get() = this == VERTICAL_LR
+    public val isFlippedLines: Boolean get() = this == VERTICAL_LR
 }
 
 // Physical sides, as CSS writes them.
@@ -56,32 +57,33 @@ internal const val BOTTOM = 2
 internal const val LEFT = 3
 
 /** A writing mode and a direction: the way from logical places, which the algorithms use, to places on the page. */
-internal class Direction private constructor(val mode: WritingMode, val isRtl: Boolean) {
-    val isVertical get() = mode.isVertical
-    val blockStart: Int = if (!mode.isVertical) TOP else if (mode.isFlippedBlocks) RIGHT else LEFT
-    val blockEnd: Int = (blockStart + 2) % 4
-    val inlineStart: Int = if (!mode.isVertical) (if (isRtl) RIGHT else LEFT) else if (isRtl != mode.isFlippedInline) BOTTOM else TOP
-    val inlineEnd: Int = (inlineStart + 2) % 4
+@InternalKiteWebApi
+public class Direction private constructor(public val mode: WritingMode, public val isRtl: Boolean) {
+    public val isVertical: Boolean get() = mode.isVertical
+    public val blockStart: Int = if (!mode.isVertical) TOP else if (mode.isFlippedBlocks) RIGHT else LEFT
+    public val blockEnd: Int = (blockStart + 2) % 4
+    public val inlineStart: Int = if (!mode.isVertical) (if (isRtl) RIGHT else LEFT) else if (isRtl != mode.isFlippedInline) BOTTOM else TOP
+    public val inlineEnd: Int = (inlineStart + 2) % 4
     /** The side where the line starts for left-to-right text, whatever the direction is. `float: left` means this side. */
-    val lineLeft: Int = if (isRtl) inlineEnd else inlineStart
+    public val lineLeft: Int = if (isRtl) inlineEnd else inlineStart
 
-    fun width(inline: Int, block: Int): Int = if (isVertical) block else inline
-    fun height(inline: Int, block: Int): Int = if (isVertical) inline else block
-    fun inline(width: Int, height: Int): Int = if (isVertical) height else width
-    fun block(width: Int, height: Int): Int = if (isVertical) width else height
+    public fun width(inline: Int, block: Int): Int = if (isVertical) block else inline
+    public fun height(inline: Int, block: Int): Int = if (isVertical) inline else block
+    public fun inline(width: Int, height: Int): Int = if (isVertical) height else width
+    public fun block(width: Int, height: Int): Int = if (isVertical) width else height
 
     /** The x of a box at ([inline], [block]) with the physical size [w] in a container that is [cw] wide. */
-    fun x(inline: Int, block: Int, w: Int, cw: Int): Int = if (isVertical) { if (blockStart == LEFT) block else cw - block - w } else if (inlineStart == LEFT) inline else cw - inline - w
-    fun y(inline: Int, block: Int, h: Int, ch: Int): Int = if (!isVertical) block else if (inlineStart == TOP) inline else ch - inline - h
-    fun inlineOf(x: Int, y: Int, w: Int, h: Int, cw: Int, ch: Int): Int = when (inlineStart) { LEFT -> x; RIGHT -> cw - x - w; TOP -> y; else -> ch - y - h }
-    fun blockOf(x: Int, y: Int, w: Int, h: Int, cw: Int, ch: Int): Int = when (blockStart) { TOP -> y; LEFT -> x; else -> cw - x - w }
+    public fun x(inline: Int, block: Int, w: Int, cw: Int): Int = if (isVertical) { if (blockStart == LEFT) block else cw - block - w } else if (inlineStart == LEFT) inline else cw - inline - w
+    public fun y(inline: Int, block: Int, h: Int, ch: Int): Int = if (!isVertical) block else if (inlineStart == TOP) inline else ch - inline - h
+    public fun inlineOf(x: Int, y: Int, w: Int, h: Int, cw: Int, ch: Int): Int = when (inlineStart) { LEFT -> x; RIGHT -> cw - x - w; TOP -> y; else -> ch - y - h }
+    public fun blockOf(x: Int, y: Int, w: Int, h: Int, cw: Int, ch: Int): Int = when (blockStart) { TOP -> y; LEFT -> x; else -> cw - x - w }
     /** Whether lines of [other] stand across the lines of this. */
-    fun isAcross(other: Direction) = isVertical != other.isVertical
+    public fun isAcross(other: Direction): Boolean = isVertical != other.isVertical
 
-    companion object {
+    public companion object {
         private val all = Array(WritingMode.entries.size * 2) { Direction(WritingMode.entries[it / 2], it % 2 == 1) }
-        fun of(mode: WritingMode, rtl: Boolean) = all[mode.ordinal * 2 + if (rtl) 1 else 0]
-        val DEFAULT = of(WritingMode.HORIZONTAL, false)
+        public fun of(mode: WritingMode, rtl: Boolean): Direction = all[mode.ordinal * 2 + if (rtl) 1 else 0]
+        public val DEFAULT: Direction = of(WritingMode.HORIZONTAL, false)
     }
 }
 

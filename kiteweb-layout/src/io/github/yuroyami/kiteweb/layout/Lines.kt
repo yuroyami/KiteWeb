@@ -227,12 +227,12 @@ internal class Lines(private val flow: Flow) {
                 }
                 InlineItem.Kind.TAB -> {
                     val w = tab(i, used)
-                    pieces.add(Piece(i, i.start, i.end, w)); used += w; trailing = if (i.box.style.collapse == "break-spaces") 0 else trailing + w; isEmpty = false
+                    pieces.add(Piece(i, i.start, i.end, w)); used += w; trailing = if (i.box.style.let { it.collapse == "break-spaces" || !it.wraps && it.keepsSpaces }) 0 else trailing + w; isEmpty = false
                 }
                 InlineItem.Kind.TEXT -> {
                     val from = off
                     val end = i.end
-                    val hangs = i.box.style.collapse != "break-spaces"
+                    val hangs = i.box.style.let { it.collapse != "break-spaces" && (it.wraps || !it.keepsSpaces) }
                     // Spaces at the start of a line go away where they collapse.
                     var s0 = from
                     if (isEmpty && !i.box.style.keepsSpaces) while (s0 < end && c.text[s0] == ' ') s0++
@@ -447,8 +447,8 @@ internal class Lines(private val flow: Flow) {
     private val atoms = HashMap<Piece, Int>()
     private fun atomAscent(b: LayoutBox, f: BoxFragment, m: Edges, height: Int): Int {
         val central = d.isVertical && box.css.word(P.TEXT_ORIENTATION) != "sideways"
-        val own = if (b.direction.isAcross(d) || b.style.containsLayout) INDEFINITE else if (b.style.inner == Inner.FLOW_ROOT || b.style.inner == Inner.FLOW) (if (b.style.scrolls && b.control == null) INDEFINITE else if (f.lastBaseline != INDEFINITE) f.lastBaseline else INDEFINITE) else f.firstBaseline
-        if (own == INDEFINITE) return if (central) height - height / 2 else if (b.control != null && b.control!!.type.let { it == "checkbox" || it == "radio" }) height - m.blockEnd else height
+        val own = if (b.direction.isAcross(d) || b.style.containsLayout) INDEFINITE else if (b.style.inner == Inner.FLOW_ROOT || b.style.inner == Inner.FLOW) (if (b.style.scrolls && b.control == null || b.control?.type == "textarea") INDEFINITE else if (f.lastBaseline != INDEFINITE) f.lastBaseline else INDEFINITE) else f.firstBaseline
+        if (own == INDEFINITE) return if (central) height - height / 2 else if (b.control != null && b.control!!.type.let { it == "checkbox" || it == "radio" || it == "range" }) height - m.blockEnd else height
         return m.blockStart + own
     }
 
@@ -741,7 +741,7 @@ internal class InlineSizes(private val e: Engine, private val box: LayoutBox) {
                     if (from > 0 && from == i.start && c.breaks[from]) endWord()
                     isStart = false
                     fun up(a: Int, b: Int) = ceil(i.advance(a - i.start, b - i.start) * 64 - 0.0001).toInt()
-                    val hangs = i.box.style.collapse != "break-spaces"
+                    val hangs = i.box.style.let { it.collapse != "break-spaces" && (it.wraps || !it.keepsSpaces) }
                     fun space(a: Int, b: Int): Int { if (!hangs) return 0; var x = b; while (x > a && c.text[x - 1] == ' ') x--; return if (x == b) 0 else up(x, b) }
                     val w = up(from, i.end)
                     val s = space(from, i.end)

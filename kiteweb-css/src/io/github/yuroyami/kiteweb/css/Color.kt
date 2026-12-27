@@ -58,6 +58,8 @@ public class CssColor(
         return (byte(alpha) shl 24) or (byte(o.a) shl 16) or (byte(o.b) shl 8) or byte(o.c)
     }
 
+    /** The color on the way from this one to [other], [t] from 0 to 1, in [space] and with the alpha multiplied in. */
+    public fun mix(other: CssColor, t: Double, space: ColorSpace, hue: String = "shorter"): CssColor = ColorMath.mix(this, other, t, space, hue)
     public fun withAlpha(alpha: Double): CssColor = CssColor(space, a, b, c, alpha, isLegacy)
     /** hsl and hwb become sRGB, but not when a channel is `none`, because sRGB has no place for that. */
     internal fun old() = if ((space == ColorSpace.HSL || space == ColorSpace.HWB) && !a.isNaN() && !b.isNaN() && !c.isNaN()) to(ColorSpace.SRGB) else this

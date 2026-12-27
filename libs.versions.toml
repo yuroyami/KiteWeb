@@ -4,8 +4,10 @@ kotlinxSerialization = "1.13.0"
 kitefont = "0.1.0"
 archivekodec = "0.2.0"
 imagekodec = "0.5.0"
+kitecanvas = "0.4.0"
 
 [libraries]
+kitecanvas-vector = { module = "io.github.yuroyami:kitecanvas-vector", version.ref = "kitecanvas" }
 imagekodec = { module = "io.github.yuroyami:imagekodec", version.ref = "imagekodec" }
 archivekodec = { module = "io.github.yuroyami:archivekodec", version.ref = "archivekodec" }
 kitefont = { module = "io.github.yuroyami:kitefont", version.ref = "kitefont" }

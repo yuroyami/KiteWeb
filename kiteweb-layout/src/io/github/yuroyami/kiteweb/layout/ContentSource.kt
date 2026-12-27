@@ -23,5 +23,8 @@ public interface ContentSource {
     /** The text that a control shows, such as the value of an `input`, or null for none. */
     public fun controlText(e: KiteElement): String? = null
 
+    /** Whether [controlText] is a hint and not the value. */
+    public fun isHint(e: KiteElement): Boolean = false
+
     public companion object { private val REPLACED = setOf("img", "video", "canvas", "iframe", "embed", "object", "audio", "input") }
 }

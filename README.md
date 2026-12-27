@@ -10,7 +10,7 @@ direction and review of its author.</sub>
 
 ## State
 
-KiteWeb is being built, and nothing is published to Maven Central. It runs pages with their scripts, and it cannot draw them yet. The composable that shows
+KiteWeb is being built, and nothing is published to Maven Central. It runs pages with their scripts and draws them into bitmaps, and there is no view yet. The composable that shows
 a page will be named `KiteWebView`.
 
 | Module | What works |
@@ -21,6 +21,7 @@ a page will be named `KiteWebView`.
 | `kiteweb-script` | QuickJS in a cage: one block of memory that scripts cannot leave |
 | `kiteweb-protocol` | the messages between a page and the app around it |
 | `kiteweb-layout` | boxes, lines, flex, grid, tables, columns and fonts: styled elements become boxes with a size and a place |
+| `kiteweb-paint` | drawing: display lists, SVG, form controls, filters, hit tests, and a rasterizer in plain Kotlin |
 | `kiteweb-testkit` | what the tests share, such as the fonts of the system; JVM only so far |
 | `kiteweb-engine` | a page without a view: scripts, style sheets, events, timers, fetch, forms, custom elements, frames, pictures, network fonts, and the sizes that scripts read |
 

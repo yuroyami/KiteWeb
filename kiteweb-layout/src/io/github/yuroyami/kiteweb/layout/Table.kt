@@ -1,5 +1,6 @@
 package io.github.yuroyami.kiteweb.layout
 
+import io.github.yuroyami.kiteweb.base.InternalKiteWebApi
 import io.github.yuroyami.kiteweb.css.*
 
 /** The borders that a table with joined borders gives to a cell, and the mark for rows, which have none. */
@@ -9,10 +10,12 @@ internal class CellEdges(val border: Edges, val key: Int) {
 }
 
 /** One line of a table with joined borders: the style that won and the side of it. */
-internal class JoinedEdge(val width: Int, val style: String, val source: ComputedStyle, val side: Int, val rank: Int)
+@InternalKiteWebApi
+public class JoinedEdge internal constructor(public val width: Int, public val style: String, public val source: ComputedStyle, public val side: Int, public val rank: Int)
 
 /** What the painter has to know about a table: the box around the cells, without the captions, and the joined borders. */
-internal class TableExtra(val gridTop: Int, val gridHeight: Int, val columns: IntArray, val rows: IntArray, /** `across[row][column]`: above a row; the last is below the table. */ val across: Array<Array<JoinedEdge?>>?, /** `along[row][column]`: before a column. */ val along: Array<Array<JoinedEdge?>>?)
+@InternalKiteWebApi
+public class TableExtra internal constructor(public val gridTop: Int, public val gridHeight: Int, public val columns: IntArray, public val rows: IntArray, /** `across[row][column]`: above a row; the last is below the table. */ public val across: Array<Array<JoinedEdge?>>?, /** `along[row][column]`: before a column. */ public val along: Array<Array<JoinedEdge?>>?)
 
 /** A table (CSS Tables 3): the sizes of columns by what the cells ask for, then the heights of rows. */
 internal class Table(e: Engine, box: LayoutBox, s: Space) : Frame(e, box, s) {

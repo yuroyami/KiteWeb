@@ -1,5 +1,6 @@
 package io.github.yuroyami.kiteweb.layout
 
+import io.github.yuroyami.kiteweb.base.InternalKiteWebApi
 import io.github.yuroyami.kiteweb.css.*
 
 /** A size as a style gives it. */
@@ -55,8 +56,10 @@ internal sealed class Length {
 }
 
 internal enum class Inner { FLOW, FLOW_ROOT, FLEX, GRID, TABLE, RUBY, OLD_BOX, MATH, }
-internal enum class Role { NONE, TABLE_CELL, TABLE_ROW, TABLE_ROW_GROUP, TABLE_HEADER_GROUP, TABLE_FOOTER_GROUP, TABLE_COLUMN, TABLE_COLUMN_GROUP, TABLE_CAPTION, RUBY_BASE, RUBY_TEXT }
-internal enum class Position { STATIC, RELATIVE, STICKY, ABSOLUTE, FIXED }
+@InternalKiteWebApi
+public enum class Role { NONE, TABLE_CELL, TABLE_ROW, TABLE_ROW_GROUP, TABLE_HEADER_GROUP, TABLE_FOOTER_GROUP, TABLE_COLUMN, TABLE_COLUMN_GROUP, TABLE_CAPTION, RUBY_BASE, RUBY_TEXT }
+@InternalKiteWebApi
+public enum class Position { STATIC, RELATIVE, STICKY, ABSOLUTE, FIXED }
 internal enum class Overflow { VISIBLE, HIDDEN, CLIP, SCROLL, AUTO }
 
 /** Where items stand in the space that is left: the values of `align-*` and `justify-*`. */

@@ -89,6 +89,7 @@ internal class Window(val page: Page, document: KiteDocument, var name: String, 
     /** The boxes of the present document. */
     lateinit var geometry: Geometry
         private set
+    val painting: Painting by lazy { Painting(this) }
 
     /** The size of the window in CSS pixels. */
     var size: Pair<Double, Double> = 300.0 to 150.0

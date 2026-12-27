@@ -84,7 +84,7 @@ class WptTest {
             text.append("# Made by WptTest. A line with a file gives what passed, the lines below it what did not.\n")
             for (r in results) {
                 text.append("${r.name} ${r.passed}/${r.total}${r.problem?.let { " [${it.take(400)}]" } ?: ""}\n")
-                for ((name, message) in r.failed.take(MAX)) text.append("  - ${name.take(150)}: ${message.take(200)}\n")
+                for ((name, message) in r.failed.take(MAX)) text.append("  - ${name.take(150)}: ${message.take(LENGTH)}\n")
                 if (r.failed.size > MAX) text.append("  - and ${r.failed.size - MAX} more\n")
             }
             File(out, folder.replace('/', '-') + ".txt").writeText(text.toString())
@@ -97,5 +97,6 @@ class WptTest {
 
         /** How many failed tests of a file the results name. */
         val MAX = System.getenv("KITEWEB_WPT_LINES")?.toInt() ?: 3
+        val LENGTH = System.getenv("KITEWEB_WPT_LENGTH")?.toInt() ?: 200
     }
 }
