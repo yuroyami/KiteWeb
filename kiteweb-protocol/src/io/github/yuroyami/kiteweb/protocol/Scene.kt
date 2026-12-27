@@ -105,7 +105,7 @@ public class Scene(public val spaces: List<SceneSpace>, public val rules: List<S
     }
 }
 
-/** A place where a finger can do something else than scroll: 1 a script may stop the scroll, 2 no scrolling sideways, 4 none up and down, 8 no zoom. */
+/** A place where a finger can do something else than scroll: 1 a script may stop the scroll, 2 no scrolling sideways, 4 none up and down, 8 no zoom, and the ways in which no scroll can begin: 16 to the left, 32 to the right, 64 up, 128 down. */
 @InternalKiteWebApi
 public class SceneRegion(public val space: Int, public val box: SceneShape.Box, public val flags: Int)
 

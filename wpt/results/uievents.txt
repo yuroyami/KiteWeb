@@ -1,4 +1,4 @@
-# uievents of the Web Platform Tests: 143 of 228 tests in 67 files pass. 38 files are clean, 6 gave no result.
+# uievents of the Web Platform Tests: 267 of 280 tests in 71 files pass. 58 files are clean, 6 gave no result.
 # Made by WptTest. A line with a file gives what passed, the lines below it what did not.
 uievents/click/auxclick_event.html 3/3
 uievents/click/click_event_target_child_parent.html 1/1
@@ -7,19 +7,13 @@ uievents/click/click_events_on_input.html 1/1
 uievents/click/contextmenu_event.html 1/1
 uievents/click/dblclick_event_mouse.html 1/1
 uievents/click/dblclick_event_on_text_control_inputs.html 1/1
-uievents/constructors/event-getmodifierstate.html 10/16
-  - KeyboardEvent.getModifierState('AltGraph') reflects modifierAltGraph in isolation: assert_true: AltGraph should be active expected true got false
-  - KeyboardEvent.getModifierState('CapsLock') reflects modifierCapsLock in isolation: assert_true: CapsLock should be active expected true got false
-  - KeyboardEvent.getModifierState() reports every modifier when all are set: assert_true: AltGraph should be active expected true got false
-  - and 3 more
-uievents/constructors/inputevent-constructor.html 6/7
-  - InputEvent constructor with InputEventInit where targetRanges has one item: assert_array_equals: .getTargetRanges() lengths differ, expected array [object "[object StaticRange]"] length 1, got [] length 0
+uievents/constructors/event-getmodifierstate.html 16/16
+uievents/constructors/inputevent-constructor.html 7/7
 uievents/focusevents/blur-relatedTarget.html 2/2
 uievents/focusevents/focus-relatedTarget-detached.html 2/4
   - Moving focus when blur listener adopts old focused element into a detached document: assert_equals: relatedTarget should be null since old element is in a detached document expected null but got Element node <button>A</button>
   - Dispatching synthetic FocusEvent, MouseEvent, PointerEvent with target and relatedTarget in the same detached document: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'.
-uievents/getModifierState.html 6/7
-  - getModifierState true: assert_equals: expected true but got false
+uievents/getModifierState.html 7/7
 uievents/historical.html 2/2
 uievents/idlharness.window.html 0/1
   - idl_test setup: promise_test: Unhandled rejection with value: object "ReferenceError: WebIDL2 is not defined"
@@ -29,63 +23,34 @@ uievents/interface/keyboard-click-event.html 4/4
 uievents/keyboard/keyboardevent-composed.html 3/3
 uievents/keyboard/keyboardevent-legacy.html 1/1
 uievents/keyboard/keydown-input-events.html 2/2
-uievents/keyboard/keypress-not-fired-for-modifier-shortcuts.html 1/2
-  - keypress must be dispatched for a plain key: assert_true: expected true got false
-uievents/keyboard/modifier-keys-combinations.html 1/4
-  - Check sending "Control + y" key combination: assert_equals: expected false but got true
-  - Check sending "Alt + y" key combination: assert_equals: expected false but got true
-  - Check sending "Meta + y" key combination: assert_equals: expected false but got true
-uievents/keyboard/modifier-keys.html 1/4
-  - Check sending Control key: assert_equals: expected false but got true
-  - Check sending Alt key: assert_equals: expected false but got true
-  - Check sending Meta key: assert_equals: expected false but got true
+uievents/keyboard/keypress-not-fired-for-modifier-shortcuts.html 2/2
+uievents/keyboard/modifier-keys-combinations.html 4/4
+uievents/keyboard/modifier-keys.html 4/4
 uievents/legacy-domevents-tests/approved/dispatchEvent.click.checkbox.html 2/2
 uievents/legacy-domevents-tests/approved/stopImmediatePropagation.effect.html 1/1
 uievents/legacy-domevents-tests/approved/stopPropagation.deferred.effect.html 1/1
 uievents/legacy-domevents-tests/submissions/Microsoft/converted/EventListener.dispatch.new.event.html 1/1
-uievents/legacy/Event-subclasses-init.html 0/4
-  - Call initUIEvent without parameters: assert_equals: expected 1 but got 2
-  - Call initMouseEvent without parameters: assert_equals: expected 1 but got 2
-  - Call initKeyboardEvent without parameters: assert_equals: expected 1 but got 2
-  - and 1 more
+uievents/legacy/Event-subclasses-init.html 4/4
 uievents/mouse/attributes.html 1/1
-uievents/mouse/cancel-mousedown-in-subframe.html 0/2 [timeout]
-  - Child frame receives mousedown/mouseup when mousedown is not-canceled: Test timed out
-  - Child frame receives mousedown/mouseup when mousedown is canceled: 
-uievents/mouse/layer-coords-transform.html 0/2
-  - layer-coords-transform: assert_equals: layerX expected 200 but got 0
-  - layer-coords-transform 1: assert_equals: layerX expected 438 but got 0
-uievents/mouse/layout_change_should_fire_mouseover.html 0/1
-  - Tests that the mouseover event is fired and the element has a hover effect when the element underneath the mouse cursor is changed.: assert_equals: expected "mouseover,mouseenter" but got ""
-uievents/mouse/mouse_boundary_events_after_removing_last_over_element.html 0/2
-  - After removing the last over element, redundant mouseenter events should not be fired on the ancestors: assert_equals: expected "mouseover@div#parent, mouseout@div#parent, mouseleave@div#parent, mouseleave@div#grandparent, mouseover@body, mousemove@body" but got "mouseover@body, mouseenter@body, mousemo
-  - After removing the root element in the shadow under the cursor, mouseleave events should be targeted outside the shadow, but redundant mouseenter even: assert_equals: expected "mouseover@div#shadowHost, mouseout@div#shadowHost, mouseleave@div#shadowHost, mouseleave@div#containerOfShadowHost, mouseover@body, mousemove@body" but got "mouseover@body, mo
-uievents/mouse/mouse_boundary_events_modifier_no_mouse_movement.html 0/2
-  - Test undefined of mouse boundary events (modifiers are changed before move): promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'toUpperCase' of undefined"
-  - Test undefined of mouse boundary events (modifiers are changed after move): promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'toUpperCase' of undefined"
-uievents/mouse/mouse_boundary_events_on_image_map.html 0/8
-  - mouse boundary events when simple over/out: assert_equals: expected "[mouseover@area#area1-1, mouseenter@div#container, mouseenter@map#map1, mouseenter@area#area1-1, mousemove@area#area1-1, mouseout@area#area1-1, mouseleave@area#area1-1, mousel
-  - mouse boundary events when moved from an <area> to the same <area> shared by another <img>: assert_equals: expected "[mouseover@area#area1-1, mouseenter@div#container, mouseenter@map#map1, mouseenter@area#area1-1, mousemove@area#area1-1, mousemove@area#area1-1, mouseout@area#area1-1, mousele
-  - mouse boundary events when the <area> is resized: assert_equals: expected "[mouseover@area#area1-1, mouseenter@div#container, mouseenter@map#map1, mouseenter@area#area1-1, mousemove@area#area1-1, mouseout@area#area1-1, mouseleave@area#area1-1, mousel
-  - and 5 more
+uievents/mouse/cancel-mousedown-in-subframe.html 2/2
+uievents/mouse/layer-coords-transform.html 2/2
+uievents/mouse/layout_change_should_fire_mouseover.html 1/1
+uievents/mouse/mouse_boundary_events_after_removing_last_over_element.html 2/2
+uievents/mouse/mouse_boundary_events_modifier_no_mouse_movement.html?Shift 6/6
+uievents/mouse/mouse_boundary_events_modifier_no_mouse_movement.html?Control 6/6
+uievents/mouse/mouse_boundary_events_modifier_no_mouse_movement.html?Alt 6/6
+uievents/mouse/mouse_boundary_events_modifier_no_mouse_movement.html?Meta 6/6
+uievents/mouse/mouse_boundary_events_on_image_map.html 8/8
 uievents/mouse/mouse_buttons_back_forward.html 1/1
 uievents/mouse/mouseenter-mouseleave-on-drag.html 3/3
 uievents/mouse/mouseevent-constructor-button-range.html 59/59
 uievents/mouse/mouseevent_move_button.html 1/1
-uievents/mouse/mousemove-action-interpolation.html 0/1
-  - Mousemove should transition smoothly over specified duration: assert_greater_than: Should have more than 10 mousemove events over 500ms expected a number greater than 10 but got 2
-uievents/mouse/mousemove_after_mouseover_target_removed.html 0/4
-  - "mousemove" should be fired on the parent of "mouseover" target which was removed at "mouseover": assert_equals: expected (object) Element node <div id="parent" style="width: 32px; height: 32px;">     ... but got (undefined) undefined
-  - "mousemove" should be fired on the parent of "mouseover" target which was replaced at "mouseover" (rather than new child): assert_equals: expected (object) Element node <div id="parent" style="width: 32px; height: 32px;">     ... but got (undefined) undefined
-  - "mousemove" should be fired on the grandparent of "mouseover" target which was removed at "mouseover" with the parent: assert_equals: expected (object) Element node <div id="grandparent" style="width: 32px; height: 32px;">... but got (undefined) undefined
-  - and 1 more
+uievents/mouse/mousemove-action-interpolation.html 1/1
+uievents/mouse/mousemove_after_mouseover_target_removed.html 4/4
 uievents/mouse/mousemove_prevent_default_action.html 1/2
   - dragstart event firing when mousemove event is prevented: assert_equals: received events expected "mousedown,dragstart" but got "mousedown"
-uievents/mouse/mouseover-at-removing-mousedown-target.html 0/30
-  - mouseover should be fired before mouseup if mousedown target is removed (0): assert_equals: mouseover should be fired before mouseup if mousedown target is removed (0) expected "mousedown@div#child,mouseover@div#parent,mouseup@div#parent" but got "mousedown@div#child,mouseup@d
-  - mouseover should be fired before mouseup if mousedown target is removed (1): assert_equals: mouseover should be fired before mouseup if mousedown target is removed (1) expected "mousedown@div#child,mouseover@div#parent,mouseup@div#parent" but got "mousedown@div#child,mouseup@d
-  - mouseover should be fired before mouseup if mousedown target is removed (2): assert_equals: mouseover should be fired before mouseup if mousedown target is removed (2) expected "mousedown@div#child,mouseover@div#parent,mouseup@div#parent" but got "mousedown@div#child,mouseup@d
-  - and 27 more
+uievents/mouse/mouseover-at-removing-mousedown-target.html?duration=16 30/30
+uievents/mouse/mouseover-at-removing-mousedown-target.html?duration=42 30/30
 uievents/order-of-events/focus-events/focus-automated-blink-webkit.html 0/2 [timeout]
   - Focus-related events should fire in the correct order (same DocumentOwner): assert_array_equals: Focus-related events should fire at the correct time relative to actual focus changes expected property 2 to be "body" but got "b" (expected array ["a", "a", "body", "body", "b", 
   - Focus-related events should fire in the correct order (different DocumentOwner): 
@@ -105,11 +70,11 @@ uievents/order-of-events/mouse-events/mouseover-out.html 1/1
 uievents/order-of-events/mouse-events/wheel-basic.html 1/1
 uievents/order-of-events/mouse-events/wheel-multiple-sources-deadlock.html 1/1
 uievents/order-of-events/mouse-events/wheel-scrolling.html 1/1
-uievents/textInput/api.html 4/9
+uievents/textInput/api.html 5/9
   - No constructor: assert_throws_js: function "() => {     new TextEvent('textInput');   }" did not throw
-  - document.CreateEvent('TextEvent') prototype chain: assert_equals: expected object "[object TextEvent]" but got object "[object CompositionEvent]"
   - initTextEvent('foo'): not a function
-  - and 2 more
+  - initTextEvent('foo', true, true, window, 'bar'): not a function
+  - and 1 more
 uievents/textInput/backspace.html 0/0 [error: Uncaught SyntaxError: invalid property name]
 uievents/textInput/basic.html 0/0 [error: Uncaught SyntaxError: invalid property name]
 uievents/textInput/delete-selection.html 0/0 [error: Uncaught SyntaxError: invalid property name]

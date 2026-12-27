@@ -1,0 +1,1359 @@
+# html/semantics/forms of the Web Platform Tests: 3224 of 5258 tests in 524 files pass. 181 files are clean, 4 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+html/semantics/forms/attributes-common-to-form-controls/dirname-ltr.html 2/2
+html/semantics/forms/attributes-common-to-form-controls/dirname-only-if-applies.html 2/4
+  - Submit input element directionality to FormData, if dirname applies.: assert_equals: Submit ltr for input type=submit expected (string) "ltr" but got (object) null
+  - Submit input element directionality, if dirname applies.: assert_equals: Submit ltr for input type=submit expected (string) "ltr" but got (object) null
+html/semantics/forms/attributes-common-to-form-controls/dirname-rtl-auto.html 0/2
+  - submit input element directionality: assert_equals: expected "rtl" but got "ltr"
+  - submit textarea element directionality: assert_equals: expected "rtl" but got "ltr"
+html/semantics/forms/attributes-common-to-form-controls/dirname-rtl-inherited.html 0/2
+  - submit input element directionality: assert_equals: expected "rtl" but got "ltr"
+  - submit textarea element directionality: assert_equals: expected "rtl" but got "ltr"
+html/semantics/forms/attributes-common-to-form-controls/disabled-elements-01.html 16/16
+html/semantics/forms/attributes-common-to-form-controls/formAction_document_address.html 0/8
+  - Check if button.formAction is the document's address when formaction content attribute is missing: assert_equals: expected "http://web-platform.test:8000/html/semantics/forms/attributes-common-to-form-controls/formAction_document_address.html" but got ""
+  - Check if input.formAction is the document's address when formaction content attribute is missing: assert_equals: expected "http://web-platform.test:8000/html/semantics/forms/attributes-common-to-form-controls/formAction_document_address.html" but got ""
+  - Check if button.formAction is the document's address when formaction content attribute value is empty string: assert_equals: expected "http://web-platform.test:8000/html/semantics/forms/attributes-common-to-form-controls/formAction_document_address.html" but got ""
+  - and 5 more
+html/semantics/forms/attributes-common-to-form-controls/formaction.html 2/8
+  - formAction on button support: assert_equals: expected "http://www.example.com/" but got ""
+  - formAction on input support: assert_equals: expected "http://www.example.com/" but got ""
+  - formaction absolute URL value on input reflects correct value after being updated by the DOM: assert_equals: expected "http://www.example.com/page2.html" but got ""
+  - and 3 more
+html/semantics/forms/constraints/form-validation-checkValidity.html 118/130
+  - [INPUT in URL status] suffering from a pattern mismatch: assert_false: The checkValidity method should be false. expected false got true
+  - [INPUT in URL status] suffering from a pattern mismatch (in a form): assert_false: The checkValidity method of the element's form owner should return false. expected false got true
+  - [INPUT in DATETIME-LOCAL status] suffering from a step mismatch: assert_false: The checkValidity method should be false. expected false got true
+  - and 9 more
+html/semantics/forms/constraints/form-validation-reportValidity.html 118/130
+  - [INPUT in URL status] suffering from a pattern mismatch: assert_false: The reportValidity method should be false. expected false got true
+  - [INPUT in URL status] suffering from a pattern mismatch (in a form): assert_false: The reportValidity method of the element's form owner should return false. expected false got true
+  - [INPUT in DATETIME-LOCAL status] suffering from a step mismatch: assert_false: The reportValidity method should be false. expected false got true
+  - and 9 more
+html/semantics/forms/constraints/form-validation-validate.html 8/8
+html/semantics/forms/constraints/form-validation-validity-badInput.html 11/11
+html/semantics/forms/constraints/form-validation-validity-customError.html 8/8
+html/semantics/forms/constraints/form-validation-validity-patternMismatch.html 73/85
+  - [INPUT in TEXT status] The pattern attribute tries to escape a group: assert_false: The validity.patternMismatch should be false. expected false got true
+  - [INPUT in SEARCH status] The pattern attribute tries to escape a group: assert_false: The validity.patternMismatch should be false. expected false got true
+  - [INPUT in TEL status] The pattern attribute tries to escape a group: assert_false: The validity.patternMismatch should be false. expected false got true
+  - and 9 more
+html/semantics/forms/constraints/form-validation-validity-rangeOverflow-weekmonth.html 15/19
+  - [INPUT in MONTH status] The max attribute is an invalid month string: assert_false: The validity.rangeOverflow should be false. expected false got true
+  - [INPUT in MONTH status] The value attribute is greater than max attribute(Year is 10000 should be valid): assert_true: The validity.rangeOverflow should be true. expected true got false
+  - [INPUT in WEEK status] The max attribute is an invalid week string: assert_false: The validity.rangeOverflow should be false. expected false got true
+  - and 1 more
+html/semantics/forms/constraints/form-validation-validity-rangeOverflow.html 40/49
+  - [INPUT in DATETIME-LOCAL status] The max attribute is an invalid local date time string: assert_false: The validity.rangeOverflow should be false. expected false got true
+  - [INPUT in DATETIME-LOCAL status] The value is an invalid local date time string(hour is greater than 23): assert_false: The validity.rangeOverflow should be false. expected false got true
+  - [INPUT in DATETIME-LOCAL status] The value is greater than max(Year is 10000 should be valid): assert_true: The validity.rangeOverflow should be true. expected true got false
+  - and 6 more
+html/semantics/forms/constraints/form-validation-validity-rangeUnderflow-weekmonth.html 15/19
+  - [INPUT in MONTH status] The min attribute is an invalid month string: assert_false: The validity.rangeUnderflow should be false. expected false got true
+  - [INPUT in MONTH status] The value attribute is less than min attribute(Year is 10000 should be valid): assert_true: The validity.rangeUnderflow should be true. expected true got false
+  - [INPUT in WEEK status] The min attribute is an invalid week string: assert_false: The validity.rangeUnderflow should be false. expected false got true
+  - and 1 more
+html/semantics/forms/constraints/form-validation-validity-rangeUnderflow.html 40/47
+  - [INPUT in DATETIME-LOCAL status] The min attribute is an invalid local date time string: assert_false: The validity.rangeUnderflow should be false. expected false got true
+  - [INPUT in DATETIME-LOCAL status] The value is an invalid local date time string(hour is greater than 23): assert_false: The validity.rangeUnderflow should be false. expected false got true
+  - [INPUT in DATETIME-LOCAL status] The value is less than min(Year is 10000 should be valid): assert_true: The validity.rangeUnderflow should be true. expected true got false
+  - and 4 more
+html/semantics/forms/constraints/form-validation-validity-stepMismatch.html 22/28
+  - [INPUT in DATE status] The value must mismatch the step: assert_true: The validity.stepMismatch should be true. expected true got false
+  - [INPUT in MONTH status] The value must mismatch the step: assert_true: The validity.stepMismatch should be true. expected true got false
+  - [INPUT in WEEK status] The value must mismatch the step: assert_true: The validity.stepMismatch should be true. expected true got false
+  - and 3 more
+html/semantics/forms/constraints/form-validation-validity-textarea-defaultValue.html 2/5
+  - User keystrokes should trigger validation: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Setting textarea.defaultValue from the input event handler should trigger validation: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Calling textarea.replaceChildren() from the input event handler should trigger validation: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/constraints/form-validation-validity-tooLong.html 63/63
+html/semantics/forms/constraints/form-validation-validity-tooShort.html 63/63
+html/semantics/forms/constraints/form-validation-validity-typeMismatch.html 11/11
+html/semantics/forms/constraints/form-validation-validity-valid-weekmonth.html 4/8
+  - [INPUT in MONTH status] validity.valid must be false if validity.stepMismatch is true: assert_false: The validity.valid should be false. expected false got true
+  - [INPUT in MONTH status] validity.valid must be false if validity.valueMissing is true: assert_true: The validity.valid should be true, when control is disabled. expected true got false
+  - [INPUT in WEEK status] validity.valid must be false if validity.stepMismatch is true: assert_false: The validity.valid should be false. expected false got true
+  - and 1 more
+html/semantics/forms/constraints/form-validation-validity-valid.html 20/35
+  - [INPUT in TEXT status] validity.valid must be false if validity.valueMissing is true: assert_true: The validity.valid should be true, when control is disabled. expected true got false
+  - [INPUT in SEARCH status] validity.valid must be false if validity.valueMissing is true: assert_true: The validity.valid should be true, when control is disabled. expected true got false
+  - [INPUT in TEL status] validity.valid must be false if validity.valueMissing is true: assert_true: The validity.valid should be true, when control is disabled. expected true got false
+  - and 12 more
+html/semantics/forms/constraints/form-validation-validity-valueMissing-weekmonth.html 7/19
+  - [INPUT in MONTH status] The value attribute is a number(1234567): assert_false: The validity.valueMissing should be false, when control is disabled. expected false got true
+  - [INPUT in MONTH status] The value attribute is a Date object: assert_false: The validity.valueMissing should be false, when control is disabled. expected false got true
+  - [INPUT in MONTH status] Invalid month string(2000-99): assert_false: The validity.valueMissing should be false, when control is disabled. expected false got true
+  - and 9 more
+html/semantics/forms/constraints/form-validation-validity-valueMissing.html 45/80
+  - [INPUT in TEXT status] The value is empty and required is true: assert_false: The validity.valueMissing should be false, when control is disabled. expected false got true
+  - [INPUT in SEARCH status] The value is empty and required is true: assert_false: The validity.valueMissing should be false, when control is disabled. expected false got true
+  - [INPUT in TEL status] The value is empty and required is true: assert_false: The validity.valueMissing should be false, when control is disabled. expected false got true
+  - and 32 more
+html/semantics/forms/constraints/form-validation-willValidate-datalist.html 0/17
+  - Test input element with text type: assert_false: The willValidate attribute should be false if element has datalist parent. expected false got true
+  - Test input element with search type: assert_false: The willValidate attribute should be false if element has datalist parent. expected false got true
+  - Test input element with tel type: assert_false: The willValidate attribute should be false if element has datalist parent. expected false got true
+  - and 14 more
+html/semantics/forms/constraints/form-validation-willValidate.html 56/73
+  - [INPUT in TEXT status] The willValidate attribute must be false if it has a datalist ancestor: assert_false: The willValidate attribute should be false. expected false got true
+  - [INPUT in SEARCH status] The willValidate attribute must be false if it has a datalist ancestor: assert_false: The willValidate attribute should be false. expected false got true
+  - [INPUT in TEL status] The willValidate attribute must be false if it has a datalist ancestor: assert_false: The willValidate attribute should be false. expected false got true
+  - and 14 more
+html/semantics/forms/constraints/input-maxlength-emoji.html 0/1
+  - Emoji gets truncated due to maxlength attribute: assert_equals: expected "👨‍👩‍👧‍" but got ""
+html/semantics/forms/constraints/input-number-validity-dynamic-value-no-change.html 0/1
+  - number input number validation is updated correctly after value attribute change which doesn't change input value: assert_true: Input should be invalid because step base is @value expected true got false
+html/semantics/forms/constraints/input-pattern-dynamic-value.html 0/1
+  - input validation is updated after pattern attribute change: assert_true: expected true got false
+html/semantics/forms/constraints/inputwillvalidate.html 2/2
+html/semantics/forms/constraints/radio-group-valueMissing.html 0/2
+  - valueMissing is true for all group members when checked group member is removed: assert_equals: expected true but got false
+  - valueMissing is false for all group members when any group member is checked: assert_equals: expected true but got false
+html/semantics/forms/constraints/radio-valueMissing.html 4/6
+  - One of the radios is required, but none checked: assert_true: The radio4.validity.valueMissing should be true expected true got false
+  - One of the radios is required and disabled, but none checked: assert_true: The radio11.validity.valueMissing should be true expected true got false
+html/semantics/forms/constraints/using-form-attribute.html 1/1
+html/semantics/forms/customizable-combobox/customizable-combobox-option-attributes.html 0/1
+  - Choosing options with value and label attributes.: assert_true: Datalist should open after focusing input. expected true got false
+html/semantics/forms/form-control-infrastructure/association.window.html 1/1
+html/semantics/forms/form-control-infrastructure/form-attribute-tree-mutations.html 3/8
+  - Removing a form's ancestor resets form owners in both resulting trees: not a function
+  - Removing a form's ancestor from a shadow tree resets form owners in both resulting trees: not a function
+  - Inserting and removing a non-form ID match updates form owners in a shadow tree: not a function
+  - and 2 more
+html/semantics/forms/form-control-infrastructure/form-named-items-non-descendant.html 1/4
+  - Elements the parser associates with a form that isn't their ancestor are added to the form's named items after a lookup: assert_equals: expected (object) Element node <img name="pic"></img> but got (undefined) undefined
+  - Renaming an img associated with a form that isn't its ancestor updates the form's named items: assert_equals: expected (object) Element node <img name="pic"></img> but got (undefined) undefined
+  - Removing an img associated with a form that isn't its ancestor removes it from the form's named items: assert_equals: expected (object) Element node <img name="pic"></img> but got (undefined) undefined
+html/semantics/forms/form-control-infrastructure/form-removal-resets-form-owner.html 1/12
+  - Removing a form resets the form owner of parser-associated controls that stay in the document: assert_equals: input is associated with the form by the parser expected Element node <form id="remove-form"></form> but got null
+  - Reinserting a removed form does not restore the association: assert_equals: expected Element node <form id="reinsert-form"></form> but got null
+  - Moving a form elsewhere with appendChild() resets the form owner of controls it leaves behind: assert_equals: expected Element node <form id="append-form"></form> but got null
+  - and 8 more
+html/semantics/forms/form-control-infrastructure/form.html 15/17
+  - label-in-table-with-control.form: assert_equals: Sanity check: label.control.form expected Element node <form id="form3"></form> but got null
+  - label-in-table-for.form: assert_equals: Sanity check: label.control.form expected Element node <form id="form3"></form> but got null
+html/semantics/forms/form-control-infrastructure/form_attribute.html 100/100
+html/semantics/forms/form-control-infrastructure/form_owner_and_table.html 0/1
+  - Form element and form controls nested inside a table are correctly handled: assert_equals: input1's form owner must be form2 as per the parsing rules expected Element node <form id="form2"></form> but got null
+html/semantics/forms/form-control-infrastructure/form_owner_and_table_2.html 1/1
+html/semantics/forms/form-control-infrastructure/form_owner_and_table_3.html 0/1
+  - parser inserted flag is not reset by insertions with the owner form, but reset by by removal from the owner form: assert_equals: expected Element node <form></form> but got null
+html/semantics/forms/form-control-infrastructure/parser-reparented-open-element.html 1/2
+  - Elements parsed into an open container reparented elsewhere in the same document stay associated with the open form: assert_equals: input.form should point to form expected Element node <form id="form1">    </form> but got null
+html/semantics/forms/form-submission-0/FormDataEvent.window.html 1/2
+  - Failing FormDataEvent constructor: assert_throws_js: 1 argument function "() => { new FormDataEvent('foo') }" did not throw
+html/semantics/forms/form-submission-0/SubmitEvent.window.html 5/7 [timeout]
+  - Failing SubmitEvent constructor: assert_throws_js: Wrong type of submitter function "() => { new SubmitEvent('foo', { submitter: 'bar' }) }" did not throw
+  - SubmitEvent.submitter remains set after dispatch in a shadow tree: Test timed out
+html/semantics/forms/form-submission-0/action-encoding.html 0/1
+  - Encoding of form action URL: assert_equals: expected "?end=%DF" but got "?end=%C3%9F"
+html/semantics/forms/form-submission-0/constructing-form-data-set.html 7/13 [timeout]
+  - _charset_ control sets the expected encoding name.: Test timed out
+  - The button cannot be setted if it is not a submitter.: Test timed out
+  - Files in a application/x-www-form-urlencoded form show up as File objects in the "formData" IDL attribute: not a function
+  - and 3 more
+html/semantics/forms/form-submission-0/form-data-set-empty-file.window.html 2/4
+  - Empty <input type=file> is still added to the form's entry list: assert_true: value is a File expected true got false
+  - Empty <input type=file> shows up in the multipart/form-data serialization: assert_equals: expected "------KiteWebFormBoundary5cb1803777b8422e\nContent-Disposition: form-data; name=\"hi\"; filename=\"\"\nContent-Type: application/octet-stream\n\n\n------KiteWebFormBoundary5cb
+html/semantics/forms/form-submission-0/form-data-set-usv.html 1/2
+  - Strings from form controls should be converted to Unicode scalar values in FormData: assert_equals: expected (string) "input1\ufffd" but got (object) null
+html/semantics/forms/form-submission-0/form-double-submit-2.html 1/1
+html/semantics/forms/form-submission-0/form-double-submit-3.html 0/1
+  - <button> should have the same double-submit protection as <input type=submit>: assert_unreached: Frame1 should not get navigated by this test. Reached unreachable code
+html/semantics/forms/form-submission-0/form-double-submit-default-action.html 0/5 [timeout]
+  - default submit action should supersede input onclick submit(): Test timed out
+  - default submit action should supersede button onclick submit(): 
+  - default submit action should supersede form onclick submit(): 
+  - and 2 more
+html/semantics/forms/form-submission-0/form-double-submit-input-type-change.html 0/20 [timeout]
+  - default submit action should supersede input onclick submit() and change the input type from text to submit: Test timed out
+  - default submit action should supersede input onclick submit() and change the input type from search to submit: 
+  - default submit action should supersede input onclick submit() and change the input type from tel to submit: 
+  - and 17 more
+html/semantics/forms/form-submission-0/form-double-submit-multiple-targets.html 1/1
+html/semantics/forms/form-submission-0/form-double-submit-preventdefault-click.html 0/3 [timeout]
+  - PreventDefaulting input onclick should allow submit() to succeed: Test timed out
+  - PreventDefaulting button onclick should allow submit() to succeed: 
+  - PreventDefaulting form onclick should allow submit() to succeed: 
+html/semantics/forms/form-submission-0/form-double-submit-preventdefault.html 0/2 [timeout]
+  - PreventDefaulting form onsubmit should allow submit() to succeed: Test timed out
+  - PreventDefaulting form onsubmit should allow submit() to succeed and the second submit() which is invalid should not supersede first one: 
+html/semantics/forms/form-submission-0/form-double-submit-requestsubmit.html 0/0 [no result; http://web-platform.test:8000/html/semantics/forms/form-submission-0/form-double-submit-requestsubmit.html]
+html/semantics/forms/form-submission-0/form-double-submit-to-different-origin-frame.html 0/1
+  - default submit action should supersede onclick submit() for cross-origin iframes: assert_false: frame1 should not be navigated by the form submission. expected false got true
+html/semantics/forms/form-submission-0/form-double-submit.html 1/1
+html/semantics/forms/form-submission-0/form-submission-algorithm.html 0/14 [timeout]
+  - If constructing entry list flag of form is true, then return: assert_equals: expected 1 but got 142
+  - If firing submission events flag of form is true, then return: cannot set property 'oninvalid' of undefined
+  - If form's firing submission events is true, then return; 'invalid' event: assert_equals: expected 1 but got 2
+  - and 11 more
+html/semantics/forms/form-submission-0/form-submit-action.html 10/10
+html/semantics/forms/form-submission-0/form-submit-iframe-then-location-navigate.html 1/1
+html/semantics/forms/form-submission-0/form-submit-invalid.html 3/3
+html/semantics/forms/form-submission-0/form-submitters.html 5/5
+html/semantics/forms/form-submission-0/getactionurl.html 1/1
+html/semantics/forms/form-submission-0/historical.window.html 1/1
+html/semantics/forms/form-submission-0/implicit-submission.optional.html 0/20
+  - Submit event with a submit button: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Submit event with no submit button: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Submit event with disabled submit button: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - and 17 more
+html/semantics/forms/form-submission-0/jsurl-navigation-then-form-submit.html 1/1
+html/semantics/forms/form-submission-0/multipart-formdata.window.html 18/62
+  - multipart/form-data: Basic test (formdata event): assert_equals: expected "------KiteWebFormBoundary35e59dd84b7b4831--\r\nContent-Disposition: form-data; name=\"basic\"\r\n\r\ntest\r\n------KiteWebFormBoundary35e59dd84b7b4831----\r\n" but got "------
+  - multipart/form-data: Basic File test (normal form): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - multipart/form-data: Basic File test (formdata event): assert_equals: expected "------KiteWebFormBoundarye07d82fc4fda459e--\r\nContent-Disposition: form-data; name=\"basic\"; filename=\"file-test.txt\"\r\nContent-Type: text/plain\r\n\r\n\r\n------KiteWebF
+  - and 41 more
+html/semantics/forms/form-submission-0/newline-normalization.html 8/12
+  - Constructing the entry list shouldn't perform newline normalization: \n in the filename: not a function
+  - Constructing the entry list shouldn't perform newline normalization: \r in the filename: not a function
+  - Constructing the entry list shouldn't perform newline normalization: \r\n in the filename: not a function
+  - and 1 more
+html/semantics/forms/form-submission-0/reparent-form-during-planned-navigation-task.html 0/1 [timeout]
+  - reparent-form-during-planned-navigation-task: Test timed out
+html/semantics/forms/form-submission-0/request-submit-activation.html 0/2 [timeout]
+  - Test activation of submitter for requestSubmit: Test timed out
+  - Test activation of submitter for requestSubmit 2: 
+html/semantics/forms/form-submission-0/submission-checks.window.html 1/3 [timeout]
+  - <form> not connected to a document after submit event cannot navigate: assert_equals: expected "about:blank" but got "http://web-platform.test:8000/common/blank.html?"
+  - <form> in a navigated document cannot navigate: Test timed out
+html/semantics/forms/form-submission-0/submit-button-clicked-in-data-document.html 0/1 [timeout]
+  - A form is still submittable after its submit button was clicked while the form was in a data document: Test timed out
+html/semantics/forms/form-submission-0/submit-entity-body.html 0/0 [no result; http://web-platform.test:8000/html/semantics/forms/form-submission-0/submit-entity-body.html]
+html/semantics/forms/form-submission-0/submit-event-shadow-host.html 1/1
+html/semantics/forms/form-submission-0/submit-event.html 3/3
+html/semantics/forms/form-submission-0/submit-file.sub.html 0/1
+  - Posting a File: not a function
+html/semantics/forms/form-submission-0/text-plain.window.html 18/62
+  - text/plain: Basic test (formdata event): assert_equals: expected "basic=test\r\n" but got ""
+  - text/plain: Basic File test (normal form): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - text/plain: Basic File test (formdata event): assert_equals: expected "basic=file-test.txt\r\n" but got ""
+  - and 41 more
+html/semantics/forms/form-submission-0/url-encoded.html 0/3 [timeout]
+  - text.simple: 
+  - textarea.simple: 
+  - nokeygen.simple: 
+html/semantics/forms/form-submission-0/urlencoded2.window.html 18/62
+  - application/x-www-form-urlencoded: Basic test (formdata event): assert_equals: expected "basic=test" but got ""
+  - application/x-www-form-urlencoded: Basic File test (normal form): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - application/x-www-form-urlencoded: Basic File test (formdata event): assert_equals: expected "basic=file-test.txt" but got ""
+  - and 41 more
+html/semantics/forms/form-submission-target/form-target-blank-useractivation-multi-globals.html 0/2
+  - <form target=_blank>.submit(): promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - <form target=_blank>.requestSubmit(): promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/semantics/forms/form-submission-target/form-target-blank-useractivation.html 0/3
+  - <form target=_blank>.submit(): promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'isActive' of undefined"
+  - <form target=_blank>.requestSubmit(): promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'isActive' of undefined"
+  - <form target=_blank> click submit: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'isActive' of undefined"
+html/semantics/forms/form-submission-target/form-target-iframe.html 1/1
+html/semantics/forms/form-submission-target/form-target-request-header.html 1/1
+html/semantics/forms/form-submission-target/rel-base-target.html 0/0 [no result; http://web-platform.test:8000/html/semantics/forms/form-submission-target/resources/endpoint.html?channelname=1798367469164]
+html/semantics/forms/form-submission-target/rel-button-target.html 3/7
+  - <form rel="noreferrer"> with <button formtarget>: assert_equals: referrer expected "" but got "http://web-platform.test:8000/html/semantics/forms/form-submission-target/rel-button-target.html"
+  - <form rel="opener"> with <button formtarget>: assert_true: opener expected true got false
+  - <form rel="noopener noreferrer"> with <button formtarget>: assert_equals: referrer expected "" but got "http://web-platform.test:8000/html/semantics/forms/form-submission-target/rel-button-target.html"
+  - and 1 more
+html/semantics/forms/form-submission-target/rel-form-target.html 3/7
+  - <form rel="noreferrer"> with <form target>: assert_equals: referrer expected "" but got "http://web-platform.test:8000/html/semantics/forms/form-submission-target/rel-form-target.html"
+  - <form rel="opener"> with <form target>: assert_true: opener expected true got false
+  - <form rel="noopener noreferrer"> with <form target>: assert_equals: referrer expected "" but got "http://web-platform.test:8000/html/semantics/forms/form-submission-target/rel-form-target.html"
+  - and 1 more
+html/semantics/forms/form-submission-target/rel-input-target.html 3/7
+  - <form rel="noreferrer"> with <input formtarget>: assert_equals: referrer expected "" but got "http://web-platform.test:8000/html/semantics/forms/form-submission-target/rel-input-target.html"
+  - <form rel="opener"> with <input formtarget>: assert_true: opener expected true got false
+  - <form rel="noopener noreferrer"> with <input formtarget>: assert_equals: referrer expected "" but got "http://web-platform.test:8000/html/semantics/forms/form-submission-target/rel-input-target.html"
+  - and 1 more
+html/semantics/forms/historical-search-event.html 0/1
+  - search event should not be supported: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/historical.html 15/15
+html/semantics/forms/input-change-event-properties.html 0/11
+  - <input type="checkbox"> click(): assert_equals: input composed expected true but got false
+  - <input type="radio"> click(): assert_equals: input composed expected true but got false
+  - <input type="text"> typing: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - and 8 more
+html/semantics/forms/resetting-a-form/reset-event.html 1/1
+html/semantics/forms/resetting-a-form/reset-form-2.html 1/1
+html/semantics/forms/resetting-a-form/reset-form-event-realm.html 1/1
+html/semantics/forms/resetting-a-form/reset-form.html 0/12
+  - Resetting <input> by calling the reset() method: cannot set property 'selected' of undefined
+  - Resetting <textarea> by calling the reset() method: cannot set property 'selected' of undefined
+  - Resetting <output> by calling the reset() method: cannot set property 'selected' of undefined
+  - and 9 more
+html/semantics/forms/setCustomValidity-normalize-newlines.html 0/1
+  - setCustomValidity should normalize newlines from the given error message: assert_equals: expected "First line\nSecond line\nThird line\nFourth line" but got "First line\rSecond line\r\nThird line\nFourth line"
+html/semantics/forms/textfieldselection/defaultSelection.html 4/6
+  - selectionStart and selectionEnd do not change when same value set again for [object HTMLTextAreaElement]: assert_equals: expected 0 but got 3
+  - selectionStart and selectionEnd do not change when same value set again for [object HTMLInputElement]: assert_equals: expected 0 but got 3
+html/semantics/forms/textfieldselection/select-event.html 0/0 [no result; http://web-platform.test:8000/html/semantics/forms/textfieldselection/select-event.html]
+html/semantics/forms/textfieldselection/selection-after-content-change.html 0/18
+  - input out of document: selection must not change when setting the same value: assert_equals: Sanity check: selectionDirection was set correctly expected "backward" but got "none"
+  - input out of document: selection must change when setting a different value: assert_equals: Sanity check: selectionDirection was set correctly expected "backward" but got "none"
+  - input out of document: selection must not change when setting a value that becomes the same after the value sanitization algorithm: assert_equals: Sanity check: selectionDirection was set correctly expected "backward" but got "none"
+  - and 15 more
+html/semantics/forms/textfieldselection/selection-not-application-textarea.html 0/1
+  - text field selection for the input textarea: assert_equals: updated selectionDirection expected "forward" but got "none"
+html/semantics/forms/textfieldselection/selection-not-application.html?default 183/183
+html/semantics/forms/textfieldselection/selection-not-application.html?week,month 79/79
+html/semantics/forms/textfieldselection/selection-preserved-after-text-password-type-change.html 2/6
+  - Changing an input from text to password during a click preserves a forward selection from offset 2 to offset 7: assert_equals: Initial selection: selection direction expected "forward" but got "none"
+  - Changing an input from text to password during a click preserves a backward selection from offset 2 to offset 7: assert_equals: Initial selection: selection direction expected "backward" but got "none"
+  - Changing an input from password to text during a click preserves a forward selection from offset 2 to offset 7: assert_equals: Initial selection: selection direction expected "forward" but got "none"
+  - and 1 more
+html/semantics/forms/textfieldselection/selection-set-value-after-focus.html 0/1
+  - Script value change during a mouse click keeps the caret at the end after focus: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/textfieldselection/selection-start-end-extra.html 9/11
+  - Removing child nodes in non-dirty textarea should make selection{Start,End} 0: assert_equals: selectionStart after textContent setter expected 0 but got 3
+  - Shortening value by turning the input type into 'color' and back to 'text' should correct selection{Start,End}: assert_equals: expected 0 but got 9
+html/semantics/forms/textfieldselection/selection-start-end.html 45/45
+html/semantics/forms/textfieldselection/selection-value-interactions.html 12/14
+  - selection is not collapsed to the end when value is set to its existing value on input: assert_equals: element.selectionStart should be unchanged expected 2 but got 6
+  - selection is not collapsed to the end when value is set to its existing value on textarea: assert_equals: element.selectionStart should be unchanged expected 2 but got 6
+html/semantics/forms/textfieldselection/selection.html 17/18
+  - test scrollLeft preservation for input: assert_equals: expected 33 but got 0
+html/semantics/forms/textfieldselection/setSelectionRange.html 1/1
+html/semantics/forms/textfieldselection/textarea-selection-while-parsing.xhtml 1/1
+html/semantics/forms/textfieldselection/textfieldselection-setRangeText.html 33/88 [timeout]
+  - text setRangeText with only one argument replaces the value between selectionStart and selectionEnd, otherwise replaces the value between 2nd and 3rd : assert_equals: expected 0 but got 10
+  - text selectionMode missing: assert_equals: expected 0 but got 10
+  - text selectionMode 'start': assert_equals: expected 3 but got 6
+  - and 52 more
+html/semantics/forms/textfieldselection/textfieldselection-setSelectionRange.html 44/49
+  - input direction of setSelectionRange(0,1,"backward"): assert_equals: The direction of the selection must be set to backward if direction is a case-sensitive match for the string "backward" expected "backward" but got "none"
+  - input direction of setSelectionRange(0,1,"forward"): assert_equals: The direction of the selection must be set to forward if direction is a case-sensitive match for the string "forward" expected "forward" but got "none"
+  - input setSelectionRange fires a select event: assert_true: event should be queued expected true got false
+  - and 2 more
+html/semantics/forms/the-button-element/active-onblur.html 0/1
+  - Buttons should clear :active when the user tabs away from them while holding spacebar.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-button-element/button-activate-keyup-prevented.html 0/1
+  - Button activation submits on keyup, but not if keydown is defaultPrevented: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-button-element/button-activate.html 1/1
+html/semantics/forms/the-button-element/button-checkvalidity.html 1/1
+html/semantics/forms/the-button-element/button-click-resets-with-commandfor.html 3/3
+html/semantics/forms/the-button-element/button-click-submits-with-commandfor.html 3/6
+  - clicking a button (implicit type) should NOT trigger a submit (with command attribute): assert_false: submit should not have been dispatched expected false got true
+  - clicking a button (implicit type) should NOT trigger a submit (with commandfor attribute): assert_false: submit should not have been dispatched expected false got true
+  - clicking a button (implicit type) should NOT trigger a submit (with command and commandfor attribute): assert_false: submit should not have been dispatched expected false got true
+html/semantics/forms/the-button-element/button-click-submits.html 12/12
+html/semantics/forms/the-button-element/button-events.html 9/9
+html/semantics/forms/the-button-element/button-labels.html 1/1
+html/semantics/forms/the-button-element/button-menu-historical.html 2/2
+html/semantics/forms/the-button-element/button-setcustomvalidity.html 1/1
+html/semantics/forms/the-button-element/button-submit-children.html 2/2
+html/semantics/forms/the-button-element/button-submit-remove-children-jssubmit.html 1/1
+html/semantics/forms/the-button-element/button-submit-remove-children.html 1/1
+html/semantics/forms/the-button-element/button-submit-remove-jssubmit.html 1/1
+html/semantics/forms/the-button-element/button-type-enumerated-ascii-case-insensitive.html 2/2
+html/semantics/forms/the-button-element/button-type.html 3/5
+  - a button in auto state with a command or commandfor attribute should return button type: assert_equals: expected "button" but got "submit"
+  - a button in auto state with a select element parent should return button type: assert_equals: expected "button" but got "submit"
+html/semantics/forms/the-button-element/button-untrusted-key-event.html 6/6
+html/semantics/forms/the-button-element/button-validation.html 6/6
+html/semantics/forms/the-button-element/button-validationmessage.html 1/1
+html/semantics/forms/the-button-element/button-validity.html 1/1
+html/semantics/forms/the-button-element/button-willvalidate-readonly-attribute.html 1/1
+html/semantics/forms/the-button-element/button-willvalidate.html 1/1
+html/semantics/forms/the-datalist-element/datalistoptions.html 1/2
+  - If an element has a datalist element ancestor, it is barred from constraint validation: assert_false: expected false got true
+html/semantics/forms/the-datalist-element/input-list-detached.html 0/1
+  - The list getter finds a datalist in a detached element tree: assert_equals: expected Element node <datalist id="suggestions"></datalist> but got null
+html/semantics/forms/the-fieldset-element/HTMLFieldSetElement.html 4/4
+html/semantics/forms/the-fieldset-element/disabled-001.html 5/5
+html/semantics/forms/the-fieldset-element/disabled-002.xhtml 1/1
+html/semantics/forms/the-fieldset-element/disabled-003.html 0/2
+  - Disable light-nested fieldsets should not crash: assert_not_equals: got disallowed value Element node <input id="input1"></input>
+  - Disable deep-nested fieldsets should not hang: assert_not_equals: got disallowed value Element node <input id="input2"></input>
+html/semantics/forms/the-fieldset-element/disabled-nested-legend.html 4/4
+html/semantics/forms/the-fieldset-element/fieldset-checkvalidity.html 1/1
+html/semantics/forms/the-fieldset-element/fieldset-intrinsic-size.html 6/6
+html/semantics/forms/the-fieldset-element/fieldset-setcustomvalidity.html 1/1
+html/semantics/forms/the-fieldset-element/fieldset-validationmessage.html 1/1
+html/semantics/forms/the-fieldset-element/fieldset-validity.html 1/1
+html/semantics/forms/the-fieldset-element/fieldset-willvalidate.html 1/1
+html/semantics/forms/the-form-element/form-action-reflection-with-base-url.html 3/3
+html/semantics/forms/the-form-element/form-action-reflection.html 3/3
+html/semantics/forms/the-form-element/form-action-submission-with-base-url.html 3/3
+html/semantics/forms/the-form-element/form-action-submission.html 3/3
+html/semantics/forms/the-form-element/form-action.html 1/1
+html/semantics/forms/the-form-element/form-attribute-form-owner.html 3/4
+  - The form attribute associates controls within a shadow root: assert_equals: expected Element node <form id="shadow-form"></form> but got null
+html/semantics/forms/the-form-element/form-autocomplete.html 4/67
+  - form autocomplete attribute missing: cannot read property 'autocomplete' of undefined
+  - form autocomplete attribute on: cannot read property 'autocomplete' of undefined
+  - form autocomplete attribute off: cannot read property 'autocomplete' of undefined
+  - and 60 more
+html/semantics/forms/the-form-element/form-checkvalidity.html 1/1
+html/semantics/forms/the-form-element/form-elements-filter.html 1/2
+  - form.elements must contain all listed elements with the form owner: cannot read property 'id' of undefined
+html/semantics/forms/the-form-element/form-elements-form-owner.html 1/1
+html/semantics/forms/the-form-element/form-elements-interfaces-01.html 3/3
+html/semantics/forms/the-form-element/form-elements-matches.html 1/2
+  - form.elements should include elements whose name starts with a number: assert_equals: [0] expected (object) Element node <input name="2"></input> but got (undefined) undefined
+html/semantics/forms/the-form-element/form-elements-nameditem-01.html 2/3
+  - elements collection should return elements or RadioNodeLists: assert_array_equals: expected property 0 to be "present" but was "missing" (expected array [Element node <input name="b" id="i1"></input>, Element node <input name="b" id="i2"></input>] got object "[o
+html/semantics/forms/the-form-element/form-elements-nameditem-02.html 0/1
+  - form.elements should work correctly in the face of table syntax errors: assert_array_equals: expected property 0 to be "present" but was "missing" (expected array [Element node <input type="radio" name="radio0" id="r0" value="0"></input>, Element node <input type="radio" 
+html/semantics/forms/the-form-element/form-elements-sameobject.html 1/1
+html/semantics/forms/the-form-element/form-indexed-element-shadow.html 0/1
+  - form.elements: indexed access reflects DOM order, not flat tree: assert_equals: form.elements reflects DOM order, not flat tree order expected (object) Element node <input id="first" slot="second"></input> but got (undefined) undefined
+html/semantics/forms/the-form-element/form-indexed-element.html 2/2
+html/semantics/forms/the-form-element/form-indexed-property-names.html 1/1
+html/semantics/forms/the-form-element/form-length.html 1/1
+html/semantics/forms/the-form-element/form-nameditem.html 14/17
+  - Indexed getter on the NodeList returned from the named getter should work: cannot read property 'value' of undefined
+  - The form attribute should be taken into account for named getters (multiple elements): assert_equals: expected object "[object RadioNodeList]" but got object "[object RadioNodeList]"
+  - Past names map should work correctly: assert_equals: expected (object) Element node <input name="twiddled-name1" id="twiddled-id1"></input> but got (undefined) undefined
+html/semantics/forms/the-form-element/form-requestsubmit.html 4/10 [error: Uncaught TypeError: cannot read property 'click' of undefined]
+  - Passing an element which is not a submit button should throw: assert_throws_js: function "() => {     form.requestSubmit(document.body);   }" threw object "NotFoundError: The specified element is not owned by this form element." ("NotFoundError") expected instan
+  - requestSubmit() should accept button[type=submit], input[type=submit], and input[type=image]: cannot read property 'outerHTML' of undefined
+  - requestSubmit() should trigger interactive form validation: cannot read property 'addEventListener' of null
+  - and 3 more
+html/semantics/forms/the-input-element/button.html 5/5
+html/semantics/forms/the-input-element/change-set-value.html 1/2
+  - Change event when restoring pre-focused value then setting it again: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/change-to-empty-value.html 0/1
+  - Change event when clearing an input: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/checkable-active-onblur-with-click.html 1/7
+  - Checkboxes should clear :active when the user tabs away from them while pressing it with a pointing device: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Radios should clear :active when the user tabs away from them while pressing it with a pointing device: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Checkboxes should clear :active when the user tabs away from them while pressing the parent label with a pointing device: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - and 3 more
+html/semantics/forms/the-input-element/checkable-active-onblur.html 0/2
+  - Checkboxes should clear :active when the user tabs away from them while holding spacebar.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Radios should clear :active when the user tabs away from them while holding spacebar.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/checkable-active-space-key-being-disabled.html 0/2
+  - Space key shouldn't active the checkbox when it's disabled by a keydown event listener: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Space key shouldn't active the radio when it's disabled by a keydown event listener: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/checkable-active-space-key-prevented-default.html 0/2
+  - Space key shouldn't active the checkbox when its default is prevented: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Space key shouldn't active the radio when its default is prevented: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/checkable-active-space-key-untrusted-event.html 2/2
+html/semantics/forms/the-input-element/checkbox-click-events.html 4/4
+html/semantics/forms/the-input-element/checkbox.html 6/6
+html/semantics/forms/the-input-element/checked.xhtml 1/1
+html/semantics/forms/the-input-element/click-user-gesture.html 7/14
+  - input[type=color] click() consumes user activation: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'isActive' of undefined"
+  - input[type=date] click() consumes user activation: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'isActive' of undefined"
+  - input[type=datetime-local] click() consumes user activation: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'isActive' of undefined"
+  - and 4 more
+html/semantics/forms/the-input-element/clone.html 19/19
+html/semantics/forms/the-input-element/cloning-steps.html 46/68
+  - input[type=button] element's indeterminateness should be cloned: assert_equals: expected true but got false
+  - input[type=checkbox] element's indeterminateness should be cloned: assert_equals: expected true but got false
+  - input[type=color] element's indeterminateness should be cloned: assert_equals: expected true but got false
+  - and 19 more
+html/semantics/forms/the-input-element/color-attributes.window.html 1/2
+  - <input type=color>: colorspace attribute: assert_equals: expected (string) "limited-srgb" but got (undefined) undefined
+html/semantics/forms/the-input-element/color.html 15/28
+  - Valid simple color: 4 characters long: assert_equals: expected "#ffffff" but got "#000000"
+  - Valid color: leading space: assert_equals: expected "#ffffff" but got "#000000"
+  - Valid color: trailing space: assert_equals: expected "#ffffff" but got "#000000"
+  - and 10 more
+html/semantics/forms/the-input-element/color.window.html 14/196
+  - Testing the empty string with color space 'limited-srgb' and  without alpha (value): Colors do not match. Actual:   #000000 Expected: color(srgb 0 0 0). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 3 got 0
+  - Testing the empty string with color space 'limited-srgb' and with alpha (setAttribute("value")): Colors do not match. Actual:   #000000 Expected: color(srgb 0 0 0). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 3 got 0
+  - Testing the empty string with color space 'limited-srgb' and with alpha (value): Colors do not match. Actual:   #000000 Expected: color(srgb 0 0 0). Error: assert_array_approx_equals: Numeric parameters are approximately equal. lengths differ, expected 3 got 0
+  - and 179 more
+html/semantics/forms/the-input-element/date-readonly-keyboard.html 0/1
+  - Readonly date input should not change value via keyboard interaction: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/date.html 5/6
+  - Number of days: assert_equals: April has 30 days expected "" but got "2014-04-31"
+html/semantics/forms/the-input-element/datetime-local-trailing-zeros.html 0/1
+  - Verifies that trailing zeros in the milliseconds portion of the date strings are removed.: assert_equals: expected "2022-04-19T12:34:56.01" but got "2022-04-19T12:34:56.010"
+html/semantics/forms/the-input-element/datetime-local-valueasdate.html 0/1
+  - valueAsDate does not apply to datetime-local inputs: assert_equals: valueAsDate must return null for <input type=datetime-local> expected (object) null but got (undefined) undefined
+html/semantics/forms/the-input-element/datetime-local.html 16/17
+  - datetime-local input value set to 2014-01-01 00:00:00.000 without min/max: assert_equals: expected "2014-01-01T00:00" but got "2014-01-01T00:00:00.000"
+html/semantics/forms/the-input-element/datetime-weekmonth.html 14/14
+html/semantics/forms/the-input-element/datetime.html 21/21
+html/semantics/forms/the-input-element/default-type.html 72/72
+html/semantics/forms/the-input-element/defaultValue-clobbering.html 0/2
+  - Visible value and validity should not be affected when assigning to the defaultValue property for type=email.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Visible value and validity should not be affected when assigning to the defaultValue property for type=number.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/email-set-value.html 0/1
+  - setValue(sanitizedValue) is reflected in visible text field content: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/email-value-idn.html 0/4
+  - IDN domain in parser-created email value attribute is converted to ASCII: assert_equals: expected "test@xn--exmle-hra.com" but got "test@exämle.com"
+  - IDN domain in dynamically-set email value attribute is converted to ASCII: assert_equals: expected "user@xn--t8j.com" but got "user@お.com"
+  - IDN domains in multiple email value attribute are converted to ASCII: assert_equals: expected "test@xn--exmle-hra.com,user@xn--t8j.com" but got "test@exämle.com,user@お.com"
+  - and 1 more
+html/semantics/forms/the-input-element/email.html 8/8
+html/semantics/forms/the-input-element/files.html 22/24
+  - setting <input type=file>.files: assert_equals: FileList should not be copied expected object "[object FileList]" but got object "[object FileList]"
+  - setting <input type=file>.files from DataTransfer: assert_equals: FileList should not be copied expected object "[object FileList]" but got object "[object FileList]"
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=to-text-true-0 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - button -> text true: 
+  - email -> text true: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=to-text-true-1 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - checkbox -> text true: 
+  - file -> text true: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=to-text-true-2 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - color -> text true: 
+  - image -> text true: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=to-text-true-3 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - date -> text true: 
+  - month -> text true: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=to-text-true-4 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - datetime-local -> text true: 
+  - number -> text true: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=to-text-false-0 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - button -> text false: 
+  - email -> text false: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=to-text-false-1 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - checkbox -> text false: 
+  - file -> text false: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=to-text-false-2 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - color -> text false: 
+  - image -> text false: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=to-text-false-3 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - date -> text false: 
+  - month -> text false: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=to-text-false-4 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - datetime-local -> text false: 
+  - number -> text false: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=from-text-true-0 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - text -> button true: 
+  - text -> email true: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=from-text-true-1 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - text -> checkbox true: 
+  - text -> file true: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=from-text-true-2 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - text -> color true: 
+  - text -> image true: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=from-text-true-3 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - text -> date true: 
+  - text -> month true: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=from-text-true-4 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - text -> datetime-local true: 
+  - text -> number true: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=from-text-false-0 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - text -> button false: 
+  - text -> email false: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=from-text-false-1 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - text -> checkbox false: 
+  - text -> file false: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=from-text-false-2 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - text -> color false: 
+  - text -> image false: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=from-text-false-3 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - text -> date false: 
+  - text -> month false: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change-on-blur.html?include=from-text-false-4 0/5 [timeout]
+  - Document is loaded and focused before blur tests: Test timed out
+  - text -> datetime-local false: 
+  - text -> number false: 
+  - and 2 more
+html/semantics/forms/the-input-element/focus-dynamic-type-change.html 40/40
+html/semantics/forms/the-input-element/hidden-charset-case-sensitive.html 1/1
+html/semantics/forms/the-input-element/hidden.html 8/9
+  - valueAsDate attribute must return null for hidden: assert_equals: expected (object) null but got (undefined) undefined
+html/semantics/forms/the-input-element/image-click-form-data.html 1/1
+html/semantics/forms/the-input-element/image-width-height.html 0/32
+  - no width/height attributes: assert_array_equals: width and height when rendered expected property 0 to be 100 but got "" (expected array [100, 100] got ["", ""])
+  - width and height attributes: assert_array_equals: width and height when rendered expected property 0 to be 10 but got "" (expected array [10, 20] got ["", ""])
+  - width attribute only: assert_array_equals: width and height when rendered expected property 0 to be 10 but got "" (expected array [10, 10] got ["", ""])
+  - and 29 more
+html/semantics/forms/the-input-element/input-checkvalidity.html 1/1
+html/semantics/forms/the-input-element/input-disabled-fieldset-dynamic.html 0/1
+  - input-disabled-fieldset-dynamic: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/input-height.html 0/1
+  - Forms: assert_unreached: height attribute is not exist. Reached unreachable code
+html/semantics/forms/the-input-element/input-labels.html 1/1
+html/semantics/forms/the-input-element/input-list.html 6/6
+html/semantics/forms/the-input-element/input-seconds-leading-zeroes.html 4/12
+  - Expected valueAsNumber=946729801000 from 2000-01-01T12:30:01: assert_equals: expected 946729801000 but got NaN
+  - Expected valueAsNumber=946729800500 from 2000-01-01T12:30:00.5: assert_equals: expected 946729800500 but got NaN
+  - Expected valueAsNumber=946729800040 from 2000-01-01T12:30:00.04: assert_equals: expected 946729800040 but got NaN
+  - and 5 more
+html/semantics/forms/the-input-element/input-setcustomvalidity.html 1/1
+html/semantics/forms/the-input-element/input-step-float.html 0/1
+  - input.stepUp/Down work over decimal floats: assert_equals: expected "0.9" but got "0.8999999999999999"
+html/semantics/forms/the-input-element/input-step-realignment.html 0/1
+  - input.stepUp/Down work when starting from a value not aligned with value step: assert_equals: expected "6" but got "7"
+html/semantics/forms/the-input-element/input-stepdown-02.html 5/6
+  - stepDown() on input with initial value less than min value: assert_equals: expected "3" but got "7"
+html/semantics/forms/the-input-element/input-stepdown-weekmonth.html 0/2
+  - Calling stepDown() on input - month - where value < min should not modify value.: This form element is not a number.
+  - Calling stepDown() on input - week - where value < min should not modify value.: This form element is not a number.
+html/semantics/forms/the-input-element/input-stepdown.html 1/5
+  - Calling stepDown() on input - number - where value < min should not modify value.: assert_equals: value shouldn't change. expected "200" but got "300"
+  - Calling stepDown() on input - date - where value < min should not modify value.: This form element is not a number.
+  - Calling stepDown() on input - datetime-local - where value < min should not modify value.: This form element is not a number.
+  - and 1 more
+html/semantics/forms/the-input-element/input-stepup.html 25/53
+  - Calling stepUp when the step attribute is "any" should throw a DOMException: assert_throws_dom: function "() => {                 input.stepUp();               }" did not throw
+  - Step delta from stepUp on input type=date with no step attribute: This form element is not a number.
+  - Step delta from stepUp on input type=date with step=0: This form element is not a number.
+  - and 25 more
+html/semantics/forms/the-input-element/input-submit-remove-jssubmit.html 1/1
+html/semantics/forms/the-input-element/input-type-button.html 5/5
+html/semantics/forms/the-input-element/input-type-change-submit.html 0/20 [timeout]
+  - default submit action when the input type is changed from text to submit: Test timed out
+  - default submit action when the input type is changed from search to submit: 
+  - default submit action when the input type is changed from tel to submit: 
+  - and 17 more
+html/semantics/forms/the-input-element/input-type-change-value.html 2/2
+html/semantics/forms/the-input-element/input-type-checkbox-switch-activation.window.html 8/9
+  - Dragging across a disabled switch does not toggle it: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/input-type-checkbox-switch-drag.optional.window.html 0/11
+  - Dragging the thumb to the other end and releasing outside the switch toggles it: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Dragging the thumb of a switch that is on to the other end and releasing outside the switch toggles it: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Dragging the thumb to the other end and back does not fire a click event: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - and 8 more
+html/semantics/forms/the-input-element/input-type-checkbox-switch.window.html 4/4
+html/semantics/forms/the-input-element/input-type-checkbox.html 7/7
+html/semantics/forms/the-input-element/input-untrusted-key-event.html 44/44
+html/semantics/forms/the-input-element/input-validationmessage.html 1/1
+html/semantics/forms/the-input-element/input-validity.html 1/1
+html/semantics/forms/the-input-element/input-value-dirty-flag.html 5/5
+html/semantics/forms/the-input-element/input-value-invalidstateerr.html 0/1
+  - Forms: assert_unreached: INVALID_STATE_ERR error is not raised. Reached unreachable code
+html/semantics/forms/the-input-element/input-valueasdate-invalidstateerr.html 0/1
+  - Forms: assert_reached is not defined
+html/semantics/forms/the-input-element/input-valueasdate-null.html 0/4
+  - Assigning null to valueAsDate clears an input of type date: assert_equals: expected "" but got "2019-12-10"
+  - Assigning null to valueAsDate clears an input of type month: assert_equals: expected "" but got "2019-12"
+  - Assigning null to valueAsDate clears an input of type week: assert_equals: expected "" but got "2019-W50"
+  - and 1 more
+html/semantics/forms/the-input-element/input-valueasdate-stepping.html 0/4
+  - date should step correctly: assert_true: The input value [] must resemble [1970-01-01] expected true got false
+  - time should step correctly: assert_true: The input value [] must resemble [00:00] expected true got false
+  - month should step correctly: assert_true: The input value [] must resemble [1970-01] expected true got false
+  - and 1 more
+html/semantics/forms/the-input-element/input-valueasdate-typeerror.html 0/4
+  - valueAsDate setter with non-Date object (input type date): assert_throws_js: function "() => input.valueAsDate = {}" did not throw
+  - valueAsDate setter with non-Date object (input type time): assert_throws_js: function "() => input.valueAsDate = {}" did not throw
+  - valueAsDate setter with non-Date object (input type week): assert_throws_js: function "() => input.valueAsDate = {}" did not throw
+  - and 1 more
+html/semantics/forms/the-input-element/input-valueasdate.html 4/30
+  - valueAsDate getter on type date (with value: ""): assert_equals: expected (object) null but got (undefined) undefined
+  - valueAsDate getter on type date (with value: "0000-12-10"): assert_equals: expected (object) null but got (undefined) undefined
+  - valueAsDate getter on type date (with value: "2019-00-12"): assert_equals: expected (object) null but got (undefined) undefined
+  - and 23 more
+html/semantics/forms/the-input-element/input-valueasnumber-invalidstateerr.html 1/1
+html/semantics/forms/the-input-element/input-valueasnumber-nan.html 1/1
+html/semantics/forms/the-input-element/input-valueasnumber-stepping.html 2/7
+  - date should step correctly: This input element does not support Number values.
+  - time should step correctly: This input element does not support Number values.
+  - month should step correctly: This input element does not support Number values.
+  - and 2 more
+html/semantics/forms/the-input-element/input-valueasnumber-typeerror.html 0/4
+  - valueAsNumber = Infinity (input type does apply): assert_throws_js: function "() => input.valueAsNumber = value" did not throw
+  - valueAsNumber = -Infinity (input type does apply): assert_throws_js: function "() => input.valueAsNumber = value" did not throw
+  - valueAsNumber = Infinity (input type does not apply): assert_throws_js: function "() => input.valueAsNumber = value" threw object "InvalidStateError: This input element does not support Number values." ("InvalidStateError") expected instance of function 
+  - and 1 more
+html/semantics/forms/the-input-element/input-valueasnumber.html 38/66
+  - valueAsNumber getter on type date (actual value: 0000-12-10, expected valueAsNumber: NaN): assert_equals: expected NaN but got -62137497600000
+  - valueAsNumber getter on type date (actual value: 2019-02-29, expected valueAsNumber: NaN): assert_equals: expected NaN but got 1551398400000
+  - valueAsNumber setter on type date (actual valueAsNumber: 0, expected value: 1970-01-01): This input element does not support Number values.
+  - and 25 more
+html/semantics/forms/the-input-element/input-whitespace.html 0/1 [error: Unhandled rejection: send_keys() is not implemented by testdriver-vendor.js]
+  - whitespace should not be eaten after parent style recalculation: Test timed out
+html/semantics/forms/the-input-element/input-width.html 0/1
+  - Forms: assert_unreached: width attribute is not exist. Reached unreachable code
+html/semantics/forms/the-input-element/input-willvalidate.html 1/1
+html/semantics/forms/the-input-element/maxlength-number.html 0/1 [error: Unhandled rejection: send_keys() is not implemented by testdriver-vendor.js]
+  - maxlength doesn't apply to input type=number: Test timed out
+html/semantics/forms/the-input-element/maxlength.html 5/5
+html/semantics/forms/the-input-element/minlength.html 5/5
+html/semantics/forms/the-input-element/month.html 13/15
+  - When step attribute is given invalid value, it must ignore the invalid value and use defaul value instead.: This form element is not a number.
+  - Year should be > 0: If the value of the element is not a valid year string, then set it to the empty string instead.>: assert_equals: expected "" but got "0000-10"
+html/semantics/forms/the-input-element/number-constraint-validation.html 2/5
+  - Unparsable number user input triggers sanitization and causes badInput to be set.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Users inputting a parsable but invalid floating point number doesn't trigger sanitization and doesn't set badInput.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Unparsable number user input causes valueMissing to be set on required input.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/number-disabled.html 1/1
+html/semantics/forms/the-input-element/number-invalid-scientific-key-events.html 0/4
+  - Reject multiple signs after 'e' (-): promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Reject multiple signs after 'e' (+): promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Leading '+' with existing 'e': promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - and 1 more
+html/semantics/forms/the-input-element/number-lang-change.html 2/2
+html/semantics/forms/the-input-element/number.html 33/34
+  - value >= Number.MAX_VALUE: assert_equals: expected "" but got "2e308"
+html/semantics/forms/the-input-element/password-delete-space.html 0/1
+  - Backspace with trailing white space in password field: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/password.html 5/5
+html/semantics/forms/the-input-element/pattern_attribute.html 0/4
+  - basic <input pattern> support: assert_true: expected true got false
+  - <input pattern> is Unicode code point-aware: assert_true: expected true got false
+  - <input pattern> supports Unicode property escape syntax: assert_true: expected true got false
+  - and 1 more
+html/semantics/forms/the-input-element/pattern_attribute_v_flag.html 1/3
+  - <input pattern> supports string literal syntax: assert_true: expected true got false
+  - <input pattern> enables the RegExp v flag: assert_true: <input pattern="[(]" value="foo"> should match `:valid` expected true got false
+html/semantics/forms/the-input-element/radio-click-events.html 4/4
+html/semantics/forms/the-input-element/radio-disconnected-group-owner.html 6/8
+  - Removed elements are moved into separate radio groups.: assert_false: Element should not suffer from value missing expected false got true
+  - Appending input radio input into a disconnect form should update the other radio inputs in the same radio group.: assert_false: radio1 should no longer be checked expected false got true
+html/semantics/forms/the-input-element/radio-double-activate-pseudo.html 0/1
+  - <input type=radio> shouldn't have the :active pseudo element after pressing the spacebar twice.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/radio-focus-navigation-checked.html 1/5
+  - Focus the new checked radio in the focused radio group.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Focus the checked radio in the group.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Focus the checked radio in the focused radio group.: assert_false: expected false got true
+  - and 1 more
+html/semantics/forms/the-input-element/radio-focus-navigation-disabled.html 0/1
+  - Should be able to tab focus in radio group even when the checked radio button is disabled.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/radio-focus-navigation-group-first-focus.html 0/1
+  - Both forward and backward focus navigation target the radio group first element.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/radio-focus-navigation-group-focusable-focus.html 0/2
+  - Focusable elements between radio elements in a group can be focused.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - During arrow key navigation, focus and checked is set on the radio element.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/radio-focused-and-scrolled-into-view.html 0/1
+  - Focusing offscreen radio via keyboard should scroll it into view: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/radio-form-owner-reset.html 3/7
+  - Changing the form attribute reassociates a radio without joining the ownerless group: assert_false: The destination group's radio is unchecked expected false got true
+  - Changing the ID target reassociates a radio without joining the ownerless group: assert_false: The destination group's radio is unchecked expected false got true
+  - Changing the form attribute to an unmatched ID makes a radio join the ownerless group: assert_false: The ownerless radio is unchecked on actual disassociation expected false got true
+  - and 1 more
+html/semantics/forms/the-input-element/radio-form-owner.html 0/1
+  - Adding checked radio button to a form updates radio buttons in same group: assert_false: expected false got true
+html/semantics/forms/the-input-element/radio-groupname-case.html 7/7
+html/semantics/forms/the-input-element/radio-input-cancel.html 2/2
+html/semantics/forms/the-input-element/radio-keyboard-navigation-order.html 0/1
+  - Radio button keyboard navigation should proceed in tree-order.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'focus' of undefined"
+html/semantics/forms/the-input-element/radio-morphed.html 0/1
+  - Setting type attribute must unset checkedness of other elements: assert_false: expected false got true
+html/semantics/forms/the-input-element/radio-multiple-selected.html 1/1
+html/semantics/forms/the-input-element/radio.html 12/12
+html/semantics/forms/the-input-element/range-2.html 4/5
+  - range input value set to an integer: assert_equals: expected "0.6" but got "0.6000000000000001"
+html/semantics/forms/the-input-element/range-drag-after-selection.html 0/2
+  - Dragging the thumb of input type=range after a selection covers it: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Dragging the track of input type=range after a selection covers it: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/range-remove-on-mousedown.html 0/2
+  - Removing input type=range on mousedown over the thumb does not crash: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Removing input type=range on mousedown over the track does not crash: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/range-restore-oninput-onchange-event.https.html 0/2 [timeout]
+  - Verifies that form restoration does not fire input or change events for <input type=range>.: Test timed out
+  - Verifies that form restoration does not fire input or change events for <input type=text>.: 
+html/semantics/forms/the-input-element/range.html 25/25
+html/semantics/forms/the-input-element/required_attribute.html 1/1
+html/semantics/forms/the-input-element/reset.html 5/6
+  - reset button resets controls associated with their form using the form element pointer: assert_equals: expected "foobar" but got "barfoo"
+html/semantics/forms/the-input-element/search_input.html 2/2
+html/semantics/forms/the-input-element/selection-pointer.html 0/21
+  - Selecting texts across <input type=button> should not cancel selection: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Selecting texts across <input type=checkbox> should not cancel selection: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Selecting texts across <input type=color> should not cancel selection: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - and 18 more
+html/semantics/forms/the-input-element/selection-weekmonth.html 6/6
+html/semantics/forms/the-input-element/selection.html 42/42
+html/semantics/forms/the-input-element/show-picker-cross-origin-iframe.html 1/4 [timeout]
+  - Test showPicker() called from cross-origin iframe 1: assert_equals: In cross-origin iframes, showPicker() throws a SecurityError except on file and color. expected "button,checkbox,date,datetime-local,email,hidden,image,month,number,password,radio,range
+  - Test showPicker() called from cross-origin iframe 2: Test timed out
+  - Test showPicker() called from cross-origin iframe 3: 
+html/semantics/forms/the-input-element/show-picker-disabled-readonly.html 0/44
+  - input[type=button] showPicker() throws when disabled: assert_throws_dom: function "() => { input.showPicker(); }" threw object "TypeError: not a function" that is not a DOMException InvalidStateError: property "code" is equal to undefined, expected 11
+  - input[type=checkbox] showPicker() throws when disabled: assert_throws_dom: function "() => { input.showPicker(); }" threw object "TypeError: not a function" that is not a DOMException InvalidStateError: property "code" is equal to undefined, expected 11
+  - input[type=color] showPicker() throws when disabled: assert_throws_dom: function "() => { input.showPicker(); }" threw object "TypeError: not a function" that is not a DOMException InvalidStateError: property "code" is equal to undefined, expected 11
+  - and 41 more
+html/semantics/forms/the-input-element/show-picker-does-not-focus.html 0/22
+  - input[type=button].showPicker() does not focus the element: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - input[type=checkbox].showPicker() does not focus the element: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - input[type=color].showPicker() does not focus the element: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 19 more
+html/semantics/forms/the-input-element/show-picker-user-gesture.html 0/63
+  - input[type=button] showPicker() requires a user gesture: assert_throws_dom: function "() => { input.showPicker(); }" threw object "TypeError: not a function" that is not a DOMException NotAllowedError: property "code" is equal to undefined, expected 0
+  - input[type=button] showPicker() does not throw when user activation is active: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - input[type=button] showPicker() consumes user activation: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 60 more
+html/semantics/forms/the-input-element/telephone.html 13/13
+html/semantics/forms/the-input-element/text.html 16/18
+  - valueAsDate attribute must return null for text: assert_equals: expected (object) null but got (undefined) undefined
+  - valueAsDate attribute must return null for search: assert_equals: expected (object) null but got (undefined) undefined
+html/semantics/forms/the-input-element/time-2.html 17/17
+html/semantics/forms/the-input-element/time-datalist-crash.html 1/1
+html/semantics/forms/the-input-element/time-focus-dynamic-value-change.html 1/1
+html/semantics/forms/the-input-element/time.html 11/32
+  - stepUp step value empty on default step value : This form element is not a number.
+  - stepDown step value empty default step value: This form element is not a number.
+  - stepUp on step value minus: This form element is not a number.
+  - and 18 more
+html/semantics/forms/the-input-element/type-change-file-to-text-crash.html 1/1
+html/semantics/forms/the-input-element/type-change-in-keypress-listener.html 0/1
+  - characters are not dropped when type changes to password during keypress: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-input-element/type-change-state-weekmonth.html 80/82
+  - change state from file to month: assert_throws_dom: function "function() {               input.value = expected;             }" did not throw
+  - change state from file to week: assert_throws_dom: function "function() {               input.value = expected;             }" did not throw
+html/semantics/forms/the-input-element/type-change-state.html 274/380
+  - change state from text to hidden: assert_equals: input.value should be '  foobar  ' after change of state expected "  foobar  " but got ""
+  - change state from text to search: assert_equals: selectionDirection should be unchanged expected "backward" but got "none"
+  - change state from text to tel: assert_equals: selectionDirection should be unchanged expected "backward" but got "none"
+  - and 103 more
+html/semantics/forms/the-input-element/type-change-text-to-file-to-text.html 0/3
+  - Without a value attribute, the value is the empty string after text to file to text: assert_equals: expected "" but got "foo"
+  - With a value attribute, the value is the attribute's value after text to file to text: assert_equals: expected "bar" but got "foo"
+  - The dirty value flag is false after text to file to text: assert_equals: expected "baz" but got "foo"
+html/semantics/forms/the-input-element/url.html 4/4
+html/semantics/forms/the-input-element/valueMode-weekmonth.html 4/4
+html/semantics/forms/the-input-element/valueMode.html 39/40
+  - value IDL attribute of input type file without value attribute: assert_throws_dom: function "() => {       input.value = invalidValue;     }" did not throw
+html/semantics/forms/the-input-element/week.html 15/16
+  - 2014 has 52 weeks: Value should be empty: assert_equals: expected "" but got "2014-W53"
+html/semantics/forms/the-label-element/clicking-interactive-content.html 24/36
+  - interactive content <audio controls=""></audio> as second child under <label>: assert_equals: clicking nested interactive content should not click button expected 0 but got 1
+  - interactive content <details></details> as second child under <label>: assert_equals: clicking nested interactive content should not click button expected 0 but got 1
+  - interactive content <embed> as second child under <label>: assert_equals: clicking nested interactive content should not click button expected 0 but got 1
+  - and 9 more
+html/semantics/forms/the-label-element/clicking-noninteractive-labelable-content.html 9/9
+html/semantics/forms/the-label-element/clicking-noninteractive-unlabelable-content.html 49/51
+  - noninteractive unlabelable content <input type="hidden"> as second child under <label>: assert_equals: clicking noninteractive unlabelable content should click button expected 1 but got 0
+  - noninteractive unlabelable content <input type="hidden" tabindex=""> as second child under <label>: assert_equals: clicking noninteractive unlabelable content should click button expected 1 but got 0
+html/semantics/forms/the-label-element/control-active-with-multiple-clicks.html 0/1
+  - Control should be :active on mousedown when clicking the label twice in succession.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-label-element/disabled-labeled-control.html 8/8
+html/semantics/forms/the-label-element/forward-focus-to-associated-element.html 2/6 [timeout]
+  - focusing a label with for attribute should forward focus to the associated element: Test timed out
+  - focusing a label without for attribute should fowrad focus to the first labelable child: Test timed out
+  - focusing a label with empty tabindex should forward focus to the labelable element: Test timed out
+  - and 1 more
+html/semantics/forms/the-label-element/label-attributes.sub.html 18/20
+  - A labelable element not in a document can label element in the same tree.: assert_equals: The number of labels associated with a form control should be the number of label elements for which it is a labeled control. expected 2 but got 0
+  - A labelable element inside the shadow DOM.: assert_equals: The number of labels should be 1 since there is a label with a 'for' attribute associated with this labelable element. expected 1 but got 0
+html/semantics/forms/the-label-element/label-forwarded-click-pointer-properties.html 0/2
+  - Click forwarded from label to control preserves pointer metadata: promise_test: Unhandled rejection with value: object "ReferenceError: getEvent is not defined"
+  - Click forwarded from label.click() is not trusted: promise_test: Unhandled rejection with value: object "ReferenceError: getEvent is not defined"
+html/semantics/forms/the-label-element/label-inside-anchor.html 1/1
+html/semantics/forms/the-label-element/labelable-elements.html 26/26
+html/semantics/forms/the-label-element/labels-live-attribute-changes.html 1/1
+html/semantics/forms/the-label-element/labels-live-label-removal.html 1/1
+html/semantics/forms/the-label-element/proxy-click-to-associated-element.html 3/3
+html/semantics/forms/the-legend-element/HTMLLegendElement.html 3/3
+html/semantics/forms/the-legend-element/legend-form.html 2/2
+html/semantics/forms/the-meter-element/meter-leading-plus-sign.html 0/12
+  - value with leading '+' should parse as 5: assert_equals: expected (number) 5 but got (string) ""
+  - max with leading '+' should parse as 10: assert_equals: expected (number) 10 but got (string) ""
+  - min with leading '+' should parse as 1: assert_equals: expected (number) 1 but got (string) ""
+  - and 9 more
+html/semantics/forms/the-meter-element/meter.html 1/50
+  - Default values: assert_equals: meter value expected (number) 0 but got (string) ""
+  - Setting values to min, max, low, high and optimum: assert_equals: meter value expected (number) 3 but got (string) ""
+  - max < min: assert_equals: meter value expected (number) 0 but got (string) ""
+  - and 46 more
+html/semantics/forms/the-optgroup-element/optgroup-label-legend.html 1/1
+html/semantics/forms/the-optgroup-element/optgroup-removal.window.html 1/1
+html/semantics/forms/the-option-element/option-element-constructor.html 10/11
+  - Option constructor does not set dirtiness (so, manipulating the selected content attribute still updates the selected IDL attribute): assert_false: expected false got true
+html/semantics/forms/the-option-element/option-form.html 1/1
+html/semantics/forms/the-option-element/option-index.html 4/4
+html/semantics/forms/the-option-element/option-label.html 12/12
+html/semantics/forms/the-option-element/option-selected.html 3/3
+html/semantics/forms/the-option-element/option-text-backslash.html 1/1
+html/semantics/forms/the-option-element/option-text-image.html 7/13
+  - option.text excludes image alternative text and skips image descendants: assert_equals: expected "beforeafter" but got "beforeimage textafter"
+  - option.text skips nested image descendants: assert_equals: expected "before after" but got "beimage textfore after"
+  - option.label excludes image alternative text and skips image descendants: assert_equals: expected "beforeafter" but got "beforeimage textafter"
+  - and 3 more
+html/semantics/forms/the-option-element/option-text-label.html 2/2
+html/semantics/forms/the-option-element/option-text-recurse.html 8/11
+  - option.text should not recurse into HTML script elements: assert_equals: expected "before after" but got "before script after"
+  - option.text should not recurse into SVG script elements: assert_equals: expected "before after" but got "before script after"
+  - option.text should work if a child of the option ends with a script: assert_equals: expected "Some Text" but got "Some script Text"
+html/semantics/forms/the-option-element/option-text-setter.html 1/1
+html/semantics/forms/the-option-element/option-text-spaces.html 50/50
+html/semantics/forms/the-option-element/option-value.html 12/12
+html/semantics/forms/the-output-element/mutations.window.html 2/6
+  - Descendant mutations and output.value and .defaultValue: assert_equals: .defaultValue start expected (string) "" but got (undefined) undefined
+  - output and output.form.reset(): assert_equals: .defaultValue after setting textContent expected (string) "value" but got (undefined) undefined
+  - output.value setter replaces children with a text node: assert_equals: .defaultValue after setting value expected (string) "" but got (undefined) undefined
+  - and 1 more
+html/semantics/forms/the-output-element/output-setcustomvalidity.html 2/2
+html/semantics/forms/the-output-element/output-validity.html 1/1
+html/semantics/forms/the-output-element/output.html 1/2
+  - output value and defaultValue: assert_equals: defaultValue should be empty expected (string) "" but got (undefined) undefined
+html/semantics/forms/the-progress-element/progress-2.html 0/4
+  - progress position equals -1: assert_equals: expected (number) -1 but got (undefined) undefined
+  - progress value equals 0: assert_equals: expected (number) 0 but got (string) ""
+  - progress value equals .5: assert_equals: expected (number) 0.5 but got (string) ""
+  - and 1 more
+html/semantics/forms/the-progress-element/progress-max-setting.html 0/1
+  - Setting max to non-positive value should be ignored: assert_equals: expected (string) "42" but got (object) null
+html/semantics/forms/the-progress-element/progress.html 0/11
+  - Indeterminate progress bar should have position -1: assert_equals: expected (number) -1 but got (undefined) undefined
+  - Revoming the value attribute makes an intermediate progress bar, which should have position -1: assert_equals: expected (number) -1 but got (undefined) undefined
+  - Determinate progress bar should have fractional position: assert_equals: expected (number) NaN but got (undefined) undefined
+  - and 8 more
+html/semantics/forms/the-progress-element/progress.window.html 0/2
+  - If value > max, then current value = max: assert_equals: expected (number) 0 but got (string) ""
+  - If value < max, then current value = value: assert_equals: expected (number) 1 but got (string) ""
+html/semantics/forms/the-progress-element/serialization-regression-test.html 1/1
+html/semantics/forms/the-select-element/common-HTMLOptionsCollection-add.html 3/3
+html/semantics/forms/the-select-element/common-HTMLOptionsCollection-namedItem.html 6/6
+html/semantics/forms/the-select-element/common-HTMLOptionsCollection.html 6/8
+  - Setting element to null by index removed the element: assert_equals: previously set node is now undefined expected (undefined) undefined but got (object) Element node <option>4</option>
+  - Setting element by index should correctly append and replace elements: assert_array_equals: lengths differ, expected array ["a", "2", "3", "", "", "-1"] length 6, got ["1", "2", "3", "4"] length 4
+html/semantics/forms/the-select-element/customizable-select-listbox/customizable-select-listbox-keyboard-behavior.optional.html 0/4
+  - Keyboard behavior for base appearance <select multiple>: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Keyboard behavior for base appearance <select size=4>: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Base appearance listbox selects should not be focusable.: assert_not_equals: <select multiple> got disallowed value Element node <select multiple="">   <option class="one">one</option>  ...
+  - and 1 more
+html/semantics/forms/the-select-element/customizable-select-listbox/customizable-select-listbox-mouse-behavior.html 0/4
+  - mouse: input behavior for base appearance <select multiple>: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - mouse: input behavior for base appearance <select size=4>: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - touch: input behavior for base appearance <select multiple>: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - and 1 more
+html/semantics/forms/the-select-element/customizable-select-listbox/select-listbox-home-end-pagedown-pageup.optional.html 0/2
+  - single: Home/End/PageUp/PageDown should move focus between options and scroll.: assert_equals: The first option should be focused at the start of the test. expected Element node <option>0</option> but got Element node <body><select id="single" size="3"><option>0</option><opt...
+  - multiple: Home/End/PageUp/PageDown should move focus between options and scroll.: assert_equals: The first option should be focused at the start of the test. expected Element node <option>0</option> but got Element node <body><select id="single" size="3"><option>0</option><opt...
+html/semantics/forms/the-select-element/customizable-select-listbox/select-listbox-option-optgroup-client-rects.html 8/12
+  - <select size=10>: option and optgroup boxes are laid out in order in the list box: assert_greater_than: the label of group is above two expected a number greater than 25.984375 but got 25.984375
+  - <select size=10>: hit testing in the box of an option or optgroup finds it: assert_equals: label of group expected Element node <optgroup label="Group">       <option>Two</option>      ... but got Element node <option>Two</option>
+  - <select multiple size=10>: option and optgroup boxes are laid out in order in the list box: assert_greater_than: the label of group is above two expected a number greater than 25.984375 but got 25.984375
+  - and 1 more
+html/semantics/forms/the-select-element/customizable-select-listbox/select-listbox-typeahead.optional.html 0/2
+  - <select>: Typeahead should focus options without checking them.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - <select multiple>: Typeahead should focus options without checking them.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-select-element/customizable-select-listbox/selectedcontent-listbox.html 0/1
+  - <select size=4> should support <selectedcontent>.: assert_equals: <selectedcontent> should respond to assigning to option.selected. expected "" but got "one"
+html/semantics/forms/the-select-element/customizable-select-multiple-popup/selectedcontent-multiple-custom-element-registry.html 0/1
+  - Cloning options into selectedcontent keeps the null custom element registry of a descendant: assert_equals: moving within the document keeps the span's registry null expected (object) null but got (undefined) undefined
+html/semantics/forms/the-select-element/customizable-select-multiple-popup/selectedcontent-multiple-parsing.html 0/3
+  - A selectedcontent parsed after an option: assert_array_equals: lengths differ, expected array ["option One", "option Two"] length 2, got [] length 0
+  - An option removed while the select is parsed: assert_array_equals: lengths differ, expected array ["option One", "option Three"] length 2, got [] length 0
+  - The multiple attribute added while the select is parsed: assert_array_equals: lengths differ, expected array ["option One", "option Two"] length 2, got [] length 0
+html/semantics/forms/the-select-element/customizable-select-multiple-popup/selectedcontent-multiple-restore.optional.html 0/1
+  - <selectedcontent> should be up to date after form restoration.: promise_test: Unhandled rejection with value: object "TypeError: cannot set property 'selected' of undefined"
+html/semantics/forms/the-select-element/customizable-select-multiple-popup/selectedcontent-multiple-updates.html 0/6
+  - Inserting a selectedcontent clones the options into every selectedcontent of the select: assert_array_equals: lengths differ, expected array ["option One", "option Two"] length 2, got [] length 0
+  - Inserting a selectedcontent together with options clones the options once: assert_array_equals: lengths differ, expected array ["option One", "option Two"] length 2, got [] length 0
+  - Inserting options clones them in a microtask: assert_array_equals: lengths differ, expected array ["option One", "option Two", "option Three", "option Four"] length 4, got [] length 0
+  - and 3 more
+html/semantics/forms/the-select-element/customizable-select/base-appearance-inheritance.html 0/1
+  - base appearance should not propagate to nested elements which support appearance.: assert_equals: outer select should have base appearance. expected "inline-flex" but got "inline-block"
+html/semantics/forms/the-select-element/customizable-select/button-in-popover.html 0/2
+  - Buttons in the popover should be rendered and should not close the popover when clicked.: assert_true: Select should open after clicking the invoker button. expected true got false
+  - Non-interactive content in the popover should not close the popover when clicked.: assert_true: Select should open after clicking it. expected true got false
+html/semantics/forms/the-select-element/customizable-select/checkmark-animation.html 0/1
+  - ::checkmark pseudo-element animates: assert_equals: color expected "rgb(100, 50, 150)" but got ""
+html/semantics/forms/the-select-element/customizable-select/nested-options.html 1/3
+  - Nested <options> not should be listed in <select> IDLs.: assert_equals: select.options[0] expected (object) Element node <option id="o1">       parent       <option id="o2">child... but got (undefined) undefined
+  - Showing the popup with nested <option>s should not crash.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+html/semantics/forms/the-select-element/customizable-select/option-color-inheritance.html 1/1
+html/semantics/forms/the-select-element/customizable-select/option-disabled-invalid-nesting.html 1/1
+html/semantics/forms/the-select-element/customizable-select/option-disabled-optgroup-wrapper.html 0/3
+  - :disabled matches option in wrapper inside disabled optgroup: assert_true: Option inside <optgroup disabled><div> should match :disabled expected true got false
+  - :disabled updates dynamically when optgroup disabled changes with wrapper: assert_true: Option should become disabled when optgroup becomes disabled expected true got false
+  - selectedness setting algorithm skips wrapped options in disabled optgroup: assert_equals: selectedIndex should point to the enabled option expected 1 but got 0
+html/semantics/forms/the-select-element/customizable-select/option-disabled-optgroup.html 3/6
+  - options should check ancestor optgroup for disabled state.: assert_equals: color after optgroup disabled expected "rgb(128, 128, 128)" but got "rgb(0, 0, 0)"
+  - disabled select: assert_true: expected true got false
+  - nesting options and optgroups in disabled select: assert_true: optgroup expected true got false
+html/semantics/forms/the-select-element/customizable-select/option-form-ancestor-select.html 1/2
+  - option.form should look up the ancestor chain for a select element to get its form from.: assert_equals: option1 expected Element node <form id="form">   <select id="select1">     <optgroup></... but got null
+html/semantics/forms/the-select-element/customizable-select/option-list-wrapped-optgroup.html 1/2
+  - option inside optgroup inside wrapper div is in the option list: assert_equals: options.length expected 1 but got 0
+html/semantics/forms/the-select-element/customizable-select/option-list.html 0/1
+  - select's option list should not include descendants of options, hrs, or nested optgroups.: assert_equals: childSelect.length expected 3 but got 2
+html/semantics/forms/the-select-element/customizable-select/option-selectedness-wrapper.html 1/32
+  - drop-down box: parsing a selected option in wrappers after a selected option: assert_array_equals: expected property 0 to be "Two" but got "One" (expected array ["Two"] got ["One"])
+  - list box: parsing a selected option in wrappers after a selected option: assert_array_equals: expected property 0 to be "Two" but got "One" (expected array ["Two"] got ["One"])
+  - multiple: parsing a selected option in wrappers after a selected option: assert_array_equals: lengths differ, expected array ["One", "Two"] length 2, got ["One"] length 1
+  - and 28 more
+html/semantics/forms/the-select-element/customizable-select/picker-icon-animation.html 0/1
+  - ::picker-icon pseudo-element animates: assert_equals: color expected "rgb(100, 50, 150)" but got ""
+html/semantics/forms/the-select-element/customizable-select/placeholder-label-option-wrapper.html 0/5
+  - An option inside a wrapper element can be the placeholder label option.: assert_true: :invalid matches expected true got false
+  - Selecting past the wrapped placeholder label option validates the select.: assert_true: selecting a non-placeholder option makes the select valid expected true got false
+  - An option inside an optgroup is not the placeholder label option.: assert_true: an option grouped by an optgroup is never the placeholder label option expected true got false
+  - and 2 more
+html/semantics/forms/the-select-element/customizable-select/select-accessibility-minimum-target-size.html 0/6
+  - horizontal-tb "": Select with appearance:base-select should have targets for pointer inputs be at least 24x24 CSS pixels.: assert_greater_than_equal: Button width must be at least 24 pixels. expected a number greater than or equal to 24 but got 22
+  - vertical-lr "": Select with appearance:base-select should have targets for pointer inputs be at least 24x24 CSS pixels.: assert_greater_than_equal: Button height must be at least 24 pixels. expected a number greater than or equal to 24 but got 4
+  - vertical-rl "": Select with appearance:base-select should have targets for pointer inputs be at least 24x24 CSS pixels.: assert_greater_than_equal: Button height must be at least 24 pixels. expected a number greater than or equal to 24 but got 4
+  - and 3 more
+html/semantics/forms/the-select-element/customizable-select/select-anchor-regression.html 1/1
+html/semantics/forms/the-select-element/customizable-select/select-arrow-keys-picker-closed.optional.html 0/5
+  - Home/End keys select first/last option without opening the picker.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - writing-mode:horizontal-tb - Arrow keys change the selected option without opening the picker.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - writing-mode:vertical-lr - Arrow keys change the selected option without opening the picker.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - and 2 more
+html/semantics/forms/the-select-element/customizable-select/select-ask-for-reset-base-appearance.html 0/2
+  - Deselecting the selected option of a base appearance select with a closed picker selects its first option: cannot set property 'selected' of undefined
+  - Removing the selected attribute of the selected option of a base appearance select with a closed picker selects its first option: cannot read property 'setAttribute' of undefined
+html/semantics/forms/the-select-element/customizable-select/select-base-appearance-computed-style.html 3/11
+  - UA styles of base appearance <select>.: assert_equals: background-color expected "rgba(0, 0, 0, 0)" but got "rgb(239, 239, 239)"
+  - UA styles of base appearance select::picker-icon.: assert_equals: content expected "counter(fake-counter-name, disclosure-open)" but got ""
+  - UA styles of base appearance ::picker(select): assert_equals: box-sizing expected "border-box" but got "content-box"
+  - and 5 more
+html/semantics/forms/the-select-element/customizable-select/select-button-behaviors.html 1/2
+  - Select button should not be the default form submit button.: assert_true: Button in form should match :default. expected true got false
+html/semantics/forms/the-select-element/customizable-select/select-click-drag-option.optional.html 0/3
+  - Clicking the invoker button and dragging to an option should choose that option and close the picker.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - mouse: Releasing the pointer on an option positioned on top of the invoker button should not close the picker.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - touch: Releasing the pointer on an option positioned on top of the invoker button should not close the picker.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-select-element/customizable-select/select-click-option-overlap.optional.html 0/2
+  - Clicking the select should open the picker, even if an option overlaps it.: assert_true: Picker is open expected true got false
+  - Clicking the select and dragging to an option selects the option and closes the picker.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-select-element/customizable-select/select-dialog-mode-focus.optional.html 0/2
+  - In dialog mode the first focusable element should get focus.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - In dialog mode tab should not close the picker.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-select-element/customizable-select/select-disabled.html 1/2
+  - custombutton: <select disabled> should prevent focus and activation with appearance:base-select.: assert_not_equals: select button should not be focusable when select is disabled. got disallowed value Element node <button>button</button>
+html/semantics/forms/the-select-element/customizable-select/select-events-2.optional.html 0/7
+  - Button controller code should not run if the mousedown event is preventDefaulted.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Listbox controller code should not run if the mousedown event is preventDefaulted.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - <select> should fire input and change events when new option is selected.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - and 4 more
+html/semantics/forms/the-select-element/customizable-select/select-events.optional.html 0/2
+  - Events, implicit button: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Events, explicit button: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-select-element/customizable-select/select-focus-visible-with-mouse.html 0/1
+  - Select should not match :focus-visible when using mouse.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-select-element/customizable-select/select-home-end-pagedown-pageup-detailed.optional.html 0/4
+  - Behavior of Home and End for customizable-<select>: assert_true: expected true got false
+  - Behavior of Home and End for customizable-<select>, starting at the top: assert_true: expected true got false
+  - Behavior of Home and End for customizable-<select>, starting at the bottom: assert_true: expected true got false
+  - and 1 more
+html/semantics/forms/the-select-element/customizable-select/select-home-end-pagedown-pageup.optional.html 0/4
+  - Behavior of Home for customizable-<select>: assert_true: expected true got false
+  - Behavior of End for customizable-<select>: assert_true: expected true got false
+  - Behavior of PageUp for customizable-<select>: assert_true: expected true got false
+  - and 1 more
+html/semantics/forms/the-select-element/customizable-select/select-initial-focus-display-animation.html 0/1
+  - Option initial focus should still work when a display animation is present.: assert_equals: expected Element node <option>option</option> but got Element node <select>   <option>option</option> </select>
+html/semantics/forms/the-select-element/customizable-select/select-inside-top-layer.html 0/4 [error: Test named 'select can be nested inside a popover' specified 1 'cleanup' function, and 1 failed.]
+  - select can be nested inside a popover: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - a popover can be nested inside select: 
+  - select can be nested inside a modal dialog: 
+  - and 1 more
+html/semantics/forms/the-select-element/customizable-select/select-iterate-before-beginning.optional.html 0/2
+  - Attempting to focus the previous option while focused on the first option should not crash.: assert_true: select should open after clicking it. expected true got false
+  - Keyboard navigating backwards over an <hr> and <optgroup> should not crash.: assert_true: select should open after clicking it. expected true got false
+html/semantics/forms/the-select-element/customizable-select/select-keyboard-behavior.optional.html 0/10
+  - defaultbutton: When the listbox is closed, spacebar should open the listbox.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - defaultbutton: When the listbox is closed, all arrow keys should open the listbox.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - defaultbutton: When the listbox is closed, the enter key should not trigger form submission.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - and 7 more
+html/semantics/forms/the-select-element/customizable-select/select-keyboard-focus-change-for-hidden-options.optional.html 0/1
+  - Hidden options should be skipped when changing focus using the up and down keys.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-select-element/customizable-select/select-mouse-behavior.html 0/8
+  - fallbackbutton: Select with appearance:base-select should open and close when clicking the button.: assert_true: Select should be open after clicking the button. expected true got false
+  - fallbackbutton: Right clicking the button should not open the picker.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - fallbackbutton: Clicking an option in an appearance:base-select select should choose the option and close the popover.: assert_true: Select should be open after clicking the button. expected true got false
+  - and 5 more
+html/semantics/forms/the-select-element/customizable-select/select-mousedown-slot-mutation.optional.html 0/2
+  - Select opens when options are mutated during mousedown: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Select options work correctly after mousedown mutation: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'value' of undefined"
+html/semantics/forms/the-select-element/customizable-select/select-multiple-removed.html 1/1
+html/semantics/forms/the-select-element/customizable-select/select-optgroup-arrow-keys.optional.html 0/1
+  - Keyboard navigation forwards and backwards should visit each option with optgroups.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-select-element/customizable-select/select-optgroup-tabindex-focus.html 0/1
+  - An optgroup with a tabindex in a base appearance picker is focusable: assert_true: Select should open after clicking it. expected true got false
+html/semantics/forms/the-select-element/customizable-select/select-option-arrow-scroll.optional.html 0/2
+  - topofdocument: Arrow keys on options should not scroll the document.: assert_equals: First option should be focused when opening the select. expected Element node <option>one</option> but got Element node <select id="topofdocument">   <option>one</option>   <opt...
+  - bottomofdocument: Arrow keys on options should not scroll the document.: assert_equals: First option should be focused when opening the select. expected Element node <option>one</option> but got Element node <select id="bottomofdocument">   <option>one</option>   <...
+html/semantics/forms/the-select-element/customizable-select/select-option-hover-styles.html 0/1
+  - Hover styles should be present for appearance:base-select options.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+html/semantics/forms/the-select-element/customizable-select/select-options-id.html 0/3
+  - Option elements should work if they are a descendant of a selects wrapper div.: assert_equals: select.length expected 6 but got 1
+  - Options in wrapper div should still work when the multiple attribute is added.: assert_equals: select.length expected 6 but got 1
+  - Options in wrapper div in multiple should work after re-parsing and re-attaching.: assert_equals: select.length expected 6 but got 1
+html/semantics/forms/the-select-element/customizable-select/select-pagedown-pageup-alternative.optional.html 0/3
+  - Test with writing-mode:horizontal-tb: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Test with writing-mode:vertical-lr: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Test with writing-mode:vertical-rl: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-select-element/customizable-select/select-parsing.html 17/17
+html/semantics/forms/the-select-element/customizable-select/select-pick-option-dirtiness.html 0/2
+  - Picking an option that is already selected sets its dirtiness.: assert_true: Select should be open after clicking it. expected true got false
+  - Picking an option that is not selected sets its dirtiness.: assert_true: Select should be open after clicking it. expected true got false
+html/semantics/forms/the-select-element/customizable-select/select-pick-option-keydown.html 0/1
+  - Canceling keypress does not prevent an option from being picked.: assert_true: The picker should be open. expected true got false
+html/semantics/forms/the-select-element/customizable-select/select-picker-animations.html 0/1
+  - select::picker(select) should support author provided top layer animations.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+html/semantics/forms/the-select-element/customizable-select/select-picker-exit-animation.html 0/1
+  - Top layer exit animations should work on ::picker(select) just like a popover.: assert_equals: color should transition based on the exit animation. expected "rgb(128, 128, 128)" but got "rgb(0, 0, 0)"
+html/semantics/forms/the-select-element/customizable-select/select-picker-hover-active-pseudo.html 0/4
+  - defaultbutton: select should match :hover and :active when interacting with button.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - defaultbutton: select should not match :hover or :active when interacting with elements in the picker.: assert_true: select should be open after clicking it. expected true got false
+  - custombutton: select should match :hover and :active when interacting with button.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - and 1 more
+html/semantics/forms/the-select-element/customizable-select/select-picker-hover-after-picking.html 0/1
+  - Hover still applies after picking an option hides the picker.: assert_true: The picker should be open after clicking the select. expected true got false
+html/semantics/forms/the-select-element/customizable-select/select-picker-interactive-element-focus.optional.html 0/1
+  - Clicking interactive elements inside the select picker should focus them.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-select-element/customizable-select/select-picker-option-animation-reopens.html 1/1
+html/semantics/forms/the-select-element/customizable-select/select-picker-option-hover-while-dragging.optional.html 0/2
+  - An option matches :hover while the pointer is dragged over it with the button held.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Dragging out of the picker does not leave an element matching :hover.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-select-element/customizable-select/select-picker-option-optgroup-client-rects.html 2/8
+  - Option and optgroup boxes are up to date right after the picker opens: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Options and optgroups have a box while the picker is open: assert_true: the picker is open expected true got false
+  - Option and optgroup boxes are laid out in order in the picker: assert_greater_than_equal: the picker is below the select expected a number greater than or equal to 27 but got 0
+  - and 3 more
+html/semantics/forms/the-select-element/customizable-select/select-picker-pseudo-box-type.html 1/3
+  - A select rendering as a list box because of size has no ::picker(select).: assert_not_equals: got disallowed value "rgb(1, 2, 3)"
+  - A select rendering as a list box because of multiple has no ::picker(select).: assert_not_equals: got disallowed value "rgb(1, 2, 3)"
+html/semantics/forms/the-select-element/customizable-select/select-picker-starting-style.html 0/1
+  - @starting-style should work on ::picker(select) just like a popover.: assert_equals: color should transition based on @starting-style. expected "rgb(128, 128, 128)" but got "rgb(0, 0, 0)"
+html/semantics/forms/the-select-element/customizable-select/select-picker-user-modify.html 0/1
+  - select::picker(select) cannot be made editable via -webkit-user-modify: assert_true: expected true got false
+html/semantics/forms/the-select-element/customizable-select/select-pseudo-light-dismiss-invalidation.html 0/1
+  - select should not match :open when light dismissed.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-select-element/customizable-select/select-pseudo-open-display.html 0/2
+  - A select keeps matching :open when its display changes while its picker is open.: assert_true: Select should be open after clicking it. expected true got false
+  - A :open rule that changes the display of a select keeps applying while its picker is open.: assert_true: Select should be open after clicking it. expected true got false
+html/semantics/forms/the-select-element/customizable-select/select-pseudo-open-move-remove.html 0/2
+  - A select moved with moveBefore() while its picker is open keeps matching :open.: assert_true: Select should be open after clicking it. expected true got false
+  - Removing a select while its picker is open closes the picker.: assert_true: Select should be open after clicking it. expected true got false
+html/semantics/forms/the-select-element/customizable-select/select-pseudo-open-size.html 0/3
+  - A select that stays a dropdown box when its size changes keeps its picker open.: assert_true: Select should be open after clicking it. expected true got false
+  - A select that becomes a list box because of size stops matching :open.: assert_true: Select should be open after clicking it. expected true got false
+  - A select that becomes a list box because of multiple stops matching :open.: assert_true: Select should be open after clicking it. expected true got false
+html/semantics/forms/the-select-element/customizable-select/select-pseudo-open-top-layer.html 0/4 [error: Test named 'Showing an unrelated auto popover closes the picker.' specified 1 'cleanup' function, and 1 failed.]
+  - Showing an unrelated auto popover closes the picker.: assert_true: Select should be open after clicking it. expected true got false
+  - Showing an unrelated manual popover leaves the picker open.: 
+  - Showing an unrelated dialog closes the picker.: 
+  - and 1 more
+html/semantics/forms/the-select-element/customizable-select/select-pseudo-open.html 0/2
+  - select should support :open pseudo selector.: assert_true: select should match :open while it is open. expected true got false
+  - select :open and :not(:open) should invalidate correctly.: assert_equals: The style rules from :open should apply when the select is open. expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+html/semantics/forms/the-select-element/customizable-select/select-size-change.html 1/1
+html/semantics/forms/the-select-element/customizable-select/select-synthetic-events.html 0/2
+  - defaultbutton: Synthetic events should not trigger behaviors of select element.: assert_true: Select should open after a real click occurs. expected true got false
+  - custombutton: Synthetic events should not trigger behaviors of select element.: assert_true: Select should open after a real click occurs. expected true got false
+html/semantics/forms/the-select-element/customizable-select/select-tabindex-order.html 0/1
+  - Check that tabindex applies to <select>: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-select-element/customizable-select/select-value-selectedOption.html 9/11
+  - Test that slotted-in selected-value part is updated to value of select: assert_equals: Custom selected value part should be updated when value of select changes expected "two" but got "one"
+  - Test that option parts in a slotted-in listbox are reflected in the value property: assert_equals: value should start with the text of the first option part expected "one" but got ""
+html/semantics/forms/the-select-element/customizable-select/select-vertical-writing-mode-navigation.optional.html 0/8
+  - vertical-lr: Right/Left keys navigate as primary axis: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - vertical-lr: Down/Up keys navigate as secondary axis: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - vertical-rl: Left/Right keys navigate as primary axis (block-flipped): promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - and 5 more
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-attribute-change.html 1/7
+  - Reducing a select's size to 1 updates selectedcontent.: assert_equals: selectedcontent should be empty while no option is selected. expected "" but got "A"
+  - Removing a select's multiple attribute updates selectedcontent.: assert_equals: selectedcontent should be updated when removing the multiple attribute. expected "B" but got ""
+  - Removing an option's disabled attribute updates selectedcontent.: assert_equals: selectedcontent should be updated when enabling an option. expected "C" but got ""
+  - and 3 more
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-clone-timing.html 0/7
+  - The parser clones the first option into <selectedcontent>, and then an option with the selected attribute once it has its contents.: assert_equals: <selectedcontent> should be updated for the first option and twice for the option with the selected attribute. expected 3 but got 2
+  - The parser clones the option into a <selectedcontent> which is not in a <button>.: cannot read property 'childNodes' of undefined
+  - The parser removes the existing children of <selectedcontent> elements, including nested <selectedcontent> elements.: assert_equals: The nested <selectedcontent> elements should be removed. expected 2 but got 3
+  - and 4 more
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-custom-element-reactions.html 0/6
+  - The parser's clone of a custom element is upgraded and connected before the next script runs: assert_array_equals: lengths differ, expected array ["connected one clone"] length 1, got ["connected zero clone", "disconnected zero clone", "connected one clone"] length 3
+  - selectedIndex runs the reactions of the new and the old clone before returning: assert_array_equals: lengths differ, expected array ["constructed one", "connected one clone", "disconnected zero clone"] length 3, got [] length 0
+  - setAttribute() of selected runs the reactions of the new and the old clone before returning: cannot read property 'setAttribute' of undefined
+  - and 3 more
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-custom-element-registry.html 0/1
+  - Cloning an option into selectedcontent keeps the null custom element registry of a descendant: cannot read property 'firstElementChild' of undefined
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-does-not-clone-omitted-subtrees.html 0/3
+  - Cloning an option into selectedcontent does not clone the contents of omitted elements: assert_array_equals: Only the original should be constructed lengths differ, expected array [Element node <x-tracked id="in-object"></x-tracked>] length 1, got [Element node <x-tracked id="in-object">
+  - Cloning an option into selectedcontent does not clone the contents of omitted elements in a shadow tree: assert_array_equals: Only the original should be constructed lengths differ, expected array [Element node <x-tracked id="in-shadow-tree"></x-tracked>] length 1, got [Element node <x-tracked id="in-sha
+  - Selecting an option does not clone the contents of its omitted elements into selectedcontent: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'append' of undefined"
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-insertion-removal.html 1/4
+  - Selectedcontent element insertion steps.: assert_equals: The selectedcontent should be updated after post-connection steps. expected "one" but got ""
+  - Option element insertion steps.: assert_equals: The selectedcontent should be updated after option post-connection steps. expected "two" but got "one"
+  - Option element removal steps.: assert_equals: The selectedcontent element should be updated after a microtask. expected "two" but got "one"
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-list-box-pick.html 0/1
+  - Picking an option in a list box updates its <selectedcontent>.: assert_equals: <selectedcontent> should initially contain the selected option. expected "one" but got ""
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-movebefore.html 0/1
+  - Selectedcontent behavior with moving steps.: assert_false: o1 should be deselected after moving another selected option in. expected false got true
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-nested-select.html 0/2
+  - A selectedcontent element inside a nested select is disabled and never updated.: assert_equals: The outer selectedcontent should be updated. expected "two" but got "one"
+  - Removing an ancestor of a nested select enables its selectedcontent element.: assert_equals: The selectedcontent should be updated once removing an ancestor enables it. expected "one" but got ""
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-nested.html 0/1
+  - Modification behavior when nesting selectedcontent elements.: assert_equals: parent selectedcontent should not get cleared after inserting. expected "one" but got "parent<selectedcontent id=\"child\">child</selectedcontent>"
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-omits-scripts-frames-and-plugins.html 0/2
+  - Cloning a selected option into selectedcontent omits script, frame, iframe, embed, and object elements: assert_equals: No script, frame, iframe, embed, or object element should be cloned expected 0 but got 4
+  - Selecting an option does not clone its frame and iframe elements into selectedcontent: cannot read property 'append' of undefined
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-option-insertion.html 2/10
+  - Inserting an option that causes another option to be selected updates selectedcontent.: assert_equals: selectedcontent should be cleared when no option is selected. expected "" but got "one"
+  - Inserting multiple options together updates selectedcontent once.: assert_equals: selectedcontent should match the selected option. expected "three" but got "one"
+  - Inserting selectedcontent followed by an option updates selectedcontent once.: assert_equals: selectedcontent should match the selected option. expected "one" but got ""
+  - and 5 more
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-parser-adoption-agency.html 0/1
+  - Removing an option from the stack of open elements updates selectedcontent.: assert_equals: The option should be selected. expected "X" but got ""
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-parser-removal-csp-strict-dynamic.html 7/8
+  - A parser-inserted declarative shadow DOM script reconnected by the adoption agency algorithm doesn't bypass 'strict-dynamic': assert_equals: The nonce-less script shouldn't run expected 0 but got 1
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-parser-removal-script-runs-once.html 2/2
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-parser-script-csp-strict-dynamic.html 0/1
+  - Cloning a selected option into selectedcontent doesn't run parser-inserted scripts blocked by 'strict-dynamic': assert_equals: Nonce-less scripts shouldn't run expected 0 but got 1
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-parser-script-runs-once.html 0/1
+  - A parser-inserted script in a selected option isn't cloned into selectedcontent before it runs: assert_equals: selectedcontent should not contain the script expected 0 but got 1
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-queued-update.html 0/11
+  - Removing an option that causes another option to be selected updates selectedcontent.: assert_equals: selectedcontent should be cleared when no option is selected. expected "" but got "one"
+  - Removing options queues a single update of selectedcontent.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'remove' of undefined"
+  - A queued update of selectedcontent does nothing if it was updated in the meantime.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'remove' of undefined"
+  - and 8 more
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-restore.optional.html 0/2 [timeout]
+  - <selectedcontent> should be up to date after form restoration.: Test timed out
+  - <input> inside <selectedcontent> should be restored after form submission.: 
+html/semantics/forms/the-select-element/customizable-select/selectedcontent-subtree-mutations.html 1/3
+  - selectedcontent stays up to date after an ancestor of the select is removed.: assert_equals: selectedcontent should be updated synchronously when selecting another option. expected "two" but got "one"
+  - selectedcontent stays up to date after an ancestor of the select is moved.: assert_equals: selectedcontent should be updated synchronously when selecting another option. expected "two" but got "one"
+html/semantics/forms/the-select-element/customizable-select/selectedcontent.html 0/11
+  - The <selectedcontent> element should reflect the HTML contents of the selected <option>.: assert_equals: The innerHTML of <selectedcontent> should change after the selected option is changed. expected "\n      <span class=\"two\">span</span> two\n    " but got "\n      <span class=\"one\">
+  - When there are multiple <selectedcontent> elements, both of them should be kept up to date.: assert_equals: First selectedcontent should be kept up to date. expected "two" but got "one"
+  - <seletedcontent> behavior in disconnected <select>.: assert_equals: <selectedcontent> should be updated when changing value of a disconnected select. expected "two" but got ""
+  - and 8 more
+html/semantics/forms/the-select-element/customizable-select/switch-picker-appearance.html 0/9
+  - Basic functionality of select picker and appearance: assert_throws_dom: showPicker requires user activation function "() => select1.showPicker()" threw object "TypeError: not a function" that is not a DOMException NotAllowedError: property "code" is equ
+  - Basic functionality of select picker with appearance:auto: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Basic functionality of select picker with appearance:none: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 6 more
+html/semantics/forms/the-select-element/inserted-or-removed.html 4/5
+  - If an OPTION says it is selected, it should be selected after it is inserted.: assert_equals: expected "B" but got "C"
+html/semantics/forms/the-select-element/option-selectedness-script-mutation.html 2/5
+  - single-select responds to setting selected attribute from script: assert_equals: setting selected content attribute updates select owner state expected 1 but got 0
+  - single-select responds to removing selected attribute from script: assert_equals: precondition: second option starts selected expected 1 but got 0
+  - multi-select keeps multiple selected options when selected attribute changes from script: assert_equals: multi-select retains both selected options expected 2 but got 0
+html/semantics/forms/the-select-element/options-length-too-large.html 4/5
+  - select options.length too large 4: assert_equals: Truncation works if over the limit expected 100001 but got 100002
+html/semantics/forms/the-select-element/select-add-optgroup.html 0/1
+  - select.add() with an index should work when the target is inside an optgroup.: assert_equals: First item should be opt1. expected (object) Element node <option id="opt1">opt1</option> but got (undefined) undefined
+html/semantics/forms/the-select-element/select-add.html 1/2
+  - test that HTMLSelectElement.add method can add option element: cannot read property 'value' of undefined
+html/semantics/forms/the-select-element/select-ancestor-subtree-removal.html 3/3
+html/semantics/forms/the-select-element/select-ask-for-reset.html 3/4
+  - change selectedness of option in optgroup, non multiple.: cannot set property 'selected' of undefined
+html/semantics/forms/the-select-element/select-attribute-change-reset.html 7/8
+  - Removing a select's multiple attribute keeps the first selected option.: assert_true: The first selected option should stay selected. expected true got false
+html/semantics/forms/the-select-element/select-click-does-not-open-picker.html 1/1
+html/semantics/forms/the-select-element/select-csp-style-src-attr.html 1/1
+html/semantics/forms/the-select-element/select-defineProperty.html 1/1
+html/semantics/forms/the-select-element/select-insertion-inherited-style.html 3/3
+html/semantics/forms/the-select-element/select-listbox-touch.optional.html 0/1
+  - Using touch inputs should not deselect other options in a listbox <select multiple>.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-select-element/select-multiple-resize-does-not-autoscroll.html 0/1
+  - Resizing <select multiple> should not autoscroll the listbox.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-select-element/select-multiple.html 1/3
+  - multiple selected options exist, both set from markup: cannot read property 'selected' of undefined
+  - multiple selected options exist, one set from script: cannot set property 'selected' of undefined
+html/semantics/forms/the-select-element/select-named-getter.html 3/4
+  - Empty string name: assert_equals: expected null but got Element node <option name="">D</option>
+html/semantics/forms/the-select-element/select-placeholder-label-option.html 1/4
+  - An option after an hr can be the placeholder label option.: assert_true: :invalid matches expected true got false
+  - An option after an empty optgroup can be the placeholder label option.: assert_true: :invalid matches expected true got false
+  - A select whose first option is in an optgroup has no placeholder label option.: assert_true: the first option is in an optgroup, so there is no placeholder label option expected true got false
+html/semantics/forms/the-select-element/select-remove.html 2/4
+  - select.remove(n) should work: assert_array_equals: After remove(-1) expected property 0 to be "present" but was "missing" (expected array [Element node <option>0</option>, Element node <option>1</option>, Element node <option>2</o
+  - select.options.remove(n) should work: assert_array_equals: After remove(-1) expected property 0 to be "present" but was "missing" (expected array [Element node <option>0</option>, Element node <option>1</option>, Element node <option>2</o
+html/semantics/forms/the-select-element/select-restore-invalid-option.html 0/1 [timeout]
+  - The select element should reset to its initial state when restoring a mismatched value.: Test timed out
+html/semantics/forms/the-select-element/select-selectedOptions-and-selected.html 1/1
+html/semantics/forms/the-select-element/select-selectedOptions-and-value.html 1/1
+html/semantics/forms/the-select-element/select-selectedOptions-nesting.window.html 7/11
+  - <select><div><optgroup><div> containing <option><option selected>: assert_equals: expected 1 but got 0
+  - <select><div><optgroup><div> containing <hr><option selected>: assert_equals: expected 1 but got 0
+  - <select><div><optgroup><div> containing <select><option selected>: assert_equals: expected 1 but got 0
+  - and 1 more
+html/semantics/forms/the-select-element/select-selectedOptions.html 9/10
+  - .selectedOptions should not go stale when the selectedness setting algorithm runs on a script-created select: assert_true: 'a' re-selected expected true got false
+html/semantics/forms/the-select-element/select-setcustomvalidity.html 1/1
+html/semantics/forms/the-select-element/select-setter-dirtiness.html 0/7
+  - The selectedIndex setter of a select sets the dirtiness of the option it selects: cannot read property 'setAttribute' of undefined
+  - The selectedIndex setter of HTMLOptionsCollection sets the dirtiness of the option it selects: cannot read property 'setAttribute' of undefined
+  - The value setter of a select sets the dirtiness of the option it selects: cannot read property 'setAttribute' of undefined
+  - and 4 more
+html/semantics/forms/the-select-element/select-user-selection-dirtiness.html 0/4
+  - Clicking an option in a list box sets its dirtiness: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'setAttribute' of undefined"
+  - Clicking the selected option in a list box sets its dirtiness: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'setAttribute' of undefined"
+  - Clicking an option in a select with multiple sets its dirtiness: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'setAttribute' of undefined"
+  - and 1 more
+html/semantics/forms/the-select-element/select-validity-attributes.html 0/3
+  - Changing the value attribute of the first option: assert_equals: After setting its value attribute to the empty string, it is the placeholder label option (:invalid) expected true but got false
+  - Enabling an option when no option is selected: assert_equals: No option is selected (:invalid) expected true but got false
+  - Removing the multiple attribute when no option is selected: assert_equals: No option is selected (:invalid) expected true but got false
+html/semantics/forms/the-select-element/select-validity-nested-options.html 0/6
+  - Inserting and removing a selected option inside a wrapper element: assert_equals: The placeholder label option is selected (:invalid) expected true but got false
+  - Replacing the children of a wrapper element: assert_equals: The placeholder label option is selected (:invalid) expected true but got false
+  - Moving a selected option with an empty value between wrapper elements: assert_equals: The selected option with an empty value is not the first option expected true but got false
+  - and 3 more
+html/semantics/forms/the-select-element/select-validity-option-descendants.html 0/4
+  - Inserting and removing text in a descendant of the placeholder label option: assert_equals: The empty placeholder label option is selected (:invalid) expected true but got false
+  - Changing the data of text in a descendant of the placeholder label option: assert_equals: After emptying text in a descendant (:invalid) expected true but got false
+  - Inserting and removing an element containing text in a descendant of the placeholder label option: assert_equals: After removing the element containing the text (:invalid) expected true but got false
+  - and 1 more
+html/semantics/forms/the-select-element/select-validity.html 2/6
+  - Placeholder label options within a select: assert_true: An empty non-placeholder option should be a valid choice. expected true got false
+  - Placeholder label-like options within optgroup: assert_true: The first option is not considered a placeholder if it is located within an optgroup. expected true got false
+  - Validation on selects with display size set as more than one: assert_true: If one option is selected, the select should be considered valid. expected true got false
+  - and 1 more
+html/semantics/forms/the-select-element/select-value.html 3/4
+  - option is child of div: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+html/semantics/forms/the-select-element/select-willvalidate-readonly-attribute.html 1/1
+html/semantics/forms/the-select-element/selected-index.html 12/14
+  - reset to display:none: cannot set property 'selected' of undefined
+  - removing a non-selected option with nothing selected asks for a reset: cannot read property 'setAttribute' of undefined
+html/semantics/forms/the-select-element/show-picker-being-cv-hidden.html 0/1
+  - select showPicker() throws when content-visibility hidden: assert_throws_dom: function "() => { select.showPicker(); }" threw object "TypeError: not a function" that is not a DOMException NotSupportedError: property "code" is equal to undefined, expected 9
+html/semantics/forms/the-select-element/show-picker-being-rendered.html 0/1
+  - select showPicker() throws when not being rendered: assert_throws_dom: function "() => { select.showPicker(); }" threw object "TypeError: not a function" that is not a DOMException NotSupportedError: property "code" is equal to undefined, expected 9
+html/semantics/forms/the-select-element/show-picker-cross-origin-iframe.html 1/4 [timeout]
+  - Test showPicker() called from cross-origin iframe 1: assert_equals: In cross-origin iframes, showPicker() throws a SecurityError. expected "select" but got ""
+  - Test showPicker() called from cross-origin iframe 2: Test timed out
+  - Test showPicker() called from cross-origin iframe 3: 
+html/semantics/forms/the-select-element/show-picker-disabled.html 0/1
+  - select showPicker() throws when disabled: assert_throws_dom: function "() => { select.showPicker(); }" threw object "TypeError: not a function" that is not a DOMException InvalidStateError: property "code" is equal to undefined, expected 11
+html/semantics/forms/the-select-element/show-picker-multiple.html 0/1
+  - select showPicker() does not throw when called on a <select multiple>: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+html/semantics/forms/the-select-element/show-picker-size.html 0/1
+  - select showPicker() does not throw when called on a <select size="4">: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+html/semantics/forms/the-select-element/show-picker-user-gesture.html 0/2
+  - select showPicker() requires a user gesture: assert_throws_dom: function "() => { select.showPicker(); }" threw object "TypeError: not a function" that is not a DOMException NotAllowedError: property "code" is equal to undefined, expected 0
+  - select showPicker() does not throw when user activation is active.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+html/semantics/forms/the-textarea-element/change-to-empty-value.html 0/1
+  - Change event when clearing a textarea: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-textarea-element/cloning-steps.html 2/2
+html/semantics/forms/the-textarea-element/selection-after-whitespace-change.html 0/1
+  - Changing white-space should not change selection: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/forms/the-textarea-element/textarea-maxlength.html 5/5
+html/semantics/forms/the-textarea-element/textarea-minlength.html 5/5
+html/semantics/forms/the-textarea-element/textarea-placeholder-lineheight.html 2/2
+html/semantics/forms/the-textarea-element/textarea-setcustomvalidity.html 1/1
+html/semantics/forms/the-textarea-element/textarea-textLength.html 1/1
+html/semantics/forms/the-textarea-element/textarea-type.html 1/1
+html/semantics/forms/the-textarea-element/textarea-validity-clone.html 1/1
+html/semantics/forms/the-textarea-element/textarea-validity-valueMissing-inside-datalist.html 1/1
+html/semantics/forms/the-textarea-element/value-defaultValue-textContent-xhtml.xhtml 1/1
+html/semantics/forms/the-textarea-element/value-defaultValue-textContent.html 12/12
+html/semantics/forms/the-textarea-element/wrap-enumerated-ascii-case-insensitive.html 0/1
+  - keywords: assert_true: lowercase “hard” valid expected true got false
+html/semantics/forms/the-textarea-element/wrapping-transformation.window.html 6/8
+  - Textarea wrapping transformation: Wrapping happens with LF newlines.: assert_true: The value must be wrapped. expected true got false
+  - Textarea hard-wrapping should honor the col count unconditionally,: assert_equals: expected "ABCDEFGHIJ\nKLMNOPQRST\nUVWXYZ" but got "ABCDEFGHIJKLMNOPQRSTUVWXYZ"

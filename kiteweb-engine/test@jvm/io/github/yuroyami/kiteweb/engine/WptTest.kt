@@ -30,7 +30,7 @@ class WptTest {
     private val driver by lazy { File("../wpt/driver.js").readText() }
     private fun read(page: Page, json: String): String {
         val (n, what) = Regex("\"([^\"]*)\"").findAll(json).map { it.groupValues[1] }.toList()
-        for (w in page.windows) forEachShadowIncluding(w.document) { if (it is io.github.yuroyami.kiteweb.dom.KiteElement && it.getAttribute("data-kite-asked") == n) return Names(w).let { a -> if (what == "role") a.role(it) else a.name(it) } }
+        for (w in page.windows) forEachShadowIncluding(w.document) { if (it is io.github.yuroyami.kiteweb.dom.KiteElement && it.getAttribute("data-kite-asked") == n) return Names(w).let { a -> if (what == "touch") page.painter.fingers(w, it).toString() else if (what == "role") a.role(it) else a.name(it) } }
         return "no element"
     }
 
@@ -42,6 +42,9 @@ class WptTest {
             meta.filter { it.startsWith("script=") }.joinToString("") { "<script src=\"${it.substringAfter('=')}\"></script>" } + "<div id=log></div><script src=\"/$path\"></script>"
     }
 
+    /** The queries that a test wants to run with, one after the other. */
+    private fun variants(file: File): List<String> = if (file.extension == "js") meta(file).filter { it.startsWith("variant=") }.map { it.substringAfter('=') }.ifEmpty { listOf("") }
+        else Regex("<meta\\s+name=[\"']?variant[\"']?\\s+content=(?:\"([^\"]*)\"|'([^']*)')").findAll(file.readText(Charsets.ISO_8859_1)).map { it.groupValues[1] + it.groupValues[2] }.toList().ifEmpty { listOf("") }
     private fun meta(file: File): List<String> = file.readLines().filter { it.startsWith("// META:") }.map { it.removePrefix("// META:").trim() }
     /** Whether a file for several kinds of global objects also runs in a worker. */
     private fun runsInWorker(file: File): Boolean = meta(file).firstOrNull { it.startsWith("global=") }?.substringAfter('=')?.split(',')?.any { it == "worker" || it == "dedicatedworker" } ?: true
@@ -104,7 +107,7 @@ class WptTest {
                     path.endsWith(".worker.js") -> listOf(path.removeSuffix(".js") + ".html")
                     name.substringAfterLast('.') in listOf("html", "htm", "xhtml", "xht", "svg", "xml") && "testharness.js" in File(root, path).readText(Charsets.ISO_8859_1) -> listOf(path)
                     else -> emptyList()
-                }
+                }.let { pages -> if (pages.isEmpty()) pages else variants(File(root, path)).let { v -> pages.flatMap { p -> v.map { p + it } } } }
             }.filter { only == null || only.containsMatchIn(it) }.toList()
             // The scripts of a page may use much stack.
             val pool = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors()) { Thread(null, it, "wpt", 64L shl 20) }

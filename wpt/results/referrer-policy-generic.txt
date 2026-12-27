@@ -1,0 +1,94 @@
+# referrer-policy/generic of the Web Platform Tests: 23 of 114 tests in 43 files pass. 20 files are clean, 0 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+referrer-policy/generic/first-meta-changed-after-second-added.http.html 0/1
+  - document referrer policy is the value of the most recently modified <meta name="referrer": assert_equals: referrer should not be set expected (undefined) undefined but got (string) "http://web-platform.test:8000/referrer-policy/generic/first-meta-changed-after-second-added.http.html"
+referrer-policy/generic/iframe-src-change.html 0/1
+  - Checks that referrerpolicy is respected when an iframe's src changes.: assert_equals: expected no HTTP Referer header on initial load expected (undefined) undefined but got (string) "http://web-platform.test:8000/referrer-policy/generic/iframe-src-change.html"
+referrer-policy/generic/iframe-upgrade-request-to-cross-origin.sub.html 1/1
+referrer-policy/generic/iframe-upgrade-request-to-same-origin.sub.https.html 1/1
+referrer-policy/generic/inheritance/iframe-inheritance-about-blank.html 1/4
+  - The fetch() API in an about:blank iframe with the 'client' referrer is fetched with no 'Referer' header: assert_equals: expected (undefined) undefined but got (string) "http://web-platform.test:8000/referrer-policy/generic/inheritance/iframe-inheritance-about-blank.html"
+  - The fetch() API in an about:blank iframe with a custom URL referrer is fetched with a 'Referer` header that uses the outer document's URL along with i: assert_equals: expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/referrer-policy/generic/inheritance/iframe-inheritance-about-blank.html"
+  - A subresource fetched from an about:blank iframe is fetched with no 'Referer' header: assert_equals: expected "" but got "http://web-platform.test:8000/referrer-policy/generic/inheritance/iframe-inheritance-about-blank.html"
+referrer-policy/generic/inheritance/iframe-inheritance-data.html 1/1
+referrer-policy/generic/inheritance/iframe-inheritance-document-write.html 0/1
+  - document.open() should not change the referrer policy of the opened document.: assert_equals: Srcdoc iframe setting referrer policy via meta header should use that referrer policy. expected "http://web-platform.test:8000/custom" but got "http://web-platform.test:8000/"
+referrer-policy/generic/inheritance/iframe-inheritance-history-about-blank.html 0/1
+  - History navigation reuses original policy.: assert_equals: First navigation uses correct policy. expected (undefined) undefined but got (string) "http://web-platform.test:8000/referrer-policy/generic/inheritance/iframe-inheritance-history-about
+referrer-policy/generic/inheritance/iframe-inheritance-history-about-srcdoc.html 0/2 [timeout]
+  - History navigation reuses original policy.: Test timed out
+  - New srcdoc iframe uses new policy.: 
+referrer-policy/generic/inheritance/iframe-inheritance-javascript-child.html 0/4 [timeout]
+  - Referrer Policy: iframes with javascript url reuse referrer policy: assert_equals: expected "http://web-platform.test:8000/custom" but got "http://web-platform.test:8000/"
+  - Referrer Policy: iframes with javascript url reuse referrer policy 1: assert_equals: expected (undefined) undefined but got (string) "http://web-platform.test:8000/"
+  - Referrer Policy: iframes with javascript url reuse referrer policy 2: Test timed out
+  - and 1 more
+referrer-policy/generic/inheritance/iframe-inheritance-javascript.html 0/2
+  - Referrer Policy: iframes with javascript url reuse referrer policy: assert_equals: expected (undefined) undefined but got (string) "http://web-platform.test:8000/"
+  - Referrer Policy: iframes with javascript url reuse referrer policy 1: assert_equals: expected "http://web-platform.test:8000/custom" but got "http://web-platform.test:8000/"
+referrer-policy/generic/inheritance/iframe-inheritance-srcdoc-child.html 1/1
+referrer-policy/generic/inheritance/iframe-inheritance-srcdoc.html 1/1
+referrer-policy/generic/inheritance/popup-inheritance-about-blank.html 0/4 [error: Uncaught SecurityError: Failed to read a property from a window of another page: only messages go between them.]
+  - The fetch() API in an about:blank popup with the 'client' referrer is fetched with no 'Referer' header: 
+  - The fetch() API in an about:blank popup with a custom URL referrer is fetched with a 'Referer` header that uses the outer document's URL along with it: 
+  - The value of document.referrer in an about:blank popup is the outer document's full URL, regardless of referrer policy: 
+  - and 1 more
+referrer-policy/generic/inheritance/popup-inheritance-form-submission.html 0/1
+  - A new frame's document.referrer is correct even if its initiator frame is gone: Failed to read a property from a window of another page: only messages go between them.
+referrer-policy/generic/inheritance/workers.html 0/2
+  - Dedicated worker with local scheme inherits referrer policy from the creating document.: assert_equals: expected (undefined) undefined but got (string) "http://web-platform.test:8000/"
+  - Shared worker with local scheme inherits referrer policy from the creating document.: assert_equals: expected (undefined) undefined but got (string) "http://web-platform.test:8000/"
+referrer-policy/generic/link-rel-prefetch.html 0/1
+  - Prefetched image.: assert_equals: expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/referrer-policy/generic/link-rel-prefetch.html"
+referrer-policy/generic/meta-referrer-domparser.html 0/3
+  - DOMParser().parseFromString should not affect creator document's referrer policy: assert_equals: Initial referrer should be empty expected (undefined) undefined but got (string) "http://web-platform.test:8000/referrer-policy/generic/meta-referrer-domparser.html"
+  - Parsing <meta name='referrer'> inside <template> should not affect creator document's referrer policy: assert_equals: Initial referrer should be empty expected (undefined) undefined but got (string) "http://web-platform.test:8000/referrer-policy/generic/meta-referrer-domparser.html"
+  - Document.parseHTMLUnsafe() should not affect creator document's referrer policy: assert_equals: Initial referrer should be empty expected (undefined) undefined but got (string) "http://web-platform.test:8000/referrer-policy/generic/meta-referrer-domparser.html"
+referrer-policy/generic/meta-referrer-outofhead-fetch.http.html 0/1
+  - Referer header was not send: assert_equals: expected (undefined) undefined but got (string) "http://web-platform.test:8000/referrer-policy/generic/meta-referrer-outofhead-fetch.http.html"
+referrer-policy/generic/meta-referrer-removed-1.http.html 0/1
+  - removing <meta name="referrer"> should not change referrer policy: assert_equals: referrer should not be set expected (undefined) undefined but got (string) "http://web-platform.test:8000/referrer-policy/generic/meta-referrer-removed-1.http.html"
+referrer-policy/generic/meta-referrer-removed-2.http.html 0/1
+  - referrer policy does not change when second <meta name="referrer"> is removed: assert_equals: referrer should not be set expected (undefined) undefined but got (string) "http://web-platform.test:8000/referrer-policy/generic/meta-referrer-removed-2.http.html"
+referrer-policy/generic/meta-tag-in-svg-image.html 0/1
+  - Meta tag in SVG image loaded via img should be ignored: assert_equals: expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/referrer-policy/generic/meta-tag-in-svg-image.html"
+referrer-policy/generic/multiple-headers-and-values.html 1/1
+referrer-policy/generic/multiple-headers-combined.html 1/1
+referrer-policy/generic/multiple-headers-one-invalid.html 1/1
+referrer-policy/generic/multiple-headers-one-unknown-token.html 1/1
+referrer-policy/generic/multiple-headers.html 1/1
+referrer-policy/generic/refresh-cross-origin.sub.html 0/18 [timeout]
+  - cross-origin meta refresh with referrer policy "no-referrer" refreshes with the empty string as referrer: Test timed out
+  - cross-origin header refresh with referrer policy "no-referrer" refreshes with the empty string as referrer: 
+  - cross-origin meta refresh with referrer policy "no-referrer-when-downgrade" refreshes with full url as referrer: 
+  - and 15 more
+referrer-policy/generic/refresh-same-origin.html 0/18 [timeout]
+  - same-origin meta refresh with referrer policy "no-referrer" refreshes with the empty string as referrer: Test timed out
+  - same-origin header refresh with referrer policy "no-referrer" refreshes with the empty string as referrer: 
+  - same-origin meta refresh with referrer policy "no-referrer-when-downgrade" refreshes with full url as referrer: 
+  - and 15 more
+referrer-policy/generic/refresh-same-url.html 0/18 [timeout]
+  - same-URL meta refresh with referrer policy "no-referrer" refreshes with the empty string as referrer: Test timed out
+  - same-URL header refresh with referrer policy "no-referrer" refreshes with the empty string as referrer: 
+  - same-URL meta refresh with referrer policy "no-referrer-when-downgrade" refreshes with full url as referrer: 
+  - and 15 more
+referrer-policy/generic/sandboxed-iframe-with-opaque-origin.html 1/4 [timeout]
+  - Sandboxed iframe with tuple origin sends referrers to subresources: assert_equals: expected "http://web-platform.test:8000/referrer-policy/generic/sandboxed-iframe-with-opaque-origin.html" but got "http://web-platform.test:8000/"
+  - Sandboxed iframe with opaque origin doesn't send referrers on navigation: Test timed out
+  - Sandboxed iframe with tuple origin sends referrers on navigation: 
+referrer-policy/generic/second-meta-referrer-added-before-first.http.html 0/1
+  - document referrer policy is the value of the most recently added <meta name="referrer">: assert_equals: referrer should not be set expected (undefined) undefined but got (string) "http://web-platform.test:8000/referrer-policy/generic/second-meta-referrer-added-before-first.http.html"
+referrer-policy/generic/subresource-test/area-navigate.html 1/1
+referrer-policy/generic/subresource-test/attr-referrer-invalid-value.html 1/1
+referrer-policy/generic/subresource-test/fetch-messaging.html 2/2
+referrer-policy/generic/subresource-test/iframe-messaging.html 1/1
+referrer-policy/generic/subresource-test/image-decoding.html 1/1
+referrer-policy/generic/subresource-test/link-navigate.html 1/1
+referrer-policy/generic/subresource-test/script-messaging.html 1/1
+referrer-policy/generic/subresource-test/worker-messaging.html 1/1
+referrer-policy/generic/subresource-test/xhr-messaging.html 1/1
+referrer-policy/generic/unsupported-csp-referrer-directive.html 1/1
+referrer-policy/generic/unsupported-elements.html 0/3 [timeout]
+  - Referrerpolicy attribute on <object> is ignored and falls back to document policy: Test timed out
+  - Referrerpolicy attribute on <embed> is ignored and falls back to document policy: 
+  - Referrerpolicy attribute on <frame> is ignored and falls back to document policy: 

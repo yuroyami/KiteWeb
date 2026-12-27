@@ -230,7 +230,18 @@ public class PageLayout(
     }
 
     /** The corners of a rectangle in the border box of [p], on the screen. */
-    internal fun toWindow(p: Piece, x: Int, y: Int, w: Int, h: Int, usesTransforms: Boolean = true): Box {
+    internal fun toWindow(p: Piece, x: Int, y: Int, w: Int, h: Int, usesTransforms: Boolean = true): Box = place(p, x, y, usesTransforms) { m, ax, ay ->
+        if (m == null) Box(ax / 64.0, ay / 64.0, w.px, h.px) else corners(Matrix.translate(ax / 64.0, ay / 64.0) * m, 0.0, 0.0, w.px, h.px)
+    }
+    /** A place of the window in the border box of [e], from its padding edge or from its content, with all transforms undone. */
+    public fun inside(e: KiteElement, x: Double, y: Double, content: Boolean = false): Pair<Double, Double>? {
+        val p = builder.boxOf(e)?.pieces?.firstOrNull() ?: return null
+        val f = p.fragment as? BoxFragment
+        val dx = if (f == null) 0 else f.border.left + if (content) f.padding.left else 0
+        val dy = if (f == null) 0 else f.border.top + if (content) f.padding.top else 0
+        return place(p, dx, dy, true) { m, ax, ay -> if (m == null) x - ax / 64.0 to y - ay / 64.0 else (Matrix.translate(ax / 64.0, ay / 64.0) * m).inverse()?.map(x, y) }
+    }
+    private inline fun <T> place(p: Piece, x: Int, y: Int, usesTransforms: Boolean, use: (Matrix?, Long, Long) -> T): T {
         var ax = x.toLong(); var ay = y.toLong()
         var m: Matrix? = null
         var q: Piece? = p
@@ -245,9 +256,7 @@ public class PageLayout(
             else if (isScroller(up)) { ax -= up.box.scrollX; ay -= up.box.scrollY }
             q = up
         }
-        if (m == null) return Box(ax / 64.0, ay / 64.0, w.px, h.px)
-        val all = Matrix.translate(ax / 64.0, ay / 64.0) * m
-        return corners(all, 0.0, 0.0, w.px, h.px)
+        return use(m, ax, ay)
     }
     private fun corners(m: Matrix, x: Double, y: Double, w: Double, h: Double): Box {
         var l = Double.POSITIVE_INFINITY; var t = Double.POSITIVE_INFINITY; var r = Double.NEGATIVE_INFINITY; var b = Double.NEGATIVE_INFINITY

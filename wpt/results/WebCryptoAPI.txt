@@ -1,0 +1,901 @@
+# WebCryptoAPI of the Web Platform Tests: 395 of 20450 tests in 335 files pass. 4 files are clean, 142 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+WebCryptoAPI/algorithm-discards-context.https.window.html 1/13 [timeout]
+  - Context is discarded in generateKey: Test timed out
+  - Context is discarded in importKey: Test timed out
+  - Context is discarded in encrypt: Test timed out
+  - and 9 more
+WebCryptoAPI/crypto_key_cached_slots.https.any.html 0/2
+  - CryptoKey.algorithm getter returns cached object: not a function
+  - CryptoKey.usages getter returns cached object: not a function
+WebCryptoAPI/crypto_key_cached_slots.https.any.worker.html 0/2
+  - CryptoKey.algorithm getter returns cached object: not a function
+  - CryptoKey.usages getter returns cached object: not a function
+WebCryptoAPI/derive_bits_keys/cfrg_curves_bits_curve25519.https.any.html 0/7
+  - setup - define tests: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - X25519 key derivation checks for all-zero value result with a key of order 0: assert_not_equals: Private key should be valid. got disallowed value undefined
+  - X25519 key derivation checks for all-zero value result with a key of order 1: assert_not_equals: Private key should be valid. got disallowed value undefined
+  - and 4 more
+WebCryptoAPI/derive_bits_keys/cfrg_curves_bits_curve25519.https.any.worker.html 0/7
+  - setup - define tests: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - X25519 key derivation checks for all-zero value result with a key of order 0: assert_not_equals: Private key should be valid. got disallowed value undefined
+  - X25519 key derivation checks for all-zero value result with a key of order 1: assert_not_equals: Private key should be valid. got disallowed value undefined
+  - and 4 more
+WebCryptoAPI/derive_bits_keys/cfrg_curves_keys_curve25519.https.any.html 0/8
+  - setup - define tests: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - X25519 deriveBits checks for all-zero value result with a key of order 0: assert_not_equals: Private key should be valid. got disallowed value undefined
+  - X25519 deriveBits checks for all-zero value result with a key of order 1: assert_not_equals: Private key should be valid. got disallowed value undefined
+  - and 5 more
+WebCryptoAPI/derive_bits_keys/cfrg_curves_keys_curve25519.https.any.worker.html 0/8
+  - setup - define tests: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - X25519 deriveBits checks for all-zero value result with a key of order 0: assert_not_equals: Private key should be valid. got disallowed value undefined
+  - X25519 deriveBits checks for all-zero value result with a key of order 1: assert_not_equals: Private key should be valid. got disallowed value undefined
+  - and 5 more
+WebCryptoAPI/derive_bits_keys/derive_key_and_encrypt.https.any.html 1/1 [error: Unhandled rejection: assert_unreached: Setup failed: not a function Reached unreachable code]
+WebCryptoAPI/derive_bits_keys/derive_key_and_encrypt.https.any.worker.html 1/1
+WebCryptoAPI/derive_bits_keys/derived_bits_length.https.any.html 1/45
+  - HKDF derivation with 256 as 'length' parameter: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - HKDF derivation with 384 as 'length' parameter: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - HKDF derivation with 230 as 'length' parameter: assert_true: Key should be valid. expected true got false
+  - and 41 more
+WebCryptoAPI/derive_bits_keys/derived_bits_length.https.any.worker.html 1/45
+  - HKDF derivation with 256 as 'length' parameter: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - HKDF derivation with 384 as 'length' parameter: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - HKDF derivation with 230 as 'length' parameter: assert_true: Key should be valid. expected true got false
+  - and 41 more
+WebCryptoAPI/derive_bits_keys/ecdh_bits.https.any.html 0/1
+  - setup - define tests: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/derive_bits_keys/ecdh_bits.https.any.worker.html 0/1
+  - setup - define tests: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/derive_bits_keys/ecdh_keys.https.any.html 0/1
+  - setup - define tests: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/derive_bits_keys/ecdh_keys.https.any.worker.html 0/1
+  - setup - define tests: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/derive_bits_keys/hkdf.https.any.html?1-1000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/hkdf.https.any.html?1001-2000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/hkdf.https.any.html?2001-3000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/hkdf.https.any.html?3001-last 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/hkdf.https.any.worker.html?1-1000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/hkdf.https.any.worker.html?1001-2000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/hkdf.https.any.worker.html?2001-3000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/hkdf.https.any.worker.html?3001-last 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.html?1-1000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.html?1001-2000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.html?2001-3000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.html?3001-4000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.html?4001-5000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.html?5001-6000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.html?6001-7000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.html?7001-8000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.html?8001-last 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.worker.html?1-1000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.worker.html?1001-2000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.worker.html?2001-3000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.worker.html?3001-4000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.worker.html?4001-5000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.worker.html?5001-6000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.worker.html?6001-7000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.worker.html?7001-8000 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/derive_bits_keys/pbkdf2.https.any.worker.html?8001-last 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/digest/digest.https.any.html 100/116
+  - SHA-1 with short source data and transferred buffer during call: promise_test: Unhandled rejection with value: object "TypeError: ArrayBuffer is detached or resized"
+  - SHA-256 with short source data and transferred buffer during call: promise_test: Unhandled rejection with value: object "TypeError: ArrayBuffer is detached or resized"
+  - SHA-384 with short source data and transferred buffer during call: promise_test: Unhandled rejection with value: object "TypeError: ArrayBuffer is detached or resized"
+  - and 13 more
+WebCryptoAPI/digest/digest.https.any.worker.html 100/116
+  - SHA-1 with short source data and transferred buffer during call: promise_test: Unhandled rejection with value: object "TypeError: ArrayBuffer is detached or resized"
+  - SHA-256 with short source data and transferred buffer during call: promise_test: Unhandled rejection with value: object "TypeError: ArrayBuffer is detached or resized"
+  - SHA-384 with short source data and transferred buffer during call: promise_test: Unhandled rejection with value: object "TypeError: ArrayBuffer is detached or resized"
+  - and 13 more
+WebCryptoAPI/encrypt_decrypt/aes_cbc.https.any.html 0/0 [error: Uncaught TypeError: not a function]
+WebCryptoAPI/encrypt_decrypt/aes_cbc.https.any.worker.html 0/0 [error: Uncaught TypeError: not a function]
+WebCryptoAPI/encrypt_decrypt/aes_cbc_invalid_length.https.any.html 0/21
+  - AES-CBC with a 128-bit key rejects 0-byte ciphertext with OperationError: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - AES-CBC with a 128-bit key rejects 1-byte ciphertext with OperationError: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - AES-CBC with a 128-bit key rejects 15-byte ciphertext with OperationError: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 18 more
+WebCryptoAPI/encrypt_decrypt/aes_cbc_invalid_length.https.any.worker.html 0/21
+  - AES-CBC with a 128-bit key rejects 0-byte ciphertext with OperationError: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - AES-CBC with a 128-bit key rejects 1-byte ciphertext with OperationError: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - AES-CBC with a 128-bit key rejects 15-byte ciphertext with OperationError: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 18 more
+WebCryptoAPI/encrypt_decrypt/aes_ctr.https.any.html 0/0 [error: Uncaught TypeError: not a function]
+WebCryptoAPI/encrypt_decrypt/aes_ctr.https.any.worker.html 0/0 [error: Uncaught TypeError: not a function]
+WebCryptoAPI/encrypt_decrypt/aes_gcm.https.any.html 0/0 [error: Uncaught TypeError: not a function]
+WebCryptoAPI/encrypt_decrypt/aes_gcm.https.any.worker.html 0/0 [error: Uncaught TypeError: not a function]
+WebCryptoAPI/encrypt_decrypt/aes_gcm_256_iv.https.any.html 0/0 [error: Uncaught TypeError: not a function]
+WebCryptoAPI/encrypt_decrypt/aes_gcm_256_iv.https.any.worker.html 0/0 [error: Uncaught TypeError: not a function]
+WebCryptoAPI/encrypt_decrypt/rsa_oaep.https.any.html 0/0 [error: Uncaught TypeError: not a function]
+WebCryptoAPI/encrypt_decrypt/rsa_oaep.https.any.worker.html 0/0 [error: Uncaught TypeError: not a function]
+WebCryptoAPI/export-key-error-order.https.any.html 0/6
+  - exportKey() with a HKDF key throws NotSupportedError: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - wrapKey() with a HKDF key throws NotSupportedError: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - exportKey() with a PBKDF2 key throws NotSupportedError: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+WebCryptoAPI/export-key-error-order.https.any.worker.html 0/6
+  - exportKey() with a HKDF key throws NotSupportedError: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - wrapKey() with a HKDF key throws NotSupportedError: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - exportKey() with a PBKDF2 key throws NotSupportedError: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+WebCryptoAPI/generateKey/failures_AES-CBC.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_AES-CBC.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_AES-CTR.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_AES-CTR.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_AES-GCM.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_AES-GCM.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_AES-KW.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_AES-KW.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_ECDH.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_ECDH.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_ECDSA.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_ECDSA.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_Ed25519.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_Ed25519.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_HMAC.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_HMAC.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_RSA-OAEP.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_RSA-OAEP.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_RSA-PSS.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_RSA-PSS.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_RSASSA-PKCS1-v1_5.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_RSASSA-PKCS1-v1_5.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_X25519.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_X25519.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/failures_bad_algorithm.https.any.html 0/360
+  - Bad algorithm: generateKey(AES, false, [decrypt]): not a function
+  - Bad algorithm: generateKey(AES, true, [decrypt]): not a function
+  - Bad algorithm: generateKey(AES, RED, [decrypt]): not a function
+  - and 357 more
+WebCryptoAPI/generateKey/failures_bad_algorithm.https.any.worker.html 0/360
+  - Bad algorithm: generateKey(AES, false, [decrypt]): not a function
+  - Bad algorithm: generateKey(AES, true, [decrypt]): not a function
+  - Bad algorithm: generateKey(AES, RED, [decrypt]): not a function
+  - and 357 more
+WebCryptoAPI/generateKey/successes_AES-CBC.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_AES-CBC.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_AES-CTR.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_AES-CTR.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_AES-GCM.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_AES-GCM.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_AES-KW.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_AES-KW.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_ECDH.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_ECDH.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_ECDSA.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_ECDSA.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_Ed25519.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_Ed25519.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_HMAC.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_HMAC.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.html?1-10 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.html?11-20 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.html?21-30 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.html?31-40 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.html?41-50 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.html?51-60 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.html?61-70 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.html?71-80 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.html?81-90 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.html?91-100 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.html?101-110 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.html?111-120 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.html?121-130 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.html?131-140 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.html?141-150 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.html?151-last 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.worker.html?1-10 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.worker.html?11-20 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.worker.html?21-30 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.worker.html?31-40 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.worker.html?41-50 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.worker.html?51-60 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.worker.html?61-70 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.worker.html?71-80 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.worker.html?81-90 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.worker.html?91-100 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.worker.html?101-110 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.worker.html?111-120 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.worker.html?121-130 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.worker.html?131-140 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.worker.html?141-150 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-OAEP.https.any.worker.html?151-last 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-PSS.https.any.html?1-10 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-PSS.https.any.html?11-20 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-PSS.https.any.html?21-30 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-PSS.https.any.html?31-last 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-PSS.https.any.worker.html?1-10 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-PSS.https.any.worker.html?11-20 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-PSS.https.any.worker.html?21-30 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSA-PSS.https.any.worker.html?31-last 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSASSA-PKCS1-v1_5.https.any.html?1-10 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSASSA-PKCS1-v1_5.https.any.html?11-20 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSASSA-PKCS1-v1_5.https.any.html?21-30 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSASSA-PKCS1-v1_5.https.any.html?31-last 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSASSA-PKCS1-v1_5.https.any.worker.html?1-10 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSASSA-PKCS1-v1_5.https.any.worker.html?11-20 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSASSA-PKCS1-v1_5.https.any.worker.html?21-30 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_RSASSA-PKCS1-v1_5.https.any.worker.html?31-last 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_X25519.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/generateKey/successes_X25519.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/getRandomValues.any.html 38/39
+  - Float16 arrays: assert_throws_dom: Float16Array function "function() {         self.crypto.getRandomValues(new Float16Array(6))     }" did not throw
+WebCryptoAPI/getRandomValues.any.worker.html 38/39
+  - Float16 arrays: assert_throws_dom: Float16Array function "function() {         self.crypto.getRandomValues(new Float16Array(6))     }" did not throw
+WebCryptoAPI/historical.any.html 1/3
+  - Non-secure context window does not have access to crypto.subtle: assert_equals: expected (undefined) undefined but got (object) object "[object SubtleCrypto]"
+  - Non-secure context window does not have access to SubtleCrypto: assert_equals: expected (undefined) undefined but got (function) function "function SubtleCrypto() {     [native code] }"
+WebCryptoAPI/historical.any.worker.html 1/3
+  - Non-secure context window does not have access to crypto.subtle: assert_equals: expected (undefined) undefined but got (object) object "[object SubtleCrypto]"
+  - Non-secure context window does not have access to SubtleCrypto: assert_equals: expected (undefined) undefined but got (function) function "function SubtleCrypto() {     [native code] }"
+WebCryptoAPI/idlharness.https.any.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/webcrypto.idl."
+WebCryptoAPI/idlharness.https.any.worker.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/dom.idl."
+WebCryptoAPI/import_export/ec_importKey.https.any.html 0/264
+  - Good parameters: P-256 bits (spki, buffer(91), {name: ECDSA, namedCurve: P-256}, true, [verify]): not a function
+  - Good parameters: P-256 bits (spki, buffer(59, compressed), {name: ECDSA, namedCurve: P-256}, true, [verify]): not a function
+  - Good parameters: P-256 bits (jwk, object(kty, crv, x, y), {name: ECDSA, namedCurve: P-256}, true, [verify]): not a function
+  - and 261 more
+WebCryptoAPI/import_export/ec_importKey.https.any.worker.html 0/264
+  - Good parameters: P-256 bits (spki, buffer(91), {name: ECDSA, namedCurve: P-256}, true, [verify]): not a function
+  - Good parameters: P-256 bits (spki, buffer(59, compressed), {name: ECDSA, namedCurve: P-256}, true, [verify]): not a function
+  - Good parameters: P-256 bits (jwk, object(kty, crv, x, y), {name: ECDSA, namedCurve: P-256}, true, [verify]): not a function
+  - and 261 more
+WebCryptoAPI/import_export/ec_importKey_failures_ECDH.https.any.html 8/908
+  - Bad usages: importKey(spki, {name: ECDH, namedCurve: P-256}, true, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, {name: ECDH, namedCurve: P-256}, false, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, {name: ECDH, namedCurve: P-256}, true, [decrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - and 897 more
+WebCryptoAPI/import_export/ec_importKey_failures_ECDH.https.any.worker.html 8/908
+  - Bad usages: importKey(spki, {name: ECDH, namedCurve: P-256}, true, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, {name: ECDH, namedCurve: P-256}, false, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, {name: ECDH, namedCurve: P-256}, true, [decrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - and 897 more
+WebCryptoAPI/import_export/ec_importKey_failures_ECDSA.https.any.html 8/908
+  - Bad usages: importKey(spki, {name: ECDSA, namedCurve: P-256}, true, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, {name: ECDSA, namedCurve: P-256}, false, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, {name: ECDSA, namedCurve: P-256}, true, [verify, encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - and 897 more
+WebCryptoAPI/import_export/ec_importKey_failures_ECDSA.https.any.worker.html 8/908
+  - Bad usages: importKey(spki, {name: ECDSA, namedCurve: P-256}, true, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, {name: ECDSA, namedCurve: P-256}, false, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, {name: ECDSA, namedCurve: P-256}, true, [verify, encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - and 897 more
+WebCryptoAPI/import_export/jwk_key_ops_duplicates.https.any.html 0/1
+  - importKey rejects a JWK whose key_ops has a duplicate: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/import_export/jwk_key_ops_duplicates.https.any.worker.html 0/1
+  - importKey rejects a JWK whose key_ops has a duplicate: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/import_export/okp_fixed_length.https.any.html 0/6
+  - Ed25519 preserves a leading-zero private key: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Ed25519 preserves an all-zero private key: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Ed25519 preserves a leading-zero public key: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+WebCryptoAPI/import_export/okp_fixed_length.https.any.worker.html 0/6
+  - Ed25519 preserves a leading-zero private key: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Ed25519 preserves an all-zero private key: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Ed25519 preserves a leading-zero public key: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+WebCryptoAPI/import_export/okp_importKey_Ed25519.https.any.html 0/72
+  - Good parameters: Ed25519 bits (spki, buffer(44), {name: Ed25519}, true, [verify]): not a function
+  - Good parameters: Ed25519 bits (spki, buffer(44), Ed25519, true, [verify]): not a function
+  - Good parameters: Ed25519 bits (jwk, object(kty, crv, x), {name: Ed25519}, true, [verify]): not a function
+  - and 69 more
+WebCryptoAPI/import_export/okp_importKey_Ed25519.https.any.worker.html 0/72
+  - Good parameters: Ed25519 bits (spki, buffer(44), {name: Ed25519}, true, [verify]): not a function
+  - Good parameters: Ed25519 bits (spki, buffer(44), Ed25519, true, [verify]): not a function
+  - Good parameters: Ed25519 bits (jwk, object(kty, crv, x), {name: Ed25519}, true, [verify]): not a function
+  - and 69 more
+WebCryptoAPI/import_export/okp_importKey_X25519.https.any.html 0/54
+  - Good parameters: X25519 bits (spki, buffer(44), {name: X25519}, true, []): not a function
+  - Good parameters: X25519 bits (spki, buffer(44), X25519, true, []): not a function
+  - Good parameters: X25519 bits (jwk, object(kty, crv, x), {name: X25519}, true, []): not a function
+  - and 51 more
+WebCryptoAPI/import_export/okp_importKey_X25519.https.any.worker.html 0/54
+  - Good parameters: X25519 bits (spki, buffer(44), {name: X25519}, true, []): not a function
+  - Good parameters: X25519 bits (spki, buffer(44), X25519, true, []): not a function
+  - Good parameters: X25519 bits (jwk, object(kty, crv, x), {name: X25519}, true, []): not a function
+  - and 51 more
+WebCryptoAPI/import_export/okp_importKey_failures_Ed25519.https.any.html 10/770
+  - Bad usages: importKey(spki, Ed25519, true, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, Ed25519, false, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, Ed25519, true, [verify, encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - and 757 more
+WebCryptoAPI/import_export/okp_importKey_failures_Ed25519.https.any.worker.html 10/770
+  - Bad usages: importKey(spki, Ed25519, true, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, Ed25519, false, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, Ed25519, true, [verify, encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - and 757 more
+WebCryptoAPI/import_export/okp_importKey_failures_X25519.https.any.html 8/662
+  - Bad usages: importKey(spki, X25519, true, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, X25519, false, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, X25519, true, [decrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - and 651 more
+WebCryptoAPI/import_export/okp_importKey_failures_X25519.https.any.worker.html 8/662
+  - Bad usages: importKey(spki, X25519, true, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, X25519, false, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, X25519, true, [decrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - and 651 more
+WebCryptoAPI/import_export/okp_malformed_asn1.https.any.html 0/12
+  - Ed25519 rejects malformed pkcs8: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Ed25519 rejects malformed spki: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - X25519 rejects malformed pkcs8: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 9 more
+WebCryptoAPI/import_export/okp_malformed_asn1.https.any.worker.html 0/12
+  - Ed25519 rejects malformed pkcs8: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Ed25519 rejects malformed spki: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - X25519 rejects malformed pkcs8: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 9 more
+WebCryptoAPI/import_export/rsa_importKey.https.any.html 0/1056
+  - Good parameters: 1024 bits (spki, buffer(162), {hash: SHA-1, name: RSA-OAEP}, true, [encrypt]): not a function
+  - Good parameters: 1024 bits (jwk, object(kty, n, e), {hash: SHA-1, name: RSA-OAEP}, true, [encrypt]): not a function
+  - Good parameters: 1024 bits (spki, buffer(162), {hash: SHA-1, name: RSA-OAEP}, true, [wrapKey, encrypt]): not a function
+  - and 1053 more
+WebCryptoAPI/import_export/rsa_importKey.https.any.worker.html 0/1056
+  - Good parameters: 1024 bits (spki, buffer(162), {hash: SHA-1, name: RSA-OAEP}, true, [encrypt]): not a function
+  - Good parameters: 1024 bits (jwk, object(kty, n, e), {hash: SHA-1, name: RSA-OAEP}, true, [encrypt]): not a function
+  - Good parameters: 1024 bits (spki, buffer(162), {hash: SHA-1, name: RSA-OAEP}, true, [wrapKey, encrypt]): not a function
+  - and 1053 more
+WebCryptoAPI/import_export/symmetric_importKey.https.any.html 0/606
+  - Good parameters: 128 bits (raw, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, {name: : not a function
+  - Good parameters: 128 bits (raw, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, {name: : not a function
+  - Good parameters: 128 bits (raw, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, {name: : not a function
+  - and 603 more
+WebCryptoAPI/import_export/symmetric_importKey.https.any.worker.html 0/606
+  - Good parameters: 128 bits (raw, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, {name: : not a function
+  - Good parameters: 128 bits (raw, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, {name: : not a function
+  - Good parameters: 128 bits (raw, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, {name: : not a function
+  - and 603 more
+WebCryptoAPI/modern-algos/derive_bits_keys/argon2.https.any.html 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/modern-algos/derive_bits_keys/argon2.https.any.worker.html 0/1
+  - setup - define tests: not a function
+WebCryptoAPI/modern-algos/digest/cshake.https.any.html 0/88
+  - cSHAKE128 with 0 bit output and empty source data: promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - cSHAKE128 with 256 bit output and empty source data: promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - cSHAKE128 with 384 bit output and empty source data: promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - and 85 more
+WebCryptoAPI/modern-algos/digest/cshake.https.any.worker.html 0/88
+  - cSHAKE128 with 0 bit output and empty source data: promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - cSHAKE128 with 256 bit output and empty source data: promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - cSHAKE128 with 384 bit output and empty source data: promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - and 85 more
+WebCryptoAPI/modern-algos/digest/kangarootwelve.https.any.html 0/148
+  - KT128 with 80256 bit output, verify last 32 bytes: promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - KT256 with 80512 bit output, verify last 64 bytes: promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - KT128 vector #1 (256 bit output, 0 byte input): promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - and 145 more
+WebCryptoAPI/modern-algos/digest/kangarootwelve.https.any.worker.html 0/0 [no result; https://web-platform.test:8443/WebCryptoAPI/modern-algos/digest/kangarootwelve.https.any.worker.html]
+WebCryptoAPI/modern-algos/digest/sha3.https.any.html 0/48
+  - SHA3-256 with empty source data: promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - SHA3-384 with empty source data: promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - SHA3-512 with empty source data: promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - and 45 more
+WebCryptoAPI/modern-algos/digest/sha3.https.any.worker.html 0/48
+  - SHA3-256 with empty source data: promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - SHA3-384 with empty source data: promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - SHA3-512 with empty source data: promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - and 45 more
+WebCryptoAPI/modern-algos/digest/turboshake.https.any.html 0/135
+  - TurboSHAKE128 with 80256 bit output, verify last 32 bytes: promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - TurboSHAKE256 with 80256 bit output, verify last 32 bytes: promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - TurboSHAKE128 vector #1 (256 bit output, 0 byte input): promise_test: Unhandled rejection with value: object "NotSupportedError: Algorithm: Unrecognized name"
+  - and 132 more
+WebCryptoAPI/modern-algos/digest/turboshake.https.any.worker.html 0/0 [no result; https://web-platform.test:8443/WebCryptoAPI/modern-algos/digest/turboshake.https.any.worker.html]
+WebCryptoAPI/modern-algos/encap_decap/encap_decap_bits.https.any.html 0/18
+  - ML-KEM-512 encapsulateBits basic functionality: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - ML-KEM-512 encapsulateBits/decapsulateBits round-trip compatibility: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - ML-KEM-512 vector-based sampleCiphertext decapsulation: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 15 more
+WebCryptoAPI/modern-algos/encap_decap/encap_decap_bits.https.any.worker.html 0/18
+  - ML-KEM-512 encapsulateBits basic functionality: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - ML-KEM-512 encapsulateBits/decapsulateBits round-trip compatibility: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - ML-KEM-512 vector-based sampleCiphertext decapsulation: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 15 more
+WebCryptoAPI/modern-algos/encap_decap/encap_decap_keys.https.any.html 0/240
+  - ML-KEM-512 encapsulateKey with AES-GCM-256 (extractable=true): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - ML-KEM-512 decapsulateKey with AES-GCM-256 (extractable=true): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - ML-KEM-512 encapsulateKey/decapsulateKey round-trip with AES-GCM-256 (extractable=true): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 237 more
+WebCryptoAPI/modern-algos/encap_decap/encap_decap_keys.https.any.worker.html 0/240
+  - ML-KEM-512 encapsulateKey with AES-GCM-256 (extractable=true): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - ML-KEM-512 decapsulateKey with AES-GCM-256 (extractable=true): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - ML-KEM-512 encapsulateKey/decapsulateKey round-trip with AES-GCM-256 (extractable=true): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 237 more
+WebCryptoAPI/modern-algos/encrypt_decrypt/aes_ocb.https.any.html 0/0 [error: Uncaught TypeError: not a function]
+WebCryptoAPI/modern-algos/encrypt_decrypt/aes_ocb.https.any.worker.html 0/0 [error: Uncaught TypeError: not a function]
+WebCryptoAPI/modern-algos/encrypt_decrypt/chacha20_poly1305.https.any.html 0/28
+  - ChaCha20-Poly1305 encryption with empty additional data, empty data: not a function
+  - ChaCha20-Poly1305 decryption with empty additional data, empty data: not a function
+  - ChaCha20-Poly1305 encryption with empty additional data, short data: not a function
+  - and 25 more
+WebCryptoAPI/modern-algos/encrypt_decrypt/chacha20_poly1305.https.any.worker.html 0/28
+  - ChaCha20-Poly1305 encryption with empty additional data, empty data: not a function
+  - ChaCha20-Poly1305 decryption with empty additional data, empty data: not a function
+  - ChaCha20-Poly1305 encryption with empty additional data, short data: not a function
+  - and 25 more
+WebCryptoAPI/modern-algos/generateKey/failures_AES-OCB.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/failures_AES-OCB.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/failures_Hybrid-KEM.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/failures_Hybrid-KEM.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/failures_ML-DSA.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/failures_ML-DSA.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/failures_ML-KEM.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/failures_ML-KEM.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/failures_chacha20_poly1305.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/failures_chacha20_poly1305.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/failures_kmac.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/failures_kmac.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/successes_AES-OCB.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/successes_AES-OCB.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/successes_Hybrid-KEM.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/successes_Hybrid-KEM.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/successes_ML-DSA.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/successes_ML-DSA.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/successes_ML-KEM.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/successes_ML-KEM.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/successes_chacha20_poly1305.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/successes_chacha20_poly1305.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/successes_kmac.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/generateKey/successes_kmac.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/modern-algos/getPublicKey.https.any.html 0/43
+  - getPublicKey works for ECDH: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - getPublicKey works for ECDSA: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - getPublicKey works for Ed25519: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 40 more
+WebCryptoAPI/modern-algos/getPublicKey.https.any.worker.html 0/43
+  - getPublicKey works for ECDH: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - getPublicKey works for ECDSA: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - getPublicKey works for Ed25519: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 40 more
+WebCryptoAPI/modern-algos/idlharness.https.any.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/webcrypto.idl."
+WebCryptoAPI/modern-algos/idlharness.https.any.worker.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/dom.idl."
+WebCryptoAPI/modern-algos/import_export/AES-OCB_importKey.https.any.html 0/72
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - and 69 more
+WebCryptoAPI/modern-algos/import_export/AES-OCB_importKey.https.any.worker.html 0/72
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - and 69 more
+WebCryptoAPI/modern-algos/import_export/Argon2_importKey.https.any.html 0/45
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - and 42 more
+WebCryptoAPI/modern-algos/import_export/Argon2_importKey.https.any.worker.html 0/45
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - and 42 more
+WebCryptoAPI/modern-algos/import_export/ChaCha20-Poly1305_importKey.https.any.html 0/24
+  - Good parameters: 256 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 16: 17, 17: 18, 18: 19, 19: 20, 2: 3, 20: 21, 21: : not a function
+  - Good parameters: 256 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 16: 17, 17: 18, 18: 19, 19: 20, 2: 3, 20: 21, 21: : not a function
+  - Good parameters: 256 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 16: 17, 17: 18, 18: 19, 19: 20, 2: 3, 20: 21, 21: : not a function
+  - and 21 more
+WebCryptoAPI/modern-algos/import_export/ChaCha20-Poly1305_importKey.https.any.worker.html 0/24
+  - Good parameters: 256 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 16: 17, 17: 18, 18: 19, 19: 20, 2: 3, 20: 21, 21: : not a function
+  - Good parameters: 256 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 16: 17, 17: 18, 18: 19, 19: 20, 2: 3, 20: 21, 21: : not a function
+  - Good parameters: 256 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 16: 17, 17: 18, 18: 19, 19: 20, 2: 3, 20: 21, 21: : not a function
+  - and 21 more
+WebCryptoAPI/modern-algos/import_export/Hybrid-KEM_importKey.https.any.html 0/216
+  - Good parameters: MLKEM768-P256 bits (jwk, object(kty, alg, pub), {name: MLKEM768-P256}, true, [encapsulateBits]): not a function
+  - Good parameters: MLKEM768-P256 bits (jwk, object(kty, alg, pub), MLKEM768-P256, true, [encapsulateBits]): not a function
+  - Good parameters: MLKEM768-P256 bits (raw-public, buffer(1249), {name: MLKEM768-P256}, true, [encapsulateBits]): not a function
+  - and 213 more
+WebCryptoAPI/modern-algos/import_export/Hybrid-KEM_importKey.https.any.worker.html 0/216
+  - Good parameters: MLKEM768-P256 bits (jwk, object(kty, alg, pub), {name: MLKEM768-P256}, true, [encapsulateBits]): not a function
+  - Good parameters: MLKEM768-P256 bits (jwk, object(kty, alg, pub), MLKEM768-P256, true, [encapsulateBits]): not a function
+  - Good parameters: MLKEM768-P256 bits (raw-public, buffer(1249), {name: MLKEM768-P256}, true, [encapsulateBits]): not a function
+  - and 213 more
+WebCryptoAPI/modern-algos/import_export/KMAC_importKey.https.any.html 0/144
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - and 141 more
+WebCryptoAPI/modern-algos/import_export/KMAC_importKey.https.any.worker.html 0/144
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - Good parameters: 128 bits (raw-secret, {0: 1, 1: 2, 10: 11, 11: 12, 12: 13, 13: 14, 14: 15, 15: 16, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 10}, : not a function
+  - and 141 more
+WebCryptoAPI/modern-algos/import_export/ML-DSA_importKey.https.any.html 0/180
+  - Good parameters: ML-DSA-44 bits (spki, buffer(1334), {name: ML-DSA-44}, true, [verify]): not a function
+  - Good parameters: ML-DSA-44 bits (spki, buffer(1334), ML-DSA-44, true, [verify]): not a function
+  - Good parameters: ML-DSA-44 bits (jwk, object(kty, alg, pub), {name: ML-DSA-44}, true, [verify]): not a function
+  - and 177 more
+WebCryptoAPI/modern-algos/import_export/ML-DSA_importKey.https.any.worker.html 0/180
+  - Good parameters: ML-DSA-44 bits (spki, buffer(1334), {name: ML-DSA-44}, true, [verify]): not a function
+  - Good parameters: ML-DSA-44 bits (spki, buffer(1334), ML-DSA-44, true, [verify]): not a function
+  - Good parameters: ML-DSA-44 bits (jwk, object(kty, alg, pub), {name: ML-DSA-44}, true, [verify]): not a function
+  - and 177 more
+WebCryptoAPI/modern-algos/import_export/ML-KEM_importKey.https.any.html 0/324
+  - Good parameters: ML-KEM-512 bits (spki, buffer(822), {name: ML-KEM-512}, true, [encapsulateBits]): not a function
+  - Good parameters: ML-KEM-512 bits (spki, buffer(822), ML-KEM-512, true, [encapsulateBits]): not a function
+  - Good parameters: ML-KEM-512 bits (jwk, object(kty, alg, pub), {name: ML-KEM-512}, true, [encapsulateBits]): not a function
+  - and 321 more
+WebCryptoAPI/modern-algos/import_export/ML-KEM_importKey.https.any.worker.html 0/324
+  - Good parameters: ML-KEM-512 bits (spki, buffer(822), {name: ML-KEM-512}, true, [encapsulateBits]): not a function
+  - Good parameters: ML-KEM-512 bits (spki, buffer(822), ML-KEM-512, true, [encapsulateBits]): not a function
+  - Good parameters: ML-KEM-512 bits (jwk, object(kty, alg, pub), {name: ML-KEM-512}, true, [encapsulateBits]): not a function
+  - and 321 more
+WebCryptoAPI/modern-algos/import_export/raw_format_aliases.https.any.html 0/20
+  - importKey/exportKey with raw-secret: AES-CTR: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - wrapKey/unwrapKey with raw-secret: AES-CTR: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - importKey/exportKey with raw-secret: AES-CBC: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 17 more
+WebCryptoAPI/modern-algos/import_export/raw_format_aliases.https.any.worker.html 0/20
+  - importKey/exportKey with raw-secret: AES-CTR: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - wrapKey/unwrapKey with raw-secret: AES-CTR: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - importKey/exportKey with raw-secret: AES-CBC: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 17 more
+WebCryptoAPI/modern-algos/serialization/aes-ocb.https.any.html 0/3
+  - serialization test {length: 128, name: AES-OCB}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 192, name: AES-OCB}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 256, name: AES-OCB}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/modern-algos/serialization/aes-ocb.https.any.worker.html 0/3
+  - serialization test {length: 128, name: AES-OCB}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 192, name: AES-OCB}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 256, name: AES-OCB}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/modern-algos/serialization/chacha20-poly1305.https.any.html 0/2
+  - serialization test ChaCha20-Poly1305: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: ChaCha20-Poly1305}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/modern-algos/serialization/chacha20-poly1305.https.any.worker.html 0/2
+  - serialization test ChaCha20-Poly1305: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: ChaCha20-Poly1305}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/modern-algos/serialization/hybridkem.https.window.html 0/6
+  - serialization test MLKEM768-P256: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: MLKEM768-P256}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test MLKEM768-X25519: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+WebCryptoAPI/modern-algos/serialization/kmac.https.any.html 0/6
+  - serialization test {length: 128, name: KMAC128}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 160, name: KMAC128}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 256, name: KMAC128}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+WebCryptoAPI/modern-algos/serialization/kmac.https.any.worker.html 0/6
+  - serialization test {length: 128, name: KMAC128}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 160, name: KMAC128}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 256, name: KMAC128}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+WebCryptoAPI/modern-algos/serialization/mldsa.https.any.html 0/6
+  - serialization test ML-DSA-44: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: ML-DSA-44}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test ML-DSA-65: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+WebCryptoAPI/modern-algos/serialization/mldsa.https.any.worker.html 0/6
+  - serialization test ML-DSA-44: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: ML-DSA-44}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test ML-DSA-65: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+WebCryptoAPI/modern-algos/serialization/mlkem.https.any.html 0/6
+  - serialization test ML-KEM-512: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: ML-KEM-512}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test ML-KEM-768: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+WebCryptoAPI/modern-algos/serialization/mlkem.https.any.worker.html 0/6
+  - serialization test ML-KEM-512: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: ML-KEM-512}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test ML-KEM-768: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+WebCryptoAPI/modern-algos/sign_verify/kmac.https.any.html 0/0 [error: Uncaught TypeError: not a function]
+WebCryptoAPI/modern-algos/sign_verify/kmac.https.any.worker.html 0/0 [error: Uncaught TypeError: not a function]
+WebCryptoAPI/modern-algos/sign_verify/mldsa.https.any.html 0/57
+  - ML-DSA-44 basic test verification: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - ML-DSA-44 basic test verification with altered signature during call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - ML-DSA-44 basic test verification with altered signature after call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 54 more
+WebCryptoAPI/modern-algos/sign_verify/mldsa.https.any.worker.html 0/57
+  - ML-DSA-44 basic test verification: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - ML-DSA-44 basic test verification with altered signature during call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - ML-DSA-44 basic test verification with altered signature after call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 54 more
+WebCryptoAPI/modern-algos/supports-modern.https.any.html 0/147
+  - SubtleCrypto.supports method exists: assert_true: SubtleCrypto.supports should be a function expected true got false
+  - supports(generateKey, ML-DSA-44): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - supports(importKey, ML-DSA-44): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 144 more
+WebCryptoAPI/modern-algos/supports-modern.https.any.worker.html 0/147
+  - SubtleCrypto.supports method exists: assert_true: SubtleCrypto.supports should be a function expected true got false
+  - supports(generateKey, ML-DSA-44): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - supports(importKey, ML-DSA-44): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 144 more
+WebCryptoAPI/modern-algos/supports.https.any.html 0/200
+  - SubtleCrypto.supports method exists: assert_true: SubtleCrypto.supports should be a function expected true got false
+  - supports returns false for invalid operations: not a function
+  - supports returns false for invalid algorithms: not a function
+  - and 197 more
+WebCryptoAPI/modern-algos/supports.https.any.worker.html 0/200
+  - SubtleCrypto.supports method exists: assert_true: SubtleCrypto.supports should be a function expected true got false
+  - supports returns false for invalid operations: not a function
+  - supports returns false for invalid algorithms: not a function
+  - and 197 more
+WebCryptoAPI/normalize-algorithm-name.https.any.html 0/4
+  - "H<U+212A>DF" does not match "HKDF": promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - "PB<U+212A>DF2" does not match "PBKDF2": promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - "AES-<U+212A>W" does not match "AES-KW": promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 1 more
+WebCryptoAPI/normalize-algorithm-name.https.any.worker.html 0/4
+  - "H<U+212A>DF" does not match "HKDF": promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - "PB<U+212A>DF2" does not match "PBKDF2": promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - "AES-<U+212A>W" does not match "AES-KW": promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 1 more
+WebCryptoAPI/randomUUID.https.any.html 3/3
+WebCryptoAPI/randomUUID.https.any.worker.html 3/3
+WebCryptoAPI/secure-curves/derive_bits_keys/cfrg_curves_bits_curve448.https.any.html 0/6
+  - setup - define tests: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - X448 key derivation checks for all-zero value result with a key of order 0: assert_not_equals: Private key should be valid. got disallowed value undefined
+  - X448 key derivation checks for all-zero value result with a key of order 1: assert_not_equals: Private key should be valid. got disallowed value undefined
+  - and 3 more
+WebCryptoAPI/secure-curves/derive_bits_keys/cfrg_curves_bits_curve448.https.any.worker.html 0/6
+  - setup - define tests: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - X448 key derivation checks for all-zero value result with a key of order 0: assert_not_equals: Private key should be valid. got disallowed value undefined
+  - X448 key derivation checks for all-zero value result with a key of order 1: assert_not_equals: Private key should be valid. got disallowed value undefined
+  - and 3 more
+WebCryptoAPI/secure-curves/derive_bits_keys/cfrg_curves_keys_curve448.https.any.html 0/7
+  - setup - define tests: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - X448 deriveBits checks for all-zero value result with a key of order 0: assert_not_equals: Private key should be valid. got disallowed value undefined
+  - X448 deriveBits checks for all-zero value result with a key of order 1: assert_not_equals: Private key should be valid. got disallowed value undefined
+  - and 4 more
+WebCryptoAPI/secure-curves/derive_bits_keys/cfrg_curves_keys_curve448.https.any.worker.html 0/7
+  - setup - define tests: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - X448 deriveBits checks for all-zero value result with a key of order 0: assert_not_equals: Private key should be valid. got disallowed value undefined
+  - X448 deriveBits checks for all-zero value result with a key of order 1: assert_not_equals: Private key should be valid. got disallowed value undefined
+  - and 4 more
+WebCryptoAPI/secure-curves/generateKey/failures_Ed448.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/secure-curves/generateKey/failures_Ed448.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/secure-curves/generateKey/failures_X448.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/secure-curves/generateKey/failures_X448.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/secure-curves/generateKey/successes_Ed448.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/secure-curves/generateKey/successes_Ed448.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/secure-curves/generateKey/successes_X448.https.any.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/secure-curves/generateKey/successes_X448.https.any.worker.html 0/0 [error: Uncaught ReferenceError: CryptoKey is not defined]
+WebCryptoAPI/secure-curves/idlharness.https.any.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/webcrypto-secure-curves.idl."
+WebCryptoAPI/secure-curves/idlharness.https.any.worker.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/webcrypto-secure-curves.idl."
+WebCryptoAPI/secure-curves/import_export/okp_importKey_Ed448.https.any.html 0/72
+  - Good parameters: Ed448 bits (spki, buffer(69), {name: Ed448}, true, [verify]): not a function
+  - Good parameters: Ed448 bits (spki, buffer(69), Ed448, true, [verify]): not a function
+  - Good parameters: Ed448 bits (jwk, object(kty, crv, x), {name: Ed448}, true, [verify]): not a function
+  - and 69 more
+WebCryptoAPI/secure-curves/import_export/okp_importKey_Ed448.https.any.worker.html 0/72
+  - Good parameters: Ed448 bits (spki, buffer(69), {name: Ed448}, true, [verify]): not a function
+  - Good parameters: Ed448 bits (spki, buffer(69), Ed448, true, [verify]): not a function
+  - Good parameters: Ed448 bits (jwk, object(kty, crv, x), {name: Ed448}, true, [verify]): not a function
+  - and 69 more
+WebCryptoAPI/secure-curves/import_export/okp_importKey_X448.https.any.html 0/54
+  - Good parameters: X448 bits (spki, buffer(68), {name: X448}, true, []): not a function
+  - Good parameters: X448 bits (spki, buffer(68), X448, true, []): not a function
+  - Good parameters: X448 bits (jwk, object(kty, crv, x), {name: X448}, true, []): not a function
+  - and 51 more
+WebCryptoAPI/secure-curves/import_export/okp_importKey_X448.https.any.worker.html 0/54
+  - Good parameters: X448 bits (spki, buffer(68), {name: X448}, true, []): not a function
+  - Good parameters: X448 bits (spki, buffer(68), X448, true, []): not a function
+  - Good parameters: X448 bits (jwk, object(kty, crv, x), {name: X448}, true, []): not a function
+  - and 51 more
+WebCryptoAPI/secure-curves/import_export/okp_importKey_failures_Ed448.https.any.html 10/770
+  - Bad usages: importKey(spki, Ed448, true, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, Ed448, false, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, Ed448, true, [verify, encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - and 757 more
+WebCryptoAPI/secure-curves/import_export/okp_importKey_failures_Ed448.https.any.worker.html 10/770
+  - Bad usages: importKey(spki, Ed448, true, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, Ed448, false, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, Ed448, true, [verify, encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - and 757 more
+WebCryptoAPI/secure-curves/import_export/okp_importKey_failures_X448.https.any.html 8/662
+  - Bad usages: importKey(spki, X448, true, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, X448, false, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, X448, true, [decrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - and 651 more
+WebCryptoAPI/secure-curves/import_export/okp_importKey_failures_X448.https.any.worker.html 8/662
+  - Bad usages: importKey(spki, X448, true, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, X448, false, [encrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - Bad usages: importKey(spki, X448, true, [decrypt]): assert_equals: Bad usages not supported. expected "SyntaxError" but got "TypeError"
+  - and 651 more
+WebCryptoAPI/secure-curves/serialization/ed448.https.any.html 0/2
+  - serialization test Ed448: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: Ed448}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/secure-curves/serialization/ed448.https.any.worker.html 0/2
+  - serialization test Ed448: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: Ed448}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/secure-curves/serialization/x448.https.any.html 0/2
+  - serialization test X448: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: X448}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/secure-curves/serialization/x448.https.any.worker.html 0/2
+  - serialization test X448: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: X448}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/secure-curves/sign_verify/eddsa_curve448.https.any.html 0/19
+  - EdDSA Ed448 verification: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - EdDSA Ed448 verification with altered signature during call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - EdDSA Ed448 verification with altered signature after call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 16 more
+WebCryptoAPI/secure-curves/sign_verify/eddsa_curve448.https.any.worker.html 0/19
+  - EdDSA Ed448 verification: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - EdDSA Ed448 verification with altered signature during call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - EdDSA Ed448 verification with altered signature after call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 16 more
+WebCryptoAPI/secure_context/crypto-subtle-secure-context-available.https.sub.html 2/2
+WebCryptoAPI/serialization/aes-cbc.https.any.html 0/3
+  - serialization test {length: 128, name: AES-CBC}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 192, name: AES-CBC}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 256, name: AES-CBC}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/aes-cbc.https.any.worker.html 0/3
+  - serialization test {length: 128, name: AES-CBC}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 192, name: AES-CBC}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 256, name: AES-CBC}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/aes-ctr.https.any.html 0/3
+  - serialization test {length: 128, name: AES-CTR}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 192, name: AES-CTR}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 256, name: AES-CTR}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/aes-ctr.https.any.worker.html 0/3
+  - serialization test {length: 128, name: AES-CTR}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 192, name: AES-CTR}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 256, name: AES-CTR}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/aes-gcm.https.any.html 0/3
+  - serialization test {length: 128, name: AES-GCM}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 192, name: AES-GCM}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 256, name: AES-GCM}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/aes-gcm.https.any.worker.html 0/3
+  - serialization test {length: 128, name: AES-GCM}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 192, name: AES-GCM}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 256, name: AES-GCM}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/aes-kw.https.any.html 0/3
+  - serialization test {length: 128, name: AES-KW}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 192, name: AES-KW}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 256, name: AES-KW}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/aes-kw.https.any.worker.html 0/3
+  - serialization test {length: 128, name: AES-KW}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 192, name: AES-KW}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {length: 256, name: AES-KW}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/ecdh.https.any.html 0/3
+  - serialization test {name: ECDH, namedCurve: P-256}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: ECDH, namedCurve: P-384}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: ECDH, namedCurve: P-521}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/ecdh.https.any.worker.html 0/3
+  - serialization test {name: ECDH, namedCurve: P-256}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: ECDH, namedCurve: P-384}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: ECDH, namedCurve: P-521}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/ecdsa.https.any.html 0/3
+  - serialization test {name: ECDSA, namedCurve: P-256}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: ECDSA, namedCurve: P-384}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: ECDSA, namedCurve: P-521}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/ecdsa.https.any.worker.html 0/3
+  - serialization test {name: ECDSA, namedCurve: P-256}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: ECDSA, namedCurve: P-384}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: ECDSA, namedCurve: P-521}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/ed25519.https.any.html 0/2
+  - serialization test Ed25519: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: Ed25519}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/ed25519.https.any.worker.html 0/2
+  - serialization test Ed25519: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: Ed25519}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/hmac.https.any.html 0/8
+  - serialization test {hash: SHA-1, length: 160, name: HMAC}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {hash: SHA-256, length: 256, name: HMAC}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {hash: SHA-384, length: 384, name: HMAC}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 5 more
+WebCryptoAPI/serialization/hmac.https.any.worker.html 0/8
+  - serialization test {hash: SHA-1, length: 160, name: HMAC}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {hash: SHA-256, length: 256, name: HMAC}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {hash: SHA-384, length: 384, name: HMAC}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 5 more
+WebCryptoAPI/serialization/rsa-oaep.https.any.html 0/2
+  - serialization test {hash: SHA-1, modulusLength: 2048, name: RSA-OAEP, publicExponent: {0: 1, 1: 0, 2: 1}}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {hash: SHA-256, modulusLength: 2048, name: RSA-OAEP, publicExponent: {0: 1, 1: 0, 2: 1}}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/rsa-oaep.https.any.worker.html 0/2
+  - serialization test {hash: SHA-1, modulusLength: 2048, name: RSA-OAEP, publicExponent: {0: 1, 1: 0, 2: 1}}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {hash: SHA-256, modulusLength: 2048, name: RSA-OAEP, publicExponent: {0: 1, 1: 0, 2: 1}}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/rsa-pss.https.any.html 0/2
+  - serialization test {hash: SHA-1, modulusLength: 2048, name: RSA-PSS, publicExponent: {0: 1, 1: 0, 2: 1}}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {hash: SHA-256, modulusLength: 2048, name: RSA-PSS, publicExponent: {0: 1, 1: 0, 2: 1}}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/rsa-pss.https.any.worker.html 0/2
+  - serialization test {hash: SHA-1, modulusLength: 2048, name: RSA-PSS, publicExponent: {0: 1, 1: 0, 2: 1}}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {hash: SHA-256, modulusLength: 2048, name: RSA-PSS, publicExponent: {0: 1, 1: 0, 2: 1}}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/rsassa-pkcs1-v1_5.https.any.html 0/2
+  - serialization test {hash: SHA-1, modulusLength: 2048, name: RSASSA-PKCS1-v1_5, publicExponent: {0: 1, 1: 0, 2: 1}}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {hash: SHA-256, modulusLength: 2048, name: RSASSA-PKCS1-v1_5, publicExponent: {0: 1, 1: 0, 2: 1}}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/rsassa-pkcs1-v1_5.https.any.worker.html 0/2
+  - serialization test {hash: SHA-1, modulusLength: 2048, name: RSASSA-PKCS1-v1_5, publicExponent: {0: 1, 1: 0, 2: 1}}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {hash: SHA-256, modulusLength: 2048, name: RSASSA-PKCS1-v1_5, publicExponent: {0: 1, 1: 0, 2: 1}}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/x25519.https.any.html 0/2
+  - serialization test X25519: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: X25519}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/serialization/x25519.https.any.worker.html 0/2
+  - serialization test X25519: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - serialization test {name: X25519}: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/sharedarraybuffer.https.any.html 0/0 [error: Uncaught ReferenceError: WebAssembly is not defined]
+WebCryptoAPI/sharedarraybuffer.https.any.worker.html 0/0 [error: Uncaught ReferenceError: WebAssembly is not defined]
+WebCryptoAPI/sign_verify/ecdsa.https.any.html 0/324
+  - ECDSA P-256 with SHA-1 verification: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - ECDSA P-256 with SHA-1 verification with altered signature during call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - ECDSA P-256 with SHA-1 verification with altered signature after call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 321 more
+WebCryptoAPI/sign_verify/ecdsa.https.any.worker.html 0/324
+  - ECDSA P-256 with SHA-1 verification: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - ECDSA P-256 with SHA-1 verification with altered signature during call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - ECDSA P-256 with SHA-1 verification with altered signature after call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 321 more
+WebCryptoAPI/sign_verify/eddsa_curve25519.https.any.html 0/19
+  - EdDSA Ed25519 verification: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - EdDSA Ed25519 verification with altered signature during call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - EdDSA Ed25519 verification with altered signature after call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 16 more
+WebCryptoAPI/sign_verify/eddsa_curve25519.https.any.worker.html 0/19
+  - EdDSA Ed25519 verification: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - EdDSA Ed25519 verification with altered signature during call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - EdDSA Ed25519 verification with altered signature after call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 16 more
+WebCryptoAPI/sign_verify/eddsa_small_order_points.https.any.html 0/14
+  - Ed25519 Verification checks with small-order key of order - Test 0: assert_true: Public key should be valid. expected true got false
+  - Ed25519 Verification checks with small-order key of order - Test 1: assert_true: Public key should be valid. expected true got false
+  - Ed25519 Verification checks with small-order key of order - Test 2: assert_true: Public key should be valid. expected true got false
+  - and 11 more
+WebCryptoAPI/sign_verify/eddsa_small_order_points.https.any.worker.html 0/14
+  - Ed25519 Verification checks with small-order key of order - Test 0: assert_true: Public key should be valid. expected true got false
+  - Ed25519 Verification checks with small-order key of order - Test 1: assert_true: Public key should be valid. expected true got false
+  - Ed25519 Verification checks with small-order key of order - Test 2: assert_true: Public key should be valid. expected true got false
+  - and 11 more
+WebCryptoAPI/sign_verify/hmac.https.any.html 0/0 [error: Uncaught TypeError: not a function]
+WebCryptoAPI/sign_verify/hmac.https.any.worker.html 0/0 [error: Uncaught TypeError: not a function]
+WebCryptoAPI/sign_verify/rsa_pkcs.https.any.html 0/68
+  - RSASSA-PKCS1-v1_5 with SHA-1 verification: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - RSASSA-PKCS1-v1_5 with SHA-1 verification with altered signature during call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - RSASSA-PKCS1-v1_5 with SHA-1 verification with altered signature after call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 65 more
+WebCryptoAPI/sign_verify/rsa_pkcs.https.any.worker.html 0/68
+  - RSASSA-PKCS1-v1_5 with SHA-1 verification: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - RSASSA-PKCS1-v1_5 with SHA-1 verification with altered signature during call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - RSASSA-PKCS1-v1_5 with SHA-1 verification with altered signature after call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 65 more
+WebCryptoAPI/sign_verify/rsa_pss.https.any.html 0/144
+  - RSA-PSS with SHA-1 and no salt verification: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - RSA-PSS with SHA-1 and no salt verification with altered signature during call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - RSA-PSS with SHA-1 and no salt verification with altered signature after call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 141 more
+WebCryptoAPI/sign_verify/rsa_pss.https.any.worker.html 0/144
+  - RSA-PSS with SHA-1 and no salt verification: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - RSA-PSS with SHA-1 and no salt verification with altered signature during call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - RSA-PSS with SHA-1 and no salt verification with altered signature after call: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 141 more
+WebCryptoAPI/wrapKey_unwrapKey/aes_kw_unwrapKey_failures.https.any.html 0/3
+  - AES-KW unwrapKey with a valid wrapped key: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - AES-KW unwrapKey with a tampered wrapped key: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - AES-KW unwrapKey with a wrapped key shorter than 24 bytes: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/wrapKey_unwrapKey/aes_kw_unwrapKey_failures.https.any.worker.html 0/3
+  - AES-KW unwrapKey with a valid wrapped key: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - AES-KW unwrapKey with a tampered wrapped key: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - AES-KW unwrapKey with a wrapped key shorter than 24 bytes: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+WebCryptoAPI/wrapKey_unwrapKey/wrapKey_unwrapKey.https.any.html 0/1
+  - setup: not a function
+WebCryptoAPI/wrapKey_unwrapKey/wrapKey_unwrapKey.https.any.worker.html 0/1
+  - setup: not a function

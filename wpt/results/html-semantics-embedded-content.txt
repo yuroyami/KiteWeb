@@ -1,0 +1,1207 @@
+# html/semantics/embedded-content of the Web Platform Tests: 2410 of 3319 tests in 748 files pass. 470 files are clean, 6 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+html/semantics/embedded-content/bfcache/embedded-html.html 2/2
+html/semantics/embedded-content/bfcache/embedded-img.html 2/2
+html/semantics/embedded-content/bfcache/embedded-js.html 2/2
+html/semantics/embedded-content/bfcache/embedded-mp4.html 2/2
+html/semantics/embedded-content/bfcache/embedded-not-found.html 2/2
+html/semantics/embedded-content/bfcache/embedded-type-only.html 2/2
+html/semantics/embedded-content/image-maps/image-map-processing-model/hash-name-reference-dynamic.html 0/8
+  - Initial match by id attribute: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Changing id away breaks the match: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Setting name to match usemap restores the match: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - and 5 more
+html/semantics/embedded-content/image-maps/image-map-processing-model/hash-name-reference-id-update.html 1/1
+html/semantics/embedded-content/image-maps/image-map-processing-model/hash-name-reference.html 114/168
+  - HTML (standards) IMG usemap="#hash-name": assert_equals: expected Element node <area shape="rect" coords="0,0,99,50" href="#area-hash-na... but got Element node <img src="/images/threecolors.png" usemap="#hash-name"></...
+  - HTML (standards) IMG usemap="#hash-id": assert_equals: expected Element node <area shape="rect" coords="0,0,99,50" href="#area-hash-id... but got Element node <img src="/images/threecolors.png" usemap="#hash-id"></img>
+  - HTML (standards) IMG usemap="#non-map-with-this-name": assert_equals: expected Element node <area shape="rect" coords="0,0,99,50" href="#area-non-map... but got Element node <img src="/images/threecolors.png" usemap="#non-map-with-...
+  - and 51 more
+html/semantics/embedded-content/media-elements/audio_loop_base.html 1/1
+html/semantics/embedded-content/media-elements/audio_loop_seek_to_eos.html 1/1
+html/semantics/embedded-content/media-elements/audio_volume_check.html 6/6
+html/semantics/embedded-content/media-elements/autoplay-allowed-by-permissions-policy-attribute-redirect-on-load.https.sub.html 0/2
+  - Permissions-Policy allow="autoplay" allows same-origin navigation in an iframe.: simulateGesture is not defined
+  - Permissions-Policy allow="autoplay" disallows cross-origin navigation in an iframe.: simulateGesture is not defined
+html/semantics/embedded-content/media-elements/autoplay-allowed-by-permissions-policy-attribute.https.sub.html 0/2
+  - Feature policy "autoplay" can be enabled in same-origin iframe using allow="autoplay" attribute: simulateGesture is not defined
+  - Feature policy "autoplay" can be enabled in cross-origin iframe using allow="autoplay" attribute: simulateGesture is not defined
+html/semantics/embedded-content/media-elements/autoplay-allowed-by-permissions-policy.https.sub.html 0/3
+  - Permissions-Policy header: autoplay * allows the top-level document.: simulateGesture is not defined
+  - Permissions-Policy header: autoplay * allows same-origin iframes.: simulateGesture is not defined
+  - Permissions-Policy header: autoplay * allows cross-origin iframes.: simulateGesture is not defined
+html/semantics/embedded-content/media-elements/autoplay-default-permissions-policy.https.sub.html 0/3
+  - Default "autoplay" feature policy ["self"] allows the top-level document.: simulateGesture is not defined
+  - Default "autoplay" feature policy ["self"] allows same-origin iframes.: simulateGesture is not defined
+  - Default "autoplay" feature policy ["self"] disallows cross-origin iframes.: simulateGesture is not defined
+html/semantics/embedded-content/media-elements/autoplay-disabled-by-permissions-policy.https.sub.html 0/3
+  - Permissions-Policy header: autoplay "none" has no effect on the top level document.: simulateGesture is not defined
+  - Permissions-Policy header: autoplay "none" disallows same-origin iframes.: simulateGesture is not defined
+  - Permissions-Policy header: autoplay "none" disallows cross-origin iframes.: simulateGesture is not defined
+html/semantics/embedded-content/media-elements/autoplay-supported-by-permissions-policy.html 0/1
+  - document.permissionsPolicy.features should advertise autoplay.: cannot read property 'features' of undefined
+html/semantics/embedded-content/media-elements/autoplay-with-broken-track.html 3/3
+html/semantics/embedded-content/media-elements/error-codes/error.html 6/6
+html/semantics/embedded-content/media-elements/error-sequence.html 2/10
+  - fetch resource: promise_test: Unhandled rejection with value: object "ReferenceError: MediaSourceUtil is not defined"
+  - error event while HAVE_NOTHING: promise_test: Unhandled rejection with value: object "ReferenceError: MediaSource is not defined"
+  - error attribute while HAVE_NOTHING: promise_test: Unhandled rejection with value: object "ReferenceError: MediaSource is not defined"
+  - and 5 more
+html/semantics/embedded-content/media-elements/event_canplay.html 4/4
+html/semantics/embedded-content/media-elements/event_canplay_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_canplaythrough.html 4/4
+html/semantics/embedded-content/media-elements/event_canplaythrough_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_loadeddata.html 4/4
+html/semantics/embedded-content/media-elements/event_loadeddata_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_loadedmetadata.html 4/4
+html/semantics/embedded-content/media-elements/event_loadedmetadata_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_loadstart.html 4/4
+html/semantics/embedded-content/media-elements/event_loadstart_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_order_canplay_canplaythrough.html 4/4
+html/semantics/embedded-content/media-elements/event_order_canplay_playing.html 4/4
+html/semantics/embedded-content/media-elements/event_order_durationchange_resize_loadedmetadata.html 4/4
+html/semantics/embedded-content/media-elements/event_order_loadedmetadata_loadeddata.html 4/4
+html/semantics/embedded-content/media-elements/event_order_loadstart_progress.html 4/4
+html/semantics/embedded-content/media-elements/event_pause.html 4/4
+html/semantics/embedded-content/media-elements/event_pause_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_play.html 4/4
+html/semantics/embedded-content/media-elements/event_play_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_playing.html 4/4
+html/semantics/embedded-content/media-elements/event_playing_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_progress.html 4/4
+html/semantics/embedded-content/media-elements/event_progress_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_timeupdate.html 2/2
+html/semantics/embedded-content/media-elements/event_timeupdate_noautoplay.html 4/4
+html/semantics/embedded-content/media-elements/event_volumechange.html 18/18
+html/semantics/embedded-content/media-elements/historical.html 54/54
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLMediaElement/addTextTrack.html 11/11
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLMediaElement/crossOrigin.html 11/11
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLMediaElement/removeTextTrack.html 1/10
+  - removeTextTrack() removes a track added by addTextTrack() from audio: not a function
+  - removeTextTrack() removes a track added by addTextTrack() from video: not a function
+  - removeTextTrack() keeps the order of the remaining tracks: not a function
+  - and 6 more
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLMediaElement/textTracks.html 1/1
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLTrackElement/default.html 7/7
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLTrackElement/kind.html 20/20
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLTrackElement/label.html 11/11
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLTrackElement/readyState.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLTrackElement/src.html 11/11
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLTrackElement/srclang.html 11/11
+html/semantics/embedded-content/media-elements/interfaces/HTMLElement/HTMLTrackElement/track.html 1/1
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/activeCues.html 6/6
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/addCue.html 5/5
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/constants.html 1/1
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/cues.html 5/5
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/kind.html 3/3
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/label.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/language.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/mode.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/oncuechange.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrack/removeCue.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCue/constructor.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCue/endTime.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCue/id.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCue/onenter.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCue/onexit.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCue/pauseOnExit.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCue/startTime.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCue/track.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCueList/getCueById.html 4/4
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCueList/getter.html 3/3
+html/semantics/embedded-content/media-elements/interfaces/TextTrackCueList/length.html 1/1
+html/semantics/embedded-content/media-elements/interfaces/TextTrackList/getTrackById.html 1/1
+html/semantics/embedded-content/media-elements/interfaces/TextTrackList/getter.html 3/3
+html/semantics/embedded-content/media-elements/interfaces/TextTrackList/length.html 1/1
+html/semantics/embedded-content/media-elements/interfaces/TextTrackList/onaddtrack.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TextTrackList/onremovetrack.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TrackEvent/constructor.html 2/2
+html/semantics/embedded-content/media-elements/interfaces/TrackEvent/createEvent.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/autoplay-overrides-preload.html 4/4
+html/semantics/embedded-content/media-elements/loading-the-media-resource/load-events-networkState.html 4/4
+html/semantics/embedded-content/media-elements/loading-the-media-resource/load-removes-queued-error-event.html 2/3
+  - source error event: assert_array_equals: expected property 1 to be "loadstart" but got "error" (expected array ["loadstart", "loadstart", "error"] got ["loadstart", "error", "loadstart"])
+html/semantics/embedded-content/media-elements/loading-the-media-resource/media-blob-url-revoked.window.html 2/3
+  - media loads from a blob: URL revoked after the fetch started: assert_equals: Expected loadeddata event, but got error event instead expected "loadeddata" but got "error"
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-candidate-insert-before.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-candidate-moved.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-candidate-remove-addEventListener.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-candidate-remove-no-listener.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-candidate-remove-onerror.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-currentSrc.html 0/1 [error: Uncaught ReferenceError: MediaSource is not defined]
+  - Test currentSrc behaviour in various playback scenarios: Test timed out
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-encoding-parse.html 0/2
+  - src attribute: assert_equals: expected "?q=%DF" but got "?q=%C3%9F"
+  - source element: assert_equals: expected "?q=%DF" but got "?q=%C3%9F"
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-audio-constructor-no-src.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-audio-constructor.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-in-sync-event.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-fragment-into-document.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-into-document.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-into-iframe.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-parent-into-document.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-source-in-div.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-source-in-namespace.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-source-networkState.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-source-not-in-document.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-insert-source.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-load.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-move-source-audio.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-move-source-in-div.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-move-source-in-namespace.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-move-source-not-in-document.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-move-source-same-parent.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-move-source.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-pause-networkState.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-pause.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-play.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-remove-from-document-networkState.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-remove-from-document.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-remove-src.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-set-src-in-namespace.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-set-src-networkState.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-set-src-not-in-document.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-invoke-set-src.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-pointer-control.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-pointer-insert-br.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-pointer-insert-source.html 0/1
+  - pointer updates (adding source elements): assert_equals: error events on x1 expected 0 but got 1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-pointer-insert-text.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-pointer-remove-source-after.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-pointer-remove-source.html 0/1
+  - pointer updates (removing source elements): assert_equals: error events on x1 expected 1 but got 0
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-pointer-remove-text.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-remove-source.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-remove-src.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-resumes-onload.html 1/1
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-source-media-env-change.html 0/1
+  - the <source> media attribute: no reaction to environment change: assert_equals: beforeEnvChange expected "#a" but got "#b"
+html/semantics/embedded-content/media-elements/loading-the-media-resource/resource-selection-source-media.html 1/1
+html/semantics/embedded-content/media-elements/location-of-the-media-resource/currentSrc.html 18/18
+html/semantics/embedded-content/media-elements/media_fragment_seek.html 1/1
+html/semantics/embedded-content/media-elements/mime-types/canPlayType.html 68/68
+html/semantics/embedded-content/media-elements/networkState_during_loadstart.html 2/2
+html/semantics/embedded-content/media-elements/networkState_during_progress.html 4/4
+html/semantics/embedded-content/media-elements/networkState_initial.html 2/2
+html/semantics/embedded-content/media-elements/no-autoplay-audio-history-back-does-not-play.html 0/1
+  - No autoplay audio remains paused after iframe history back: promise_test: Unhandled rejection with value: object "Error: Timed out waiting for result"
+html/semantics/embedded-content/media-elements/offsets-into-the-media-resource/currentTime-move-within-document.html 1/1
+html/semantics/embedded-content/media-elements/offsets-into-the-media-resource/currentTime.html 3/3
+html/semantics/embedded-content/media-elements/offsets-into-the-media-resource/duration.html 1/1
+html/semantics/embedded-content/media-elements/paused_false_during_play.html 4/4
+html/semantics/embedded-content/media-elements/paused_true_during_pause.html 4/4
+html/semantics/embedded-content/media-elements/played-loop.html 1/1
+html/semantics/embedded-content/media-elements/playing-the-media-resource/fragmented-mp4-end.html 0/1
+  - fragmented-mp4-end: assert_equals: Expected seeked event, but got error event instead expected "seeked" but got "error"
+html/semantics/embedded-content/media-elements/playing-the-media-resource/pause-move-to-other-document.html 1/1
+html/semantics/embedded-content/media-elements/playing-the-media-resource/pause-move-within-document.html 1/1
+html/semantics/embedded-content/media-elements/playing-the-media-resource/pause-remove-from-document-different-load.html 1/1
+html/semantics/embedded-content/media-elements/playing-the-media-resource/pause-remove-from-document-networkState.html 0/0 [no result; http://web-platform.test:8000/html/semantics/embedded-content/media-elements/playing-the-media-resource/pause-remove-from-document-networkState.html]
+html/semantics/embedded-content/media-elements/playing-the-media-resource/pause-remove-from-document.html 1/1
+html/semantics/embedded-content/media-elements/playing-the-media-resource/play-in-detached-document.html 1/1
+html/semantics/embedded-content/media-elements/playing-the-media-resource/playbackRate.html 7/7
+html/semantics/embedded-content/media-elements/preload_reflects_none_autoplay.html 2/2
+html/semantics/embedded-content/media-elements/preserves-pitch.html 2/9
+  - Setup Audio element and AudioContext: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - The default playbackRate should not affect pitch: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - The default playbackRate should not affect pitch, even with preservesPitch=false: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 4 more
+html/semantics/embedded-content/media-elements/ready-states/autoplay-hidden.optional.html 0/1 [timeout]
+  - Allow delaying autoplay until video elements become visible: Test timed out
+html/semantics/embedded-content/media-elements/ready-states/autoplay-with-slow-text-tracks.html 0/1
+  - autoplay with slow text tracks: Uncaught Error: assert_equals: expected 1 but got 0
+html/semantics/embedded-content/media-elements/ready-states/autoplay.html 10/10
+html/semantics/embedded-content/media-elements/readyState_during_canplay.html 4/4
+html/semantics/embedded-content/media-elements/readyState_during_canplaythrough.html 4/4
+html/semantics/embedded-content/media-elements/readyState_during_loadeddata.html 4/4
+html/semantics/embedded-content/media-elements/readyState_during_loadedmetadata.html 4/4
+html/semantics/embedded-content/media-elements/readyState_during_playing.html 4/4
+html/semantics/embedded-content/media-elements/readyState_initial.html 2/2
+html/semantics/embedded-content/media-elements/replay.html 6/6
+html/semantics/embedded-content/media-elements/seeking/seek-to-currentTime.html 1/1
+html/semantics/embedded-content/media-elements/seeking/seek-to-max-value.htm 1/1
+html/semantics/embedded-content/media-elements/seeking/seek-to-negative-time.htm 1/1
+html/semantics/embedded-content/media-elements/src_object_blob.html 1/1
+html/semantics/embedded-content/media-elements/src_reflects_attribute_not_source_elements.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/cloneNode.html 4/4
+html/semantics/embedded-content/media-elements/track/track-element/cors/003.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/004.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/005.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/006.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/007.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/008.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/009.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/010.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/011.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/012.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/013.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/014.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/015.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/016.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/017.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/018.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/019.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/020.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/021.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/022.html 0/1
+  - track CORS: Anonymous, not same-origin, with headers, redirects to same-origin, with headers: assert_object_equals: property "event" expected "load" got "error"
+html/semantics/embedded-content/media-elements/track/track-element/cors/023.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/024.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/025.html 0/1
+  - track CORS: Use Credentials, not same-origin, with headers, redirects to same-origin, with headers: assert_object_equals: property "event" expected "load" got "error"
+html/semantics/embedded-content/media-elements/track/track-element/cors/026.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/027.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/028.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/029.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/030.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/031.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/032.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/033.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/034.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/035.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/036.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/037.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/038.html 0/1
+  - track CORS: Anonymous, same-origin, with headers, redirects to not same-origin, with headers, redirects to same-origin, with headers: assert_object_equals: property "event" expected "load" got "error"
+html/semantics/embedded-content/media-elements/track/track-element/cors/039.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/040.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/041.html 0/1
+  - track CORS: Use Credentials, same-origin, with headers, redirects to not same-origin, with headers, redirects to same-origin, with headers: assert_object_equals: property "event" expected "load" got "error"
+html/semantics/embedded-content/media-elements/track/track-element/cors/042.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/043.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/044.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/045.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/cors/046.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/no-cuechange-before-play.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/src-clear-cues.html 0/3
+  - track element changing "track URL" and clearing cues, set mode, add cue, set src: assert_equals: cues.length after setting src expected 0 but got 1
+  - track element changing "track URL" and clearing cues, set mode, set src, add cue, change src: assert_equals: cues.length after changing src expected 0 but got 1
+  - track element changing "track URL" and clearing cues, set mode, add cue, change mode to disabled, set src: assert_equals: cues.length after changing src expected 0 but got 1
+html/semantics/embedded-content/media-elements/track/track-element/src-empty-string.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-active-cues.html 0/1
+  - Ensure that no text track cues are active after the video is unloaded: assert_equals: expected 0 but got 1
+html/semantics/embedded-content/media-elements/track/track-element/track-add-remove-cue.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-add-track.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-addtrack-kind.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-adopt-media-query.html 3/3
+html/semantics/embedded-content/media-elements/track/track-element/track-api-texttracks.html 3/3
+html/semantics/embedded-content/media-elements/track/track-element/track-blob-url-revoked.window.html 2/3
+  - track loads from a blob: URL revoked after src is set: assert_unreached: error event fired Reached unreachable code
+html/semantics/embedded-content/media-elements/track/track-element/track-change-event.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-css-cue-pseudo-class.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-empty.html 0/1
+  - Invoke getCueAsHTML() on an empty cue: assert_equals: expected 1 but got 0
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-inline.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-mutable-fragment.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-mutable.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-negative-duration.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-negative-timestamp-events.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-negative-timestamp.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-order.html 5/6
+  - Text track cue order, equal start and end times with startTime mutations.: assert_equals: "1" moved first expected "123" but got "231"
+html/semantics/embedded-content/media-elements/track/track-element/track-cue-rendering-empty-cue.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-add-new-track.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-cuechange-dynamically-created-track-element.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-cuechange.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-end-time.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-ended.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-enter-exit.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-enter-seeking.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-missed-no-immediate-events.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-missed.html 0/1
+  - Events are triggered for missed (skipped) cues during normal playback: assert_equals: expected "Negative length cue. Should be treated correctly." but got "I said Bear is coming now!!!!"
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-pause-on-exit.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-seeking.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-cues-sorted-before-dispatch.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-data-url.html 3/3
+html/semantics/embedded-content/media-elements/track/track-element/track-default-attribute.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-default-load-timer-during-parser-block.html 0/1
+  - Default text track delays readyState past HAVE_CURRENT_DATA when resource   selection runs while the parser is blocked inside the <video>: assert_true: canplay must not fire before the default text track has loaded expected true got false
+html/semantics/embedded-content/media-elements/track/track-element/track-delete-during-setup.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-disabled-addcue.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-disabled.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-element-dom-change.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-element-src-aborted-load.html 0/1
+  - HTMLTrackElement 'src' attribute changed, load pending: assert_unreached: first source should not load Reached unreachable code
+html/semantics/embedded-content/media-elements/track/track-element/track-element-src-change-error.html 0/1
+  - HTMLTrackElement 'src' attribute mutations: assert_unreached: 'error' event did not fire, stage = 4 Reached unreachable code
+html/semantics/embedded-content/media-elements/track/track-element/track-element-src-change.html 0/1
+  - HTMLTrackElement 'src' attribute mutations: assert_equals: readyState after changing 'src' to the same value expected 2 but got 1
+html/semantics/embedded-content/media-elements/track/track-element/track-id.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-insert-after-load.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-large-timestamp.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-load-error-readyState.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-load-from-element-readyState.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-load-from-src-readyState.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-mode-disabled.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-mode-not-changed-by-new-track.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-mode-triggers-loading.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-mode.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-node-add-remove.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-remove-active-cue.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-remove-by-setting-innerHTML.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-remove-insert-ready-state.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-remove-quickly.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-remove-track-inband.html 0/1 [timeout]
+  - Tests that the 'removetrack' event is NOT fired for inband TextTrack on a failed load.: Test timed out
+html/semantics/embedded-content/media-elements/track/track-element/track-remove-track.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-selection-metadata.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-selection-parser-adoption-agency.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-selection-task-order.html 0/1
+  - HTMLTrackElement Text Track Selection Task Order: assert_equals: Text track selection hasn't started yet. expected "disabled" but got "showing"
+html/semantics/embedded-content/media-elements/track/track-element/track-text-track-cue-list.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-texttracks.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-align-positioning.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-align-text-line-position.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-alignment.html 3/3
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-blank-lines.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-bom.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-class-markup.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-cue-identifiers.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-cue-no-id.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-cue-recovery.html 3/3
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-cue-size-align.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-cue-size.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-degenerate-cues.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-empty-cue.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-entities.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-header-checks.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-header-comment.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-interspersed-non-cue.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-line-position.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-magic-header.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-markup.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-newlines.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-no-timings.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-positioning.html 3/3
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-settings.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-timestamp.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-timings-hour.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-timings-no-hours.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-timings-whitespace.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-unsupported-markup.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-utf8.html 1/1
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-valign.html 3/3
+html/semantics/embedded-content/media-elements/track/track-element/track-webvtt-voice.html 2/2
+html/semantics/embedded-content/media-elements/track/track-element/vtt-cue-float-precision.html 1/1
+html/semantics/embedded-content/media-elements/user-interface/muted.html 41/51
+  - adding muted attribute has no effect on audio.muted after setter: assert_false: expected false got true
+  - removing muted attribute has no effect on audio.muted after setter: assert_true: expected true got false
+  - defaultMuted does not affect audio.muted after the setter: assert_false: expected false got true
+  - and 7 more
+html/semantics/embedded-content/media-elements/video_loop_base.html 1/1
+html/semantics/embedded-content/media-elements/video_volume_check.html 6/6
+html/semantics/embedded-content/media-elements/volume_nonfinite.html 6/6
+html/semantics/embedded-content/media-elements/volumechange-ratechange-queue-task.html 4/4
+html/semantics/embedded-content/media-elements/xml-empty-element-loadedmetadata.xhtml 0/2 [timeout]
+  - An XML audio empty-element tag fires loadedmetadata: 
+  - An XML video empty-element tag fires loadedmetadata: 
+html/semantics/embedded-content/the-area-element/area-coords.html 10/32
+  - COMMA: "2,2,10,10" (rect): assert_equals: elementFromPoint(3, 3) expected Element node <area id="area" shape="rect" coords="2,2,10,10"></area> but got Element node <img src="/images/threecolors.png" usemap="#x" id="img" w...
+  - SEMICOLON: "2;2;10;10" (rect): assert_equals: elementFromPoint(3, 3) expected Element node <area id="area" shape="rect" coords="2;2;10;10"></area> but got Element node <img src="/images/threecolors.png" usemap="#x" id="img" w...
+  - SPACE: "2 2 10 10" (rect): assert_equals: elementFromPoint(3, 3) expected Element node <area id="area" shape="rect" coords="2 2 10 10"></area> but got Element node <img src="/images/threecolors.png" usemap="#x" id="img" w...
+  - and 19 more
+html/semantics/embedded-content/the-area-element/area-download-click.html 1/1
+html/semantics/embedded-content/the-area-element/area-image-cursor.html 0/1
+  - Resolves the image cursor instead of crashing: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+html/semantics/embedded-content/the-area-element/area-offsets.html 3/3
+html/semantics/embedded-content/the-area-element/area-processing.html 7/14
+  - negative: "-10,-10,10,10" (rect): assert_equals: elementFromPoint(1, 1) expected Element node <area id="area" shape="rect" coords="-10,-10,10,10"></area> but got Element node <img src="/images/threecolors.png" usemap="#x" id="img" w..
+  - first > third: "10,2,2,10" (rect): assert_equals: elementFromPoint(3, 3) expected Element node <area id="area" shape="rect" coords="10,2,2,10"></area> but got Element node <img src="/images/threecolors.png" usemap="#x" id="img" w...
+  - second > fourth: "2,10,10,2" (rect): assert_equals: elementFromPoint(3, 3) expected Element node <area id="area" shape="rect" coords="2,10,10,2"></area> but got Element node <img src="/images/threecolors.png" usemap="#x" id="img" w...
+  - and 4 more
+html/semantics/embedded-content/the-area-element/area-shape.html 4/17
+  - missing value default: "2,2,10,10" (null): assert_equals: elementFromPoint(3, 3) expected Element node <area id="area" coords="2,2,10,10"></area> but got Element node <img src="/images/threecolors.png" usemap="#x" id="img" w...
+  - invalid value default: "2,2,10,10" (foobar invalid): assert_equals: elementFromPoint(3, 3) expected Element node <area id="area" coords="2,2,10,10" shape="foobar invalid"... but got Element node <img src="/images/threecolors.png" usemap="#x" id="img" w.
+  - invalid value default: "2,2,10,10" (): assert_equals: elementFromPoint(3, 3) expected Element node <area id="area" coords="2,2,10,10" shape=""></area> but got Element node <img src="/images/threecolors.png" usemap="#x" id="img" w...
+  - and 10 more
+html/semantics/embedded-content/the-area-element/area-stringifier.html 11/11
+html/semantics/embedded-content/the-audio-element/audio-loading-autoplay-deferred.html 0/1 [error: Uncaught Error: assert_unreached: Audio should not fire loadstart event when not visible in viewport Reached unreachable code]
+  - Audio with loading=lazy and autoplay that is not visible in viewport does not load audio data or autoplay: assert_equals: expected 0 but got 4
+html/semantics/embedded-content/the-audio-element/audio-loading-eager.html 0/1
+  - Audio with loading='eager' loads immediately regardless of viewport position: assert_unreached: Eager audio should load data immediately Reached unreachable code
+html/semantics/embedded-content/the-audio-element/audio-loading-lazy-autoplay-when-visible.html 0/1 [error: Uncaught Error: assert_true: Audio should fire play event after scrolling into view expected true got false]
+  - Audio with loading=lazy and autoplay does not play while not visible, then plays once scrolled into view: assert_true: Audio should be paused when not visible in viewport expected true got false
+html/semantics/embedded-content/the-audio-element/audio-loading-lazy-disconnected.html 0/1
+  - Audio with loading=lazy does not load when not connected to document: assert_unreached: Disconnected audio with loading=lazy should not load. Reached unreachable code
+html/semantics/embedded-content/the-audio-element/audio-loading-lazy-in-scroller.html 1/1
+html/semantics/embedded-content/the-audio-element/audio-loading-lazy-in-viewport.html 0/1
+  - In-viewport audio with loading='lazy' does not block window load: assert_true: Window load event should fire before lazy audio in viewport finishes loading expected true got false
+html/semantics/embedded-content/the-audio-element/audio-loading-lazy-not-rendered.html 0/1
+  - In-viewport audio with loading=lazy and no controls attribute, or display:none or hidden attribute should never load: assert_unreached: Not-rendered audio elements with loading=lazy should not attempt to load. Reached unreachable code
+html/semantics/embedded-content/the-audio-element/audio-loading-lazy-source-deferred.html 0/1
+  - Audio with loading=lazy and source does not load until visible: assert_false: Audio load should not start while offscreen expected false got true
+html/semantics/embedded-content/the-audio-element/audio-loading-lazy-to-eager.html 0/1
+  - Below-viewport audio with loading='lazy' loads when changed to loading='eager' or when loading attribute is removed: assert_false: Audio should not fire loadstart when lazy and outside viewport expected false got true
+html/semantics/embedded-content/the-audio-element/audio-loading-lazy-window-onload.html 0/1
+  - Audio with loading=lazy does not delay window onload event: assert_less_than: Audio should not have finished loading before window.onload fired expected a number less than 2 but got 4
+html/semantics/embedded-content/the-audio-element/audio-loading-load-deferred.html 0/1
+  - Audio with loading=lazy that is not visible in viewport does not load audio data: assert_equals: expected 0 but got 4
+html/semantics/embedded-content/the-audio-element/audio-loading-load-preload-auto-deferred.html 0/1
+  - Audio with loading=lazy and preload=auto that is not visible in viewport does not load audio data: assert_equals: expected 0 but got 4
+html/semantics/embedded-content/the-audio-element/audio-loading-load-preload-metadata-deferred.html 0/1
+  - Audio with loading=lazy and preload=metadata that is not visible in viewport does not load audio data: assert_equals: expected 0 but got 4
+html/semantics/embedded-content/the-audio-element/audio_constructor.html 11/11
+html/semantics/embedded-content/the-canvas-element/2d-getcontext-options.html 1/1
+html/semantics/embedded-content/the-canvas-element/canvas-descendants-focusability-001.html 9/9
+html/semantics/embedded-content/the-canvas-element/canvas-descendants-focusability-002.html 0/5
+  - <button data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+  - <section tabindex="-1" data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+  - <div tabindex="-1" data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+  - and 2 more
+html/semantics/embedded-content/the-canvas-element/canvas-descendants-focusability-005.html 6/11
+  - <button hidden="" data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+  - <section tabindex="-1" hidden="" data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+  - <div tabindex="-1" data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+  - and 2 more
+html/semantics/embedded-content/the-canvas-element/canvas-descendants-focusability-006.html 1/2
+  - <option id="option" tabindex="-1" data-focusable="false">: assert_true: Shouldn't be focused expected true got false
+html/semantics/embedded-content/the-canvas-element/context.arguments.missing.html 1/1
+html/semantics/embedded-content/the-canvas-element/context.casesensitive.html 1/1
+html/semantics/embedded-content/the-canvas-element/context.emptystring.html 1/1
+html/semantics/embedded-content/the-canvas-element/context.unrecognised.badname.html 1/1
+html/semantics/embedded-content/the-canvas-element/context.unrecognised.badsuffix.html 1/1
+html/semantics/embedded-content/the-canvas-element/context.unrecognised.nullsuffix.html 1/1
+html/semantics/embedded-content/the-canvas-element/context.unrecognised.unicode.html 1/1
+html/semantics/embedded-content/the-canvas-element/fallback.basic.html 1/1
+html/semantics/embedded-content/the-canvas-element/fallback.multiple.html 1/1
+html/semantics/embedded-content/the-canvas-element/fallback.nested.html 1/1
+html/semantics/embedded-content/the-canvas-element/historical.html 22/22
+html/semantics/embedded-content/the-canvas-element/imagedata.html 7/7
+html/semantics/embedded-content/the-canvas-element/security.dataURI.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.drawImage.canvas.cross.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.drawImage.canvas.redirect.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.drawImage.image.cross.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.drawImage.image.redirect.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.pattern.canvas.fillStyle.cross.html 0/1
+  - Setting fillStyle to a pattern of an unclean canvas makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.pattern.canvas.fillStyle.redirect.html 0/1
+  - Setting fillStyle to a pattern of an unclean canvas makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.pattern.canvas.strokeStyle.cross.html 0/1
+  - Setting strokeStyle to a pattern of an unclean canvas makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.pattern.canvas.strokeStyle.redirect.html 0/1
+  - Setting strokeStyle to a pattern of an unclean canvas makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.pattern.canvas.timing.cross.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.pattern.canvas.timing.redirect.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.pattern.create.cross.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.pattern.create.redirect.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.pattern.cross.cross.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.pattern.cross.redirect.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.pattern.fillStyle.sub.html 0/18 [timeout]
+  - cross-origin HTMLImageElement: Setting fillStyle to an origin-unclean pattern makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+  - redirected to cross-origin HTMLImageElement: Setting fillStyle to an origin-unclean pattern makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+  - redirected to same-origin HTMLImageElement: Setting fillStyle to an origin-unclean pattern makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+  - and 15 more
+html/semantics/embedded-content/the-canvas-element/security.pattern.image.fillStyle.cross.html 0/1
+  - Setting fillStyle to a pattern of a different-origin image makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.pattern.image.fillStyle.redirect.html 0/1
+  - Setting fillStyle to a pattern of a different-origin image makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.pattern.image.strokeStyle.cross.html 0/1
+  - Setting strokeStyle to a pattern of a different-origin image makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.pattern.image.strokeStyle.redirect.html 0/1
+  - Setting strokeStyle to a pattern of a different-origin image makes the canvas origin-unclean: assert_throws_dom: function "function() { canvas.toDataURL(); }" did not throw
+html/semantics/embedded-content/the-canvas-element/security.reset.cross.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.reset.redirect.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.resize.cross.html 1/1
+html/semantics/embedded-content/the-canvas-element/security.resize.redirect.html 1/1
+html/semantics/embedded-content/the-canvas-element/size.attributes.style.html 1/1
+html/semantics/embedded-content/the-canvas-element/toBlob-cross-realm-callback-report-exception.html 0/1
+  - toBlob() reports the exception from its callback in the callback's global object: assert_array_equals: expected property 0 to be "frame1" but got "frame0" (expected array ["frame1"] got ["frame0"])
+html/semantics/embedded-content/the-canvas-element/toBlob.jpeg.html 1/1
+html/semantics/embedded-content/the-canvas-element/toBlob.null.html 1/1
+html/semantics/embedded-content/the-canvas-element/toBlob.png.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.arguments.1.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.arguments.2.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.arguments.3.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.bogustype.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.default.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.jpeg.alpha.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.jpeg.primarycolours.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.jpeg.quality.basic.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.jpeg.quality.notnumber.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.jpeg.quality.outsiderange.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.jpg.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.lowercase.ascii.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.lowercase.unicode.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.nocontext.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.png.complexcolours.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.png.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.png.primarycolours.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.unrecognised.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.zeroheight.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.zerosize.html 1/1
+html/semantics/embedded-content/the-canvas-element/toDataURL.zerowidth.html 1/1
+html/semantics/embedded-content/the-canvas-element/type.exists.html 1/1
+html/semantics/embedded-content/the-embed-element/document-getters-return-null-for-cross-origin.html 0/1
+  - HTMLEmbedElement.getSVGDocument() for cross-origin document: not a function
+html/semantics/embedded-content/the-embed-element/embed-allowed-schemas.sub.window.html 0/5 [timeout]
+  - about: allowed in embed: Test timed out
+  - blob: allowed in embed: 
+  - data: allowed in embed: 
+  - and 2 more
+html/semantics/embedded-content/the-embed-element/embed-change-src-2.html 0/1 [timeout]
+  - The embed element update with new content when the src attribute is set: Test timed out
+html/semantics/embedded-content/the-embed-element/embed-change-src.html 0/1 [timeout]
+  - Verifies that embed elements reload with new content when the src attribute is changed.: Test timed out
+html/semantics/embedded-content/the-embed-element/embed-dimension.html 2/2
+html/semantics/embedded-content/the-embed-element/embed-document-under-content-visibility-focus.html 0/1
+  - ensure onload happens: assert_true: expected true got undefined
+html/semantics/embedded-content/the-embed-element/embed-document-under-content-visibility-gbcr.html 0/1
+  - ensure onload happens: assert_true: expected true got undefined
+html/semantics/embedded-content/the-embed-element/embed-document.html 0/1
+  - Test document type embedding: assert_true: expected true got false
+html/semantics/embedded-content/the-embed-element/embed-getSVGDocument-content-type.html 0/2 [timeout]
+  - image/svg+xml: getSVGDocument() returns the document: Test timed out
+  - SVG markup served as text/xml: getSVGDocument() returns null: 
+html/semantics/embedded-content/the-embed-element/embed-ignored-in-media-element.html 1/1
+html/semantics/embedded-content/the-embed-element/embed-in-object-fallback-2.html 0/1
+  - Test <embed> nesting inside <object>: assert_equals: Should have loaded all should-load elements expected 12 but got 0
+html/semantics/embedded-content/the-embed-element/embed-in-object-fallback.html 1/2
+  - Check that the right things loaded: assert_true: child 1 should load expected true got false
+html/semantics/embedded-content/the-embed-element/embed-javascript-url.html 1/3 [timeout]
+  - location.href = 'javascript:"test"' should fire a load event: Test timed out
+  - location.href = 'javascript:1' should not fire a load event: 
+html/semantics/embedded-content/the-embed-element/embed-network-error.sub.html 0/4 [timeout]
+  - new embed: nonexistent host: Test timed out
+  - new embed: X-Frame-Options prevents embedding: Test timed out
+  - navigating an existing embed: nonexistent host: Test timed out
+  - and 1 more
+html/semantics/embedded-content/the-embed-element/embed-represent-nothing-04.html 1/1
+html/semantics/embedded-content/the-embed-element/embed-svg-navigation-resets-size.html 0/1
+  - Intrinsic sizing of SVG embedded via <embed> should disappear on navigation: assert_equals: The width should be determined by the embedded SVG expected 400 but got 0
+html/semantics/embedded-content/the-embed-element/historical.html 1/1
+html/semantics/embedded-content/the-frame-element/document-getters-return-null-for-cross-origin.html 1/1
+html/semantics/embedded-content/the-frame-element/frame-javascript-url-load-event.html 0/2 [timeout]
+  - Inserting a frame with a javascript: URL src fires one load event: Test timed out
+  - Setting a frame's src to a javascript: URL after insertion does not fire a load event: 
+html/semantics/embedded-content/the-iframe-element/bad-src-means-about-blank.html 4/4
+html/semantics/embedded-content/the-iframe-element/change_parentage.html 1/1
+html/semantics/embedded-content/the-iframe-element/content_document_changes_only_after_load_matures.html 1/1
+html/semantics/embedded-content/the-iframe-element/cross-origin-to-whom-part-2.window.html 0/1
+  - Test embed/frame/iframe/object nested document APIs for same origin-domain and cross origin-domain embedder document: not a function
+html/semantics/embedded-content/the-iframe-element/cross-origin-to-whom.window.html 0/1
+  - Test embed/frame/iframe/object nested document APIs for same origin-domain and cross origin-domain current settings object: not a function
+html/semantics/embedded-content/the-iframe-element/cross-site/iframe-loading-lazy-cross-site.sub.html 1/2
+  - Below-viewport iframes load lazily: assert_true: The window load event should have fired before the below-viewport iframe loads expected true got false
+html/semantics/embedded-content/the-iframe-element/cross-site/iframe-loading-lazy-in-scroller-cross-site.sub.html 1/1
+html/semantics/embedded-content/the-iframe-element/cross-site/iframe-loading-lazy-in-scroller-far-cross-site.sub.html 0/1
+  - Test that lazy-loaded iframes do not load when far from viewport.: assert_unreached: Lazy-loading iframe far from viewport should not load. Reached unreachable code
+html/semantics/embedded-content/the-iframe-element/cross-site/iframe-loading-lazy-multiple-queued-navigations-cross-site.sub.html 0/1
+  - A below-viewport lazy cross-site iframe navigates only to the latest src mutation: assert_equals: The iframe's src should reflect the latest `src` mutation expected "http://not-web-platform.test:8000/html/semantics/embedded-content/the-iframe-element/cross-site/resources/subframe-po
+html/semantics/embedded-content/the-iframe-element/cross-site/iframe-loading-lazy-nested-cross-site.sub.html 2/4
+  - Below-viewport iframes load lazily: assert_true: The outer window load event should have fired before the outer below-viewport iframe loads expected true got false
+  - Below-viewport iframe nested in a cross-site frame loads lazily: assert_true: The nested window load event should have fired before the nested below-viewport iframe loads expected true got false
+html/semantics/embedded-content/the-iframe-element/cross-site/iframe-loading-lazy-siblings-cross-site.sub.html 2/4
+  - Below-viewport left iframe loads lazily: assert_true: The window load event should have fired before the left below-viewport iframe loads expected true got false
+  - Below-viewport right iframe loads lazily: assert_true: The window load event should have fired before the right below-viewport iframe loads expected true got false
+html/semantics/embedded-content/the-iframe-element/cross_origin_parentage.sub.html 3/3
+html/semantics/embedded-content/the-iframe-element/document-getters-return-null-for-cross-origin.html 1/2
+  - HTMLIFrameElement.getSVGDocument() for cross-origin document: not a function
+html/semantics/embedded-content/the-iframe-element/historical.html 2/2
+html/semantics/embedded-content/the-iframe-element/iframe-allow.html 0/1
+  - iframe-cross-origin-allow: assert_true: Feature should be allowed when correct allow attribute is added, after reload expected true got false
+html/semantics/embedded-content/the-iframe-element/iframe-allowfullscreen.html 0/4
+  - iframe-same-origin-allowfullscreen: assert_true: Top level document has fullscreen enabled flag set expected true got false
+  - iframe-cross-origin-allowfullscreen: assert_true: Fullscreen should be allowed when allowfullscreen attribute is added, after reload expected true got false
+  - iframe-noload-noallowfullscreen: assert_true: Fullscreen should still be enabled in same-origin document without allowfullscreen attribute expected true got false
+  - and 1 more
+html/semantics/embedded-content/the-iframe-element/iframe-append-to-child-document.html 0/1
+  - Append iframe element to its own child document: assert_equals: expected null but got object "[object global]"
+html/semantics/embedded-content/the-iframe-element/iframe-display-none-content-stays-editable.html 2/2
+html/semantics/embedded-content/the-iframe-element/iframe-display-none-still-loads-images.html 1/3
+  - An image set in a rendered iframe loads: assert_greater_than: naturalWidth expected a number greater than 0 but got 0
+  - An image set immediately after a display:none iframe is shown loads: assert_greater_than: naturalWidth expected a number greater than 0 but got 0
+html/semantics/embedded-content/the-iframe-element/iframe-display-none-with-object.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-error-status-fires-load.html 0/2 [timeout]
+  - iframe should fire load event for 404 response and display error page: Test timed out
+  - iframe should fire load event for 503 response and display error page: Test timed out
+html/semantics/embedded-content/the-iframe-element/iframe-first-load-canceled-second-load-blank.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-getSVGDocument-content-type.html 0/2
+  - image/svg+xml: getSVGDocument() returns the content document: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - SVG markup served as text/xml: getSVGDocument() returns null: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+html/semantics/embedded-content/the-iframe-element/iframe-load-event.html 1/2 [timeout]
+  - load event of blob URL: Test timed out
+html/semantics/embedded-content/the-iframe-element/iframe-loading-eager.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-adopt-lazy-iframe-from-script-disabled-document.html 0/1
+  - Test lazy loading iframe remains lazy loading originally createdin a script-disabled document, then got adopted to a regular document: assert_unreached: lazy loading iframe shoudn't be loaded because it's not visible Reached unreachable code
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-base-url-2.html 0/1
+  - When a loading=lazy iframe is loaded, it loads relative to the document's base URL computed at parse-time.: assert_true: Below-viewport loading=lazy iframes do not block the window load event expected true got false
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-base-url-3.html 0/1
+  - When a loading=lazy iframe is changed to eager later before loading, it loads relative to the document's base URL computed at parse-time.: assert_true: Below-viewport loading=lazy iframes do not block the window load event expected true got false
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-base-url.html 0/1
+  - When a loading=lazy iframe is loaded, it loads relative to the document's base URL computed at parse-time.: assert_true: Below-viewport loading=lazy iframes do not block the window load event expected true got false
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-case-insensitive.html 0/1
+  - A below-viewport iframe stays deferred when loading changes to 'LAZY': assert_unreached: The iframe should not load before the window load event Reached unreachable code
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-history-pushState.html 0/1
+  - History state change for iframe loading='lazy' before it is loaded: history.pushState: Uncaught Error: assert_true: expected true got false
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-history-replaceState.html 0/1
+  - History state change for iframe loading='lazy' before it is loaded: history.replaceState: Uncaught Error: assert_true: expected true got false
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-in-script-disabled-iframe.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-in-scroller-far.html 0/1
+  - Test that lazy-loaded iframes do not load when far from viewport.: assert_unreached: Lazy-loading iframe far from viewport should not load. Reached unreachable code
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-in-scroller-horizontal-far.html 1/1 [error: Uncaught ReferenceError: iframe_onload is not defined]
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-in-scroller-horizontal.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-in-scroller-nested-2.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-in-scroller-nested-3.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-in-scroller-nested-4.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-in-scroller-nested-5.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-in-scroller-nested.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-in-scroller.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-load-event.html 0/2
+  - In-viewport loading=lazy iframe does not block the load event: assert_true: The visible iframe should not block the load event expected true got false
+  - In-viewport loading=lazy visibility:hidden iframe does not block the load event: assert_true: The hidden iframe should not block the load event expected true got false
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-multiple-queued-navigations.html 0/1
+  - Multiple queued lazy load navigations do not crash the page: assert_true: The iframe's src should be updated to reflect the latest `src` mutation expected true got false
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-multiple-times.html 0/1
+  - Iframes with loading='lazy' can be lazy loaded multiple times: assert_true: The loading=lazy below-viewport iframe should not block the window load event expected true got false
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-nav-form-submit.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-nav-link-click-fragment.html 0/1
+  - Navigating iframe loading='lazy' before it is loaded: link click (fragment): Uncaught Error: assert_equals: expected "about:blank#fragment" but got "http://web-platform.test:8000/html/semantics/embedded-content/the-iframe-element/support/blank.htm?src"
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-nav-link-click.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-nav-location-assign.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-nav-location-replace-cross-origin.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-nav-location-replace-set-src.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-nav-location-replace.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-nav-meta-refresh.optional.html 0/1
+  - Navigating iframe loading='lazy' before it is loaded: meta refresh: Uncaught Error: assert_equals: expected "http://web-platform.test:8000/html/semantics/embedded-content/the-iframe-element/support/blank.htm?nav" but got "http://web-platform.test:8000/html/semantics/e
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-nav-navigation-navigate.html 0/1
+  - Navigating iframe loading='lazy' before it is loaded: navigation.navigate: Uncaught Error: assert_true: Navigation API is supported expected true got false
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-nav-window-open.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-referrerpolicy-change.sub.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-reload-location-reload.html 0/1
+  - Reloading iframe loading='lazy' before it is loaded: location.reload: Uncaught Error: assert_equals: expected "http://web-platform.test:8000/html/semantics/embedded-content/the-iframe-element/support/blank.htm?src" but got "about:blank"
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-reload-navigation-reload.html 0/1
+  - Reloading iframe loading='lazy' before it is loaded: navigation.reload: Uncaught Error: assert_true: Navigation API is supported expected true got false
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-to-eager-srcdoc.html 0/1
+  - Below-viewport srcdoc iframes with loading='lazy' load when set to loading='eager' or the `loading` attribute is removed: assert_unreached: Img in iframe_1 should not load before the window load event Reached unreachable code
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy-to-eager.html 0/1
+  - Below-viewport iframes with loading='lazy' load when set to loading='eager' or the `loading` attribute is removed: assert_unreached: #iframe_1 should not load before the window load event Reached unreachable code
+html/semantics/embedded-content/the-iframe-element/iframe-loading-lazy.html 1/5
+  - Below-viewport iframes load lazily: assert_true: The window load event should have fired before the below-viewport iframe loads expected true got false
+  - Below-viewport srcdoc iframes load lazily: assert_true: The window load event should have fired before the below-viewport srcdoc iframe's subresource loads expected true got false
+  - Below-viewport data: url iframes load lazily: assert_true: The window load event should have fired before the below-viewport data url iframe loads expected true got false
+  - and 1 more
+html/semantics/embedded-content/the-iframe-element/iframe-network-error.sub.html 2/4 [timeout]
+  - navigating an existing iframe: nonexistent host: Test timed out
+  - navigating an existing iframe: X-Frame-Options prevents embedding: Test timed out
+html/semantics/embedded-content/the-iframe-element/iframe-nosrc.html 2/2
+html/semantics/embedded-content/the-iframe-element/iframe-src-encoding.html 0/1
+  - iframe src URL is parsed using document encoding: assert_equals: expected "?%DF" but got "?%C3%9F"
+html/semantics/embedded-content/the-iframe-element/iframe-synchronously-discard.html 0/1
+  - IFrame discards are processed synchronously: assert_equals: child window should be discarded expected null but got object "[object global]"
+html/semantics/embedded-content/the-iframe-element/iframe_javascript_url_01.htm 0/1
+  - javascript: URL creating a document in an about:blank iframe: assert_equals: expected "http://web-platform.test:8000/html/semantics/embedded-content/the-iframe-element/" but got "about:blank"
+html/semantics/embedded-content/the-iframe-element/iframe_javascript_url_form_submission.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe_javascript_url_in_src.htm 2/15 [timeout]
+  - String object: javascript:new String("foo"): Test timed out
+  - undefined: javascript:void(0): Test timed out
+  - number: javascript:1: Test timed out
+  - and 10 more
+html/semantics/embedded-content/the-iframe-element/iframe_javascript_url_initial_insertion.html 0/1
+  - javascript: URL in iframe src, initial insertion check: Uncaught Error: assert_true: iframeLoaded expected true got false
+html/semantics/embedded-content/the-iframe-element/iframe_javascript_url_loading_lazy.htm 0/1
+  - javascript: URL in iframe src and loading="lazy": assert_false: Got unexpected load event on iframe while still hidden expected false got true
+html/semantics/embedded-content/the-iframe-element/iframe_javascript_url_not_about_blank.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe_javascript_url_remove_srcdoc.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe_javascript_url_xhr.html 1/2 [timeout]
+  - Load event for initial javascript URL load should be fired after script execution: Test timed out
+html/semantics/embedded-content/the-iframe-element/iframe_navigate_ancestor-1.sub.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe_navigate_javascript_url.htm 1/2
+  - location.href = 'javascript:"foo"' should fire a load event: promise_test: Unhandled rejection with value: undefined
+html/semantics/embedded-content/the-iframe-element/iframe_remove_src.html 0/1 [timeout]
+  - Test that removing the src attribute of an iframe loads about:blank   instead of whatever was loaded previously.: Test timed out
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_allow_script.html 0/1 [timeout]
+  - iframe_sandbox_allow_scripts: 
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_allow_top_navigation-1.html 0/1 [timeout]
+  - Frames with `allow-top-navigation` should be able to navigate the top frame.: Test timed out
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_allow_top_navigation-2.html 0/1 [timeout]
+  - Frames without `allow-top-navigation` should not be able to navigate the top frame.: Test timed out
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_allow_top_navigation-3.html 0/1 [timeout]
+  - Frames with `allow-top-navigation` should be able to navigate the top frame even when `allow-top-navigation-by-user-activation` is set.: Test timed out
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_allow_top_navigation_by_user_activation_with_user_gesture.html 0/1
+  - iframe_sandbox_allow_top_navigation_by_user_activation_with_user_gesture: Failed to read a property from a window of another page: only messages go between them.
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_allow_top_navigation_by_user_activation_without_user_gesture.html 0/1
+  - iframe_sandbox_allow_top_navigation_by_user_activation_without_user_gesture: Failed to read a property from a window of another page: only messages go between them.
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_block_modals-1.html 0/1 [timeout]
+  - Frames without `allow-modals` should not be able to open modal dialogs: Test timed out
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_block_modals-2.html 0/1 [timeout]
+  - Frames without `allow-modals` should not be able to open modal dialogs: Test timed out
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_block_modals-3.html 0/1 [timeout]
+  - Frames without `allow-modals` should not be able to open modal dialogs: Test timed out
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_block_modals-4.html 0/1 [timeout]
+  - Frames without `allow-modals` should not be able to open modal dialogs: Test timed out
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_navigate_ancestor-1.html 0/1 [timeout]
+  - Check that sandboxed iframe can not navigate their ancestors: 
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_navigate_ancestor-2.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_navigate_descendants.html 0/1 [timeout]
+  - Check that sandboxed iframe can navigate their descendants: 
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_navigate_history_go_back-2.html 0/1 [timeout]
+  - Check that sandboxed iframe can navigate their self: 
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_navigate_history_go_back-3.html 0/1 [timeout]
+  - Check that sandboxed iframe can not navigate their non-top-level ancestors: 
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_navigate_history_go_back.html 0/1 [timeout]
+  - Check that sandboxed iframe can not navigate their ancestors: 
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_navigate_history_go_forward.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_navigate_itself.html 1/1
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_navigate_other_frame_popup.sub.html 0/1
+  - Sandboxed iframe can not navigate other frame's popup: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_popups_escaping-1.html 0/1 [timeout]
+  - Check that popups from a sandboxed iframe escape the sandbox if        allow-popups-to-escape-sandbox is used: Test timed out
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_popups_escaping-2.html 0/1 [timeout]
+  - Check that popups from a sandboxed iframe escape the sandbox if        allow-popups-to-escape-sandbox is used: Test timed out
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_popups_escaping-3.html 0/1 [timeout]
+  - Check that popups from a sandboxed iframe escape the sandbox if        allow-popups-to-escape-sandbox is used: Test timed out
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_popups_nonescaping-1.html 0/1 [timeout]
+  - Check that popups from a sandboxed iframe do not escape the sandbox: 
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_popups_nonescaping-2.html 0/1 [timeout]
+  - Check that popups from a sandboxed iframe do not escape the sandbox: 
+html/semantics/embedded-content/the-iframe-element/iframe_sandbox_popups_nonescaping-3.html 0/1 [timeout]
+  - Check that popups from a sandboxed iframe do not escape the sandbox: 
+html/semantics/embedded-content/the-iframe-element/move-node-local-root-events-still-fire.html 0/1
+  - Event handler-bearing node moved across local roots and its event listeners still work: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/semantics/embedded-content/the-iframe-element/move-node-local-root.html 0/1
+  - Event handler-bearing node moved across local roots in the same tab/page: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/semantics/embedded-content/the-iframe-element/move_iframe_in_dom_01.html 1/1
+html/semantics/embedded-content/the-iframe-element/move_iframe_in_dom_02.html 1/1
+html/semantics/embedded-content/the-iframe-element/move_iframe_in_dom_03.html 1/1
+html/semantics/embedded-content/the-iframe-element/move_iframe_in_dom_04.html 1/1
+html/semantics/embedded-content/the-iframe-element/same-origin-contextual-fragment.html 0/1
+  -        HTML5 Sandbox: an iframe with same-origin and no allow-scripts does not       run scripts from a contextual fragment.     : assert_not_equals: got disallowed value null
+html/semantics/embedded-content/the-iframe-element/same_origin_parentage.html 3/3
+html/semantics/embedded-content/the-iframe-element/sandbox-ascii-case-insensitive.html 2/2
+html/semantics/embedded-content/the-iframe-element/sandbox-inherit-to-blank-document-unsandboxed-frame.html 0/1
+  - Popup do not inherit sandbox, because of 'allow-popups-to-escape-sandbox'. The document isn't sandboxed.: assert_false: Failed to access initial about:blank popup, it is probably sandboxed expected false got true
+html/semantics/embedded-content/the-iframe-element/sandbox-inherit-to-blank-document-unsandboxed.html 3/4
+  - Document is sandboxed via its CSP.: assert_equals: expected "null" but got "http://web-platform.test:8000"
+html/semantics/embedded-content/the-iframe-element/sandbox-top-close.sub.window.html 0/3
+  - Sandboxed iframe without allow-top-navigation cannot close top window: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - Sandboxed iframe with allow-top-navigation can close top window: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - Cross-origin sandboxed iframe without allow-top-navigation cannot close top window: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/semantics/embedded-content/the-iframe-element/sandbox_001.htm 0/1
+  - Allow script execution inside iframe with sandbox attribute when sandbox='allow-scripts'.: cannot read property 'data' of undefined
+html/semantics/embedded-content/the-iframe-element/sandbox_002.htm 0/0 [no result; http://web-platform.test:8000/html/semantics/embedded-content/the-iframe-element/sandbox_002.htm]
+html/semantics/embedded-content/the-iframe-element/sandbox_004.htm 1/1
+html/semantics/embedded-content/the-iframe-element/sandbox_005.htm 1/1
+html/semantics/embedded-content/the-iframe-element/sandbox_011.htm 8/8
+html/semantics/embedded-content/the-iframe-element/sandbox_012.htm 1/1
+html/semantics/embedded-content/the-iframe-element/sandbox_013.htm 1/1
+html/semantics/embedded-content/the-iframe-element/sandbox_014.htm 1/1
+html/semantics/embedded-content/the-iframe-element/sandbox_015.htm 1/1
+html/semantics/embedded-content/the-iframe-element/sandbox_016.htm 1/1
+html/semantics/embedded-content/the-iframe-element/sandbox_017.htm 1/1
+html/semantics/embedded-content/the-iframe-element/sandbox_018.htm 1/1
+html/semantics/embedded-content/the-iframe-element/sandbox_019.htm 1/1
+html/semantics/embedded-content/the-iframe-element/sandbox_023.htm 1/1
+html/semantics/embedded-content/the-iframe-element/sandbox_024.htm 1/1
+html/semantics/embedded-content/the-iframe-element/sandbox_025.htm 1/1
+html/semantics/embedded-content/the-iframe-element/sandbox_026.htm 1/1
+html/semantics/embedded-content/the-iframe-element/sandbox_027.htm 1/1
+html/semantics/embedded-content/the-iframe-element/sandbox_028.htm 0/1
+  - Block sandbox iframe from accessing other content from the same origin.: cannot read property 'data' of undefined
+html/semantics/embedded-content/the-iframe-element/sandbox_029.htm 0/1
+  - Block document.cookie inside iframe with the sandbox attribute.: cannot read property 'data' of undefined
+html/semantics/embedded-content/the-iframe-element/sandbox_030.htm 1/1
+html/semantics/embedded-content/the-iframe-element/sandbox_031.htm 0/1
+  - Block localStorage and sessionStorage inside iframe with the sandbox attribute.: cannot read property 'data' of undefined
+html/semantics/embedded-content/the-iframe-element/sandbox_032.htm 0/1
+  - Block XMLHttpRequest in an iframe with the sandbox attribute.: cannot read property 'data' of undefined
+html/semantics/embedded-content/the-iframe-element/src-repeated-in-ancestor.html 0/4 [timeout]
+  - different path name: Test timed out
+  - same path name, no document fragment: 
+  - same path name, different document fragment: 
+  - and 1 more
+html/semantics/embedded-content/the-iframe-element/srcdoc-anchor.html 1/1
+html/semantics/embedded-content/the-iframe-element/srcdoc-attribute-reset.html 1/1
+html/semantics/embedded-content/the-iframe-element/srcdoc-lifecycle-crash-crbug-1472607.https.html 0/2
+  - common setup: promise_test: Unhandled rejection with value: object "Error: set_permission() is not implemented by testdriver-vendor.js"
+  - requestStorageAccess() from about:blank Document before it gets replaced with a srcdoc resource does not crash the host process: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+html/semantics/embedded-content/the-iframe-element/srcdoc_change_hash.html 0/1 [timeout]
+  - same-document navigation inside an srcdoc iframe using location.hash: Test timed out
+html/semantics/embedded-content/the-iframe-element/srcdoc_process_attributes.html 3/3
+html/semantics/embedded-content/the-img-element/404-response-with-actual-image-data.html 1/1
+html/semantics/embedded-content/the-img-element/Image-constructor.html 4/5
+  - NamedConstructor creates the correct object structure.: assert_false: Image.prototype is not writable expected false got true
+html/semantics/embedded-content/the-img-element/adoption.html 2/8 [timeout]
+  - img (src only): Test timed out
+  - img (src only), parent is picture: Test timed out
+  - img (src only), previous sibling is source: Test timed out
+  - and 3 more
+html/semantics/embedded-content/the-img-element/already-loaded-image-sync-width.html 0/1
+  - Image dimensions are available synchronously after changing src to an already-loaded image: assert_equals: expected 100 but got 0
+html/semantics/embedded-content/the-img-element/attr-img-fetchpriority.html 2/2
+html/semantics/embedded-content/the-img-element/available-images-onload.html 1/1
+html/semantics/embedded-content/the-img-element/below-viewport-image-loading-lazy-load-event.html 0/1
+  - Below-viewport loading=lazy images do not block the window load event when scrolled into viewport: assert_true: The window load event should fire before the below-viewport loading=lazy images load expected true got false
+html/semantics/embedded-content/the-img-element/current-pixel-density/basic.html 14/14
+html/semantics/embedded-content/the-img-element/current-pixel-density/error.html 0/7
+  - <img id="ref" src="404" alt="testing">: assert_not_equals: expected_width got disallowed value 0
+  - <img srcset="404" alt="testing">: assert_not_equals: expected_width got disallowed value 0
+  - <img srcset="404 0.5x" alt="testing">: assert_not_equals: expected_width got disallowed value 0
+  - and 4 more
+html/semantics/embedded-content/the-img-element/current-pixel-density/pixel-density-lifecycle.html 6/15
+  - Repeated naturalWidth and naturalHeight reads do not mutate EXIF density-corrected dimensions: promise_test: Unhandled rejection with value: object "Error: Unexpected error event"
+  - Switching from an EXIF density-corrected image to a non-EXIF image resets preferred density-corrected dimensions: promise_test: Unhandled rejection with value: object "Error: Unexpected error event"
+  - Switching from an EXIF density-corrected image to an available non-EXIF image resets dimensions synchronously: promise_test: Unhandled rejection with value: object "Error: Unexpected error event"
+  - and 6 more
+html/semantics/embedded-content/the-img-element/currentSrc-blob-cache.html 1/1
+html/semantics/embedded-content/the-img-element/data-url.html 1/1
+html/semantics/embedded-content/the-img-element/decode/image-decode-iframe.html 0/0 [no result; http://web-platform.test:8000/html/semantics/embedded-content/the-img-element/decode/image-decode-iframe.html]
+html/semantics/embedded-content/the-img-element/decode/image-decode-image-document.html 0/1 [error: Uncaught TypeError: not a function]
+  - HTMLImageElement.prototype.decode(), image document tests. Decode from iframe with image document, succeeds (img not loaded): Test timed out
+html/semantics/embedded-content/the-img-element/decode/image-decode-not-fully-active.html 0/4 [timeout]
+  - decode() of a loaded image in a removed iframe rejects: Test timed out
+  - decode() of a loaded image rejects when its iframe is removed afterwards: 
+  - decode() of a loaded image in a navigated-away document rejects: 
+  - and 1 more
+html/semantics/embedded-content/the-img-element/decode/image-decode-path-changes.html 3/8
+  - HTMLImageElement.prototype.decode(), src/srcset mutation tests. src changes fail decode.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - HTMLImageElement.prototype.decode(), src/srcset mutation tests. src changes fail decode; following good png decode succeeds.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - HTMLImageElement.prototype.decode(), src/srcset mutation tests. src changes fail decode; following good svg decode succeeds.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 2 more
+html/semantics/embedded-content/the-img-element/decode/image-decode-picture.html 8/8
+html/semantics/embedded-content/the-img-element/decode/image-decode-settlement-timing.html 2/6
+  - HTMLImageElement.prototype.decode(), settlement timing. Loaded PNG image resolves in a task.: assert_false: decode() should be resolved in a task expected false got true
+  - HTMLImageElement.prototype.decode(), settlement timing. Loaded SVG image resolves in a task.: assert_false: decode() should be resolved in a task expected false got true
+  - HTMLImageElement.prototype.decode(), settlement timing. Changing src rejects in a task.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 1 more
+html/semantics/embedded-content/the-img-element/decode/image-decode-with-quick-attach.html 4/9
+  - HTMLImageElement.prototype.decode(), attach to DOM before promise resolves.: src in empty picture not cached: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - HTMLImageElement.prototype.decode(), attach to DOM before promise resolves.: srcset in empty picture: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - HTMLImageElement.prototype.decode(), attach to DOM before promise resolves.: src in picture with source not cached: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - and 2 more
+html/semantics/embedded-content/the-img-element/decode/image-decode.html 15/17
+  - HTMLImageElement.prototype.decode(), basic tests. Adopted active image into inactive document fails decode.: assert_unreached: Should have rejected: undefined Reached unreachable code
+  - HTMLImageElement.prototype.decode(), basic tests. Adopted active image with uncached src into inactive document fails decode.: assert_unreached: Should have rejected: undefined Reached unreachable code
+html/semantics/embedded-content/the-img-element/delay-load-event-detached.html 3/3
+html/semantics/embedded-content/the-img-element/delay-load-event-until-move-to-empty-source.html 0/1 [timeout]
+  - Image element delays window's load event until the image changes to empty source: assert_false: The image is loading initially expected false got true
+html/semantics/embedded-content/the-img-element/delay-load-event.html 3/3
+html/semantics/embedded-content/the-img-element/dimension-getter-transform.html 2/2
+html/semantics/embedded-content/the-img-element/disconnected-image-loading-lazy.html 2/3
+  - loading=lazy for disconnected image: assert_unreached: Disconnected loading=lazy image loads lazily. Reached unreachable code
+html/semantics/embedded-content/the-img-element/empty-src-no-current-request.html 1/2
+  - Without srcset: assert_unreached: should not trigger an error event Reached unreachable code
+html/semantics/embedded-content/the-img-element/environment-changes/picture-resize-complete.html 1/1
+html/semantics/embedded-content/the-img-element/environment-changes/viewport-change.html 40/44 [timeout]
+  - picture: source (max-width:500px) broken image, img valid image, resize to wide: Test timed out
+  - picture: source (max-width:500px) valid image, img valid image, resize to wide: Test timed out
+  - picture: source (max-width:500px) valid image, img broken image, resize to narrow: Test timed out
+  - and 1 more
+html/semantics/embedded-content/the-img-element/historical-progress-event.window.html 2/2
+html/semantics/embedded-content/the-img-element/image-alternate-no-store.window.html 1/1
+html/semantics/embedded-content/the-img-element/image-base-url.html 1/1
+html/semantics/embedded-content/the-img-element/image-loading-eager.html 1/1
+html/semantics/embedded-content/the-img-element/image-loading-lazy-available.html 1/1
+html/semantics/embedded-content/the-img-element/image-loading-lazy-base-url-2.html 0/1
+  - When a loading=lazy image is loaded, it loads relative to the document's base URL computed at parse-time.: assert_true: Below-viewport loading=lazy images do not block the window load event expected true got false
+html/semantics/embedded-content/the-img-element/image-loading-lazy-base-url.html 0/1
+  - When a loading=lazy image is loaded, it loads relative to the document's base URL computed at parse-time.: assert_true: Below-viewport loading=lazy images do not block the window load event expected true got false
+html/semantics/embedded-content/the-img-element/image-loading-lazy-below-viewport-dynamic.html 0/1
+  - Test that below viewport images with loading='lazy' and changed to loading='eager' load and do not block the window load event.: assert_true: The window load event should have fired before below_viewport loaded. expected true got false
+html/semantics/embedded-content/the-img-element/image-loading-lazy-crossorigin-change.sub.html 0/1
+  - Test that when deferred image is loaded, it uses the latest crossorigin attribute.: assert_unreached: The image should not load. Reached unreachable code
+html/semantics/embedded-content/the-img-element/image-loading-lazy-different-crossorigin.html 0/1
+  - Lazyload images cannot load immediately from the list of available images if their tuple doesn't match other images in that list: promise_test: Unhandled rejection with value: "The img should not be loaded from the list of available images because of different 'crossorigin'"
+html/semantics/embedded-content/the-img-element/image-loading-lazy-empty-src.html 1/1
+html/semantics/embedded-content/the-img-element/image-loading-lazy-in-cross-origin-iframe-001.sub.html 0/1
+  - A below-viewport loading=lazy image in a cross origin iframe loads only        when scrolled into viewport: assert_equals: The loading=lazy image should not block the iframe's load event expected "window_loaded" but got "image_loaded"
+html/semantics/embedded-content/the-img-element/image-loading-lazy-in-cross-origin-iframe-002.sub.html 0/1
+  - A loading=lazy image in a below-viewport cross-origin iframe loads only        when the cross-origin iframe is scrolled into view: assert_equals: The loading=lazy image should not block the iframe's load event expected "window_loaded" but got "image_loaded"
+html/semantics/embedded-content/the-img-element/image-loading-lazy-in-script-disabled-iframe.html 1/1
+html/semantics/embedded-content/the-img-element/image-loading-lazy-in-scroller-far.html 0/1
+  - Test that lazy-loaded images do not load when far from viewport.: assert_unreached: Lazy-loading image far from viewport should not load. Reached unreachable code
+html/semantics/embedded-content/the-img-element/image-loading-lazy-in-scroller-horizontal-far.html 0/1
+  - Test that lazy-loaded images do not load when far from viewport.: assert_unreached: Lazy-loading image far from viewport should not load. Reached unreachable code
+html/semantics/embedded-content/the-img-element/image-loading-lazy-in-scroller-horizontal.html 1/1
+html/semantics/embedded-content/the-img-element/image-loading-lazy-in-scroller-nested-2.html 1/1
+html/semantics/embedded-content/the-img-element/image-loading-lazy-in-scroller-nested-3.html 1/1
+html/semantics/embedded-content/the-img-element/image-loading-lazy-in-scroller-nested-4.html 1/1
+html/semantics/embedded-content/the-img-element/image-loading-lazy-in-scroller-nested-5.html 1/1
+html/semantics/embedded-content/the-img-element/image-loading-lazy-in-scroller-nested.html 1/1
+html/semantics/embedded-content/the-img-element/image-loading-lazy-in-scroller.html 1/1
+html/semantics/embedded-content/the-img-element/image-loading-lazy-in-viewport-dynamic.html 0/1
+  - Test that in viewport images with loading='lazy' and changed to loading='eager' do not block the window load event.: assert_true: The window load event should fire before in_viewport image loads. expected true got false
+html/semantics/embedded-content/the-img-element/image-loading-lazy-move-document.html 0/1
+  - Moving loading='lazy' image into another top level document: assert_false: lazy-load image shouldn't be loaded yet expected false got true
+html/semantics/embedded-content/the-img-element/image-loading-lazy-move-into-script-disabled-iframe.html 0/1
+  - A loading='lazy' image starts loading when the element is moved into        an iframe where script is disabled: assert_false: lazy-load image shouldn't be loaded expected false got true
+html/semantics/embedded-content/the-img-element/image-loading-lazy-multicol.html 1/1
+html/semantics/embedded-content/the-img-element/image-loading-lazy-multiple-times.html 0/1
+  - Images with loading='lazy' can be lazy loaded multiple times: assert_true: The loading=lazy below-viewport image should not block the window load event expected true got false
+html/semantics/embedded-content/the-img-element/image-loading-lazy-negative-margin.html 0/1
+  - A loading=lazy image that is pulled into an `overflow: hidden` area by a negative margin will not load because IntersectionObserver sees it as non-int: assert_unreached: The image with a negative margin should never load Reached unreachable code
+html/semantics/embedded-content/the-img-element/image-loading-lazy-referrerpolicy-change.sub.html 0/1
+  - Test that when a deferred image is loaded, it uses the latest referrerpolicy: assert_unreached: The image request should successfully load Reached unreachable code
+html/semantics/embedded-content/the-img-element/image-loading-lazy-relevant-mutations.html 0/4 [error: Uncaught Error: assert_false: below-viewport-1 image should never load expected false got true]
+  - Images are lazyloaded: Test timed out
+  - Image referrerPolicy mutation does not cause deferred loading=lazy images to be fetched: 
+  - Image crossOrigin mutation does not cause deferred loading=lazy images to be fetched: 
+  - and 1 more
+html/semantics/embedded-content/the-img-element/image-loading-lazy-srcset.html 0/1
+  - loading='lazy' image with srcset: assert_equals: lazy-load images with srcset shouldn't be loaded yet expected 0 but got 2
+html/semantics/embedded-content/the-img-element/image-loading-lazy-to-eager.html 0/1
+  - Below-viewport images with loading='lazy' load when set to loading='eager' or the `loading` attribute is removed: assert_unreached: #img_1 should not load before the window load event Reached unreachable code
+html/semantics/embedded-content/the-img-element/image-loading-lazy-use-list-of-available-images.html 1/1
+html/semantics/embedded-content/the-img-element/image-loading-lazy-zero-intersection-area.html 1/1
+html/semantics/embedded-content/the-img-element/image-loading-lazy.html 0/4
+  - In-viewport loading=lazy images load immediately but do not block the window load event: assert_true: In-viewport loading=lazy images do not block the window load event expected true got false
+  - Below-viewport loading=lazy images only load when in the viewport and do not block the window load event: assert_true: Below-viewport loading=lazy images only load once loaded into the viewport expected true got false
+  - Below-viewport data:url images only load when in the viewport and do not block the window load event: assert_true: Below-viewport loading=lazy data: url images images only load when scrolled into view expected true got false
+  - and 1 more
+html/semantics/embedded-content/the-img-element/img-complete-after-error.html 0/1
+  - src 404 error: assert_false: expected false got true
+html/semantics/embedded-content/the-img-element/img-complete-invalid-url.html 0/1
+  - src malformed URL: assert_false: expected false got true
+html/semantics/embedded-content/the-img-element/img-picture-ancestor.html 2/4
+  - currentSrc of img in normally parented picture is correct: assert_equals: expected "data:,b" but got ""
+  - currentSrc of img in nested picture element is correct: assert_equals: expected "data:,f" but got ""
+html/semantics/embedded-content/the-img-element/img-src-encoding-parse.html 0/1
+  - img src should use document encoding.: assert_equals: image URL should use windows-1252 encoding expected "?x=%DF" but got "?x=%C3%9F"
+html/semantics/embedded-content/the-img-element/img-src-in-synthetic-document.html 0/1
+  - HTMLImageElement.src should return the string from the attribute in about:blank documents.: assert_equals: expected "/test" but got "http://web-platform.test:8000/test"
+html/semantics/embedded-content/the-img-element/img.complete-2.html 0/2
+  - complete is false immediately after setting src to file-does-not-exist.png: assert_false: expected false got true
+  - complete is false immediately after setting src to http://malformed:url: assert_false: expected false got true
+html/semantics/embedded-content/the-img-element/img.complete.html 13/19
+  - img src and srcset omitted on image after it started a load: assert_false: Should have a load going expected false got true
+  - async src complete test: assert_false: src changed, should be set to false expected false got true
+  - async srcset complete test: assert_false: srcset present, should be set to false expected false got true
+  - and 3 more
+html/semantics/embedded-content/the-img-element/invalid-src.html 2/2
+html/semantics/embedded-content/the-img-element/invisible-image.html 1/1
+html/semantics/embedded-content/the-img-element/list-of-available-images-copied-between-controlled-documents.https.optional.html 0/2
+  - An image loaded by a controlled document is available to another document controlled by the same service worker: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistration' of undefined"
+  - An image loaded by a controlled document stays available to another document controlled by the same service worker after the first document is removed: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistration' of undefined"
+html/semantics/embedded-content/the-img-element/list-of-available-images-matching.https.html 0/0 [error: Uncaught TypeError: cannot set property 'onmessage' of undefined]
+html/semantics/embedded-content/the-img-element/many-same-src.html 1/1
+html/semantics/embedded-content/the-img-element/move-element-and-scroll.html 0/1
+  - Test that <img> below viewport is not loaded when moved to another document and then scrolled to: assert_unreached: The below viewport image should not load Reached unreachable code
+html/semantics/embedded-content/the-img-element/natural-size-orientation.html 3/3
+html/semantics/embedded-content/the-img-element/naturalWidth-naturalHeight-width-height.html 138/258
+  - SVG image, no natural dimensions (when not rendered): assert_equals: width when not rendered expected 300 but got 0
+  - SVG image with width attr, no natural dimensions (when not rendered): assert_equals: height when not rendered expected 150 but got 0
+  - SVG image with height attr, no natural dimensions (when not rendered): assert_equals: width when not rendered expected 300 but got 0
+  - and 117 more
+html/semantics/embedded-content/the-img-element/non-active-document.html 3/3
+html/semantics/embedded-content/the-img-element/nonexistent-image.html 1/1
+html/semantics/embedded-content/the-img-element/not-rendered-below-viewport-image-loading-lazy.html 0/1
+  - Below-viewport loading=lazy not-rendered images should never load, even when scrolled into view: assert_unreached: The not-rendered below-viewport loading=lazy images should not attempt to load. Reached unreachable code
+html/semantics/embedded-content/the-img-element/not-rendered-dimension-getter.html 1/1
+html/semantics/embedded-content/the-img-element/not-rendered-image-loading-lazy.html 0/1
+  - In-viewport loading=lazy not-rendered images should never load: assert_unreached: The not-rendered in-viewport loading=lazy images should not attempt to load. Reached unreachable code
+html/semantics/embedded-content/the-img-element/null-image-source.html 2/3
+  - img with empty srcset: assert_unreached: empty srcset fires an error Reached unreachable code
+html/semantics/embedded-content/the-img-element/picture-loading-lazy.html 3/4
+  - Test that the loading=lazy <picture> element below viewport was deferred, on document load.: assert_false: expected false got true
+html/semantics/embedded-content/the-img-element/relevant-mutations-lazy.html 9/9
+html/semantics/embedded-content/the-img-element/relevant-mutations.html 91/113
+  - referrerpolicy absent to no-referrer-when-downgrade, src already set: assert_unreached: update the image data didn't run Reached unreachable code
+  - referrerpolicy absent to no-referrer, src already set: assert_unreached: update the image data didn't run Reached unreachable code
+  - referrerpolicy empty to no-referrer-when-downgrade, src already set: assert_unreached: update the image data didn't run Reached unreachable code
+  - and 19 more
+html/semantics/embedded-content/the-img-element/remove-attribute-src.html 0/1
+  - img is cleared when src attribute is removed: assert_equals: expected 0 but got 1
+html/semantics/embedded-content/the-img-element/remove-element-and-scroll.html 0/1
+  - Test that <img> below viewport is not loaded when removed from the document and then scrolled to: assert_unreached: Removed loading=lazy image should not load when its old position is scrolled to. Reached unreachable code
+html/semantics/embedded-content/the-img-element/reuse-img.html 1/1
+html/semantics/embedded-content/the-img-element/scrolling-below-viewport-image-lazy-loading-in-iframe.html 1/1
+html/semantics/embedded-content/the-img-element/sizes/implicit-sizes-ignores-width.html 1/1
+html/semantics/embedded-content/the-img-element/sizes/parse-a-sizes-attribute-display-none.html 148/179
+  - <img srcset="/images/green-1x1.png?e21 50w, /images/green-16x16.png?e21 51w" sizes="/* */1px/* */"> ref sizes="1px" (display:none): assert_equals: expected "http://web-platform.test:8000/images/green-1x1.png" but got "http://web-platform.test:8000/images/green-16x16.png"
+  - <img srcset="/images/green-1x1.png?e22 50w, /images/green-16x16.png?e22 51w" sizes=" /**/ /**/ 1px /**/ /**/ "> ref sizes="1px" (display:none): assert_equals: expected "http://web-platform.test:8000/images/green-1x1.png" but got "http://web-platform.test:8000/images/green-16x16.png"
+  - <img srcset="/images/green-1x1.png?e36b 50w, /images/green-16x16.png?e36b 51w" sizes="min(-100px, 1px)"> ref sizes="1px" (display:none): assert_equals: expected "http://web-platform.test:8000/images/green-1x1.png" but got "http://web-platform.test:8000/images/green-16x16.png"
+  - and 28 more
+html/semantics/embedded-content/the-img-element/sizes/parse-a-sizes-attribute-quirks-mode.html 148/179
+  - <img srcset="/images/green-1x1.png?e21 50w, /images/green-16x16.png?e21 51w" sizes="/* */1px/* */"> ref sizes="1px" (quirks mode): assert_equals: expected "http://web-platform.test:8000/images/green-1x1.png" but got "http://web-platform.test:8000/images/green-16x16.png"
+  - <img srcset="/images/green-1x1.png?e22 50w, /images/green-16x16.png?e22 51w" sizes=" /**/ /**/ 1px /**/ /**/ "> ref sizes="1px" (quirks mode): assert_equals: expected "http://web-platform.test:8000/images/green-1x1.png" but got "http://web-platform.test:8000/images/green-16x16.png"
+  - <img srcset="/images/green-1x1.png?e36b 50w, /images/green-16x16.png?e36b 51w" sizes="min(-100px, 1px)"> ref sizes="1px" (quirks mode): assert_equals: expected "http://web-platform.test:8000/images/green-1x1.png" but got "http://web-platform.test:8000/images/green-16x16.png"
+  - and 28 more
+html/semantics/embedded-content/the-img-element/sizes/parse-a-sizes-attribute-standards-mode.html 148/179
+  - <img srcset="/images/green-1x1.png?e21 50w, /images/green-16x16.png?e21 51w" sizes="/* */1px/* */"> ref sizes="1px" (standards mode): assert_equals: expected "http://web-platform.test:8000/images/green-1x1.png" but got "http://web-platform.test:8000/images/green-16x16.png"
+  - <img srcset="/images/green-1x1.png?e22 50w, /images/green-16x16.png?e22 51w" sizes=" /**/ /**/ 1px /**/ /**/ "> ref sizes="1px" (standards mode): assert_equals: expected "http://web-platform.test:8000/images/green-1x1.png" but got "http://web-platform.test:8000/images/green-16x16.png"
+  - <img srcset="/images/green-1x1.png?e36b 50w, /images/green-16x16.png?e36b 51w" sizes="min(-100px, 1px)"> ref sizes="1px" (standards mode): assert_equals: expected "http://web-platform.test:8000/images/green-1x1.png" but got "http://web-platform.test:8000/images/green-16x16.png"
+  - and 28 more
+html/semantics/embedded-content/the-img-element/sizes/parse-a-sizes-attribute-width-1000px.html 148/179
+  - <img srcset="/images/green-1x1.png?e21 50w, /images/green-16x16.png?e21 51w" sizes="/* */1px/* */"> ref sizes="1px" (width:1000px): assert_equals: expected "http://web-platform.test:8000/images/green-1x1.png" but got "http://web-platform.test:8000/images/green-16x16.png"
+  - <img srcset="/images/green-1x1.png?e22 50w, /images/green-16x16.png?e22 51w" sizes=" /**/ /**/ 1px /**/ /**/ "> ref sizes="1px" (width:1000px): assert_equals: expected "http://web-platform.test:8000/images/green-1x1.png" but got "http://web-platform.test:8000/images/green-16x16.png"
+  - <img srcset="/images/green-1x1.png?e36b 50w, /images/green-16x16.png?e36b 51w" sizes="min(-100px, 1px)"> ref sizes="1px" (width:1000px): assert_equals: expected "http://web-platform.test:8000/images/green-1x1.png" but got "http://web-platform.test:8000/images/green-16x16.png"
+  - and 28 more
+html/semantics/embedded-content/the-img-element/sizes/sizes-auto-dynamic-attributes.html 0/3
+  - sizes=auto→500px: prior sizes=auto must not override new sizes value: assert_true: initial (got: http://web-platform.test:8000/images/green-16x16.png?sizes-change) expected true got false
+  - loading=lazy removed: prior loading=lazy must not override 100vw fallback for loading=eager: assert_true: initial (got: http://web-platform.test:8000/images/green-16x16.png?loading-change) expected true got false
+  - picture source removal: new selector must not fall back to 100vw: assert_true: initial (got: http://web-platform.test:8000/images/green-16x16.png?picture-source) expected true got false
+html/semantics/embedded-content/the-img-element/sizes/sizes-auto-parsing.html 9/14
+  - <source sizes> with leading and trailing whitespace around auto resolves auto: assert_true: Leading and trailing whitespace around auto on <source> should resolve auto (got: http://web-platform.test:8000/images/green-256x256.png?large-ws-auto-source) expected true got false
+  - Removing sizes from <source> uses the img's sizes='auto': assert_true: Removing <source sizes> should use the img's sizes='auto' (got: http://web-platform.test:8000/images/green-256x256.png?large-remove-source-sizes-omitted) expected true got false
+  - Changing <img sizes> updates the size used for <source> without sizes: assert_true: Omitted <source sizes> should initially use the img's sizes='auto' (got: http://web-platform.test:8000/images/green-256x256.png?large-change-img-sizes) expected true got false
+  - and 2 more
+html/semantics/embedded-content/the-img-element/sizes/sizes-auto-resize-observer-removes-auto.html 0/1
+  - ResizeObserver causes image to no longer allow lazy loading: assert_equals: image's source should be set based on sizes=auto and content box width of 16px expected "/images/green-16x16.png" but got "/images/green-256x256.png"
+html/semantics/embedded-content/the-img-element/sizes/sizes-auto-unrendered.html 2/15 [timeout]
+  - A detached sizes=auto image does not reselect its source: assert_true: Initial source should be small candidate (got: http://web-platform.test:8000/images/green-256x256.png?xlarge-detach-auto) expected true got false
+  - A detached sizes=auto image with explicit fallback does not reselect its source: assert_true: Initial source should be small candidate (got: http://web-platform.test:8000/images/green-16x16.png?large-detach-explicit) expected true got false
+  - A display:none sizes=auto image does not reselect its source: assert_true: Initial source should be small candidate (got: http://web-platform.test:8000/images/green-256x256.png?xlarge-hidden-auto) expected true got false
+  - and 10 more
+html/semantics/embedded-content/the-img-element/sizes/sizes-auto.html 38/74
+  - <img loading="lazy" sizes="auto" width="10" data-ref="ref1" srcset="/images/green-1x1.png?img3 50w, /images/green-16x16.png?img3 51w">: assert_equals: expected "http://web-platform.test:8000/images/green-1x1.png" but got "http://web-platform.test:8000/images/green-16x16.png"
+  - <picture><source srcset="/images/green-1x1.png?picture3 50w, /images/green-16x16.png?picture3 51w"><img loading="lazy" sizes="auto" width="10" data-re: assert_equals: expected "http://web-platform.test:8000/images/green-1x1.png" but got "http://web-platform.test:8000/images/green-16x16.png"
+  - <img loading="lazy" sizes="AUTO" width="10" data-ref="ref1" srcset="/images/green-1x1.png?img4 50w, /images/green-16x16.png?img4 51w">: assert_equals: expected "http://web-platform.test:8000/images/green-1x1.png" but got "http://web-platform.test:8000/images/green-16x16.png"
+  - and 33 more
+html/semantics/embedded-content/the-img-element/source-media-outside-doc.html 0/1
+  - Image source selection using media queries is performed for img elements outside the document: assert_equals: After MQ change expected "data:,b" but got "data:,a"
+html/semantics/embedded-content/the-img-element/source-relevant-mutations.html 0/1
+  - Neither the removing, moving, nor insertion steps for the source element track the previous 'next sibling' pointer when triggering relevant mutations : assert_equals: [img1] Second source is chosen after first is removed expected "data:,s2" but got "data:,s1"
+html/semantics/embedded-content/the-img-element/srcset-natural-size-in-dynamic-iframe.html 1/1
+html/semantics/embedded-content/the-img-element/srcset/avoid-reload-on-resize.html 1/1
+html/semantics/embedded-content/the-img-element/srcset/parse-a-srcset-attribute.html 0/0 [no result; http://web-platform.test:8000/html/semantics/embedded-content/the-img-element/srcset/parse-a-srcset-attribute.html]
+html/semantics/embedded-content/the-img-element/srcset/select-an-image-source-cached.optional.html 0/13 [timeout]
+  - prefers already-loaded higher-density candidate over uncached DPR-matching candidate: assert_equals: expected "http://web-platform.test:8000/images/green-1x1.png?cached-2x-2" but got "http://web-platform.test:8000/images/green-1x1.png?uncached-1x-1"
+  - prefers already-loaded higher-density candidate without fetching even higher uncached candidate: assert_equals: expected "http://web-platform.test:8000/images/green-1x1.png?cached-2x-multi-4" but got "http://web-platform.test:8000/images/green-1x1.png?uncached-1x-multi-3"
+  - prefers higher-density data: URL candidate over uncached DPR-matching candidate: assert_equals: expected "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" but got "http://web-platform.test:8000/images/green-1x1.png?uncached-1x-data-6"
+  - and 10 more
+html/semantics/embedded-content/the-img-element/srcset/select-an-image-source-zoom-change.optional.html 0/1
+  - dynamic zoom change on the iframe re-selects the x-descriptor image source: assert_equals: expected 2 but got 1
+html/semantics/embedded-content/the-img-element/srcset/select-an-image-source-zoom.html 0/4
+  - zoomed-in iframe (zoom: 2) selects x-descriptor matching zoomed devicePixelRatio: assert_equals: expected 2 but got 1
+  - zoomed-out iframe (zoom: 0.5) selects x-descriptor matching zoomed devicePixelRatio: assert_equals: expected 0.5 but got 1
+  - link rel=preload imagesrcset in zoomed iframe selects candidate matching zoomed devicePixelRatio: assert_equals: expected 2 but got 1
+  - and 1 more
+html/semantics/embedded-content/the-img-element/srcset/select-an-image-source.html 46/46
+html/semantics/embedded-content/the-img-element/srcset/srcset-media-dynamic.html 1/1
+html/semantics/embedded-content/the-img-element/srcset/srcset-w-reselect-on-resize.html 0/1
+  - srcset w-descriptor: narrow to wide selects higher-density candidate: assert_equals: narrow viewport should select 200w expected "http://web-platform.test:8000/images/green-1x1.png?200w-5b2663a2-41c7-4b49-b8c1-9a4c0a183b2b" but got "http://web-platform.test:8000/images/
+html/semantics/embedded-content/the-img-element/svg-image-subpixel-size-loads.html 2/2
+html/semantics/embedded-content/the-img-element/svg-img-density-vs-zoom.html 7/9
+  - SVG, no intrinsic dims + 2x zoom: rendered size scaled, naturalWidth/Height not: assert_equals: rendered width expected 600 but got 300
+  - SVG, intrinsic width only + 2x zoom: everything scaled: assert_equals: rendered height expected 300 but got 150
+html/semantics/embedded-content/the-img-element/svg-img-zero-height-with-viewbox.html 1/2
+  - <svg width='20' height='0' viewBox='0 0 50 100'>: assert_array_equals: expected property 0 to be 20 but got 0 (expected array [20, 40] got [0, 0])
+html/semantics/embedded-content/the-img-element/update-media.html 1/1
+html/semantics/embedded-content/the-img-element/update-src-complete.html 1/1
+html/semantics/embedded-content/the-img-element/update-the-image-data/current-request-microtask-002.html 0/1
+  - Current request microtask handling with multiple tasks.: assert_equals: currentSrc should be  expected "" but got "http://web-platform.test:8000/images/green.png?0.05069689599098548"
+html/semantics/embedded-content/the-img-element/update-the-image-data/current-request-microtask.html 0/1
+  - currentSrc is updated only after the microtask that updates the current request is run: assert_equals: after appending img to picture and after the corresponding microtask is run expected "data:,b" but got "data:,c"
+html/semantics/embedded-content/the-img-element/update-the-image-data/fail-to-resolve.html 4/4
+html/semantics/embedded-content/the-img-element/update-the-image-data/lazy-out-of-band-load.html 0/8
+  - src = /images/green.png, display-none: assert_unreached: load: should never try to load Reached unreachable code
+  - src = /images/green.png, below-viewport: assert_unreached: load: should never try to load Reached unreachable code
+  - src = /images/not-found, display-none: assert_unreached: error: should never try to load Reached unreachable code
+  - and 5 more
+html/semantics/embedded-content/the-img-element/update-the-image-data/not-broken-while-load-task-scheduled.html 0/2
+  - run_test("src"): assert_equals: clientWidth expected 50 but got 0
+  - run_test("srcset"): assert_equals: clientWidth expected 50 but got 0
+html/semantics/embedded-content/the-img-element/update-the-image-data/src-then-lazy-load.html 0/8
+  - src = /images/green.png 1 time(s): assert_unreached: load: should never try to load Reached unreachable code
+  - src = /images/green.png 2 time(s): assert_unreached: load: should never try to load Reached unreachable code
+  - src = /images/not-found 1 time(s): assert_unreached: error: should never try to load Reached unreachable code
+  - and 5 more
+html/semantics/embedded-content/the-img-element/update-the-source-set.html 89/89
+html/semantics/embedded-content/the-img-element/usemap-casing.html 7/8
+  - Image with usemap of #sanityCheck should match the area with map named sanityCheck: assert_equals: expected Element node <area shape="rect" coords="0,0,100,100"></area> but got Element node <img src="/images/threecolors.png" usemap="#sanityCheck" ...
+html/semantics/embedded-content/the-img-element/width-height-attribute-parsing.html 15/17
+  - width and height attribute value "-0": assert_array_equals: width and height expected property 0 to be 0 but got 100 (expected array [0, 0] got [100, 100])
+  - width and height attribute value "-0.5": assert_array_equals: width and height expected property 0 to be 0 but got 100 (expected array [0, 0] got [100, 100])
+html/semantics/embedded-content/the-object-element/block-object-with-ruby-crash.html 1/1
+html/semantics/embedded-content/the-object-element/document-getters-return-null-for-cross-origin.html 0/2
+  - HTMLObjectElement.contentDocument for cross-origin document: assert_equals: expected (object) null but got (undefined) undefined
+  - HTMLObjectElement.getSVGDocument() for cross-origin document: not a function
+html/semantics/embedded-content/the-object-element/historical.html 2/4 [timeout]
+  - object's typemustmatch content attribute should not be supported: Test timed out
+  - object's codebase content attribute should not be supported: Test timed out
+html/semantics/embedded-content/the-object-element/object-allowed-schemas.sub.window.html 0/6 [timeout]
+  - about: allowed in object: Test timed out
+  - blob: allowed in object: 
+  - data: allowed in object: 
+  - and 3 more
+html/semantics/embedded-content/the-object-element/object-attributes.html 2/4
+  - object.contentWindow: assert_equals: The contentWindow of the object element should be null when it type attribute starts with 'image/'. expected (object) null but got (undefined) undefined
+  - object.contentWindow.name: cannot read property 'name' of undefined
+html/semantics/embedded-content/the-object-element/object-constraint-validation.html 1/1
+html/semantics/embedded-content/the-object-element/object-events.html 0/0 [no result; http://web-platform.test:8000/html/semantics/embedded-content/the-object-element/object-events.html]
+html/semantics/embedded-content/the-object-element/object-fallback-failed-cross-origin-navigation.sub.html 0/2 [timeout]
+  - Verify fallback content for failed cross-origin navigations is shown correctly: http://www.not-web-platform.test:8000/foo.html: Test timed out
+  - Verify fallback content for failed cross-origin navigations is shown correctly: http://nonexistent.not-web-platform.test:8000/foo.html: 
+html/semantics/embedded-content/the-object-element/object-getSVGDocument-content-type.html 0/6 [timeout]
+  - image/svg+xml: getSVGDocument() returns the content document: Test timed out
+  - SVG markup served as text/xml: getSVGDocument() returns null: 
+  - SVG markup served as application/xml: getSVGDocument() returns null: 
+  - and 3 more
+html/semantics/embedded-content/the-object-element/object-handler.html 0/2 [timeout]
+  - The nested browsing context must be navigated to the resource specified by the data attribute.: 
+  - The object.data must not be updated if the browsing context gets further navigated.: 
+html/semantics/embedded-content/the-object-element/object-ignored-in-media-element.html 1/1
+html/semantics/embedded-content/the-object-element/object-image-click.sub.html 0/4
+  - same-origin-explicit: promise_test: Unhandled rejection with value: object "Error: element click intercepted error"
+  - same-origin-implicit: promise_test: Unhandled rejection with value: object "Error: element click intercepted error"
+  - cross-origin-explicit: promise_test: Unhandled rejection with value: object "Error: element click intercepted error"
+  - and 1 more
+html/semantics/embedded-content/the-object-element/object-image-display-none-loading.html 1/1
+html/semantics/embedded-content/the-object-element/object-image-style-recalc-fallback.html 0/1 [timeout]
+  - Redetermining what <object> represents when data and rendering change must be queued on the DOM manipulation task source: Test timed out
+html/semantics/embedded-content/the-object-element/object-in-display-none-load-event.html 1/1
+html/semantics/embedded-content/the-object-element/object-in-object-fallback-2.html 0/1
+  - Test <object> nesting inside <object>: assert_equals: Should have loaded all should-load elements expected 12 but got 0
+html/semantics/embedded-content/the-object-element/object-javascript-url.html 1/3 [timeout]
+  - location.href = 'javascript:"test"' should fire a load event: Test timed out
+  - location.href = 'javascript:1' should not fire a load event: 
+html/semantics/embedded-content/the-object-element/object-setcustomvalidity.html 1/1
+html/semantics/embedded-content/the-object-element/usemap-casing.html 0/8
+  - Object with usemap of #sanityCheck should not match any of the areas (it does not support usemap): cannot read property 'getAttribute' of null
+  - Object with usemap of #sImPlE should not match any of the areas (it does not support usemap): cannot read property 'getAttribute' of null
+  - Object with usemap of #paSSfield-killroyß should not match any of the areas (it does not support usemap): cannot read property 'getAttribute' of null
+  - and 5 more
+html/semantics/embedded-content/the-persistentwidget-element/tentative/idlharness.window.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/persistent-widgets.tentative.idl."
+html/semantics/embedded-content/the-video-element/intrinsic_sizes.htm 0/5
+  - default object size is 300x150: assert_equals: expected "300px" but got "0px"
+  - default height is still 150: assert_equals: expected "150px" but got "0px"
+  - default width is still 300: assert_equals: expected "300px" but got "0px"
+  - and 2 more
+html/semantics/embedded-content/the-video-element/resize-during-playback.html 0/2
+  - mp4 video: assert_equals: Expected resize event, but got ended event instead expected "resize" but got "ended"
+  - webm video: assert_equals: Expected resize event, but got ended event instead expected "resize" but got "ended"
+html/semantics/embedded-content/the-video-element/video-loading-autoplay-deferred.html 0/1 [error: Uncaught Error: assert_unreached: Video should not fire loadstart event when not visible in viewport Reached unreachable code]
+  - Video with loading=lazy and autoplay that is not visible in viewport does not load video data or autoplay: assert_equals: expected 0 but got 4
+html/semantics/embedded-content/the-video-element/video-loading-eager.html 1/1
+html/semantics/embedded-content/the-video-element/video-loading-lazy-autoplay-when-visible.html 0/1 [error: Uncaught Error: assert_true: Video should fire play event after scrolling into view expected true got false]
+  - Video with loading=lazy and autoplay does not play while not visible, then plays once scrolled into view: assert_true: Video should be paused when not visible in viewport expected true got false
+html/semantics/embedded-content/the-video-element/video-loading-lazy-below-viewport-load-event.html 0/3
+  - loading-before-src has not fetched anything when the load event fires: assert_equals: expected 0 but got 4
+  - src-before-loading has not fetched anything when the load event fires: assert_equals: expected 0 but got 4
+  - src-before-loading-scripted has not fetched anything when the load event fires: assert_equals: expected 0 but got 4
+html/semantics/embedded-content/the-video-element/video-loading-lazy-disconnected.html 0/1
+  - Video with loading=lazy does not load when not connected to document: assert_unreached: Disconnected video with loading=lazy should not load. Reached unreachable code
+html/semantics/embedded-content/the-video-element/video-loading-lazy-in-scroller.html 1/1
+html/semantics/embedded-content/the-video-element/video-loading-lazy-in-viewport.html 0/1
+  - In-viewport video with loading='lazy' does not block window load: assert_true: Window load event should fire before lazy video in viewport finishes loading expected true got false
+html/semantics/embedded-content/the-video-element/video-loading-lazy-load-when-visible.html 0/1
+  - Video with loading=lazy does not fetch video while not visible, then fetches video once scrolled into view: assert_not_equals: Video width should change after video loads got disallowed value 320
+html/semantics/embedded-content/the-video-element/video-loading-lazy-not-rendered.html 0/1
+  - In-viewport video with loading=lazy and no controls attribute, or display:none or hidden attribute should never load: assert_unreached: Not-rendered video elements with loading=lazy should not attempt to load. Reached unreachable code
+html/semantics/embedded-content/the-video-element/video-loading-lazy-poster-when-visible.html 0/1
+  - Video with loading=lazy does not fetch poster while not visible, then fetches poster once scrolled into view: assert_equals: Poster should not be fetched when not visible expected 0 but got 1
+html/semantics/embedded-content/the-video-element/video-loading-lazy-resume-on-loading-attribute-change.html 0/3
+  - Deferred loading=lazy video resumes when the loading attribute is eager: assert_equals: precondition: the video has not fetched anything expected 0 but got 4
+  - Deferred loading=lazy video resumes when the loading attribute is removed: assert_equals: precondition: the video has not fetched anything expected 0 but got 4
+  - Deferred loading=lazy video resumes when the loading attribute is invalid: assert_equals: precondition: the video has not fetched anything expected 0 but got 4
+html/semantics/embedded-content/the-video-element/video-loading-lazy-source-inserted-load-event.html 0/1
+  - Inserting a source element into a below-viewport loading=lazy video does not delay the window load event: assert_equals: the video should not have fetched anything expected 0 but got 4
+html/semantics/embedded-content/the-video-element/video-loading-lazy-source-poster-deferred.html 0/1
+  - Video with loading=lazy, poster and source does not load until visible: assert_false: Video load should not start while offscreen expected false got true
+html/semantics/embedded-content/the-video-element/video-loading-lazy-to-eager.html 0/1
+  - Below-viewport video with loading='lazy' loads when changed to loading='eager' or when loading attribute is removed: assert_false: Video should not fire loadstart when lazy and outside viewport expected false got true
+html/semantics/embedded-content/the-video-element/video-loading-lazy-window-onload.html 0/1
+  - Video with loading=lazy does not delay window onload event: assert_less_than: Video should not have finished loading before window.onload fired expected a number less than 2 but got 4
+html/semantics/embedded-content/the-video-element/video-loading-load-deferred.html 0/1
+  - Video with loading=lazy that is not visible in viewport does not load video data: assert_equals: expected 0 but got 4
+html/semantics/embedded-content/the-video-element/video-loading-load-preload-auto-deferred.html 0/1
+  - Video with loading=lazy and preload=auto that is not visible in viewport does not load video data: assert_equals: expected 0 but got 4
+html/semantics/embedded-content/the-video-element/video-loading-load-preload-metadata-deferred.html 0/1
+  - Video with loading=lazy and preload=metadata that is not visible in viewport does not load video data: assert_equals: expected 0 but got 4
+html/semantics/embedded-content/the-video-element/video-loading-poster-deferred.html 0/1
+  - Video with loading=lazy that is not visible in viewport does not load poster image: assert_equals: No network requests should be made for poster image expected 0 but got 1
+html/semantics/embedded-content/the-video-element/video-tabindex.html 1/1
+html/semantics/embedded-content/the-video-element/video_crash_empty_src.html 2/2
+html/semantics/embedded-content/the-video-element/video_size_preserved_after_ended.html 1/1
+html/semantics/embedded-content/the-video-element/video_timeupdate_on_seek.html 2/2

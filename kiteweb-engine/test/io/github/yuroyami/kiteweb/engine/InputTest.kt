@@ -23,10 +23,10 @@ class InputTest {
     fun aFingerTaps() = onPage(button) {
         eval(listen)
         click(20, 20, "touch")
-        assertEquals("\"pointerover,pointerenter,pointerdown,touchstart,pointerup,touchend,pointerout,mousemove,mousedown,focus,mouseup,click1\"", eval("log.join()"))
+        assertEquals("\"pointerover,pointerenter,pointerdown,touchstart,pointerup,pointerout,touchend,mouseover,mouseenter,mousemove,mousedown,focus,mouseup,click1\"", eval("log.join()"))
         eval("log=[];b.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});1")
         click(20, 20, "touch")
-        assertEquals("\"pointerover,pointerenter,pointerdown,touchstart,pointerup,touchend,pointerout\"", eval("log.join()"))
+        assertEquals("\"pointerover,pointerenter,pointerdown,touchstart,pointerup,pointerout,touchend\"", eval("log.join()"))
         assertEquals(true, (messages.last { it is FromPage.Touched } as FromPage.Touched).isTaken)
     }
 

@@ -1,0 +1,8 @@
+# css/css-logical, reference tests: 6 of 6 look the same as their reference.
+# Made by RefTest.
+ok   css/css-logical/cascading-001.html
+ok   css/css-logical/logical-values-float-clear-1.html
+ok   css/css-logical/logical-values-float-clear-2.html
+ok   css/css-logical/logical-values-float-clear-3.html
+ok   css/css-logical/logical-values-float-clear-4.html
+ok   css/css-logical/logical-values-float-clear-reftest.html

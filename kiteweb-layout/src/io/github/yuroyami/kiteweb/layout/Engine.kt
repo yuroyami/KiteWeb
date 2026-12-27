@@ -274,7 +274,7 @@ internal class Engine(val loop: TreeLoop, val book: FontBook, val source: Conten
             if (image != null) source.natural(image) else source.natural(e)
         }
         val z = box.css.zoom
-        return if (n == null) NaturalSize(0.0, 0.0, null) else if (z == 1.0) n else NaturalSize(n.width?.times(z), n.height?.times(z), n.ratio)
+        return if (n == null) (if (box.element != null && !box.style.containsSize) NaturalSize(null, null, null) else NaturalSize(0.0, 0.0, null)) else if (z == 1.0) n else NaturalSize(n.width?.times(z), n.height?.times(z), n.ratio)
     }
     /** The size of a disc and the like in front of a list item. It stands on the baseline and is as high as the letters can be. */
     private fun symbol(box: LayoutBox): NaturalSize {

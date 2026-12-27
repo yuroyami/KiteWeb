@@ -232,7 +232,7 @@ internal class Elements(private val page: Page) : TreeListener {
                 if (it is KiteElement) { if (it.moreOrNull?.custom == 2) enqueue(it, CONNECTED) else if ((it.moreOrNull?.custom ?: 0) == 0) tryUpgrade(it) }
             }
         }
-        for (node in removed) { page.frames.removed(node); for (w in page.windows) w.layers.removed(node) }
+        for (node in removed) { page.input.removed(node); page.frames.removed(node); for (w in page.windows) w.layers.removed(node) }
         if (parent.isConnected) for (node in added) page.windows.firstOrNull { it.document === (parent as? KiteDocument ?: parent.ownerDocument) }?.layers?.inserted(node)
         for (node in added) page.images.inserted(node)
         page.medias.changed(parent, added, removed, previous)

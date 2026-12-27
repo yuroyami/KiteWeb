@@ -1,0 +1,317 @@
+# html/semantics/document-metadata of the Web Platform Tests: 204 of 448 tests in 148 files pass. 52 files are clean, 14 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+html/semantics/document-metadata/interactions-of-styling-and-scripting/conditionally-block-rendering-on-link-media-attr.html 2/2
+html/semantics/document-metadata/interactions-of-styling-and-scripting/dynamic-render-blocking-link-stylesheet-does-not-block-script.html 0/1
+  - Script-created render-blocking link stylesheet is not script-blocking: assert_false: stylesheet should still be pending expected false got true
+html/semantics/document-metadata/interactions-of-styling-and-scripting/dynamic-render-blocking-style-element-does-not-block-script.html 0/1
+  - Script-created render-blocking style element is not script-blocking: assert_false: stylesheet should still be pending expected false got true
+html/semantics/document-metadata/interactions-of-styling-and-scripting/script-created-link-stylesheet-does-not-block-script.html 0/1
+  - Script-created link stylesheet is not script-blocking: assert_false: stylesheet should still be pending expected false got true
+html/semantics/document-metadata/interactions-of-styling-and-scripting/script-created-style-element-does-not-block-script.html 0/1
+  - Script-created style element is not script-blocking: assert_false: stylesheet should still be pending expected false got true
+html/semantics/document-metadata/interactions-of-styling-and-scripting/style-element-media-match-block-script.html 1/1
+html/semantics/document-metadata/interactions-of-styling-and-scripting/style-element-media-not-match-does-not-block-script.html 0/1
+  - Style element is not script-blocking when media doesn't match: assert_false: stylesheet should still be pending expected false got true
+html/semantics/document-metadata/styling/LinkStyle.html 4/5
+  - The LinkStyle interface's sheet attribute must return StyleSheet object; the disabled attribute must be same as the StyleSheet's disabled attribute: assert_equals: The disabled attribute of style6 should equal to the same attribute of StyleSheet. expected true but got false
+html/semantics/document-metadata/the-base-element/base-data.html 1/3
+  - First <base> has a data: URL so fallback is used: assert_equals: expected "http://web-platform.test:8000/html/semantics/document-metadata/the-base-element/blah" but got "data:/blah"
+  - Dynamically inserted first <base> has a data: URL so fallback is used: assert_equals: expected "http://web-platform.test:8000/html/semantics/document-metadata/the-base-element/blah" but got "data:/blah"
+html/semantics/document-metadata/the-base-element/base-javascript.html 1/3
+  - First <base> has a javascript: URL so fallback is used: assert_equals: expected "http://web-platform.test:8000/html/semantics/document-metadata/the-base-element/blah" but got "javascript:/blah"
+  - Dynamically inserted first <base> has a javascript: URL so fallback is used: assert_equals: expected "http://web-platform.test:8000/html/semantics/document-metadata/the-base-element/blah" but got "javascript:/blah"
+html/semantics/document-metadata/the-base-element/base_about_blank.html 0/1
+  - base element in about:blank document should resolve against its fallback base URI: assert_equals: expected "http://web-platform.test:8000/html/semantics/document-metadata/the-base-element/test" but got ""
+html/semantics/document-metadata/the-base-element/base_href_empty.html 0/2
+  - The value of the href attribute must be the document's address if it is empty: assert_equals: The href of base element is incorrect. expected "http://web-platform.test:8000/html/semantics/document-metadata/the-base-element/base_href_empty.html" but got ""
+  - The src attribute of the img element must relative to document's address: assert_true: The src of img element is incorrect. expected true got false
+html/semantics/document-metadata/the-base-element/base_href_invalid.html 0/1
+  - base element with unparseable href should have .href getter return attr value: assert_equals: expected "//test:test" but got ""
+html/semantics/document-metadata/the-base-element/base_href_specified.html 1/2
+  - The href attribute of the base element is specified: assert_equals: The href attribute of the base element is incorrect. expected "http://www1.web-platform.test:8000/" but got ""
+html/semantics/document-metadata/the-base-element/base_href_unspecified.html 0/2
+  - The value of the href attribute must be the document's address if it is unspecified: assert_equals: Return the document base URL if the base element has no href content attribute. expected "http://web-platform.test:8000/html/semantics/document-metadata/the-base-element/base_href_unspe
+  - The src attribute of the img element must relative to document's address: assert_true: The src attribute of the img element is incorrect. expected true got false
+html/semantics/document-metadata/the-base-element/base_multiple.html 0/1
+  - The attributes of the a element must be affected by the first base element: assert_unreached: loaded in the wrong iframe Reached unreachable code
+html/semantics/document-metadata/the-base-element/base_srcdoc.html 0/1
+  - base element in srcdoc document should resolve against its fallback base URI: assert_equals: expected "http://web-platform.test:8000/html/semantics/document-metadata/the-base-element/test" but got ""
+html/semantics/document-metadata/the-base-element/base_target_does_not_affect_iframe_src_navigation.html 1/1
+html/semantics/document-metadata/the-base-element/base_target_does_not_affect_location_assignment.html 1/1
+html/semantics/document-metadata/the-link-element/attr-link-fetchpriority.html 2/2
+html/semantics/document-metadata/the-link-element/document-without-browsing-context.html 2/2
+html/semantics/document-metadata/the-link-element/link-error-fired-before-scripting-unblocked.html 1/1
+html/semantics/document-metadata/the-link-element/link-load-error-events.html 11/17
+  - Import of nonexistent stylesheet: assert_unreached: load fired when error expected Reached unreachable code
+  - Import of import of nonexistent stylesheet: assert_unreached: load fired when error expected Reached unreachable code
+  - Import of non-CSS stylesheet: assert_unreached: load fired when error expected Reached unreachable code
+  - and 3 more
+html/semantics/document-metadata/the-link-element/link-load-error-events.https.html 8/17
+  - Import of nonexistent stylesheet: assert_unreached: load fired when error expected Reached unreachable code
+  - Import of import of nonexistent stylesheet: assert_unreached: load fired when error expected Reached unreachable code
+  - Import of non-CSS stylesheet: assert_unreached: load fired when error expected Reached unreachable code
+  - and 6 more
+html/semantics/document-metadata/the-link-element/link-load-event-alt-001.html 1/1
+html/semantics/document-metadata/the-link-element/link-load-event-alt-002.html 1/1
+html/semantics/document-metadata/the-link-element/link-load-event.html 1/1
+html/semantics/document-metadata/the-link-element/link-load-fired-before-scripting-unblocked.html 1/1
+html/semantics/document-metadata/the-link-element/link-multiple-load-events.html 4/6 [timeout]
+  - <link> load event can fire twice for the same href resource, based on 'rel' attribute mutations: Test timed out
+  - <link> load event fires for each DIFFERENT stylesheet it loads: 
+html/semantics/document-metadata/the-link-element/link-rel-attribute-tokenization.html 1/1
+html/semantics/document-metadata/the-link-element/link-rel-attribute.html 1/2
+  - Removing stylesheet from link rel attribute should remove the stylesheet for shadow DOM: assert_equals: expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
+html/semantics/document-metadata/the-link-element/link-rellist.html 1/1
+html/semantics/document-metadata/the-link-element/link-style-data-url-quirks.html 3/3
+html/semantics/document-metadata/the-link-element/link-style-error-01.html 14/26
+  - Stylesheet loading using <link> with no Content-Type, same-origin, and nosniff: assert_unreached: error event should have fired Reached unreachable code
+  - Stylesheet loading using <link> with broken Content-Type, same-origin, and nosniff: assert_unreached: error event should have fired Reached unreachable code
+  - Stylesheet loading using <link> with no Content-Type, cross-origin, and nosniff: assert_unreached: error event should have fired Reached unreachable code
+  - and 9 more
+html/semantics/document-metadata/the-link-element/link-style-error-limited-quirks.html 12/24
+  - Stylesheet loading using <link> with no Content-Type, same-origin, and nosniff: assert_unreached: error event should have fired Reached unreachable code
+  - Stylesheet loading using <link> with broken Content-Type, same-origin, and nosniff: assert_unreached: error event should have fired Reached unreachable code
+  - Stylesheet loading using <link> with no Content-Type, cross-origin, and nosniff: assert_unreached: error event should have fired Reached unreachable code
+  - and 9 more
+html/semantics/document-metadata/the-link-element/link-style-error-quirks.html 13/24
+  - Stylesheet loading using <link> with no Content-Type, same-origin, and nosniff: assert_unreached: error event should have fired Reached unreachable code
+  - Stylesheet loading using <link> with broken Content-Type, same-origin, and nosniff: assert_unreached: error event should have fired Reached unreachable code
+  - Stylesheet loading using <link> with no Content-Type, cross-origin, and nosniff: assert_unreached: error event should have fired Reached unreachable code
+  - and 8 more
+html/semantics/document-metadata/the-link-element/link-style-quirks-crossorigin.html 6/6
+html/semantics/document-metadata/the-link-element/link-stylesheet-error-status-fires-error.html 2/2
+html/semantics/document-metadata/the-link-element/no-browsing-context.html 1/1
+html/semantics/document-metadata/the-link-element/stylesheet-appropriate-time-to-obtain.html 3/3
+html/semantics/document-metadata/the-link-element/stylesheet-bad-mime-type.html 2/2
+html/semantics/document-metadata/the-link-element/stylesheet-encoding-parse.html 0/1
+  - link element stylesheet should use document encoding (windows-1252): assert_true: stylesheet.href should use windows-1252 encoding (%DF) expected true got false
+html/semantics/document-metadata/the-link-element/stylesheet-media-change-no-fetch.html 1/1
+html/semantics/document-metadata/the-link-element/stylesheet-non-OK-status.html 1/1
+html/semantics/document-metadata/the-link-element/stylesheet-not-removed-until-next-stylesheet-loads.html 0/1
+  - Check that a style sheet loaded by a <link> is available until its successor is loaded: assert_true: The style sheet 'style.css' must remain accessible to scripts until its replacement has finished loading expected true got false
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-atomic-move.html 0/6 [timeout]
+  - document: moveBefore updates cascade order for duplicate module links without firing load.: Test timed out
+  - shadowRoot: moveBefore updates cascade order for duplicate module links without firing load.: 
+  - Loaded module link transfers its stylesheet and mutation invalidation across tree scopes on moveBefore.: 
+  - and 3 more
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-basic.html 0/4 [timeout]
+  - A module stylesheet link resolves, connects, and applies styles.: Test timed out
+  - A module stylesheet link is exposed via styleSheets, not adoptedStyleSheets.: 
+  - The import attribute takes precedence over href.: 
+  - and 1 more
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-cache-lifetime.html 0/2 [timeout]
+  - A module link retries a failed fetch after the server recovers.: Test timed out
+  - A connected clone shares the original module link's sheet.: 
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-cached-csp.html 0/4 [timeout]
+  - document: a CSP-rejected cached module link exposes and applies only an approved sheet.: Test timed out
+  - document: a permitted cached module link exposes and applies only an approved sheet.: 
+  - shadowRoot: a CSP-rejected cached module link exposes and applies only an approved sheet.: 
+  - and 1 more
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-classic-sharing.html 0/4 [timeout]
+  - Module links expose one shared CSSOM object; classic links do not.: Test timed out
+  - replaceSync recalculates styles for shared module links and adopted sheets.: 
+  - insertRule recalculates styles for shared module links and adopted sheets.: 
+  - and 1 more
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-classification.html 0/9 [timeout]
+  - A module stylesheet link with type=null uses import.: assert_equals: The CSS module loads regardless of type or the invalid href. expected "load" but got "error"
+  - A module stylesheet link with type="" uses import.: assert_equals: The CSS module loads regardless of type or the invalid href. expected "load" but got "error"
+  - A module stylesheet link with type="text/css" uses import.: assert_equals: The CSS module loads regardless of type or the invalid href. expected "load" but got "error"
+  - and 6 more
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-constructed.html 0/2 [timeout]
+  - Module sheets are ownerless; classic sheets are link-owned.: Test timed out
+  - @import is ignored (dropped, not fetched) in CSS module sheets.: 
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-disabled.html 0/15 [timeout]
+  - document: disabled removes only one link's association and enabling restores its cached sheet in DOM order.: Test timed out
+  - shadowRoot: disabled removes only one link's association and enabling restores its cached sheet in DOM order.: 
+  - Adding and removing the disabled attribute disconnects and reconnects the same module sheet.: 
+  - and 12 more
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-document-context.html 0/3 [timeout]
+  - A module link in a document without a window fires an asynchronous error.: Test timed out
+  - A module link inserted after iframe detachment can be reprocessed without crashing.: 
+  - A module link pending during iframe detachment can be reprocessed without crashing.: 
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-encoding.html 0/2 [timeout]
+  - UTF-8 CSS module versus classic response charset, BOM false: Test timed out
+  - UTF-8 CSS module versus classic response charset, BOM true: 
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-failure-events.html 0/9 [timeout]
+  - Resolution failure for "" fires asynchronously.: Test timed out
+  - Removing a link cancels its queued failure for "".: 
+  - Changing import cancels the queued failure for "".: 
+  - and 6 more
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-fetch.html 0/7 [timeout]
+  - Unresolvable module specifier fires error and connects no sheet.: Test timed out
+  - Non-CSS MIME type fires error and connects no sheet.: 
+  - A malformed absolute URL fires error and connects no sheet.: 
+  - and 4 more
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-implicit-scope.html 0/2 [timeout]
+  - Empty-prelude @scope in a module sheet is rooted at the shadow host.: Test timed out
+  - Duplicate module links retain an implicit scope until the last reference is removed.: 
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-import-map.html 0/2 [timeout]
+  - Import-map addresses keep the base URL used when the map was parsed.: Test timed out
+  - Late import maps can satisfy previously-unresolved bare specifiers.: 
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-media.html 0/8 [timeout]
+  - Media mutations gate rules without hiding shared sheets in a document: Test timed out
+  - Media mutations gate rules without hiding shared sheets in a shadow root: 
+  - Viewport changes update per-link media for loaded modules: 
+  - and 5 more
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-module-map-reuse.html 0/3 [timeout]
+  - JavaScript loads a CSS module first: the other consumer reuses the module map.: promise_test: Unhandled rejection with value: object "SyntaxError: unexpected token in expression: '#target'"
+  - link loads a CSS module first: the other consumer reuses the module map.: Test timed out
+  - A script-added import map resolves a module link and shares its module with JavaScript.: 
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-modulepreload.html 0/1
+  - modulepreload as=style, a module stylesheet link, and JavaScript import() share one CSSStyleSheet.: assert_equals: expected "load" but got "error"
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-network.html 0/3 [timeout]
+  - A network CSS module connects after fetching and shares its identity.: Test timed out
+  - A failed network fetch fires error and connects no sheet.: 
+  - A redirected CSS module loads and resolves relative URLs from its response.: 
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-ordering.html 0/4 [timeout]
+  - document.styleSheets preserves interleaved shared module and classic entries after moving and removing links.: Test timed out
+  - document.styleSheets orders shared module links around a classic sheet that finishes fetching first.: 
+  - shadowRoot.styleSheets preserves interleaved shared module and classic entries after moving and removing links.: 
+  - and 1 more
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-pending-import-removal.html 0/2 [timeout]
+  - Removing import while a connected module link's successful fetch is pending ignores its completion.: Test timed out
+  - Removing import while a connected module link's failed fetch is pending ignores its completion.: 
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-queued-events.html 0/7 [timeout]
+  - Reprocessing a module link after error reports the replacement's load.: Test timed out
+  - Reprocessing a module link after load reports the replacement's error.: 
+  - Removing a module link in its load handler disconnects its sheet without another event.: 
+  - and 4 more
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-reference-lifetime.html 0/1 [timeout]
+  - Async replace, declaration mutation, deleteRule, and disabled survive mixed reference removal.: Test timed out
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-request-counts.html 0/5 [timeout]
+  - link first, cached consumers share one request: Test timed out
+  - link first, pending consumers share one request: 
+  - import first, cached consumers share one request: 
+  - and 2 more
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-scopes.html 0/2 [timeout]
+  - Moving a module link transfers its stylesheet and mutation invalidation to the new tree scope.: Test timed out
+  - Mixed duplicate adoptions and module links retain independent counted tree-scope references.: 
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-shared-identity.html 0/2 [timeout]
+  - Distinct specifiers resolving to a data URL share sheet identity.: Test timed out
+  - Distinct specifiers resolving to a static CSS file share sheet identity.: 
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-title.html 0/3 [timeout]
+  - title does not select stylesheet sets or mutate sheet.title on module links: Test timed out
+  - module links neither set nor follow the document's preferred stylesheet set: 
+  - classic link with non-matching title applies after switching from href to import: 
+html/semantics/document-metadata/the-link-element/tentative/module-stylesheet-transitions.html 0/17 [timeout]
+  - document: removing import from a loaded module link falls back to classic href.: assert_equals: expected null but got Element node <link rel="stylesheet" import="./module-stylesheet-blue.c...
+  - document: adding import to a loaded classic link switches to module stylesheet.: assert_equals: Adding import detaches the previous classic sheet. expected null but got Element node <link rel="stylesheet" href="./module-stylesheet-red.css?...
+  - shadowRoot: removing import from a loaded module link falls back to classic href.: assert_equals: expected null but got Element node <link rel="stylesheet" import="./module-stylesheet-blue.c...
+  - and 14 more
+html/semantics/document-metadata/the-meta-element/color-scheme/meta-color-scheme-attribute-changes.html 5/8
+  - Meta color-scheme initially 'dark'.: assert_equals: expected "dark" but got "light"
+  - Set meta name to color-scheme.: assert_equals: expected "dark" but got "light"
+  - Set content attribute of meta color-scheme to 'dark'.: assert_equals: expected "dark" but got "light"
+html/semantics/document-metadata/the-meta-element/color-scheme/meta-color-scheme-empty-content-value.html 1/1
+html/semantics/document-metadata/the-meta-element/color-scheme/meta-color-scheme-first-valid-applies.html 0/1
+  - Tree order decides which meta color-scheme applies.: assert_equals: expected "dark" but got "light"
+html/semantics/document-metadata/the-meta-element/color-scheme/meta-color-scheme-insert.html 2/3
+  - Inserted meta color-scheme applies: assert_equals: expected "dark" but got "light"
+html/semantics/document-metadata/the-meta-element/color-scheme/meta-color-scheme-no-content-value.html 1/1
+html/semantics/document-metadata/the-meta-element/color-scheme/meta-color-scheme-normal-descendant-change.html 1/2
+  - Normal initially dark: assert_equals: expected "rgb(0, 0, 0)" but got "rgb(255, 255, 255)"
+html/semantics/document-metadata/the-meta-element/color-scheme/meta-color-scheme-remove-head.html 1/2
+  - Meta color-scheme applies.: assert_equals: expected "dark" but got "light"
+html/semantics/document-metadata/the-meta-element/color-scheme/meta-color-scheme-remove.html 2/3
+  - First meta applies.: assert_equals: expected "dark" but got "light"
+html/semantics/document-metadata/the-meta-element/color-scheme/meta-color-scheme-single-value-in-body.html 0/1
+  - Meta color-scheme in body should apply.: assert_equals: expected "dark" but got "light"
+html/semantics/document-metadata/the-meta-element/color-scheme/meta-color-scheme-single-value-in-head.html 0/1
+  - Meta color-scheme in head applies.: assert_equals: expected "dark" but got "light"
+html/semantics/document-metadata/the-meta-element/color-scheme/meta-color-scheme-single-value-in-shadow-tree.html 1/1
+html/semantics/document-metadata/the-meta-element/http-equiv-and-name-1.html 0/1
+  - <meta> set the color-scheme to dark: assert_equals: expected "dark" but got "light"
+html/semantics/document-metadata/the-meta-element/http-equiv-and-name-2.html 0/1
+  - <meta> set the content-language to de-DE: assert_equals: expected Element node <html><head><title>Setting both http-equiv and name attri... but got null
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/allow-scripts-flag-changing-1.html 0/1 [timeout]
+  - Meta refresh is blocked by the allow-scripts sandbox flag at its creation time, not when refresh comes due: 
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/allow-scripts-flag-changing-2.html 0/1 [timeout]
+  - Meta refresh of the original iframe is not blocked if moved into a sandboxed iframe: 
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/dynamic-append.html 0/1 [timeout]
+  - Meta refresh applies even when dynamically appended: 
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/not-in-shadow-tree.html 1/1
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?1-10 0/0 [no result; http://web-platform.test:8000/html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?1-10]
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?11-20 0/0 [no result; http://web-platform.test:8000/html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?11-20]
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?21-30 0/0 [no result; http://web-platform.test:8000/html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?21-30]
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?31-40 0/0 [no result; http://web-platform.test:8000/html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?31-40]
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?41-50 0/0 [no result; http://web-platform.test:8000/html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?41-50]
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?51-60 0/0 [no result; http://web-platform.test:8000/html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?51-60]
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?61-70 0/0 [no result; http://web-platform.test:8000/html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?61-70]
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?71-80 0/0 [no result; http://web-platform.test:8000/html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?71-80]
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?81-90 10/10
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?91-100 0/0 [no result; http://web-platform.test:8000/html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?91-100]
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?101-110 0/0 [no result; http://web-platform.test:8000/html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?101-110]
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?111-120 0/0 [no result; http://web-platform.test:8000/html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?111-120]
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?121-130 0/0 [no result; http://web-platform.test:8000/html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?121-130]
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/parsing.html?131-last 3/3
+html/semantics/document-metadata/the-meta-element/pragma-directives/attr-meta-http-equiv-refresh/remove-from-document.html 0/1 [timeout]
+  - A meta must refresh the original document even if it was removed.: 
+html/semantics/document-metadata/the-meta-element/pragma-directives/http-equiv-enumerated-ascii-case-insensitive.html 0/1
+  - keyword content-security-policy: assert_equals: non-ASCII invalid expected (boolean) true but got (undefined) undefined
+html/semantics/document-metadata/the-meta-element/pragma-directives/http-equiv-lang-removal.html 0/1
+  - Removal of <meta> with content-language should not reset pragma directive: assert_equals: expected Element node <html><head><title>Removal of meta element with content-l... but got null
+html/semantics/document-metadata/the-meta-element/pragma-directives/http-equiv-lang-whitespace-after-comma.html 1/1
+html/semantics/document-metadata/the-meta-element/pragma-directives/http-equiv-lang-whitespace-end.html 0/1
+  - Whitespace at end of content attribute should be ignored for content-language: assert_equals: expected Element node <html><head><title>Whitespace at end of content attribute... but got null
+html/semantics/document-metadata/the-meta-element/pragma-directives/http-equiv-lang-whitespace-start.html 0/1
+  - Whitespace at start of content attribute should be ignored for content-language: assert_equals: expected Element node <html><head><title>Whitespace at start of content attribu... but got null
+html/semantics/document-metadata/the-meta-element/the-lang-attribute-012.html 1/1
+html/semantics/document-metadata/the-style-element/historical.html 1/1
+html/semantics/document-metadata/the-style-element/mutations.window.html 6/6
+html/semantics/document-metadata/the-style-element/no-browsing-context-import.html 0/1 [timeout]
+  - Connected style elements load imports even without a browsing context: Test timed out
+html/semantics/document-metadata/the-style-element/no-browsing-context.html 2/2
+html/semantics/document-metadata/the-style-element/non-parser-created-doc.html 0/1
+  - CSS API should work on non-parser-created documents: assert_true: The style element should have the sheet property. expected true got false
+html/semantics/document-metadata/the-style-element/non-parser-style.html 1/1
+html/semantics/document-metadata/the-style-element/sheet-with-disconnected-style.html 2/2
+html/semantics/document-metadata/the-style-element/sheet-with-empty-style.html 1/1
+html/semantics/document-metadata/the-style-element/style-error-01.html 0/1 [timeout]
+  - Should get an error event for a text/plain response.: Test timed out
+html/semantics/document-metadata/the-style-element/style-load-after-mutate.html 1/1
+html/semantics/document-metadata/the-style-element/style-load-mutate-while-parsing.xhtml 1/1
+html/semantics/document-metadata/the-style-element/style_disabled.html 1/1
+html/semantics/document-metadata/the-style-element/style_events.html 1/2 [timeout]
+  - If the style is loaded unsuccessfully, the 'error' event must be fired: 
+html/semantics/document-metadata/the-style-element/style_load_async.html 1/1
+html/semantics/document-metadata/the-style-element/style_load_event.html 1/1
+html/semantics/document-metadata/the-style-element/style_media.html 1/1
+html/semantics/document-metadata/the-style-element/style_media_change.html 2/2
+html/semantics/document-metadata/the-style-element/style_non_matching_media.html 1/1
+html/semantics/document-metadata/the-style-element/style_type_change.html 3/3
+html/semantics/document-metadata/the-style-element/style_type_html.html 5/5
+html/semantics/document-metadata/the-style-element/style_type_svg.svg 5/5
+html/semantics/document-metadata/the-style-element/tentative/style-element-basic-import.html 0/0 [error: Uncaught TypeError: Failed to resolve module specifier "foo". Relative references must start with either "/", "./", or "../".]
+html/semantics/document-metadata/the-style-element/tentative/style-element-csp-allowed.html 0/2 [error: Uncaught TypeError: Failed to resolve module specifier "foo". Relative references must start with either "/", "./", or "../".]
+  - Test securitypolicyviolation event doesn't fire on Declarative CSS Module when allowed via CSP: 
+  - Test error event doesn't fire on Declarative CSS Module when allowed via CSP: 
+html/semantics/document-metadata/the-style-element/tentative/style-element-csp-blocked.html 2/3 [timeout]
+  - Test error event fires on inline style: 
+html/semantics/document-metadata/the-style-element/tentative/style-element-csp-both-blocked.html 1/3 [timeout]
+  - securitypolicyviolation events fire for both style-src and script-src: 
+  - error event fires on style module blocked by both CSPs: 
+html/semantics/document-metadata/the-style-element/tentative/style-element-csp-nonce-allowed.html 0/2 [error: Uncaught TypeError: Failed to resolve module specifier "foo". Relative references must start with either "/", "./", or "../".]
+  - Test securitypolicyviolation event doesn't fire when nonce satisfies both CSPs: 
+  - Test error event doesn't fire when nonce satisfies both CSPs: 
+html/semantics/document-metadata/the-style-element/tentative/style-element-csp-nonce-script-only.html 1/3 [timeout]
+  - securitypolicyviolation event fires when nonce satisfies script-src but not style-src: 
+  - error event fires when nonce satisfies script-src but not style-src: 
+html/semantics/document-metadata/the-style-element/tentative/style-element-csp-nonce-style-only.html 1/3 [timeout]
+  - securitypolicyviolation event fires when nonce satisfies style-src but not script-src: 
+  - error event fires when nonce satisfies style-src but not script-src: 
+html/semantics/document-metadata/the-style-element/tentative/style-element-csp-script-src-allowed.html 0/2 [error: Uncaught TypeError: Failed to resolve module specifier "foo". Relative references must start with either "/", "./", or "../".]
+  - Test securitypolicyviolation event doesn't fire when both CSPs allow: 
+  - Test error event doesn't fire when both CSPs allow: 
+html/semantics/document-metadata/the-style-element/tentative/style-element-csp-script-src-blocked.html 1/3 [timeout]
+  - securitypolicyviolation event fires under script-src for declarative style module: 
+  - error event fires on style module blocked by script-src CSP: 
+html/semantics/document-metadata/the-style-element/tentative/style-element-csp-style-src-blocked-script-src-allowed.html 1/3 [timeout]
+  - securitypolicyviolation event fires under style-src when style-src blocks but script-src allows: 
+  - error event fires on style module when style-src blocks but script-src allows: 
+html/semantics/document-metadata/the-style-element/tentative/style-element-fixed.html 0/0 [error: Uncaught TypeError: Failed to resolve module specifier "foo". Relative references must start with either "/", "./", or "../".]
+html/semantics/document-metadata/the-style-element/with-spaces.html 1/1
+html/semantics/document-metadata/the-title-element/title-multiple-elements.html 1/1
+html/semantics/document-metadata/the-title-element/title.text-01.html 1/1
+html/semantics/document-metadata/the-title-element/title.text-02.xhtml 1/1
+html/semantics/document-metadata/the-title-element/title.text-03.html 11/11
+html/semantics/document-metadata/the-title-element/title.text-04.xhtml 11/11

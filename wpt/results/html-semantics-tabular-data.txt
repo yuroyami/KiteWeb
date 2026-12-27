@@ -1,0 +1,42 @@
+# html/semantics/tabular-data of the Web Platform Tests: 155 of 163 tests in 32 files pass. 29 files are clean, 0 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+html/semantics/tabular-data/attributes-common-to-td-and-th-elements/cellIndex.html 6/6
+html/semantics/tabular-data/historical.html 5/5
+html/semantics/tabular-data/processing-model-1/col-span-limits.html 2/5
+  - colspan must be clamped to [1, 1000] when set via script: assert_equals: expected 1 but got 0
+  - colspan must be clamped to [1, 1000] when parsing attributes: assert_equals: expected 1 but got 0
+  - column span must be clamped to [1, 1000] when set via script: assert_equals: expected 1 but got 0
+html/semantics/tabular-data/processing-model-1/rowspan-0-quirks.html 2/2
+html/semantics/tabular-data/processing-model-1/rowspan-0.html 2/2
+html/semantics/tabular-data/processing-model-1/span-limits.html 4/6
+  - rowspan must be clamped to [0, 65534] when set via script: assert_equals: expected 65534 but got 65535
+  - rowspan must be clamped to [0, 65534] when parsing attributes: assert_equals: expected 65534 but got 65535
+html/semantics/tabular-data/the-caption-element/caption_001.html 5/5
+html/semantics/tabular-data/the-table-element/caption-methods.html 18/18
+html/semantics/tabular-data/the-table-element/createTBody.html 15/15
+html/semantics/tabular-data/the-table-element/delete-caption.html 6/6
+html/semantics/tabular-data/the-table-element/insertRow-method-01.html 1/1
+html/semantics/tabular-data/the-table-element/insertRow-method-02.html 4/4
+html/semantics/tabular-data/the-table-element/insertRow-method-03.html 3/3
+html/semantics/tabular-data/the-table-element/insertRow-tfoot-before-tbody.html 1/1
+html/semantics/tabular-data/the-table-element/parentless-props.html 3/3
+html/semantics/tabular-data/the-table-element/remove-row.html 6/6
+html/semantics/tabular-data/the-table-element/tBodies.html 1/1
+html/semantics/tabular-data/the-table-element/tFoot.html 2/2
+html/semantics/tabular-data/the-table-element/tHead.html 3/3
+html/semantics/tabular-data/the-table-element/table-insertRow.html 3/3
+html/semantics/tabular-data/the-table-element/table-rows-live-move.html 1/1
+html/semantics/tabular-data/the-table-element/table-rows.html 5/5
+html/semantics/tabular-data/the-tbody-element/deleteRow.html 6/6
+html/semantics/tabular-data/the-tbody-element/insertRow.html 6/6
+html/semantics/tabular-data/the-tbody-element/rows.html 1/1
+html/semantics/tabular-data/the-tfoot-element/rows.html 1/1
+html/semantics/tabular-data/the-thead-element/rows.html 1/1
+html/semantics/tabular-data/the-tr-element/cells.html 1/1
+html/semantics/tabular-data/the-tr-element/deleteCell.html 6/6
+html/semantics/tabular-data/the-tr-element/insertCell.html 7/7
+html/semantics/tabular-data/the-tr-element/rowIndex.html 12/12
+html/semantics/tabular-data/the-tr-element/sectionRowIndex.html 16/19
+  - Row in script-created div in table: assert_equals: expected -1 but got 0
+  - Row in script-created tr in tbody in table: assert_equals: expected -1 but got 0
+  - Row in script-created td in tr in tbody in table: assert_equals: expected -1 but got 0

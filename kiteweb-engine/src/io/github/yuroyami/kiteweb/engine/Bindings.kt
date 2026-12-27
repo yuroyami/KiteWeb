@@ -310,7 +310,7 @@ KiteInternals: n
  m setIterator - 3 io(Node)b
  m after - 2 o(Node)o(Node)
  m before - 2 o(Node)o(Node)
- m offsetIn - 3 o(Element)id
+ m offsetIn - 3 o(Element)dd
  m console - 2 SS
  m define - 5 iS?SSi
  m definition - 1 S

@@ -1,0 +1,724 @@
+# custom-elements of the Web Platform Tests: 3013 of 4237 tests in 219 files pass. 33 files are clean, 24 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+custom-elements/CustomElementRegistry-constructor-and-callbacks-are-held-strongly.html 4/5
+  - adoptedCallback: assert_equals: expected 100 but got 0
+custom-elements/CustomElementRegistry-getName.html 4/4
+custom-elements/CustomElementRegistry.html 26/46
+  - customElements.define must throw when there is already a custom element of the same name: assert_array_equals: customElements.define must validate the custom element name before getting the prototype of the constructor lengths differ, expected array [] length 0, got ["prototype"] length 1
+  - customElements.define must throw a NotSupportedError when element definition is running flag is set: assert_array_equals: customElements.define must get "prototype" lengths differ, expected array ["prototype"] length 1, got ["prototype", "prototype", "prototype", "prototype", "prototype"] length 5
+  - customElements.define must validate the custom element name before checking the element definition is running flag: assert_throws_dom: customElements.define must throw a SyntaxError if the specified name is not a valid custom element name function "function () {         customElements.define('element-with-bad-inner
+  - and 17 more
+custom-elements/Document-createElement-customized-builtins.html 0/0 [no result; http://web-platform.test:8000/custom-elements/Document-createElement-customized-builtins.html]
+custom-elements/Document-createElement-svg.svg 2/2
+custom-elements/Document-createElement.html 12/36
+  - document.createElement must report a TypeError when the result of Construct is not a DOM node: assert_true: expected true got false
+  - document.createElement must report a TypeError when the result of Construct is a TextNode: assert_true: expected true got false
+  - document.createElement must report a NotSupportedError when attribute is added by setAttribute during construction: assert_true: expected true got false
+  - and 21 more
+custom-elements/Document-createElementNS-customized-builtins.html 1/3
+  - builtin: document.createElementNS should create custom elements with prefixes.: assert_true: expected true got false
+  - document.createElementNS()'s third argument is to be ignored when it's a string: assert_true: expected true got false
+custom-elements/Document-createElementNS-prefix-timing.html 0/3 [error: Uncaught Error: assert_equals: inner element created during outer constructor should have its own prefix expected (string) "q" but got (object) null]
+  - Autonomous custom element prefix is set after constructor returns: assert_equals: prefix should be set after construction expected (string) "p" but got (object) null
+  - Reentrant construction does not leak prefix between instances: assert_equals: outer element prefix should be set after construction expected (string) "r" but got (object) null
+  - Nested createElementNS calls do not corrupt prefix state: assert_equals: outerElement reference should match returned element expected Element node <reentrant-ns-el></reentrant-ns-el> but got Element node <reentrant-ns-el></reentrant-ns-el>
+custom-elements/Document-createElementNS.html 3/4
+  - autonomous: document.createElementNS should create custom elements with prefixes.: assert_equals: expected (string) "p" but got (object) null
+custom-elements/ElementInternals-accessibility-values.html 0/0 [error: Uncaught TypeError: not a function]
+custom-elements/ElementInternals-accessibility.html 0/0 [error: Uncaught TypeError: not a function]
+custom-elements/ElementInternals-role.html 0/68 [error: Uncaught TypeError: not a function]
+  - Applies "alert" via Element Internals: promise_test: Unhandled rejection with value: object "Error: get_computed_role is a testdriver.js function which cannot be run in this context."
+  - Applies "alertdialog" via Element Internals: promise_test: Unhandled rejection with value: object "Error: get_computed_role is a testdriver.js function which cannot be run in this context."
+  - Applies "application" via Element Internals: promise_test: Unhandled rejection with value: object "Error: get_computed_role is a testdriver.js function which cannot be run in this context."
+  - and 65 more
+custom-elements/HTMLElement-attachInternals.html 0/4
+  - Successful attachInternals() and the second call.: not a function
+  - attachInternals() throws a NotSupportedError if it is called for a customized built-in element: assert_throws_dom: function "() => { customizedBuiltin.attachInternals() }" threw object "TypeError: not a function" that is not a DOMException NotSupportedError: property "code" is equal to undefined
+  - If a custom element definition for the local name of the element doesn't exist, throw an NotSupportedError: assert_throws_dom: function "() => { builtin.attachInternals() }" threw object "TypeError: not a function" that is not a DOMException NotSupportedError: property "code" is equal to undefined, expected
+  - and 1 more
+custom-elements/HTMLElement-constructor-customized-builtins.html 0/2
+  - HTMLElement constructor must not get .prototype until it finishes its extends sanity checks, calling proxy constructor directly: assert_throws_js: Should not be able to construct an HTMLElement named 'button' function "function () { new countingProxy() }" did not throw
+  - HTMLElement constructor must not get .prototype until it finishes its extends sanity checks, calling via Reflect: assert_throws_js: Should not be able to construct an HTMLElement named 'button' function "function () { Reflect.construct(HTMLElement, [], countingProxy) }" did not throw
+custom-elements/HTMLElement-constructor.html 8/12
+  - HTMLElement constructor must throw a TypeError when NewTarget is equal to itself: assert_throws_js: function "function () { new HTMLElement(); }" did not throw
+  - HTMLElement constructor must throw a TypeError when NewTarget is equal to itself via a Proxy object: assert_throws_js: function "function () { new HTMLElement(); }" did not throw
+  - Custom element constructor must throw TypeError when it does not extend HTMLElement: assert_throws_js: function "function () { new SomeCustomElement(); }" did not throw
+  - and 1 more
+custom-elements/adopted-callback.html 1/71
+  - Inserting a custom element into the document of the template elements must enqueue and invoke adoptedCallback: assert_array_equals: expected property 1 to be Document node with 2 children but got undefined (expected array ["adopted", Document node with 2 children, Document node with 1 child, "connected"] got [
+  - Moving a custom element from the owner document into the document of the template elements must enqueue and invoke adoptedCallback: assert_array_equals: expected property 2 to be Document node with 2 children but got undefined (expected array ["disconnected", "adopted", Document node with 2 children, Document node with 1 child, "c
+  - Inserting an ancestor of custom element into the document of the template elements must enqueue and invoke adoptedCallback: assert_array_equals: expected property 1 to be Document node with 2 children but got undefined (expected array ["adopted", Document node with 2 children, Document node with 1 child, "connected"] got [
+  - and 67 more
+custom-elements/append-children-to-new-parent-cycle.html 1/1
+custom-elements/attribute-changed-callback.html 13/13
+custom-elements/builtin-coverage.html 0/0 [no result; http://web-platform.test:8000/custom-elements/builtin-coverage.html]
+custom-elements/connected-callback-before-insertion-steps.html 0/0 [no result; http://web-platform.test:8000/custom-elements/connected-callback-before-insertion-steps.html]
+custom-elements/connected-callbacks-html-fragment-parsing.html 8/8
+custom-elements/connected-callbacks-template.html 1/1
+custom-elements/connected-callbacks.html 36/40
+  - Inserting a custom element into the document of an iframe must enqueue and invoke connectedCallback: assert_array_equals: lengths differ, expected array ["connected", Element node <my-custom-element></my-custom-element>] length 2, got [] length 0
+  - Inserting an ancestor of custom element into the document of an iframe must enqueue and invoke connectedCallback: assert_array_equals: lengths differ, expected array ["connected", Element node <my-custom-element></my-custom-element>] length 2, got [] length 0
+  - Inserting a custom element into a shadow tree in the document of an iframe must enqueue and invoke connectedCallback: assert_array_equals: lengths differ, expected array ["connected", Element node <my-custom-element></my-custom-element>] length 2, got [] length 0
+  - and 1 more
+custom-elements/createElement-reentrant-construction.window.html 2/2
+custom-elements/cross-realm-callback-report-exception.html 0/5
+  - constructor: assert_array_equals: expected property 0 to be "frame1" but got "frame0" (expected array ["frame1"] got ["frame0"])
+  - connectedCallback: assert_array_equals: expected property 0 to be "frame1" but got "frame0" (expected array ["frame1"] got ["frame0"])
+  - disconnectedCallback: assert_array_equals: expected property 0 to be "frame1" but got "frame0" (expected array ["frame1"] got ["frame0"])
+  - and 2 more
+custom-elements/custom-element-reaction-queue.html 1/6 [error: Uncaught TypeError: cannot read property 'f' of undefined]
+  - Upgrading a custom element must not invoke attributeChangedCallback for the attribute that is changed during upgrading: assert_equals: expected object "[object HTMLElement]" but got object "[object HTMLElement]"
+  - Upgrading a custom element must not invoke disconnectedCallback if the element is disconnected during upgrading: assert_equals: expected object "[object HTMLElement]" but got object "[object HTMLElement]"
+  - Upgrading a disconnected custom element must not invoke connectedCallback if the element is connected during upgrading: assert_equals: expected object "[object HTMLElement]" but got object "[object HTMLElement]"
+  - and 2 more
+custom-elements/customized-built-in-constructor-exceptions.html 5/5
+custom-elements/disconnected-callbacks.html 29/40
+  - Removing a custom element from a detached shadow tree that belongs to the document must not enqueue and invoke disconnectedCallback: assert_array_equals: lengths differ, expected array [] length 0, got ["disconnected", Element node <my-custom-element></my-custom-element>] length 2
+  - Removing a custom element from a detached shadow tree that belongs to the document of the template elements must not enqueue and invoke disconnectedCa: assert_array_equals: lengths differ, expected array [] length 0, got ["disconnected", Element node <my-custom-element></my-custom-element>] length 2
+  - Removing a custom element from a detached shadow tree that belongs to a new document must not enqueue and invoke disconnectedCallback: assert_array_equals: lengths differ, expected array [] length 0, got ["disconnected", Element node <my-custom-element></my-custom-element>] length 2
+  - and 8 more
+custom-elements/element-internals-aria-element-reflection.html 0/0 [error: Uncaught TypeError: not a function]
+custom-elements/element-internals-shadowroot.html 0/7 [error: Uncaught TypeError: not a function]
+  - ElementInternals.shadowRoot allows access to open shadow root: assert_true: expected true got false
+  - ElementInternals.shadowRoot allows access to closed shadow root: assert_true: expected true got false
+  - ElementInternals cannot be called before constructor, upgrade case: assert_throws_dom: attachInternals cannot be called before definition exists function "() => element.attachInternals()" threw object "TypeError: not a function" that is not a DOMException NotSupported
+  - and 4 more
+custom-elements/enqueue-custom-element-callback-reactions-inside-another-callback.html 2/8 [error: Uncaught TypeError: cannot read property 'f' of undefined]
+  - Disconnecting an element with disconnectedCallback while it has a connectedCallback in its custom element reaction queue must result in connectedCallb: assert_array_equals: expected property 1 to be "connected" but got "disconnected" (expected array ["begin", "connected", "disconnected", "end"] got ["begin", "disconnected", "end", "connected"])
+  - Connecting a element with connectedCallback while it has a disconnectedCallback in its custom element reaction queue must result in disconnectedCallba: assert_array_equals: lengths differ, expected array ["connected", "begin", "disconnected", "connected", "end"] length 5, got ["connected", "begin", "disconnected", "connected", "end", "disconnected"] 
+  - Connecting an element without connectedCallback while it has a disconnectedCallback in its custom element reaction queue must not result in disconnect: assert_array_equals: lengths differ, expected array ["begin", "end", "disconnected"] length 3, got ["begin", "disconnected", "end", "disconnected"] length 4
+  - and 3 more
+custom-elements/form-associated/ElementInternals-NotSupportedError.html 0/1
+  - Form-related operations and attributes should throw NotSupportedErrors for non-form-associated custom elements.: not a function
+custom-elements/form-associated/ElementInternals-form.html 0/0 [error: Uncaught TypeError: not a function]
+custom-elements/form-associated/ElementInternals-labels.html 1/3 [error: Uncaught TypeError: not a function]
+  - LABEL association: cannot read property 'labels' of undefined
+  - ElementInternals.labels should throw NotSupportedError if the target element is not a form-associated custom element: not a function
+custom-elements/form-associated/ElementInternals-setFormValue-nullish-value.html 0/0 [error: Uncaught TypeError: not a function]
+custom-elements/form-associated/ElementInternals-setFormValue.html 0/55 [error: Uncaught TypeError: not a function]
+  - Single value - name is missing: Test timed out
+  - Single value - empty name exists: 
+  - Single value - Non-empty name exists: 
+  - and 52 more
+custom-elements/form-associated/ElementInternals-setValidity-normalize-newlines.html 0/2
+  - setValidity() should normalize newlines with the customError flag set: not a function
+  - setValidity() should normalize newlines with another validity flag set: not a function
+custom-elements/form-associated/ElementInternals-target-element-is-held-strongly.html 0/1
+  - Target element of ElementsInternals is held strongly and doesn't get GCed if there are no other references: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+custom-elements/form-associated/ElementInternals-validation.html 0/14 [error: Uncaught TypeError: not a function]
+  - willValidate: not a function
+  - willValidate after upgrade: cannot read property 'willValidate' of undefined
+  - willValidate after upgrade (document.createElement): not a function
+  - and 11 more
+custom-elements/form-associated/disabled-delegatesFocus.html 0/0 [error: Uncaught TypeError: not a function]
+custom-elements/form-associated/fieldset-elements-after-upgrade.html 0/1
+  - Upgrading form-associated custom elements updates all ancestor fieldsets, including inside legend: assert_equals: outer after upgrade expected 3 but got 1
+custom-elements/form-associated/fieldset-elements-during-construction.html 0/1
+  - Form associated custom element isn't a fieldset listed element until fully custom: assert_equals: Length in post-customized state expected 1 but got 0
+custom-elements/form-associated/fieldset-elements.html 0/1
+  - Form associated custom elements should work with fieldset.elements: assert_array_equals: The items in the collection must be children of the inner fieldset element. lengths differ, expected array [undefined] length 1, got object "[object HTMLCollection]" length 0
+custom-elements/form-associated/focusability.html 0/1
+  - Focusability of form-associated custom elements: assert_false: Disabled FACE with tabindex is not focusable. expected false got true
+custom-elements/form-associated/form-associated-callback-form-attribute-removal.html 0/3 [error: Uncaught TypeError: not a function]
+  - Removing the first of two forms with the ID a form attribute refers to calls formAssociatedCallback once, with the second form: cannot read property 'form' of undefined
+  - Removing an element containing the first of two forms with the ID a form attribute refers to calls formAssociatedCallback once, with the second form: cannot read property 'form' of undefined
+  - Removing the only form with the ID a form attribute refers to calls formAssociatedCallback once, with null: cannot read property 'form' of undefined
+custom-elements/form-associated/form-associated-callback-order-move.html 0/3
+  - Moving a control into a form calls connectedMoveCallback before formAssociatedCallback: assert_array_equals: expected property 0 to be "face: connectedMove" but got "face: disconnected" (expected array ["face: connectedMove", "face: formAssociated(form)"] got ["face: disconnected", "face
+  - Moving a control out of a form calls connectedMoveCallback before formAssociatedCallback: assert_array_equals: expected property 0 to be "face: connectedMove" but got "face: disconnected" (expected array ["face: connectedMove", "face: formAssociated(null)"] got ["face: disconnected", "face
+  - Moving a control from one form to another calls connectedMoveCallback, then formAssociatedCallback once: assert_array_equals: expected property 0 to be "face: connectedMove" but got "face: disconnected" (expected array ["face: connectedMove", "face: formAssociated(form2)"] got ["face: disconnected", "fac
+custom-elements/form-associated/form-associated-callback-order.html 0/6
+  - Inserting a control into a form calls connectedCallback before formAssociatedCallback: assert_array_equals: lengths differ, expected array ["face: connected", "face: formAssociated(form)"] length 2, got ["face: connected"] length 1
+  - Inserting a control with a form attribute calls connectedCallback before formAssociatedCallback: assert_array_equals: lengths differ, expected array ["face: connected", "face: formAssociated(form)"] length 2, got ["face: connected"] length 1
+  - Removing a control from a form calls disconnectedCallback before formAssociatedCallback: assert_array_equals: lengths differ, expected array ["face: disconnected", "face: formAssociated(null)"] length 2, got ["face: disconnected"] length 1
+  - and 3 more
+custom-elements/form-associated/form-associated-callback.html 0/0 [error: Uncaught TypeError: not a function]
+custom-elements/form-associated/form-disabled-callback.html 1/10 [error: Uncaught TypeError: not a function]
+  - Adding/removing disabled content attribute: not a function
+  - Relationship with FIELDSET: assert_true: expected true got false
+  - A disabled form-associated custom element should not submit an entry for it: Test timed out
+  - and 6 more
+custom-elements/form-associated/form-disabled-legend.html 0/6 [error: Uncaught TypeError: not a function]
+  - Custom element inside the first legend of a disabled fieldset is not disabled: assert_true: in legend :enabled expected true got false
+  - Custom element inside a legend other than the first one is disabled: assert_true: expected true got false
+  - Legend of an inner fieldset does not shield from an outer disabled fieldset: assert_true: expected true got false
+  - and 3 more
+custom-elements/form-associated/form-elements-namedItem.html 0/3
+  - Form associated custom elements should work with document.forms.elements.namedItem(): assert_equals: Single input should be returned as-is expected (object) Element node <custom-input id="custom-1" name="alone"></custom-input> but got (undefined) undefined
+  - Form associated custom elements should work with document.forms.elements.namedItem() after upgrading: assert_equals: Single button should be returned after upgrading expected (object) Element node <custom-button id="custom-4" name="upgrade"></custom-button> but got (undefined) undefined
+  - Form associated custom elements should work with document.forms.elements.namedItem() after updating the name attribute: assert_equals: Single input should be returned as-is expected (object) Element node <custom-input id="custom-1" name="alone"></custom-input> but got (undefined) undefined
+custom-elements/form-associated/form-reset-callback.html 0/3
+  - form.reset() should trigger formResetCallback: assert_true: expected true got false
+  - form.reset(): formResetCallback is called synchronously at the end of form reset, with custom element reaction timing, *after* built-in form control r: assert_true: formResetCallback is called synchronously after the form is reset expected true got false
+  - Clicking a reset button invokes formResetCallback in a microtask: assert_true: expected true got false
+custom-elements/form-associated/form-upgrade-reactions.html 0/6
+  - Detached upgrade, enabled: not a function
+  - Detached upgrade, disabled by attribute: not a function
+  - Detached upgrade, disabled by fieldset: not a function
+  - and 3 more
+custom-elements/form-associated/label-delegatesFocus.html 0/2
+  - Clicking on a label for a form associated custom element with delegatesFocus should focus the custom element's focus delegate.: assert_true: should have received focus expected true got false
+  - Clicking on a span in a label for a form associated custom element with delegatesFocus should focus the custom element's focus delegate.: assert_true: should have received focus expected true got false
+custom-elements/form-associated/upgrade-pseudo-class-invalidation.html 0/5 [error: Uncaught TypeError: not a function]
+  - Upgrading connected elements invalidates :valid, :enabled, and :has(), while non-form custom elements stay unaffected: assert_equals: control color after upgrade expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
+  - Style invalidation after upgrade works when constructor initializes validation cache and flushes style: assert_equals: validEl color after upgrade expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
+  - Upgrading inside a disabled fieldset, datalist, or with readonly invalidates :disabled and :enabled without matching :invalid when barred: assert_equals: legendControl color after upgrade expected "rgb(0, 128, 0)" but got "rgb(0, 0, 0)"
+  - and 2 more
+custom-elements/historical.html 3/3
+custom-elements/htmlconstructor/newtarget-customized-builtins.html 2/10
+  - If prototype is not object (null), derives the fallback from NewTarget's realm (customized built-in elements): assert_equals: Must use the HTMLParagraphElement from the realm of NewTarget expected object "[object HTMLParagraphElement]" but got object "[object HTMLParagraphElement]"
+  - If prototype is not object (null), derives the fallback from NewTarget's GetFunctionRealm (customized built-in elements): assert_equals: Must use the HTMLParagraphElement from the realm of NewTarget expected object "[object HTMLParagraphElement]" but got object "[object HTMLParagraphElement]"
+  - If prototype is not object (undefined), derives the fallback from NewTarget's realm (customized built-in elements): assert_equals: Must use the HTMLParagraphElement from the realm of NewTarget expected object "[object HTMLParagraphElement]" but got object "[object HTMLParagraphElement]"
+  - and 5 more
+custom-elements/htmlconstructor/newtarget.html 1/10
+  - Rethrow any exceptions thrown while getting the prototype: assert_throws_exactly: function "() => {       Reflect.construct(w.HTMLElement, [], new.target);     }" did not throw
+  - If prototype is not object (null), derives the fallback from NewTarget's realm (autonomous custom elements): assert_equals: Must use the HTMLElement from the realm of NewTarget expected object "[object HTMLElement]" but got object "[object HTMLElement]"
+  - If prototype is not object (null), derives the fallback from NewTarget's GetFunctionRealm (autonomous custom elements): assert_equals: Must use the HTMLElement from the realm of NewTarget expected object "[object HTMLElement]" but got object "[object HTMLElement]"
+  - and 6 more
+custom-elements/microtasks-and-constructors.html 4/5
+  - Microtasks evaluate immediately when the stack is empty inside the parser, causing the checks on no attributes to fail: assert_false: The attribute must not be present expected false got true
+custom-elements/overwritten-customElements-global.html 4/4
+custom-elements/parser/parser-constructs-custom-element-in-document-write.html 1/2
+  - HTML parser should call connectedCallback before appending child nodes inside document.write: assert_equals: expected 0 but got 2
+custom-elements/parser/parser-constructs-custom-element-synchronously.html 0/1
+  - HTML parser must only append nodes that appear before a custom element before instantiating the custom element: assert_equals: expected 3 but got 4
+custom-elements/parser/parser-constructs-custom-elements-with-is.html 2/2
+custom-elements/parser/parser-constructs-custom-elements-with-prefix.xhtml 1/1
+custom-elements/parser/parser-constructs-custom-elements.html 2/2
+custom-elements/parser/parser-custom-element-in-foreign-content.html 1/1
+custom-elements/parser/parser-fallsback-to-unknown-element.html 0/4
+  - HTML parser must create a fallback HTMLUnknownElement when a custom element constructor returns a Text node: assert_false: HTML parser must NOT instantiate a custom element when the constructor returns a Text node expected false got true
+  - HTML parser must create a fallback HTMLUnknownElement when a custom element constructor returns non-Element object: assert_false: HTML parser must NOT instantiate a custom element when the constructor returns a non-Element object expected false got true
+  - HTML parser must create a fallback HTMLUnknownElement when a custom element constructor does not call super(): assert_true: The fallback element created by HTML parser must be an instance of HTMLUnknownElement expected true got false
+  - and 1 more
+custom-elements/parser/parser-sets-attributes-after-autonomous-constructor.html 1/3
+  - Non-empty, empty, and duplicate attributes: parser attribute mutation records on an autonomous custom element without observedAttributes: assert_array_equals: lengths differ, expected array ["class", "data-atom", "data-string", "data-empty", "data-duplicate"] length 5, got [] length 0
+  - An empty class attribute: parser attribute mutation records on an autonomous custom element without observedAttributes: assert_array_equals: lengths differ, expected array ["class"] length 1, got [] length 0
+custom-elements/parser/parser-sets-attributes-after-built-in-constructor.html 3/9
+  - Non-empty, empty, and duplicate attributes: parser attribute mutation records on a customized built-in element: assert_array_equals: lengths differ, expected array ["class", "data-atom", "data-string", "data-empty", "data-duplicate", "is"] length 6, got [] length 0
+  - An empty class attribute: parser attribute mutation records on a customized built-in element: assert_array_equals: lengths differ, expected array ["class", "is"] length 2, got [] length 0
+  - A non-empty name attribute: parser attribute mutation records on a customized built-in element: assert_array_equals: lengths differ, expected array ["is", "name"] length 2, got [] length 0
+  - and 3 more
+custom-elements/parser/parser-sets-attributes-after-built-in-html-script-constructor.html 2/7
+  - <html is=...> sets attributes observably after synchronous custom element constructor: cannot read property 'getAttribute' of null
+  - <html is=...> overwrites constructor-set attribute observably: assert_equals: expected "other" but got "n"
+  - <script is=...> sets attributes observably after synchronous custom element constructor: assert_array_equals: lengths differ, expected array ["data-b:null->2"] length 1, got ["type:null->text/plain", "data-b:null->2", "type:null->text/plain"] length 3
+  - and 2 more
+custom-elements/parser/parser-sets-attributes-and-children.html 4/5
+  - HTML parser must set the attributes or append children before calling constructor: assert_equals: HTML parser must not set attributes on a custom element before invoking the constructor expected 0 but got 2
+custom-elements/parser/parser-uses-constructed-element.html 0/0 [error: Uncaught InvalidStateError: This instance is already constructed]
+custom-elements/parser/parser-uses-create-an-element-for-a-token-svg.svg 2/2
+custom-elements/parser/parser-uses-registry-of-owner-document.html 9/10
+  - HTML parser must use the registry of window.document in a document created by document.implementation.createXHTMLDocument(): assert_false: expected false got true
+custom-elements/parser/serializing-html-fragments-customized-builtins.html 0/0 [no result; http://web-platform.test:8000/custom-elements/parser/serializing-html-fragments-customized-builtins.html]
+custom-elements/parser/xml-fragment-parser-does-not-construct-synchronously.xhtml 3/3
+custom-elements/parser/xml-parser-custom-element-reparents-during-construction.xhtml 0/2
+  - Customized built-in reparented during synchronous XML parser construction is moved, not double-appended: assert_true: custom element instance exists expected true got false
+  - Autonomous custom element reparented during synchronous XML parser construction is moved, not double-appended: assert_true: custom element instance exists expected true got false
+custom-elements/parser/xml-parser-customized-builtin-input.xhtml 1/2
+  - Customized built-in input is fully constructed when its constructor runs during XML parsing: assert_equals: type is the default inside the constructor expected "text" but got "number"
+custom-elements/perform-microtask-checkpoint-before-construction-xml-parser.xhtml 0/1
+  - XML parser must perform a microtask checkpoint before constructing a custom element: assert_true: expected true got false
+custom-elements/perform-microtask-checkpoint-before-construction.html 2/2
+custom-elements/pseudo-class-defined-customized-builtins.html 6/6 [error: Uncaught HierarchyRequestError: Nodes of type 'Attr' may not be inserted inside nodes of this type.]
+custom-elements/pseudo-class-defined.html 23/24 [error: Uncaught Error: assert_false: During construction, after super(), this should not match :defined expected false got true]
+  - this.matches(:defined) should not match during an upgrade: assert_true: After construction, instance should match :defined expected true got false
+custom-elements/range-and-constructors.html 0/2
+  - Range.cloneContents should invoke constructor in tree order: assert_array_equals: lengths differ, expected array ["root-0", "root-0-0", "root-1"] length 3, got [] length 0
+  - Range.extractContents should invoke constructor in tree order: assert_array_equals: lengths differ, expected array ["root-0", "root-0-0"] length 2, got [] length 0
+custom-elements/reaction-enqueued-after-nested-reactions-customized-builtins.html 0/0 [no result; http://web-platform.test:8000/custom-elements/reaction-enqueued-after-nested-reactions-customized-builtins.html]
+custom-elements/reaction-order-with-nested-reactions.html 0/0 [no result; http://web-platform.test:8000/custom-elements/reaction-order-with-nested-reactions.html]
+custom-elements/reaction-timing.html 3/3
+custom-elements/reactions/Animation.html 1/3
+  - Animation.animate must enqueue an attributeChanged reaction when it adds the observed style attribute: assert_array_equals: lengths differ, expected array ["attributeChanged"] length 1, got [] length 0
+  - Animation.animate must enqueue an attributeChanged reaction when it mutates the observed style attribute: assert_array_equals: lengths differ, expected array ["constructed", "connected", "attributeChanged"] length 3, got ["constructed", "connected"] length 2
+custom-elements/reactions/AriaMixin-element-attributes.html 0/16
+  - ariaActiveDescendantElement in Element must enqueue an attributeChanged reaction when adding aria-activedescendant content attribute: assert_array_equals: lengths differ, expected array ["attributeChanged"] length 1, got [] length 0
+  - ariaActiveDescendantElement in Element must enqueue an attributeChanged reaction when replacing an existing attribute: assert_array_equals: lengths differ, expected array ["constructed", "connected", "attributeChanged"] length 3, got ["constructed", "connected"] length 2
+  - ariaControlsElements in Element must enqueue an attributeChanged reaction when adding aria-controls content attribute: assert_array_equals: lengths differ, expected array ["attributeChanged"] length 1, got [] length 0
+  - and 13 more
+custom-elements/reactions/AriaMixin-string-attributes.html 80/80
+custom-elements/reactions/Attr.html 2/2
+custom-elements/reactions/CSSStyleDeclaration.html 30/30
+custom-elements/reactions/ChildNode.html 4/7
+  - before on ChildNode must enqueue a disconnected reaction, an adopted reaction, and a connected reaction when the custom element was in another documen: assert_array_equals: lengths differ, expected array ["disconnected", "adopted", "connected"] length 3, got ["disconnected", "adopted", "adopted", "connected"] length 4
+  - after on ChildNode must enqueue a disconnected reaction, an adopted reaction, and a connected reaction when the custom element was in another document: assert_array_equals: lengths differ, expected array ["disconnected", "adopted", "connected"] length 3, got ["disconnected", "adopted", "adopted", "connected"] length 4
+  - replaceWith on ChildNode must enqueue a disconnected reaction, an adopted reaction, and a connected reaction when the custom element was in another do: assert_array_equals: lengths differ, expected array ["disconnected", "adopted", "connected"] length 3, got ["disconnected", "adopted", "adopted", "connected"] length 4
+custom-elements/reactions/DOMStringMap.html 8/8
+custom-elements/reactions/DOMTokenList.html 16/19
+  - the stringifier of DOMTokenList must enqueue an attributeChanged reaction when adding an observed attribute: assert_array_equals: lengths differ, expected array ["attributeChanged"] length 1, got [] length 0
+  - the stringifier of DOMTokenList must enqueue an attributeChanged reaction when mutating the value of an observed attribute: assert_array_equals: lengths differ, expected array ["attributeChanged"] length 1, got [] length 0
+  - the stringifier of DOMTokenList must enqueue an attributeChanged reaction when the setter is called with the original value of the attribute: assert_array_equals: lengths differ, expected array ["attributeChanged"] length 1, got [] length 0
+custom-elements/reactions/Document.html 9/12 [error: Uncaught TypeError: cannot read property 'f' of undefined]
+  - adoptNode on Document must enqueue an adopted reaction when importing a custom element: assert_array_equals: lengths differ, expected array ["adopted"] length 1, got [] length 0
+  - execCommand on Document must enqueue a disconnected reaction when deleting a custom element from a contenteditable element: assert_array_equals: lengths differ, expected array ["disconnected"] length 1, got [] length 0
+  - open on Document must enqueue disconnectedCallback when removing a custom element: assert_array_equals: lengths differ, expected array ["disconnected"] length 1, got [] length 0
+custom-elements/reactions/Element.html 46/47
+  - insertAdjacentElement on Element must enqueue a disconnected reaction, an adopted reaction, and a connected reaction when the custom element was in an: assert_array_equals: lengths differ, expected array ["disconnected", "adopted", "connected"] length 3, got ["disconnected", "adopted", "adopted", "connected"] length 4
+custom-elements/reactions/ElementContentEditable.html 2/2
+custom-elements/reactions/HTMLAnchorElement.html 1/1
+custom-elements/reactions/HTMLElement.html 22/22
+custom-elements/reactions/HTMLOptionElement.html 0/2 [error: Uncaught TypeError: cannot read property 'C' of undefined]
+  - text on HTMLOptionElement must enqueue disconnectedCallback when removing a custom element: assert_array_equals: lengths differ, expected array ["constructed", "connected"] length 2, got [] length 0
+  - selected on HTMLOptionElement must enqueue connectedCallback when cloning a custom element into selectedcontent: promise_test: Unhandled rejection with value: object "TypeError: cannot set property 'selected' of undefined"
+custom-elements/reactions/HTMLOptionsCollection.html 1/6
+  - length on HTMLOptionsCollection must enqueue disconnectedCallback when removing a custom element: assert_equals: expected (object) Element node <option><custom-element>hello</custom-element></option> but got (undefined) undefined
+  - The indexed setter on HTMLOptionsCollection must enqueue connectedCallback when inserting a custom element: assert_equals: expected 1 but got 0
+  - The indexed setter on HTMLOptionsCollection must enqueue disconnectedCallback when removing a custom element: assert_equals: expected (object) Element node <option><custom-element>hello</custom-element></option> but got (undefined) undefined
+  - and 2 more
+custom-elements/reactions/HTMLOutputElement.html 1/2
+  - defaultValue on HTMLOutputElement must enqueue disconnectedCallback when removing a custom element: assert_equals: expected "world" but got "<custom-element>hello</custom-element>"
+custom-elements/reactions/HTMLSelectElement.html 3/7
+  - The indexed setter on HTMLSelectElement must enqueue disconnectedCallback when removing a custom element: assert_equals: expected (object) Element node <option><custom-element>hello</custom-element></option> but got (undefined) undefined
+  - remove on HTMLSelectElement must enqueue disconnectedCallback when removing a custom element: assert_equals: expected (object) Element node <option><custom-element>hello</custom-element></option> but got (undefined) undefined
+  - selectedIndex on HTMLSelectElement must enqueue connectedCallback when cloning a custom element into selectedcontent: assert_equals: expected "<custom-element>two</custom-element>" but got "one"
+  - and 1 more
+custom-elements/reactions/HTMLTableElement.html 7/10
+  - caption on HTMLTableElement must enqueue connectedCallback when inserting a custom element: assert_array_equals: lengths differ, expected array ["constructed"] length 1, got [] length 0
+  - tHead on HTMLTableElement must enqueue connectedCallback when inserting a custom element: assert_array_equals: lengths differ, expected array ["constructed"] length 1, got [] length 0
+  - tFoot on HTMLTableElement must enqueue connectedCallback when inserting a custom element: assert_array_equals: lengths differ, expected array ["constructed"] length 1, got [] length 0
+custom-elements/reactions/HTMLTableRowElement.html 1/1
+custom-elements/reactions/HTMLTableSectionElement.html 2/2
+custom-elements/reactions/HTMLTitleElement.html 1/1
+custom-elements/reactions/NamedNodeMap.html 14/14
+custom-elements/reactions/Node.html 9/14 [error: Uncaught TypeError: Illegal invocation]
+  - cloneNode on Node must enqueue an attributeChanged reaction when cloning an element with an observed attribute: assert_array_equals: lengths differ, expected array ["constructed", "attributeChanged"] length 2, got ["constructed"] length 1
+  - cloneNode on Node must enqueue an attributeChanged reaction when cloning an element only for observed attributes: assert_array_equals: lengths differ, expected array ["constructed", "attributeChanged", "attributeChanged"] length 3, got ["constructed"] length 1
+  - insertBefore on ChildNode must enqueue a disconnected reaction, an adopted reaction, and a connected reaction when the custom element was in another d: assert_array_equals: lengths differ, expected array ["disconnected", "adopted", "connected"] length 3, got ["disconnected", "adopted", "adopted", "connected"] length 4
+  - and 2 more
+custom-elements/reactions/ParentNode.html 2/4
+  - prepend on ParentNode must enqueue a disconnected reaction, an adopted reaction, and a connected reaction when the custom element was in another docum: assert_array_equals: lengths differ, expected array ["disconnected", "adopted", "connected"] length 3, got ["disconnected", "adopted", "adopted", "connected"] length 4
+  - append on ParentNode must enqueue a disconnected reaction, an adopted reaction, and a connected reaction when the custom element was in another docume: assert_array_equals: lengths differ, expected array ["disconnected", "adopted", "connected"] length 3, got ["disconnected", "adopted", "adopted", "connected"] length 4
+custom-elements/reactions/Range.html 4/10
+  - cloneContents on Range must enqueue an attributeChanged reaction when cloning an element with an observed attribute: assert_array_equals: lengths differ, expected array ["constructed", "attributeChanged"] length 2, got [] length 0
+  - cloneContents on Range must not enqueue an attributeChanged reaction when cloning an element with an unobserved attribute: assert_array_equals: lengths differ, expected array ["constructed"] length 1, got [] length 0
+  - cloneContents on Range must enqueue an attributeChanged reaction when cloning an element only for observed attributes: assert_array_equals: lengths differ, expected array ["constructed", "attributeChanged", "attributeChanged"] length 3, got [] length 0
+  - and 3 more
+custom-elements/reactions/Selection.html 1/1
+custom-elements/reactions/ShadowRoot.html 2/3
+  - innerHTML on ShadowRoot must upgrade a custom element: assert_array_equals: lengths differ, expected array ["constructed"] length 1, got [] length 0
+custom-elements/reactions/customized-builtins/HTMLAreaElement.html 0/16
+  - alt on HTMLAreaElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - alt on HTMLAreaElement must enqueue an attributeChanged reaction when replacing an existing attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - coords on HTMLAreaElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - and 13 more
+custom-elements/reactions/customized-builtins/HTMLBaseElement.html 0/4
+  - href on HTMLBaseElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - href on HTMLBaseElement must enqueue an attributeChanged reaction when replacing an existing attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - target on HTMLBaseElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - and 1 more
+custom-elements/reactions/customized-builtins/HTMLButtonElement.html 0/20
+  - autofocus on HTMLButtonElement must enqueue an attributeChanged reaction when adding autofocus content attribute: Illegal invocation
+  - autofocus on HTMLButtonElement must enqueue an attributeChanged reaction when replacing an existing attribute: Illegal invocation
+  - disabled on HTMLButtonElement must enqueue an attributeChanged reaction when adding disabled content attribute: Illegal invocation
+  - and 17 more
+custom-elements/reactions/customized-builtins/HTMLCanvasElement.html 0/4
+  - width on HTMLCanvasElement must enqueue an attributeChanged reaction when adding width content attribute: Illegal invocation
+  - width on HTMLCanvasElement must enqueue an attributeChanged reaction when replacing an existing attribute: Illegal invocation
+  - height on HTMLCanvasElement must enqueue an attributeChanged reaction when adding height content attribute: Illegal invocation
+  - and 1 more
+custom-elements/reactions/customized-builtins/HTMLDataElement.html 0/2
+  - name on HTMLDataElement must enqueue an attributeChanged reaction when adding value content attribute: Illegal invocation
+  - name on HTMLDataElement must enqueue an attributeChanged reaction when replacing an existing attribute: Illegal invocation
+custom-elements/reactions/customized-builtins/HTMLDetailsElement.html 0/2
+  - open on HTMLDetailsElement must enqueue an attributeChanged reaction when adding open content attribute: Illegal invocation
+  - open on HTMLDetailsElement must enqueue an attributeChanged reaction when replacing an existing attribute: Illegal invocation
+custom-elements/reactions/customized-builtins/HTMLEmbedElement.html 0/8
+  - src on HTMLEmbedElement must enqueue an attributeChanged reaction when adding src content attribute: Illegal invocation
+  - src on HTMLEmbedElement must enqueue an attributeChanged reaction when replacing an existing attribute: Illegal invocation
+  - type on HTMLEmbedElement must enqueue an attributeChanged reaction when adding type content attribute: Illegal invocation
+  - and 5 more
+custom-elements/reactions/customized-builtins/HTMLFieldSetElement.html 0/4
+  - disabled on HTMLFieldSetElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - disabled on HTMLFieldSetElement must enqueue an attributeChanged reaction when replacing an existing attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - name on HTMLFieldSetElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - and 1 more
+custom-elements/reactions/customized-builtins/HTMLImageElement.html 0/22
+  - alt on HTMLImageElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - alt on HTMLImageElement must enqueue an attributeChanged reaction when replacing an existing attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - src on HTMLImageElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - and 19 more
+custom-elements/reactions/customized-builtins/HTMLInputElement.html 1/1
+custom-elements/reactions/customized-builtins/HTMLLIElement.html 0/6
+  - value on HTMLLIElement in ol must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - value on HTMLLIElement in ol must enqueue an attributeChanged reaction when replacing an existing attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - value on HTMLLIElement in ul must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - and 3 more
+custom-elements/reactions/customized-builtins/HTMLLabelElement.html 0/2
+  - htmlFor on HTMLLabelElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - htmlFor on HTMLLabelElement must enqueue an attributeChanged reaction when replacing an existing attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+custom-elements/reactions/customized-builtins/HTMLMapElement.html 0/2
+  - name on HTMLMapElement must enqueue an attributeChanged reaction when adding name content attribute: Illegal invocation
+  - name on HTMLMapElement must enqueue an attributeChanged reaction when replacing an existing attribute: Illegal invocation
+custom-elements/reactions/customized-builtins/HTMLMediaElement.html 0/28
+  - src on HTMLMediaElement in audio must enqueue an attributeChanged reaction when adding src content attribute: Illegal invocation
+  - src on HTMLMediaElement in audio must enqueue an attributeChanged reaction when replacing an existing attribute: Illegal invocation
+  - crossOrigin on HTMLMediaElement in audio must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - and 25 more
+custom-elements/reactions/customized-builtins/HTMLMetaElement.html 0/6
+  - name on HTMLMetaElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - name on HTMLMetaElement must enqueue an attributeChanged reaction when replacing an existing attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - content on HTMLMetaElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - and 3 more
+custom-elements/reactions/customized-builtins/HTMLMeterElement.html 0/12
+  - value on HTMLMeterElement must enqueue an attributeChanged reaction when adding value content attribute: Illegal invocation
+  - value on HTMLMeterElement must enqueue an attributeChanged reaction when replacing an existing attribute: Illegal invocation
+  - min on HTMLMeterElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - and 9 more
+custom-elements/reactions/customized-builtins/HTMLModElement.html 0/8
+  - cite on ins use HTMLModElement must enqueue an attributeChanged reaction when adding cite content attribute: Illegal invocation
+  - cite on ins use HTMLModElement must enqueue an attributeChanged reaction when replacing an existing attribute: Illegal invocation
+  - dateTime on ins use HTMLModElement must enqueue an attributeChanged reaction when adding datetime content attribute: Illegal invocation
+  - and 5 more
+custom-elements/reactions/customized-builtins/HTMLOListElement.html 0/6
+  - reversed on HTMLOListElement must enqueue an attributeChanged reaction when adding reversed content attribute: Illegal invocation
+  - reversed on HTMLOListElement must enqueue an attributeChanged reaction when replacing an existing attribute: Illegal invocation
+  - start on HTMLOListElement must enqueue an attributeChanged reaction when adding start content attribute: Illegal invocation
+  - and 3 more
+custom-elements/reactions/customized-builtins/HTMLOptGroupElement.html 0/4
+  - disabled on HTMLOptGroupElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - disabled on HTMLOptGroupElement must enqueue an attributeChanged reaction when replacing an existing attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - label on HTMLOptGroupElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - and 1 more
+custom-elements/reactions/customized-builtins/HTMLParamElement.html 0/4
+  - name on HTMLParamElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - name on HTMLParamElement must enqueue an attributeChanged reaction when replacing an existing attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - value on HTMLParamElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - and 1 more
+custom-elements/reactions/customized-builtins/HTMLProgressElement.html 0/4
+  - value on HTMLProgressElement must enqueue an attributeChanged reaction when adding value content attribute: Illegal invocation
+  - value on HTMLProgressElement must enqueue an attributeChanged reaction when replacing an existing attribute: Illegal invocation
+  - max on HTMLProgressElement must enqueue an attributeChanged reaction when adding max content attribute: assert_array_equals: lengths differ, expected array ["attributeChanged"] length 1, got [] length 0
+  - and 1 more
+custom-elements/reactions/customized-builtins/HTMLQuoteElement.html 0/4
+  - cite on blockquote use HTMLQuoteElement must enqueue an attributeChanged reaction when adding cite content attribute: Illegal invocation
+  - cite on blockquote use HTMLQuoteElement must enqueue an attributeChanged reaction when replacing an existing attribute: Illegal invocation
+  - cite on q use HTMLQuoteElement must enqueue an attributeChanged reaction when adding cite content attribute: Illegal invocation
+  - and 1 more
+custom-elements/reactions/customized-builtins/HTMLSlotElement.html 0/2
+  - name on HTMLSlotElement must enqueue an attributeChanged reaction when adding name content attribute: Illegal invocation
+  - name on HTMLSlotElement must enqueue an attributeChanged reaction when replacing an existing attribute: Illegal invocation
+custom-elements/reactions/customized-builtins/HTMLSourceElement.html 0/10
+  - src on HTMLSourceElement must enqueue an attributeChanged reaction when adding a new attribute: assert_array_equals: lengths differ, expected array ["connected"] length 1, got [] length 0
+  - src on HTMLSourceElement must enqueue an attributeChanged reaction when replacing an existing attribute: assert_array_equals: lengths differ, expected array ["constructed", "connected"] length 2, got ["constructed"] length 1
+  - type on HTMLSourceElement must enqueue an attributeChanged reaction when adding a new attribute: assert_array_equals: lengths differ, expected array ["connected"] length 1, got [] length 0
+  - and 7 more
+custom-elements/reactions/customized-builtins/HTMLStyleElement.html 0/2
+  - media on HTMLStyleElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - media on HTMLStyleElement must enqueue an attributeChanged reaction when replacing an existing attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+custom-elements/reactions/customized-builtins/HTMLTableCellElement.html 0/16
+  - colSpan on HTMLTableCellElement in td must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - colSpan on HTMLTableCellElement in td must enqueue an attributeChanged reaction when replacing an existing attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - colSpan on HTMLTableCellElement in th must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - and 13 more
+custom-elements/reactions/customized-builtins/HTMLTableColElement.html 0/2
+  - span on HTMLTableColElement must enqueue an attributeChanged reaction when adding a new attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+  - span on HTMLTableColElement must enqueue an attributeChanged reaction when replacing an existing attribute: Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.
+custom-elements/reactions/customized-builtins/HTMLTimeElement.html 0/2
+  - dateTime on HTMLTimeElement must enqueue an attributeChanged reaction when adding datetime content attribute: Illegal invocation
+  - dateTime on HTMLTimeElement must enqueue an attributeChanged reaction when replacing an existing attribute: Illegal invocation
+custom-elements/reactions/with-exceptions.html 1/1
+custom-elements/registries/Construct.html 0/3
+  - A constructor with only a scoped custom element registry definition should fail upon construction: Illegal constructor
+  - A constructor uses the global registry to create an element: Illegal constructor
+  - A constructor creating an element from another registry before or after super call should work: Illegal constructor
+custom-elements/registries/CustomElementRegistry-define.html 0/3
+  - Create a CustomElementRegistry not identically equal to window.customElements: Illegal constructor
+  - Defining an element in the global registry does not add a definition to a scoped CustomElementRegistry: Illegal constructor
+  - Defining an element in a scoped global registry does not add a definition to the global registry: Illegal constructor
+custom-elements/registries/CustomElementRegistry-initialize.html 0/13
+  - initialize throws when the registry scoped is false and the root is the document.: assert_throws_dom: function "() => window.customElements.initialize(document)" threw object "TypeError: not a function" that is not a DOMException NotSupportedError: property "code" is equal to undefi
+  - initialize throws when the registry scoped is false and the root document already has another registry: Illegal constructor
+  - initialize is a function on both global and scoped CustomElementRegistry: assert_equals: expected "function" but got "undefined"
+  - and 10 more
+custom-elements/registries/CustomElementRegistry-multi-register.html 0/2
+  - Same constructor can be registered to different registries: Illegal constructor
+  - Non-global registries still reject duplicate registrations of the same constructor: Illegal constructor
+custom-elements/registries/CustomElementRegistry-upgrade.html 0/0 [error: Uncaught TypeError: not a function]
+custom-elements/registries/Document-createElement.html 0/0 [error: Uncaught TypeError: Illegal constructor]
+custom-elements/registries/Document-createElementNS.html 0/0 [error: Uncaught TypeError: Illegal constructor]
+custom-elements/registries/Document-customElementRegistry.html 0/4
+  - customElementRegistry on a document should return window.customElements by default: assert_equals: expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - customElementRegistry on a document without a browsing context should return null: assert_equals: expected (object) null but got (undefined) undefined
+  - customElementRegistry on a document of a connected iframe should return contentWindow.customElements: assert_equals: expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - and 1 more
+custom-elements/registries/Document-importNode-cross-document.window.html 0/15
+  - Cloning with global registry: assert_equals: expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - Cloning with explicit global registry: assert_equals: expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - Cloning with scoped registry: Illegal constructor
+  - and 12 more
+custom-elements/registries/Document-importNode-explicit-registry.window.html 0/4
+  - Cloning with explicit global registry (scoped registry target): Illegal constructor
+  - Cloning with null registry (scoped registry target): Illegal constructor
+  - Cloning with scoped registry (scoped registry target): Illegal constructor
+  - and 1 more
+custom-elements/registries/Document-importNode.html 0/0 [error: Uncaught TypeError: Illegal constructor]
+custom-elements/registries/Element-attachShadow-disabled-shadow.window.html 0/7
+  - attachShadow() throws when the element's scoped registry disables shadow for its name: Illegal constructor
+  - attachShadow() throws when the element's scoped registry disables shadow for its name, after the element is appended to the document: Illegal constructor
+  - attachShadow() ignores the global registry for an element with a scoped registry: Illegal constructor
+  - and 4 more
+custom-elements/registries/Element-customElementRegistry-exceptions.html 1/3
+  - customElementRegistry on a failed custom element created by calling createElement on CustomElementRegistry should return the registry: Illegal constructor
+  - customElementRegistry on a failed custom element created by setting innerHTML should return the associated scoped registry: Illegal constructor
+custom-elements/registries/Element-customElementRegistry.html 0/11
+  - customElementRegistry on a newly constrcuted element should return window.customElements by default: assert_equals: expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - customElementRegistry on an element inside a declarative shadow DOM should return window.customElements by default: assert_equals: expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - customElementRegistry on an element inside a declarative shadow DOM with shadowrootcustomelementregistry should return null: assert_equals: expected (object) null but got (undefined) undefined
+  - and 8 more
+custom-elements/registries/Element-innerHTML.html 0/12
+  - innerHTML on a disconnected element should use the scoped registry it was created with: Illegal constructor
+  - nested descendants in innerHTML on a disconnected element should use the scoped registry the element was created with: Illegal constructor
+  - innerHTML on a disconnected element should use the scoped registry it was created with when parsing a simple HTML: Illegal constructor
+  - and 9 more
+custom-elements/registries/Node-cloneNode.html 0/2
+  - cloneNode() keeps the null custom element registry of a descendant: assert_equals: the container's registry expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - importNode() gives a descendant with a null custom element registry the document's registry: assert_equals: the container's registry expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+custom-elements/registries/ShadowRoot-init-customElementRegistry.html 0/13
+  - A newly attached disconnected ShadowRoot should use the global registry by default: assert_equals: expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - A newly attached connected ShadowRoot should use the global registry by default: assert_equals: expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - A newly attached ShadowRoot should use the global registry by default even if the host uses a custom registry: Illegal constructor
+  - and 10 more
+custom-elements/registries/ShadowRoot-init-declarative.html 0/3
+  - Custom element inside 'shadowrootcustomelementregistry' declarative shadow root should use document's registry as attachShadow default registry: assert_equals: expected (object) null but got (undefined) undefined
+  - Built-in element inside 'shadowrootcustomelementregistry' declarative shadow root should use document's registry as attachShadow default registry: assert_equals: expected (object) null but got (undefined) undefined
+  - Built-in element inside 'shadowrootcustomelementregistry' shadow root parsed via setHTMLUnsafe should use null registry: cannot read property 'firstElementChild' of null
+custom-elements/registries/ShadowRoot-innerHTML.html 0/4
+  - innerHTML on a shadow root should use the scoped registry: Illegal constructor
+  - innerHTML on a connected shadow root should use the associated scoped registry: Illegal constructor
+  - innerHTML on a connected shadow root should not upgrade a custom element inside a template element: Illegal constructor
+  - and 1 more
+custom-elements/registries/adoption-before-upgrade.window.html 0/5
+  - Upgrade after adoption with global registry: assert_equals: reported exceptions expected 1 but got 0
+  - Upgrade after adoption with global registry (customElements of target not accessed before): assert_equals: reported exceptions expected 1 but got 0
+  - Upgrade after adoption with global registry (null registry target): assert_true: :defined expected true got false
+  - and 2 more
+custom-elements/registries/adoption-global-registry.window.html 0/17
+  - Element with the global registry in a shadow root with a scoped registry, whose host is adopted into a document with a global registry: Illegal constructor
+  - Element with the global registry in a shadow root with a scoped registry, adopted into a document with a global registry: Illegal constructor
+  - Element with the global registry in a shadow root with a null registry, whose host is adopted into a document with a global registry: assert_equals: before adoption expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - and 14 more
+custom-elements/registries/adoption-inherited-scoped-registry.window.html 0/14
+  - Element of a document with a scoped registry, adopted into a document with a global registry: Illegal constructor
+  - Element in a document with a scoped registry, whose parent is adopted into a document with a global registry: Illegal constructor
+  - Element parsed into a shadow root with a scoped registry, whose host is adopted into a document with a global registry: Illegal constructor
+  - and 11 more
+custom-elements/registries/adoption-null-registry-element.window.html 0/3
+  - Null registry elements adopted in a shadow root with a null registry stay null when appended elsewhere: cannot read property 'firstChild' of null
+  - Null registry elements appended from a document with a null registry into a shadow root with a scoped registry: Illegal constructor
+  - Null registry element appended from a shadow root with a scoped registry to another document: Illegal constructor
+custom-elements/registries/adoption-null-registry-shadow-root.window.html 0/7
+  - Shadow root with a null registry adopted into a document with a scoped registry: Illegal constructor
+  - Shadow root attached in a document with a null registry, adopted into a document with a scoped registry: assert_equals: before adoption expected (object) null but got (undefined) undefined
+  - Shadow root adopted into a document with a null registry and back: assert_equals: shadow root registry in a document with a null registry expected (object) null but got (undefined) undefined
+  - and 4 more
+custom-elements/registries/adoption.window.html 0/36
+  - Adoption with global registry: assert_equals: expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - Adoption with explicit global registry: assert_equals: expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - Adoption with scoped registry: Illegal constructor
+  - and 33 more
+custom-elements/registries/constructor-direct-call-fallback-registry.window.html 0/2
+  - Direct construction of a global-only element after super() during a scoped upgrade: Illegal constructor
+  - Direct construction of a global-only element before super() during a scoped upgrade: Illegal constructor
+custom-elements/registries/constructor-from-another-window.window.html 1/3
+  - Upgrade with another window's global registry and a constructor from this window: assert_true: upgraded expected true got false
+  - Upgrade with a scoped registry and a constructor from another window: Illegal constructor
+custom-elements/registries/constructor-reentry-createElement.window.html 0/4
+  - Re-entry via createElement with a different registry after super(): Illegal constructor
+  - Re-entry via createElement with a different registry before super(): Illegal constructor
+  - Direct construction of a global-only element after super() during a scoped createElement construction: Illegal constructor
+  - and 1 more
+custom-elements/registries/constructor-reentry-with-different-definition.html 0/4
+  - Re-entry via upgrade before calling super(): Illegal constructor
+  - Re-entry via upgrade after calling super(): Illegal constructor
+  - Re-entry via direct constructor call before calling super(): Illegal constructor
+  - and 1 more
+custom-elements/registries/define-customized-builtins.html 8/15
+  - If extends is bgsound, should throw a NotSupportedError: assert_throws_dom: function "() =>  {         customElements.define('test-define-extend-' + name, class {}, { extends: name });       }" did not throw
+  - If extends is blink, should throw a NotSupportedError: assert_throws_dom: function "() =>  {         customElements.define('test-define-extend-' + name, class {}, { extends: name });       }" did not throw
+  - If extends is isindex, should throw a NotSupportedError: assert_throws_dom: function "() =>  {         customElements.define('test-define-extend-' + name, class {}, { extends: name });       }" did not throw
+  - and 4 more
+custom-elements/registries/define.html 69/70
+  - If constructor.prototype throws, should rethrow: assert_throws_exactly: function "() =>  {       customElements.define('test-define-constructor-prototype-rethrow', BadConstructor);     }" threw object "TypeError: Failed to execute 'define' on 'Custo
+custom-elements/registries/element-mutation-null-registry-removal.html 0/2
+  - An element's null customElementRegistry should not mutate after removal from a declarative shadow root with shadowrootcustomelementregistry.: assert_equals: customElementRegistry should be null while in null-registry shadow root expected (object) null but got (undefined) undefined
+  - An element's null customElementRegistry should not mutate after removal from a shadow root with a scoped registry.: Illegal constructor
+custom-elements/registries/element-mutation.html 0/15
+  - An element with global registry should not change its registry when run append into a shadow tree with scoped registry.: Illegal constructor
+  - An element with scoped registry should not change its registry when run append out of the shadow tree.: Illegal constructor
+  - An element with scoped registry should not change its registry when run append into another shadow tree with different scoped registry.: Illegal constructor
+  - and 12 more
+custom-elements/registries/global-registry-access-timing.window.html 0/16
+  - Shadow root attached before customElements is accessed: assert_equals: element registry expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - Declarative shadow root attached before customElements is accessed: cannot read property 'firstChild' of null
+  - Shadow root cloned before customElements is accessed: assert_true: upgraded expected true got false
+  - and 13 more
+custom-elements/registries/global.window.html 0/5
+  - initialize() of global registry should throw for nodes from another document: assert_throws_dom: function "() => customElements.initialize(contentDocument)" threw object "TypeError: not a function" that is not a DOMException NotSupportedError: property "code" is equal to undefi
+  - createElement() should throw with global registry from another document: assert_throws_dom: function "() => contentDocument.createElement("div", { customElementRegistry: customElements })" did not throw
+  - createElementNS() should throw with global registry from another document: assert_throws_dom: function "() => contentDocument.createElementNS("x", "div", { customElementRegistry: customElements })" did not throw
+  - and 2 more
+custom-elements/registries/initial-about-blank.window.html 0/4 [timeout]
+  - Each navigable document has its own registry: Test timed out
+  - The initial about:blank document keeps its registry when its window is reused: Test timed out
+  - define() on the initial about:blank document's registry after its window is reused upgrades nothing: 
+  - and 1 more
+custom-elements/registries/parser-scoped-registry-will-execute-script.html 0/3
+  - document.write throws inside a scoped-registry constructor run by the parser: promise_test: Unhandled rejection with value: object "Error: x-foo constructor did not run during parsing"
+  - document.writeln throws inside a scoped-registry constructor run by the parser: promise_test: Unhandled rejection with value: object "Error: x-foo constructor did not run during parsing"
+  - Parser performs a microtask checkpoint before constructing a scoped-registry custom element: promise_test: Unhandled rejection with value: object "Error: x-foo constructor did not run during parsing"
+custom-elements/registries/per-document.html 1/4 [timeout]
+  - Navigating from the transient about:blank must replace window.customElements: Test timed out
+  - Navigating from the initial about:blank must replace window.customElements: Test timed out
+  - document.open() must not replace window.customElements: Test timed out
+custom-elements/registries/pseudo-class-defined.window.html 0/3
+  - "uncustomized" :defined doesn't care about your registry': Illegal constructor
+  - "custom" :defined doesn't care about your registry: Illegal constructor
+  - "custom" :defined should apply after initialize: Illegal constructor
+custom-elements/registries/scoped-custom-element-registry-customelementregistry-attribute-in-xhtml.xhtml 0/0 [no result; http://web-platform.test:8000/custom-elements/registries/scoped-custom-element-registry-customelementregistry-attribute-in-xhtml.xhtml]
+custom-elements/registries/scoped-custom-element-registry-customelementregistry-attribute-keep-null-in-xhtml.xhtml 0/3
+  - XHTML parser should use null registry for a non-empty customelementregistry value: assert_equals: expected (object) null but got (undefined) undefined
+  - XHTML parser should give descendants of an element with customelementregistry a null registry: assert_equals: expected (object) null but got (undefined) undefined
+  - XHTML parser should ignore customelementregistry on non-HTML elements: assert_equals: expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+custom-elements/registries/scoped-custom-element-registry-customelementregistry-attribute-keep-null.html 2/19
+  - htmlCustomElementRegistry reflects as a string: assert_equals: expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - A non-empty customelementregistry value has boolean attribute semantics: assert_equals: expected (object) null but got (undefined) undefined
+  - innerHTML gives an element with customelementregistry and its descendants a null registry: assert_equals: expected (object) null but got (undefined) undefined
+  - and 14 more
+custom-elements/registries/scoped-custom-element-registry-customelementregistry-attribute.html 0/23
+  - HTML parser should create a builtin element with null registry if customelementregistry is set: assert_equals: expected (object) null but got (undefined) undefined
+  - Setting customelementregistry content attribute after a builtin element had finishsed parsing should not set null registry: assert_equals: expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - Cloning a builtin element with null regsitry should create an element with null registry: assert_equals: expected (object) null but got (undefined) undefined
+  - and 20 more
+custom-elements/registries/scoped-custom-element-registry-serialization.html 4/25
+  - A global registry child of a global registry parent does not serialize the attribute: assert_equals: expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - A null registry child of a global registry parent serializes the attribute: assert_equals: expected (object) null but got (undefined) undefined
+  - Serialization entry points agree for a scoped registry boundary: Illegal constructor
+  - and 18 more
+custom-elements/registries/scoped-custom-element-registry-xml-serialization-in-xhtml.xhtml 2/32
+  - XMLSerializer uses the document context for a detached global registry element: assert_equals: expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - XMLSerializer uses the document context for a detached null registry element: assert_equals: expected true but got false
+  - XMLSerializer uses the document context for a detached scoped registry element: Illegal constructor
+  - and 27 more
+custom-elements/registries/scoped-custom-element-registry-xml-serialization.html 0/26
+  - XMLSerializer uses the document context for a detached global registry element: assert_equals: expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - XMLSerializer uses the document context for a detached null registry element: assert_equals: expected true but got false
+  - XMLSerializer uses the document context for a detached scoped registry element: Illegal constructor
+  - and 23 more
+custom-elements/registries/scoped-registry-append.html 0/17 [error: Uncaught TypeError: cannot read property 'C' of undefined]
+  - customElementRegistry of an upgrade candidate created in a document without a browsing context uses null regsitry by default: assert_equals: expected (object) null but got (undefined) undefined
+  - Connecting a custom element candiate in a shadow root with a scoped custom element registry has null registry by default: cannot read property 'customElementRegistry' of null
+  - Connecting a custom element candiate with null registry does not set the registry: cannot read property 'customElementRegistry' of null
+  - and 14 more
+custom-elements/registries/scoped-registry-define-upgrade-criteria.html 1/14
+  - Adding definition to scoped registry should upgrade nodes associated with the registry.: Illegal constructor
+  - Adding definition to global registry should not affect shadow roots using scoped registry: Illegal constructor
+  - Adding definition to scoped registry should affect all associated shadow roots: Illegal constructor
+  - and 10 more
+custom-elements/registries/scoped-registry-define-upgrade-order.html 0/7
+  - Upgrade in tree order in the same tree scope: Illegal constructor
+  - Upgrade in shadow-including tree order across tree scopes: Illegal constructor
+  - Upgrade order does not depend on shadow root attach order: Illegal constructor
+  - and 4 more
+custom-elements/registries/scoped-registry-effective-global-registry.html 0/0 [error: Uncaught TypeError: Illegal constructor]
+custom-elements/registries/scoped-registry-foreign-elements.window.html 0/7
+  - setHTMLUnsafe gives SVG and MathML elements the scoped registry of their parent: Illegal constructor
+  - setHTMLUnsafe gives SVG and MathML elements the null registry of their parent: assert_equals: svg expected (object) null but got (undefined) undefined
+  - setHTMLUnsafe gives SVG and MathML elements in a shadow root its scoped registry: Illegal constructor
+  - and 4 more
+custom-elements/registries/scoped-registry-initialize-upgrades.html 0/12
+  - Document: CustomElementRegistry.prototype.initialize should upgrade the element given to the first argument: assert_equals: expected (object) null but got (undefined) undefined
+  - Document: CustomElementRegistry.prototype.initialize should upgrade elements in tree order: assert_equals: expected (object) null but got (undefined) undefined
+  - Document: CustomElementRegistry.prototype.initialize only upgrades elements beloning to the registry: Illegal constructor
+  - and 9 more
+custom-elements/registries/scoped-registry-initialize.html 0/0 [error: Uncaught TypeError: Illegal constructor]
+custom-elements/registries/scoped-registry-registry-define-get-etc.html 0/7
+  - Custom element registries with a registered custom element return the class in their get method, and the name in their getName method: Illegal constructor
+  - Scoped Custom element registries do not inherit names or classes from the global registry: Illegal constructor
+  - Scoped Custom element registries return the same constructor when it is defined in both: Illegal constructor
+  - and 4 more
+custom-elements/registries/template.window.html 1/10
+  - Serializing a null registry ShadowRoot with a global registry host (document): assert_equals: expected null but got Element node <template shadowrootmode="open" shadowrootcustomelementre...
+  - Serializing a global registry ShadowRoot with a global registry host (document): assert_equals: expected null but got Element node <template shadowrootmode="open" shadowrootserializable=""...
+  - Serializing a scoped registry ShadowRoot with a global registry host (document): Illegal constructor
+  - and 6 more
+custom-elements/registries/upgrade.html 4/5
+  - Elements inside a template contents DocumentFragment node: assert_false: element 1 must still not be upgraded after upgrading the template contents expected false got true
+custom-elements/registries/valid-custom-element-names.html 2371/2371
+custom-elements/shadow-descendant-lifecycle-order.html 0/2
+  - Upgrade, connection, removal, and adoption visit closed and nested shadow trees before light children: assert_array_equals: expected property 1 to be "upgrade:shadow" but got "upgrade:light" (expected array ["upgrade:root", "upgrade:shadow", "upgrade:nested", "upgrade:light", "upgrade:leaf"] got ["upgr
+  - A failed upgrade does not skip shadow descendants or following siblings: assert_array_equals: expected property 1 to be "upgrade:shadow" but got "upgrade:sibling" (expected array ["upgrade:failed", "upgrade:shadow", "upgrade:sibling"] got ["upgrade:failed", "upgrade:siblin
+custom-elements/state/ElementInternals-states.html 0/4
+  - CustomStateSet behavior of ElementInternals.states: Initial state: not a function
+  - CustomStateSet behavior of ElementInternals.states: Exceptions: not a function
+  - CustomStateSet behavior of ElementInternals.states: Modifications: not a function
+  - and 1 more
+custom-elements/state/state-css-selector-invalidation.html 0/6 [error: Uncaught TypeError: not a function]
+  - :nth-child(2 of :state(on)) after add() on an earlier sibling: cannot read property 'states' of undefined
+  - :nth-child(2 of :state(on)) after delete() on an earlier sibling: cannot read property 'states' of undefined
+  - :nth-child(2 of :state(on)) after clear() on an earlier sibling: cannot read property 'states' of undefined
+  - and 3 more
+custom-elements/state/state-css-selector-nth-of.html 0/0 [error: Uncaught TypeError: not a function]
+custom-elements/state/state-css-selector-shadow-dom.html 0/0 [error: Uncaught TypeError: not a function]
+custom-elements/state/state-css-selector.html 0/0 [error: Uncaught TypeError: not a function]
+custom-elements/state/state-pseudo-class.html 3/8
+  - :state(foo) serialization: assert_equals: expected "#state-and-part::part(inner):state(innerFoo) { opacity: 0.5; }" but got "#state-and-part:state(outerFoo)::part(inner) { opacity: 0.25; }"
+  - :state(foo) in simple cases: not a function
+  - :state(foo) and other pseudo classes: not a function
+  - and 2 more
+custom-elements/throw-on-dynamic-markup-insertion-counter-construct-xml-parser.xhtml 0/11 [timeout]
+  - document.open() must throw an InvalidStateError when synchronously constructing a custom element: assert_throws_dom: Must throw an InvalidStateError function "() => { throw result.exception; }" threw null, not an object
+  - document.open("text/html") must throw an InvalidStateError when synchronously constructing a custom element: assert_throws_dom: Must throw an InvalidStateError function "() => { throw result.exception; }" threw null, not an object
+  - document.open(URL) must NOT throw an InvalidStateError when synchronously constructing a custom element: Test timed out
+  - and 8 more
+custom-elements/throw-on-dynamic-markup-insertion-counter-construct.html 0/11 [timeout]
+  - document.open() must throw an InvalidStateError when synchronously constructing a custom element: assert_throws_dom: Must throw an InvalidStateError function "() => { throw result.exception; }" threw null, not an object
+  - document.open("text/html") must throw an InvalidStateError when synchronously constructing a custom element: assert_throws_dom: Must throw an InvalidStateError function "() => { throw result.exception; }" threw null, not an object
+  - document.open(URL) must NOT throw an InvalidStateError when synchronously constructing a custom element: Test timed out
+  - and 8 more
+custom-elements/throw-on-dynamic-markup-insertion-counter-cross-document.html 8/24
+  - document.open() on parser's Document throws InvalidStateError in constructor when parent moved to another document: assert_throws_dom: function "() => {         if (caught !== null) {           throw caught;         }       }" did not throw
+  - document.open() on target Document throws InvalidStateError in constructor when parent moved to another document: assert_throws_dom: function "() => {         if (caught !== null) {           throw caught;         }       }" did not throw
+  - document.write() on parser's Document throws InvalidStateError in constructor when parent moved to another document: assert_throws_dom: function "() => {         if (caught !== null) {           throw caught;         }       }" did not throw
+  - and 13 more
+custom-elements/throw-on-dynamic-markup-insertion-counter-reactions-xml-parser.xhtml 0/11 [timeout]
+  - document.open() must throw an InvalidStateError when processing custom element reactions for a synchronous constructed custom element: assert_throws_dom: Must throw an InvalidStateError function "() => { throw result.exception; }" threw null, not an object
+  - document.open("text/html") must throw an InvalidStateError when processing custom element reactions for a synchronous constructed custom element: assert_throws_dom: Must throw an InvalidStateError function "() => { throw result.exception; }" threw null, not an object
+  - document.open(URL) must NOT throw an InvalidStateError when processing custom element reactions for a synchronous constructed custom element: Test timed out
+  - and 8 more
+custom-elements/throw-on-dynamic-markup-insertion-counter-reactions.html 0/11 [timeout]
+  - document.open() must throw an InvalidStateError when processing custom element reactions for a synchronous constructed custom element: assert_throws_dom: Must throw an InvalidStateError function "() => { throw result.exception; }" threw null, not an object
+  - document.open("text/html") must throw an InvalidStateError when processing custom element reactions for a synchronous constructed custom element: assert_throws_dom: Must throw an InvalidStateError function "() => { throw result.exception; }" threw null, not an object
+  - document.open(URL) must NOT throw an InvalidStateError when processing custom element reactions for a synchronous constructed custom element: Test timed out
+  - and 8 more
+custom-elements/upgrading.html 16/28
+  - Creating an element in the document of the template elements must not enqueue a custom element upgrade reaction because the document does not have a b: assert_false: expected false got true
+  - Creating an element in the document of the template elements and inserting into the document must not enqueue a custom element upgrade reaction: assert_equals: Inserting an element into a document without a browsing context must not enqueue a custom element upgrade reaction expected object "[object HTMLElement]" but got object "[object HTMLEle
+  - Creating an element in a cloned document must not enqueue a custom element upgrade reaction because the document does not have a browsing context: assert_false: expected false got true
+  - and 9 more
+custom-elements/upgrading/Document-importNode-customized-builtins.html 0/2
+  - built-in: document.importNode() should import custom elements successfully: assert_true: expected true got false
+  - built-in: document.importNode() should import "undefined" custom elements successfully: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+custom-elements/upgrading/Document-importNode.html 0/2
+  - autonomous: document.importNode() should import custom elements successfully: assert_equals: expected (object) object "[object CustomElementRegistry]" but got (undefined) undefined
+  - autonomous: document.importNode() should import "undefined" custom elements successfully: assert_equals: expected function "function HTMLElement() {     [native code] }" but got function "class MyElement extends HTMLElement {}"
+custom-elements/upgrading/Node-cloneNode-customized-builtins.html 0/1
+  - Node.prototype.cloneNode(false) must be able to clone as a customized built-in element when it has an inconsistent "is" attribute: assert_true: expected true got false
+custom-elements/upgrading/Node-cloneNode.html 4/13
+  - Node.prototype.cloneNode(false) must be able to clone a custom element: assert_true: A cloned custom element must be an instance of the custom element expected true got false
+  - Node.prototype.cloneNode(false) must be able to clone as a autonomous custom element when it contains is attribute: assert_true: A cloned custom element must be an instance of the custom element expected true got false
+  - Node.prototype.cloneNode(false) must preserve the namespace prefix of a custom element: assert_equals: expected (string) "p" but got (object) null
+  - and 6 more
+custom-elements/upgrading/upgrade-custom-element-error-event.html 0/4
+  - autonomous: exception thrown in constructor is reported to definition's global: assert_true: element should be an HTMLUnknownElement expected true got false
+  - autonomous: exception thrown by spec due to invalid element state is reported to definition's global: assert_true: element should be an HTMLUnknownElement expected true got false
+  - customized built-in: exception thrown in constructor is reported to definition's global: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'target' of undefined"
+  - and 1 more
+custom-elements/upgrading/upgrading-enqueue-reactions.html 1/5
+  - Upgrading a custom element not must enqueue attributeChangedCallback on unobserved attributes: assert_equals: expected object "[object HTMLElement]" but got object "[object HTMLElement]"
+  - Upgrading a custom element must enqueue connectedCallback if the element in the document: assert_equals: expected object "[object HTMLElement]" but got object "[object HTMLElement]"
+  - Upgrading a custom element must enqueue attributeChangedCallback before connectedCallback: assert_equals: expected object "[object HTMLElement]" but got object "[object HTMLElement]"
+  - and 1 more
+custom-elements/upgrading/upgrading-parser-created-element.html 4/6
+  - HTMLElement constructor must throw an TypeError when the top of the construction stack is marked AlreadyConstructed due to a custom element constructo: assert_equals: expected "TypeError" but got "InvalidStateError"
+  - HTMLElement constructor must throw an TypeError when the top of the construction stack is marked AlreadyConstructed due to a custom element constructo: assert_equals: expected "TypeError" but got "InvalidStateError"

@@ -1,0 +1,115 @@
+# paint-timing of the Web Platform Tests: 16 of 79 tests in 59 files pass. 8 files are clean, 0 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+paint-timing/basetest.html 0/1
+  - Basic test to check existence of FP and FCP.: assert_equals: No paint entries yet expected 0 but got 2
+paint-timing/buffered-flag.window.html 0/1 [timeout]
+  - PerformanceObserver with buffered flag sees previous paint entries.: Test timed out
+paint-timing/fcp-only/buffered-flag.window.html 0/1 [timeout]
+  - PerformanceObserver with buffered flag sees previous FCP entry.: Test timed out
+paint-timing/fcp-only/fcp-after-scroll.html 0/1
+  - First contentful paint is reported even though a scroll event was dispatched before it.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-background-size.html 0/1
+  - First contentful paint fires due to background size.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-bg-image-set.html 0/1
+  - First contentful paint fires due to background image in image-set.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-bg-image-two-steps.html 0/1
+  - First contentful paint fires for background image only when visible.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-border-image-with-svg.html 0/1
+  - Border image triggers First Contentful Paint.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-border-image.html 0/1
+  - Border image triggers First Contentful Paint.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-broken-image.html 0/1
+  - Broken image should not trigger First Contentful Paint.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-canvas-context.html 0/1
+  - Canvas should count as contentful when context is created: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-gradient.html 0/1
+  - Gradients should not count as contentful: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-ignore-from-subframe.html 0/1 [timeout]
+  - Parent frame should not fire own paint-timing events for subframes.: Test timed out
+paint-timing/fcp-only/fcp-invisible-3d-rotate-descendant.html 0/1
+  - First contentful paint fires due to its ancestor getting rotating into view.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-invisible-3d-rotate.html 0/1
+  - First contentful paint fires due to 3d rotation into view.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-invisible-scale-transition.html 0/1
+  - First contentful paint fires when revealed during transition.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-invisible-scale.html 0/1
+  - First contentful paint fires due to scale becoming positive.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-invisible-text.html 0/1
+  - First contentful paint fires due to pseudo-element becoming visible.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-opacity-descendant.html 0/1
+  - First contentful paint fires due to its ancestor getting positive opacity.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-opacity.html 0/1
+  - First contentful paint fires due to opacity-revealed element.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-out-of-bounds-translate.html 0/1
+  - First contentful paint fires due to transform-based intersection with document.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-out-of-bounds.html 0/1
+  - First contentful paint fires due to intersection with document.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-pseudo-element-display.html 0/1
+  - First contentful paint fires due to pseudo-element text.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-pseudo-element-image.html 0/1
+  - First contentful paint fires due to pseudo-element image.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-pseudo-element-opacity.html 0/1
+  - First contentful paint fires due to pseudo-element getting positive opacity.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-pseudo-element-text.html 0/1
+  - First contentful paint fires due to pseudo-element text.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-pseudo-element-visibility.html 0/1
+  - First contentful paint fires due to pseudo-element becoming visible.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-requires-both-paintable-and-contentful.html 0/1
+  - FCP requires an element that is both paintable and contentful.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-svg.html 0/1
+  - First contentful paint fires when SVG becomes contentful.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-text-input.html 0/1
+  - Text input should become contentful when its value is non-empty: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-typographic-pseudo.html 0/1
+  - First contentful paint fires only when some of the text is visible, considering ::first-letter.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-video-frame.html 0/1
+  - Video should become contentful when first frame is loaded: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-video-poster.html 0/1
+  - Video should become contentful when poster is loaded: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-whitespace.html 0/1
+  - Whitespace should not count as contentful.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/fcp-with-rtl.html 0/1
+  - FCP should fire when coordinates are negative, if within document scrollable area: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/first-contentful-canvas-none.html 0/1
+  - First contentful paint should not fire for canvas type none: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/input-text.html 0/1
+  - Text from a form control triggers First Contentful Paint.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/mask-image.html 0/1
+  - Mask image triggers First Contentful Paint.: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/fcp-only/replaced-content-image.html 1/1
+paint-timing/fcp-only/svg-in-iframe.html 0/1 [timeout]
+  - SVG in an iframe does not trigger FCP in the main frame: Test timed out
+paint-timing/first-contentful-bg-image.html 1/1
+paint-timing/first-contentful-canvas-webgl2.html 1/1
+paint-timing/first-contentful-canvas.html 1/1
+paint-timing/first-contentful-image.html 1/1
+paint-timing/first-contentful-paint.html 0/1
+  - First Paint triggered by non-contentful paint. Image load triggers First Contentful Paint.: assert_equals: No paint entries yet expected 0 but got 2
+paint-timing/first-contentful-svg.html 1/1
+paint-timing/first-image-child.html 1/1
+paint-timing/first-paint-only/child-painting-first-image.html 0/1 [timeout]
+  - Parent frame ignores paint-timing events fired from child image rendering.: Test timed out
+paint-timing/first-paint-only/first-paint-bg-color.html 0/1
+  - First paint fires due to background color. No FCP: assert_equals: There should be no Paint Entry expected 0 but got 2
+paint-timing/first-paint-only/first-paint-only.html 0/1 [error: Uncaught Error: assert_equals: Expected exactly one first-paint entry expected 1 but got 2]
+  - Performance first paint timing entry exists. No first contentful paint.: Test timed out
+paint-timing/first-paint-only/iframe-in-invisible-ancestor.html 0/1
+  - First paint is not reported for an iframe inside an invisible ancestor.: assert_equals: First paint should not be reported for an iframe in an invisible ancestor. expected 0 but got 1
+paint-timing/first-paint-only/sibling-painting-first-image.html 0/1 [timeout]
+  - Frame ignores paint-timing events fired from sibling frame.: Test timed out
+paint-timing/idlharness.window.html 7/20
+  - idl_test setup: promise_test: Unhandled rejection with value: "Timed out waiting for paint event"
+  - PerformancePaintTiming interface object length: assert_equals: wrong value for PerformancePaintTiming.length expected 0 but got 2
+  - PerformancePaintTiming interface: operation toJSON(): assert_own_property: interface prototype object missing non-static operation expected property "toJSON" missing
+  - and 10 more
+paint-timing/paint-visited.html 1/1
+paint-timing/supported-paint-type.window.html 1/2 [timeout]
+  - 'paint' entries should be observable.: Test timed out
+paint-timing/with-lcp/fcp-document-opacity-image.html 0/1
+  - Test that FCP after opacity change is not a larger value than LCP: assert_implements: Largest Contentful Paint isn't supported. undefined
+paint-timing/with-lcp/fcp-document-opacity-text.html 0/1
+  - Test that FCP after opacity change is not a larger value than LCP: assert_implements: Largest Contentful Paint isn't supported. undefined
+paint-timing/with-paint-timing-mixin/paint-timing-mixin-to-json.html 0/1
+  - Paint timing entries should serialize paintTime and presentationTime with toJSON: assert_equals: First contentful paint marked too early.  expected 0 but got 1
+paint-timing/with-paint-timing-mixin/paint-timing-mixin.html 0/1
+  - Paint timing entries should expose paintTime and presentationTime: assert_equals: First contentful paint marked too early.  expected 0 but got 1

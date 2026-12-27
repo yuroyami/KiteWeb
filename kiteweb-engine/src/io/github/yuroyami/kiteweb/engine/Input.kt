@@ -14,19 +14,57 @@ import kotlin.math.*
 internal class Input(private val page: Page) {
     /** Where a point of the view is: the innermost window, the element there, and the place in that window. */
     private class Spot(val window: Window, val element: KiteElement?, val x: Double, val y: Double)
+    /**
+     * The element that a pointer is over, and what is around it as the page shows it. When a script takes elements away, the
+     * nearest one that stays keeps what it knows: it was entered already, but the pointer was not over it.
+     */
+    private class Track {
+        var target: KiteElement? = null
+        var chain: List<KiteElement> = emptyList()
+        var window: Window? = null
+        /** The target, or what is left around it. */
+        val alive: KiteElement? get() = target ?: chain.firstOrNull()
+        /** The same, without what the page does not show any more because the slot around it is gone. */
+        val shown: KiteElement? get() {
+            val w = window ?: return alive
+            return chain.firstOrNull { e -> var n: KiteElement? = e; while (n != null && n !== w.document.documentElement) n = w.styles.tree.flatParent(n); n != null }
+        }
+        fun set(w: Window?, e: KiteElement?) { target = e; window = w; chain = if (e == null || w == null) emptyList() else chainOf(w, e) }
+        fun removed(node: KiteNode) {
+            if (chain.none { it === node || !it.isConnected }) return
+            chain = chain.filter { it.isConnected }; if (target?.isConnected == false) target = null
+        }
+        private fun chainOf(w: Window, e: KiteElement): List<KiteElement> { val l = ArrayList<KiteElement>(); var n: KiteElement? = e; while (n != null) { l.add(n); n = w.styles.tree.flatParent(n) ?: n.parentElement ?: (n.parent as? KiteShadowRoot)?.host }; return l }
+    }
     private inner class Pointer(val id: Int, val device: String) {
-        var over: KiteElement? = null
+        /** Where the pointer events and the mouse events were last. */
+        val over = Track(); val mouseOver = Track()
+        /** Where the events of now go. */
+        val aim = Track()
         var window: Window? = null
         /** The element of the last press, and where that was. */
         var pressed: KiteElement? = null
+        val presses = HashMap<Int, KiteElement?>()
         var downX = 0.0; var downY = 0.0
+        var x = 0.0; var y = 0.0
+        var buttons = 0
+        /** Where the last move was. */
+        var movedX = Double.NaN; var movedY = 0.0
         var hasMoved = false
         var isHeld = false
+        var isPrimary = true
         /** A script said no to the first event, so no mouse events follow. */
         var isQuiet = false
+        /** A script said no to the touch, so no click follows. */
+        var isStopped = false
         var isTouchTaken = false
+        /** Who gets all events of the pointer, and who gets them from the next event on. */
         var captor: KiteElement? = null
         var nextCaptor: KiteElement? = null
+        /** Whether a script chose the captor. A finger always has one. */
+        var isChosen = false
+        /** Where the captor was, after a script took it out of the page. */
+        var lost: Window? = null
         /** Where a selection with the mouse began. */
         var anchor: TextPlace? = null
         var grain = 1
@@ -56,81 +94,105 @@ internal class Input(private val page: Page) {
             // Into the shadow trees, where the events start.
             val inner = w.painting.element(px, py) ?: e?.takeIf { !w.layers.isInert(it) }
             val child = e?.takeIf { it === inner || inner == null }?.let { f -> w.children.firstOrNull { it.frame === f && !it.isClosed } } ?: return Spot(w, inner ?: e, px, py)
-            val c = w.geometry.ready().contentPlace(e) ?: return Spot(w, e, px, py)
-            px -= c.x; py -= c.y; w = child
+            val c = w.geometry.ready().inside(e, px, py, content = true) ?: return Spot(w, e, px, py)
+            px = c.first; py = c.second; w = child
         }
     }
     /** A place of the view in [w]. */
     private fun into(w: Window, x: Double, y: Double): Pair<Double, Double> {
-        var px = x; var py = y; var c: Window? = w
-        while (c != null) { val f = c.frame; val p = c.parent; if (f != null && p != null && !p.isClosed) p.geometry.ready().contentPlace(f)?.let { px -= it.x; py -= it.y }; c = p }
-        return px to py
+        var at = x to y; val path = ArrayList<Window>(); var c: Window? = w
+        while (c != null) { path.add(c); c = c.parent }
+        for (v in path.asReversed()) { val f = v.frame; val p = v.parent; if (f != null && p != null && !p.isClosed) p.geometry.ready().inside(f, at.first, at.second, content = true)?.let { at = it } }
+        return at
     }
 
     // ---- Pointers ----
+
+    /** A script took [node] out of the page. */
+    fun removed(node: KiteNode) {
+        tapped.removed(node)
+        for (p in pointers.values) {
+            p.over.removed(node); p.mouseOver.removed(node); p.aim.removed(node)
+            val c = p.captor
+            if (c != null && !c.isConnected) {
+                p.captor = null; p.lost = page.windows.firstOrNull { it.document === c.ownerDocument }; page.loop.wantFrame()
+            }
+            if (p.nextCaptor?.isConnected == false) { p.nextCaptor = null; p.isChosen = false }
+        }
+    }
 
     fun pointer(m: ToPage.Pointer) {
         val x = m.x.toDouble(); val y = m.y.toDouble()
         lastX = x; lastY = y; lastModifiers = m.modifiers
         val p = pointers.getOrPut(m.id) { Pointer(m.id, m.device) }
+        p.x = x; p.y = y; p.buttons = m.buttons
         val s = spot(x, y) ?: return
         val isTouch = m.device == "touch"
         when (m.kind) {
             "down" -> {
-                p.isQuiet = false; p.hasMoved = false; p.isHeld = false; p.downX = x; p.downY = y
+                val isFirst = p.presses.isEmpty()
+                if (isFirst) { p.isQuiet = false; p.hasMoved = false; p.isHeld = false; p.isStopped = false; p.downX = x; p.downY = y; p.isPrimary = pointers.values.none { it !== p && it.device == p.device && it.presses.isNotEmpty() } }
+                p.presses[m.button] = null; p.movedX = x; p.movedY = y
                 move(p, s, m)
-                if (isTouch) s.element?.let { p.captor = it }
-                p.window = s.window; p.pressed = s.element
-                s.window.styles.states.press(s.element)
-                val go = pointerEvent(p, s, "pointerdown", m, cancelable = true)
+                if (isTouch) { p.nextCaptor = s.element; p.isChosen = false }
+                if (isFirst) { p.window = s.window; p.pressed = s.element; s.window.styles.states.press(s.element) }
+                val go = pointerEvent(p, s.window, s.element, s.x, s.y, if (isFirst) "pointerdown" else "pointermove", m)
                 for (w in page.windows.toList()) if (!w.isClosed) if (w === s.window) w.layers.pressed(s.element, s.x, s.y) else w.layers.pressed(null, 0.0, 0.0)
+                val e = p.aim.shown
                 if (isTouch) {
                     val first = touch("touchstart", s.window, s.element, p, m)
-                    p.isQuiet = !go || !first; p.isTouchTaken = !first
+                    p.isQuiet = !go; p.isStopped = !first; p.isTouchTaken = !first
                     page.host.send(FromPage.Touched(m.id, !first))
                 } else {
-                    p.isQuiet = !go
-                    if (go) press(p, s, m)
+                    if (isFirst) p.isQuiet = !go
+                    p.presses[m.button] = e
+                    if (!p.isQuiet) press(p, Spot(s.window, e, s.x, s.y), m) else touchedAt = page.now()
+                    if (m.button == 2 && e?.isConnected == true && pointerLike(s.window, e, "contextmenu", m, s.x, s.y)) menu(s)
                 }
             }
             "move" -> {
                 if (abs(x - p.downX) > 10 || abs(y - p.downY) > 10) p.hasMoved = true
                 move(p, s, m)
-                val t = p.captor?.takeIf { it.isConnected }
-                val w = if (t != null) p.window ?: s.window else s.window
-                val at = if (w === s.window) s else into(w, x, y).let { Spot(w, t, it.first, it.second) }
-                pointerEvent(p, at, "pointermove", m, cancelable = true)
-                if (isTouch) { if (p.pressed != null) { val free = touch("touchmove", w, p.pressed, p, m); if (!p.isTouchTaken) { p.isTouchTaken = !free; page.host.send(FromPage.Touched(m.id, !free)) } } }
-                else { mouseEvent(at.window, t ?: at.element, "mousemove", m, at.x, at.y); if (m.buttons and 1 != 0) drag(p, m) }
+                val at = caught(p, s, x, y)
+                stepX = if (p.movedX.isNaN()) 0.0 else x - p.movedX; stepY = if (p.movedX.isNaN()) 0.0 else y - p.movedY; p.movedX = x; p.movedY = y
+                pointerEvent(p, at.window, at.element, at.x, at.y, "pointermove", m)
+                if (isTouch) { if (p.pressed != null) { val free = touch("touchmove", p.window ?: s.window, p.pressed, p, m); if (!p.isTouchTaken) { p.isTouchTaken = !free; page.host.send(FromPage.Touched(m.id, !free)) } } }
+                else { if (!p.isQuiet) mouseEvent(at.window, p.aim.shown, "mousemove", m, at.x, at.y); if (m.buttons and 1 != 0) drag(p, m) }
+                stepX = 0.0; stepY = 0.0
                 if (isTouch) p.slider?.let { slide(it, x, y) }
                 look(s)
             }
             "up" -> {
                 val w = p.window ?: s.window
-                val (wx, wy) = into(w, x, y)
-                val t = p.captor?.takeIf { it.isConnected }
-                if (m.buttons == 0 && (!p.hasMoved || !isTouch)) for (v in page.windows.toList()) if (!v.isClosed) if (v === s.window) v.layers.released(if (p.hasCapture) t ?: s.element else s.element, s.x, s.y) else v.layers.released(null, 0.0, 0.0)
-                pointerEvent(p, Spot(w, t ?: s.element, wx, wy), "pointerup", m, cancelable = true)
-                release(p)
+                val isLast = isTouch || m.buttons == 0
+                if (!isTouch || p.over.target == null || p.captor !== p.nextCaptor) move(p, s, m)
+                val at = caught(p, s, x, y)
+                if (isLast && (!p.hasMoved || !isTouch)) for (v in page.windows.toList()) if (!v.isClosed) if (v === at.window) v.layers.released(at.element, at.x, at.y) else v.layers.released(null, 0.0, 0.0)
+                val wasChosen = p.isChosen && p.captor != null
+                pointerEvent(p, at.window, at.element, at.x, at.y, if (isLast) "pointerup" else "pointermove", m)
+                val e = p.aim.shown
                 if (isTouch) {
+                    p.presses.clear()
+                    release(p); leave(p, m)
                     val free = touch("touchend", w, p.pressed, p, m)
                     pointers.remove(m.id)
-                    leave(p, s.window, m)
-                    val isTap = free && !p.isQuiet && !p.hasMoved && !p.isHeld && m.clicks > 0
-                    if (isTap) tap(p, s, m)
+                    val isTap = free && !p.isStopped && !p.hasMoved && !p.isHeld && m.clicks > 0
+                    if (isTap) tap(p, if (wasChosen) at else Spot(s.window, p.pressed?.takeIf { it.isConnected && it === s.element } ?: e?.takeIf { it.isConnected } ?: s.element, s.x, s.y), m, if (wasChosen) at.element else null)
                     p.slider?.let { settled(w, it) }; p.slider = null
                 } else {
-                    if (!p.isQuiet) mouseEvent(s.window, t ?: s.element, "mouseup", m, s.x, s.y)
+                    val down = p.presses.remove(m.button)
+                    if (isLast) p.presses.clear()
+                    if (!p.isQuiet) mouseEvent(at.window, e, "mouseup", m, at.x, at.y)
+                    if (isLast) { release(p); if (wasChosen) spot(x, y)?.let { move(p, it, m) } }
                     p.slider?.let { settled(w, it) }; p.slider = null
                     p.anchor = null
-                    val e = common(p.pressed, s.element)
-                    if (e != null && w === s.window) {
-                        if (m.button == 0) { touchedAt = page.now(); click(w, e, m, s.x, s.y); if (m.clicks % 2 == 0 && m.clicks > 0) mouseEvent(w, e, "dblclick", m, s.x, s.y) }
-                        else { pointerLike(w, e, "auxclick", m, s.x, s.y); if (m.button == 1) middle(w, e) }
+                    val c = if (wasChosen) at.element?.takeIf { it.isConnected } else common(down, e)
+                    if (c != null && at.window === w) {
+                        if (m.button == 0) { touchedAt = page.now(); click(w, c, m, at.x, at.y); if (m.clicks % 2 == 0 && m.clicks > 0 && c.isConnected) mouseEvent(w, c, "dblclick", m, at.x, at.y) }
+                        else { pointerLike(w, c, "auxclick", m, at.x, at.y); if (m.button == 1) middle(w, c) }
                     }
                 }
-                p.pressed = null
-                w.styles.states.press(null)
+                if (isLast) { p.pressed = null; w.styles.states.press(null) }
             }
             // A finger that stays, or the right button of a mouse.
             "hold" -> {
@@ -141,68 +203,92 @@ internal class Input(private val page: Page) {
             }
             "cancel" -> {
                 val w = p.window ?: s.window
-                pointerEvent(p, Spot(w, p.captor?.takeIf { it.isConnected } ?: s.element, s.x, s.y), "pointercancel", m)
+                val at = caught(p, s, x, y)
+                pointerEvent(p, at.window, at.element, 0.0, 0.0, "pointercancel", ToPage.Pointer("cancel", m.id, m.device, 0f, 0f, 0, 0, 0f, m.modifiers, 0))
+                p.presses.clear(); release(p); leave(p, m)
                 if (isTouch && p.pressed != null) touch("touchcancel", w, p.pressed, p, m)
-                release(p); pointers.remove(m.id); leave(p, w, m)
+                pointers.remove(m.id)
                 w.styles.states.press(null)
             }
-            "leave" -> { leave(p, p.window ?: s.window, m); pointers.remove(m.id); cursor = "" }
+            "leave" -> { if (p.presses.isEmpty()) { leave(p, m); pointers.remove(m.id) }; cursor = "" }
         }
         page.top?.document?.changed()
     }
-    private fun release(p: Pointer) { val c = p.captor; p.captor = null; p.nextCaptor = null; if (c != null && p.hasCapture && c.isConnected) p.window?.let { w -> capture(w, c, p, "lostpointercapture") }; p.hasCapture = false }
-    private val captured = HashSet<Int>()
-    private var Pointer.hasCapture: Boolean get() = id in captured; set(v) { if (v) captured.add(id) else captured.remove(id) }
+    /** The place of an event with the element that caught the pointer, if one did. */
+    private fun caught(p: Pointer, s: Spot, x: Double, y: Double): Spot {
+        // A mouse that was pressed in a window in the page belongs to it until the button comes up.
+        val from = p.window
+        if (p.captor == null && p.presses.isNotEmpty() && from != null && from !== s.window && !from.isClosed) return into(from, x, y).let { (a, b) -> Spot(from, from.painting.element(a, b) ?: from.document.documentElement, a, b) }
+        val c = p.captor?.takeIf { it.isConnected } ?: return s
+        val w = page.windows.firstOrNull { it.document === c.ownerDocument && !it.isClosed } ?: return s
+        return if (w === s.window) Spot(w, c, s.x, s.y) else into(w, x, y).let { Spot(w, c, it.first, it.second) }
+    }
+    private fun release(p: Pointer) { p.nextCaptor = null; settle(p); p.isChosen = false }
+    private var stepX = 0.0; private var stepY = 0.0
+    /** What a script wanted about catching the pointer becomes true before the next event. [between] tells the elements that the pointer is with another one. */
+    private inline fun settle(p: Pointer, between: () -> Unit = {}) {
+        p.lost?.let { p.lost = null; capture(it, it.document, p, "lostpointercapture") }
+        val old = p.captor; val new = p.nextCaptor
+        if (old === new) { between(); return }
+        p.captor = new
+        if (old != null) page.windows.firstOrNull { it.document === old.ownerDocument }?.let { capture(it, if (old.isConnected) old else it.document, p, "lostpointercapture") }
+        between()
+        if (new != null && p.captor === new) page.windows.firstOrNull { it.document === new.ownerDocument }?.let { capture(it, new, p, "gotpointercapture") }
+    }
 
     fun setCapture(e: KiteElement, id: Int) {
         val p = pointers[id] ?: throw ScriptError("NotFoundError", "No active pointer with the given id is found.")
         if (!e.isConnected) throw ScriptError("InvalidStateError", "The element is not in a document.")
-        if (p.pressed == null) return
-        val old = p.captor; val w = e.ownerDocument.let { d -> page.windows.firstOrNull { it.document === d } } ?: return
-        if (p.hasCapture && old != null && old !== e) page.loop.post { capture(w, old, p, "lostpointercapture") }
-        p.captor = e; p.hasCapture = true
-        page.loop.post { capture(w, e, p, "gotpointercapture") }
+        if (p.presses.isEmpty() || p.window?.document !== e.ownerDocument) return
+        p.nextCaptor = e; p.isChosen = true
     }
     fun releaseCapture(e: KiteElement, id: Int) {
         val p = pointers[id] ?: throw ScriptError("NotFoundError", "No active pointer with the given id is found.")
-        if (p.captor === e && p.hasCapture) { p.captor = null; p.hasCapture = false; page.windows.firstOrNull { it.document === e.ownerDocument }?.let { w -> page.loop.post { capture(w, e, p, "lostpointercapture") } } }
+        if (p.nextCaptor === e) { p.nextCaptor = null; p.isChosen = false }
     }
-    fun hasCapture(e: KiteElement, id: Int): Boolean = pointers[id]?.let { it.captor === e && it.hasCapture } == true
-    private fun capture(w: Window, e: KiteElement, p: Pointer, name: String) { if (!w.isClosed && e.isConnected) w.mouse(e, "PointerEvent", name, "{\"bubbles\":true,\"composed\":true,\"pointerId\":${p.id},\"pointerType\":${json(p.device)}}", null) }
+    fun hasCapture(e: KiteElement, id: Int): Boolean = pointers[id]?.nextCaptor === e
+    private fun capture(w: Window, e: KiteNode, p: Pointer, name: String) {
+        if (w.isClosed || !e.isConnected || !w.hears(name)) return
+        val (x, y) = into(w, lastX, lastY)
+        w.mouse(e, "PointerEvent", name, details(ToPage.Pointer("move", p.id, p.device, lastX.toFloat(), lastY.toFloat(), 0, if (p.presses.isEmpty()) 0 else 1, 0f, lastModifiers, 0), x, y, true, false, button = if (p.device == "touch") 0 else -1), null)
+    }
 
     /** Tells the elements that the pointer left and entered. */
     private fun move(p: Pointer, s: Spot, m: ToPage.Pointer) {
-        val target = p.captor?.takeIf { it.isConnected && p.hasCapture } ?: s.element
-        val old = p.over; val oldWindow = p.window
-        if (m.device != "touch" || m.kind == "down") hover(s)
-        if (target === old) return
-        val w = s.window
-        p.over = target
-        if (old != null && oldWindow != null && !oldWindow.isClosed && old.isConnected) {
-            val (x, y) = into(oldWindow, m.x.toDouble(), m.y.toDouble()); val r = target.takeIf { oldWindow === w }
-            boundary(oldWindow, old, r, false, m, x, y)
+        settle(p) {
+            val at = caught(p, s, m.x.toDouble(), m.y.toDouble())
+            if (m.device != "touch" || m.kind == "down") hover(at)
+            cross(p.over, "pointer", at, m)
+            if (m.device != "touch") cross(p.mouseOver, "mouse", at, m)
         }
-        if (p.pressed == null) p.window = w
-        if (target != null) boundary(w, target, old.takeIf { oldWindow === w && it?.isConnected == true }, true, m, s.x, s.y)
+        if (p.presses.isEmpty()) p.window = s.window
     }
-    private fun leave(p: Pointer, w: Window, m: ToPage.Pointer) {
-        val old = p.over; p.over = null
-        val (x, y) = into(w, m.x.toDouble(), m.y.toDouble())
-        if (old != null && old.isConnected && !w.isClosed) boundary(w, old, null, false, m, x, y)
-        if (m.device != "touch") for (v in page.windows) v.styles.states.hover(null)
+    private fun leave(p: Pointer, m: ToPage.Pointer) {
+        cross(p.over, "pointer", null, m)
+        if (m.device != "touch") { cross(p.mouseOver, "mouse", null, m); for (v in page.windows) v.styles.states.hover(null) }
     }
-    private fun boundary(w: Window, e: KiteElement, other: KiteElement?, isIn: Boolean, m: ToPage.Pointer, x: Double, y: Double) {
-        val hears = listOf("over", "out", "enter", "leave").any { w.hears("pointer$it") || w.hears("mouse$it") }
-        if (!hears) return
-        val chain = ArrayList<KiteElement>(); var n: KiteElement? = e
-        while (n != null) { chain.add(n); n = w.styles.tree.flatParent(n) ?: n.parentElement }
-        val around = HashSet<KiteElement>(); n = other
-        while (n != null) { around.add(n); n = w.styles.tree.flatParent(n) ?: n.parentElement }
-        val own = chain.filter { it !in around }
-        for (cls in if (m.device == "touch") listOf("pointer") else listOf("pointer", "mouse")) {
-            val kind = if (cls == "pointer") "PointerEvent" else "MouseEvent"
-            fun fire(t: KiteElement, name: String, bubbles: Boolean) { if (t.isConnected && w.hears(name)) w.mouse(t, kind, name, details(m, x, y, bubbles, bubbles, m.buttons, if (cls == "pointer") -1 else 0), other) }
-            if (isIn) { fire(e, "${cls}over", true); for (t in own.asReversed()) fire(t, "${cls}enter", false) } else { fire(e, "${cls}out", true); for (t in own) fire(t, "${cls}leave", false) }
+    /** Brings [t] to the element of [to], with the events of its class on both sides. */
+    private fun cross(t: Track, cls: String, to: Spot?, m: ToPage.Pointer) {
+        val w = to?.window; val e = to?.element?.takeIf { it.isConnected }
+        val old = t.target; val oldChain = t.chain; val oldWindow = t.window
+        if (e === old && (e != null || oldChain.isEmpty())) return
+        t.set(w, e)
+        val new = t.chain
+        val kind = if (cls == "pointer") "PointerEvent" else "MouseEvent"
+        fun fire(v: Window, x: Double, y: Double, target: KiteElement, name: String, bubbles: Boolean, other: KiteElement?) {
+            if (target.isConnected && !v.isClosed && v.hears(name)) v.mouse(target, kind, name, details(m, x, y, bubbles, bubbles, m.buttons, if (cls == "pointer" && m.device != "touch") -1 else 0), other)
+        }
+        if (oldWindow != null && !oldWindow.isClosed && (old != null || oldChain.isNotEmpty())) {
+            val (x, y) = into(oldWindow, m.x.toDouble(), m.y.toDouble()); val other = if (oldWindow === w) e else null
+            if (old != null) fire(oldWindow, x, y, old, "${cls}out", true, other)
+            val stay = if (oldWindow === w) new.toHashSet() else emptySet()
+            for (n in oldChain) if (n !in stay) fire(oldWindow, x, y, n, "${cls}leave", false, other)
+        }
+        if (w != null && e != null) {
+            val other = if (oldWindow === w) old?.takeIf { it.isConnected } else null
+            fire(w, to.x, to.y, e, "${cls}over", true, other)
+            val were = if (oldWindow === w) oldChain.toHashSet() else emptySet()
+            for (n in new.asReversed()) if (n !in were) fire(w, to.x, to.y, n, "${cls}enter", false, other)
         }
     }
     private fun hover(s: Spot) { for (w in page.windows) if (!w.isClosed) w.styles.states.hover(if (w === s.window) s.element else s.window.frameIn(w)) }
@@ -210,13 +296,15 @@ internal class Input(private val page: Page) {
 
     private fun details(m: ToPage.Pointer, x: Double, y: Double, bubbles: Boolean, cancelable: Boolean, buttons: Int = m.buttons, button: Int = m.button, detail: Int = 0): String =
         "{\"bubbles\":$bubbles,\"cancelable\":$cancelable,\"composed\":$bubbles,\"clientX\":$x,\"clientY\":$y,\"screenX\":${m.x},\"screenY\":${m.y},\"button\":$button,\"buttons\":$buttons,\"detail\":$detail," +
-            "\"pointerId\":${m.id},\"pointerType\":${json(m.device)},\"isPrimary\":${pointers.values.none { it.device == m.device && it.id < m.id }},\"pressure\":${if (buttons != 0 && m.pressure == 0f) 0.5f else m.pressure},\"width\":${if (m.device == "touch") 20 else 1},\"height\":${if (m.device == "touch") 20 else 1}," + modifiers(m.modifiers) + "}"
+            "\"pointerId\":${m.id},\"pointerType\":${json(m.device)},\"isPrimary\":${pointers[m.id]?.isPrimary ?: true},\"pressure\":${if (buttons != 0 && m.pressure == 0f) 0.5f else m.pressure},\"width\":${if (m.device == "touch" && buttons != 0) 20 else 1},\"height\":${if (m.device == "touch" && buttons != 0) 20 else 1},\"movementX\":$stepX,\"movementY\":$stepY," + modifiers(m.modifiers) + "}"
     private fun modifiers(m: Int) = "\"shiftKey\":${m and 1 != 0},\"ctrlKey\":${m and 2 != 0},\"altKey\":${m and 4 != 0},\"metaKey\":${m and 8 != 0}"
 
-    private fun pointerEvent(p: Pointer, s: Spot, name: String, m: ToPage.Pointer, cancelable: Boolean = false): Boolean {
-        val e = p.captor?.takeIf { it.isConnected } ?: s.element ?: return true
-        if (!s.window.hears(name)) return true
-        return s.window.mouse(e, "PointerEvent", name, details(m, s.x, s.y, true, cancelable, button = if (name == "pointermove") -1 else m.button), null)
+    /** Sends a pointer event to [e], which is the target of the mouse events after it too, or what is around it when a script takes it away. */
+    private fun pointerEvent(p: Pointer, w: Window, e: KiteElement?, x: Double, y: Double, name: String, m: ToPage.Pointer): Boolean {
+        p.aim.set(w, e?.takeIf { it.isConnected } ?: (if (p.device == "touch") p.over else p.mouseOver).takeIf { it.window === w }?.alive)
+        val t = p.aim.target ?: return true
+        if (!w.hears(name)) return true
+        return w.mouse(t, "PointerEvent", name, details(m, x, y, true, name != "pointercancel", button = if (m.kind == "move") -1 else m.button), null)
     }
     private fun pointerLike(w: Window, e: KiteElement?, name: String, m: ToPage.Pointer, x: Double, y: Double): Boolean = e == null || !w.hears(name) || w.mouse(e, "PointerEvent", name, details(m, x, y, true, true, detail = m.clicks), null)
     private fun mouseEvent(w: Window, e: KiteElement?, name: String, m: ToPage.Pointer, x: Double, y: Double): Boolean {
@@ -255,16 +343,26 @@ internal class Input(private val page: Page) {
                 } else if (!isDisabled(e)) s.window.selection.let { if (it.shown?.isCollapsed == false) it.take(null) }
             }
         }
-        if (m.button == 2) { if (pointerLike(s.window, e, "contextmenu", m, s.x, s.y)) menu(s) }
     }
-    private fun tap(p: Pointer, s: Spot, m: ToPage.Pointer) {
+    /** Where the mouse is that a page sees when a finger taps. */
+    private val tapped = Track()
+    private fun tap(p: Pointer, s: Spot, m: ToPage.Pointer, captor: KiteElement? = null) {
         touchedAt = page.now()
         val e = s.element ?: return
         if (!e.isConnected) return
         val w = s.window
         val down = ToPage.Pointer("down", m.id, "mouse", m.x, m.y, 0, 1, m.pressure, m.modifiers, m.clicks); val up = ToPage.Pointer("up", m.id, "mouse", m.x, m.y, 0, 0, 0f, m.modifiers, m.clicks)
-        mouseEvent(w, e, "mousemove", up, s.x, s.y)
-        val free = mouseEvent(w, e, "mousedown", down, s.x, s.y)
+        // The mouse of the taps before is still where it was.
+        val t = tapped
+        fun mouse(name: String, of: ToPage.Pointer): Boolean {
+            if (p.isQuiet) return true
+            if (t.target?.isConnected != true) (if (captor != null) s else spot(p.x, p.y) ?: s).let { cross(t, "mouse", it, of) }
+            return mouseEvent(w, t.shown, name, of, s.x, s.y)
+        }
+        if (p.isQuiet) t.set(w, e) else cross(t, "mouse", s, up)
+        mouse("mousemove", up)
+        val pressed = t.shown
+        val free = mouse("mousedown", down)
         if (free && e.isConnected) {
             focusAt(w, e)
             val field = field(e)
@@ -272,8 +370,8 @@ internal class Input(private val page: Page) {
             else if (w.selection.shown?.isCollapsed == false) w.selection.take(null)
             around(e) { it.isHtml("input") && typeOfInput(it) == "range" && !isDisabled(it) }?.let { slide(it, m.x.toDouble(), m.y.toDouble()); settled(w, it) }
         }
-        mouseEvent(w, e, "mouseup", up, s.x, s.y)
-        if (e.isConnected) click(w, e, m, s.x, s.y)
+        mouse("mouseup", up)
+        (captor?.takeIf { it.isConnected } ?: common(pressed, t.shown))?.let { click(w, it, m, s.x, s.y) }
         if (m.clicks == 2 && e.isConnected) mouseEvent(w, e, "dblclick", up, s.x, s.y)
     }
     /** A whole click of a screen reader, which has no place of its own. */
@@ -300,7 +398,7 @@ internal class Input(private val page: Page) {
     /** Clicks on [e], and does what a link or a button does. */
     fun click(w: Window, e: KiteElement, m: ToPage.Pointer?, x: Double, y: Double) {
         if (isDisabled(e)) return
-        val init = if (m != null) details(m, x, y, true, true, 0, 0, max(1, m.clicks)) else "{\"bubbles\":true,\"cancelable\":true,\"composed\":true,\"detail\":0,\"pointerId\":-1}"
+        val init = if (m != null) details(m, floor(x), floor(y), true, true, 0, 0, max(1, m.clicks)) else "{\"bubbles\":true,\"cancelable\":true,\"composed\":true,\"detail\":0,\"pointerId\":-1}"
         page.clickModifiers = m?.modifiers ?: 0; page.isPerson = true
         try {
             if (w.realm < 0) { val a = w.activationTarget(e, true); if (a != null) { val before = w.preActivate(a); w.activate(a, before, false) } }
@@ -372,13 +470,15 @@ internal class Input(private val page: Page) {
 
     private fun slide(e: KiteElement, x: Double, y: Double) {
         val w = page.windows.firstOrNull { it.document === e.ownerDocument } ?: return
-        val (px, _) = into(w, x, y)
-        val c = w.geometry.ready().contentPlace(e) ?: return
+        val l = w.geometry.ready(); val (px, py) = into(w, x, y).let { l.inside(e, it.first, it.second, content = true) } ?: return
+        val c = l.contentBox(e) ?: return
+        val s = w.styles.tree.shown(e); val isUpright = s?.word(P.WRITING_MODE)?.startsWith("horizontal") == false
+        val at = if (isUpright) py else px; val size = if (isUpright) c.height else c.width
         fun n(a: String, d: Double) = e.attribute(a)?.toDoubleOrNull() ?: d
         val lo = n("min", 0.0); val hi = max(lo, n("max", 100.0))
-        val knob = min(16.0, c.width)
-        var part = if (c.width > knob) ((px - c.x - knob / 2) / (c.width - knob)).coerceIn(0.0, 1.0) else 0.0
-        if (w.styles.tree.shown(e)?.word(P.DIRECTION) == "rtl") part = 1 - part
+        val knob = min(16.0, size)
+        var part = if (size > knob) ((at - knob / 2) / (size - knob)).coerceIn(0.0, 1.0) else 0.0
+        if (s?.word(P.DIRECTION) == "rtl") part = 1 - part
         val old = valueOf(e)
         setValue(e, numberText(lo + (hi - lo) * part)); e.more.isEdited = true
         if (valueOf(e) != old) { e.more.valueBefore = e.more.valueBefore ?: old; w.fire(e, "input", bubbles = true) }
@@ -437,12 +537,12 @@ internal class Input(private val page: Page) {
 
     /** The pointer stays where it is while the page moves under it. */
     fun lookAgain() {
-        val p = pointers.values.firstOrNull { it.device == "mouse" } ?: return
-        if (p.pressed != null) return
-        val s = spot(lastX, lastY) ?: return
-        if (s.element === p.over) return
-        val m = ToPage.Pointer("move", p.id, "mouse", lastX.toFloat(), lastY.toFloat(), 0, 0, 0f, lastModifiers, 0)
-        move(p, s, m); look(s)
+        for (p in pointers.values.toList()) if (p.lost != null) settle(p)
+        for (p in pointers.values.toList()) if (p.device != "touch") {
+            val s = spot(p.x, p.y) ?: continue
+            if (p.captor != null || p.nextCaptor != null || s.element === p.over.target && s.element === p.mouseOver.target) continue
+            move(p, s, ToPage.Pointer("move", p.id, p.device, p.x.toFloat(), p.y.toFloat(), 0, p.buttons, 0f, lastModifiers, 0)); look(s)
+        }
     }
     private fun look(s: Spot) {
         val e = s.element
@@ -456,6 +556,7 @@ internal class Input(private val page: Page) {
 
     private var spacePressed: KiteElement? = null
     fun key(m: ToPage.Key) {
+        lastModifiers = m.modifiers
         val w = keyWindow ?: return
         val target = w.focused?.takeIf { it.isConnected } ?: w.document.body ?: w.document.documentElement ?: return
         val location = when { m.code.startsWith("Numpad") -> 3; m.code.endsWith("Left") && !m.code.startsWith("Arrow") && !m.code.startsWith("Bracket") -> 1; m.code.endsWith("Right") && !m.code.startsWith("Arrow") && !m.code.startsWith("Bracket") -> 2; else -> 0 }
@@ -619,7 +720,7 @@ internal class Input(private val page: Page) {
 }
 
 /** Fires an event of a pointer or a key. False when a listener said no. */
-internal fun Window.mouse(e: KiteElement, kind: String, name: String, init: String, related: KiteElement?): Boolean = realm < 0 || call("pointed", e, kind, name, ScriptJson(init), related) != false
+internal fun Window.mouse(e: KiteNode, kind: String, name: String, init: String, related: KiteElement?): Boolean = realm < 0 || call("pointed", e, kind, name, ScriptJson(init), related) != false
 
 internal fun Behaviours.input() {
     on<KiteElement>("Element.setPointerCapture") { e, c -> page.input.setCapture(e, c.int(0)); Undefined }

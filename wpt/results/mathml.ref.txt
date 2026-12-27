@@ -1,0 +1,279 @@
+# mathml, reference tests: 129 of 277 look the same as their reference.
+# Made by RefTest.
+FAIL mathml/presentation-markup/direction/direction-006.html [5000 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/direction/direction-007.html
+ok   mathml/presentation-markup/direction/direction-008.html
+ok   mathml/presentation-markup/direction/direction-010.html
+FAIL mathml/presentation-markup/direction/direction-mpadded.html [100 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/direction/direction-overall-002.html
+ok   mathml/presentation-markup/direction/direction-overall-003.html
+FAIL mathml/presentation-markup/direction/direction-overall.html [100 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/direction/direction-token.html
+FAIL mathml/presentation-markup/fractions/frac-bar-001.html [22600 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-bar-002.html [22600 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-bar-003.html [22600 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-color-001.html [looks like frac-color-001-notref.html]
+FAIL mathml/presentation-markup/fractions/frac-color-002.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-created-dynamically-2.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-created-dynamically-3.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-created-dynamically-4.html [605 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-created-dynamically.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-default-padding.html [100 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/fractions/frac-invalid-2.html
+ok   mathml/presentation-markup/fractions/frac-invalid-3.html
+ok   mathml/presentation-markup/fractions/frac-invalid.html
+FAIL mathml/presentation-markup/fractions/frac-linethickness-001.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-linethickness-003.html [looks like frac-linethickness-003-notref.html]
+FAIL mathml/presentation-markup/fractions/frac-linethickness-004.html [100 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/fractions/frac-linethickness-005.html
+ok   mathml/presentation-markup/fractions/frac-linethickness-006.html
+ok   mathml/presentation-markup/fractions/frac-linethickness-007.html
+ok   mathml/presentation-markup/fractions/frac-linethickness-008.html
+FAIL mathml/presentation-markup/fractions/frac-mrow-001.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-numalign-denomalign-001.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-parameters-gap-001.html [12176 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-parameters-gap-002.html [12176 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-parameters-gap-003.html [12176 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-parameters-gap-004.html [12176 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-parameters-gap-005.html [12176 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-parameters-gap-006.html [12176 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-rendering-from-in-flow.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/fractions/frac-visibility-001.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/menclose/legacy-menclose-radical-notation.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/mpadded/mpadded-010.html [10000 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/mpadded/mpadded-011.html [10000 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/mpadded/mpadded-012.html [10000 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/mpadded/mpadded-013.html [5000 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/mpadded/mpadded-percentage-001.html
+ok   mathml/presentation-markup/mrow/dynamic-mrow-like-001.html
+FAIL mathml/presentation-markup/mrow/legacy-mfenced-element-001.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/mrow/legacy-mrow-like-elements-002.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/mrow/mrow-painting-order.html [13500 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/mrow/semantics-001.html
+ok   mathml/presentation-markup/mrow/semantics-002.html
+ok   mathml/presentation-markup/mrow/semantics-003.html
+ok   mathml/presentation-markup/mrow/semantics-004.html
+ok   mathml/presentation-markup/mrow/semantics-005.html
+FAIL mathml/presentation-markup/operators/embellished-op-1-2.html [looks like embellished-op-1-2-ref.html]
+FAIL mathml/presentation-markup/operators/embellished-op-1-3.html [looks like embellished-op-1-3-ref.html]
+FAIL mathml/presentation-markup/operators/embellished-op-1-4.html [looks like embellished-op-1-4-ref.html]
+FAIL mathml/presentation-markup/operators/embellished-op-1-5.html [looks like embellished-op-1-5-ref.html]
+FAIL mathml/presentation-markup/operators/embellished-op-2-1.html [looks like embellished-op-2-1-ref.html]
+FAIL mathml/presentation-markup/operators/embellished-op-2-2.html [looks like embellished-op-2-2-ref.html]
+ok   mathml/presentation-markup/operators/embellished-op-2-3.html
+FAIL mathml/presentation-markup/operators/embellished-op-2-4.html [looks like embellished-op-2-4-ref.html]
+FAIL mathml/presentation-markup/operators/embellished-op-3-2.html [looks like embellished-op-3-2-ref.html]
+FAIL mathml/presentation-markup/operators/embellished-op-3-3.html [looks like embellished-op-3-3-ref.html]
+FAIL mathml/presentation-markup/operators/embellished-op-3-4.html [looks like embellished-op-3-4-ref.html]
+FAIL mathml/presentation-markup/operators/embellished-op-3-5.html [looks like embellished-op-3-5-ref.html]
+FAIL mathml/presentation-markup/operators/embellished-op-4-1.html [648 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/operators/embellished-op-4-2.html
+ok   mathml/presentation-markup/operators/embellished-op-4-3.html
+ok   mathml/presentation-markup/operators/embellished-op-5-1.html
+ok   mathml/presentation-markup/operators/embellished-op-5-2.html
+FAIL mathml/presentation-markup/operators/embellished-operator-dynamic-001.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/operators/mo-boolean-attributes-case-insensitive.html [100 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/operators/mo-dynamic-mozilla-347348.xhtml
+FAIL mathml/presentation-markup/operators/mo-fallback-font.html [254 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/operators/mo-form-dynamic-002.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/operators/mo-form-dynamic.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/operators/mo-form-fallback.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/operators/mo-form-minus-plus.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/operators/mo-form.html [100 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/operators/mo-invisibleoperators-2.html
+FAIL mathml/presentation-markup/operators/mo-invisibleoperators.html [342 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/operators/mo-lspace-rspace-2.html
+ok   mathml/presentation-markup/operators/mo-lspace-rspace-3.html
+ok   mathml/presentation-markup/operators/mo-lspace-rspace-4.html
+FAIL mathml/presentation-markup/operators/mo-lspace-rspace-dynamic.html [100 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/operators/mo-lspace-rspace.html
+FAIL mathml/presentation-markup/operators/mo-movablelimits-and-embellished-operator.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/operators/mo-movablelimits-default.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/operators/mo-movablelimits-dynamic.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/operators/mo-movablelimits-from-in-flow.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/operators/mo-movablelimits.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/operators/mo-not-in-dictionary-lspace-rspace.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/operators/mo-not-in-dictionary-movablelimits.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/operators/mo-paint-lspace-rspace.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/operators/mo-single-char-and-children.html [100 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/operators/munderover-accent-dynamic-001.html
+ok   mathml/presentation-markup/operators/munderover-accentunder-dynamic-001.html
+ok   mathml/presentation-markup/operators/non-spacing-accent-1.xhtml
+FAIL mathml/presentation-markup/operators/op-dict-1.html [looks like op-dict-1-notref.html]
+ok   mathml/presentation-markup/operators/op-dict-12.html
+FAIL mathml/presentation-markup/operators/op-dict-13.html [looks like op-dict-13-notref.html]
+ok   mathml/presentation-markup/operators/op-dict-2.html
+FAIL mathml/presentation-markup/operators/op-dict-3.html [looks like op-dict-3-notref.html]
+ok   mathml/presentation-markup/operators/op-dict-4.html
+FAIL mathml/presentation-markup/operators/op-dict-5.html [looks like op-dict-5-notref.html]
+ok   mathml/presentation-markup/operators/op-dict-6.html
+FAIL mathml/presentation-markup/operators/op-dict-7.html [looks like op-dict-7-notref.html]
+ok   mathml/presentation-markup/operators/op-dict-8.html
+FAIL mathml/presentation-markup/operators/op-dict-9.html [looks like op-dict-9-notref.html]
+FAIL mathml/presentation-markup/operators/operator-dictionary-arabic-001.html [100 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/operators/operator-dictionary-arabic-002.html
+FAIL mathml/presentation-markup/operators/operator-dictionary-empty-and-three-chars.html [100 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/operators/painting-stretchy-operator-001.html
+FAIL mathml/presentation-markup/operators/painting-stretchy-operator-002.html [4475 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/operators/stretchy-underbar-1.xhtml
+FAIL mathml/presentation-markup/radicals/dynamic-radical-abspos-child-move.html [still waits]
+FAIL mathml/presentation-markup/radicals/dynamic-radical-paint-invalidation-001.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/radicals/empty-msqrt.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/radicals/radical-rendering-from-in-flow.html [100 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/scripts/mmultiscript-001.html
+ok   mathml/presentation-markup/scripts/mmultiscript-002.html
+ok   mathml/presentation-markup/scripts/mmultiscript-003.html
+ok   mathml/presentation-markup/scripts/mover-accent-dynamic-change.html
+FAIL mathml/presentation-markup/scripts/mprescripts-001.html [100 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/scripts/munder-mover-align-accent-false.html
+ok   mathml/presentation-markup/scripts/munder-mover-align-accent-true.html
+FAIL mathml/presentation-markup/scripts/munderover-align-accent-false.html [916 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/scripts/munderover-align-accent-true.html [916 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/scripts/none-001.html [100 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/scripts/none-002.html
+ok   mathml/presentation-markup/scripts/stretchy-mover-1a.html
+ok   mathml/presentation-markup/scripts/stretchy-mover-1b.html
+ok   mathml/presentation-markup/scripts/stretchy-mover-2a.html
+FAIL mathml/presentation-markup/scripts/stretchy-mover-2b.html [looks like stretchy-mover-2-ref.html]
+ok   mathml/presentation-markup/scripts/stretchy-mover-3.html
+ok   mathml/presentation-markup/scripts/stretchy-msup-1a.html
+ok   mathml/presentation-markup/scripts/stretchy-msup-1b.html
+ok   mathml/presentation-markup/scripts/stretchy-msup-1c.html
+ok   mathml/presentation-markup/scripts/stretchy-msup-1d.html
+FAIL mathml/presentation-markup/scripts/stretchy-munderover-1a.html [looks like stretchy-munderover-1-ref.html]
+ok   mathml/presentation-markup/scripts/stretchy-munderover-1b.html
+ok   mathml/presentation-markup/scripts/stretchy-munderover-1c.html
+ok   mathml/presentation-markup/scripts/stretchy-munderover-1d.html
+ok   mathml/presentation-markup/scripts/stretchy-munderover-1e.html
+FAIL mathml/presentation-markup/scripts/stretchy-munderover-2a.html [looks like stretchy-munderover-2-ref.html]
+ok   mathml/presentation-markup/scripts/stretchy-munderover-2b.html
+ok   mathml/presentation-markup/scripts/stretchy-munderover-2c.html
+ok   mathml/presentation-markup/scripts/stretchy-munderover-2d.html
+ok   mathml/presentation-markup/scripts/stretchy-munderover-2e.html
+ok   mathml/presentation-markup/scripts/stretchy-munderover-2f.html
+ok   mathml/presentation-markup/scripts/stretchy-munderover-2g.html
+FAIL mathml/presentation-markup/scripts/stretchy-munderover-3a.html [looks like stretchy-munderover-3-ref.html]
+ok   mathml/presentation-markup/scripts/stretchy-munderover-3b.html
+ok   mathml/presentation-markup/scripts/stretchy-munderover-3c.html
+FAIL mathml/presentation-markup/scripts/stretchy-munderover-3d.html [looks like stretchy-munderover-3-ref.html]
+FAIL mathml/presentation-markup/scripts/sub-vs-sup-mozilla-345563.xhtml [looks like sub-vs-sup-mozilla-345563-ref.xhtml]
+FAIL mathml/presentation-markup/scripts/underover-legacy-align-attribute-001.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/scripts/underover-stretchy-001.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/scripts/underover-stretchy-002.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/scripts/underover-stretchy-003.html [100 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/spaces/mspace-children.html [1343 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/spaces/mspace-percentage-001.html
+FAIL mathml/presentation-markup/spaces/space-2.html [26000 pixels differ, by 255 at most]
+FAIL mathml/presentation-markup/spaces/space-3.html [8160 pixels differ, by 255 at most]
+ok   mathml/presentation-markup/tables/columnspan-rowspan-001.html
+ok   mathml/presentation-markup/tables/columnspan-rowspan-002.html
+ok   mathml/presentation-markup/tables/columnspan-rowspan-003.html
+ok   mathml/presentation-markup/tables/columnspan-rowspan-004.html
+ok   mathml/presentation-markup/tables/columnspan-rowspan-005.html
+ok   mathml/presentation-markup/tables/columnspan-rowspan-006.html
+ok   mathml/presentation-markup/tables/dynamic-columnspan-rowspan-001a.html
+ok   mathml/presentation-markup/tables/dynamic-columnspan-rowspan-001b.html
+ok   mathml/presentation-markup/tables/dynamic-columnspan-rowspan-001c.html
+ok   mathml/presentation-markup/tables/dynamic-columnspan-rowspan-002a.html
+ok   mathml/presentation-markup/tables/dynamic-columnspan-rowspan-002b.html
+ok   mathml/presentation-markup/tables/dynamic-columnspan-rowspan-002c.html
+ok   mathml/presentation-markup/tables/dynamic-rowspan-mozilla-370692.xhtml
+ok   mathml/presentation-markup/tokens/dynamic-mi-mozilla-409125.xhtml
+FAIL mathml/presentation-markup/tokens/dynamic-mi-mozilla-414123.xhtml [55 pixels differ, by 243 at most]
+ok   mathml/presentation-markup/tokens/dynamic-mtext-like-001.html
+ok   mathml/presentation-markup/tokens/dynamic-mtext-like-002.html
+ok   mathml/presentation-markup/tokens/mi-mathvariant-1.xhtml
+ok   mathml/presentation-markup/tokens/mi-mathvariant-2.xhtml
+FAIL mathml/presentation-markup/tokens/ms-001.html [100 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/anchor-displaystyle-001.html [100 pixels differ, by 255 at most]
+ok   mathml/relations/css-styling/anchor-mathbackground-001.html
+ok   mathml/relations/css-styling/anchor-mathcolor-001.html
+ok   mathml/relations/css-styling/anchor-mathsize-001.html
+FAIL mathml/relations/css-styling/blur-filter.html [97168 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/clip-path.html [51300 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/clip.html [20100 pixels differ, by 255 at most]
+ok   mathml/relations/css-styling/color-001.html
+FAIL mathml/relations/css-styling/color-002.html [100 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/color-003.html [100 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/color-005.html [100 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/display-1.html [100 pixels differ, by 255 at most]
+ok   mathml/relations/css-styling/display-with-overflow.html
+FAIL mathml/relations/css-styling/displaystyle-011.html [100 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/displaystyle-012.html [100 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/displaystyle-013.html [100 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/displaystyle-014.html [100 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/displaystyle-015.html [100 pixels differ, by 255 at most]
+ok   mathml/relations/css-styling/dynamic-dir-1.html
+ok   mathml/relations/css-styling/first-line-first-letter-pseudo-elements-001.html
+FAIL mathml/relations/css-styling/first-line-first-letter-pseudo-elements-002.html [1336 pixels differ, by 255 at most]
+ok   mathml/relations/css-styling/first-line-first-letter-pseudo-elements-003.html
+FAIL mathml/relations/css-styling/first-line-first-letter-pseudo-elements-004.html [1178 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/floats/floating-inside-mathml-with-block-display.html [100 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/floats/floating-math.html [12600 pixels differ, by 255 at most]
+ok   mathml/relations/css-styling/legacy-scriptminsize-attribute.html
+ok   mathml/relations/css-styling/legacy-scriptsizemultiplier-attribute.html
+FAIL mathml/relations/css-styling/lengths-1.html [31700 pixels differ, by 255 at most]
+ok   mathml/relations/css-styling/mathbackground-001.html
+ok   mathml/relations/css-styling/mathbackground-002.html
+ok   mathml/relations/css-styling/mathbackground-003.html
+ok   mathml/relations/css-styling/mathbackground-004.html
+ok   mathml/relations/css-styling/mathcolor-001.html
+ok   mathml/relations/css-styling/mathcolor-002.html
+ok   mathml/relations/css-styling/mathcolor-003.html
+ok   mathml/relations/css-styling/mathcolor-004.html
+ok   mathml/relations/css-styling/mathcolor-mathbackground-css.html
+FAIL mathml/relations/css-styling/mathsize-attribute-css-keywords.html [1760 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/mathsize-attribute-legacy-values.html [254 pixels differ, by 255 at most]
+ok   mathml/relations/css-styling/mathsize-attribute.html
+FAIL mathml/relations/css-styling/mathvariant-auto.html [12643 pixels differ, by 247 at most]
+ok   mathml/relations/css-styling/mathvariant-font-style-font-weight.html
+FAIL mathml/relations/css-styling/mi-fontstyle-fontweight.html [1586 pixels differ, by 255 at most]
+ok   mathml/relations/css-styling/non-mathml-namespace-001.html
+FAIL mathml/relations/css-styling/out-of-flow/absolutely-positioned-001.html [30000 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/out-of-flow/absolutely-positioned-005.html [480000 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/out-of-flow/fixed-positioned-001.html [30000 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/padding-border-margin/padding-border-margin-001.html [25726 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/padding-border-margin/padding-border-margin-002.html [93076 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/padding-border-margin/padding-border-margin-003.html [93076 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/padding-border-margin/padding-border-margin-004.html [40050 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/padding-border-margin/padding-border-margin-005.html [4020 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/padding-border-margin/padding-border-margin-006.html [4470 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/padding-border-margin/padding-border-margin-007.html [4920 pixels differ, by 255 at most]
+ok   mathml/relations/css-styling/presentational-hints-001.html
+ok   mathml/relations/css-styling/presentational-hints-002.html
+FAIL mathml/relations/css-styling/radical-overbar-translucent-color.html [100 pixels differ, by 255 at most]
+ok   mathml/relations/css-styling/table-width-1.xhtml
+ok   mathml/relations/css-styling/table-width-2.html
+FAIL mathml/relations/css-styling/table-width-3.html [100 pixels differ, by 255 at most]
+ok   mathml/relations/css-styling/table-width-4.html
+FAIL mathml/relations/css-styling/transform.html [80100 pixels differ, by 255 at most]
+ok   mathml/relations/css-styling/visibility-001.html
+FAIL mathml/relations/css-styling/visibility-002.html [100 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/visibility-003.html [100 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/visibility-005.html [100 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/width-height-002.html [41372 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/width-height-003.html [44828 pixels differ, by 255 at most]
+FAIL mathml/relations/css-styling/writing-mode/reset-and-logicial-property.html [100 pixels differ, by 255 at most]
+ok   mathml/relations/html5-tree/class-1.html
+ok   mathml/relations/html5-tree/color-attributes-1.html
+FAIL mathml/relations/html5-tree/css-inline-style-dynamic.html [100 pixels differ, by 255 at most]
+FAIL mathml/relations/html5-tree/display-2.html [100 pixels differ, by 255 at most]
+ok   mathml/relations/html5-tree/dynamic-1.html
+ok   mathml/relations/html5-tree/dynamic-2.html
+ok   mathml/relations/html5-tree/dynamic-href-001.html
+ok   mathml/relations/html5-tree/dynamic-mozilla-162063.xhtml
+FAIL mathml/relations/html5-tree/href-click-001.html [22500 pixels differ, by 255 at most]
+FAIL mathml/relations/html5-tree/href-click-002.html [22500 pixels differ, by 255 at most]
+FAIL mathml/relations/html5-tree/integration-point-1.html [40000 pixels differ, by 255 at most]
+FAIL mathml/relations/html5-tree/integration-point-2.html [1298 pixels differ, by 255 at most]
+ok   mathml/relations/html5-tree/integration-point-3.html
+FAIL mathml/relations/html5-tree/link-color-001.html [looks like link-color-001-ref.html]
+ok   mathml/relations/html5-tree/link-color-002.html
+ok   mathml/relations/html5-tree/maction-click.html
+FAIL mathml/relations/html5-tree/required-extensions-2.html [40000 pixels differ, by 255 at most]
+FAIL mathml/relations/html5-tree/shadow-dom-mozilla-1066554.html [71 pixels differ, by 239 at most]
+FAIL mathml/relations/html5-tree/unique-identifier-1.html [617 pixels differ, by 255 at most]
+ok   mathml/relations/html5-tree/unique-identifier-3.html
+ok   mathml/relations/text-and-math/mi-automatic-italic-with-default-font.html
+ok   mathml/relations/text-and-math/mo-glyph-height-with-default-font.html
+ok   mathml/relations/text-and-math/use-typo-metrics-1.html

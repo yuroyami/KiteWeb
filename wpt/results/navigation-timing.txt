@@ -1,0 +1,126 @@
+# navigation-timing of the Web Platform Tests: 311 of 454 tests in 61 files pass. 20 files are clean, 1 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+navigation-timing/buffered-flag.window.html 0/1 [timeout]
+  - PerformanceObserver with buffered flag sees previous navigation entry.: Test timed out
+navigation-timing/content-encoding.https.html 0/1 [timeout]
+  - contentEncoding should be gzip.: Test timed out
+navigation-timing/dom-interactive-image-document.html 1/1
+navigation-timing/dom-interactive-media-document.html 1/1
+navigation-timing/idlharness.window.html 101/163
+  - Partial interface AudioWorkletGlobalScope: original interface defined: assert_true: Original interface should be defined expected true got false
+  - PerformanceNavigationTiming interface object length: assert_equals: wrong value for PerformanceNavigationTiming.length expected 0 but got 2
+  - PerformanceNavigationTiming interface: attribute unloadEventStart: assert_throws_js: getting property on prototype object must throw TypeError function "function bound () {     [native code] }" did not throw
+  - and 59 more
+navigation-timing/nav2-test-attributes-exist.html 0/1 [timeout]
+  - Performance navigation timing entries are observable.: Test timed out
+navigation-timing/nav2-test-attributes-values.html 0/1 [timeout]
+  - Performance navigation timing instance's value is reasonable.: Test timed out
+navigation-timing/nav2-test-document-open.html 0/1
+  - Navigation Timing 2 WPT: Uncaught Error: assert_equals: domComplete is the same after document open. expected 138.67 but got 134.604
+navigation-timing/nav2-test-document-replaced.html 0/1 [timeout]
+  - Navigation Timing 2 WPT: 
+navigation-timing/nav2-test-frame-removed.html 1/1
+navigation-timing/nav2-test-instance-accessible-from-the-start.html 1/1
+navigation-timing/nav2-test-instance-accessors.html 0/1 [timeout]
+  - Performance navigation timing entries are accessible through three different accessors.: Test timed out
+navigation-timing/nav2-test-navigate-iframe.html 1/1
+navigation-timing/nav2-test-navigate-within-document.html 1/1
+navigation-timing/nav2-test-navigation-type-backforward.html 0/1 [timeout]
+  - Navigation Timing 2 WPT: 
+navigation-timing/nav2-test-navigation-type-navigate.html 0/1 [timeout]
+  - Navigation type to be navigate.: Test timed out
+navigation-timing/nav2-test-navigation-type-reload.html 0/1
+  - Navigation Timing 2 WPT: Uncaught Error: assert_equals: Expected navigation type to be reload. expected "reload" but got "navigate"
+navigation-timing/nav2-test-redirect-chain-xserver-final-original-origin.html 0/1
+  - Navigation Timing 2 WPT: Uncaught SecurityError: Failed to read a property from a window of another page: only messages go between them.
+navigation-timing/nav2-test-redirect-chain-xserver-partial-opt-in.html 0/1
+  - Navigation Timing 2 WPT: Uncaught SecurityError: Failed to read a property from a window of another page: only messages go between them.
+navigation-timing/nav2-test-redirect-none.html 0/1 [timeout]
+  - Naivation without redirects.: Test timed out
+navigation-timing/nav2-test-redirect-server.html 0/1
+  - Navigation Timing 2 WPT: Uncaught Error: assert_equals: Expected redirectCount to be 1. expected 1 but got 0
+navigation-timing/nav2-test-redirect-xserver.html 0/1
+  - Navigation Timing 2 WPT: Uncaught SecurityError: Failed to read a property from a window of another page: only messages go between them.
+navigation-timing/nav2-test-response-end-and-duration-before-during-and-after-load-event.html 1/1
+navigation-timing/nav2-test-timing-persistent.html 0/2 [timeout]
+  - iframe navigation times are persistent after the iframe is removed. Part 1.: assert_equals: navigation name matches the window.location expected "http://web-platform.test:8000/navigation-timing/resources/blank_page_yellow.html" but got "http://web-platform.test:8000/common/red
+  - iframe navigation times are persistent after the iframe is removed Part 2.: Test timed out
+navigation-timing/nav2-test-unique-nav-instances.html 0/1 [timeout]
+  - Each window has a unique nav timing 2 instance.: Test timed out
+navigation-timing/navigation-entry-live.html 1/1
+navigation-timing/navigation-type-post-backforward.html 0/1 [timeout]
+  - Navigation type after posting and navigating away and back should be back_forward.: Test timed out
+navigation-timing/nested-document-timing-after-cross-origin-redirect.https.html 0/1 [error: Uncaught SecurityError: Failed to read a property from a window of another page: only messages go between them.]
+  - Timing info is exposed when the final document sends Timing-Allow-Origin.: Test timed out
+navigation-timing/nested-unload-timing.html 0/1
+  - Navigation Timing: unload event with nested contexts: assert_greater_than_equal: expected a number greater than or equal to 100 but got 0
+navigation-timing/not-fetched-documents.html 1/3
+  - about:srcdoc navigation timing entry uses the URL from before replaceState: assert_equals: expected "about:srcdoc#updated" but got "about:srcdoc"
+  - javascript: URL document has a navigation timing entry: assert_greater_than: timeOrigin lower bound expected a number greater than 1798369563475.848 but got 1798369563475.614
+navigation-timing/po-navigation.html 0/1 [timeout]
+  - navigation entry is observable: Test timed out
+navigation-timing/prefetch-transfer-size-executor.html 0/1 [timeout]
+  - Navigation timing transfer size for a prefetched navigation should be 0.: Test timed out
+navigation-timing/prefetch-transfer-size-iframe.html 0/1 [timeout]
+  - Navigation timing transfer size for a prefetched navigation should be 0.: Test timed out
+navigation-timing/redirect-tao.html 0/8 [error: Uncaught SecurityError: Failed to read a property from a window of another page: only messages go between them.]
+  - Exposed when a cross-origin redirect opts in to the destination origin: Test timed out
+  - Exposed when a cross-origin redirect opts in with a wildcard: 
+  - Exposed when every redirect in the chain opts in to the destination origin: 
+  - and 5 more
+navigation-timing/response-start-after-coop-bcg-switch.https.html 0/1
+  - Navigation responseStart is not clamped to zero after a cross-origin COOP browsing context group switch: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+navigation-timing/secure-connection-start-non-zero.https.html 0/1
+  - Test that secureConnectionStart is not zero: assert_greater_than: secureConnectionStart is non-zero expected a number greater than 0 but got 0
+navigation-timing/secure-connection-start-reuse.https.html 1/1
+navigation-timing/supported-navigation-type.window.html 1/2 [timeout]
+  - 'navigation' entries should be observable.: Test timed out
+navigation-timing/test-document-onload.html 3/3
+navigation-timing/test-document-open.html 15/21
+  - domComplete is the same after document open.: assert_equals: domComplete is the same after document open. expected 1798369567994 but got 1798369567997
+  - domContentLoadedEventEnd is the same after document open.: assert_equals: domContentLoadedEventEnd is the same after document open. expected 1798369567994 but got 1798369567996
+  - domContentLoadedEventStart is the same after document open.: assert_equals: domContentLoadedEventStart is the same after document open. expected 1798369567994 but got 1798369567996
+  - and 3 more
+navigation-timing/test-document-readiness-exist.html 3/3
+navigation-timing/test-navigate-within-document.html 22/22
+navigation-timing/test-navigation-attributes-exist.html 4/4
+navigation-timing/test-navigation-redirectCount-none.html 5/5
+navigation-timing/test-navigation-type-backforward.html 3/3 [timeout]
+navigation-timing/test-navigation-type-enums.html 10/10
+navigation-timing/test-navigation-type-reload.html 15/23
+  - window.performance.navigation.type == TYPE_RELOAD: assert_equals: window.performance.navigation.type == TYPE_RELOAD expected 1 but got 0
+  - Reload connectEnd > Original connectEnd: assert_true: Reload connectEnd > Original connectEnd expected true got false
+  - Reload connectStart > Original connectStart: assert_true: Reload connectStart > Original connectStart expected true got false
+  - and 5 more
+navigation-timing/test-no-previous-document.html 5/5
+navigation-timing/test-performance-attributes-exist-in-object.html 0/0 [timeout]
+navigation-timing/test-performance-attributes-exist.html 3/3
+navigation-timing/test-performance-attributes.sub.html 0/1
+  - Check that performance.timing has reasonable values for secureConnectionStart and other attributes: assert_greater_than_equal: performance.timing.secureConnectionStart >= performance.timing.connectStart expected a number greater than or equal to 1798369574347 but got 0
+navigation-timing/test-readwrite.html 3/3
+navigation-timing/test-timing-attributes-dependent-on-document-load.html 0/1
+  - Navigation Timing 2 WPT: Uncaught Error: assert_greater_than: Expected navigation timing entries: fetchStart greater than 0 expected a number greater than 0 but got 0
+navigation-timing/test-timing-attributes-exist.html 22/22
+navigation-timing/test-timing-attributes-order.html 54/58
+  - window.performance.timing.unloadEventStart > 0: assert_true: window.performance.timing.unloadEventStart > 0 expected true got false
+  - window.performance.timing.unloadEventStart >= window.performance.timing.navigationStart: assert_true: window.performance.timing.unloadEventStart >= window.performance.timing.navigationStart expected true got false
+  - window.performance.timing.unloadEventStart difference with window.performance.timing.navigationStart is 0 or at least 5 microseconds: assert_true: window.performance.timing.unloadEventStart difference with window.performance.timing.navigationStart is 0 or at least 5 microseconds expected true got false
+  - and 1 more
+navigation-timing/test-timing-client-redirect.html 3/3 [timeout]
+navigation-timing/test-timing-reload.html 11/19
+  - window.performance.navigation.type == TYPE_RELOAD: assert_equals: window.performance.navigation.type == TYPE_RELOAD expected 1 but got 0
+  - connectEnd is different after the reload.: assert_not_equals: connectEnd is different after the reload. got disallowed value 1798369574930
+  - connectStart is different after the reload.: assert_not_equals: connectStart is different after the reload. got disallowed value 1798369574930
+  - and 5 more
+navigation-timing/test-timing-server-redirect.html 12/17
+  - navigation.redirectCount == 1 on an server redirected navigation: assert_equals: navigation.redirectCount == 1 on an server redirected navigation expected 1 but got 0
+  - window.performance.timing.redirectStart > 0: assert_true: window.performance.timing.redirectStart > 0 expected true got false
+  - window.performance.timing.redirectStart >= window.performance.timing.navigationStart: assert_true: window.performance.timing.redirectStart >= window.performance.timing.navigationStart expected true got false
+  - and 2 more
+navigation-timing/test-timing-xserver-redirect.html 2/2 [error: Uncaught SecurityError: Failed to read a property from a window of another page: only messages go between them.]
+navigation-timing/test-unique-performance-objects.html 3/3
+navigation-timing/unload-event-same-origin-check.html 1/12
+  - Redirect chain with a partial TAO opt-in: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - Redirect chain with full TAO opt-in: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - Same-cross-same redirect chain with no TAO opt-in: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - and 8 more

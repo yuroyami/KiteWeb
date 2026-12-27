@@ -9,6 +9,8 @@ import io.github.yuroyami.kiteweb.paint.*
 import io.github.yuroyami.kiteweb.protocol.*
 import kotlin.math.*
 
+private val ROLLS = setOf("auto", "scroll")
+
 /** Sends what the view shows after each frame in which something changed. */
 internal class Sender(private val page: Page) {
     /** Grows when a script scrolls, so that the view goes there too. */
@@ -28,9 +30,9 @@ internal class Sender(private val page: Page) {
     fun again() { last = null; size = -1.0 to -1.0; page.scenes.forget(); page.loop.wantFrame() }
 
     fun send() {
-        if (!page.paints) return
         val w = page.top ?: return
         if (w.isClosed) return
+        if (!page.paints) { page.input.lookAgain(); return }
         page.goTo?.let { g -> val r = w.geometry.ready().scrollRange(null); if (r.bottom / 64.0 >= g.y && r.right / 64.0 >= g.x || w.readyState == "complete") { page.goTo = null; w.geometry.scroll(null, g.x.toDouble(), g.y.toDouble()) } }
         page.input.lookAgain()
         val f = w.painting.frame()
@@ -49,30 +51,41 @@ internal class Sender(private val page: Page) {
         page.editor.tell()
     }
 
+    /** What fingers cannot do on [e], in the bits of [SceneRegion]. [known] remembers the elements around it. */
+    fun fingers(w: Window, e: KiteElement, known: HashMap<KiteElement, Int> = HashMap()): Int {
+        known[e]?.let { return it }
+        val tree = w.styles.tree
+        // From the outside in, without a call for each level.
+        val path = ArrayList<KiteElement>(); var x: KiteElement? = e
+        while (x != null && x !in known) { path.add(x); x = tree.flatParent(x) }
+        var n = x?.let { known.getValue(it) } ?: if (w.document in blocking) 1 else 0
+        for (p in path.asReversed()) {
+            val s = tree.shown(p)
+            // What is around a box that scrolls says nothing about scrolling in it.
+            if (s != null && (s.word(P.OVERFLOW_X) in ROLLS || s.word(P.OVERFLOW_Y) in ROLLS)) n = n and (2 or 4 or 16 or 32 or 64 or 128).inv()
+            // Lines and rows of tables have no say.
+            val a = if (s == null || s.word(P.DISPLAY).let { it == "inline" && !w.geometry.isReplaced(p) || it.startsWith("table-row") || it.startsWith("table-column") }) "auto" else s.word(P.TOUCH_ACTION)
+            if (a != "auto" && a != "manipulation") {
+                if (a == "none") n = n or 14 else {
+                    if ("pan-x" !in a) { if ("pan-left" !in a) n = n or 16; if ("pan-right" !in a) n = n or 32 }
+                    if ("pan-y" !in a) { if ("pan-up" !in a) n = n or 64; if ("pan-down" !in a) n = n or 128 }
+                    if (n and 48 == 48) n = n or 2
+                    if (n and 192 == 192) n = n or 4
+                    if ("pinch-zoom" !in a) n = n or 8
+                }
+            }
+            // A slider keeps the fingers that go along it.
+            if (p.isHtml("input") && typeOfInput(p) == "range") n = n or if (s?.word(P.WRITING_MODE)?.startsWith("horizontal") != false) 2 else 4
+            if (p in blocking) n = n or 1
+            known[p] = n
+        }
+        return n
+    }
+
     /** Where fingers can do something else than scroll. */
     private fun regions(w: Window, f: PaintFrame, space: (SpaceNode?) -> Int): List<SceneRegion> {
         val known = HashMap<KiteElement, Int>()
-        val tree = w.styles.tree
-        fun flags(e: KiteElement): Int {
-            known[e]?.let { return it }
-            // From the outside in, without a call for each level.
-            val path = ArrayList<KiteElement>(); var x: KiteElement? = e
-            while (x != null && x !in known) { path.add(x); x = tree.flatParent(x) }
-            var n = x?.let { known.getValue(it) } ?: if (w.document in blocking) 1 else 0
-            for (p in path.asReversed()) {
-                val a = tree.shown(p)?.word(P.TOUCH_ACTION) ?: "auto"
-                if (a != "auto" && a != "manipulation") {
-                    if (a == "none") n = n or 14 else {
-                        if ("pan-x" !in a && "pan-left" !in a && "pan-right" !in a) n = n or 2
-                        if ("pan-y" !in a && "pan-up" !in a && "pan-down" !in a) n = n or 4
-                        if ("pinch-zoom" !in a) n = n or 8
-                    }
-                }
-                if (p in blocking) n = n or 1
-                known[p] = n
-            }
-            return n
-        }
+        fun flags(e: KiteElement) = fingers(w, e, known)
         val out = ArrayList<SceneRegion>()
         for (h in f.hits) {
             // A box that scrolls is known to the view even when nothing is drawn in it.

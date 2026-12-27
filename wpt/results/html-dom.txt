@@ -1,0 +1,445 @@
+# html/dom of the Web Platform Tests: 62052 of 63609 tests in 264 files pass. 153 files are clean, 9 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+html/dom/access-key-label.html 1/2
+  - Returns empty string when accesskey is invalid: assert_equals: expected (string) "" but got (undefined) undefined
+html/dom/aria-attribute-reflection.html 41/41
+html/dom/aria-element-reflection-disconnected.html 0/2
+  - Element references should stay valid when content is disconnected (single element): cannot read property 'Symbol.iterator' of undefined
+  - Element references should stay valid when content is disconnected (element array): cannot read property 'Symbol.iterator' of undefined
+html/dom/aria-element-reflection-labelledby.html 0/4
+  - Setting ariaLabelledByElements should determine the computed label for the labelled element: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Setting ariaLabelledByElements before inserting the elements referred to in the document should cause the label to be updated once elements are insert: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Setting ariaLabelledByElements on an element before inserting it in the document should cause the label to be updated once the element is inserted: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 1 more
+html/dom/aria-element-reflection.html 5/27
+  - aria-activedescendant element reflection: assert_equals: invalid ID for relationship returns null expected (object) null but got (undefined) undefined
+  - If the content attribute is set directly, the IDL attribute getter always returns the first element whose ID matches the content attribute.: assert_equals: expected (object) Element node <div role="option" id="option1">Item 1</div> but got (undefined) undefined
+  - Setting the IDL attribute to an element which is not the first element in DOM order with its ID causes the content attribute to be an empty string: assert_true: expected true got false
+  - and 19 more
+html/dom/documents/dom-tree-accessors/Document.body.html 26/26
+html/dom/documents/dom-tree-accessors/Document.currentScript.html 18/18
+html/dom/documents/dom-tree-accessors/Document.getElementsByClassName-null-undef.html 1/1
+html/dom/documents/dom-tree-accessors/Element.getElementsByClassName-null-undef.html 1/1
+html/dom/documents/dom-tree-accessors/document.embeds-document.plugins-01.html 2/5
+  - No plugins: assert_equals: embeds should be the same as plugins expected object "[object HTMLCollection]" but got object "[object HTMLCollection]"
+  - One plugin: assert_equals: embeds should be the same as plugins expected object "[object HTMLCollection]" but got object "[object HTMLCollection]"
+  - Two plugins: assert_equals: embeds should be the same as plugins expected object "[object HTMLCollection]" but got object "[object HTMLCollection]"
+html/dom/documents/dom-tree-accessors/document.forms.html 6/6
+html/dom/documents/dom-tree-accessors/document.getElementsByClassName-same.html 1/1
+html/dom/documents/dom-tree-accessors/document.getElementsByName/document.getElementsByName-case-xhtml.xhtml 0/0 [error: Uncaught TypeError: not a function]
+html/dom/documents/dom-tree-accessors/document.getElementsByName/document.getElementsByName-case.html 1/1
+html/dom/documents/dom-tree-accessors/document.getElementsByName/document.getElementsByName-id-xhtml.xhtml 0/0 [error: Uncaught TypeError: not a function]
+html/dom/documents/dom-tree-accessors/document.getElementsByName/document.getElementsByName-id.html 1/1
+html/dom/documents/dom-tree-accessors/document.getElementsByName/document.getElementsByName-interface.html 1/1
+html/dom/documents/dom-tree-accessors/document.getElementsByName/document.getElementsByName-liveness.html 1/1
+html/dom/documents/dom-tree-accessors/document.getElementsByName/document.getElementsByName-namespace-xhtml.xhtml 0/0 [error: Uncaught TypeError: not a function]
+html/dom/documents/dom-tree-accessors/document.getElementsByName/document.getElementsByName-namespace.html 1/1
+html/dom/documents/dom-tree-accessors/document.getElementsByName/document.getElementsByName-newelements-xhtml.xhtml 0/0 [error: Uncaught TypeError: not a function]
+html/dom/documents/dom-tree-accessors/document.getElementsByName/document.getElementsByName-newelements.html 18/18
+html/dom/documents/dom-tree-accessors/document.getElementsByName/document.getElementsByName-null-undef-xhtml.xhtml 2/2
+html/dom/documents/dom-tree-accessors/document.getElementsByName/document.getElementsByName-null-undef.html 2/2
+html/dom/documents/dom-tree-accessors/document.getElementsByName/document.getElementsByName-param-xhtml.xhtml 0/0 [error: Uncaught TypeError: not a function]
+html/dom/documents/dom-tree-accessors/document.getElementsByName/document.getElementsByName-param.html 1/1
+html/dom/documents/dom-tree-accessors/document.getElementsByName/document.getElementsByName-same.html 1/1
+html/dom/documents/dom-tree-accessors/document.head-01.html 1/1
+html/dom/documents/dom-tree-accessors/document.head-02.html 1/1
+html/dom/documents/dom-tree-accessors/document.images.html 11/11
+html/dom/documents/dom-tree-accessors/document.links.html 1/1
+html/dom/documents/dom-tree-accessors/document.scripts.html 1/1
+html/dom/documents/dom-tree-accessors/document.title-01.html 4/4
+html/dom/documents/dom-tree-accessors/document.title-02.xhtml 4/4
+html/dom/documents/dom-tree-accessors/document.title-03.html 11/11
+html/dom/documents/dom-tree-accessors/document.title-04.xhtml 1/1
+html/dom/documents/dom-tree-accessors/document.title-05.html 21/21
+html/dom/documents/dom-tree-accessors/document.title-06.html 1/1
+html/dom/documents/dom-tree-accessors/document.title-07.html 9/9
+html/dom/documents/dom-tree-accessors/document.title-08.html 2/2
+html/dom/documents/dom-tree-accessors/document.title-09.html 1/5
+  - No title element in SVG document: assert_equals: expected "title" but got "x-child"
+  - Title element in SVG document: assert_equals: expected "foobar" but got "foo"
+  - Title element not child of SVG root: assert_equals: expected "title" but got "x-child"
+  - and 1 more
+html/dom/documents/dom-tree-accessors/document.title-not-in-html-svg.html 1/2
+  - Should not be able to set document title in XML document with html:title element: assert_equals: expected "" but got "fail"
+html/dom/documents/dom-tree-accessors/nameditem-01.html 7/7
+html/dom/documents/dom-tree-accessors/nameditem-02.html 5/12
+  - If the only named item is an iframe, the contentWindow should be returned.: assert_equals: expected object "[object global]" but got Element node <iframe name="test1"></iframe>
+  - If an iframe has a name and a different id, it should be returned by its name.: assert_equals: expected object "[object global]" but got Element node <iframe name="test6" id="fail"></iframe>
+  - An iframe whose name looks like an array index should work.: assert_equals: expected object "[object global]" but got Element node <iframe name="42"></iframe>
+  - and 4 more
+html/dom/documents/dom-tree-accessors/nameditem-03.html 1/1
+html/dom/documents/dom-tree-accessors/nameditem-04.html 12/12
+html/dom/documents/dom-tree-accessors/nameditem-05.html 12/12
+html/dom/documents/dom-tree-accessors/nameditem-06.html 9/9
+html/dom/documents/dom-tree-accessors/nameditem-07.html 10/14
+  - If there are two objects, a collection should be returned. (id): assert_array_equals: lengths differ, expected array [Element node <object id="test4"></object>, Element node <object id="test4"></object>] length 2, got object "[object HTMLCollection]" length 0
+  - If there are two objects, a collection should be returned. (name and id): assert_array_equals: lengths differ, expected array [Element node <object name="test5"></object>, Element node <object id="test5"></object>] length 2, got object "[object HTMLCollection]" length 1
+  - If there are two objects, a collection should be returned. (id and name): assert_array_equals: lengths differ, expected array [Element node <object id="test6"></object>, Element node <object name="test6"></object>] length 2, got object "[object HTMLCollection]" length 1
+  - and 1 more
+html/dom/documents/dom-tree-accessors/nameditem-08.html 2/2
+html/dom/documents/dom-tree-accessors/nameditem-adoption.html 1/1
+html/dom/documents/dom-tree-accessors/nameditem-img-name-added-cached-list.html 0/1
+  - An img with an id gets exposed by its id, invalidating an already-cached named item collection, once a name attribute is added.: assert_equals: before adding a name expected 2 but got 0
+html/dom/documents/dom-tree-accessors/nameditem-img-name-added.html 1/1
+html/dom/documents/dom-tree-accessors/nameditem-img-name-dynamic.html 0/1
+  - Two imgs sharing an id are both exposed by that id, whether the name is set before or after insertion.: assert_equals: collection length expected 2 but got 0
+html/dom/documents/dom-tree-accessors/nameditem-img-name-removed.html 0/1
+  - An img exposed by its id (id + name) is no longer exposed by id after its name attribute is removed.: assert_equals: before removal expected 3 but got 0
+html/dom/documents/dom-tree-accessors/nameditem-insertion-attr-mutation.html 1/1
+html/dom/documents/dom-tree-accessors/nameditem-names.html 8/21
+  - An embed name appears in a document's property names.: assert_true: expected true got false
+  - A form name appears in a document's property names.: assert_true: expected true got false
+  - An iframe name appears in a document's property names.: assert_true: expected true got false
+  - and 10 more
+html/dom/documents/dom-tree-accessors/nameditem-sandboxed-iframe.html 1/2
+  - Supported property names of a document that does not run script are in tree order: assert_array_equals: lengths differ, expected array ["zeta", "alpha", "mu", "beta", "psi", "gamma", "omega", "delta"] length 8, got [] length 0
+html/dom/documents/dom-tree-accessors/nameditem-setattribute-attr-mutation.html 4/4
+html/dom/documents/dom-tree-accessors/nameditem-supported-property-names-order.html 0/1
+  - Values from id attributes precede values from name attributes when the same element contributes both: assert_array_equals: lengths differ, expected array ["id-value", "name-value"] length 2, got [] length 0
+html/dom/documents/dom-tree-accessors/nameditem-tree-order.html 1/1
+html/dom/documents/dom-tree-accessors/nameditem-tree-transitions.html 1/2
+  - A named-property collection follows same-document moves.: assert_array_equals: initial order lengths differ, expected array [Element node <object id="reordered"></object>, Element node <object id="reordered"></object>] length 2, got [] length 0
+html/dom/documents/resource-metadata-management/document-compatmode-01.html 1/1
+html/dom/documents/resource-metadata-management/document-compatmode-02.html 1/1
+html/dom/documents/resource-metadata-management/document-compatmode-03.html 1/1
+html/dom/documents/resource-metadata-management/document-compatmode-04.xhtml 1/1
+html/dom/documents/resource-metadata-management/document-compatmode-05.xhtml 1/1
+html/dom/documents/resource-metadata-management/document-compatmode-06.xhtml 1/1
+html/dom/documents/resource-metadata-management/document-cookie.html 5/5
+html/dom/documents/resource-metadata-management/document-lastModified-01.html 1/3
+  - Date returned by lastModified is current at page load: assert_equals: month expected 11 but got 0
+  - Date returned by lastModified is current after timeout.: assert_equals: month expected 11 but got 0
+html/dom/documents/resource-metadata-management/document-lastModified.html 0/1
+  - lastModified should return the last modified date and time: assert_equals: expected "01/01/1970 01:23:45" but got "Thu, 01 Jan 1970 01:23:45 GMT"
+html/dom/documents/resource-metadata-management/document-readyState.html 7/7
+html/dom/documents/resource-metadata-management/load-event-after-readystatechange-starts-load.html 1/1
+html/dom/elements/elements-in-the-dom/click-in-progress-flag.html 1/1
+html/dom/elements/elements-in-the-dom/historical.html 8/8
+html/dom/elements/global-attributes/cdata-dir_auto.html 4/4
+html/dom/elements/global-attributes/classlist-nonstring.html 7/7
+html/dom/elements/global-attributes/custom-attrs.html 0/1
+  - Setting an Element's dataset property should not interfere with namespaced attributes with same name: assert_equals: expected 3 but got 2
+html/dom/elements/global-attributes/data_unicode_attr.html 2/2
+html/dom/elements/global-attributes/dataset-binding.window.html 2/4
+  - Setting property for key 9 with accessor property on prototype: assert_unreached: Should not call [[Set]] on prototype Reached unreachable code
+  - Setting property for key x with accessor property on prototype: assert_unreached: Should not call [[Set]] on prototype Reached unreachable code
+html/dom/elements/global-attributes/dataset-delete.html 9/9
+html/dom/elements/global-attributes/dataset-enumeration.html 2/2
+html/dom/elements/global-attributes/dataset-get-invalid-names.html 28/28
+html/dom/elements/global-attributes/dataset-get.html 10/10
+html/dom/elements/global-attributes/dataset-prototype.html 2/2
+html/dom/elements/global-attributes/dataset-set.html 11/11
+html/dom/elements/global-attributes/dataset.html 7/8
+  - MathML elements should have a .dataset: assert_true: expected true got false
+html/dom/elements/global-attributes/dir-assorted.window.html 41/41
+html/dom/elements/global-attributes/dir-auto-div-append-child.html 1/1
+html/dom/elements/global-attributes/dir-auto-dynamic-changes.window.html 8/21
+  - dynamic insertion of RTL text in a child element: assert_equals: CSSdirection after insertion expected "rtl" but got "ltr"
+  - dir=auto changes for slot reassignment: assert_true: #one with LTR child span expected true got false
+  - text changes affecting both slot and ancestor with dir=auto: assert_false: slot after first text change expected false got true
+  - and 10 more
+html/dom/elements/global-attributes/dir-auto-form-associated.window.html 12/22
+  - <input dir=auto type=text> directionality: assert_true: expected true got false
+  - <input dir=auto type=search> directionality: assert_true: expected true got false
+  - <input dir=auto type=tel> directionality: assert_true: expected true got false
+  - and 7 more
+html/dom/elements/global-attributes/dir-bdi-script.html 1/1
+html/dom/elements/global-attributes/dir-not-changed-text-input-typing.html 0/1
+  - entering LTR text doesn't change directionality of a text input without dir=auto: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/dom/elements/global-attributes/dir-slots-directionality.html 11/17
+  - Slots: Directionality: dir=auto in shadow tree with Arabic shadow tree content: assert_equals: expected "ltr" but got "rtl"
+  - Slots: Directionality: dir=auto on slot with Arabic light tree content: assert_equals: expected "rtl" but got "ltr"
+  - slot provides its directionality (from host) to a dir=auto container: assert_equals: expected "rtl" but got "ltr"
+  - and 3 more
+html/dom/elements/global-attributes/document-dir.html 3/3
+html/dom/elements/global-attributes/id-attribute.html 17/17
+html/dom/elements/global-attributes/id-name-specialcase.html 5/5
+html/dom/elements/global-attributes/id-name.html 1/1
+html/dom/elements/global-attributes/lang-attribute-document-element-replacement.html 1/1
+html/dom/elements/global-attributes/lang-attribute-shadow.window.html 6/6
+html/dom/elements/global-attributes/lang-attribute.window.html 1/1
+html/dom/elements/global-attributes/mapped-attribute-adopt-001.html 1/1
+html/dom/elements/global-attributes/the-lang-attribute-001.html 1/1
+html/dom/elements/global-attributes/the-lang-attribute-002.html 1/1
+html/dom/elements/global-attributes/the-lang-attribute-003.html 0/1
+  - The browser will recognize a language declared in the HTTP header, when there is no internal language declaration.: assert_equals: expected 100 but got 50
+html/dom/elements/global-attributes/the-lang-attribute-004.html 0/1
+  - The browser will recognize a language declared in a meta element in the head using http-equiv='Content-Language' content='..' (with a single language : assert_equals: expected 100 but got 50
+html/dom/elements/global-attributes/the-lang-attribute-005.html 1/1
+html/dom/elements/global-attributes/the-lang-attribute-006.html 0/1
+  - If there is a conflict between the language declarations in the HTTP header and the Content-Language meta element, the UA will recognize the language : assert_equals: expected 100 but got 50
+html/dom/elements/global-attributes/the-lang-attribute-007.html 1/1
+html/dom/elements/global-attributes/the-lang-attribute-008.html 1/1
+html/dom/elements/global-attributes/the-lang-attribute-009.html 1/1
+html/dom/elements/global-attributes/the-lang-attribute-010.html 1/1
+html/dom/elements/global-attributes/the-lang-attribute-011.html 0/1
+  - If there are multiple Content-Language HTTP headers, the UA will recognize the language declared in the first header.: assert_equals: expected 100 but got 50
+html/dom/elements/global-attributes/the-translate-attribute-007.html 1/1
+html/dom/elements/global-attributes/the-translate-attribute-008.html 1/1
+html/dom/elements/global-attributes/the-translate-attribute-009.html 1/1
+html/dom/elements/global-attributes/the-translate-attribute-010.html 1/1
+html/dom/elements/global-attributes/the-translate-attribute-011.html 1/1
+html/dom/elements/global-attributes/the-translate-attribute-012.html 1/1
+html/dom/elements/global-attributes/translate-enumerated-ascii-case-insensitive.html 1/1
+html/dom/elements/global-attributes/translate-inherit-no-parent-element.html 5/5
+html/dom/elements/global-attributes/translate-non-html-translation-mode.html 3/3
+html/dom/elements/images/bypass-cache-revalidation.html 1/1
+html/dom/elements/name-content-attribute-and-property.html 0/0 [error: Uncaught ReferenceError: HTML5_ELEMENTS is not defined]
+html/dom/elements/the-innertext-and-outertext-properties/dynamic-getter.html 9/9
+html/dom/elements/the-innertext-and-outertext-properties/getter-first-letter-marker-multicol.html 1/1
+html/dom/elements/the-innertext-and-outertext-properties/getter.html 244/276
+  - Whitespace around <input> should not be collapsed ("<div>abc <input> def"): assert_equals: innerText expected "abc  def" but got "abc def"
+  - Whitespace around inline-block should not be collapsed ("<div>abc <span style='display:inline-block'></span> def"): assert_equals: innerText expected "abc  def" but got "abc def"
+  - Whitespace around inline-flex should not be collapsed ("<div>abc <span style='display:inline-flex'></span> def"): assert_equals: innerText expected "abc  def" but got "abc def"
+  - and 29 more
+html/dom/elements/the-innertext-and-outertext-properties/innertext-setter.html 126/126
+html/dom/elements/the-innertext-and-outertext-properties/innertext-svg-never-rendered.html 7/7
+html/dom/elements/the-innertext-and-outertext-properties/innertext-whitespace-pre-line.html 2/2
+html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=normal 79/79
+html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre 79/79
+html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre-line 79/79
+html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre-wrap 79/79
+html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=normal&contenteditable=true 79/79
+html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre&contenteditable=true 79/79
+html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre-line&contenteditable=true 79/79
+html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre-wrap&contenteditable=true 79/79
+html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=normal&contenteditable=plaintext-only 79/79
+html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre&contenteditable=plaintext-only 79/79
+html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre-line&contenteditable=plaintext-only 79/79
+html/dom/elements/the-innertext-and-outertext-properties/innertext-with-white-spaces.html?white-space=pre-wrap&contenteditable=plaintext-only 79/79
+html/dom/elements/the-innertext-and-outertext-properties/innertext-zero-size-svg.html 3/3
+html/dom/elements/the-innertext-and-outertext-properties/multiple-text-nodes.window.html 1/1
+html/dom/elements/the-innertext-and-outertext-properties/outertext-setter.html 43/43
+html/dom/historical.html 13/13
+html/dom/idlharness.any.worker.html 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/html.idl."
+html/dom/idlharness.https.html?include=(Document|Window) 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/html.idl."
+html/dom/idlharness.https.html?include=HTML.+ 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/html.idl."
+html/dom/idlharness.https.html?exclude=(Document|Window|HTML.+) 0/1
+  - idl_test setup: promise_test: Unhandled rejection with value: object "Error fetching /interfaces/html.idl."
+html/dom/partial-updates/tentative/fragment/sanitize-default.html 0/1 [timeout]
+  - Template with src applies default safe sanitization unless sanitize="unsafe" is specified: Test timed out
+html/dom/partial-updates/tentative/fragment/sanitize-nested.html 0/3
+  - template src with sanitize="unsafe" inside streamHTML inherits the safe sanitizer: promise_test: Unhandled rejection with value: object "ReferenceError: Sanitizer is not defined"
+  - Default template src inside streamHTMLUnsafe with bespoke sanitizer clones sanitizer and calls removeUnsafe(): promise_test: Unhandled rejection with value: object "ReferenceError: Sanitizer is not defined"
+  - Nested template src with sanitize="unsafe" inside a safe outer template src remains sanitized: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+html/dom/partial-updates/tentative/fragment/sanitize-regular.html 0/1
+  - The sanitize attribute only applies when src is present: assert_equals: expected (string) "" but got (undefined) undefined
+html/dom/partial-updates/tentative/fragment/sanitize-unsafe.html 0/3 [timeout]
+  - Template with src and sanitize="unsafe" inherits unsafe parser context and allows scripts: Test timed out
+  - template src with sanitize="unsafe" inside streamHTMLUnsafe() keeps but does not run scripts: 
+  - template src with sanitize="unsafe" inside streamHTMLUnsafe({runScripts: true}) runs scripts: 
+html/dom/partial-updates/tentative/fragment/src-cancel.html 1/1
+html/dom/partial-updates/tentative/fragment/src-csp-cors.sub.html 0/2 [timeout]
+  - Cross-origin template src load succeeds when CORS Access-Control-Allow-Origin is present: Test timed out
+  - Cross-origin template src load fails when CORS Access-Control-Allow-Origin is missing: 
+html/dom/partial-updates/tentative/fragment/src-csp.sub.html 1/1
+html/dom/partial-updates/tentative/fragment/src-mime-type.html 0/1 [timeout]
+  - Template src accepts text/fragment and rejects text/html or text/plain: Test timed out
+html/dom/partial-updates/tentative/fragment/src-non-html-target.html 0/1 [timeout]
+  - <template for src> rejects <svg> and <math> targets, preserving markers and original content: Test timed out
+html/dom/partial-updates/tentative/fragment/src-nonce.sub.html 0/2 [timeout]
+  - Template src load succeeds when nonce matches CSP policy: Test timed out
+  - Template src load fails when nonce mismatches CSP policy: 
+html/dom/partial-updates/tentative/fragment/src-parser-blocking.html 0/1 [timeout]
+  - template src fetches and executes scripts asynchronously without blocking the parser: Test timed out
+html/dom/partial-updates/tentative/fragment/src-referrerpolicy.sub.html 0/2
+  - Template src referrerpolicy=no-referrer blocks Referer header: assert_equals: Referrer should be blocked completely when referrerpolicy=no-referrer expected "NO-REFERER" but got ""
+  - Template src referrerpolicy=origin sends only origin in Referer header: assert_equals: Referrer should only contain the origin when referrerpolicy=origin expected "http://web-platform.test:8000/" but got ""
+html/dom/partial-updates/tentative/fragment/src-sri.sub.html 0/2 [timeout]
+  - Template src load succeeds when Subresource Integrity hash matches: Test timed out
+  - Template src load fails when Subresource Integrity hash mismatches: 
+html/dom/partial-updates/tentative/fragment/src-streaming.html 0/1 [timeout]
+  - External template src streams progressively into target: Test timed out
+html/dom/partial-updates/tentative/fragment/streaming-target-marker-removed.html 0/1
+  - Streaming target end marker can be removed mid-stream safely, falling back to appending: cannot read property 'textContent' of null
+html/dom/partial-updates/tentative/template-for-case-sensitive-dom-inserted.html 0/1
+  - marker/end/start PI targets are parsed as lower case, but attributes are case-sensitive: assert_equals: expected "<?Start name=\"a\"?><?End ?><?MARKER name=\"b\"?><?marKER name=\"c\"?><?marker Name=\"z\"?>def" but got "<?Start name=\"a\"?><?End ?><?MARKER name=\"b\"?><?marKER name=\"c\"?>
+html/dom/partial-updates/tentative/template-for-case-sensitive.html 0/1
+  - marker/end/start PI targets, attributes and their values are case-sensitive: assert_equals: expected "Ef" but got ""
+html/dom/partial-updates/tentative/template-for-mutation-observer.html 0/13
+  - MutationObserver.observe() activeTemplateAttributeFilter option validation: Failed to execute 'observe' on 'MutationObserver': The options object must set at least one of 'attributes', 'characterData', or 'childList' to true.
+  - <template for> across two chunks with multi-chunk text and correlation identity: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - <?marker> emits empty childList start record only to opted-in observers: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'observe' on 'MutationObserver': The options object must set at least one of 'attributes', 'characterData', or 'child
+  - and 10 more
+html/dom/reflection-embedded.html 9313/9429
+  - video.loading: typeof IDL attribute: assert_equals: expected "string" but got "undefined"
+  - video.loading: IDL get with DOM attribute unset: assert_equals: expected (string) "eager" but got (undefined) undefined
+  - video.loading: setAttribute() to "": assert_equals: IDL get expected (string) "eager" but got (undefined) undefined
+  - and 113 more
+html/dom/reflection-forms-weekmonth.html 1392/1618
+  - input.formAction: IDL get with DOM attribute unset: assert_equals: expected "http://web-platform.test:8000/html/dom/reflection-forms-weekmonth.html" but got ""
+  - input.formAction: setAttribute() to "": assert_equals: IDL get expected "http://web-platform.test:8000/html/dom/reflection-forms-weekmonth.html" but got ""
+  - input.formAction: setAttribute() to " foo ": assert_equals: IDL get expected "http://web-platform.test:8000/html/dom/foo" but got ""
+  - and 223 more
+html/dom/reflection-forms.html 8335/8856
+  - input.formAction: IDL get with DOM attribute unset: assert_equals: expected "http://web-platform.test:8000/html/dom/reflection-forms.html" but got ""
+  - input.formAction: setAttribute() to "": assert_equals: IDL get expected "http://web-platform.test:8000/html/dom/reflection-forms.html" but got ""
+  - input.formAction: setAttribute() to " foo ": assert_equals: IDL get expected "http://web-platform.test:8000/html/dom/foo" but got ""
+  - and 518 more
+html/dom/reflection-grouping.html 5904/5904
+html/dom/reflection-metadata.html 3130/3344
+  - link.as: typeof IDL attribute: assert_equals: expected "string" but got "undefined"
+  - link.as: IDL get with DOM attribute unset: assert_equals: expected (string) "" but got (undefined) undefined
+  - link.as: setAttribute() to "": assert_equals: IDL get expected (string) "" but got (undefined) undefined
+  - and 211 more
+html/dom/reflection-misc.html 5345/5345
+html/dom/reflection-obsolete.html 2816/2816
+html/dom/reflection-overridden-methods.html 1/1
+html/dom/reflection-sections.html 6189/6189
+html/dom/reflection-tabular.html 6288/6506
+  - colgroup.span: setAttribute() to 0: assert_equals: IDL get expected 1 but got 0
+  - colgroup.span: setAttribute() to 2147483647: assert_equals: IDL get expected 1000 but got 2147483647
+  - colgroup.span: setAttribute() to 2147483648: assert_equals: IDL get expected 1000 but got 1
+  - and 215 more
+html/dom/reflection-text.html 11333/11333
+html/dom/render-blocking/blocking-idl-attr.html 0/6
+  - Supported tokens of the 'blocking' IDL attribute of the link element: cannot read property 'supports' of undefined
+  - Setting the 'blocking' IDL attribute of the link element: assert_equals: expected (string) "asdf" but got (undefined) undefined
+  - Supported tokens of the 'blocking' IDL attribute of the script element: cannot read property 'supports' of undefined
+  - and 3 more
+html/dom/render-blocking/element-render-blocking-001.html 0/1
+  - blocking defers frames until full parsing: assert_true: expected true got false
+html/dom/render-blocking/element-render-blocking-002.html 0/1
+  - blocking defers until needed element is parsed: assert_true: expected true got false
+html/dom/render-blocking/element-render-blocking-003.html 0/1
+  - adding link in the head defers frames: assert_true: expected true got false
+html/dom/render-blocking/element-render-blocking-004.html 1/1
+html/dom/render-blocking/element-render-blocking-005.html 1/1
+html/dom/render-blocking/element-render-blocking-006.html 0/1
+  - adding 'blocking=render' in the head makes it blocking: assert_true: expected true got false
+html/dom/render-blocking/element-render-blocking-007.html 1/1
+html/dom/render-blocking/element-render-blocking-008.html 0/1
+  - changing media to matching causes link to have an effect: assert_true: expected true got false
+html/dom/render-blocking/element-render-blocking-009.html 1/1
+html/dom/render-blocking/element-render-blocking-010.html 1/1
+html/dom/render-blocking/element-render-blocking-011.html 0/1
+  - changing rel to expect in the head causes it to be blocking: assert_true: expected true got false
+html/dom/render-blocking/element-render-blocking-012.html 0/1
+  - adding href in the head makes it blocking: assert_true: expected true got false
+html/dom/render-blocking/element-render-blocking-013.html 1/1
+html/dom/render-blocking/element-render-blocking-014.html 1/1
+html/dom/render-blocking/element-render-blocking-015.html 1/1
+html/dom/render-blocking/element-render-blocking-016.html 1/1
+html/dom/render-blocking/element-render-blocking-017.html 1/1
+html/dom/render-blocking/element-render-blocking-018.html 1/1
+html/dom/render-blocking/element-render-blocking-019.html 1/1
+html/dom/render-blocking/element-render-blocking-020.html 1/1
+html/dom/render-blocking/element-render-blocking-021.html 1/1
+html/dom/render-blocking/element-render-blocking-022.html 1/1
+html/dom/render-blocking/element-render-blocking-023.html 1/1
+html/dom/render-blocking/element-render-blocking-024.html 0/1
+  - unknown href causes the whole document to be blocked: assert_true: expected true got false
+html/dom/render-blocking/element-render-blocking-025.html 1/1
+html/dom/render-blocking/element-render-blocking-026.html 1/1
+html/dom/render-blocking/element-render-blocking-027.html 0/1
+  - unknown href causes the whole document to be blocked (with href changes!): assert_true: expected true got false
+html/dom/render-blocking/element-render-blocking-028.html 0/1
+  - removing some links but not all keeps at least the matching link blocking: assert_true: expected true got false
+html/dom/render-blocking/element-render-blocking-029.html 1/1
+html/dom/render-blocking/element-render-blocking-030.html 0/1
+  - blocking defers frames until full parsing: assert_true: expected true got false
+html/dom/render-blocking/element-render-blocking-031.html 1/1
+html/dom/render-blocking/element-render-blocking-032.html 0/1
+  - blocking defers frames until full parsing: assert_true: expected true got false
+html/dom/render-blocking/element-render-blocking-033.html 1/1
+html/dom/render-blocking/element-render-blocking-034.html 0/1
+  - relative URLs that match this document are OK: assert_true: expected true got false
+html/dom/render-blocking/element-render-blocking-035.html 0/1
+  - relative URLs that match this document are OK, regarless of <base>: assert_true: expected true got false
+html/dom/render-blocking/element-render-blocking-036.html 1/1
+html/dom/render-blocking/element-render-blocking-037.html 0/1
+  - relative URLs that match this document are OK, regarless of <base>: assert_true: expected true got false
+html/dom/render-blocking/element-render-blocking-038.html 1/1
+html/dom/render-blocking/element-render-blocking-039.html 1/1
+html/dom/render-blocking/element-render-blocking-040.html 1/1
+html/dom/render-blocking/element-render-blocking-041.html 0/1
+  - blocking defers frames until full parsing: assert_equals: The target element should be present when rendering is unblocked expected 1 but got 0
+html/dom/render-blocking/element-render-blocking-042.html 1/1
+html/dom/render-blocking/element-render-blocking-043.html 0/1
+  - a target nested in a script-inserted subtree unblocks rendering: assert_true: The target element should be present when rendering is unblocked expected true got false
+html/dom/render-blocking/element-render-blocking-044.html 1/1
+html/dom/render-blocking/element-render-blocking-form-stack-removal.html?nested 0/1 [error: Uncaught SyntaxError: unexpected token in expression: '<']
+  - A form removed from the parser stack satisfies rel=expect: assert_true: Rendering waits for the target expected true got false
+html/dom/render-blocking/element-render-blocking-form-stack-removal.html?misnested 1/1 [error: Uncaught SyntaxError: unexpected token in expression: '<']
+html/dom/render-blocking/element-render-blocking-insert-named-anchor.html?uncached 0/1
+  - Inserting a named anchor satisfies rel=expect with uncached getElementsByName results: assert_true: Rendering waits for the target expected true got false
+html/dom/render-blocking/element-render-blocking-insert-named-anchor.html?cached 1/1
+html/dom/render-blocking/element-render-blocking-top-of-document.html?empty 0/1
+  - rel=expect blocks for the top-of-document value from #: assert_not_equals: A non-element target blocks rendering until parsing finishes got disallowed value "loading"
+html/dom/render-blocking/element-render-blocking-top-of-document.html?top 1/1
+html/dom/render-blocking/expect-parser-associated-form.html 0/1
+  - A parser-inserted flag must not skip internal resource link processing on insertion: assert_implements: rel=expect must be supported undefined
+html/dom/render-blocking/link-rel-expect-document-link-shadow-target-parser.html 0/0 [no result; http://web-platform.test:8000/html/dom/render-blocking/link-rel-expect-document-link-shadow-target-parser.html]
+html/dom/render-blocking/link-rel-expect-document-link-shadow-target-script.html 0/1
+  - link in the document is not unblocked by a script-inserted target in a shadow root: assert_true: A target in a shadow tree does not unblock rendering expected true got false
+html/dom/render-blocking/link-rel-expect-link-moved-into-shadow.html 0/0 [error: Uncaught HierarchyRequestError: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.]
+html/dom/render-blocking/link-rel-expect-link-moved-out-of-shadow.html 0/0 [error: Uncaught HierarchyRequestError: State-preserving atomic move cannot be performed on nodes participating in an invalid hierarchy.]
+html/dom/render-blocking/link-rel-expect-shadow-link-document-target-parser.html 0/1 [error: Uncaught SyntaxError: expecting ';']
+  - link in a shadow root is unblocked by a parsed target in the document: assert_true: Rendering waits for the target expected true got false
+html/dom/render-blocking/link-rel-expect-shadow-link-document-target-script.html 1/1
+html/dom/render-blocking/link-rel-expect-shadow-link-shadow-target-script.html 0/1
+  - link in a shadow root is not unblocked by a script-inserted target in its shadow root: assert_true: A target in a shadow tree does not unblock rendering expected true got false
+html/dom/render-blocking/link-rel-expect-supported.html 3/5
+  - link.relList.supports("expect") is true: assert_true: expected true got false
+  - link.relList.supports("expect") is ASCII case-insensitive: assert_true: expected true got false
+html/dom/render-blocking/non-render-blocking-scripts.optional.html 14/14
+html/dom/render-blocking/parser-blocking-script.html 2/2
+html/dom/render-blocking/parser-inserted-async-inline-module-with-import.html 0/1
+  - Parser-inserted async inline module script elements with "blocking=render" are render-blocking: assert_true: Parser-inserted async render-blocking inline module script should execute before rAF callback expected true got false
+html/dom/render-blocking/parser-inserted-async-script.html 1/2
+  - Rendering is blocked before render-blocking resources are loaded: assert_true: expected true got false
+html/dom/render-blocking/parser-inserted-defer-script.html 1/2
+  - Rendering is blocked before render-blocking resources are loaded: assert_true: expected true got false
+html/dom/render-blocking/parser-inserted-inline-module-with-import.html 0/1
+  - Parser-inserted module script elements with "blocking=render" are render-blocking: assert_true: Parser-inserted render-blocking inline module script should execute before rAF callback expected true got false
+html/dom/render-blocking/parser-inserted-module-script.html 1/2
+  - Rendering is blocked before render-blocking resources are loaded: assert_true: expected true got false
+html/dom/render-blocking/parser-inserted-style-element.html 1/2
+  - Rendering is blocked before render-blocking resources are loaded: assert_true: expected true got false
+html/dom/render-blocking/parser-inserted-stylesheet-link.html 1/2
+  - Rendering is blocked before render-blocking resources are loaded: assert_true: expected true got false
+html/dom/render-blocking/remove-attr-script-keeps-blocking.html 1/2
+  - Rendering is blocked before render-blocking resources are loaded: assert_true: expected true got false
+html/dom/render-blocking/remove-attr-style-keeps-blocking.html 1/2
+  - Rendering is blocked before render-blocking resources are loaded: assert_true: expected true got false
+html/dom/render-blocking/remove-attr-stylesheet-link-keeps-blocking.html 1/2
+  - Rendering is blocked before render-blocking resources are loaded: assert_true: expected true got false
+html/dom/render-blocking/remove-attr-unblocks-rendering.optional.html 5/16 [timeout]
+  - Render-blocking on parser-inserted defer script is cancellable: assert_false: expected false got true
+  - Render-blocking on parser-inserted module script is cancellable: assert_false: expected false got true
+  - Render-blocking on script-inserted module script is cancellable: assert_false: expected false got true
+  - and 8 more
+html/dom/render-blocking/remove-element-unblocks-rendering.optional.html 5/8
+  - Render-blocking on parser-inserted defer script is cancellable: assert_false: expected false got true
+  - Render-blocking on parser-inserted module script is cancellable: assert_false: expected false got true
+  - Render-blocking on script-inserted module script is cancellable: assert_false: expected false got true
+html/dom/render-blocking/remove-pending-async-render-blocking-script.html 1/1
+html/dom/render-blocking/script-inserted-inline-module-with-import.html 0/1
+  - Script-inserted module script elements with "blocking=render" are render-blocking: assert_true: Script-inserted render-blocking inline module script should execute before rAF callback expected true got false
+html/dom/render-blocking/script-inserted-module-script.html 1/2
+  - Rendering is blocked before render-blocking resources are loaded: assert_true: expected true got false
+html/dom/render-blocking/script-inserted-script.html 1/2
+  - Rendering is blocked before render-blocking resources are loaded: assert_true: expected true got false
+html/dom/render-blocking/script-inserted-style-element.html 0/2 [timeout]
+  - Rendering is blocked before render-blocking resources are loaded: assert_true: expected true got false
+  - Render-blocking stylesheet is applied: Test timed out
+html/dom/render-blocking/script-inserted-stylesheet-link.html 0/2 [timeout]
+  - Rendering is blocked before render-blocking resources are loaded: assert_true: expected true got false
+  - Render-blocking stylesheet is applied: Test timed out
+html/dom/render-blocking/stylesheet-link-href-change-keeps-blocking.html 0/1
+  - The stylesheet with the new href applies in the first rendering update: assert_equals: expected "rgb(255, 0, 0)" but got "rgb(0, 0, 0)"
+html/dom/self-origin.any.html 1/1
+html/dom/self-origin.any.worker.html 1/1
+html/dom/self-origin.sub.html 4/11 [timeout]
+  - Should have the right origin for cross-origin subframe: 
+  - Should have the right origin for cross-origin subframe after setting document.domain: 
+  - Should have the right origin for IDN subframe: 
+  - and 4 more
+html/dom/usvstring-reflection.https.html 8/19
+  - location.href : unpaired surrogate codepoint should be replaced with U+FFFD: Failed to read a property from a window of another page: only messages go between them.
+  - window.open : unpaired surrogate codepoint should be replaced with U+FFFD: Failed to read a property from a window of another page: only messages go between them.
+  - anchor : unpaired surrogate codepoint should be replaced with U+FFFD: assert_equals: expected "\ufffd" but got "U+d989"
+  - and 8 more

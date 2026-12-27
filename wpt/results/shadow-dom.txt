@@ -1,0 +1,749 @@
+# shadow-dom of the Web Platform Tests: 366 of 1049 tests in 303 files pass. 53 files are clean, 15 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+shadow-dom/Document-prototype-adoptNode.html 2/2
+shadow-dom/Document-prototype-currentScript.html 4/8 [timeout]
+  - document.currentScript must not be set to a script element that loads an external script in an open shadow tree: Test timed out
+  - document.currentScript must not be set to a script element that loads an external script in a closed shadow tree: 
+  - document.currentScript must be set to a script element that loads an external script that was in an open shadow tree and then removed: 
+  - and 1 more
+shadow-dom/Document-prototype-importNode.html 2/2
+shadow-dom/DocumentOrShadowRoot-prototype-elementFromPoint.html 6/41
+  - document.elementFromPoint and shadow.ElementFromPoint must return the shadow host of the hit-tested text node when the hit-tested text node is a direc: assert_equals: expected Element node <test-element style="display: inline;"></test-element> but got null
+  - document.elementFromPoint and shadow.ElementFromPoint must return the shadow host of the hit-tested text node when the hit-tested text node is a direc: assert_equals: expected Element node <test-element style="display: block;"></test-element> but got null
+  - document.elementFromPoint and shadow.ElementFromPoint must return the shadow host of the hit-tested text node when the hit-tested text node is a direc: assert_equals: expected Element node <test-element style="display: inline-block;"></test-element> but got null
+  - and 32 more
+shadow-dom/Element-interface-attachShadow-custom-element.html 0/0 [no result; http://web-platform.test:8000/shadow-dom/Element-interface-attachShadow-custom-element.html]
+shadow-dom/Element-interface-attachShadow.html 5/6
+  - Element.attachShadow must throw a NotSupportedError for non-safelisted elements: HTML5_SHADOW_DISALLOWED_ELEMENTS is not defined
+shadow-dom/Element-interface-shadowRoot-attribute.html 3/3
+shadow-dom/Extensions-to-Event-Interface.html 12/16
+  - The event must propagate out of open mode shadow tree in which the relative target and the relative related target are the same: assert_array_equals: value is undefined, expected array
+  - The event must propagate out of closed mode shadow tree in which the relative target and the relative related target are the same: assert_array_equals: value is undefined, expected array
+  - composedPath() must contain and only contain the unclosed nodes of target in open mode shadow trees: assert_array_equals: value is undefined, expected array
+  - and 1 more
+shadow-dom/HTMLSlotElement-interface.html 18/18
+shadow-dom/HighlightRegistry-highlightsFromPoint.html 1/4
+  - CSS.highlights.highlightsFromPoint() returns Highlights present at a given point inside a shadow tree in the right order.: cannot read property 'querySelector' of null
+  - CSS.highlights.highlightsFromPoint() doesn't return Highlights that are not painted at the given coordinates even when they fall inside the Highlights: cannot read property 'querySelector' of null
+  - CSS.highlights.highlightsFromPoint() handles slotted light DOM content correctly.: cannot read property 'clear' of undefined
+shadow-dom/MouseEvent-prototype-offsetX-offsetY.html 0/3
+  - MouseEvent's offsetX and offsetY attributes must be relative to the target.: assert_equals: expected 21 but got 51
+  - MouseEvent's offsetX and offsetY attributes must be relative to the shadow host when an event is dispatched inside its shadow tree.: assert_equals: expected 21 but got 51
+  - MouseEvent's offsetX and offsetY attributes must be relative to the target when an event is dispatched on a slotted content.: assert_equals: expected 6 but got 51
+shadow-dom/Node-prototype-cloneNode.html 4/4
+shadow-dom/Range-prototype-insertNode.html 0/1
+  - Test if Range.prototype.insertNode() should accept ShadowRoot input.: Nodes of type '#document-fragment' may not be inserted here.
+shadow-dom/ShadowRoot-interface.html 12/12
+shadow-dom/Slottable-mixin.html 4/4
+shadow-dom/assign-slottables-after-removing-shadow-tree-from-document.html 1/1
+shadow-dom/attach-shadow-non-html-namespace.html 0/0 [error: Uncaught ReferenceError: HTML5_SHADOW_ALLOWED_ELEMENTS is not defined]
+shadow-dom/attachShadow-with-ShadowRoot.html 0/2
+  - can use ShadowRoot as options for attachShadow: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'attachShadow' on 'Element': parameter 1 is not of type 'ShadowRootInit'."
+  - can use ShadowRoot in document fragment as options for attachShadow: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'attachShadow' on 'Element': parameter 1 is not of type 'ShadowRootInit'."
+shadow-dom/build-deep-detached-shadow-then-append-text.html 1/1
+shadow-dom/capturing-and-bubbling-event-listeners-across-shadow-trees.html 5/5
+shadow-dom/declarative/declarative-after-attachshadow.html 1/1
+shadow-dom/declarative/declarative-parser-interaction.html 1/1
+shadow-dom/declarative/declarative-shadow-dom-attachment.html 0/0 [error: Uncaught ReferenceError: HTML5_SHADOW_ALLOWED_ELEMENTS is not defined]
+shadow-dom/declarative/declarative-shadow-dom-available-to-element-internals.html 0/0 [error: Uncaught TypeError: not a function]
+shadow-dom/declarative/declarative-shadow-dom-basic.html 17/22
+  - Declarative Shadow DOM: Fragment parser basic test: assert_equals: No leftover template node expected null but got Element node <template shadowrootmode="open">         <slot id="s1" na...
+  - Declarative Shadow DOM: Closed shadow root attribute: assert_equals: No template - converted to shadow root expected null but got Element node <template shadowrootmode="closed">       </template>
+  - Declarative Shadow DOM: Missing closing tag: assert_equals: No leftover template node expected null but got Element node <template shadowrootmode="open">         <slot id="s1" na...
+  - and 2 more
+shadow-dom/declarative/declarative-shadow-dom-opt-in.html 1/1 [error: Uncaught ReferenceError: HTML5_ELEMENTS is not defined]
+shadow-dom/declarative/declarative-shadow-dom-repeats-2.html 1/1
+shadow-dom/declarative/declarative-shadow-dom-repeats-slot-assignment.html 0/2
+  - attachShadow() on declarative shadow root with manual slotAssignment: assert_equals: slotAssignment should be "manual" from declarative attribute expected "manual" but got "named"
+  - attachShadow() on declarative shadow root does not change slotAssignment: assert_equals: expected "manual" but got "named"
+shadow-dom/declarative/declarative-shadow-dom-repeats.html 3/3
+shadow-dom/declarative/declarative-shadow-dom-serialization.html 0/2
+  - shadow root children are serialized inside template: assert_true: should serialize <p> expected true got false
+  - nested elements inside shadow root are serialized: assert_true: should serialize nested elements expected true got false
+shadow-dom/declarative/declarative-shadow-dom-slot-assignment-serialization.html 0/3
+  - shadowrootslotassignment=manual is serialized and appears before shadowrootclonable and shadowrootserializable: cannot read property 'slotAssignment' of null
+  - shadowrootslotassignment=named is not serialized as it's the default: cannot read property 'slotAssignment' of null
+  - shadowrootslotassignment=manual serializes between shadowrootdelegatesfocus and shadowrootclonable: cannot read property 'slotAssignment' of null
+shadow-dom/declarative/declarative-shadow-dom-slot-assignment.html 0/8
+  - shadowrootslotassignment reflection: assert_equals: Missing attribute should map to named expected (string) "named" but got (undefined) undefined
+  - shadowrootslotassignment reflection, setter: assert_equals: expected (string) "manual" but got (object) null
+  - Declarative Shadow DOM: shadowrootslotassignment=manual: assert_true: No shadow root found expected true got false
+  - and 5 more
+shadow-dom/declarative/declarative-shadow-dom-write-to-iframe.html 1/1
+shadow-dom/declarative/declarative-with-disabled-shadow.html 0/1
+  - Declarative Shadow DOM: declarative shadow should fail if attachShadow() already called: assert_true: Declarative shadow attach should fail, since shadow-disabled is true expected true got false
+shadow-dom/declarative/gethtml-ordering.html 3/3
+shadow-dom/declarative/gethtml.html 0/0 [error: Uncaught ReferenceError: HTML5_ELEMENTS is not defined]
+shadow-dom/declarative/innerhtml-before-closing-tag.html 1/1
+shadow-dom/declarative/innerhtml-on-ordinary-template.html 1/1
+shadow-dom/declarative/move-template-before-closing-tag.html 3/3
+shadow-dom/declarative/script-access.html 0/0 [error: Uncaught Error: assert_true: Regular template should still be present expected true got false]
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-disconnect-iframe.html 0/1
+  - Destroying iframe during async adoptedStyleSheets fetch does not crash.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'adoptedStyleSheets' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-disconnect.html 0/1
+  - Disconnecting and reconnecting host during async fetch still applies styles.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getElementById' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-duplicate-bare-specifier.html 0/1
+  - Bare specifier and resolved URL are not deduplicated but share the same CSSStyleSheet.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getElementById' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-duplicate-importmap.html 0/1
+  - Duplicate bare specifiers via import map are deduplicated and applied.: cannot read property 'getElementById' of null
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-duplicate.html 0/1
+  - Duplicate specifiers in the attribute are deduplicated.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getElementById' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-failure.html 0/1
+  - Async fetch failure: 404 leaves placeholder empty, valid specifier still works.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getElementById' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-mutation-clear.html 0/1
+  - Clearing adoptedStyleSheets before fetch prevents styles from being applied.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getElementById' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-mutation-insertrule.html 0/1
+  - Fetched sheet replaces placeholder including manually-inserted rules.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getElementById' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-mutation-reinsert-same.html 0/1
+  - Placeholder removed and reinserted at same position is replaced by fetched sheet.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getElementById' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-mutation-reinsert-swap.html 0/1
+  - Placeholders reinserted in swapped positions reflect new cascade order after fetch.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getElementById' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-mutation-remove-middle.html 0/1
+  - Removing middle placeholder before fetch excludes it from final adoptedStyleSheets.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getElementById' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-mutation-replacesync.html 0/1
+  - Fetched sheet replaces placeholder including replaceSync content.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getElementById' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-ordering.html 0/1
+  - Multiple async-fetched CSS modules maintain attribute order in adoptedStyleSheets.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getElementById' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch-shared.html 0/1
+  - Shared CSS module specifier across shadow roots produces the same CSSStyleSheet.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'adoptedStyleSheets' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-async-fetch.html 0/1
+  - Async-fetched CSS module replaces placeholder and applies styles.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getElementById' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-basic.html 0/2
+  - adoptedStyleSheets is populated from a <template> element's shadowrootadoptedstylesheets attribute.: assert_equals: The shadowrootadoptedstylesheets will declaratively import named specifiers into the adoptedStyleSheets array. expected 1 but got 0
+  - Styles from the adoptedStyleSheets are applied to elements.: assert_equals: Declarative styles were applied. expected "rgb(0, 0, 255)" but got "rgb(0, 0, 0)"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-clonenode-async-fetch.html 0/1
+  - cloneNode handles both placeholder and resolved async-fetched adoptedStyleSheets.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'adoptedStyleSheets' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-clonenode.html 2/13
+  - cloneNode(true) re-processes shadowrootadoptedstylesheets and the clone shares the resolved sheet.: assert_equals: Sanity: original shadow root has 1 adopted stylesheet. expected 1 but got 0
+  - cloneNode(true) preserves order of multiple shadowrootadoptedstylesheets specifiers.: assert_equals: Sanity: original has 2 adopted stylesheets. expected 2 but got 0
+  - cloneNode(true) on a non-clonable host does not produce a shadow root regardless of shadowrootadoptedstylesheets.: assert_equals: Sanity: non-clonable original still has its adopted stylesheet. expected 1 but got 0
+  - and 8 more
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-fetched-module.html 0/0 [error: Unhandled rejection: expecting ';']
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-idl-absent-and-empty.html 1/2
+  - shadowRootAdoptedStyleSheets reflects absent and authored-empty content attributes correctly.: assert_equals: Reflected DOMString must return the empty string when the content attribute is absent. expected (string) "" but got (undefined) undefined
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-idl-feature-detection.html 0/1
+  - shadowRootAdoptedStyleSheets is exposed as a configurable, enumerable accessor on HTMLTemplateElement.prototype.: assert_true: HTMLTemplateElement.prototype must expose shadowRootAdoptedStyleSheets. expected true got false
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-idl-reflection.html 0/2
+  - shadowRootAdoptedStyleSheets reflects the shadowrootadoptedstylesheets content attribute.: assert_equals: Setting the IDL attribute must set the content attribute. expected (string) "foo bar" but got (object) null
+  - Empty-string assignment and removeAttribute() are distinguishable on shadowRootAdoptedStyleSheets.: assert_equals: After removeAttribute(), the IDL getter must return the empty string. expected "" but got "remove-me"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-invalid-specifier.html 0/2
+  - Unresolvable bare specifier produces no entry and applies no styles.: cannot read property 'getElementById' of null
+  - Mixed valid/invalid specifiers: only valid ones produce entries and apply styles.: cannot read property 'getElementById' of null
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-modulepreload-async.html 0/1
+  - Modulepreload after shadow root creation resolves the placeholder.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getElementById' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-modulepreload-basic.html 0/1
+  - Modulepreloaded CSS module is available synchronously for shadowrootadoptedstylesheets.: promise_test: Unhandled rejection with value: object "[object Event]"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-modulepreload-failure.html 0/2
+  - Failed modulepreload (404) results in empty sheet for shadowrootadoptedstylesheets.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getElementById' of null"
+  - Mixed valid/invalid modulepreloads: valid ones work, failed ones leave empty sheets.: assert_equals: Good URL should fire load. expected "load" but got "error"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-modulepreload-identity.html 0/1
+  - Modulepreload, import(), and shadowrootadoptedstylesheets all share the same CSSStyleSheet.: promise_test: Unhandled rejection with value: object "[object Event]"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-modulepreload-nested.html 0/1
+  - Nested shadow roots with modulepreloaded CSS independently resolve their styles.: promise_test: Unhandled rejection with value: object "[object Event]"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-modulepreload-ordering.html 0/1
+  - Modulepreloaded CSS modules maintain attribute order in adoptedStyleSheets.: promise_test: Unhandled rejection with value: object "[object Event]"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-modulepreload-shared.html 0/1
+  - Modulepreloaded CSS module is shared across multiple shadow roots.: promise_test: Unhandled rejection with value: object "[object Event]"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-multiple.html 0/2
+  - adoptedStyleSheets is populated from a <template> element's shadowrootadoptedstylesheets attribute.: assert_equals: The shadowrootadoptedstylesheets will declaratively import all space-separated specifiers into the adoptedStyleSheets array. expected 2 but got 0
+  - Styles from the sheets applied via shadowrootadoptedstylesheets are applied to elements.: assert_equals: The first specifier's style was applied. expected "rgb(0, 0, 255)" but got "rgb(0, 0, 0)"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-nested-async.html 0/1
+  - Nested shadow roots independently resolve async adoptedStyleSheets.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getElementById' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-nested-sync.html 0/1
+  - Nested sync: shadow roots independently resolve specifiers and apply styles.: cannot read property 'getElementById' of null
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-placeholder-identity.html 0/1
+  - Placeholder CSSStyleSheet is replaced by a different object after fetch.: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getElementById' of null"
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-same-document.html 0/0 [error: Uncaught TypeError: not a function]
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-serialization.html 0/4
+  - Element.getHTML() round-trips shadowrootadoptedstylesheets across absent, empty, basic, and whitespace values.: assert_true: Serialized markup must contain shadowrootadoptedstylesheets="foo". Got:      expected true got false
+  - ShadowRoot.getHTML() returns children-only markup (no wrapping template).: not a function
+  - getHTML() ignores script-added entries in adoptedStyleSheets and emits only the authored shadowrootadoptedstylesheets value.: assert_equals: Sanity: live adoptedStyleSheets reflects the script mutation. expected 2 but got 1
+  - and 1 more
+shadow-dom/declarative/tentative/shadowrootadoptedstylesheets/shadowrootadoptedstylesheets-svg-use.html 0/2
+  - SVG use handles a HTML subtree containing a clonable shadow root with adopted stylesheets.: not a function
+  - SVG use handles a foreignObject subtree containing a clonable shadow root with adopted stylesheets.: not a function
+shadow-dom/dragenter-related-target.html 0/1 [error: Unhandled rejection: action_sequence() is not implemented by testdriver-vendor.js]
+  - dragleave relatedTarget should be retargeted to shadow host when entering shadow DOM: Test timed out
+shadow-dom/dragleave-related-target.html 0/1 [error: Unhandled rejection: action_sequence() is not implemented by testdriver-vendor.js]
+  - dragleave relatedTarget should be retargeted to shadow host when entering shadow DOM: Test timed out
+shadow-dom/event-composed-path-after-dom-mutation.html 0/2
+  - Event.composedPath() should return the same result even if DOM is mutated (1/2): assert_array_equals: lengths differ, expected array [Element node <div id="target"></div>, Element node <div id="host">        <div id="target"></div></div>, Element node <div id="test1">   <div id="h
+  - Event.composedPath() should return the same result even if DOM is mutated (2/2): assert_array_equals: lengths differ, expected array [Element node <div id="target"></div>, Element node <div id="host1">        <div id="host2">                <..., Element node <div id="test2">   <d
+shadow-dom/event-composed-path-with-related-target.html 6/13
+  - Event path for an event with a relatedTarget. Event should be dispatched even when target and relatedTarget are same.: assert_equals: expected 2 but got 0
+  - Event path for an event with a relatedTarget. Event should stop at the shadow root: assert_array_equals: composedPath at 0 should be same lengths differ, expected array ["target", "sr"] length 2, got ["target", "sr", "host", "test2"] length 4
+  - Event path for an event with a relatedTarget which is identical to target. Event should be dispatched and should stop at the shadow root.: assert_equals: expected 2 but got 0
+  - and 4 more
+shadow-dom/event-composed-path.html 9/11
+  - Event Path with slots in nested ShadowRoots: open > open.: assert_equals: target at 4 should be same expected "target" but got "host2"
+  - Event Path with slots in nested ShadowRoots: closed > closed.: assert_equals: target at 4 should be same expected "target" but got "host2"
+shadow-dom/event-composed.html 9/9
+shadow-dom/event-inside-shadow-tree.html 0/12
+  - Firing an event inside a grand child of a detached open mode shadow tree: assert_equals: EventPath must contain [target, parent, shadow root, shadow host] expected (number) 4 but got (undefined) undefined
+  - Firing an event inside a grand child of a detached closed mode shadow tree: assert_equals: EventPath must contain [target, parent, shadow root, shadow host] expected (number) 4 but got (undefined) undefined
+  - Firing an event inside a grand child of an in-document open mode shadow tree: assert_equals: EventPath must contain [target, parent, shadow root, shadow host, body, html, document] expected (number) 7 but got (undefined) undefined
+  - and 9 more
+shadow-dom/event-inside-slotted-node.html 0/20
+  - Firing an event inside a grand child of a detached open mode shadow host: assert_equals: EventPath must contain [target, target parent, slot, slot parent, shadow root, shadow host] expected (number) 6 but got (undefined) undefined
+  - Firing an event inside a grand child of a detached closed mode shadow host: assert_equals: EventPath must contain [target, target parent, slot, slot parent, shadow root, shadow host] expected (number) 6 but got (undefined) undefined
+  - Firing an event inside a grand child of an in-document open mode shadow host: assert_equals: EventPath must contain [target, target parent, slot, slot parent, shadow root, shadow host, body, html, document] expected (number) 9 but got (undefined) undefined
+  - and 17 more
+shadow-dom/event-post-dispatch-listenerless.html 0/3
+  - Non-bubbling composed event is retargeted after listenerless dispatch: assert_equals: target is retargeted to the host expected Element node <div></div> but got null
+  - relatedTarget is preserved after listenerless dispatch: assert_equals: target is retargeted to the host expected Element node <div></div> but got null
+  - relatedTarget remains retargetable after listenerless dispatch: assert_equals: relatedTarget is initially retargeted to the second host expected Element node <div></div> but got null
+shadow-dom/event-post-dispatch-no-listeners.html 1/5
+  - Event properties post dispatch with an open ShadowRoot and no listeners (composed: true): assert_equals: event.target should be the shadow host (retargeted) after dispatch expected Element node <div id="host">        </div> but got null
+  - Event properties post dispatch with a closed ShadowRoot and no listeners (composed: true): assert_equals: event.target should be the shadow host (retargeted) after dispatch expected Element node <div id="host">        </div> but got null
+  - Event properties post dispatch with nested open ShadowRoots and no listeners (composed: true): assert_equals: event.target should be the outermost shadow host after dispatch expected Element node <div id="host1">        </div> but got null
+  - and 1 more
+shadow-dom/event-post-dispatch.html 11/16
+  - Event properties post dispatch with an open ShadowRoot (composed: true).: assert_equals: expected Element node <div id="host">        </div> but got null
+  - Event properties post dispatch with a closed ShadowRoot (composed: true).: assert_equals: expected Element node <div id="host">        </div> but got null
+  - Event properties post dispatch with nested ShadowRoots (composed: true).: assert_equals: expected Element node <div id="host1">        </div> but got null
+  - and 2 more
+shadow-dom/event-target-during-activation-behavior.html 2/8
+  - Event.target is retargeted while activation behavior runs (open): assert_array_equals: lengths differ, expected array ["input", "change"] length 2, got ["change"] length 1
+  - Event.target is retargeted during DOMActivate (open): assert_equals: DOMActivate listener ran expected 1 but got 0
+  - Event.target is retargeted while activation behavior runs (closed): assert_array_equals: lengths differ, expected array ["input", "change"] length 2, got ["change"] length 1
+  - and 3 more
+shadow-dom/event-with-related-target.html 0/18
+  - Firing an event at B1a with relatedNode at B1 with open mode shadow trees: assert_array_equals: The event path must be correct. value is undefined, expected array
+  - Firing an event at B1a with relatedNode at B1 with closed mode shadow trees: assert_array_equals: The event path must be correct. value is undefined, expected array
+  - Firing an event at B1a with relatedNode at B1b1 with open mode shadow trees: assert_array_equals: The event path must be correct. value is undefined, expected array
+  - and 15 more
+shadow-dom/execcommand-insertList-in-shadow.html 0/1
+  - Toggle off List for all the child nodes in the ShadowRoot: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/delegatesFocus-highlight-sibling.html 0/1
+  - crbug/474687 :focus style should properly be applied to shadow hosts.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-navigation-radio-group-shadow-roots.html 0/1
+  - Same-name radio buttons in separate shadow roots are separate groups for focus navigation: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-navigation-slot-fallback-default-tabindex.html 0/1
+  - Default tabindex for a slot node should be 0.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-navigation-slot-fallback.html 0/1
+  - Focus should jump to fallback elements when a slot does not have any assigned nodes.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-navigation-slot-nested-2levels.html 0/1
+  - Focus controller should treat each slot as a focus scope.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-navigation-slot-nested-delegatesFocus.html 0/1
+  - Focus controller should treat each slot as a focus scope.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-navigation-slot-nested-fallback.html 0/1
+  - Focus should cover assigned elements of an assigned slot espacially there are fallback contents.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-navigation-slot-nested.html 0/1
+  - Focus controller should treat each slot as a focus scope.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-navigation-slot-shadow-in-fallback.html 0/1
+  - Focus should cover assigned elements of an assigned slot, as well as elements that are directly assigned to a slot.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-navigation-slot-shadow-in-slot.html 0/1
+  - Focus should cover assigned elements of an assigned slot, as well as elements that are directly assigned to a slot.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-navigation-slot-with-tabindex.html 0/1
+  - Slots tabindex should be considred in focus navigation.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-navigation-slots-in-slot.html 0/1
+  - Focus should cover assigned nodes of slot, especially for nested slots in slot scope.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-navigation-slots.html 0/1
+  - Focus should cover assigned elements of an assigned slot, as well as elements that are directly assigned to a slot.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-navigation-web-component-radio.html 0/1
+  - Focus for web component input type elements should be bound by <form> inside shadow DOM: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-navigation-with-delegatesFocus.html 0/16
+  - Testing tab navigation order with mode open, no tabindex and delegatesFocus=false.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Testing tab navigation order with mode open, no tabindex and delegatesFocus=true.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Testing tab navigation order with mode open, tabindex=0 and delegatesFocus=false.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - and 13 more
+shadow-dom/focus-navigation/focus-navigation.html 0/1
+  - Focus controller should treat slots as a focus scope.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-negative-tabindex-at-end-of-shadow-tree.html 0/2
+  - Tab moves focus past the shadow host, not back to the start of the shadow tree: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Shift+Tab moves focus before the shadow host, not back to the end of the shadow tree: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-nested-slots.html 0/1
+  - Verifies that focus order goes in flat tree order with buttons inside nested slots which have a mixture of assigned and unassigned states.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-nested-unassignable-slots.html 0/7
+  - Focus navigation should leave a slot nested in another slot, both without a shadow root.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Focus navigation should leave an outer slot after visiting a nested slot followed by a sibling, both slots without a shadow root.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Focus navigation should leave an outer slot whose last child is a nested slot, both slots without a shadow root.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - and 4 more
+shadow-dom/focus-navigation/focus-reverse-unassignable-slot.html 0/1
+  - Verifies that focusing backwards from an input inside a slot which has no shadow root goes to the previous focusable element in light DOM.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-reverse-unassigned-slot.html 0/1
+  - Verifies that focusing backwards from a button inside a slot which has no assigned nodes goes to the previous focusable element.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-unassignable-slot.html 0/1
+  - Verifies that focusing forwards from an input inside a slot which has no shadow root goes to the next focusable element in light DOM.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/focus-with-negative-index.html 0/2
+  - Focus controller should treat slots as a focus scope.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - This is a regression test: After focusing negative tabindex-ed elements, focus moves in tree order.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/menu/tentative/focus-menu-elements.html 0/1
+  - Focus navigation should skip over other menuitems in menubars.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/carousel-grid-order.html 0/1
+  - Grid items in carousel should follow grid-order reading flow: assert_true: Failed to focus scroller expected true got false
+shadow-dom/focus-navigation/reading-flow/flex-flow.html 0/4
+  - Flex items in flexbox should follow flex-flow reading flow: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Flex items in rtl flexbox should follow flex-flow reading flow: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Flex items in vertical-lr flexbox should follow flex-flow reading flow: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - and 1 more
+shadow-dom/focus-navigation/reading-flow/flex-visual-fragmentation.html 0/3
+  - Reading-flow flex items fragmented across 3 columns are all reachable in flex-visual order: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - CSS order is honored across fragments: flex-visual reading order follows visual placement, not source order: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Nested reading-flow flex that itself fragments across 3 columns keeps all items in reading order: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/flex-visual-order.html 0/4
+  - Flex items in flexbox should follow flex-visual reading flow: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Flex items in row-reverse flexbox should follow flex-visual reading flow: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Flex items in row-reverse rtl flexbox should follow flex-visual reading flow: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - and 1 more
+shadow-dom/focus-navigation/reading-flow/flex-visual-wrapped-fragmentation.html 0/1
+  - CSS Display: reading-flow: flex-visual finishes reading down each column, across fragments, before moving on to the next column : promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-auto-flow-reading-order.html 0/2
+  - Grid items should follow grid-rows reading flow, but let reading-order can move item's focus order to the top.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Grid items should follow reading flow, mix of reading-order and order values.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-columns-fragmentation.html 0/1
+  - grid-columns follows complete grid columns across three multicol fragments: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-columns.html 0/1
+  - Grid items in grid template columns should follow grid-columns reading flow: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-001.html 0/3
+  - `normal` follows source order and overrides visual placement: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - `source-order` ignores CSS order on Grid Lanes items: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - `source-order` groups by `reading-order` and breaks ties by `source-order`: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-002.html 0/1
+  - Invalid `column` keyword for reading-flow falls back to normal focus order: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-003.html 0/1
+  - `grid-lanes-track` follows CSS order right-to-left within columns in `vertical-rl`: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-004.html 0/1
+  - CSS Grid Lanes: reading-flow reads down each stacking axis with auto-placement: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-006.html 0/1
+  - Grid-lanes-order uses CSS order and source order for ties: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-008.html 0/2
+  - Grid-lanes-track reads spanning items once in visual column order: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Grid-lanes-track follows visual column order after dense backfill: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-012.html 0/1
+  - CSS Grid Lanes: grid-lanes-track reading flow with equal stacking axis offsets: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-lanes-column-reading-flow-013.html 0/1
+  - CSS Grid Lanes: stacking axis reading flow with densely-packed items: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-002.html 0/2
+  - Grid-lanes-track reads spanning items once in visual row order: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Grid-lanes-track follows visual row order after dense backfill: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-lanes-row-reading-flow-003.html 0/1
+  - Grid-lanes-track reads each row completely before the next: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-order-across-scopes.html 0/1
+  - Grid items in shadow host that is a display contents grid item: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-order-on-shadow-host.html 0/2
+  - Grid items in shadow host with delegatesFocus: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Grid items in shadow host without delegatesFocus: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-order-pseudo-elements.html 0/1
+  - Grid pseudo items are not focusable: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-order-with-display-contents.html 0/3
+  - Items in display contents are sorted in same grid container and are placed in the position where their first child resides.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Items in display contents are sorted in same grid container and are placed in the position where their first child resides. The display contents have : promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Grid items are in nested display contents containers.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-order-with-iframe.html 0/1
+  - Grid items are iframes.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-order-with-nested-grids.html 0/3
+  - Grid items are not grid containers.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Grid items are grid containers.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Only has grid containers.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-order-with-popover.html 0/2
+  - Popover is reading-flow item.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Popover is reading-flow item and reading-flow container.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-order-with-position-absolute.html 0/2
+  - Items in position:absolute container are visited at the end of the focus sequence. reading-order can override DOM order.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Items that have position:absolute are visited at the end of the focus sequence, in DOM order.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-order-with-position-fixed.html 0/2
+  - Items in position:fixed container are visited at the end of the focus sequence. reading-order can override DOM order.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Items that have position:fixed are visited at the end of the focus sequence, in DOM order.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/grid-order-with-slots.html 0/7
+  - Slot assigned element is a grid with reading-flow.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Slot is a grid with reading-flow.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Slot is inside a grid container with reading-flow.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - and 4 more
+shadow-dom/focus-navigation/reading-flow/grid-order.html 0/4
+  - Grid items without `order` property: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Grid items with `order` property: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Grid items with `order` property and tabindex. Positive tabindex doesn't reorder reading flow item, but can affect its descendants.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - and 1 more
+shadow-dom/focus-navigation/reading-flow/grid-rows.html 0/1
+  - Grid items in grid template columns should follow grid-rows reading flow: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/normal.html 0/2
+  - Grid items. Focus should be in DOM tabindexed-order.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Block elements. Focus should be in DOM tabindexed-order.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/simplified-layout.html 0/1
+  - simplified-layout: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/source-order-invalid.html 0/1
+  - Inline elements. Focus should be in DOM tabindexed-order.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/reading-flow/source-order-valid.html 0/5
+  - Block elements. Focus should be in DOM tabindexed-order, but reading-order takes effect.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Block inline elements. Focus should be in DOM tabindexed-order, but reading-order takes effect.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - Flex elements. Focus should be in DOM tabindexed-order, but reading-order takes effect.: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+  - and 2 more
+shadow-dom/focus-navigation/tentative/focus-navigation-scroller-delegatesFocus.html 1/1
+shadow-dom/focus-navigation/tentative/focus-navigation-scroller-interactive-child.html 0/1
+  - While focusing a keyboard-focusable scroller, adding interactive content should not cancel focusability: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus-navigation/tentative/focus-navigation-scroller-tabindex.html 1/1
+shadow-dom/focus-navigation/tentative/focus-scroller-layout-update.html 0/1
+  - When checking that element is a scroller, layout information should be up to date.: assert_equals: expected Element node <div id="scroller" style="overflow:scroll; width:50px; he... but got Element node <body><button id="button">Button</button> <div id="scroll...
+shadow-dom/focus-within-shadow.html 1/1
+shadow-dom/focus/DocumentOrShadowRoot-activeElement.html 6/6
+shadow-dom/focus/ShadowRoot-delegatesFocus.html 3/3
+shadow-dom/focus/blur-on-shadow-host-delegatesFocus.html 1/2
+  - Calling blur() on shadow host with delegatesFocus should remove the focus.: assert_equals: expected Element node <div id="host">   <input id="slotted"> </div> but got Element node <body><div id="host">   <input id="slotted"> </div>  <scr...
+shadow-dom/focus/click-focus-delegatesFocus-click.html 4/6
+  - click on the host with delegatesFocus with another host with delegatesFocus and a focusable child: assert_equals: expected Element node <div><input></div> but got Element node <body><div><input></div> <div id="host" tabindex="0">   <...
+  - click on the host with delegatesFocus with another host with no delegatesFocus and a focusable child: assert_equals: expected Element node <div><input></div> but got Element node <body><div><input></div><div><input></div> <div id="host"...
+shadow-dom/focus/click-focus-delegatesFocus-tabindex-varies.html 0/1
+  - click on host with delegatesFocus, #aboveSlot tabindex = 2, #slot and #slotted tabindex = 1: assert_equals: expected Element node <div tabindex="2">aboveSlot</div> but got null
+shadow-dom/focus/click-focus-delegatesFocus-tabindex-zero.html 0/1
+  - click on host with delegatesFocus, all tabindex=0 except spacer: assert_equals: expected Element node <div tabindex="0">aboveSlot</div> but got null
+shadow-dom/focus/click-focus-slot-ancestor.html 0/3
+  - Clicking on non-focusable slot inside focusable div will make the flat-tree focusable ancestor get focused: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Select on non-focusable slot inside focusable div will select text: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Select on non-focusable non-editable slot in a contenteditable shadow DOM and inside focusable div will select text: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/delegatesFocus-tabindex-change.html 0/1
+  - Setting tabindex on the shadow host of a focused element with delegatesFocus should not change focus.: assert_equals: The shadow host should be focused. expected Element node <div></div> but got Element node <body> <script> test(() => {   const host = document.crea...
+shadow-dom/focus/focus-autofocus.html 1/5
+  - The second input should be focused since it has autofocus: assert_equals: expected Element node <div id="host"></div> but got Element node <body>   <script>   function createShadowDOMTree() {     ...
+  - Focus should be delegated to the autofocus element when the inner host has delegates focus: assert_equals: expected Element node <div id="host"></div> but got Element node <body>   <script>   function createShadowDOMTree() {     ...
+  - Focus should not be delegated to the slotted elements: assert_equals: expected Element node <div id="host"><div tabindex="0" autofocus="true"></div><... but got Element node <body>   <script>   function createShadowDOMTree() {     ...
+  - and 1 more
+shadow-dom/focus/focus-click-on-shadow-host.html 0/1
+  - :focus should be applied to the host and the child node when the focus is moved by mouse click: assert_equals: expected Element node <div id="host"></div> but got Element node <body>   <div id="host"></div>   <script> const host = do...
+shadow-dom/focus/focus-delegatesFocus-display-contents.html 0/0 [error: Uncaught TypeError: not a function]
+shadow-dom/focus/focus-method-delegatesFocus-nested-browsing-context.html 1/1
+shadow-dom/focus/focus-method-delegatesFocus.html 2/15
+  - focus() on host with delegatesFocus, all tabindex=0: assert_equals: expected Element node <div tabindex="0">aboveSlots</div> but got null
+  - focus() on host with delegatesFocus & tabindex =-1, all other tabindex=0: assert_equals: expected Element node <div tabindex="0">aboveSlots</div> but got null
+  - focus() on host with delegatesFocus & no tabindex, all other tabindex=0: assert_equals: expected Element node <div tabindex="0">aboveSlots</div> but got null
+  - and 10 more
+shadow-dom/focus/focus-method-with-delegatesFocus.html 5/8
+  - on focus(), focusable xshadow2 with delegatesFocus=true delegates focus into its inner element.: cannot read property 'id' of null
+  - xshadow2.focus() shouldn't move focus to #one when its inner element is already focused.: cannot read property 'id' of null
+  - If no element is focusable within a delegatesFocus shadow root, the host can't get focus regardless of host's tabIndex.: assert_equals: expected "xshadow4" but got "xshadow5"
+shadow-dom/focus/focus-preserved-on-slot-reorder.html 1/1
+shadow-dom/focus/focus-pseudo-matches-on-shadow-host.html 0/20 [timeout]
+  - :focus must not match a shadow host with {mode:open, delegatesFocus:false} shadow root that does not contain the focused element: Test timed out
+  - :focus must match a shadow host with {mode:open, delegatesFocus:false} shadow root that contains the focused element: 
+  - :focus must not match a shadow host with {mode:open, delegatesFocus:false} shadow root contains the focused element assigned to a slot: 
+  - and 17 more
+shadow-dom/focus/focus-scroll-under-delegatesFocus.html 0/1 [timeout]
+  - delegatesFocus shouldn't cause extra focus steps: Test timed out
+shadow-dom/focus/focus-selector-delegatesFocus.html 8/12
+  - :focus applies to host with delegatesFocus=true when an element in a nested shadow tree with delegatesFocus=true is focused: assert_true: topmost host matches focus expected true got false
+  - :focus applies to host with delegatesFocus=true when an element in a nested shadow tree with delegatesFocus=false is focused: assert_true: topmost host matches focus expected true got false
+  - :focus applies to host with delegatesFocus=false when an element in a nested shadow tree with delegatesFocus=true is focused: assert_true: topmost host matches focus expected true got false
+  - and 1 more
+shadow-dom/focus/focus-shadowhost-display-none.html 0/2 [timeout]
+  - when shadow host itself is focused, it should match display:none, lose focus then becomes display:block again.: Test timed out
+  - when shadow host with delegatesFocus=true has focused element inside the shadow, it should also match display:none, then lose focus and become display: 
+shadow-dom/focus/focus-slot-box-generated-tabindex-0.html 0/1
+  - slot with tabindex=0 that generates a box should be focusable: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/focus-tab-on-shadow-host.html 0/1
+  - :focus should be applied to the host and :focus-visible should be applied to the child node when the focus is moved by <tab>: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/focus-tabindex-order-shadow-negative-delegatesFocus.html 0/1
+  - Order when all tabindex=-1 is and delegatesFocus = true: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/focus-tabindex-order-shadow-negative.html 0/1
+  - Order when all elements in shadow tree has negative tabindex: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/focus-tabindex-order-shadow-slot-one.html 0/1
+  - Order when all tabindex=0, except for one slot that has tabindex=1: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/focus-tabindex-order-shadow-varying-delegatesFocus.html 0/1
+  - Order when tabindex varies and delegatesFocus = true: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/focus-tabindex-order-shadow-varying-tabindex-2.html 0/1
+  - Order with different tabindex on host: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/focus-tabindex-order-shadow-varying-tabindex-3.html 0/1
+  - Order with different tabindex on host: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/focus-tabindex-order-shadow-varying-tabindex.html 0/1
+  - Order with various tabindex values: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/focus-tabindex-order-shadow-zero-delegatesFocus.html 0/1
+  - Order when all tabindex=0 is and delegatesFocus = true: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/focus-tabindex-order-shadow-zero-host-negative.html 0/1
+  - Order when all tabindex=0 except for host, which has tabindex=-1: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/focus-tabindex-order-shadow-zero-host-not-set-scrollable.html 0/1
+  - Order when all tabindex=0 except scrollable host (tabindex not set): promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/focus-tabindex-order-shadow-zero-host-not-set.html 0/1
+  - Order when all tabindex=0 except host (tabindex not set): promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/focus-tabindex-order-shadow-zero-host-one.html 0/1
+  - Order when all tabindex=0 except for host, which has tabindex=1: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/focus-tabindex-order-shadow-zero-host-scrollable.html 0/1
+  - Order when all tabindex=0 and host is scrollable: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/focus-tabindex-order-shadow-zero.html 0/1
+  - Order when all tabindex=0 is and delegatesFocus = false: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/text-selection-with-delegatesFocus-on-slotted-content.html 0/1
+  - select slotted text in shadow root with delegatesFocus.: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+shadow-dom/focus/text-selection-with-delegatesFocus-text-control.html 0/1
+  - shadow root has selectable text when focus is delegated. Selection goes to text control if it is the delegated focusable area.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+shadow-dom/focus/text-selection-with-delegatesFocus.html 0/2
+  - shadow root has selectable text when focus is not delegated: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - shadow root has selectable text when focus is delegated: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+shadow-dom/form-control-form-attribute.html 2/3
+  - Shadow form control's form attribute should work also in shadow DOM.: assert_equals: expected Element node <form id="form">form</form> but got null
+shadow-dom/getElementById-dynamic-001.html 1/1
+shadow-dom/getElementById-dynamic-002.html 1/1
+shadow-dom/historical.html 5/5
+shadow-dom/host-with-namespace.xhtml 2/2
+shadow-dom/imperative-slot-api-cross-shadow-root.html 0/2
+  - HTMLSlotElement.assign drops DidSlotChange for previous_slot in different shadow root: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - HTMLSlotElement.assign cross shadow root layout should not crash: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+shadow-dom/imperative-slot-api-disconnected.html 0/1
+  - Assigning to disconnected slot after connected slot should not crash and should trigger slotchange on previous slot: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+shadow-dom/imperative-slot-api-slotchange.html 2/13
+  - slotchange event must not fire synchronously.: not a function
+  - slotchange event should not fire when assignments do not change assignedNodes.: not a function
+  - slotchange event should not fire when same node is assigned.: not a function
+  - and 8 more
+shadow-dom/imperative-slot-api.html 1/16
+  - attachShadow can take slotAssignment parameter.: assert_throws_js: others should throw exception function "() => {     tTree.host3.attachShadow({ mode: 'open', slotAssignment: 'exceptional' })}" did not throw
+  - slot.attach() should take variadic not sequence.: not a function
+  - Imperative slot API can assign nodes in manual slot assignment.: not a function
+  - and 12 more
+shadow-dom/imperative-slot-fallback-clear.html 0/2
+  - Text node fallback should be cleared in a subsequently layout: not a function
+  - Element fallback should be cleared in a subsequent layout: not a function
+shadow-dom/imperative-slot-initial-fallback.html 2/2
+shadow-dom/imperative-slot-removed-slot-focused-host-removal.html 0/4
+  - Removing a manual slot, then its host (unfocused slottable, before rendering): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Removing a manual slot, then its host (unfocused slottable, after rendering): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Removing a manual slot, then its host (focused slottable, before rendering): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 1 more
+shadow-dom/imperative-slot-reorder-after-removal.html 0/1
+  - Moving manually assigned nodes after removing some of them keeps the assignment order: not a function
+shadow-dom/innerHTML-setter.xhtml 4/4
+shadow-dom/input-element-list.html 1/2
+  - Input element's list attribute should point to the datalist element in Shadow DOM.: assert_equals: expected Element node <datalist id="datalist"></datalist> but got null
+shadow-dom/input-type-radio.html 1/1
+shadow-dom/inserting-fragment-under-shadow-host.html 1/1
+shadow-dom/leaktests/get-elements.html 5/5
+shadow-dom/leaktests/html-collection.html 9/9
+shadow-dom/leaktests/selection.html 0/1 [error: Test named 'selection API should not leak nodes in Shadow DOM.' specified 1 'cleanup' function, and 1 failed.]
+  - selection API should not leak nodes in Shadow DOM.: Test timed out
+shadow-dom/leaktests/window-frames.html 0/1
+  - window.frames should not leak frames in Shadow DOM.: assert_equals: window.frames should return only frames in document. expected 1 but got 3
+shadow-dom/manual-slot-assignment-with-details.html 0/1
+  - UA slot assignment on <details> (manual slotting in Chromium) does not clobber author slot.assign(): not a function
+shadow-dom/offsetParent-across-shadow-boundaries.html 8/22
+  - offsetParent must skip offset parents of an element when the context object is assigned to a slot in a shadow tree of open mode: assert_equals: expected Element node <div id="container" style="position: relative"><div><div ... but got Element node <div style="position: relative; padding-left: 85px; paddi...
+  - offsetParent must skip offset parents of an element when the context object is assigned to a slot in a shadow tree of closed mode: assert_equals: expected Element node <div id="container" style="position: relative"><div><div ... but got Element node <div style="position: relative; padding-left: 85px; paddi...
+  - offsetParent must return the fixed position containing block of an element when the context object is assigned to a slot within a fixed containing blo: assert_equals: expected Element node <div id="container" style="position: relative"><div><div ... but got Element node <div style="position: fixed; padding-left: 85px; padding-...
+  - and 11 more
+shadow-dom/offsetTop-offsetLeft-across-shadow-boundaries.html 1/3
+  - Verifies that HTMLElement.offsetTop accounts for shadow boundaries.: assert_equals: expected 38 but got 20
+  - Verifies that HTMLElement.offsetTop accounts for shadow boundaries when nested in multiple shadow roots.: assert_equals: expected 88 but got 20
+shadow-dom/pointer-event-retargeting-leak.https.html 0/8
+  - pointermove.getCoalescedEvents() does not leak closed shadow-dom nodes to host during capturing: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - pointermove.getPredictedEvents() does not leak closed shadow-dom nodes to host during capturing: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - pointermove.getCoalescedEvents() does not leak closed shadow-dom nodes to host during bubbling: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - and 5 more
+shadow-dom/reference-target/tentative/aria-labelledby.html 0/0 [error: Uncaught ReferenceError: AriaUtils is not defined]
+shadow-dom/reference-target/tentative/commandfor.html 0/3
+  - Shadow root reference target works with commandfor attribute.: assert_equals: inner element should be target of toggle if reference target is set expected 1 but got 0
+  - Shadow root reference target works with commandfor attribute via options.: assert_equals: inner element should be target of toggle if reference target is set expected 1 but got 0
+  - Shadow root reference target works with .commandForElement property.: assert_equals: inner element should be target of toggle if reference target is set expected 1 but got 0
+shadow-dom/reference-target/tentative/dom-mutation.html 0/15
+  - Changing the ID of the referenced element results in an empty computed label: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Removing the referenced element results in an empty computed label: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - New referenced element prepended to the shadow supercedes the existing label: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 12 more
+shadow-dom/reference-target/tentative/event-path.html 1/12 [timeout]
+  - Event propagates to source's shadow tree only; target in deeper shadow root: assert_array_equals: Expected elements to receive the command event lengths differ, expected array [Element node <div id="targetDiv"></div>, Element node <x-component id="innerA">                  </x
+  - Event propagates to source's shadow tree only; source in deeper shadow root: assert_array_equals: Expected elements to receive the command event lengths differ, expected array [Element node <div id="targetDiv"></div>] length 1, got [] length 0
+  - Event path includes all shadow hosts and shadow roots up to the root of the source, but non-bubbling event fires only where currentTarget == retargete: assert_array_equals: Expected elements to receive the command event lengths differ, expected array [Element node <div id="targetDiv"></div>, Element node <x-component id="outerMiddleC">               
+  - and 8 more
+shadow-dom/reference-target/tentative/form.html 0/8 [error: Uncaught TypeError: not a function]
+  - Reference target works with form attribute.: assert_equals: The .elements property should have 2 elements. expected 2 but got 1
+  - Reference target works with form attribute via options.: assert_equals: The .elements property should have 2 elements. expected 2 but got 1
+  - Reference target works with setAttribute('form'): assert_equals: The .elements property should have 2 elements. expected 2 but got 1
+  - and 5 more
+shadow-dom/reference-target/tentative/gethtml-serialization.html 0/4
+  - shadowrootreferencetarget is serialized in the expected order: assert_equals: expected "<template shadowrootmode=\"open\" shadowrootdelegatesfocus=\"\" shadowrootserializable=\"\" shadowrootclonable=\"\" shadowrootreferencetarget=\"target\"><span id=\"target\"></
+  - shadowrootreferencetarget with no value is serialized as empty string: assert_equals: expected "<template shadowrootmode=\"open\" shadowrootdelegatesfocus=\"\" shadowrootserializable=\"\" shadowrootclonable=\"\" shadowrootreferencetarget=\"\"><span id=\"target\"></span><
+  - shadowrootreferencetarget is serialized before shadowrootcustomelementregistry: Illegal constructor
+  - and 1 more
+shadow-dom/reference-target/tentative/label-descendant-dynamic-updates.html 0/18
+  - Label association updates for label and labelable elements in light DOM (id=labelAndLabelableInLightDOM).: assert_array_equals: lengths differ, expected array [Element node <label>       <label for="invalid">         <div>        ...] length 1, got [] length 0
+  - Label association updates for label and labelable elements in shadow DOM (id=labelAndLabelableInShadowDOMAndNoReferenceTarget).: assert_array_equals: lengths differ, expected array [Element node <label>         <label for="invalid">           <div>    ...] length 1, got [] length 0
+  - Label association updates for label and labelable elements in shadow DOM (id=labelAndLabelableInShadowDOMAndReferenceTargetToInput1).: assert_array_equals: lengths differ, expected array [Element node <label>         <label for="invalid">           <div>    ...] length 1, got [] length 0
+  - and 15 more
+shadow-dom/reference-target/tentative/label-descendant.html 0/8 [error: Uncaught ReferenceError: HTML5_LABELABLE_ELEMENTS is not defined]
+  - Label applies to descendant custom element that uses shadowrootreferencetarget (Input 1): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Label applies to descendant custom element that uses shadowrootreferencetarget (Input 1 via Options): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Label applies to multiple layers of descendant custom elements that use shadowrootreferencetarget (Input 2): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 5 more
+shadow-dom/reference-target/tentative/label-for.html 0/14
+  - Label for attribute targeting a custom element using shadowrootreferencetarget works for computed name: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Label for attribute targeting a custom element using shadowrootreferencetarget works for .labels property: assert_array_equals: lengths differ, expected array [Element node <label id="label1" for="x-input1">Input 1</label>] length 1, got [] length 0
+  - Label for attribute targeting a custom element using shadowrootreferencetarget inside multiple layers of shadow roots works for computed name: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 11 more
+shadow-dom/reference-target/tentative/label-lifetime.html 0/3
+  - .labels across shadow roots keeps working across GC: assert_array_equals: before GC lengths differ, expected array [Element node <label><x-outer></x-outer></label>] length 1, got [] length 0
+  - .labels keeps working after an intermediate shadow host is removed and collected: assert_array_equals: before removal lengths differ, expected array [Element node <label><x-outer></x-outer></label>] length 1, got [] length 0
+  - .labels keeps working after its whole tree is removed from the document and only the list is referenced: assert_array_equals: before removal lengths differ, expected array [Element node <label><x-outer></x-outer></label>] length 1, got [] length 0
+shadow-dom/reference-target/tentative/popovertarget.html 0/3
+  - Shadow root reference target works with popovertarget attribute.: assert_equals: inner element should be target of toggle if reference target is set expected 1 but got 0
+  - Shadow root reference target works with popovertarget attribute via options.: assert_equals: inner element should be target of toggle if reference target is set expected 1 but got 0
+  - Shadow root reference target works with .popoverTargetElement property.: assert_equals: inner element should be target of toggle if reference target is set expected 1 but got 0
+shadow-dom/reference-target/tentative/property-reflection-idl-setters.html 0/0 [error: Uncaught ReferenceError: HTML5_LABELABLE_ELEMENTS is not defined]
+shadow-dom/reference-target/tentative/property-reflection-imperative-setup.html 0/0 [error: Uncaught ReferenceError: HTML5_LABELABLE_ELEMENTS is not defined]
+shadow-dom/reference-target/tentative/property-reflection.html 0/0 [error: Uncaught ReferenceError: HTML5_LABELABLE_ELEMENTS is not defined]
+shadow-dom/reference-target/tentative/reference-target-basics.html 0/6
+  - ShadowRoot.referenceTarget defaults to null when shadow is created declaratively: assert_equals: expected (object) null but got (undefined) undefined
+  - Empty shadowrootreferencetarget attribute is reflected as empty string: assert_equals: expected (string) "" but got (undefined) undefined
+  - <template> shadowrootreferencetarget sets referenceTarget on shadow root: assert_equals: expected (string) "targetID" but got (undefined) undefined
+  - and 3 more
+shadow-dom/reference-target/tentative/shadowrootreferencetarget-idl-reflection.html 0/5
+  - shadowRootReferenceTarget is present on HTMLTemplateElement: assert_true: HTMLTemplateElement should expose the shadowRootReferenceTarget IDL attribute expected true got false
+  - shadowRootReferenceTarget getter returns null when the content attribute is absent: assert_equals: Missing shadowrootreferencetarget content attribute reflects as null expected (object) null but got (undefined) undefined
+  - shadowRootReferenceTarget getter reflects the shadowrootreferencetarget content attribute: assert_equals: The shadowRootReferenceTarget IDL should reflect the content attribute expected (string) "target" but got (undefined) undefined
+  - and 2 more
+shadow-dom/retarget-cross-document-shadow-root.html 0/6
+  - CommandEvent with source in another document's open shadow root and light DOM: cannot read property 'getElementById' of null
+  - CommandEvent from main document shadow root with source in another document's nested closed shadow root: assert_equals: CommandEvent.source should unwind nested closed shadow roots to outermost host expected Element node <div id="outer-host"></div> but got Element node <span id="inner"></span>
+  - CommandEvent with source in another document's disconnected shadow tree: cannot read property 'getElementById' of null
+  - and 3 more
+shadow-dom/scroll-restore-shadow.html 1/1
+shadow-dom/scroll-to-the-fragment-in-shadow-tree.html 4/10
+  - The user agent scroll to the fragment when there is an element with an ID exactly equal to the decoded fragid: assert_not_equals: got disallowed value 0
+  - The user agent scroll to the fragment when there is an anchor element with a name attribute exactly equal to the decoded fragid: assert_not_equals: got disallowed value 0
+  - The user agent should scroll to an element with an ID exactly equal to the decoded fragid in the document tree even if there was another element with : assert_true: expected true got false
+  - and 3 more
+shadow-dom/shadow-root-clonable.html 3/6
+  - attachShadow with clonable: true: cannot read property 'clonable' of null
+  - declarative shadow roots do *not* get clonable: true automatically: assert_true: expected true got false
+  - declarative shadow roots can opt in to clonable with shadowrootclonable: assert_true: expected true got false
+shadow-dom/slot-assignment-node-moved-by-script-during-insertion.html 1/1
+shadow-dom/slot-moved-across-documents-style-recalc.html 2/3
+  - Moving an active slot to another document does not cross-wire style recalc roots: assert_equals: expected 0 but got 17
+shadow-dom/slot-reconciliation-at-node-removal.html 1/1
+shadow-dom/slotchange-customelements.html 0/1
+  - slotchange must fire on initialization of custom elements with slotted children: assert_true: expected true got false
+shadow-dom/slotchange-event.html 24/32 [error: Uncaught Error: assert_equals: slotchange must not be fired on a slot element if the assigned nodes changed after the slot was removed expected 2 but got 0]
+  - slotchange event must fire on a slot element when a shadow host has a slottable and the slot was inserted and must not fire when the shadow host was m: assert_equals: slotchange must be fired on a slot element if there is assigned nodes when the slot was inserted expected 1 but got 0
+  - slotchange event must fire on a slot element when a shadow host has a slottable and the slot was inserted and must not fire when the shadow host was m: assert_equals: slotchange must be fired on a slot element if there is assigned nodes when the slot was inserted expected 1 but got 0
+  - slotchange event must fire on a slot element when a shadow host has a slottable and the slot was inserted and must not fire when the shadow host was m: assert_equals: slotchange must be fired on a slot element if there is assigned nodes when the slot was inserted expected 1 but got 0
+  - and 5 more
+shadow-dom/slotchange.html 10/17 [timeout]
+  - slotchange event: Change slot= attribute to make it un-assigned.: Test timed out
+  - slotchange event: Change slot's name= attribute so that none is assigned.: Test timed out
+  - slotchange event: Change slot's name= attribute so that a node is assigned to the slot.: Test timed out
+  - and 4 more
+shadow-dom/slots-fallback-in-document.html 2/2
+shadow-dom/slots-fallback.html 13/13
+shadow-dom/slots-outside-shadow-dom.html 1/1
+shadow-dom/slots.html 26/26
+shadow-dom/touch-event-retargeting-leak.html 0/2
+  - TouchEvent retargeting does not leak closed shadow-dom nodes to host during capturing: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - TouchEvent retargeting does not leak closed shadow-dom nodes to host during bubbling: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+shadow-dom/untriaged/elements-and-dom-objects/extensions-to-element-interface/attributes/test-006.html 0/1
+  - A_10_02_01_06_T01: newHTMLDocument is not defined
+shadow-dom/untriaged/elements-and-dom-objects/extensions-to-element-interface/methods/test-001.html 0/1
+  - A_10_02_02_01_T01: newHTMLDocument is not defined
+shadow-dom/untriaged/elements-and-dom-objects/extensions-to-element-interface/methods/test-002.html 0/1
+  - A_10_02_02_02_T01: newContext is not defined
+shadow-dom/untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-attributes/activeElement-confirm-return-null.html 0/3
+  - confirm activeElement return null: newContext is not defined
+  - confirm activeElement return null when there is other element in body: newContext is not defined
+  - confirm activeElement return null when focus on the element in the outer shadow tree: newContext is not defined
+shadow-dom/untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-attributes/test-007.html 0/1
+  - A_10_01_01_03_01_T01: newContext is not defined
+shadow-dom/untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-attributes/test-009.html 0/1
+  - A_10_01_01_04_01_T01: newContext is not defined
+shadow-dom/untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-attributes/test-010.html 0/2
+  - A_10_01_01_04_02_T01_01: newContext is not defined
+  - A_10_01_01_04_02_T01_02: newContext is not defined
+shadow-dom/untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-attributes/test-011.html 0/2
+  - A_10_01_01_05_01_T01: newContext is not defined
+  - A_10_01_01_05_01_T02: newContext is not defined
+shadow-dom/untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-attributes/test-012.html 0/1
+  - A_10_01_01_06_T01: newContext is not defined
+shadow-dom/untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-attributes/test-013.html 0/1
+  - A_10_01_01_07_T01: newContext is not defined
+shadow-dom/untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-methods/test-001.html 0/2
+  - A_10_01_02_01_T01: newHTMLDocument is not defined
+  - A_10_01_02_01_T02: newHTMLDocument is not defined
+shadow-dom/untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-methods/test-004.html 0/1
+  - A_10_01_02_04_T01: newContext is not defined
+shadow-dom/untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-methods/test-006.html 0/2
+  - A_10_01_02_06_01_T01: newHTMLDocument is not defined
+  - A_10_01_02_06_01_T02: newHTMLDocument is not defined
+shadow-dom/untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-methods/test-007.html 0/2
+  - A_10_01_02_06_02_T01: newHTMLDocument is not defined
+  - A_10_01_02_06_02_T02: newHTMLDocument is not defined
+shadow-dom/untriaged/elements-and-dom-objects/shadowroot-object/shadowroot-methods/test-010.html 0/1
+  - A_10_01_02_09_T01: newContext is not defined
+shadow-dom/untriaged/events/event-dispatch/test-002.html 0/1
+  - A_05_05_02_T01: newContext is not defined
+shadow-dom/untriaged/events/event-dispatch/test-003.html 0/1
+  - A_05_05_03_T01: newContext is not defined
+shadow-dom/untriaged/events/event-retargeting/test-001.html 2/2
+shadow-dom/untriaged/events/event-retargeting/test-003.html 0/1
+  - A_05_01_03_T01: newContext is not defined
+shadow-dom/untriaged/events/retargeting-focus-events/test-001.html 0/6
+  - A_05_03_01_T01: newContext is not defined
+  - A_05_03_01_T02: newContext is not defined
+  - A_05_03_01_T03: newContext is not defined
+  - and 3 more
+shadow-dom/untriaged/events/retargeting-focus-events/test-002.html 0/1
+  - A_05_03_02_T01: newContext is not defined
+shadow-dom/untriaged/events/retargeting-focus-events/test-003.html 0/1
+  - A_05_03_03_T01: newContext is not defined
+shadow-dom/untriaged/events/retargeting-relatedtarget/test-001.html 0/1
+  - A_05_02_01_T1: newContext is not defined
+shadow-dom/untriaged/events/retargeting-relatedtarget/test-002.html 0/1
+  - A_05_02_02_T01: newContext is not defined
+shadow-dom/untriaged/events/retargeting-relatedtarget/test-003.html 0/1
+  - A_05_02_03_T01: newContext is not defined
+shadow-dom/untriaged/events/test-001.html 1/1
+shadow-dom/untriaged/html-elements-in-shadow-trees/html-forms/test-001.html 0/2
+  - A_08_02_01_T01: newHTMLDocument is not defined
+  - A_08_02_01_T02: newHTMLDocument is not defined
+shadow-dom/untriaged/html-elements-in-shadow-trees/html-forms/test-002.html 0/3
+  - A_08_02_02_T01: newHTMLDocument is not defined
+  - A_08_02_02_T02: newHTMLDocument is not defined
+  - A_08_02_02_T03: newHTMLDocument is not defined
+shadow-dom/untriaged/html-elements-in-shadow-trees/html-forms/test-003.html 0/1
+  - A_08_02_03_T01: newContext is not defined
+shadow-dom/untriaged/html-elements-in-shadow-trees/inert-html-elements/test-001.html 0/1
+  - A_08_01_01_T01: newContext is not defined
+shadow-dom/untriaged/html-elements-in-shadow-trees/inert-html-elements/test-002.html 0/1
+  - A_08_01_02_T01: newContext is not defined
+shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/dom-tree-accessors-001.html 14/14
+shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/dom-tree-accessors-002.html 3/3
+shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/ownerdocument-001.html 6/6
+shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/ownerdocument-002.html 0/0 [error: Uncaught ReferenceError: HTML5_SHADOW_ALLOWED_ELEMENTS is not defined]
+shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/selectors-api-001.html 2/2
+shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/selectors-api-002.html 2/2
+shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/shadow-root-001.html 4/4
+shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/test-005.html 0/2
+  - A_04_01_05_T01: newHTMLDocument is not defined
+  - A_04_01_05_T02: HTML5_FORM_ASSOCIATED_ELEMENTS is not defined
+shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/test-007.html 0/2
+  - A_04_01_07_T01: newHTMLDocument is not defined
+  - A_04_01_07_T02: HTML5_FORM_ASSOCIATED_ELEMENTS is not defined
+shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/test-009.html 0/14
+  - A_04_01_09_T01: newHTMLDocument is not defined
+  - A_04_01_09_T03: newHTMLDocument is not defined
+  - A_04_01_09_T05: newHTMLDocument is not defined
+  - and 11 more
+shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/test-011.html 0/1
+  - A_04_01_11_T2: newContext is not defined
+shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/window-named-properties-001.html 0/1
+  - An iframe element in a shadow tree should not be accessible from window's named properties with its "name" attribute value.: assert_false: expected false got true
+shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/window-named-properties-002.html 8/8
+shadow-dom/untriaged/shadow-trees/upper-boundary-encapsulation/window-named-properties-003.html 0/0 [error: Uncaught ReferenceError: HTML5_ELEMENTS is not defined]
+shadow-dom/untriaged/styles/test-001.html 0/2
+  - A_06_00_01_T01: newContext is not defined
+  - A_06_00_01_T02: newContext is not defined
+shadow-dom/untriaged/styles/test-003.html 0/3
+  - A_06_00_03_T01: newContext is not defined
+  - A_06_00_03_T02: newContext is not defined
+  - A_06_00_03_T03: newContext is not defined
+shadow-dom/untriaged/styles/test-005.html 0/1
+  - A_06_00_06_T01: newContext is not defined
+shadow-dom/untriaged/styles/test-008.html 0/1
+  - A_06_00_09_T01: newContext is not defined
+shadow-dom/untriaged/user-interaction/active-element/test-001.html 0/1
+  - A_07_03_01_T01: newContext is not defined
+shadow-dom/untriaged/user-interaction/active-element/test-002.html 0/1
+  - A_07_03_02_T01: newContext is not defined
+shadow-dom/untriaged/user-interaction/editing/inheritance-of-content-editable-001.html 0/3
+  - contentEditable of shadow trees must be undefined when contentEditable attribute of shadow host is "true": newContext is not defined
+  - contentEditable of shadow trees must be undefined when contentEditable of shadow host is "false": newContext is not defined
+  - contentEditable of shadow trees must be undefined when contentEditable attribute of shadow host is "inherit": newContext is not defined
+shadow-dom/untriaged/user-interaction/ranges-and-selections/test-001.html 0/2
+  - A_07_07_01_T01: newContext is not defined
+  - A_07_07_01_T02: newContext is not defined
+shadow-dom/untriaged/user-interaction/ranges-and-selections/test-002.html 0/2
+  - A_07_01_02_T01: newContext is not defined
+  - A_07_07_02_T02: newContext is not defined
+shadow-dom/wheel-event-related-target.html 0/1
+  - wheel relatedTarget should be retargeted to shadow host when entering shadow DOM: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"

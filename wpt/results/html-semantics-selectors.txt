@@ -1,0 +1,88 @@
+# html/semantics/selectors of the Web Platform Tests: 348 of 429 tests in 36 files pass. 15 files are clean, 1 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+html/semantics/selectors/case-sensitivity/values.window.html 276/276
+html/semantics/selectors/pseudo-classes/active-disabled.html 0/5
+  - Clicking on a disabled button should make it match the :active selector.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Clicking the label for a disabled button should make the button match the :active selector.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - Clicking on a child of a disabled button should make the button match the :active selector.: promise_test: Unhandled rejection with value: object "Error: action_sequence() is not implemented by testdriver-vendor.js"
+  - and 2 more
+html/semantics/selectors/pseudo-classes/autofill.html 2/2
+html/semantics/selectors/pseudo-classes/checked-002.html 1/1
+html/semantics/selectors/pseudo-classes/checked-after-clone.html 1/1
+html/semantics/selectors/pseudo-classes/checked-indeterminate.window.html 1/1
+html/semantics/selectors/pseudo-classes/checked-type-change.html 1/1
+html/semantics/selectors/pseudo-classes/checked.html 3/3
+html/semantics/selectors/pseudo-classes/default.html 0/2
+  - ':default' matches <button>s that are their form's default button, <input>s of type submit/image that are their form's default button, checked <input>: assert_array_equals: lengths differ, expected array [Element node <button id="button2" type="submit">button2</button>, Element node <button id="button4">button4</button>, Element node <input type="sub
+  - ':default' matches dynamically changed form's default buttons: assert_array_equals: lengths differ, expected array [Element node <button id="button1" type="submit">button1</button>, Element node <button id="button4">button4</button>, Element node <input type="sub
+html/semantics/selectors/pseudo-classes/dir-bdi-dynamic-ancestor.html 4/4
+html/semantics/selectors/pseudo-classes/dir-dynamic.html 3/4
+  - Dynamically changing dir, text on input element: assert_true: auto dir, text to Hebrew on INPUT element expected true got false
+html/semantics/selectors/pseudo-classes/dir-html-input-dynamic-text.html 0/1
+  - :dir on <input> isn't altered by text children: assert_true: Should match dir(rtl) after value change expected true got false
+html/semantics/selectors/pseudo-classes/dir.html 0/3
+  - ':dir(rtl)' matches all elements whose directionality is 'rtl'.: assert_array_equals: lengths differ, expected array [Element node <bdo dir="rtl" id="bdo1">WERBEH</bdo>, Element node <bdi dir="rtl" id="bdi2">WERBEH</bdi>, Element node <bdi id="bdi4">إيان</bdi>, Ele
+  - ':dir(ltr)' matches all elements whose directionality is 'ltr'.: assert_array_equals: lengths differ, expected array […, Element node <script src="/resources/testharnessreport.js" id="script2..., Element node <script src="utils.js" id="script3"></script>, Element n
+  - ':dir(ltr)' doesn't match elements not in the document.: assert_array_equals: lengths differ, expected array […, Element node <script src="/resources/testharnessreport.js" id="script2..., Element node <script src="utils.js" id="script3"></script>, Element n
+html/semantics/selectors/pseudo-classes/dir01.html 1/1
+html/semantics/selectors/pseudo-classes/disabled-fieldset-dynamic.html 3/9
+  - Toggling the disabled attribute of an ancestor fieldset updates :valid and :invalid of invalid controls: assert_true: input in enabled fieldset should match :invalid expected true got false
+  - Inserting into and removing from a disabled fieldset updates :valid and :invalid of invalid controls: assert_true: input moved out of disabled fieldset should match :invalid expected true got false
+  - Changing the first legend of a disabled fieldset updates :valid and :invalid of invalid controls: assert_true: input in the first legend of a disabled fieldset should match :invalid expected true got false
+  - and 3 more
+html/semantics/selectors/pseudo-classes/disabled.html 6/7
+  - ':disabled' should match elements that are appended to a disabled fieldset dynamically: assert_array_equals: lengths differ, expected array [Element node <input id="clubname" required=""></input>, Element node <input id="clubnum" required="" pattern="[-0-9]+"></input>, Element node <fiel
+html/semantics/selectors/pseudo-classes/enabled.html 1/1
+html/semantics/selectors/pseudo-classes/focus-autofocus.html 0/1 [timeout]
+  - :focus selector should work with an autofocused element.: 
+html/semantics/selectors/pseudo-classes/focus.html 0/0 [timeout]
+html/semantics/selectors/pseudo-classes/indeterminate-radio-group-invalidation.html 6/12
+  - Removing checked radio button invalidates :indeterminate on group: assert_equals: expected "YES" but got "NO"
+  - Adding checked or unchecked radio button invalidates :indeterminate: assert_equals: expected "NO" but got "YES"
+  - Removing the name of the checked radio button invalidates :indeterminate on old group: assert_equals: expected "YES" but got "NO"
+  - and 3 more
+html/semantics/selectors/pseudo-classes/indeterminate-radio.html 0/1
+  - :indeterminate and input type=radio: assert_equals: The indeterminate IDL attribute should not cause the :indeterminate pseudo-class to match on input type=radio expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+html/semantics/selectors/pseudo-classes/indeterminate-type-change.html 1/1
+html/semantics/selectors/pseudo-classes/indeterminate.html 2/6
+  - click on radio4 which is in the indeterminate state: assert_array_equals: lengths differ, expected array [Element node <progress id="progress1"></progress>] length 1, got [Element node <input type="radio" name="group2" id="radio4"></input>, Element node
+  - adding a value to progress1 should put it in a determinate state: assert_array_equals: lengths differ, expected array [] length 0, got [Element node <input type="radio" name="group2" id="radio4"></input>, Element node <input type="radio" name="group2" id="radio5"></
+  - removing progress2's value should put it in an indeterminate state: assert_array_equals: lengths differ, expected array [Element node <progress id="progress2"></progress>] length 1, got [Element node <input type="radio" name="group2" id="radio4"></input>, Element node
+  - and 1 more
+html/semantics/selectors/pseudo-classes/input-checkbox-switch.window.html 1/6
+  - Switch control does not match :indeterminate: assert_false: expected false got true
+  - Checkbox that is no longer a switch control does match :indeterminate: assert_false: expected false got true
+  - Checkbox that becomes a switch control does not match :indeterminate: assert_false: expected false got true
+  - and 2 more
+html/semantics/selectors/pseudo-classes/inrange-outofrange-time-reversed.html 0/4
+  - ':in-range' matches time inputs whose value is within a reversed range (>= min OR <= max): assert_array_equals: lengths differ, expected array [Element node <input type="time" min="21:00:00" max="03:00:00" value="2..., Element node <input type="time" min="21:00:00" max="03:00:00" value="0..
+  - ':out-of-range' matches time inputs whose value is in the gap of a reversed range (> max AND < min): assert_array_equals: lengths differ, expected array [Element node <input type="time" min="21:00:00" max="03:00:00" value="1..., Element node <input type="time" min="21:00:00" max="03:00:00" value="0..
+  - Dynamic update from in-range to out-of-range in a reversed time range: assert_true: expected true got false
+  - and 1 more
+html/semantics/selectors/pseudo-classes/inrange-outofrange-type-change.html 0/2
+  - Evaluation of :in-range changes for input type change.: assert_equals: Matching :in-range for type=number expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+  - Evaluation of :out-of-range changes for input type change.: assert_equals: Matching :in-range for type=number expected "rgb(0, 128, 0)" but got "rgb(255, 0, 0)"
+html/semantics/selectors/pseudo-classes/inrange-outofrange.html 0/6
+  - ':in-range' matches all elements that are candidates for constraint validation, have range limitations, and that are neither suffering from an underfl: assert_array_equals: lengths differ, expected array [Element node <input type="number" value="0" min="0" max="10" id="numbe..., Element node <input type="date" min="2005-10-10" max="2020-10-10" valu..
+  - ':out-of-range' matches all elements that are candidates for constraint validation, have range limitations, and that are either suffering from an unde: assert_array_equals: lengths differ, expected array [Element node <input type="number" value="0" min="1" max="10" id="numbe..., Element node <input type="number" value="11" min="0" max="10" id="numb..
+  - ':in-range' update number1's value < min: assert_array_equals: lengths differ, expected array [Element node <input type="date" min="2005-10-10" max="2020-10-10" valu..., Element node <input type="time" min="01:00:00" max="05:00:00" value="0..
+  - and 3 more
+html/semantics/selectors/pseudo-classes/invalid-after-clone.html 0/1
+  - Cloned invalid inputs / textareas with interactive changes get their validity state copied correctly: promise_test: Unhandled rejection with value: object "Error: send_keys() is not implemented by testdriver-vendor.js"
+html/semantics/selectors/pseudo-classes/link.html 1/1
+html/semantics/selectors/pseudo-classes/placeholder-shown-type-change.html 0/1
+  - Evaluation of :placeholder-shown changes for input type change.: assert_equals: Not matching :placeholder-shown for type=submit expected "rgb(255, 0, 0)" but got "rgb(0, 128, 0)"
+html/semantics/selectors/pseudo-classes/readwrite-readonly-type-change.html 1/1
+html/semantics/selectors/pseudo-classes/readwrite-readonly.html 23/25
+  - The :read-write pseudo-class must match elements that are editing hosts: assert_array_equals: lengths differ, expected array [Element node <p id="p1">paragraph1.</p>, Element node <p id="p2" contenteditable="">paragraph2.</p>] length 2, got [Element node <p id="p2" content
+  - The :read-only pseudo-class must not match elements that are editing hosts: assert_array_equals: lengths differ, expected array [] length 0, got [Element node <p id="p1">paragraph1.</p>] length 1
+html/semantics/selectors/pseudo-classes/required-optional-hidden.html 1/1
+html/semantics/selectors/pseudo-classes/required-optional.html 6/6
+html/semantics/selectors/pseudo-classes/valid-invalid-fieldset-disconnected.html 0/2
+  - <input> element becomes invalid inside disconnected <fieldset>: assert_true: expected true got false
+  - <select> element becomes valid inside disconnected <fieldset>: assert_true: expected true got false
+html/semantics/selectors/pseudo-classes/valid-invalid.html 3/30
+  - ':valid' matches elements that satisfy their constraints: assert_array_equals: lengths differ, expected array [Element node <input type="text" id="text1" value="foobar" required="">...] length 1, got [] length 0
+  - ':valid' matches form elements that are not the form owner of any elements that themselves are candidates for constraint validation but do not satisfy: assert_array_equals: lengths differ, expected array [Element node <form id="form1">     <input type="text" id="text3" value..., Element node <input type="text" id="text3" value="foobar" required="">..
+  - ':valid' matches fieldset elements that have no descendant elements that themselves are candidates for constraint validation but do not satisfy their : assert_array_equals: lengths differ, expected array [Element node <fieldset id="fieldset1">     <input type="text" id="text..., Element node <input type="text" id="text5" value="foobar" required="">..
+  - and 24 more

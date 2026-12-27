@@ -1,0 +1,1875 @@
+# html/browsers of the Web Platform Tests: 964 of 2773 tests in 819 files pass. 240 files are clean, 49 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+html/browsers/browsing-the-web/back-forward-cache/broadcastchannel/broadcastchannel.window.html 1/1
+html/browsers/browsing-the-web/back-forward-cache/eligibility/broadcast-channel.html 2/2
+html/browsers/browsing-the-web/back-forward-cache/eligibility/dedicated-worker.html 1/1
+html/browsers/browsing-the-web/back-forward-cache/eligibility/inflight-fetch-1.html 2/2
+html/browsers/browsing-the-web/back-forward-cache/eligibility/inflight-fetch-2.html 3/3
+html/browsers/browsing-the-web/back-forward-cache/eligibility/inflight-fetch-cors.html 2/2
+html/browsers/browsing-the-web/back-forward-cache/eligibility/inflight-fetch-redirects.html 4/4
+html/browsers/browsing-the-web/back-forward-cache/eligibility/shared-worker-active-client.window.html 0/0 [no result; http://web-platform.test:8000/html/browsers/browsing-the-web/back-forward-cache/eligibility/shared-worker-active-client.window.html]
+html/browsers/browsing-the-web/back-forward-cache/eligibility/shared-worker.html 1/1
+html/browsers/browsing-the-web/back-forward-cache/events.html 5/5
+html/browsers/browsing-the-web/back-forward-cache/focus.html 1/1
+html/browsers/browsing-the-web/back-forward-cache/pagehide-event-handler-microtasks.window.html 0/1 [timeout]
+  - Assure microtasks posted by pagehide event handler are dispatched: Test timed out
+html/browsers/browsing-the-web/back-forward-cache/pushstate.https.html 1/2
+  - back navigation to pushState()d page (not in BFCache): promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'lock' of undefined"
+html/browsers/browsing-the-web/back-forward-cache/service-worker-client-postmessage.https.html 0/1
+  - Client.postMessage while a controlled page is in BFCache: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistration' of undefined"
+html/browsers/browsing-the-web/back-forward-cache/service-worker-clients-claim.https.html 0/1
+  - Clients.claim() evicts pages that would be affected from BFCache: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistration' of undefined"
+html/browsers/browsing-the-web/back-forward-cache/service-worker-clients-matchall.https.html 0/1
+  - Clients.matchAll() should not list pages in BFCache: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistration' of undefined"
+html/browsers/browsing-the-web/back-forward-cache/service-worker-controlled-after-restore.https.html 0/1
+  - Pages should remain controlled after restored from BFCache: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistration' of undefined"
+html/browsers/browsing-the-web/back-forward-cache/service-worker-unregister.https.html 0/1
+  - Unregister service worker while a controlled page is in BFCache: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'getRegistration' of undefined"
+html/browsers/browsing-the-web/back-forward-cache/storage-events.html 1/1
+html/browsers/browsing-the-web/back-forward-cache/timers.html 1/1
+html/browsers/browsing-the-web/back-forward-cache/weblocks-worker.https.window.html 0/1
+  - WebLocks grant to worker in BFCache is deferred: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'request' of undefined"
+html/browsers/browsing-the-web/history-traversal/001.html 0/1 [timeout]
+  - pageshow event from traversal: Test timed out
+html/browsers/browsing-the-web/history-traversal/PopStateEvent.html 5/5
+html/browsers/browsing-the-web/history-traversal/api-availability.html 0/1 [timeout]
+  - API availability following history traversal: Test timed out
+html/browsers/browsing-the-web/history-traversal/browsing_context_name.html 0/1 [timeout]
+  - Retaining window.name on history traversal: Test timed out
+html/browsers/browsing-the-web/history-traversal/browsing_context_name_cross_origin.html 0/1 [timeout]
+  - Restoring window.name on cross-origin history traversal: Test timed out
+html/browsers/browsing-the-web/history-traversal/browsing_context_name_cross_origin_2.html 0/1
+  - Restoring window.name on cross-origin history traversal: not a function
+html/browsers/browsing-the-web/history-traversal/browsing_context_name_cross_origin_3.html 0/1
+  - Restoring window.name on cross-origin history traversal: not a function
+html/browsers/browsing-the-web/history-traversal/document-state.https.html 0/2
+  - A navigation's initiator origin and referrer are stored in the document state and used in the document repopulation case: assert_equals: Same-origin forward history navigation to a document whose original initiator was cross-site, ends up with Sec-Fetch-Dest: cross-site header expected "cross-site" but got "none"
+  - A navigation's initiator origin and referrer are stored in the document state and used on location.reload(): assert_equals: Same-origin forward history navigation to a document whose original initiator was cross-site, ends up with Sec-Fetch-Dest: cross-site header expected "cross-site" but got "same-origin"
+html/browsers/browsing-the-web/history-traversal/event-order/after-load-hash-twice.html 0/1
+  - when changing hash, after the load event: assert_array_equals: lengths differ, expected array ["load", "popstate"] length 2, got ["load"] length 1
+html/browsers/browsing-the-web/history-traversal/event-order/after-load-hash.html 0/1
+  - when changing hash, after the load event: assert_array_equals: lengths differ, expected array ["load", "popstate"] length 2, got ["load"] length 1
+html/browsers/browsing-the-web/history-traversal/event-order/after-load-pushState.html 1/1
+html/browsers/browsing-the-web/history-traversal/event-order/after-load-replaceState.html 1/1
+html/browsers/browsing-the-web/history-traversal/event-order/before-load-hash-twice.html 0/1
+  - when changing hash twice, before load: assert_equals: expected 1 but got 2
+html/browsers/browsing-the-web/history-traversal/event-order/before-load-hash.html 0/1
+  - when changing hash, before load: assert_equals: expected 0 but got 1
+html/browsers/browsing-the-web/history-traversal/event-order/before-load-pushState.html 1/1
+html/browsers/browsing-the-web/history-traversal/event-order/before-load-replaceState.html 1/1
+html/browsers/browsing-the-web/history-traversal/event-order/pushState-inside-popstate.html 0/1
+  - pushState inside popstate: assert_true: expected true got false
+html/browsers/browsing-the-web/history-traversal/event-order/same-document-traverse-immediate.html 0/1
+  - when traversing back, before hashchange: assert_array_equals: lengths differ, expected array ["load", "popstate"] length 2, got ["load"] length 1
+html/browsers/browsing-the-web/history-traversal/event-order/same-document-traverse-wait.html 0/1
+  - when traversing back, after hashchange: assert_array_equals: lengths differ, expected array ["load", "popstate"] length 2, got ["load"] length 1
+html/browsers/browsing-the-web/history-traversal/event-order/same-url-fragment-link-click.html 0/1
+  - Same-fragment navigations fire popstate but not hashchange: assert_equals: popstate fires synchronously for a fragment change expected 1 but got 0
+html/browsers/browsing-the-web/history-traversal/events.html 16/16
+html/browsers/browsing-the-web/history-traversal/hash-empty-string.html 2/3
+  - changing the hash from an empty string to an empty string does not trigger a hashchange event: assert_false: expected false got true
+html/browsers/browsing-the-web/history-traversal/hashchange-same-fragment-does-not-fire.html 1/1
+html/browsers/browsing-the-web/history-traversal/hashchange_event.html 1/1
+html/browsers/browsing-the-web/history-traversal/history-traversal-navigate-parent-while-child-loading.html 0/1 [timeout]
+  - pushState() in parent while child is doing initial navigation, then go back: Test timed out
+html/browsers/browsing-the-web/history-traversal/history-traversal-navigates-multiple-frames.html 0/1 [timeout]
+  - A history traversal should be able to navigate a parent and child simultaneously: Test timed out
+html/browsers/browsing-the-web/history-traversal/iframe-navigated-during-container-load.html 0/2 [timeout]
+  - Reload: Iframe navigation from the container's load event takes effect: Test timed out
+  - Back traversal: Iframe navigation from container's load event takes effect: 
+html/browsers/browsing-the-web/history-traversal/pagereveal/order-in-bfcache-restore-iframe.html 1/1
+html/browsers/browsing-the-web/history-traversal/pagereveal/order-in-bfcache-restore.html 1/1
+html/browsers/browsing-the-web/history-traversal/pagereveal/order-in-new-document-navigation-iframe.html 0/1
+  - pagereveal event fires and in correct order on new-document navigation in an iframe: assert_equals: expected "pageshow,pagereveal,rAF" but got "pageshow,rAF,rAF"
+html/browsers/browsing-the-web/history-traversal/pagereveal/order-in-new-document-navigation.html 0/1
+  - pagereveal event fires and in correct order on new-document navigation: assert_equals: expected "pagereveal,rAF" but got "rAF"
+html/browsers/browsing-the-web/history-traversal/pagereveal/order-in-prerender-activation.https.html 0/0 [error: ReferenceError: assertSpeculationRulesIsSupported is not defined]
+html/browsers/browsing-the-web/history-traversal/pageswap/pageswap-cross-origin.sub.html 0/1 [timeout]
+  - pageswap on navigation from script: Test timed out
+html/browsers/browsing-the-web/history-traversal/pageswap/pageswap-iframe.html 1/1 [timeout]
+html/browsers/browsing-the-web/history-traversal/pageswap/pageswap-initial-navigation.html 1/1 [timeout]
+html/browsers/browsing-the-web/history-traversal/pageswap/pageswap-push-from-click.html 0/1 [error: Uncaught SecurityError: Failed to read a property from a window of another page: only messages go between them.]
+  - pageswap on navigation from user click: Test timed out
+html/browsers/browsing-the-web/history-traversal/pageswap/pageswap-push-navigation-hidden-document.html 0/1 [timeout]
+  - pageswap on navigation from script: Test timed out
+html/browsers/browsing-the-web/history-traversal/pageswap/pageswap-push-navigation.html 0/1 [timeout]
+  - pageswap on navigation from script: Test timed out
+html/browsers/browsing-the-web/history-traversal/pageswap/pageswap-push-with-cross-origin-redirect.sub.html 0/1 [timeout]
+  - pageswap on navigation with same-origin redirect: Test timed out
+html/browsers/browsing-the-web/history-traversal/pageswap/pageswap-push-with-redirect.html 0/1 [timeout]
+  - pageswap on navigation with same-origin redirect: Test timed out
+html/browsers/browsing-the-web/history-traversal/pageswap/pageswap-reload-navigation.html 0/1 [timeout]
+  - pageswap on replace navigation from script: Test timed out
+html/browsers/browsing-the-web/history-traversal/pageswap/pageswap-replace-navigation.html 0/1 [timeout]
+  - pageswap on replace navigation from script: Test timed out
+html/browsers/browsing-the-web/history-traversal/pageswap/pageswap-replace-with-cross-origin-redirect.sub.html 0/1 [timeout]
+  - pageswap on navigation with same-origin redirect: Test timed out
+html/browsers/browsing-the-web/history-traversal/pageswap/pageswap-traverse-navigation-cross-origin-redirect-no-bfcache.https.sub.html 0/1 [timeout]
+  - pageswap on traverse navigation from script: Test timed out
+html/browsers/browsing-the-web/history-traversal/pageswap/pageswap-traverse-navigation-no-bfcache.https.html 0/1 [timeout]
+  - pageswap on traverse navigation from script: Test timed out
+html/browsers/browsing-the-web/history-traversal/persisted-user-state-restoration/resume-timer-on-history-back.html 0/2 [error: Unhandled rejection: Failed to read a property from a window of another page: only messages go between them.]
+  - history.back() handles top level page timer correctly: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - history.back() handles nested iframe timer correctly: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/history-traversal/persisted-user-state-restoration/scroll-restoration-basic.html 3/3
+html/browsers/browsing-the-web/history-traversal/persisted-user-state-restoration/scroll-restoration-fragment-scrolling-cross-origin.html 0/0 [no result; http://web-platform.test:8000/html/browsers/browsing-the-web/history-traversal/persisted-user-state-restoration/scroll-restoration-fragment-scrolling-cross-origin.html]
+html/browsers/browsing-the-web/history-traversal/persisted-user-state-restoration/scroll-restoration-fragment-scrolling-samedoc.html 0/1
+  - Manual scroll restoration should take precedent over scrolling to fragment in cross doc navigation: assert_equals: new navigations should scroll to fragment expected 800 but got 0
+html/browsers/browsing-the-web/history-traversal/persisted-user-state-restoration/scroll-restoration-navigation-cross-origin.html 0/0 [no result; http://web-platform.test:8000/html/browsers/browsing-the-web/history-traversal/persisted-user-state-restoration/scroll-restoration-navigation-cross-origin.html]
+html/browsers/browsing-the-web/history-traversal/persisted-user-state-restoration/scroll-restoration-navigation-samedoc-display-swap.html 0/1 [timeout]
+  - Scroll position is restored when popstate synchronously swaps views: Test timed out
+html/browsers/browsing-the-web/history-traversal/persisted-user-state-restoration/scroll-restoration-navigation-samedoc.html 0/1
+  - history.{push,replace}State retain scroll restoration mode and navigation in the same document respects it: assert_equals: scrollRestoration is updated correctly expected "auto" but got "manual"
+html/browsers/browsing-the-web/history-traversal/popstate_event.html 1/1
+html/browsers/browsing-the-web/history-traversal/same-url.html 0/1
+  - Test same-URL navigation and its effects on history: assert_equals: b first expected 2 but got 1
+html/browsers/browsing-the-web/history-traversal/scroll-restoration-order.html 0/1
+  - Traversing history should restore scroll position after dispatching popstate and before dispatching hashchange: assert_array_approx_equals: scroll is restored before hashchange for #2 property 0, expected 100 +/- 1, expected 100 but got 555
+html/browsers/browsing-the-web/history-traversal/srcdoc/consecutive-srcdoc.html 0/2
+  - changing srcdoc does a replace navigation since the URL is still about:srcdoc: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - changing srcdoc to about:srcdoc#yo then another srcdoc does two push navigations and we can navigate back: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/history-traversal/srcdoc/srcdoc-history-entries.html 0/2
+  - srcdoc history entries: the iframe itself navigates: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - srcdoc history entries: the container window navigates: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/history-traversal/unset_context_name.html 1/1
+html/browsers/browsing-the-web/history-traversal/window-name-after-cross-origin-aux-frame-navigation.sub.html 0/1
+  - Test that the window name is correct: assert_equals: expected true but got false
+html/browsers/browsing-the-web/history-traversal/window-name-after-cross-origin-main-frame-navigation.sub.html 0/1 [timeout]
+  - window.name should equal "" after a cross-origin main frame navigation: Test timed out
+html/browsers/browsing-the-web/history-traversal/window-name-after-cross-origin-sub-frame-navigation.sub.html 1/1
+html/browsers/browsing-the-web/history-traversal/window-name-after-same-origin-aux-frame-navigation.sub.html 0/1
+  - Test that the window name is correct: assert_equals: expected true but got false
+html/browsers/browsing-the-web/history-traversal/window-name-after-same-origin-main-frame-navigation.html 0/1
+  - window.name after a same-origin main frame navigation: assert_true: expected true got false
+html/browsers/browsing-the-web/history-traversal/window-name-after-same-origin-sub-frame-navigation.sub.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/003.html 0/1 [timeout]
+  - Navigation from unload whilst traversing history: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/004.html 0/1 [timeout]
+  - Navigation from unload whilst traversing cross-origin history: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/005.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/006.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/007.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/008.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/011.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/012.html 0/1
+  - Link with onclick navigation to javascript url with delayed document.write and href navigation : assert_equals: expected "href" but got "write"
+html/browsers/browsing-the-web/navigating-across-documents/013.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/014.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/015.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/abort-document-load.html 0/1
+  - Aborting a Document load: assert_array_equals: no load event was fired lengths differ, expected array ["loading", "stop"] length 2, got ["loading", "stop", "DOMContentLoaded", "complete", "load", "pageshow"] length 6
+html/browsers/browsing-the-web/navigating-across-documents/abort-document-window-stop.sub.window.html 0/1 [timeout]
+  - Child that immediately stops window during loading does not crash: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/about-srcdoc-navigation-blocked.window.html 0/3
+  - Navigations to about:srcdoc via window.location must be blocked: step_wait_func: Timed out waiting on condition
+  - Navigations to about:srcdoc?query via window.location within an about:srcdoc document must be blocked: step_wait_func: Timed out waiting on condition
+  - Navigations to about:srcdoc via window.open() must be blocked: step_wait_func: Timed out waiting on condition
+html/browsers/browsing-the-web/navigating-across-documents/anchor-fragment-form-submit-longfragment.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/anchor-fragment-form-submit-withpath.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/anchor-fragment-form-submit.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/anchor-jsurl-form-submit.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/child-navigates-parent-cross-origin.window.html 0/11 [timeout]
+  - Child document attempts to navigate cross-origin parent via location: Test timed out
+  - Child document attempts to navigate cross-origin parent via location.hash: 
+  - Child document attempts to navigate cross-origin parent via location.host: 
+  - and 8 more
+html/browsers/browsing-the-web/navigating-across-documents/child-navigates-parent-same-origin.window.html 2/2
+html/browsers/browsing-the-web/navigating-across-documents/cross-origin-top-navigation-with-user-activation-in-parent.window.html 0/1 [timeout]
+  - Cross-origin top navigation is blocked without user activation, even if the parent has user activation: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/cross-origin-top-navigation-with-user-activation.window.html 0/1 [timeout]
+  - Cross-origin top navigation is allowed with user activation: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/cross-origin-top-navigation-without-user-activation-nested.window.html 0/1 [timeout]
+  - Cross-origin top navigation is blocked without user activation, even if iframe is nested and its direct parent is same-site: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/cross-origin-top-navigation-without-user-activation.window.html 0/1 [timeout]
+  - Cross-origin top navigation is blocked without user activation: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/empty-iframe-load-event.html 2/2
+html/browsers/browsing-the-web/navigating-across-documents/empty_fragment.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/failure-check-sequence.https.html 0/4
+  - CSP check precedes X-Frame-Options check: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - CSP check precedes COEP check - CSP header first: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - CSP check precedes COEP check - COEP header first: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - and 1 more
+html/browsers/browsing-the-web/navigating-across-documents/form-submit-and-window-stop.html 0/0 [no result; http://web-platform.test:8000/html/browsers/browsing-the-web/navigating-across-documents/form-submit-and-window-stop.html?]
+html/browsers/browsing-the-web/navigating-across-documents/fragment-replace.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/grandparent_location_aboutsrcdoc.sub.window.html 0/6 [error: Uncaught SecurityError: Failed to read a property from a window of another page: only messages go between them.]
+  - cross-origin grandparent sets location to about:srcdoc: Test timed out
+  - cross-origin grandparent sets location in same-doc navigation: 
+  - same-origin grandparent sets location to about:srcdoc: 
+  - and 3 more
+html/browsers/browsing-the-web/navigating-across-documents/grandparent_session_aboutsrcdoc.sub.window.html 0/4 [timeout]
+  - Grandparent with cross-origin srdoc grandchild session: Test timed out
+  - Grandparent with cross-origin sandboxed srdoc grandchild session: 
+  - Grandparent with same-origin srdoc grandchild session: 
+  - and 1 more
+html/browsers/browsing-the-web/navigating-across-documents/initial-empty-document/iframe-nosrc.html 0/7 [timeout]
+  - src: Test timed out
+  - location.href: 
+  - location.assign: 
+  - and 4 more
+html/browsers/browsing-the-web/navigating-across-documents/initial-empty-document/iframe-src-204-fragment.html 0/5 [timeout]
+  - src: Test timed out
+  - location.href: 
+  - location.assign: 
+  - and 2 more
+html/browsers/browsing-the-web/navigating-across-documents/initial-empty-document/iframe-src-204-pushState-replaceState.html 0/2
+  - history.pushState: promise_test: Unhandled rejection with value: object "SecurityError: A history state object with URL 'about:blank#foo' cannot be created in a document with origin 'http://web-platform.test:8000' and U
+  - history.replaceState: promise_test: Unhandled rejection with value: object "SecurityError: A history state object with URL 'about:blank#foo' cannot be created in a document with origin 'http://web-platform.test:8000' and U
+html/browsers/browsing-the-web/navigating-across-documents/initial-empty-document/iframe-src-204.html 0/7 [timeout]
+  - Navigating to a different document with src: Test timed out
+  - Navigating to a different document with location.href: 
+  - Navigating to a different document with location.assign: 
+  - and 4 more
+html/browsers/browsing-the-web/navigating-across-documents/initial-empty-document/iframe-src-aboutblank-navigate-immediately.html 0/6 [timeout]
+  - Navigating away from the initial about:blank Document to a different one, with src: Test timed out
+  - Navigating to a different document with location.href: 
+  - Navigating to a different document with location.assign: 
+  - and 3 more
+html/browsers/browsing-the-web/navigating-across-documents/initial-empty-document/iframe-src-aboutblank-wait-for-load.html 0/6 [timeout]
+  - Navigating to a different document with src: Test timed out
+  - Navigating to a different document with location.href: 
+  - Navigating to a different document with location.assign: 
+  - and 3 more
+html/browsers/browsing-the-web/navigating-across-documents/initial-empty-document/initial-content-replacement.html 3/10
+  - Content synchronously added to <iframe> with src='about:blank#foo' won't get replaced: assert_equals: expected "foo" but got ""
+  - Content synchronously added to <iframe> with src='about:blank?foo' won't get replaced: assert_equals: expected "foo" but got ""
+  - Content synchronously added to window.open()-ed document won't get replaced: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - and 4 more
+html/browsers/browsing-the-web/navigating-across-documents/initial-empty-document/initial-empty-document-pushState.html 0/1
+  - pushState should be converted to a replace on the initial empty document: A history state object with URL 'about:blank#first' cannot be created in a document with origin 'http://web-platform.test:8000' and URL 'about:blank'.
+html/browsers/browsing-the-web/navigating-across-documents/initial-empty-document/load-event-iframe-element.html 3/5
+  - load event fires synchronously on <iframe> element created with src='about:blank#foo': assert_equals: expected 1 but got 0
+  - load event fires synchronously on <iframe> element created with src='about:blank?foo': assert_equals: expected 1 but got 0
+html/browsers/browsing-the-web/navigating-across-documents/initial-empty-document/load-pageshow-events-iframe-contentWindow.html 3/5
+  - load & pageshow events do not fire on contentWindow of <iframe> element created with src='about:blank#foo': assert_unreached: load should not be fired Reached unreachable code
+  - load & pageshow events do not fire on contentWindow of <iframe> element created with src='about:blank?foo': assert_unreached: load should not be fired Reached unreachable code
+html/browsers/browsing-the-web/navigating-across-documents/initial-empty-document/load-pageshow-events-window-open.html 0/5
+  - load event does not fire on window.open(): promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - load event does not fire on window.open(''): promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - load event does not fire on window.open('about:blank'): promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - and 2 more
+html/browsers/browsing-the-web/navigating-across-documents/initial-empty-document/window-open-204-fragment.html 0/2
+  - location.href: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - location.assign: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/navigating-across-documents/initial-empty-document/window-open-204-pushState-replaceState.html 0/2
+  - history.pushState: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - history.replaceState: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/navigating-across-documents/initial-empty-document/window-open-204.html 0/2
+  - location.href: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - location.assign: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/navigating-across-documents/initial-empty-document/window-open-aboutblank.html 0/2
+  - location.href: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - location.assign: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/navigating-across-documents/initial-empty-document/window-open-history-length.html 0/3
+  - Starting history.length for window.open(): promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - Starting history.length for window.open(about:blank): promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - Starting history.length for window.open(url-with-204-response): promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/navigating-across-documents/initial-empty-document/window-open-nourl.html 0/2
+  - location.href: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - location.assign: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/navigating-across-documents/javascript-url-global-scope.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/javascript-url-load-as-html.xhtml 0/1
+  - javascript: URL navigation to a string must create a HTML document using the correct properties: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/navigating-across-documents/javascript-url-nested-history.html 0/1 [timeout]
+  - Traversing back to an entry created by a javascript: URL navigation doesn't restore the replaced document's nested history: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/javascript-url-no-beforeunload.window.html 0/8 [timeout]
+  - Navigating an iframe via location.href to a javascript: URL must not fire beforeunload: undefined completion: Test timed out
+  - Navigating an iframe via src="" to a javascript: URL after insertion must not fire beforeunload: undefined completion: 
+  - Navigating an opened window via location.href to a javascript: URL must not fire beforeunload: undefined completion: 
+  - and 5 more
+html/browsers/browsing-the-web/navigating-across-documents/javascript-url-object-embed-history.html 0/2 [timeout]
+  - A javascript: URL navigation in the document an <object> loaded for its element replaces its session history entry: Test timed out
+  - A javascript: URL navigation in the document an <embed> loaded for its element replaces its session history entry: 
+html/browsers/browsing-the-web/navigating-across-documents/javascript-url-query-fragment-components.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/javascript-url-reentrant-navigation.html 0/2 [timeout]
+  - Navigation started in readystatechange during javascript: URL document abort is ignored: Test timed out
+  - Navigation to about:blank during initial javascript: URL src evaluation prevents string replacement: 
+html/browsers/browsing-the-web/navigating-across-documents/javascript-url-referrer.window.html 0/3
+  - unsafe-url referrer policy used to create the starting page: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - origin referrer policy used to create the starting page: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - no-referrer referrer policy used to create the starting page: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/navigating-across-documents/javascript-url-return-value-handling-dynamic.html 4/10
+  - 0041 set in href="" targeting a frame and clicked: assert_equals: expected "A" but got ""
+  - 0080 00FF set in href="" targeting a frame and clicked: assert_equals: expected "ÿ" but got ""
+  - 0080 00FF 0100 set in href="" targeting a frame and clicked: assert_equals: expected "ÿĀ" but got ""
+  - and 3 more
+html/browsers/browsing-the-web/navigating-across-documents/javascript-url-return-value-handling.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/javascript-url-security-check-failure.sub.html 0/6 [timeout]
+  - cross-origin, setting src: Test timed out
+  - cross-origin, setting location.href: 
+  - cross-origin-domain but same-origin, setting src: 
+  - and 3 more
+html/browsers/browsing-the-web/navigating-across-documents/javascript-url-security-check-multi-globals.sub.html 0/0 [error: Uncaught SecurityError: Assignment is forbidden for this page.]
+html/browsers/browsing-the-web/navigating-across-documents/javascript-url-security-check-same-origin-domain.sub.html 0/0 [error: Uncaught SecurityError: Assignment is forbidden for this page.]
+html/browsers/browsing-the-web/navigating-across-documents/javascript-url-side-effects.html 3/3
+html/browsers/browsing-the-web/navigating-across-documents/javascript-url-src-removes-container.html 2/2
+html/browsers/browsing-the-web/navigating-across-documents/javascript-url-task-queuing.html 3/5 [timeout]
+  - Navigating an opened window via location.href to a javascript: URL must queue a task: Test timed out
+  - Navigating an opened window as part of creation to a javascript: URL must queue a task: 
+html/browsers/browsing-the-web/navigating-across-documents/multiple-globals/context-for-location-assign.html 0/1 [timeout]
+  - Fetch client and URL resolution for location.assign(): Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/multiple-globals/context-for-location-href.html 0/1 [timeout]
+  - Fetch client and URL resolution for location.href setter: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/multiple-globals/context-for-location.html 0/1 [timeout]
+  - Fetch client and URL resolution for location setter: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/multiple-globals/context-for-window-open.html 0/1 [timeout]
+  - Fetch client and URL resolution for window.open(): Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/navigate-cross-origin-iframe-to-same-url-with-fragment-fire-load-event.html 0/1 [timeout]
+  - Changing the URL hash of a cross-origin iframe should fire a load event: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/navigate-cross-origin-iframe-to-same-url-with-fragment.html 0/1 [timeout]
+  - Navigating a cross-origin iframe to its current url should not replace: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/navigate-cross-origin-iframe-to-same-url.html 0/1 [timeout]
+  - Navigating a cross-origin iframe to its current url should not replace: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/navigate-iframe-to-same-url-with-document-domain.html 0/0 [error: Uncaught SecurityError: Assignment is forbidden for this page.]
+html/browsers/browsing-the-web/navigating-across-documents/navigate-in-blur-during-commit.html 0/1 [timeout]
+  - Same-document navigation during commit-time focus restoration blur is ignored: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/navigate-to-unparseable-url.html 0/2
+  - location.href setter throws a SyntaxError DOMException for unparseable URLs: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - <a> tag navigate fails for unparseable URLs: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/navigating-across-documents/navigate_too_many_calls.optional.html 0/0 [no result; http://web-platform.test:8000/html/browsers/browsing-the-web/navigating-across-documents/navigate_too_many_calls.optional.html]
+html/browsers/browsing-the-web/navigating-across-documents/navigation-unload-cross-origin.sub.window.html 0/1 [timeout]
+  - Cross-origin navigation started from unload handler must be ignored: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/navigation-unload-data-url.window.html 0/1 [timeout]
+  - data: URL navigation started from unload handler must be ignored: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/navigation-unload-form-submit.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/navigation-unload-javascript-url.window.html 0/1 [timeout]
+  - javascript: URL navigation started from unload handler must be ignored: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/navigation-unload-same-origin-fragment.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/navigation-unload-same-origin.window.html 0/1 [timeout]
+  - Same-origin navigation started from unload handler must be ignored: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/pending-navigation-pushState-replaceState.html 0/4 [timeout]
+  - Test calling history.pushState immediately after location.assign: Test timed out
+  - Test calling history.pushState immediately after location.replace: 
+  - Test calling history.replaceState immediately after location.assign: 
+  - and 1 more
+html/browsers/browsing-the-web/navigating-across-documents/plugin-document.historical.html 0/1
+  - Same-origin PDFs must not create accessible Document objects: assert_throws_dom: function "() => {       document.querySelector("iframe").contentWindow.document;     }" did not throw
+html/browsers/browsing-the-web/navigating-across-documents/redirect-to-about.window.html 0/6 [timeout]
+  - An iframe with src set to a redirect to about:blank: assert_throws_dom: function "() => {       iframe.contentWindow.document;     }" did not throw
+  - An iframe that is navigated to a redirect to about:blank: Test timed out
+  - An iframe with src set to a redirect to about:srcdoc: 
+  - and 3 more
+html/browsers/browsing-the-web/navigating-across-documents/redirect-to-data.html 0/4 [timeout]
+  - Loading an iframe with src=redirecting URL: assert_throws_dom: function "() => {     iframe.contentWindow.document;   }" did not throw
+  - Navigating an iframe to a redirecting URL: Test timed out
+  - Loading a popup directly to the redirecting URL: 
+  - and 1 more
+html/browsers/browsing-the-web/navigating-across-documents/redirect-to-unparseable-url.html 0/1 [timeout]
+  - Navigating to a url (A) that redirects to an unparseable URL (B), saves the URL (A) in the history entry, for later traversal: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/refresh/after-same-document-navigation.html 0/1 [timeout]
+  - Referrer from Refresh after Same-Document Navigation: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/refresh/javascript.window.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/refresh/navigate.window.html 0/2 [timeout]
+  - When navigating the Refresh header needs to be followed: Test timed out
+  - When there's both a Refresh header and <meta> the Refresh header wins: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/refresh/same-document-refresh.html 0/1 [timeout]
+  - Same-Document Referrer from Refresh: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/refresh/subresource.any.html 1/3
+  - Refresh does not affect Fetch API.: assert_equals: bytes got mapped to code points of the same value expected "0;./refreshed.txt?ÿ" but got "0;./refreshed.txt?ï¿½ï¿½"
+  - Refresh does not affect XMLHttpRequest.: assert_equals: bytes got mapped to code points of the same value expected "0;./refreshed.txt?ÿ" but got "0;./refreshed.txt?ï¿½ï¿½"
+html/browsers/browsing-the-web/navigating-across-documents/refresh/subresource.any.worker.html 0/2
+  - Refresh does not affect Fetch API.: assert_equals: bytes got mapped to code points of the same value expected "0;./refreshed.txt?ÿ" but got "0;./refreshed.txt?ï¿½ï¿½"
+  - Refresh does not affect XMLHttpRequest.: assert_equals: bytes got mapped to code points of the same value expected "0;./refreshed.txt?ÿ" but got "0;./refreshed.txt?ï¿½ï¿½"
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/a-click-during-load.html 0/1 [timeout]
+  - aElement.click() during the load event must NOT replace: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/a-click-during-pageshow.html 0/1 [timeout]
+  - aElement.click() during the pageshow event must NOT replace: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/a-click.html 0/1 [timeout]
+  - aElement.click() before the load event must NOT replace: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/a-fragment-click-during-load.html 0/1 [timeout]
+  - anchor.click() on a fragment href during onload does a push navigation and is synchronous: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/a-user-click-during-load.html 0/1 [timeout]
+  - User click on <a> during the load event must NOT replace: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/a-user-click-during-pageshow.html 0/1 [timeout]
+  - User click on <a> during the pageshow event must NOT replace: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/a-user-click.html 0/1 [timeout]
+  - User click on <a> before the load event must NOT replace: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/form-requestsubmit-during-load.html 0/1 [timeout]
+  - Replace during the load event, triggered by formElement.submit(): Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/form-requestsubmit-during-pageshow.html 0/1 [timeout]
+  - Replace during the pageshow event, triggered by formElement.submit(): Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/form-requestsubmit.html 0/1 [timeout]
+  - Replace before load, triggered by formElement.requestSubmit(): Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/form-submit-button-click-during-load.html 0/1 [timeout]
+  - Replace during load, triggered by submitButton.click(): Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/form-submit-button-click-during-pageshow.html 0/1 [timeout]
+  - Replace during pageshow, triggered by submitButton.click(): Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/form-submit-button-click.html 0/1 [timeout]
+  - Replace before load, triggered by submitButton.click(): Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/form-submit-cross-frame-crossorigin.sub.html 0/1
+  - No replace before load, triggered by cross-iframe formElement.submit() [iframe is cross-origin]: assert_equals: frame's after-submit history.length expected 2 but got 1
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/form-submit-cross-frame.html 0/1
+  - No replace before load, triggered by cross-iframe formElement.submit(): assert_equals: frame's after-submit history.length expected 2 but got 1
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/form-submit-during-load.html 0/1 [timeout]
+  - Replace during the load event, triggered by formElement.submit(): Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/form-submit-during-pageshow.html 0/1 [timeout]
+  - Replace during the pageshow event, triggered by formElement.submit(): Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/form-submit-popup-crossorigin.sub.html 0/1 [timeout]
+  - No replace before load, triggered by formElement.submit() in the opener window, after the opener has loaded [window is cross-origin]: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/form-submit-popup.html 0/1
+  - No replace before load, triggered by formElement.submit() in the opener window, after the opener has loaded: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/form-submit.html 0/1 [timeout]
+  - Replace before load, triggered by same-document formElement.submit(): Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/history-pushstate-during-load.html 0/1 [timeout]
+  - history.pushState() during the load event must NOT replace: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/history-pushstate-during-pageshow.html 0/1 [timeout]
+  - history.pushState() during the pageshow event must NOT replace: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/history-pushstate.html 0/1 [timeout]
+  - history.pushState() before the load event must NOT replace: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/iframe-src-during-load.html 0/1 [timeout]
+  - Replace during the load event, triggered by setting iframeElement.src: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/iframe-src-during-pageshow.html 0/1 [timeout]
+  - Replace during the pageshow event, triggered by setting iframeElement.src: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/iframe-src.html 0/1 [timeout]
+  - Replace before load, triggered by setting iframeElement.src: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/location-assign-during-load.html 0/1 [timeout]
+  - Replace during the load event, triggered by location.assign(): Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/location-assign-during-pageshow.html 0/1 [timeout]
+  - Replace during the pageshow event, triggered by location.assign(): Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/location-assign-user-click.html 0/1 [timeout]
+  - NO replace before load, triggered by location.assign(): Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/location-assign.html 0/1 [timeout]
+  - Replace before load, triggered by location.assign(): Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/location-setter-during-load.html 0/3 [timeout]
+  - href: Test timed out
+  - search: 
+  - hash: 
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/location-setter-during-pageshow.html 0/3 [timeout]
+  - href: Test timed out
+  - search: 
+  - hash: 
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/location-setter-user-click.html 0/3 [timeout]
+  - href: Test timed out
+  - search: 
+  - hash: 
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/location-setter-user-mouseup.html 0/3 [timeout]
+  - href: Test timed out
+  - search: 
+  - hash: 
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/location-setter.html 0/3 [timeout]
+  - href: Test timed out
+  - search: 
+  - hash: 
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/window-open-popup-during-load.html 0/1
+  - No replace before load, triggered by window.open() on a non-_self window: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/window-open-popup-during-pageshow.html 0/1
+  - No replace before load, triggered by window.open() on a non-_self window: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/window-open-popup.html 0/1
+  - No replace before load, triggered by window.open() on a non-_self window: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/window-open-self-during-load.html 0/1 [timeout]
+  - No replace during load, triggered by window.open(_self) on an iframe: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/window-open-self-during-pageshow.html 0/1 [timeout]
+  - No replace during pageshow, triggered by window.open(_self) on an iframe: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/replace-before-load/window-open-self.html 0/1 [timeout]
+  - No replace before load, triggered by window.open(_self) on an iframe: Test timed out
+html/browsers/browsing-the-web/navigating-across-documents/same-origin-top-navigation-without-user-activation.window.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/source/navigate-child-function-parent-then-fragment.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/source/navigate-child-function-parent.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/source/navigate-child-function-src.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/source/navigate-child-function.html 0/1
+  - Set location from a function called from a parent: assert_equals: expected "http://web-platform.test:8000/html/browsers/browsing-the-web/navigating-across-documents/source/support/location-set.html" but got "http://web-platform.test:8000/html/browsers
+html/browsers/browsing-the-web/navigating-across-documents/source/navigate-child-src-about-blank.html 0/1
+  - Set the src attribute to about:blank and check referrer: Uncaught Error: assert_equals: expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/html/browsers/browsing-the-web/navigating-across-documents/source/navigate-child-src-abo
+html/browsers/browsing-the-web/navigating-across-documents/top-level-data-url.window.html 4/8
+  - Navigating a popup using window.open("data:text/html,...", "", "undefined"): assert_true: expected true got false
+  - Navigating a popup using window.open("data:text/html,...", "", "opener"): assert_true: expected true got false
+  - Navigating a popup using window.open("resources/redirect.py?location=data%3Atext%2Fhtml%2C...", "", "undefined"): assert_true: expected true got false
+  - and 1 more
+html/browsers/browsing-the-web/navigating-across-documents/window-stop-cross-origin-pipe-near-stack-limit.sub.html 1/1
+html/browsers/browsing-the-web/navigating-across-documents/window-stop-in-image-load-handler.html 0/1
+  - window.stop() in an image load handler suppresses the document load event: assert_array_equals: lengths differ, expected array ["image-load", "stopped"] length 2, got ["image-load", "stopped", "load", "pageshow"] length 4
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/anchor-fragment-history-back-on-click.html 0/1 [timeout]
+  - Anchor with a fragment href and a click handler that navigates back: Test timed out
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/cross-document-nav-cross-document-nav.html 0/1 [timeout]
+  - cross-document navigation then cross-document navigation: Test timed out
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/cross-document-nav-cross-document-traversal.html 0/1 [timeout]
+  - cross-document navigations are stopped by cross-document back(): Test timed out
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/cross-document-nav-same-document-nav.html 0/2 [timeout]
+  - cross-document navigation then fragment navigation: Test timed out
+  - cross-document navigation then pushState(): 
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/cross-document-nav-same-document-traversal.html 0/1 [timeout]
+  - cross-document navigations are stopped by same-document back(): Test timed out
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/cross-document-nav-stop.html 0/1 [timeout]
+  - cross-document navigations are stopped by stop(): Test timed out
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/cross-document-traversal-cross-document-nav.html 0/0 [no result; http://web-platform.test:8000/html/browsers/browsing-the-web/overlapping-navigations-and-traversals/cross-document-traversal-cross-document-nav.html]
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/cross-document-traversal-cross-document-traversal.html 0/4 [timeout]
+  - cross-document traversals in opposite directions: the result is going nowhere: Test timed out
+  - cross-document traversals in opposite directions, second traversal invalid at queuing time but valid at the time it is run: the result is going nowher: 
+  - cross-document traversals in the same (back) direction: the result is going -2 with only one load event: 
+  - and 1 more
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/cross-document-traversal-same-document-nav.html 0/2 [timeout]
+  - same-document traversals + fragment navigations: Test timed out
+  - same-document traversals + pushState(): 
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/cross-document-traversal-same-document-traversal.html 0/2 [timeout]
+  - traversals in the same (back) direction: coalesced: Test timed out
+  - traversals in the same (forward) direction: coalesced: 
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/cross-document-traversal-stop.html 0/1 [timeout]
+  - cross-document traversals are not stopped by stop(): Test timed out
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/forward-to-pruned-entry.html 1/1
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/nav-cancelation-1.html 0/1 [timeout]
+  - parent cancels a pending navigation in a same-origin child: Test timed out
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/nav-cancelation-2.sub.html 0/1 [timeout]
+  - grandparent cancels a pending navigation in a cross-origin grandchild: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/same-document-nav-cross-document-nav.html 0/2 [timeout]
+  - fragment navigation then cross-document navigation: Test timed out
+  - pushState() then cross-document navigation: 
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/same-document-nav-cross-document-traversal.html 0/2 [timeout]
+  - fragment navigation then go(-2): Test timed out
+  - pushState then go(-2): 
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/same-document-nav-same-document-nav.html 0/4 [timeout]
+  - fragment navigation then fragment navigation: Test timed out
+  - pushState() then pushState(): 
+  - pushState() then fragment navigation: 
+  - and 1 more
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/same-document-nav-same-document-traversal.html 0/2 [timeout]
+  - fragment navigation then back(): Test timed out
+  - pushState then back(): 
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/same-document-nav-stop.html 0/2 [timeout]
+  - fragment navigations are not stopped by stop(): Test timed out
+  - pushState() navigations are not stopped by stop(): 
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/same-document-traversal-cross-document-nav.html 0/0 [no result; http://web-platform.test:8000/html/browsers/browsing-the-web/overlapping-navigations-and-traversals/same-document-traversal-cross-document-nav.html]
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/same-document-traversal-cross-document-traversal.html 0/2 [timeout]
+  - traversals in the same (back) direction: queued up: Test timed out
+  - traversals in the same (forward) direction: queued up: 
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/same-document-traversal-same-document-nav.html 0/2 [timeout]
+  - same-document traversals are not canceled by fragment navigations and calculate their endpoint based on the original placement: Test timed out
+  - same-document traversals are not canceled by pushState() and calculate their endpoint based on the original placement: 
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/same-document-traversal-same-document-traversal-hashchange.html 0/4 [timeout]
+  - same-document traversals in opposite directions: queued up: Test timed out
+  - same-document traversals in opposite directions, second traversal invalid at queuing time: queued up: 
+  - same-document traversals in the same (back) direction: queue up: 
+  - and 1 more
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/same-document-traversal-same-document-traversal-pushstate.html 0/4 [timeout]
+  - same-document traversals in opposite directions: queued up: Test timed out
+  - same-document traversals in opposite directions, second traversal invalid at queuing time: queued up: 
+  - same-document traversals in the same (back) direction: queue up: 
+  - and 1 more
+html/browsers/browsing-the-web/overlapping-navigations-and-traversals/same-document-traversal-stop.html 0/1 [timeout]
+  - same-document traversals are not stopped by stop(): Test timed out
+html/browsers/browsing-the-web/read-media/cross-origin-video.html 0/1
+  - Test cross origin load of media document in parts: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/read-media/pageload-image-in-popup.html 0/1 [error: Uncaught SecurityError: Failed to read a property from a window of another page: only messages go between them.]
+  - The document for a standalone media file should have one child in the body.: 
+html/browsers/browsing-the-web/read-media/pageload-image.html 0/1
+  - The document for a standalone media file should have one child in the body.: assert_equals: expected "image/png" but got "text/html"
+html/browsers/browsing-the-web/read-media/pageload-video.html 0/1
+  - The document for a standalone media file should have one child in the body.: assert_equals: expected "video/webm" but got "text/html"
+html/browsers/browsing-the-web/read-text/load-text-plain.html 1/3
+  - Checking document metadata for text file: assert_equals: expected "text/plain" but got "text/html"
+  - Checking DOM for text file: assert_equals: Document should have 1 child expected 1 but got 2
+html/browsers/browsing-the-web/remote-context-helper-tests/addEmbed.window.html 0/1 [timeout]
+  - RemoteContextWrapper addEmbed: Test timed out
+html/browsers/browsing-the-web/remote-context-helper-tests/addFrame.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addHTML.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addIframe-srcdoc-startOn.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addIframe-srcdoc.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addIframe-urlType.window.html?urlType=origin 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addIframe-urlType.window.html?urlType=data 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addIframe-urlType.window.html?urlType=blob 0/1 [timeout]
+  - RemoteContextWrapper addIframe: Test timed out
+html/browsers/browsing-the-web/remote-context-helper-tests/addIframe-urlType.window.html?urlType=blank 0/1 [timeout]
+  - RemoteContextWrapper addIframe: Test timed out
+html/browsers/browsing-the-web/remote-context-helper-tests/addIframe.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addObject.window.html 0/1 [timeout]
+  - RemoteContextWrapper addObject: Test timed out
+html/browsers/browsing-the-web/remote-context-helper-tests/addScripts.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addSharedWorker.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addSharedWorkerNull.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addWindow-defaults.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addWindow-extra-config.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addWindow-features.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addWindow-from-window.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addWindow-invalid-origin.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addWindow-startOn.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addWindow-target.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addWindow-urlType-data.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addWindow-urlType.window.html?urlType=origin 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addWindow-urlType.window.html?urlType=blob 0/1 [timeout]
+  - RemoteContextHelper addWindow with urlType: Test timed out
+html/browsers/browsing-the-web/remote-context-helper-tests/addWindow-urlType.window.html?urlType=blank 0/1
+  - RemoteContextHelper addWindow with urlType: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/browsing-the-web/remote-context-helper-tests/addWorker.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/addWorkerNull.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/constructor.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/createContext-bad-executorCreator.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/getRequestHeaders.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/navigateToNew.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/navigation-bfcache.window.html 0/1
+  - RemoteContextHelper navigation using BFCache: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'persisted' of undefined"
+html/browsers/browsing-the-web/remote-context-helper-tests/navigation-helpers.window.html 1/1
+html/browsers/browsing-the-web/remote-context-helper-tests/navigation-same-document.window.html 1/1
+html/browsers/browsing-the-web/scroll-to-fragid/001.html 1/1
+html/browsers/browsing-the-web/scroll-to-fragid/002.html 1/1
+html/browsers/browsing-the-web/scroll-to-fragid/003.html 0/1
+  - Fragment Navigation: Updating scroll position: assert_true: expected true got false
+html/browsers/browsing-the-web/scroll-to-fragid/004.html 1/1
+html/browsers/browsing-the-web/scroll-to-fragid/005.html 1/1
+html/browsers/browsing-the-web/scroll-to-fragid/006.html 1/1
+html/browsers/browsing-the-web/scroll-to-fragid/007.html 1/1
+html/browsers/browsing-the-web/scroll-to-fragid/focus-changes-after-scroll-to-fragment.html 0/1
+  - Fragment Navigation: Scrolling to a fragment focuses the fragment, falling back to the viewport: assert_equals: expected Element node <div id="target1" tabindex="1">Target 1</div> but got Element node <div id="initial" tabindex="1">Initial</div>
+html/browsers/browsing-the-web/scroll-to-fragid/forward-triggers-hashchange.html 0/1 [timeout]
+  - Navigating forward after replace() should still trigger hashchange: Test timed out
+html/browsers/browsing-the-web/scroll-to-fragid/fragment-and-encoding-2.html 0/3
+  - Invalid percent-encoded UTF-8 byte should decode as U+FFFD: assert_greater_than: #%C2 expected a number greater than 1000 but got 0
+  - Percent-encoded UTF-8 BOM followed by invalid UTF-8 byte should decode as U+FEFF U+FFFD: assert_greater_than: #%EF%BB%BF%C2 expected a number greater than 1000 but got 0
+  - Percent-encoded UTF-8 byte sequence for U+FFFD should decode as U+FFFD: assert_greater_than: #%EF%BF%BD expected a number greater than 1000 but got 0
+html/browsers/browsing-the-web/scroll-to-fragid/fragment-and-encoding.html 2/4
+  - U+00FF should find U+00FF: assert_greater_than: #%C3%BF expected a number greater than 1000 but got 0
+  - Percent-encoded UTF-8 BOM should find U+FEFF as BOM is not stripped when decoding: assert_greater_than: #%EF%BB%BF expected a number greater than 1000 but got 0
+html/browsers/browsing-the-web/scroll-to-fragid/fragment-should-decode-invalid-utf-8-to-replacement-characters.html 6/6
+html/browsers/browsing-the-web/scroll-to-fragid/html-fragment-in-svg-foreign-object-scrolls-ancestors.html 0/1
+  - Scrolling to the fragment of an HTML document in a foreignObject of an SVG document in an <iframe> scrolls every ancestor document: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'baseVal' of undefined"
+html/browsers/browsing-the-web/scroll-to-fragid/replacement-enabled.html 0/1 [timeout]
+  - Navigating to a fragment should not clear forward history: Test timed out
+html/browsers/browsing-the-web/scroll-to-fragid/scroll-frag-non-utf8-encoded-document.html 1/1
+html/browsers/browsing-the-web/scroll-to-fragid/scroll-frag-percent-encoded.html 0/1
+  - Fragment Navigation: fragment id should be percent-decoded: assert_equals: expected 100 but got 0
+html/browsers/browsing-the-web/scroll-to-fragid/scroll-position-inline-nearest.html 0/1
+  - ScrollToFragment: assert_true: expected true got false
+html/browsers/browsing-the-web/scroll-to-fragid/scroll-position-vertical-lr.html 0/1
+  - Fragment Navigation: Scroll to block start position in vertical-lr writing mode: assert_equals: Scroll to the left border edge of #test expected 14 but got 0
+html/browsers/browsing-the-web/scroll-to-fragid/scroll-position-vertical-rl.html 0/1
+  - Fragment Navigation: Scroll to block start position in vertical-rl writing mode: assert_equals: Scroll to the right border edge of #test expected -14 but got 0
+html/browsers/browsing-the-web/scroll-to-fragid/scroll-position.html 0/1
+  - Fragment Navigation: Scroll to block start position: assert_equals: Scroll to the top border edge of #test expected 10 but got 0
+html/browsers/browsing-the-web/scroll-to-fragid/scroll-restore-on-reload-non-ascii-fragment.html 0/2
+  - Reload preserves scroll position for ASCII fragment: assert_greater_than: should have scrolled to the fragment expected a number greater than 0 but got 0
+  - Reload preserves scroll position for non-ASCII fragment: assert_greater_than: should have scrolled to the fragment expected a number greater than 0 but got 0
+html/browsers/browsing-the-web/scroll-to-fragid/scroll-to-anchor-name-quirks-case.html 4/6
+  - Exact case match finds the anchor.: assert_equals: Exact case match should find the anchor expected Element node <a name="sample_é" id="anchor"></a> but got null
+  - Exact match is found after an earlier case-mismatched anchor.: assert_equals: An earlier case-insensitive match must not hide an exact match expected Element node <a name="destination" id="exact-anchor"></a> but got null
+html/browsers/browsing-the-web/scroll-to-fragid/scroll-to-anchor-name.html 0/1
+  - Fragment Navigation: scroll to anchor name is lower priority than equal id: assert_equals: expected 200 but got 0
+html/browsers/browsing-the-web/scroll-to-fragid/scroll-to-fragid-from-link-is-synchronous.html 1/2
+  - Following a hyperlink to a fragment scrolls synchronously: assert_approx_equals: scroll to fragment happened synchronously expected 0 +/- 1 but got 1244
+html/browsers/browsing-the-web/scroll-to-fragid/scroll-to-id-top.html 0/1
+  - Fragment Navigation: TOP is a valid element id, which overrides navigating to top of the document: assert_equals: expected 200 but got 0
+html/browsers/browsing-the-web/scroll-to-fragid/scroll-to-top.html 0/1
+  - Fragment Navigation: When fragid is TOP scroll to the top of the document: assert_not_equals: got disallowed value 0
+html/browsers/browsing-the-web/scroll-to-fragid/target-pseudo-after-adoption.html 1/1
+html/browsers/browsing-the-web/scroll-to-fragid/target-pseudo-after-reinsertion.html 1/1
+html/browsers/browsing-the-web/unloading-documents/001.html 0/1 [timeout]
+  - document.open in unload: Test timed out
+html/browsers/browsing-the-web/unloading-documents/002.html 0/1 [timeout]
+  - document.open in unload: Test timed out
+html/browsers/browsing-the-web/unloading-documents/003.html 0/1 [timeout]
+  - document.open in beforeunload with link: Test timed out
+html/browsers/browsing-the-web/unloading-documents/004.html 0/1 [timeout]
+  - document.open in beforeunload with button: Test timed out
+html/browsers/browsing-the-web/unloading-documents/005.html 0/1 [timeout]
+  - document.open in pagehide in iframe: Test timed out
+html/browsers/browsing-the-web/unloading-documents/beforeunload-canceling.html 1/22
+  - Returning a string must not cancel the event: CustomEvent, non-cancelable: assert_false: The event must not have been canceled expected false got true
+  - Returning a string must not cancel the event: CustomEvent, cancelable: assert_false: The event must not have been canceled expected false got true
+  - Returning false must not cancel the event, because it's coerced to the DOMString "false" which does not cancel CustomEvents: CustomEvent, cancelable: assert_false: The event must not have been canceled expected false got true
+  - and 18 more
+html/browsers/browsing-the-web/unloading-documents/beforeunload-on-history-back.html 0/1 [timeout]
+  - beforeunload event fires on history navigation back: Test timed out
+html/browsers/browsing-the-web/unloading-documents/beforeunload-on-navigation-of-parent.html 0/1 [timeout]
+  - beforeunload in iframe on navigation of parent: Test timed out
+html/browsers/browsing-the-web/unloading-documents/beforeunload-sticky-activation-iframe.html 1/1
+html/browsers/browsing-the-web/unloading-documents/beforeunload-sticky-activation-popup.html 0/1
+  - Beforeunload must be gated behind sticky activation: auxiliary browsing context: Uncaught SecurityError: Failed to read a property from a window of another page: only messages go between them.
+html/browsers/browsing-the-web/unloading-documents/beforeunload-synchronous.html 0/1 [timeout]
+  - beforeunload event is emitted synchronously: assert_equals: invoked synchronously exactly once expected 1 but got 0
+html/browsers/browsing-the-web/unloading-documents/navigation-during-beforeunload.html 1/3
+  - Navigating a sibling iframe during another iframe's beforeunload should not be blocked: promise_test: Unhandled rejection with value: "frame2 never loaded"
+  - Navigating the parent frame during a child's beforeunload should not be blocked: assert_true: beforeunload handler ran and tried to navigate parent expected true got false
+html/browsers/browsing-the-web/unloading-documents/navigation-within-beforeunload.html 0/1
+  - Triggering navigation from within beforeunload event: assert_equals: expected 1 but got 0
+html/browsers/browsing-the-web/unloading-documents/pagehide-on-history-forward.html 1/1
+html/browsers/browsing-the-web/unloading-documents/prompt-and-unload-script-closeable.html 0/0 [no result; http://web-platform.test:8000/html/browsers/browsing-the-web/unloading-documents/prompt-and-unload-script-closeable.html]
+html/browsers/browsing-the-web/unloading-documents/prompt-and-unload-script-uncloseable.html 1/1
+html/browsers/browsing-the-web/unloading-documents/prompt/001.html 0/1
+  - beforeunload event order: assert_array_equals: lengths differ, expected array ["before src change", "beforeunload", "after src change"] length 3, got ["before src change", "after src change"] length 2
+html/browsers/browsing-the-web/unloading-documents/prompt/002.html 1/1
+html/browsers/browsing-the-web/unloading-documents/prompt/003.html 1/1
+html/browsers/browsing-the-web/unloading-documents/prompt/004.html 0/1
+  - salvagable state of document after setting beforeunload listener: assert_true: expected true got false
+html/browsers/browsing-the-web/unloading-documents/unload/001.html 1/1
+html/browsers/browsing-the-web/unloading-documents/unload/002.html 1/1
+html/browsers/browsing-the-web/unloading-documents/unload/003.html 0/1
+  - unload event properties: assert_equals: expected Document node with 2 children but got object "[object global]"
+html/browsers/browsing-the-web/unloading-documents/unload/004.html 1/1
+html/browsers/browsing-the-web/unloading-documents/unload/006.html 0/1 [timeout]
+  - salvagable state of document after setting pagehide listener: Test timed out
+html/browsers/browsing-the-web/unloading-documents/unload/007.html 1/1
+html/browsers/browsing-the-web/unloading-documents/unload/008.html 1/1
+html/browsers/browsing-the-web/unloading-documents/unload/009.html 1/1
+html/browsers/browsing-the-web/unloading-documents/unload/unload-main-frame-cross-origin.window.html 0/1
+  - Unload runs in main frame when navigating cross-origin.: assert_equals: expected "ran" but got "not yet"
+html/browsers/browsing-the-web/unloading-documents/unload/unload-main-frame-same-origin.window.html 0/1
+  - Unload runs in main frame when navigating same-origin.: assert_equals: expected "ran" but got "not yet"
+html/browsers/history/joint-session-history/joint-session-history-iframe-state.html 1/1
+html/browsers/history/joint-session-history/joint-session-history-only-fully-active.html 0/1
+  - Do only fully active documents count for session history?: assert_equals: expected 0 but got 2
+html/browsers/history/joint-session-history/joint-session-history-remove-iframe.html 1/1
+html/browsers/history/the-history-interface/001.html 4/7 [timeout]
+  - history.length should update when loading pages in an iframe: assert_equals: make sure that you loaded the test in a new tab/window expected 2 but got 1
+  - history.length should update when setting location.hash: assert_equals: make sure that you loaded the test in a new tab/window expected 2 but got 1
+  - history.length should update when pushing a state: assert_equals: expected 2 but got 1
+html/browsers/history/the-history-interface/002.html 3/5 [timeout]
+  - history.length should update when loading pages in an iframe: assert_equals: make sure that you loaded the test in a new tab/window expected 2 but got 1
+  - history.length should update when setting location.hash: assert_equals: make sure that you loaded the test in a new tab/window expected 2 but got 1
+html/browsers/history/the-history-interface/004.html 3/4
+  - history position should be calculated when executing, not when calling the .go command: assert_equals: expected "" but got "bar"
+html/browsers/history/the-history-interface/005.html 3/3
+html/browsers/history/the-history-interface/006.html 6/6
+html/browsers/history/the-history-interface/007.html 8/8
+html/browsers/history/the-history-interface/008.html 2/2
+html/browsers/history/the-history-interface/009.html 0/4
+  - HTTP Referer should use the pushed state: assert_equals: expected "http://web-platform.test:8000/html/browsers/history/the-history-interface/009-2.html?1234" but got "http://web-platform.test:8000/html/browsers/history/the-history-interface/0
+  - document.referrer should use the pushed state: assert_equals: expected "http://web-platform.test:8000/html/browsers/history/the-history-interface/009-2.html?1234" but got "http://web-platform.test:8000/html/browsers/history/the-history-interface/0
+  - HTTP Referer should use the replaced state: assert_equals: expected "http://web-platform.test:8000/html/browsers/history/the-history-interface/009-4.html?2345" but got "http://web-platform.test:8000/html/browsers/history/the-history-interface/0
+  - and 1 more
+html/browsers/history/the-history-interface/010.html 0/4
+  - HTTP Referer should use the pushed state (before onload): assert_equals: expected "http://web-platform.test:8000/html/browsers/history/the-history-interface/010-2.html?1234" but got "http://web-platform.test:8000/html/browsers/history/the-history-interface/0
+  - document.referrer should use the pushed state (before onload): assert_equals: expected "http://web-platform.test:8000/html/browsers/history/the-history-interface/010-2.html?1234" but got "http://web-platform.test:8000/html/browsers/history/the-history-interface/0
+  - HTTP Referer should use the replaced state (before onload): assert_equals: expected "http://web-platform.test:8000/html/browsers/history/the-history-interface/010-4.html?2345" but got "http://web-platform.test:8000/html/browsers/history/the-history-interface/0
+  - and 1 more
+html/browsers/history/the-history-interface/011.html 3/3
+html/browsers/history/the-history-interface/012.html 3/3
+html/browsers/history/the-history-interface/back-pushstate-back-history-state.html 1/1
+html/browsers/history/the-history-interface/combination_history_001.html 1/1
+html/browsers/history/the-history-interface/combination_history_002.html 1/1
+html/browsers/history/the-history-interface/combination_history_003.html 1/1
+html/browsers/history/the-history-interface/combination_history_004.html 1/1
+html/browsers/history/the-history-interface/combination_history_005.html 1/1
+html/browsers/history/the-history-interface/combination_history_006.html 1/1
+html/browsers/history/the-history-interface/combination_history_007.html 1/1
+html/browsers/history/the-history-interface/history-associated-with-document.window.html 1/4 [timeout]
+  - Navigating from the transient about:blank must replace window.history: Test timed out
+  - Navigating from the initial about:blank must replace window.history: Test timed out
+  - document.open() must not replace window.history: Test timed out
+html/browsers/history/the-history-interface/history-pushstate-should-compare-percent-encoded-username-and-password.html 0/3
+  - A URL with the same username and password should be allowed: Failed to read a property from a window of another page: only messages go between them.
+  - A username that only differs in percent-encoding should not be allowed: Failed to read a property from a window of another page: only messages go between them.
+  - A password that only differs in percent-encoding should not be allowed: Failed to read a property from a window of another page: only messages go between them.
+html/browsers/history/the-history-interface/history-state-after-bfcache.window.html 0/1
+  - Navigating back to a bfcached page does not reset history.state: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'persisted' of undefined"
+html/browsers/history/the-history-interface/history-state-after-fragment-navigation.html 1/1
+html/browsers/history/the-history-interface/history_back.html 1/1
+html/browsers/history/the-history-interface/history_back_1.html 0/1 [timeout]
+  - history.back() with session history: Test timed out
+html/browsers/history/the-history-interface/history_back_cross_realm_method.html 1/1
+html/browsers/history/the-history-interface/history_forward.html 1/1
+html/browsers/history/the-history-interface/history_forward_1.html 0/1 [timeout]
+  - history.forward() with session history: Test timed out
+html/browsers/history/the-history-interface/history_forward_cross_realm_method.html 1/1
+html/browsers/history/the-history-interface/history_go_cross_realm_method.html 1/1
+html/browsers/history/the-history-interface/history_go_minus.html 1/1
+html/browsers/history/the-history-interface/history_go_no_argument.html 0/1 [timeout]
+  - history.go(): Test timed out
+html/browsers/history/the-history-interface/history_go_plus.html 1/1
+html/browsers/history/the-history-interface/history_go_to_uri.html 0/1 [timeout]
+  - history.go() negative tests: Test timed out
+html/browsers/history/the-history-interface/history_go_too_many_calls.optional.html 0/2 [timeout]
+  - history go too many calls: Test timed out
+  - fully active check should be before rate limit check: 
+html/browsers/history/the-history-interface/history_go_undefined.html 0/1 [timeout]
+  - history.forward() with session history: Test timed out
+html/browsers/history/the-history-interface/history_go_zero.html 0/1 [timeout]
+  - history.go(0): Test timed out
+html/browsers/history/the-history-interface/history_go_zero_which_document.window.html 1/1
+html/browsers/history/the-history-interface/history_properties_only_fully_active.html 0/1
+  - history properties should throw SecurityError when not in a fully active Document: assert_throws_dom: function "function() { cached_history.length; }" did not throw
+html/browsers/history/the-history-interface/history_pushstate.html 1/1
+html/browsers/history/the-history-interface/history_pushstate_err.html 1/1
+html/browsers/history/the-history-interface/history_pushstate_nooptionalparam.html 1/1
+html/browsers/history/the-history-interface/history_pushstate_too_many_calls.optional.html 0/1
+  - history pushState too many calls: assert_unreached: No rate limit reached. Reached unreachable code
+html/browsers/history/the-history-interface/history_pushstate_too_many_calls_ordering.optional.html 0/4 [timeout]
+  - pushState serializes state before checking the rate limit: Test timed out
+  - pushState parses the URL before checking the rate limit: 
+  - pushState checks whether the URL can be rewritten before checking the rate limit: 
+  - and 1 more
+html/browsers/history/the-history-interface/history_pushstate_url.html 1/1
+html/browsers/history/the-history-interface/history_pushstate_url_rewriting.html 0/35 [timeout]
+  - http://web-platform.test:8000/common/blank.html to http://web-platform.test:8000/common/blank.html#newhash should  work: Test timed out
+  - http://web-platform.test:8000/common/blank.html to http://web-platform.test:8000/common/blank.html?newsearch should  work: 
+  - http://web-platform.test:8000/common/blank.html to http://web-platform.test:8000/newpath should  work: 
+  - and 32 more
+html/browsers/history/the-history-interface/history_replacestate.html 1/1
+html/browsers/history/the-history-interface/history_replacestate_err.html 1/1
+html/browsers/history/the-history-interface/history_replacestate_nooptionalparam.html 1/1
+html/browsers/history/the-history-interface/history_replacestate_too_many_calls.optional.html 0/1
+  - history replaceState too many calls: assert_unreached: No rate limit reached. Reached unreachable code
+html/browsers/history/the-history-interface/history_replacestate_too_many_calls_ordering.optional.html 0/4 [timeout]
+  - replaceState serializes state before checking the rate limit: Test timed out
+  - replaceState parses the URL before checking the rate limit: 
+  - replaceState checks whether the URL can be rewritten before checking the rate limit: 
+  - and 1 more
+html/browsers/history/the-history-interface/history_state.html 1/1
+html/browsers/history/the-history-interface/iframe_history_go_0.html 1/1
+html/browsers/history/the-history-interface/joint_session_history/001.html 0/7 [timeout]
+  - Session history length on initial load: 
+  - Session history length on adding new iframe: 
+  - Navigating second iframe: 
+  - and 4 more
+html/browsers/history/the-history-interface/joint_session_history/002.html 0/3 [timeout]
+  - Session history length on initial load: 
+  - Session history length on adding new iframe: 
+  - Navigating second iframe: 
+html/browsers/history/the-history-interface/pushstate-replacestate-empty-string/pushstate-base.html 0/1
+  - history.pushState() with an empty string URL and base URL different from document's URL: assert_equals: expected "/html/browsers/history/the-history-interface/pushstate-replacestate-empty-string/pushstate-base.html" but got "/the-base"
+html/browsers/history/the-history-interface/pushstate-replacestate-empty-string/pushstate-whitespace.html 1/1
+html/browsers/history/the-history-interface/pushstate-replacestate-empty-string/pushstate.html 0/1
+  - history.pushState() with an empty string URL: assert_equals: expected "#test" but got ""
+html/browsers/history/the-history-interface/pushstate-replacestate-empty-string/replacestate-base.html 0/1
+  - history.replaceState() with an empty string URL and base URL different from document's URL: assert_equals: expected "/html/browsers/history/the-history-interface/pushstate-replacestate-empty-string/replacestate-base.html" but got "/the-base"
+html/browsers/history/the-history-interface/pushstate-replacestate-empty-string/replacestate-whitespace.html 1/1
+html/browsers/history/the-history-interface/pushstate-replacestate-empty-string/replacestate.html 0/1
+  - history.replaceState() with an empty string URL: assert_equals: expected "#test" but got ""
+html/browsers/history/the-history-interface/replacestate-replaces-current-entry.html 1/1
+html/browsers/history/the-history-interface/traverse-during-beforeunload.html 1/1
+html/browsers/history/the-history-interface/traverse-during-unload.html 1/1
+html/browsers/history/the-history-interface/traverse_the_history_1.html 0/1 [timeout]
+  - Multiple history traversals from the same task: Test timed out
+html/browsers/history/the-history-interface/traverse_the_history_2.html 0/1 [timeout]
+  - Multiple history traversals, last would be aborted: Test timed out
+html/browsers/history/the-history-interface/traverse_the_history_3.html 0/1 [timeout]
+  - Multiple history traversals, last would be aborted: Test timed out
+html/browsers/history/the-history-interface/traverse_the_history_4.html 0/1 [timeout]
+  - Multiple history traversals, last would be aborted: Test timed out
+html/browsers/history/the-history-interface/traverse_the_history_5.html 0/1 [timeout]
+  - Multiple history traversals, last would be aborted: Test timed out
+html/browsers/history/the-history-interface/traverse_the_history_unload_1.html 0/1 [timeout]
+  - Traversing the history, unload event is fired on doucment: Test timed out
+html/browsers/history/the-history-interface/traverse_the_history_write_after_load_1.html 0/1 [timeout]
+  - Traverse the history after document.write after the load event: Test timed out
+html/browsers/history/the-history-interface/traverse_the_history_write_after_load_2.html 0/1 [timeout]
+  - Traverse the history back and forward when a history entry is written after the load event: Test timed out
+html/browsers/history/the-history-interface/traverse_the_history_write_onload_1.html 0/1 [timeout]
+  - Traverse the history when a history entry is written in the load event: Test timed out
+html/browsers/history/the-history-interface/traverse_the_history_write_onload_2.html 0/1 [timeout]
+  - Traverse the history back and forward when a history entry is written in the load event: Test timed out
+html/browsers/history/the-location-interface/allow_prototype_cycle_through_location.sub.html 1/4
+  - same-origin, same-window location cycle: circular prototype chain
+  - same-origin, different-window location cycle: circular prototype chain
+  - cross-origin, but joined via document.domain, location cycle: Assignment is forbidden for this page.
+html/browsers/history/the-location-interface/assign-replace-from-iframe.html 2/2
+html/browsers/history/the-location-interface/assign-replace-from-top-to-nested-iframe.html 0/2
+  - Browser sends Referer header in nested iframe request when location.replace is called on an iframe: assert_equals: expected "http://web-platform.test:8000/html/browsers/history/the-location-interface/resources/iframe-with-iframe.html" but got "http://web-platform.test:8000/html/browsers/history/the-
+  - Browser sends Referer header in nested iframe request when location.assign is called on an iframe: assert_equals: expected "http://web-platform.test:8000/html/browsers/history/the-location-interface/resources/iframe-with-iframe.html" but got "http://web-platform.test:8000/html/browsers/history/the-
+html/browsers/history/the-location-interface/assign-with-nested-iframe.html 0/1
+  - Browser sends Referer header when location.assign is called in iframe document on another nested iframe element: assert_equals: expected "http://web-platform.test:8000/html/browsers/history/the-location-interface/resources/replace-or-assign-call-on-iframe.html?assign" but got "http://web-platform.test:8000/html/
+html/browsers/history/the-location-interface/assign_after_load.html 0/1
+  - Assignment to location after document is completely loaded: assert_equals: expected 2 but got 1
+html/browsers/history/the-location-interface/assign_before_load.html 1/1
+html/browsers/history/the-location-interface/assign_before_load_transient_activation.html 0/2 [timeout]
+  - Location assignment before load completes replaces without transient activation: Test timed out
+  - Location assignment before load completes pushes with transient activation: 
+html/browsers/history/the-location-interface/create-script-set-location.html 0/0 [error: Uncaught ReferenceError: navigation is not defined]
+html/browsers/history/the-location-interface/document_location.html 2/4
+  - Attribute getter deduplication: assert_equals: expected function "function get location() {     [native code] }" but got function "function get location() {     [native code] }"
+  - Attribute setter deduplication: assert_equals: expected function "function set location() {     [native code] }" but got function "function set location() {     [native code] }"
+html/browsers/history/the-location-interface/location-ancestor-origins-csp-sandbox.sub.html 0/1
+  - A1 -> C1 (sandbox in its CSP) -> B1 -> C2: assert_implements: location.ancestorOrigins not implemented undefined
+html/browsers/history/the-location-interface/location-ancestor-origins-inactive-document.sub.html 0/2
+  - location.ancestorOrigins returns empty list after iframe is removed and referenced Location's relevant document is null: assert_implements: location.ancestorOrigins not implemented undefined
+  - location.ancestorOrigins returns empty list when iframe navigated away and referenced Location's relevant document is null: assert_implements: location.ancestorOrigins not implemented undefined
+html/browsers/history/the-location-interface/location-ancestor-origins-new-object.html 0/1
+  - location.ancestorOrigins new object semantics: assert_implements: undefined
+html/browsers/history/the-location-interface/location-ancestor-origins-object.sub.html 0/2
+  - <object> inside a cross-origin iframe includes the iframe's ancestor origins: assert_implements: undefined
+  - iframe inside a cross-origin <object> includes the <object>'s ancestor origins: assert_implements: undefined
+html/browsers/history/the-location-interface/location-ancestor-origins-redirect-still-mask.sub.html 0/16
+  - no-referrer masks ancestorOrigins after same-origin 301 redirect: assert_implements: location.ancestorOrigins not implemented undefined
+  - no-referrer masks ancestorOrigins after same-origin 302 redirect: assert_implements: location.ancestorOrigins not implemented undefined
+  - no-referrer masks ancestorOrigins after same-origin 307 redirect: assert_implements: location.ancestorOrigins not implemented undefined
+  - and 13 more
+html/browsers/history/the-location-interface/location-ancestor-origins-referrerpolicy-snapshot.html 0/2
+  - location.ancestorOrigins snapshot timing of referrerpolicy: assert_implements: undefined
+  - location.ancestorOrigins snapshot timing of referrerpolicy 1: assert_implements: undefined
+html/browsers/history/the-location-interface/location-ancestor-origins-referrerpolicy-unsupported-elements.html 1/3
+  - <frame> with referrerpolicy='no-referrer' does not mask initial about:blank ancestorOrigins: assert_implements: undefined
+  - <object> with referrerpolicy='no-referrer' ancestorOrigins must strictly equal [window.origin]: assert_implements: undefined
+html/browsers/history/the-location-interface/location-ancestor-origins.sub.html 0/16
+  - test A1 -> B1 (no-referrer in response header) -> C1 -> B2: assert_implements: location.ancestorOrigins not implemented undefined
+  - test A1 -> A2 (no-referrer in response header) -> B1 -> C1: assert_implements: location.ancestorOrigins not implemented undefined
+  - test no-referrer attribute on iframe for iframe containing B1: assert_implements: location.ancestorOrigins not implemented undefined
+  - and 13 more
+html/browsers/history/the-location-interface/location-encoding-parse.html 0/3
+  - location.replace() should use document encoding (windows-1252): assert_equals: URL should use windows-1252 encoding expected "?test=%DF" but got "?test=%C3%9F"
+  - location.assign() should use document encoding (windows-1252): assert_equals: URL should use windows-1252 encoding expected "?assign=%DF" but got "?assign=%C3%9F"
+  - location.href setter should use document encoding (windows-1252): assert_equals: URL should use windows-1252 encoding expected "?href=%DF" but got "?href=%C3%9F"
+html/browsers/history/the-location-interface/location-getters-about-blank.html 0/1
+  - Location properties on an about:blank page: assert_equals: origin expected "null" but got "http://web-platform.test:8000"
+html/browsers/history/the-location-interface/location-hash-about-blank.html 1/1
+html/browsers/history/the-location-interface/location-hash-setter-empty-string.html 1/1
+html/browsers/history/the-location-interface/location-non-configurable-toString-valueOf.html 1/2
+  - 'valueOf' redefinition with accessor fails: assert_own_property: expected property "valueOf" missing
+html/browsers/history/the-location-interface/location-origin-idna.sub.window.html 1/1
+html/browsers/history/the-location-interface/location-pathname-setter-question-mark.html 0/1 [timeout]
+  - Set location.pathname to ?: Test timed out
+html/browsers/history/the-location-interface/location-prevent-extensions.html 0/2
+  - Object.preventExtensions throws a TypeError: assert_throws_js: function "() => {     Object.preventExtensions(location);   }" did not throw
+  - Reflect.preventExtensions returns false: assert_false: expected false got true
+html/browsers/history/the-location-interface/location-protocol-setter-non-broken-weird.html 0/0 [timeout]
+html/browsers/history/the-location-interface/location-protocol-setter-non-broken.html 0/10 [timeout]
+  - Set HTTP URL frame location.protocol to x: Test timed out
+  - Set data URL frame location.protocol to x: A MessagePort is detached and could not be cloned.
+  - Set HTTP URL frame location.protocol to data: Test timed out
+  - and 7 more
+html/browsers/history/the-location-interface/location-protocol-setter-sameish.html 0/0 [timeout]
+html/browsers/history/the-location-interface/location-protocol-setter-with-colon.sub.html 3/3
+html/browsers/history/the-location-interface/location-protocol-setter.html 0/0 [no result; http://web-platform.test:8000/html/browsers/history/the-location-interface/location-protocol-setter.html]
+html/browsers/history/the-location-interface/location-prototype-no-toString-valueOf.html 4/4
+html/browsers/history/the-location-interface/location-prototype-setting-cross-origin-domain.sub.html 2/8
+  - Cross-origin via document.domain: the prototype is null: assert_equals: expected null but got object "[object Location]"
+  - Cross-origin via document.domain: setting the prototype to an empty object via Object.setPrototypeOf should throw a TypeError: assert_throws_js: function "() => {       Object.setPrototypeOf(target, newValue);     }" did not throw
+  - Cross-origin via document.domain: setting the prototype to an empty object via __proto__ should throw a "SecurityError" DOMException: assert_throws_dom: function "function() {       target.__proto__ = newValue;     }" did not throw
+  - and 3 more
+html/browsers/history/the-location-interface/location-prototype-setting-cross-origin.sub.html 0/0 [timeout]
+html/browsers/history/the-location-interface/location-prototype-setting-goes-cross-origin-domain.sub.html 0/0 [timeout]
+html/browsers/history/the-location-interface/location-prototype-setting-same-origin-domain.sub.html 0/0 [error: Uncaught SecurityError: Assignment is forbidden for this page.]
+html/browsers/history/the-location-interface/location-prototype-setting-same-origin.html 4/8
+  - Same-origin: setting the prototype to an empty object via Object.setPrototypeOf should throw a TypeError: assert_throws_js: function "() => {       Object.setPrototypeOf(target, newValue);     }" did not throw
+  - Same-origin: setting the prototype to an empty object via __proto__ should throw a TypeError: assert_throws_js: function "function() {       target.__proto__ = newValue;     }" did not throw
+  - Same-origin: setting the prototype to an empty object via Reflect.setPrototypeOf should return false: assert_false: expected false got true
+  - and 1 more
+html/browsers/history/the-location-interface/location-replace-cross-site.html 1/10
+  - location.replace() of a cross-site iframe: assert_equals: expected (string) "replace" but got (undefined) undefined
+  - location.replace() of a cross-site iframe to a same-origin URL: assert_equals: expected (string) "replace" but got (undefined) undefined
+  - location.replace() of a same-origin iframe to a cross-site URL: assert_equals: expected (string) "replace" but got (undefined) undefined
+  - and 6 more
+html/browsers/history/the-location-interface/location-stringifier.html 6/6
+html/browsers/history/the-location-interface/location-symbol-toprimitive.html 0/1
+  - Location Symbol.toPrimitive: cannot read property 'enumerable' of undefined
+html/browsers/history/the-location-interface/location-tojson.html 1/1
+html/browsers/history/the-location-interface/location-valueof.html 0/1
+  - Location valueOf: cannot read property 'enumerable' of undefined
+html/browsers/history/the-location-interface/location_assign.html 2/2
+html/browsers/history/the-location-interface/location_assign_about_blank.html 1/1
+html/browsers/history/the-location-interface/location_hash.html 5/6
+  - Setting location.hash on srcdoc iframe: assert_true: Should have scrolled by more than one viewport height expected true got false
+html/browsers/history/the-location-interface/location_hash_set_empty_string.html 0/1
+  - window.location.hash is an empty string: assert_true: expected true got false
+html/browsers/history/the-location-interface/location_hashchange_infinite_loop.html 1/1
+html/browsers/history/the-location-interface/location_host.html 1/1
+html/browsers/history/the-location-interface/location_hostname.html 1/1
+html/browsers/history/the-location-interface/location_href.html 1/1
+html/browsers/history/the-location-interface/location_origin.html 1/1
+html/browsers/history/the-location-interface/location_pathname.html 1/1
+html/browsers/history/the-location-interface/location_port.html 1/1
+html/browsers/history/the-location-interface/location_protocol.html 1/1
+html/browsers/history/the-location-interface/location_reload.html 1/1
+html/browsers/history/the-location-interface/location_reload_javascript_url.html 0/1 [timeout]
+  - location_reload_javascript_url: Test timed out
+html/browsers/history/the-location-interface/location_replace.html 2/2
+html/browsers/history/the-location-interface/location_replace_session_history.html 0/1 [timeout]
+  - location.replace replaces the active session history entry: Test timed out
+html/browsers/history/the-location-interface/location_search.html 1/2
+  - location.search on about:blank: assert_equals: expected "?foo" but got ""
+html/browsers/history/the-location-interface/no-browsing-context.window.html 40/46 [timeout]
+  - Setting `href` to `http://test:test/` of a `Location` object sans browsing context is a no-op: 'http://test:test/' is not a valid URL.
+  - Setting `hash` to `test` of a `Location` object sans browsing context is a no-op: assert_equals: expected "" but got "#test"
+  - Getting `origin` of a `Location` object sans browsing context should be "null": assert_equals: expected "null" but got "http://web-platform.test:8000"
+  - and 3 more
+html/browsers/history/the-location-interface/per-global.window.html 1/4 [timeout]
+  - Navigating from the transient about:blank must not replace window.location: Test timed out
+  - Navigating from the initial about:blank must not replace window.location: Test timed out
+  - document.open() must not replace window.location: Test timed out
+html/browsers/history/the-location-interface/reload_document_open_write.html 0/1 [timeout]
+  - Reload document with document.open and document.written content: Test timed out
+html/browsers/history/the-location-interface/reload_document_write.html 0/1
+  - Reload document with document.written content: Failed to read a property from a window of another page: only messages go between them.
+html/browsers/history/the-location-interface/reload_document_write_onload.html 0/1
+  - Reload document with document.written content written in load event: Failed to read a property from a window of another page: only messages go between them.
+html/browsers/history/the-location-interface/replace-with-nested-iframe.html 0/1
+  - Browser sends Referer header when location.replace is called in iframe document on another nested iframe element: assert_equals: expected "http://web-platform.test:8000/html/browsers/history/the-location-interface/resources/replace-or-assign-call-on-iframe.html?replace" but got "http://web-platform.test:8000/html
+html/browsers/history/the-location-interface/same-hash.html 0/12
+  - Using location.hash = "#te<st" must not reset scroll position: assert_greater_than: First hash assignment scrolls the iframe expected a number greater than 0 but got 0
+  - Using location.hash = "te<st" must not reset scroll position: assert_greater_than: First hash assignment scrolls the iframe expected a number greater than 0 but got 0
+  - Using location.hash = "#te%3Cst" must not reset scroll position: assert_greater_than: First hash assignment scrolls the iframe expected a number greater than 0 but got 0
+  - and 9 more
+html/browsers/history/the-location-interface/scripted_click_assign_during_load.html 0/1 [timeout]
+  - Assignment to location with click during load: 
+html/browsers/history/the-location-interface/scripted_click_location_assign_during_load.html 0/1 [timeout]
+  - location.assign with click during load: 
+html/browsers/history/the-location-interface/scripted_form_submit_assign_during_load.html 0/1 [timeout]
+  - Assignment to location with form submit during load: 
+html/browsers/history/the-location-interface/security_location_0.htm 1/1
+html/browsers/history/the-session-history-of-browsing-contexts/navigation-in-onload.html 0/1 [timeout]
+  - Navigation in onload handler: 
+html/browsers/offline/browser-state/navigator_online_online.https.html 1/1
+html/browsers/origin/api/origin-comparison.any.html 0/4
+  - Comparison of `new Origin()` opaque origins.: Origin is not defined
+  - Comparison of tuple origins.: Origin is not defined
+  - Comparisons are schemeful.: Origin is not defined
+  - and 1 more
+html/browsers/origin/api/origin-comparison.any.worker.html 0/4
+  - Comparison of `new Origin()` opaque origins.: Origin is not defined
+  - Comparison of tuple origins.: Origin is not defined
+  - Comparisons are schemeful.: Origin is not defined
+  - and 1 more
+html/browsers/origin/api/origin-from-global.any.html 0/1
+  - Origin.from(globalThis) is a tuple origin.: Origin is not defined
+html/browsers/origin/api/origin-from-global.any.worker.html 0/1
+  - Origin.from(globalThis) is a tuple origin.: Origin is not defined
+html/browsers/origin/api/origin-from-hyperlinkelementutils.window.html 0/129
+  - Origin.from(<a>) throws.: assert_throws_js: function "_ => Origin.from(invalid)" threw object "ReferenceError: Origin is not defined" ("ReferenceError") expected instance of function "function TypeError() {     [native code] }
+  - Origin.from(<area>) throws.: assert_throws_js: function "_ => Origin.from(invalid)" threw object "ReferenceError: Origin is not defined" ("ReferenceError") expected instance of function "function TypeError() {     [native code] }
+  - Origin.from(SVG <a>) throws.: assert_throws_js: function "_ => Origin.from(invalid)" threw object "ReferenceError: Origin is not defined" ("ReferenceError") expected instance of function "function TypeError() {     [native code] }
+  - and 126 more
+html/browsers/origin/api/origin-from-location.window.html 0/2 [timeout]
+  - Origin.from(window.location) throws.: assert_throws_js: function "_ => Origin.from(window.location)" threw object "ReferenceError: Origin is not defined" ("ReferenceError") expected instance of function "function TypeError() {     [native
+  - Origin.from(Location) throws for cross-origin frames.: Test timed out
+html/browsers/origin/api/origin-from-messageevent-opaque.window.html 0/3
+  - Origin.from(MessageEvent) returns an opaque origin for a sandboxed frame.: Origin is not defined
+  - Origin.from(MessageEvent) returns the same opaque origin for each message from a sandboxed frame.: Origin is not defined
+  - Origin.from(MessageEvent) returns distinct opaque origins for each message from a reloaded sandboxed frame.: Origin is not defined
+html/browsers/origin/api/origin-from-messageevent.window.html 0/6 [timeout]
+  - Constructed `MessageEvent` objects have no real origins.: assert_throws_js: function "_ => Origin.from(e)" threw object "ReferenceError: Origin is not defined" ("ReferenceError") expected instance of function "function TypeError() {     [native code] }" ("Ty
+  - Origin.from(MessageEvent) returns a tuple origin for messages from same-origin frames.: Origin is not defined
+  - Origin.from(MessageEvent) returns a tuple origin for messages from cross-origin frames.: Origin is not defined
+  - and 3 more
+html/browsers/origin/api/origin-from-origin.any.html 0/25
+  - Origin.from(Origin.from("about:blank")) is an opaque origin.: Origin is not defined
+  - Origin.from(Origin.from("data:text/plain,opaque")) is an opaque origin.: Origin is not defined
+  - Origin.from(Origin.from("weird-protocol:whatever")) is an opaque origin.: Origin is not defined
+  - and 22 more
+html/browsers/origin/api/origin-from-origin.any.worker.html 0/25
+  - Origin.from(Origin.from("about:blank")) is an opaque origin.: Origin is not defined
+  - Origin.from(Origin.from("data:text/plain,opaque")) is an opaque origin.: Origin is not defined
+  - Origin.from(Origin.from("weird-protocol:whatever")) is an opaque origin.: Origin is not defined
+  - and 22 more
+html/browsers/origin/api/origin-from-string.any.html 0/27
+  - Origin.from("") throws a TypeError.: assert_throws_js: function "_ => Origin.from(invalid)" threw object "ReferenceError: Origin is not defined" ("ReferenceError") expected instance of function "function TypeError() {     [native code] }
+  - Origin.from("not-valid") throws a TypeError.: assert_throws_js: function "_ => Origin.from(invalid)" threw object "ReferenceError: Origin is not defined" ("ReferenceError") expected instance of function "function TypeError() {     [native code] }
+  - Origin.from("about:blank") is an opaque origin.: Origin is not defined
+  - and 24 more
+html/browsers/origin/api/origin-from-string.any.worker.html 0/27
+  - Origin.from("") throws a TypeError.: assert_throws_js: function "_ => Origin.from(invalid)" threw object "ReferenceError: Origin is not defined" ("ReferenceError") expected instance of function "function TypeError() {     [native code] }
+  - Origin.from("not-valid") throws a TypeError.: assert_throws_js: function "_ => Origin.from(invalid)" threw object "ReferenceError: Origin is not defined" ("ReferenceError") expected instance of function "function TypeError() {     [native code] }
+  - Origin.from("about:blank") is an opaque origin.: Origin is not defined
+  - and 24 more
+html/browsers/origin/api/origin-from-url.any.html 0/27
+  - Origin.from("") throws a TypeError.: assert_throws_js: function "_ => Origin.from(new URL(invalid))" threw object "ReferenceError: Origin is not defined" ("ReferenceError") expected instance of function "function TypeError() {     [nativ
+  - Origin.from("not-valid") throws a TypeError.: assert_throws_js: function "_ => Origin.from(new URL(invalid))" threw object "ReferenceError: Origin is not defined" ("ReferenceError") expected instance of function "function TypeError() {     [nativ
+  - Origin.from("about:blank") is an opaque origin.: Origin is not defined
+  - and 24 more
+html/browsers/origin/api/origin-from-url.any.worker.html 0/27
+  - Origin.from("") throws a TypeError.: assert_throws_js: function "_ => Origin.from(new URL(invalid))" threw object "ReferenceError: Origin is not defined" ("ReferenceError") expected instance of function "function TypeError() {     [nativ
+  - Origin.from("not-valid") throws a TypeError.: assert_throws_js: function "_ => Origin.from(new URL(invalid))" threw object "ReferenceError: Origin is not defined" ("ReferenceError") expected instance of function "function TypeError() {     [nativ
+  - Origin.from("about:blank") is an opaque origin.: Origin is not defined
+  - and 24 more
+html/browsers/origin/api/origin-from-window.window.html 0/7 [timeout]
+  - Origin.from(window) returns a tuple origin.: Origin is not defined
+  - Origin.from(Window) returns a tuple origin for same-origin frames.: Test timed out
+  - Origin.from(Window) throws for cross-origin frames.: Test timed out
+  - and 4 more
+html/browsers/origin/api/origin-from-worker.window.html 0/2 [error: Uncaught ReferenceError: Origin is not defined]
+  - Comparison of `Origin.from(Worker)` for opaque data URL origin.: Test timed out
+  - Comparison of `Origin.from(Worker)` tuple origins.: Test timed out
+html/browsers/origin/api/origin-from.any.html 0/0 [error: Uncaught ReferenceError: Origin is not defined]
+html/browsers/origin/api/origin-from.any.worker.html 0/0 [error: Uncaught ReferenceError: Origin is not defined]
+html/browsers/origin/cross-origin-objects/cross-origin-due-to-document-domain-only.html 0/1
+  - Cross-origin due to document.domain: Assignment is forbidden for this page.
+html/browsers/origin/cross-origin-objects/cross-origin-objects-function-caching.html 0/4
+  - Cross-origin Window methods are cached: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - Cross-origin Window accessors are cached: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - Cross-origin Location `replace` method is cached: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - and 1 more
+html/browsers/origin/cross-origin-objects/cross-origin-objects-function-length.html 0/4
+  - Cross-origin Window methods have correct 'length': promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - Cross-origin Window accessors have correct 'length': promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - Cross-origin Location `replace` method has correct 'length': promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - and 1 more
+html/browsers/origin/cross-origin-objects/cross-origin-objects-function-name.html 0/4
+  - Cross-origin Window methods have correct 'name': promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - Cross-origin Window accessors have correct 'name': promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - Cross-origin Location `replace` method has correct 'name': promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - and 1 more
+html/browsers/origin/cross-origin-objects/cross-origin-objects-on-new-window.html 0/0 [no result; http://web-platform.test:8000/html/browsers/origin/cross-origin-objects/cross-origin-objects-on-new-window.html]
+html/browsers/origin/cross-origin-objects/cross-origin-objects.html 16/90
+  - Basic sanity-checking (cross-origin): assert_throws_dom: location.pathname throws cross-origin function "function() { win.location.pathname; }" did not throw
+  - Basic sanity-checking (same-origin + document.domain): assert_throws_dom: location.pathname throws cross-origin function "function() { win.location.pathname; }" did not throw
+  - Basic sanity-checking (cross-site): assert_throws_dom: location.pathname throws cross-origin function "function() { win.location.pathname; }" did not throw
+  - and 71 more
+html/browsers/origin/cross-origin-objects/location-properties-smoke-test.window.html?assign 1/1
+html/browsers/origin/cross-origin-objects/location-properties-smoke-test.window.html?customproperty 1/1
+html/browsers/origin/cross-origin-objects/location-properties-smoke-test.window.html?hash 1/1
+html/browsers/origin/cross-origin-objects/location-properties-smoke-test.window.html?host 1/1
+html/browsers/origin/cross-origin-objects/location-properties-smoke-test.window.html?hostname 1/1
+html/browsers/origin/cross-origin-objects/location-properties-smoke-test.window.html?pathname 1/1
+html/browsers/origin/cross-origin-objects/location-properties-smoke-test.window.html?port 1/1
+html/browsers/origin/cross-origin-objects/location-properties-smoke-test.window.html?protocol 1/1
+html/browsers/origin/cross-origin-objects/location-properties-smoke-test.window.html?reload 1/1
+html/browsers/origin/cross-origin-objects/location-properties-smoke-test.window.html?search 1/1
+html/browsers/origin/cross-origin-objects/location-properties-smoke-test.window.html?toString 0/1
+  - Verifying that cross-origin access of 'toString' is restricted: assert_throws_dom: Cross origin get of a location property should throw a security error function "() => {     const unused = iframe.contentWindow.location[property];   }" did not throw
+html/browsers/origin/cross-origin-objects/location-properties-smoke-test.window.html?valueOf 0/1
+  - Verifying that cross-origin access of 'valueOf' is restricted: assert_throws_dom: Cross origin get of a location property should throw a security error function "() => {     const unused = iframe.contentWindow.location[property];   }" did not throw
+html/browsers/origin/cross-origin-objects/window-location-and-location-href-cross-realm-set.html 7/11
+  - Cross-origin location.href getter throws SecurityError in lexical realm: assert_throws_dom: function "() => { hrefGet.call(crossOriginWindow.location); }" threw object "TypeError: Illegal invocation" that is not a DOMException SECURITY_ERR: property "code" is equal to unde
+  - Cross-origin window.location setter throws TypeError in lexical realm on invalid |this| value: assert_throws_js: function "() => { Object.create(crossOriginWindow).location = URL_VALID; }" did not throw
+  - Cross-origin location.href setter throws TypeError in lexical realm on invalid |this| value: assert_throws_js: function "() => { Object.create(crossOriginWindow.location).href = URL_VALID; }" did not throw
+  - and 1 more
+html/browsers/origin/inheritance/about-blank-history-state-after-traversal.window.html?same-site 0/0 [no result; http://web-platform.test:8000/html/browsers/origin/inheritance/about-blank-history-state-after-traversal.window.html?same-site]
+html/browsers/origin/inheritance/about-blank-history-state-after-traversal.window.html?cross-site 0/0 [no result; http://web-platform.test:8000/html/browsers/origin/inheritance/about-blank-history-state-after-traversal.window.html?cross-site]
+html/browsers/origin/inheritance/about-blank-iframe-navigated-by-ancestor.window.html?same-origin&1-4 0/0 [no result; http://web-platform.test:8000/html/browsers/origin/inheritance/about-blank-iframe-navigated-by-ancestor.window.html?same-origin&1-4]
+html/browsers/origin/inheritance/about-blank-iframe-navigated-by-ancestor.window.html?same-origin&5-last 0/0 [no result; http://web-platform.test:8000/html/browsers/origin/inheritance/about-blank-iframe-navigated-by-ancestor.window.html?same-origin&5-last]
+html/browsers/origin/inheritance/about-blank-iframe-navigated-by-ancestor.window.html?same-site&1-4 0/0 [no result; http://web-platform.test:8000/html/browsers/origin/inheritance/about-blank-iframe-navigated-by-ancestor.window.html?same-site&1-4]
+html/browsers/origin/inheritance/about-blank-iframe-navigated-by-ancestor.window.html?same-site&5-last 0/0 [no result; http://web-platform.test:8000/html/browsers/origin/inheritance/about-blank-iframe-navigated-by-ancestor.window.html?same-site&5-last]
+html/browsers/origin/inheritance/about-blank-iframe-navigated-by-ancestor.window.html?cross-site&1-4 0/0 [no result; http://web-platform.test:8000/html/browsers/origin/inheritance/about-blank-iframe-navigated-by-ancestor.window.html?cross-site&1-4]
+html/browsers/origin/inheritance/about-blank-iframe-navigated-by-ancestor.window.html?cross-site&5-last 0/0 [no result; http://web-platform.test:8000/html/browsers/origin/inheritance/about-blank-iframe-navigated-by-ancestor.window.html?cross-site&5-last]
+html/browsers/origin/inheritance/about-blank-iframe-navigated-by-itself.window.html?same-origin&1-4 0/0 [no result; http://web-platform.test:8000/html/browsers/origin/inheritance/about-blank-iframe-navigated-by-itself.window.html?same-origin&1-4]
+html/browsers/origin/inheritance/about-blank-iframe-navigated-by-itself.window.html?same-origin&5-last 0/0 [no result; http://web-platform.test:8000/html/browsers/origin/inheritance/about-blank-iframe-navigated-by-itself.window.html?same-origin&5-last]
+html/browsers/origin/inheritance/about-blank-iframe-navigated-by-itself.window.html?same-site&1-4 0/4
+  - about:blank gets the initiator's origin: assert_equals: A document with the initiator's origin can script the document expected (undefined) undefined but got (string) "SecurityError"
+  - about:blank doesn't share its origin with the parent, so document.domain only affects the parent: promise_test: Unhandled rejection with value: object "Error: Assignment is forbidden for this page."
+  - about:blank gets the initiator's CSP: assert_equals: expected "loaded blocked" but got "SecurityError"
+  - and 1 more
+html/browsers/origin/inheritance/about-blank-iframe-navigated-by-itself.window.html?same-site&5-last 0/0 [no result; http://web-platform.test:8000/html/browsers/origin/inheritance/about-blank-iframe-navigated-by-itself.window.html?same-site&5-last]
+html/browsers/origin/inheritance/about-blank-iframe-navigated-by-itself.window.html?cross-site&1-4 0/4
+  - about:blank gets the initiator's origin: assert_equals: A document with the initiator's origin can script the document expected (undefined) undefined but got (string) "SecurityError"
+  - about:blank doesn't share its origin with the parent, so document.domain only affects the parent: promise_test: Unhandled rejection with value: object "Error: Assignment is forbidden for this page."
+  - about:blank gets the initiator's CSP: assert_equals: expected "loaded blocked" but got "SecurityError"
+  - and 1 more
+html/browsers/origin/inheritance/about-blank-iframe-navigated-by-itself.window.html?cross-site&5-last 0/0 [no result; http://web-platform.test:8000/html/browsers/origin/inheritance/about-blank-iframe-navigated-by-itself.window.html?cross-site&5-last]
+html/browsers/origin/inheritance/about-blank-iframe.html 0/1
+  - about:blank in child browsing context aliases security origin: Assignment is forbidden for this page.
+html/browsers/origin/inheritance/about-blank-popup-navigated-by-non-opener.window.html?same-origin&1-4 0/4
+  - about:blank gets the initiator's origin: assert_equals: The initiator can script the document expected (undefined) undefined but got (string) "SecurityError"
+  - about:blank shares its origin with the initiator, so document.domain affects both: promise_test: Unhandled rejection with value: object "Error: Assignment is forbidden for this page."
+  - about:blank gets the initiator's CSP: assert_equals: expected "loaded blocked" but got "SecurityError"
+  - and 1 more
+html/browsers/origin/inheritance/about-blank-popup-navigated-by-non-opener.window.html?same-origin&5-last 0/0 [no result; http://web-platform.test:8000/html/browsers/origin/inheritance/about-blank-popup-navigated-by-non-opener.window.html?same-origin&5-last]
+html/browsers/origin/inheritance/about-blank-popup-navigated-by-non-opener.window.html?same-site&1-4 0/4
+  - about:blank gets the initiator's origin: assert_equals: The initiator can script the document expected (undefined) undefined but got (string) "SecurityError"
+  - about:blank shares its origin with the initiator, so document.domain affects both: promise_test: Unhandled rejection with value: object "Error: Assignment is forbidden for this page."
+  - about:blank gets the initiator's CSP: assert_equals: expected "loaded blocked" but got "SecurityError"
+  - and 1 more
+html/browsers/origin/inheritance/about-blank-popup-navigated-by-non-opener.window.html?same-site&5-last 0/0 [no result; http://web-platform.test:8000/html/browsers/origin/inheritance/about-blank-popup-navigated-by-non-opener.window.html?same-site&5-last]
+html/browsers/origin/inheritance/about-blank-popup-navigated-by-non-opener.window.html?cross-site&1-4 0/4
+  - about:blank gets the initiator's origin: assert_equals: The initiator can script the document expected (undefined) undefined but got (string) "SecurityError"
+  - about:blank shares its origin with the initiator, so document.domain affects both: promise_test: Unhandled rejection with value: object "Error: Assignment is forbidden for this page."
+  - about:blank gets the initiator's CSP: assert_equals: expected "loaded blocked" but got "SecurityError"
+  - and 1 more
+html/browsers/origin/inheritance/about-blank-popup-navigated-by-non-opener.window.html?cross-site&5-last 0/0 [no result; http://web-platform.test:8000/html/browsers/origin/inheritance/about-blank-popup-navigated-by-non-opener.window.html?cross-site&5-last]
+html/browsers/origin/inheritance/about-blank-window.html 0/1
+  - about:blank in auxiliary browsing context aliases security origin: Failed to read a property from a window of another page: only messages go between them.
+html/browsers/origin/inheritance/about-srcdoc.html 0/1
+  - about:srcdoc aliases security origin: Assignment is forbidden for this page.
+html/browsers/origin/inheritance/document-write.https.window.html 0/1
+  - document.open() do not make the callee's origin to alias the caller's one: Assignment is forbidden for this page.
+html/browsers/origin/inheritance/javascript-url.html 0/1 [timeout]
+  - javascript: aliases security origin: Test timed out
+html/browsers/origin/origin-keyed-agent-clusters/1-iframe/parent-no-child-bad-subdomain.sub.https.html 0/21 [timeout]
+  - "": frame insertion: promise_test: Unhandled rejection with value: object "SecurityError: Assignment is forbidden for this page."
+  - "": setting document.domain must give sync access: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - "": originAgentCluster must equal false: Test timed out
+  - and 18 more
+html/browsers/origin/origin-keyed-agent-clusters/1-iframe/parent-no-child-yes-cross-site.sub.https.html 1/2 [timeout]
+  - child: originAgentCluster must equal true: Test timed out
+html/browsers/origin/origin-keyed-agent-clusters/1-iframe/parent-no-child-yes-port.sub.https.html 0/4 [error: SecurityError: Assignment is forbidden for this page.]
+  - messageerror event must occur: 
+  - setting document.domain must not give sync access: 
+  - parent: originAgentCluster must equal false: 
+  - and 1 more
+html/browsers/origin/origin-keyed-agent-clusters/1-iframe/parent-no-child-yes-same.sub.https.html 0/3 [error: SecurityError: Assignment is forbidden for this page.]
+  - setting document.domain must give sync access: 
+  - parent: originAgentCluster must equal false: 
+  - child: originAgentCluster must equal false: 
+html/browsers/origin/origin-keyed-agent-clusters/1-iframe/parent-no-child-yes-subdomain-with-redirect.sub.https.html 0/4 [error: SecurityError: Assignment is forbidden for this page.]
+  - messageerror event must occur: 
+  - setting document.domain must not give sync access: 
+  - parent: originAgentCluster must equal false: 
+  - and 1 more
+html/browsers/origin/origin-keyed-agent-clusters/1-iframe/parent-no-child-yes-subdomain.sub.https.html 0/4 [error: SecurityError: Assignment is forbidden for this page.]
+  - messageerror event must occur: 
+  - setting document.domain must not give sync access: 
+  - parent: originAgentCluster must equal false: 
+  - and 1 more
+html/browsers/origin/origin-keyed-agent-clusters/1-iframe/parent-no-child-yeswithparams-subdomain.sub.https.html 0/4 [error: SecurityError: Assignment is forbidden for this page.]
+  - messageerror event must occur: 
+  - setting document.domain must not give sync access: 
+  - parent: originAgentCluster must equal false: 
+  - and 1 more
+html/browsers/origin/origin-keyed-agent-clusters/1-iframe/parent-yes-child-no-port.sub.https.html 0/4 [error: SecurityError: Assignment is forbidden for this page.]
+  - messageerror event must occur: 
+  - setting document.domain must not give sync access: 
+  - parent: originAgentCluster must equal true: 
+  - and 1 more
+html/browsers/origin/origin-keyed-agent-clusters/1-iframe/parent-yes-child-no-same.sub.https.html 0/3 [error: SecurityError: Assignment is forbidden for this page.]
+  - setting document.domain must give sync access: 
+  - parent: originAgentCluster must equal true: 
+  - child: originAgentCluster must equal true: 
+html/browsers/origin/origin-keyed-agent-clusters/1-iframe/parent-yes-child-no-subdomain.sub.https.html 0/4 [error: SecurityError: Assignment is forbidden for this page.]
+  - messageerror event must occur: 
+  - setting document.domain must not give sync access: 
+  - parent: originAgentCluster must equal true: 
+  - and 1 more
+html/browsers/origin/origin-keyed-agent-clusters/1-iframe/parent-yes-child-yes-port.sub.https.html 0/4 [error: SecurityError: Assignment is forbidden for this page.]
+  - messageerror event must occur: 
+  - setting document.domain must not give sync access: 
+  - parent: originAgentCluster must equal true: 
+  - and 1 more
+html/browsers/origin/origin-keyed-agent-clusters/1-iframe/parent-yes-child-yes-same.sub.https.html 0/3 [error: SecurityError: Assignment is forbidden for this page.]
+  - setting document.domain must give sync access: 
+  - parent: originAgentCluster must equal true: 
+  - child: originAgentCluster must equal true: 
+html/browsers/origin/origin-keyed-agent-clusters/1-iframe/parent-yes-child-yes-subdomain.sub.https.html 0/4 [error: SecurityError: Assignment is forbidden for this page.]
+  - messageerror event must occur: 
+  - setting document.domain must not give sync access: 
+  - parent: originAgentCluster must equal true: 
+  - and 1 more
+html/browsers/origin/origin-keyed-agent-clusters/2-iframes/parent-no-child1-no-subdomain-child2-yes-subdomain.sub.https.html 0/7 [error: SecurityError: Assignment is forbidden for this page.]
+  - Parent to child1: setting document.domain must give sync access: 
+  - Parent to child2: setting document.domain must give sync access: 
+  - child1 to child2: setting document.domain must give sync access: 
+  - and 4 more
+html/browsers/origin/origin-keyed-agent-clusters/2-iframes/parent-no-child1-no-subdomain-child2-yes-subdomainport.sub.https.html 0/10 [error: SecurityError: Assignment is forbidden for this page.]
+  - Parent to child1: setting document.domain must give sync access: 
+  - Parent to child2: messageerror event must occur: 
+  - Parent to child2: setting document.domain must not give sync access: 
+  - and 7 more
+html/browsers/origin/origin-keyed-agent-clusters/2-iframes/parent-no-child1-no-subdomain1-child2-yes-subdomain2.sub.https.html 0/10 [error: SecurityError: Assignment is forbidden for this page.]
+  - Parent to child1: setting document.domain must give sync access: 
+  - Parent to child2: messageerror event must occur: 
+  - Parent to child2: setting document.domain must not give sync access: 
+  - and 7 more
+html/browsers/origin/origin-keyed-agent-clusters/2-iframes/parent-no-child1-yes-subdomain-child2-no-port.sub.https.html 0/10 [error: SecurityError: Assignment is forbidden for this page.]
+  - Parent to child1: messageerror event must occur: 
+  - Parent to child1: setting document.domain must not give sync access: 
+  - Parent to child2: setting document.domain must give sync access: 
+  - and 7 more
+html/browsers/origin/origin-keyed-agent-clusters/2-iframes/parent-no-child1-yes-subdomain-child2-no-subdomain.sub.https.html 0/9 [error: SecurityError: Assignment is forbidden for this page.]
+  - Parent to child1: messageerror event must occur: 
+  - Parent to child1: setting document.domain must not give sync access: 
+  - Parent to child2: messageerror event must occur: 
+  - and 6 more
+html/browsers/origin/origin-keyed-agent-clusters/2-iframes/parent-yes-child1-no-subdomain-child2-no-subdomain.sub.https.html 0/9 [error: SecurityError: Assignment is forbidden for this page.]
+  - Parent to child1: messageerror event must occur: 
+  - Parent to child1: setting document.domain must not give sync access: 
+  - Parent to child2: messageerror event must occur: 
+  - and 6 more
+html/browsers/origin/origin-keyed-agent-clusters/2-iframes/parent-yes-child1-no-subdomain-child2-no-subdomain2.sub.https.html 0/9 [error: SecurityError: Assignment is forbidden for this page.]
+  - Parent to child1: messageerror event must occur: 
+  - Parent to child1: setting document.domain must not give sync access: 
+  - Parent to child2: messageerror event must occur: 
+  - and 6 more
+html/browsers/origin/origin-keyed-agent-clusters/2-iframes/parent-yes-child1-no-subdomain-child2-yes-subdomain.sub.https.html 0/9 [error: SecurityError: Assignment is forbidden for this page.]
+  - Parent to child1: messageerror event must occur: 
+  - Parent to child1: setting document.domain must not give sync access: 
+  - Parent to child2: messageerror event must occur: 
+  - and 6 more
+html/browsers/origin/origin-keyed-agent-clusters/2-iframes/parent-yes-child1-no-subdomain-child2-yes-subdomain2.sub.https.html 0/11 [error: SecurityError: Assignment is forbidden for this page.]
+  - Parent to child1: messageerror event must occur: 
+  - Parent to child1: setting document.domain must not give sync access: 
+  - Parent to child2: messageerror event must occur: 
+  - and 8 more
+html/browsers/origin/origin-keyed-agent-clusters/2-iframes/parent-yes-child1-no-subdomain-child2-yes-subdomainport.sub.https.html 0/11 [error: SecurityError: Assignment is forbidden for this page.]
+  - Parent to child1: messageerror event must occur: 
+  - Parent to child1: setting document.domain must not give sync access: 
+  - Parent to child2: messageerror event must occur: 
+  - and 8 more
+html/browsers/origin/origin-keyed-agent-clusters/2-iframes/parent-yes-child1-yes-subdomain-child2-no-port.sub.https.html 0/11 [error: SecurityError: Assignment is forbidden for this page.]
+  - Parent to child1: messageerror event must occur: 
+  - Parent to child1: setting document.domain must not give sync access: 
+  - Parent to child2: messageerror event must occur: 
+  - and 8 more
+html/browsers/origin/origin-keyed-agent-clusters/2-iframes/parent-yes-child1-yes-subdomain-child2-no-subdomain.sub.https.html 0/9 [error: SecurityError: Assignment is forbidden for this page.]
+  - Parent to child1: messageerror event must occur: 
+  - Parent to child1: setting document.domain must not give sync access: 
+  - Parent to child2: messageerror event must occur: 
+  - and 6 more
+html/browsers/origin/origin-keyed-agent-clusters/2-iframes/parent-yes-child1-yes-subdomain-child2-yes-subdomain.sub.https.html 0/9 [error: SecurityError: Assignment is forbidden for this page.]
+  - Parent to child1: messageerror event must occur: 
+  - Parent to child1: setting document.domain must not give sync access: 
+  - Parent to child2: messageerror event must occur: 
+  - and 6 more
+html/browsers/origin/origin-keyed-agent-clusters/2-iframes/parent-yes-child1-yes-subdomain-child2-yes-subdomain2.sub.https.html 0/11 [error: SecurityError: Assignment is forbidden for this page.]
+  - Parent to child1: messageerror event must occur: 
+  - Parent to child1: setting document.domain must not give sync access: 
+  - Parent to child2: messageerror event must occur: 
+  - and 8 more
+html/browsers/origin/origin-keyed-agent-clusters/2-iframes/parent-yes-child1-yes-subdomain-child2-yes-subdomainport.sub.https.html 0/11 [error: SecurityError: Assignment is forbidden for this page.]
+  - Parent to child1: messageerror event must occur: 
+  - Parent to child1: setting document.domain must not give sync access: 
+  - Parent to child2: messageerror event must occur: 
+  - and 8 more
+html/browsers/origin/origin-keyed-agent-clusters/about-blank-popup.https.sub.html 0/1 [error: SecurityError: Failed to read a property from a window of another page: only messages go between them.]
+  - frame in about:blank popup: originAgentCluster must equal true: 
+html/browsers/origin/origin-keyed-agent-clusters/about-blank.https.sub.html 0/8 [error: SecurityError: Assignment is forbidden for this page.]
+  - parent to about:blank: setting document.domain must give sync access: 
+  - about:blank to child2: messageerror event must occur: 
+  - about:blank to child2: setting document.domain must not give sync access: 
+  - and 5 more
+html/browsers/origin/origin-keyed-agent-clusters/csp-sandboxed-iframe-keying.sub.https.html 0/3 [error: SecurityError: Assignment is forbidden for this page.]
+  - child1: originAgentCluster must equal true: 
+  - child2: originAgentCluster must equal false: 
+  - Parent to child2: setting document.domain must give sync access: 
+html/browsers/origin/origin-keyed-agent-clusters/data-frame-child.https.sub.html 0/1
+  - frame in data: frame: originAgentCluster must equal true: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/origin/origin-keyed-agent-clusters/document-domain.sub.https.html 1/3 [timeout]
+  - Setting document.domain must not change same-originness: Assignment is forbidden for this page.
+  - Having an origin-keyed subdomain child try to set document.domain must not change the document.domain value it sees: Test timed out
+html/browsers/origin/origin-keyed-agent-clusters/getter-special-cases/cross-origin-isolated.sub.https.html 0/2 [timeout]
+  - self: originAgentCluster must equal true: assert_equals: expected true but got false
+  - child: originAgentCluster must equal true: Test timed out
+html/browsers/origin/origin-keyed-agent-clusters/getter-special-cases/csp-sandbox-no.https.html 0/1
+  - originAgentCluster must equal true: assert_equals: expected true but got false
+html/browsers/origin/origin-keyed-agent-clusters/getter-special-cases/csp-sandbox-yes.https.html 0/1
+  - originAgentCluster must equal true: assert_equals: expected true but got false
+html/browsers/origin/origin-keyed-agent-clusters/getter-special-cases/data-to-javascript-no.https.html 0/1 [timeout]
+  - originAgentCluster must equal true: 
+html/browsers/origin/origin-keyed-agent-clusters/getter-special-cases/data-to-javascript-yes.https.html 0/1 [timeout]
+  - originAgentCluster must equal true: 
+html/browsers/origin/origin-keyed-agent-clusters/getter-special-cases/data-url-no.https.html 0/1
+  - data: URL child: originAgentCluster must equal true: assert_equals: expected true but got false
+html/browsers/origin/origin-keyed-agent-clusters/getter-special-cases/data-url-yes.https.html 0/1
+  - data: URL child: originAgentCluster must equal true: assert_equals: expected true but got false
+html/browsers/origin/origin-keyed-agent-clusters/getter-special-cases/javascript-url-no.https.html 1/1
+html/browsers/origin/origin-keyed-agent-clusters/getter-special-cases/javascript-url-yes.https.html 0/1
+  - originAgentCluster must equal true: assert_equals: expected true but got false
+html/browsers/origin/origin-keyed-agent-clusters/getter-special-cases/removed-iframe.sub.https.html 0/1
+  - Removing the iframe does not change originAgentCluster: assert_equals: before expected true but got false
+html/browsers/origin/origin-keyed-agent-clusters/getter-special-cases/sandboxed-iframe-no.https.html 0/1 [timeout]
+  - originAgentCluster must equal true: Test timed out
+html/browsers/origin/origin-keyed-agent-clusters/getter-special-cases/sandboxed-iframe-yes.https.html 0/1 [timeout]
+  - originAgentCluster must equal true: Test timed out
+html/browsers/origin/origin-keyed-agent-clusters/getter-special-cases/sandboxed-same-origin-iframe-no.https.html 0/1 [timeout]
+  - originAgentCluster must equal false: Test timed out
+html/browsers/origin/origin-keyed-agent-clusters/getter-special-cases/sandboxed-same-origin-iframe-yes.https.html 0/1 [timeout]
+  - originAgentCluster must equal true: Test timed out
+html/browsers/origin/origin-keyed-agent-clusters/getter-special-cases/two-sandboxed-iframes.https.html 0/1 [timeout]
+  - Sending a WebAssembly.Module between two sandboxed iframes must fire messageerror: Test timed out
+html/browsers/origin/origin-keyed-agent-clusters/going-back.sub.https.html 0/13 [error: SecurityError: Assignment is forbidden for this page.]
+  - Before navigation: parent to child1: messageerror event must occur: 
+  - Before navigation: parent to child1: setting document.domain must not give sync access: 
+  - Navigation: 
+  - and 10 more
+html/browsers/origin/origin-keyed-agent-clusters/iframe-navigation/parent-no-1-no-same-2-yes-port.sub.https.html 0/8 [error: SecurityError: Assignment is forbidden for this page.]
+  - Before: parent to child: setting document.domain must give sync access: 
+  - before parent: originAgentCluster must equal false: 
+  - before child: originAgentCluster must equal false: 
+  - and 5 more
+html/browsers/origin/origin-keyed-agent-clusters/iframe-navigation/parent-no-1-no-same-2-yes-subdomain.sub.https.html 0/8 [error: SecurityError: Assignment is forbidden for this page.]
+  - Before: parent to child: setting document.domain must give sync access: 
+  - before parent: originAgentCluster must equal false: 
+  - before child: originAgentCluster must equal false: 
+  - and 5 more
+html/browsers/origin/origin-keyed-agent-clusters/iframe-navigation/parent-no-1-no-subdomain-2-yes-subdomain.sub.https.html 0/7 [error: SecurityError: Assignment is forbidden for this page.]
+  - Before: parent to child: setting document.domain must give sync access: 
+  - before parent: originAgentCluster must equal false: 
+  - before child: originAgentCluster must equal false: 
+  - and 4 more
+html/browsers/origin/origin-keyed-agent-clusters/iframe-navigation/parent-no-1-no-subdomain-2-yes-subdomain2.sub.https.html 0/8 [error: SecurityError: Assignment is forbidden for this page.]
+  - Before: parent to child: setting document.domain must give sync access: 
+  - before parent: originAgentCluster must equal false: 
+  - before child: originAgentCluster must equal false: 
+  - and 5 more
+html/browsers/origin/origin-keyed-agent-clusters/iframe-navigation/parent-no-1-subdomain-yes-2-subdomain2-no.sub.https.html 0/8 [error: SecurityError: Assignment is forbidden for this page.]
+  - Before: parent to child: messageerror event must occur: 
+  - Before: parent to child: setting document.domain must not give sync access: 
+  - before parent: originAgentCluster must equal false: 
+  - and 5 more
+html/browsers/origin/origin-keyed-agent-clusters/iframe-navigation/parent-no-1-yes-subdomain-2-no-subdomain.sub.https.html 0/9 [error: SecurityError: Assignment is forbidden for this page.]
+  - Before: parent to child: messageerror event must occur: 
+  - Before: parent to child: setting document.domain must not give sync access: 
+  - before parent: originAgentCluster must equal false: 
+  - and 6 more
+html/browsers/origin/origin-keyed-agent-clusters/iframe-navigation/parent-yes-1-no-same-2-no-port.sub.https.html 0/8 [error: SecurityError: Assignment is forbidden for this page.]
+  - Before: parent to child: setting document.domain must give sync access: 
+  - before parent: originAgentCluster must equal true: 
+  - before child: originAgentCluster must equal true: 
+  - and 5 more
+html/browsers/origin/origin-keyed-agent-clusters/iframe-navigation/parent-yes-1-no-same-2-no-subdomain.sub.https.html 0/8 [error: SecurityError: Assignment is forbidden for this page.]
+  - Before: parent to child: setting document.domain must give sync access: 
+  - before parent: originAgentCluster must equal true: 
+  - before child: originAgentCluster must equal true: 
+  - and 5 more
+html/browsers/origin/origin-keyed-agent-clusters/insecure-http-opener-https-openee.sub.html 0/2 [timeout]
+  - openee: originAgentCluster must equal true: Test timed out
+  - opener: originAgentCluster must equal false: 
+html/browsers/origin/origin-keyed-agent-clusters/insecure-http-parent-https-children.sub.html 0/3 [error: SecurityError: Assignment is forbidden for this page.]
+  - setting document.domain must give sync access: 
+  - child1: originAgentCluster must equal false: 
+  - child2: originAgentCluster must equal false: 
+html/browsers/origin/origin-keyed-agent-clusters/insecure-http.sub.html 0/3 [error: SecurityError: Assignment is forbidden for this page.]
+  - setting document.domain must give sync access: 
+  - parent: originAgentCluster must equal false: 
+  - child: originAgentCluster must equal false: 
+html/browsers/origin/origin-keyed-agent-clusters/no-content-response.sub.https.html 0/1 [error: SecurityError: Assignment is forbidden for this page.]
+  - child: originAgentCluster must equal false: 
+html/browsers/origin/origin-keyed-agent-clusters/popups/noopener-opener-no-openee-yes-same.https.html 1/2
+  - openee: originAgentCluster must equal true: assert_true: expected true got false
+html/browsers/origin/origin-keyed-agent-clusters/popups/opener-no-openee-yes-port.sub.https.html 0/4 [error: SecurityError: Assignment is forbidden for this page.]
+  - messageerror event must occur: 
+  - setting document.domain must not give sync access: 
+  - opener: originAgentCluster must equal false: 
+  - and 1 more
+html/browsers/origin/origin-keyed-agent-clusters/popups/opener-no-openee-yes-same.sub.https.html 0/4 [error: SecurityError: Assignment is forbidden for this page.]
+  - message event must occur: 
+  - setting document.domain must give sync access: 
+  - opener: originAgentCluster must equal false: 
+  - and 1 more
+html/browsers/origin/origin-keyed-agent-clusters/popups/opener-no-openee-yes-subdomain.sub.https.html 0/4 [error: SecurityError: Assignment is forbidden for this page.]
+  - messageerror event must occur: 
+  - setting document.domain must not give sync access: 
+  - opener: originAgentCluster must equal false: 
+  - and 1 more
+html/browsers/origin/origin-keyed-agent-clusters/popups/opener-yes-openee-no-port.sub.https.html 0/4 [error: SecurityError: Assignment is forbidden for this page.]
+  - messageerror event must occur: 
+  - setting document.domain must not give sync access: 
+  - opener: originAgentCluster must equal true: 
+  - and 1 more
+html/browsers/origin/origin-keyed-agent-clusters/popups/opener-yes-openee-no-same.sub.https.html 0/4 [error: SecurityError: Assignment is forbidden for this page.]
+  - message event must occur: 
+  - setting document.domain must give sync access: 
+  - opener: originAgentCluster must equal true: 
+  - and 1 more
+html/browsers/origin/origin-keyed-agent-clusters/popups/opener-yes-openee-no-subdomain.sub.https.html 0/4 [error: SecurityError: Assignment is forbidden for this page.]
+  - messageerror event must occur: 
+  - setting document.domain must not give sync access: 
+  - opener: originAgentCluster must equal true: 
+  - and 1 more
+html/browsers/origin/origin-keyed-agent-clusters/popups/opener-yes-openee-yes-port.sub.https.html 0/4 [error: SecurityError: Assignment is forbidden for this page.]
+  - messageerror event must occur: 
+  - setting document.domain must not give sync access: 
+  - opener: originAgentCluster must equal true: 
+  - and 1 more
+html/browsers/origin/origin-keyed-agent-clusters/popups/opener-yes-openee-yes-same.sub.https.html 0/4 [error: SecurityError: Assignment is forbidden for this page.]
+  - message event must occur: 
+  - setting document.domain must give sync access: 
+  - opener: originAgentCluster must equal true: 
+  - and 1 more
+html/browsers/origin/origin-keyed-agent-clusters/popups/opener-yes-openee-yes-subdomain.sub.https.html 0/4 [error: SecurityError: Assignment is forbidden for this page.]
+  - messageerror event must occur: 
+  - setting document.domain must not give sync access: 
+  - opener: originAgentCluster must equal true: 
+  - and 1 more
+html/browsers/origin/origin-keyed-agent-clusters/regression-1399759.https.sub.html?pipe=header(Origin-Agent-Cluster,%3F0) 0/2 [timeout]
+  - Check the baseURL of an about:blank document cross-origin with its parent: Test timed out
+  - Check that about:srcdoc navigation does not follow about:blank rules.: 
+html/browsers/origin/origin-keyed-agent-clusters/regression-1399759.https.sub.html?pipe=header(Origin-Agent-Cluster,%3F1) 0/2 [timeout]
+  - Check the baseURL of an about:blank document cross-origin with its parent: Test timed out
+  - Check that about:srcdoc navigation does not follow about:blank rules.: 
+html/browsers/origin/origin-keyed-agent-clusters/removing-iframes.sub.https.html 0/13 [error: SecurityError: Assignment is forbidden for this page.]
+  - Before: messageerror event must occur: 
+  - Before: setting document.domain must not give sync access: 
+  - parent: originAgentCluster must equal true: 
+  - and 10 more
+html/browsers/origin/origin-keyed-agent-clusters/sandboxed-iframe-keying.sub.https.html 0/3 [error: SecurityError: Assignment is forbidden for this page.]
+  - child1: originAgentCluster must equal true: 
+  - child2: originAgentCluster must equal false: 
+  - Parent to child2: setting document.domain must give sync access: 
+html/browsers/origin/origin-of-data-document.html 1/1
+html/browsers/origin/relaxing-the-same-origin-restriction/document_domain.html 2/4
+  - new Document(): assert_equals: equals location.hostname expected "web-platform.test" but got ""
+  - XMLHttpRequest's response document: assert_equals: expected "web-platform.test" but got ""
+html/browsers/origin/relaxing-the-same-origin-restriction/document_domain_about_blank_access.https.html 0/1 [timeout]
+  - Mutating document.domain in about:blank child makes the parent sharing its origin cross-origin-domain to top: Test timed out
+html/browsers/origin/relaxing-the-same-origin-restriction/document_domain_access_details.sub.html 2/12 [timeout]
+  - Access allowed if same-origin with no 'document.domain' modification. (Sanity check): assert_equals: expected "omg!" but got "SecurityError"
+  - Access allowed if same-origin and both set document.domain to existing value.: assert_equals: expected "Done" but got "SecurityError"
+  - Access allowed if different-origin but both set document.domain to parent domain.: assert_equals: expected "Done" but got "SecurityError"
+  - and 7 more
+html/browsers/origin/relaxing-the-same-origin-restriction/document_domain_setter.html 2/3
+  - same-origin-domain iframe: assert_throws_dom: function "function() { iframe.contentWindow.location.toString(); }" did not throw
+html/browsers/origin/relaxing-the-same-origin-restriction/document_domain_setter_srcdoc.html 1/3
+  - srcdoc can access with valid 'document.domain'.: assert_equals: expected "Done" but got "SecurityError"
+  - srcdoc can access when parent modifies 'document.domain'.: promise_test: Unhandled rejection with value: object "SecurityError: Assignment is forbidden for this page."
+html/browsers/origin/relaxing-the-same-origin-restriction/sandboxed-document_domain.html 5/5
+html/browsers/sandboxing/popup-from-initial-empty-sandboxed-document.window.html 1/1
+html/browsers/sandboxing/sandbox-allow-same-origin.html 1/1
+html/browsers/sandboxing/sandbox-allow-scripts.html 1/1
+html/browsers/sandboxing/sandbox-disallow-forms.html 3/11 [timeout]
+  - A document sandboxed without allow-forms cannot submit a form: assert_equals: expected (object) null but got (string) "submitted"
+  - A document sandboxed without allow-forms cannot perform a form submission built in a data document: assert_equals: expected (object) null but got (string) "submitted"
+  - Sandboxed GET submit() without allow-forms does not fire formdata: assert_equals: expected false but got true
+  - and 5 more
+html/browsers/sandboxing/sandbox-disallow-popups.html 0/1 [timeout]
+  - window.open in sandbox iframe: 
+html/browsers/sandboxing/sandbox-disallow-same-origin.html 1/1
+html/browsers/sandboxing/sandbox-disallow-scripts.html 1/1
+html/browsers/sandboxing/sandbox-document-open-mutation.window.html 0/1
+  - Using document.open() against a document from a different window must not mutate the other window's sandbox flags: assert_equals: expected "not sandboxed" but got "sandboxed"
+html/browsers/sandboxing/sandbox-document-open.html 1/2 [timeout]
+  - other_document.open(): Test timed out
+html/browsers/sandboxing/sandbox-inherited-from-initiator-frame.html 1/1
+html/browsers/sandboxing/sandbox-inherited-from-initiator-response.html 1/1
+html/browsers/sandboxing/sandbox-inherited-from-required-csp.html 5/7 [timeout]
+  - initial empty document: Test timed out
+  - about:blank: cannot read property 'write' of null
+html/browsers/sandboxing/sandbox-initial-empty-document-toward-same-origin.html 0/1
+  -    Check sandbox-flags inheritance in case of javascript window reuse. : assert_equals: expected "document-domain-is-allowed" but got "document-domain-is-disallowed"
+html/browsers/sandboxing/sandbox-javascript-window-open.html 0/1 [timeout]
+  - window.open in sandbox iframe: Test timed out
+html/browsers/sandboxing/sandbox-new-execution-context.html 0/1
+  - iframe with sandbox should load with new execution context: assert_equals: New document in sandboxed iframe should have opaque origin expected null but got Document node with 1 child
+html/browsers/sandboxing/sandbox-parent-event-listener-in-script-disabled-iframe.html 0/4
+  - Parent listener on contentWindow of a sandbox='allow-same-origin' iframe is invoked and can cancel the event: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
+  - Parent listener on contentDocument of a sandbox='allow-same-origin' iframe is invoked and can cancel the event: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
+  - Parent listener on an element in a sandbox='allow-same-origin' iframe is invoked and can cancel the event: promise_test: Unhandled rejection with value: object "TypeError: Failed to execute 'dispatchEvent' on 'EventTarget': parameter 1 is not of type 'Event'."
+  - and 1 more
+html/browsers/sandboxing/sandbox-popup-inherits-script-blocking.html 1/1
+html/browsers/sandboxing/sandbox-window-open-srcdoc.html 2/2
+html/browsers/sandboxing/window-open-blank-from-different-initiator.html 0/2
+  - One pending navigation: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+  - No pending navigation: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/the-window-object/BarProp.window.html 0/2
+  - BarBrop objects of a nested Window: assert_not_equals: BarBrop objects of different properties are identical got disallowed value undefined
+  - BarProp objects of an auxiliary Window: Failed to read a property from a window of another page: only messages go between them.
+html/browsers/the-window-object/Document-defaultView.html 6/6
+html/browsers/the-window-object/Window-document.html 0/1 [timeout]
+  - Document in a browsing context: Test timed out
+html/browsers/the-window-object/accessing-other-browsing-contexts/indexed-browsing-contexts-01.html 3/3
+html/browsers/the-window-object/accessing-other-browsing-contexts/indexed-browsing-contexts-02.html 1/3
+  - Accessing child browsing contexts 1: assert_equals: The top browsing context should have 3 child browsing contexts. expected 3 but got 1
+  - Accessing child browsing contexts 3: assert_equals: The top browsing context should have 3 child browsing contexts. expected 3 but got 1
+html/browsers/the-window-object/accessing-other-browsing-contexts/indexed-browsing-contexts-03.html 0/1
+  - Indexed child browsing contexts: assert_equals: The first child browsing context's container should be the object element. expected (undefined) undefined but got (object) object "[object global]"
+html/browsers/the-window-object/accessing-other-browsing-contexts/iterator.html 1/1
+html/browsers/the-window-object/accessing-other-browsing-contexts/window_length.html 6/7
+  - Iframe in opened window: Failed to read a property from a window of another page: only messages go between them.
+html/browsers/the-window-object/close-method.window.html 0/2
+  - window.close() queues a task to discard, but window.closed knows immediately: assert_equals: expected object "[object global]" but got null
+  - window.close() affects name targeting immediately: assert_equals: expected object "[object global]" but got null
+html/browsers/the-window-object/closed-attribute.window.html 4/6
+  - closed and cross-origin nested browsing context: assert_equals: expected true but got false
+  - closed and cross-site nested browsing context: assert_equals: expected true but got false
+html/browsers/the-window-object/defaultstatus.html 1/1
+html/browsers/the-window-object/document-attribute.window.html 1/1
+html/browsers/the-window-object/focus.window.html 1/1
+html/browsers/the-window-object/garbage-collection-and-browsing-contexts/discard_iframe_history_1.html 0/1 [timeout]
+  - Removing iframe from document removes it from history: 
+html/browsers/the-window-object/garbage-collection-and-browsing-contexts/discard_iframe_history_2.html 0/1 [timeout]
+  - Removing iframe from document via innerHTML removes it from history: 
+html/browsers/the-window-object/garbage-collection-and-browsing-contexts/discard_iframe_history_3.html 0/1 [timeout]
+  - Removing iframe from document removes it from history: 
+html/browsers/the-window-object/garbage-collection-and-browsing-contexts/discard_iframe_history_4.html 0/1 [timeout]
+  - Removing iframe from document removes it from history: 
+html/browsers/the-window-object/historical.window.html 1/1
+html/browsers/the-window-object/length-attribute.window.html 0/1
+  - Window object's length IDL attribute (and named access): assert_equals: expected (undefined) undefined but got (object) Element node <iframe name="x" srcdoc="<iframe name=z></iframe>"></iframe>
+html/browsers/the-window-object/name-attribute.window.html 0/1
+  - Window object's name IDL attribute: assert_equals: expected "" but got "B"
+html/browsers/the-window-object/named-access-on-the-window-object/basics.html 6/6
+html/browsers/the-window-object/named-access-on-the-window-object/changing.html 5/5
+html/browsers/the-window-object/named-access-on-the-window-object/cross-global-npo.html 0/1
+  - Named access across globals: cannot read property '0' of undefined
+html/browsers/the-window-object/named-access-on-the-window-object/cross-origin-named-access.sub.html 2/3
+  - Accessing a cross-origin child global by name returns undefined: assert_equals: window.frame1 should be undefined for cross-origin iframes expected (undefined) undefined but got (object) [stringifying object threw SecurityError: Failed to read a property from a win
+html/browsers/the-window-object/named-access-on-the-window-object/doc-no-window.html 1/1
+html/browsers/the-window-object/named-access-on-the-window-object/existing-prop.html 3/4
+  - If a property is occupied by a named property but then the user sets it, the user's value shadows it: 'user-val' is read-only
+html/browsers/the-window-object/named-access-on-the-window-object/id-non-html-elements.html 30/30
+html/browsers/the-window-object/named-access-on-the-window-object/live-collection.html 2/2
+html/browsers/the-window-object/named-access-on-the-window-object/multi-match.html 1/1
+html/browsers/the-window-object/named-access-on-the-window-object/name-attribute-elements.html 3/3
+html/browsers/the-window-object/named-access-on-the-window-object/named-objects.html 6/6
+html/browsers/the-window-object/named-access-on-the-window-object/navigated-named-objects.window.html 9/12
+  - Window's associated Document object is used for finding named objects (<object> with browsing ccontext via srcdoc <iframe)>: assert_equals: expected (undefined) undefined but got (object) Element node <object name="abc" data="about:blank"></object>
+  - Window's associated Document object is used for finding named objects (<object> with browsing ccontext via same-origin <iframe)>: assert_equals: expected (undefined) undefined but got (object) Element node <object name="abc" data="about:blank"></object>
+  - Window's associated Document object is used for finding named objects (<object> with browsing ccontext via cross-site <iframe)>: assert_equals: expected (undefined) undefined but got (object) Element node <object name="abc" data="about:blank"></object>
+html/browsers/the-window-object/named-access-on-the-window-object/nested-context.html 2/2
+html/browsers/the-window-object/named-access-on-the-window-object/prototype.html 4/4
+html/browsers/the-window-object/named-access-on-the-window-object/removing.html 2/2
+html/browsers/the-window-object/named-access-on-the-window-object/scoped-to-associated-document.html 6/6
+html/browsers/the-window-object/named-access-on-the-window-object/strict-mode-redefine-readonly-property.html 1/1
+html/browsers/the-window-object/named-access-on-the-window-object/window-named-properties.html 5/7
+  - Static name on the prototype: assert_equals: expected true but got false
+  - Ghost name: assert_false: bar still in window expected false got true
+html/browsers/the-window-object/named-access-on-the-window-object/window-null-names.html 1/1
+html/browsers/the-window-object/navigate-to-about-blank-while-initial-load-pending.html 0/1
+  - Navigating to about:blank while window.open initial load pending.: Failed to read a property from a window of another page: only messages go between them.
+html/browsers/the-window-object/noopener-noreferrer-BarProp.window.html 0/3 [timeout]
+  - All bars visible: cannot read property 'visible' of undefined
+  - window.open() with noopener should have all bars visible: Test timed out
+  - window.open() with noreferrer should have all bars visible: Test timed out
+html/browsers/the-window-object/noopener-noreferrer-sizing.window.html 2/2
+html/browsers/the-window-object/open-close/close_beforeunload.html 0/1 [timeout]
+  - Running beforeunload handler in window.close(): Test timed out
+html/browsers/the-window-object/open-close/close_noopener_beforeunload.html 0/2
+  - closing noopener window with 2 entries: assert_equals: expected true but got false
+  - closing noopener window with 1 entry: assert_equals: expected true but got false
+html/browsers/the-window-object/open-close/close_pagehide.html 0/1 [timeout]
+  - Running pagehide handler in window.close(): Test timed out
+html/browsers/the-window-object/open-close/close_script_defer.html 0/1
+  - Running defer script in window.close(): Failed to read a property from a window of another page: only messages go between them.
+html/browsers/the-window-object/open-close/close_unload.html 0/1 [timeout]
+  - Running unload handler in window.close(): Test timed out
+html/browsers/the-window-object/open-close/closed-after-close.html 0/1
+  - window.closed behavior after calling window.close().: Failed to read a property from a window of another page: only messages go between them.
+html/browsers/the-window-object/open-close/creating_browsing_context_test_01.html 0/4
+  - first argument: absolute url: Failed to read a property from a window of another page: only messages go between them.
+  - first argument: empty url: Failed to read a property from a window of another page: only messages go between them.
+  - second argument: passing a non-empty name: Failed to read a property from a window of another page: only messages go between them.
+  - and 1 more
+html/browsers/the-window-object/open-close/no_window_open_when_term_nesting_level_nonzero.window.html 0/4
+  - no popups with frame removal: Failed to read a property from a window of another page: only messages go between them.
+  - no popups with frame navigation: Failed to read a property from a window of another page: only messages go between them.
+  - no popups from synchronously reachable window: Failed to read a property from a window of another page: only messages go between them.
+  - and 1 more
+html/browsers/the-window-object/open-close/open-features-is-popup-condition.html?single-1 0/0 [no result; http://web-platform.test:8000/html/browsers/the-window-object/open-close/open-features-is-popup-condition.html?single-1]
+html/browsers/the-window-object/open-close/open-features-is-popup-condition.html?single-2 0/0 [no result; http://web-platform.test:8000/html/browsers/the-window-object/open-close/open-features-is-popup-condition.html?single-2]
+html/browsers/the-window-object/open-close/open-features-is-popup-condition.html?position 0/0 [no result; http://web-platform.test:8000/html/browsers/the-window-object/open-close/open-features-is-popup-condition.html?position]
+html/browsers/the-window-object/open-close/open-features-is-popup-condition.html?combination 0/0 [no result; http://web-platform.test:8000/html/browsers/the-window-object/open-close/open-features-is-popup-condition.html?combination]
+html/browsers/the-window-object/open-close/open-features-negative-innerwidth-innerheight.html 6/6
+html/browsers/the-window-object/open-close/open-features-negative-screenx-screeny.html 6/6
+html/browsers/the-window-object/open-close/open-features-negative-top-left.html 6/6
+html/browsers/the-window-object/open-close/open-features-negative-width-height.html 6/6
+html/browsers/the-window-object/open-close/open-features-non-integer-height.html 5/14
+  - features "height=405.5" should set "height=405": assert_equals: "top=0,left=0,width=401,height=405.5 value after first non-digit will be ignored" expected 405 but got 600
+  - features "height=405.32" should set "height=405": assert_equals: "top=0,left=0,width=401,height=405.32 value after first non-digit will be ignored" expected 405 but got 600
+  - features "height=405LLl" should set "height=405": assert_equals: "top=0,left=0,width=401,height=405LLl value after first non-digit will be ignored" expected 405 but got 600
+  - and 6 more
+html/browsers/the-window-object/open-close/open-features-non-integer-innerheight.html 3/12
+  - features "innerheight=405.5" should set "height=405": assert_equals: "top=0,left=0,width=401,innerheight=405.5 value after first non-digit will be ignored" expected 405 but got 600
+  - features "innerheight=405.32" should set "height=405": assert_equals: "top=0,left=0,width=401,innerheight=405.32 value after first non-digit will be ignored" expected 405 but got 600
+  - features "innerheight=405LLl" should set "height=405": assert_equals: "top=0,left=0,width=401,innerheight=405LLl value after first non-digit will be ignored" expected 405 but got 600
+  - and 6 more
+html/browsers/the-window-object/open-close/open-features-non-integer-innerwidth.html 3/12
+  - features "innerwidth=405.5" should set "width=405": assert_equals: "top=0,left=0,height=401,innerwidth=405.5 value after first non-digit will be ignored" expected 405 but got 800
+  - features "innerwidth=405.32" should set "width=405": assert_equals: "top=0,left=0,height=401,innerwidth=405.32 value after first non-digit will be ignored" expected 405 but got 800
+  - features "innerwidth=405LLl" should set "width=405": assert_equals: "top=0,left=0,height=401,innerwidth=405LLl value after first non-digit will be ignored" expected 405 but got 800
+  - and 6 more
+html/browsers/the-window-object/open-close/open-features-non-integer-left.html 3/12
+  - features "left=105.5" should set "left=105": assert_equals: "width=401,height=204,top=0,left=105.5 value after first non-digit will be ignored" expected 105 but got 0
+  - features "left=105.32" should set "left=105": assert_equals: "width=401,height=204,top=0,left=105.32 value after first non-digit will be ignored" expected 105 but got 0
+  - features "left=105LLl" should set "left=105": assert_equals: "width=401,height=204,top=0,left=105LLl value after first non-digit will be ignored" expected 105 but got 0
+  - and 6 more
+html/browsers/the-window-object/open-close/open-features-non-integer-screenx.html 3/12
+  - features "screenx=105.5" should set "screenx=105": assert_equals: "width=401,height=204,top=0,screenx=105.5 value after first non-digit will be ignored" expected 105 but got 0
+  - features "screenx=105.32" should set "screenx=105": assert_equals: "width=401,height=204,top=0,screenx=105.32 value after first non-digit will be ignored" expected 105 but got 0
+  - features "screenx=105LLl" should set "screenx=105": assert_equals: "width=401,height=204,top=0,screenx=105LLl value after first non-digit will be ignored" expected 105 but got 0
+  - and 6 more
+html/browsers/the-window-object/open-close/open-features-non-integer-screeny.html 3/12
+  - features "screeny=405.5" should set "screeny=405": assert_equals: "height=401,width=402,left=0,screeny=405.5 value after first non-digit will be ignored" expected 405 but got 0
+  - features "screeny=405.32" should set "screeny=405": assert_equals: "height=401,width=402,left=0,screeny=405.32 value after first non-digit will be ignored" expected 405 but got 0
+  - features "screeny=405LLl" should set "screeny=405": assert_equals: "height=401,width=402,left=0,screeny=405LLl value after first non-digit will be ignored" expected 405 but got 0
+  - and 6 more
+html/browsers/the-window-object/open-close/open-features-non-integer-top.html 3/12
+  - features "top=105.5" should set "top=105": assert_equals: "top=105.5 value after first non-digit will be ignored" expected 105 but got 0
+  - features "top=105.32" should set "top=105": assert_equals: "top=105.32 value after first non-digit will be ignored" expected 105 but got 0
+  - features "top=105LLl" should set "top=105": assert_equals: "top=105LLl value after first non-digit will be ignored" expected 105 but got 0
+  - and 6 more
+html/browsers/the-window-object/open-close/open-features-non-integer-width.html 5/14
+  - features "width=405.5" should set "width=405": assert_equals: "top=0,left=0,height=401,width=405.5 value after first non-digit will be ignored" expected 405 but got 800
+  - features "width=405.32" should set "width=405": assert_equals: "top=0,left=0,height=401,width=405.32 value after first non-digit will be ignored" expected 405 but got 800
+  - features "width=405LLl" should set "width=405": assert_equals: "top=0,left=0,height=401,width=405LLl value after first non-digit will be ignored" expected 405 but got 800
+  - and 6 more
+html/browsers/the-window-object/open-close/open-features-tokenization-innerheight-innerwidth.html 0/14
+  - "innerwidth=401" should set width of opened window: assert_equals: expected 401 but got 800
+  - " innerwidth = 401" should set width of opened window: assert_equals: expected 401 but got 800
+  - "innerwidth==401" should set width of opened window: assert_equals: expected 401 but got 800
+  - and 11 more
+html/browsers/the-window-object/open-close/open-features-tokenization-noopener.html 3/8
+  - Tokenization of "noopener" should skip window features separators before feature: assert_equals: "=noopener" should activate feature "noopener" expected null but got [stringifying object threw SecurityError: Failed to read a property from a window of another page: only messages go 
+  - Feature "noopener" should be converted to ASCII lowercase: assert_equals: "=NOOPENER" should activate feature "noopener" expected null but got [stringifying object threw SecurityError: Failed to read a property from a window of another page: only messages go 
+  - Tokenizing "noopener" should read characters until first window feature separator as `value`: assert_equals: "==noopener===" should set "noopener" expected null but got [stringifying object threw SecurityError: Failed to read a property from a window of another page: only messages go between t
+  - and 2 more
+html/browsers/the-window-object/open-close/open-features-tokenization-noreferrer.html 3/8
+  - Tokenization of "noreferrer" should skip window features separators before feature: assert_equals: "=noreferrer" should activate feature "noreferrer" expected null but got [stringifying object threw SecurityError: Failed to read a property from a window of another page: only messages
+  - Feature "noreferrer" should be converted to ASCII lowercase: assert_equals: "=NOREFERRER" should activate feature "noreferrer" expected null but got [stringifying object threw SecurityError: Failed to read a property from a window of another page: only messages
+  - Tokenizing "noreferrer" should read characters until first window feature separator as `value`: assert_equals: "==noreferrer===" should set "noreferrer" expected null but got [stringifying object threw SecurityError: Failed to read a property from a window of another page: only messages go betwe
+  - and 2 more
+html/browsers/the-window-object/open-close/open-features-tokenization-screenx-screeny.html 0/14
+  - "screenx=141" should set left position of opened window: assert_equals: expected 141 but got 0
+  - " screenx = 141" should set left position of opened window: assert_equals: expected 141 but got 0
+  - "screenx==141" should set left position of opened window: assert_equals: expected 141 but got 0
+  - and 11 more
+html/browsers/the-window-object/open-close/open-features-tokenization-top-left.html 0/16
+  - "left=141" should set left position of opened window: assert_equals: expected 141 but got 0
+  - " left = 141" should set left position of opened window: assert_equals: expected 141 but got 0
+  - "left==141" should set left position of opened window: assert_equals: expected 141 but got 0
+  - and 13 more
+html/browsers/the-window-object/open-close/open-features-tokenization-width-height.html 0/18
+  - "width=401" should set width of opened window: assert_equals: expected 401 but got 800
+  - " width = 401" should set width of opened window: assert_equals: expected 401 but got 800
+  - "width==401" should set width of opened window: assert_equals: expected 401 but got 800
+  - and 15 more
+html/browsers/the-window-object/open-close/open_initial_size.html 0/1
+  - Window geometry is available in opener context immediately: Failed to read a property from a window of another page: only messages go between them.
+html/browsers/the-window-object/open-close/script-closable-webdriver.html 0/2
+  - A window created by WebDriver is not script-closable once its session history size is greater than 1: promise_test: Unhandled rejection with value: object "Error: create_window() is not implemented by testdriver-vendor.js"
+  - A window created by window.open() stays script-closable once its session history size is greater than 1: assert_greater_than: precondition: the window's session history must have grown expected a number greater than 1 but got 1
+html/browsers/the-window-object/open-close/script-closable.html 0/6 [error: Uncaught Error: assert_not_equals: If script-closable, then not due to history length got disallowed value 1]
+  - Window created by form with opener is script-closable: Test timed out
+  - Window created by form with noopener is script-closable: 
+  - Window created by link with opener is script-closable: 
+  - and 3 more
+html/browsers/the-window-object/proxy-getOwnPropertyDescriptor.html 4/7
+  - Window target, forwarding trap, [LegacyUnforgeable] "document" attribute: assert_equals: get expected (function) function "function get document() {     [native code] }" but got (undefined) undefined
+  - Window proxy target, custom trap, "onclick" event handler attribute: assert_equals: get expected (function) function "get() {}" but got (undefined) undefined
+  - Document target, forwarding trap, [LegacyUnforgeable] "location" attribute: assert_equals: get expected (function) function "function get location() {     [native code] }" but got (undefined) undefined
+html/browsers/the-window-object/security-window/window-security.https.html 116/124
+  - A SecurityError exception must be thrown when window.external is accessed from a different origin.: assert_true: window.external should exist. expected true got false
+  - A SecurityError exception must be thrown when window.locationbar is accessed from a different origin.: assert_true: window.locationbar should exist. expected true got false
+  - A SecurityError exception must be thrown when window.menubar is accessed from a different origin.: assert_true: window.menubar should exist. expected true got false
+  - and 5 more
+html/browsers/the-window-object/self-et-al.window.html 4/8
+  - popupWindow.frames before, after closing, and after discarding: Failed to read a property from a window of another page: only messages go between them.
+  - popupWindow.globalThis before, after closing, and after discarding: Failed to read a property from a window of another page: only messages go between them.
+  - popupWindow.self before, after closing, and after discarding: Failed to read a property from a window of another page: only messages go between them.
+  - and 1 more
+html/browsers/the-window-object/window-aliases.html 3/3
+html/browsers/the-window-object/window-indexed-access-vs-named-access.html 3/10
+  - WindowProxy: document-tree child navigable with target name 3 (named access): assert_equals: expected (object) object "[object global]" but got (undefined) undefined
+  - WindowProxy: element with id 4 (named access): assert_equals: expected (object) Element node <div id="4"></div> but got (undefined) undefined
+  - Window prototype: element with id 0 (named access): assert_equals: expected Element node <div id="0"></div> but got object "[object global]"
+  - and 4 more
+html/browsers/the-window-object/window-indexed-properties-delete-no-cache.html 0/2
+  - Absence of index '0' is not cached: assert_false: expected false got true
+  - Presence of index '0' is not cached: assert_false: expected false got true
+html/browsers/the-window-object/window-indexed-properties-strict.html 2/6
+  - Indexed properties of the window object (strict mode) 1: assert_throws_js: function "() => Object.defineProperty(window, 0, { value: "bar" })" did not throw
+  - Indexed properties of the window object (strict mode) 2: assert_throws_js: function "function() {     window[1] = "foo";   }" did not throw
+  - Borderline numeric key: 2 ** 32 - 2 is an index (strict mode): assert_throws_js: function "() => { window[4294967294] = 1; }" did not throw
+  - and 1 more
+html/browsers/the-window-object/window-indexed-properties.html 2/7
+  - Ensure indexed properties have the correct configuration: cannot read property 'configurable' of undefined
+  - Indexed properties of the window object (non-strict mode) 1: assert_throws_js: function "() => Object.defineProperty(window, 0, { value: "bar" })" did not throw
+  - Indexed properties of the window object (non-strict mode) 2: assert_throws_js: function "() => Object.defineProperty(window, 1, { value: "bar" })" did not throw
+  - and 2 more
+html/browsers/the-window-object/window-open-defaults.window.html 0/1 [timeout]
+  - window.open()'s url parameter default: Test timed out
+html/browsers/the-window-object/window-open-invalid-url.html 1/1
+html/browsers/the-window-object/window-open-noopener-existing-iframe.html 0/1 [timeout]
+  - window.open() with noopener targeting an existing named iframe does not set its opener: Test timed out
+html/browsers/the-window-object/window-open-noopener.html?indexed 0/9
+  - window.open() with 'noopener' should reuse existing target: assert_equals: expected object "[object global]" but got null
+  - noopener=1 means the same as noopener: assert_equals: expected object "[object global]" but got null
+  - noopener=true means the same as noopener: assert_equals: expected object "[object global]" but got null
+  - and 6 more
+html/browsers/the-window-object/window-open-noopener.html?_self 0/1
+  - noopener window.open targeting _self: assert_equals: Should have reused the existing window expected object "[object global]" but got null
+html/browsers/the-window-object/window-open-noopener.html?_parent 0/1
+  - noopener window.open targeting _parent: assert_equals: Should have reused the existing window expected object "[object global]" but got null
+html/browsers/the-window-object/window-open-noopener.html?_top 0/1
+  - noopener window.open targeting _top: assert_equals: Should have reused the existing window expected object "[object global]" but got null
+html/browsers/the-window-object/window-open-noreferrer.html 1/1
+html/browsers/the-window-object/window-open-popup-behavior.html 0/0 [no result; http://web-platform.test:8000/html/browsers/the-window-object/window-open-popup-behavior.html]
+html/browsers/the-window-object/window-open-windowfeatures-values.html 0/0 [no result; http://web-platform.test:8000/html/browsers/the-window-object/window-open-windowfeatures-values.html]
+html/browsers/the-window-object/window-opener-unconfigurable.window.html 1/1
+html/browsers/the-window-object/window-properties.https.html 174/181
+  - Window replaceable attribute: locationbar: assert_true: locationbar in window expected true got false
+  - Window replaceable attribute: menubar: assert_true: menubar in window expected true got false
+  - Window replaceable attribute: personalbar: assert_true: personalbar in window expected true got false
+  - and 4 more
+html/browsers/the-window-object/window-prototype-chain.html 2/5
+  - window object: assert_class_string: expected "[object Window]" but got "[object global]"
+  - EventTarget.prototype: assert_equals: expected object "[object EventTarget]" but got object "[object WindowProperties]"
+  - Object.prototype: assert_equals: expected object "[object Object]" but got object "[object EventTarget]"
+html/browsers/the-windowproxy-exotic-object/document-tree-child-browsing-context-name-property-set.sub.html 0/1
+  - Cross origin child window's name shadows the second candidate of a same origin iframe: assert_equals: expected (undefined) undefined but got (object) object "[object global]"
+html/browsers/the-windowproxy-exotic-object/windowproxy-define-own-property-unforgeable-same-origin.html 8/8
+html/browsers/the-windowproxy-exotic-object/windowproxy-prevent-extensions.html 0/2
+  - Object.preventExtensions throws a TypeError: assert_throws_js: function "() => {     Object.preventExtensions(window);   }" did not throw
+  - Reflect.preventExtensions returns false: assert_false: expected false got true
+html/browsers/the-windowproxy-exotic-object/windowproxy-prototype-setting-cross-origin-domain.sub.html 2/8
+  - Cross-origin via document.domain: the prototype is null: assert_equals: expected null but got object "[object Window]"
+  - Cross-origin via document.domain: setting the prototype to an empty object via Object.setPrototypeOf should throw a TypeError: assert_throws_js: function "() => {       Object.setPrototypeOf(target, newValue);     }" did not throw
+  - Cross-origin via document.domain: setting the prototype to an empty object via __proto__ should throw a "SecurityError" DOMException: assert_throws_dom: function "function() {       target.__proto__ = newValue;     }" did not throw
+  - and 3 more
+html/browsers/the-windowproxy-exotic-object/windowproxy-prototype-setting-cross-origin.sub.html 0/0 [timeout]
+html/browsers/the-windowproxy-exotic-object/windowproxy-prototype-setting-goes-cross-origin-domain.sub.html 0/0 [timeout]
+html/browsers/the-windowproxy-exotic-object/windowproxy-prototype-setting-same-origin-domain.sub.html 0/0 [error: Uncaught SecurityError: Assignment is forbidden for this page.]
+html/browsers/the-windowproxy-exotic-object/windowproxy-prototype-setting-same-origin.html 4/8
+  - Same-origin: setting the prototype to an empty object via Object.setPrototypeOf should throw a TypeError: assert_throws_js: function "() => {       Object.setPrototypeOf(target, newValue);     }" did not throw
+  - Same-origin: setting the prototype to an empty object via __proto__ should throw a TypeError: assert_throws_js: function "function() {       target.__proto__ = newValue;     }" did not throw
+  - Same-origin: setting the prototype to an empty object via Reflect.setPrototypeOf should return false: assert_false: expected false got true
+  - and 1 more
+html/browsers/windows/auxiliary-browsing-contexts/named-lookup-noopener.html 2/2
+html/browsers/windows/auxiliary-browsing-contexts/named-lookup-scoped-to-browsing-context-group.html 0/1
+  - named lookup scoped to browsing context group: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/windows/auxiliary-browsing-contexts/no-proactive-swap-when-other-contexts-in-group.html 0/1
+  - no proactive browsing context group change when other contexts in group: promise_test: Unhandled rejection with value: object "SecurityError: Failed to read a property from a window of another page: only messages go between them."
+html/browsers/windows/auxiliary-browsing-contexts/opener-closed.html 0/1 [timeout]
+  - An auxiliary browsing context should report `null` for `window.opener` when that browsing context is discarded: Test timed out
+html/browsers/windows/auxiliary-browsing-contexts/opener-multiple.html 0/1 [timeout]
+  - An auxiliary browsing context should be able to open another auxiliary browsing context: Test timed out
+html/browsers/windows/auxiliary-browsing-contexts/opener-noopener.html 1/1
+html/browsers/windows/auxiliary-browsing-contexts/opener-noreferrer.html 1/1
+html/browsers/windows/auxiliary-browsing-contexts/opener-setter.html 2/2
+html/browsers/windows/auxiliary-browsing-contexts/opener-setter.window.html 7/7
+html/browsers/windows/auxiliary-browsing-contexts/opener.html 0/2 [timeout]
+  - Newly-created auxiliary browsing context should report `window.opener`: Test timed out
+  - Browsing context created with `window.open` should report `window.opener`: Test timed out
+html/browsers/windows/browsing-context-names/choose-_blank-001.html 2/2
+html/browsers/windows/browsing-context-names/choose-_blank-002.html 1/1
+html/browsers/windows/browsing-context-names/choose-_blank-003.html 1/1
+html/browsers/windows/browsing-context-names/choose-_current-001.html 0/2
+  - window.open into `_current` should create a new browsing context named `_current`: Failed to read a property from a window of another page: only messages go between them.
+  - `_current` and its case variants should be treated as normal, case-sensitive window names: Failed to read a property from a window of another page: only messages go between them.
+html/browsers/windows/browsing-context-names/choose-_parent-001.html 1/1
+html/browsers/windows/browsing-context-names/choose-_parent-002.html 1/1
+html/browsers/windows/browsing-context-names/choose-_parent-003.html 1/1
+html/browsers/windows/browsing-context-names/choose-_parent-004.html 0/1 [timeout]
+  - choosing _parent context should be case-insensitive: Test timed out
+html/browsers/windows/browsing-context-names/choose-_self-001.html 1/1
+html/browsers/windows/browsing-context-names/choose-_self-002.html 0/1 [timeout]
+  - choosing _self context should be case-insensitive: Test timed out
+html/browsers/windows/browsing-context-names/choose-_top-001.html 0/1
+  - Should choose current browsing context for "_top" if current is top: assert_equals: expected "topWin1" but got ""
+html/browsers/windows/browsing-context-names/choose-_top-002.html 0/1
+  - Should choose top browsing context for "_top" if current is not top: assert_equals: expected "topWin2" but got ""
+html/browsers/windows/browsing-context-names/choose-_top-003.html 0/1
+  - choosing _top context should be case-insensitive: assert_equals: expected "topWin" but got ""
+html/browsers/windows/browsing-context-names/choose-default-001.html 1/2 [timeout]
+  - A browsing context which is opened by window.open() method with '_blank' parameter has empty-string default name: Failed to read a property from a window of another page: only messages go between them.
+html/browsers/windows/browsing-context-names/choose-default-002.html 1/1
+html/browsers/windows/browsing-context-names/choose-existing-001.html 1/1
+html/browsers/windows/browsing-context-names/choose-existing-unpaired-surrogate.html 0/1
+  - An existing browsing context must be chosen when the given name contains an unpaired surrogate: assert_equals: expected object "[object global]" but got [stringifying object threw SecurityError: Failed to read a property from a window of another page: only messages go between them. with type obj
+html/browsers/windows/browsing-context-names/duplicate-name-order.html 0/1
+  - Duplicate name lookup order: assert_equals: subtree first expected "ChildA" but got "SiblingA"
+html/browsers/windows/browsing-context-window.html 1/1
+html/browsers/windows/browsing-context.html 3/3
+html/browsers/windows/clear-window-name-csp-sandbox.https.html 1/2
+  - window.name is kept across a same-origin navigation: assert_equals: expected "c1651d8f-a4ce-4a85-9241-b826e81c941d" but got ""
+html/browsers/windows/clear-window-name.https.html 0/0 [no result; https://web-platform.test:8443/html/browsers/windows/clear-window-name.https.html]
+html/browsers/windows/consume-user-activation/window-open-multi-global.html 0/1 [timeout]
+  - window.open() and consuming user activation with multiple globals in play: Test timed out
+html/browsers/windows/consume-user-activation/window-open.html 0/2
+  - Opening a new window should consume user activation: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'isActive' of undefined"
+  - Opening an existing window should not consume user activation: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'isActive' of undefined"
+html/browsers/windows/dangling-markup-window-name.html 0/0 [no result; http://web-platform.test:8000/html/browsers/windows/resources/window-name.sub.html?report=fa7c5ac9-2431-4b8e-a0f3-6e16fc251d2b|close]
+html/browsers/windows/document-domain-nested-navigate.window.html 0/1
+  - Navigated frame to about:blank and document.domain: Assignment is forbidden for this page.
+html/browsers/windows/document-domain-nested-set.window.html 1/1
+html/browsers/windows/document-domain-nested.window.html 0/1
+  - Initial about:blank frame and document.domain: Assignment is forbidden for this page.
+html/browsers/windows/document-domain-removed-iframe.html 0/4 [timeout]
+  - No removal, no document.domain: Test timed out
+  - Removal, no document.domain: 
+  - No removal, document.domain: 
+  - and 1 more
+html/browsers/windows/embedded-opener-a-form.html 0/1 [timeout]
+  - opener and embedded documents; using a and form: Test timed out
+html/browsers/windows/embedded-opener-remove-frame.html 0/2 [timeout]
+  - opener of discarded nested browsing context: Test timed out
+  - opener of discarded auxiliary browsing context: Failed to read a property from a window of another page: only messages go between them.
+html/browsers/windows/embedded-opener.html 0/1 [timeout]
+  - opener and embedded documents; using window.open(): Test timed out
+html/browsers/windows/nested-browsing-contexts/frameElement-siblings.sub.html 0/2 [timeout]
+  - it must give a "SecurityError" DOMException if the pages are different-origin domain: Test timed out
+  - it must return the iframe element if the pages are same-origin domain: 
+html/browsers/windows/nested-browsing-contexts/frameElement.sub.html 3/4
+  - The window's frameElement attribute must return its container element if it is a nested browsing context: assert_equals: The frameElement attribute should be the object element. expected (object) Element node <object id="object_id" name="object_name" type="text/html... but got (undefined) undefined
+html/browsers/windows/nested-browsing-contexts/iframe-referrer.html 1/1
+html/browsers/windows/nested-browsing-contexts/name-attribute.window.html 6/24 [timeout]
+  - same-origin <frame>: assert_equals: expected "" but got "meh"
+  - same-origin <frame name=>: assert_equals: expected "" but got "meh"
+  - same-origin <frame name=initialvalue>: assert_equals: expected "initialvalue" but got "meh"
+  - and 15 more
+html/browsers/windows/nested-browsing-contexts/window-parent-null.html 0/2 [timeout]
+  - `window.parent` is null when browsing context container element removed: assert_equals: expected null but got object "[object global]"
+  - `window.parent` null when parent browsing context container removed: Test timed out
+html/browsers/windows/nested-browsing-contexts/window-parent.html 2/3 [timeout]
+  - `window.parent` for multiple nested browsing contexts: Test timed out
+html/browsers/windows/nested-browsing-contexts/window-top-null.html 0/2 [timeout]
+  - `window.top` is null when browsing context container element removed: assert_equals: expected null but got object "[object global]"
+  - `window.top`null when any ancestor browsing context container removed: Test timed out
+html/browsers/windows/nested-browsing-contexts/window-top.html 2/3 [timeout]
+  - Two nested iframes: Test timed out
+html/browsers/windows/noreferrer-null-opener.html 1/1
+html/browsers/windows/noreferrer-window-name.html 0/0 [no result; http://web-platform.test:8000/html/browsers/windows/noreferrer-window-name.html]
+html/browsers/windows/opener-string.window.html 0/1
+  - Setting popup.opener to a string: assert_equals: The opener of the popup is me expected object "[object global]" but got null
+html/browsers/windows/targeting-cross-origin-nested-browsing-contexts.html 0/1 [timeout]
+  - Targeting nested browsing contexts: Test timed out
+html/browsers/windows/targeting-with-embedded-null-in-target.html 1/1

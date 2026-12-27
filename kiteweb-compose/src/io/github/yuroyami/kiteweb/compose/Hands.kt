@@ -125,7 +125,7 @@ internal class Hands(private val stage: Stage, private val scope: CoroutineScope
                 // The other axis may move along only when the finger goes at a slant.
                 axisX = flags and 2 == 0 && (isSideways || abs(d.x) > abs(d.y) * 0.5f); axisY = flags and 4 == 0 && (!isSideways || abs(d.y) > abs(d.x) * 0.5f)
                 when {
-                    isTaken || (if (isSideways) flags and 2 else flags and 4) != 0 -> mode = Mode.Page
+                    isTaken || (if (isSideways) flags and (2 or if (d.x > 0) 16 else 32) else flags and (4 or if (d.y > 0) 64 else 128)) != 0 -> mode = Mode.Page
                     flags and 1 == 0 || answered >= asked -> begin()
                     else -> { mode = Mode.Asks; askJob?.cancel(); askJob = scope.launch { delay(200); if (mode == Mode.Asks) begin() } }
                 }

@@ -1,0 +1,13 @@
+# html/semantics/text-level-semantics of the Web Platform Tests: 37 of 38 tests in 10 files pass. 9 files are clean, 0 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+html/semantics/text-level-semantics/historical.html 3/3
+html/semantics/text-level-semantics/the-a-element/a-download-click-404.html 1/1
+html/semantics/text-level-semantics/the-a-element/a-download-click-redirect-to-javascript.html 1/1
+html/semantics/text-level-semantics/the-a-element/a-download-click.html 1/1
+html/semantics/text-level-semantics/the-a-element/a-stringifier.html 11/11
+html/semantics/text-level-semantics/the-a-element/a-type.historical.html 0/1
+  - type attribute on anchor doesn't cause document to be loaded as HTML: assert_equals: expected "text/plain" but got "text/html"
+html/semantics/text-level-semantics/the-a-element/a.text-getter-01.html 6/6
+html/semantics/text-level-semantics/the-a-element/a.text-setter-01.html 5/5
+html/semantics/text-level-semantics/the-ruby-element/rt-without-ruby-crash.html 1/1
+html/semantics/text-level-semantics/the-time-element/001.html 8/8

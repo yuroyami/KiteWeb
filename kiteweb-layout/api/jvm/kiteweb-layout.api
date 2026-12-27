@@ -333,6 +333,8 @@ public final class io/github/yuroyami/kiteweb/layout/PageLayout : io/github/yuro
 	public final fun getViewHeight ()I
 	public final fun getViewWidth ()I
 	public final fun hasBox (Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z
+	public final fun inside (Lio/github/yuroyami/kiteweb/dom/KiteElement;DDZ)Lkotlin/Pair;
+	public static synthetic fun inside$default (Lio/github/yuroyami/kiteweb/layout/PageLayout;Lio/github/yuroyami/kiteweb/dom/KiteElement;DDZILjava/lang/Object;)Lkotlin/Pair;
 	public final fun isDirty ()Z
 	public final fun isFixedToWindow (Lio/github/yuroyami/kiteweb/layout/Piece;)Z
 	public final fun isInside (Lio/github/yuroyami/kiteweb/dom/KiteElement;Lio/github/yuroyami/kiteweb/dom/KiteElement;)Z

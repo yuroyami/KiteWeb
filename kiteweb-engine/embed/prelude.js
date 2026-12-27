@@ -122,11 +122,26 @@ expose(Event);
 // The other events differ only in their attributes, so a table makes them.
 const valuesOf = e => { const s = stateOf(e); return s.v ??= create(null); };
 const eventClasses = { Event };
+// How a pen leans can be told in two ways, and each gives the other.
+const lean = (v, d) => {
+  const quarter = Math.PI / 2, one = Math.PI / 180, knows = d.tiltX !== undefined || d.tiltY !== undefined, asks = d.altitudeAngle !== undefined || d.azimuthAngle !== undefined;
+  if (d.altitudeAngle === undefined) v.altitudeAngle = quarter;
+  if (knows && !asks) {
+    const { tiltX: x, tiltY: y } = v, tx = x * one, ty = y * one;
+    v.azimuthAngle = !x ? y > 0 ? quarter : y < 0 ? 3 * quarter : 0 : !y ? x < 0 ? Math.PI : 0 : Math.abs(x) === 90 || Math.abs(y) === 90 ? 0 : (Math.atan2(Math.tan(ty), Math.tan(tx)) + 4 * quarter) % (4 * quarter);
+    v.altitudeAngle = Math.abs(x) === 90 || Math.abs(y) === 90 ? 0 : !x ? quarter - Math.abs(ty) : !y ? quarter - Math.abs(tx) : Math.atan(1 / Math.sqrt(Math.tan(tx) ** 2 + Math.tan(ty) ** 2));
+  } else if (asks && !knows) {
+    const a = v.azimuthAngle, h = v.altitudeAngle; let x, y;
+    if (h === 0) { const near = (p, q) => Math.abs(p - q) < 1e-9, c = near(a % quarter, 0); x = c && (near(a, quarter) || near(a, 3 * quarter)) ? 0 : a < quarter || a > 3 * quarter ? quarter : -quarter; y = c && (near(a, 0) || near(a, 2 * quarter) || near(a, 4 * quarter)) ? 0 : a < 2 * quarter ? quarter : -quarter; }
+    else { const t = Math.tan(h); x = Math.atan(Math.cos(a) / t); y = Math.atan(Math.sin(a) / t); }
+    v.tiltX = Math.round(x / one) || 0; v.tiltY = Math.round(y / one) || 0;
+  }
+};
 for (const line of DATA.split('\n')) {
   if (!line) continue;
   const [name, parent] = line.split(' ', 2), defaults = JSON.parse(line.slice(name.length + parent.length + 2)), P = eventClasses[parent] ?? Event, names = keys(defaults);
   const C = { [name]: class extends P {
-    constructor(type, init) {
+    constructor(type, init = undefined) {
       super(...arguments);
       const v = valuesOf(this), d = init ?? {};
       for (const k of names) {
@@ -138,6 +153,9 @@ for (const line of DATA.split('\n')) {
         else if (typeof standard === 'string') v[k] = str(given);
         else v[k] = given;
       }
+      if ('ctrlKey' in v) v.modifiers = keys(d).filter(k => k.startsWith('modifier') && d[k]).map(k => k.slice(8));
+      if (name === 'PointerEvent') lean(v, d);
+      if (name === 'InputEvent') v.targetRanges = [...d.targetRanges ?? []];
       if ('relatedTarget' in v && v.relatedTarget) stateOf(this).related = v.relatedTarget;
     }
   } }[name];
@@ -146,7 +164,8 @@ for (const line of DATA.split('\n')) {
 }
 const legacy = (name, method, names) => {
   if (!eventClasses[name]) return;
-  mix(proto(name), { [method](...args) {
+  mix(proto(name), { [method](first, ...rest) {
+    const args = arguments.length ? [first, ...rest] : [];
     need(1, args, `${method}' on '${name}`);
     if (stateOf(this).dispatch) return;
     this.initEvent(args[0], args[1], args[2]);
@@ -165,13 +184,13 @@ constants(G.MouseEvent ?? Event, {});
 if (G.WheelEvent) constants(WheelEvent, { DOM_DELTA_PIXEL: 0, DOM_DELTA_LINE: 1, DOM_DELTA_PAGE: 2 });
 if (G.KeyboardEvent) constants(KeyboardEvent, { DOM_KEY_LOCATION_STANDARD: 0, DOM_KEY_LOCATION_LEFT: 1, DOM_KEY_LOCATION_RIGHT: 2, DOM_KEY_LOCATION_NUMPAD: 3 });
 if (G.MouseEvent) {
-  const modifiers = { getModifierState(key) { const v = valuesOf(this); switch (str(key)) { case 'Control': return !!v.ctrlKey; case 'Shift': return !!v.shiftKey; case 'Alt': return !!v.altKey; case 'Meta': return !!v.metaKey; default: return !!v['modifier' + key]; } } };
+  const modifiers = { getModifierState(key) { const v = valuesOf(this); switch (str(key)) { case 'Control': return !!v.ctrlKey; case 'Shift': return !!v.shiftKey; case 'Alt': return !!v.altKey; case 'Meta': return !!v.metaKey; default: return !!v.modifiers?.includes(str(key)); } } };
   mix(MouseEvent.prototype, modifiers);
   mix(KeyboardEvent.prototype, modifiers);
   mix(MouseEvent.prototype, { get x() { return valuesOf(this).clientX; }, get y() { return valuesOf(this).clientY; },
     get pageX() { return valuesOf(this).clientX + G.scrollX; }, get pageY() { return valuesOf(this).clientY + G.scrollY; },
-    get offsetX() { return offset(this, 0); }, get offsetY() { return offset(this, 1); } });
-  const offset = (e, axis) => { const t = stateOf(e).target; const at = axis ? valuesOf(e).clientY : valuesOf(e).clientX; return t && is(t, 'Element') ? H.offsetIn(t, axis, at) : at; };
+    get offsetX() { return offset(this)[0]; }, get offsetY() { return offset(this)[1]; }, get layerX() { return offset(this)[2] ?? this.pageX; }, get layerY() { return offset(this)[3] ?? this.pageY; } });
+  const offset = e => { const t = stateOf(e).target, v = valuesOf(e); if (v.pointerId === -1 && e.isTrusted) return [0, 0]; return t && is(t, 'Element') ? H.offsetIn(t, v.clientX, v.clientY) : [v.clientX, v.clientY]; };
 }
 if (G.PointerEvent) mix(PointerEvent.prototype, { getCoalescedEvents() { return valuesOf(this).coalescedEvents ?? []; }, getPredictedEvents() { return valuesOf(this).predictedEvents ?? []; } });
 if (G.UIEvent) mix(UIEvent.prototype, { get which() { const v = valuesOf(this); return v.which || (v.keyCode ?? (v.button !== undefined ? v.button + 1 : 0)); } });
@@ -656,7 +675,7 @@ if (G.Document) mix(Document.prototype, {
     need(1, arguments, "createEvent' on 'Document");
     const n = str(name).toLowerCase(), C = { beforeunloadevent: 'BeforeUnloadEvent', compositionevent: 'CompositionEvent', customevent: 'CustomEvent', devicemotionevent: 'DeviceMotionEvent', deviceorientationevent: 'DeviceOrientationEvent',
       dragevent: 'DragEvent', event: 'Event', events: 'Event', focusevent: 'FocusEvent', hashchangeevent: 'HashChangeEvent', htmlevents: 'Event', keyboardevent: 'KeyboardEvent', messageevent: 'MessageEvent',
-      mouseevent: 'MouseEvent', mouseevents: 'MouseEvent', storageevent: 'StorageEvent', svgevents: 'Event', textevent: 'CompositionEvent', touchevent: 'TouchEvent', uievent: 'UIEvent', uievents: 'UIEvent' }[n];
+      mouseevent: 'MouseEvent', mouseevents: 'MouseEvent', storageevent: 'StorageEvent', svgevents: 'Event', textevent: 'TextEvent', touchevent: 'TouchEvent', uievent: 'UIEvent', uievents: 'UIEvent' }[n];
     if (!C || !eventClasses[C]) throw err('NotSupportedError', `The provided event type ('${name}') is invalid.`);
     const e = new eventClasses[C]('');
     stateOf(e).ready = false;

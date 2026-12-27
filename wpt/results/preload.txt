@@ -1,0 +1,195 @@
+# preload of the Web Platform Tests: 184 of 468 tests in 86 files pass. 25 files are clean, 9 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+preload/avoid-delaying-onload-link-modulepreload-exec.html 1/1
+preload/avoid-delaying-onload-link-modulepreload.html 1/1
+preload/avoid-delaying-onload-link-preload-style.html 1/1
+preload/avoid-delaying-onload-link-preload.html 1/1
+preload/avoid-prefetching-on-text-plain.html 1/1
+preload/cross-origin-link-header-on-subresource.sub.html 1/1
+preload/delaying-onload-link-preload-after-discovery.html 0/1
+  - Makes sure link preload preloaded resources are delaying onload after discovery: assert_less_than_equal: resources/dummy.js?pipe=trickle(d5) should be downloaded from network at most once expected a number less than or equal to 1 but got 2
+preload/download-resources.html 0/1
+  - Makes sure that preloaded resources are downloaded: Uncaught Error: assert_equals: resources/white.mp4 expected 0 but got 1
+preload/dynamic-adding-preload-imagesrcset.html 0/1 [timeout]
+  - Makes sure that a dynamically added preload with imagesrcset works: Test timed out
+preload/dynamic-adding-preload-nonce.html 0/2 [timeout]
+  - link preload with nonce attribute: Test timed out
+  - link preload without nonce attribute: 
+preload/dynamic-adding-preload.html 0/1 [timeout]
+  - Makes sure that a dynamically added preloaded resource is downloaded: Test timed out
+preload/link-blob-url-revoked.window.html 0/4 [timeout]
+  - rel=preload of a blob URL: Test timed out
+  - rel=preload of a blob URL revoked after insertion: 
+  - rel=prefetch of a blob URL: 
+  - and 1 more
+preload/link-header-modulepreload.html 0/0 [no result; http://web-platform.test:8000/preload/link-header-modulepreload.html]
+preload/link-header-on-subresource.html 1/1
+preload/link-header-preload-delay-onload.html 0/1
+  - Makes sure that Link headers preload resources and block window.onload after resource discovery: assert_true: expected true got false
+preload/link-header-preload-imagesrcset.html 0/1
+  - Makes sure that Link headers preload images with imagesrcset/imagesizes attributes.: Uncaught Error: assert_equals: resources/square.png?from-header&1x expected 1 but got 0
+preload/link-header-preload-non-html.html 0/0 [no result; http://web-platform.test:8000/preload/link-header-preload-non-html.html]
+preload/link-header-preload-nonce.html 1/2
+  - with nonce: assert_true: The preload should have arrived at the server. expected true got false
+preload/link-header-preload.html 0/1
+  - Makes sure that Link headers preload resources: Uncaught Error: assert_equals: resources/square.png?link-header-preload expected 1 but got 0
+preload/link-preload-as-case-insensitive.html 6/7
+  - The as IDL attribute reflects the canonical keyword of the state: assert_equals: as="image" reflects expected (string) "image" but got (undefined) undefined
+preload/link-url-encoding.html 0/3 [timeout]
+  - windows-1252 preload href: Test timed out
+  - windows-1252 prefetch href: 
+  - windows-1252 favicon href: 
+preload/modulepreload-already-in-module-map.html 4/5
+  - already-fetched module with a syntax error fires load: promise_test: Unhandled rejection with value: object "Error: fired error"
+preload/modulepreload-as.html 19/28
+  - Modulepreload should fire onload with as="audioworklet": assert_equals: Expected onload to fire expected "load" but got "error"
+  - Modulepreload should fire onload with as="paintworklet": assert_equals: Expected onload to fire expected "load" but got "error"
+  - Modulepreload should fire onload with as="serviceworker": assert_equals: Expected onload to fire expected "load" but got "error"
+  - and 6 more
+preload/modulepreload-consumed-by-script.html 1/1
+preload/modulepreload-fires-before-dependencies.html 0/0 [no result; http://web-platform.test:8000/preload/modulepreload-fires-before-dependencies.html]
+preload/modulepreload-json.html 1/1
+preload/modulepreload-multiple.html 3/3
+preload/modulepreload-sri-importmap.html 0/1
+  - A module script should load even if an earlier modulepreload for the same URL failed its integrity check, with an import map registered: promise_test: Unhandled rejection with value: object "Error: script should have loaded"
+preload/modulepreload-sri.html 0/1
+  - A module script should load even if an earlier modulepreload for the same URL failed its integrity check: promise_test: Unhandled rejection with value: object "Error: script should have loaded"
+preload/modulepreload-style.html 1/1
+preload/modulepreload-text.html 0/1
+  - link rel=modulepreload with as=text should preload text module: promise_test: Unhandled rejection with value: object "[object Event]"
+preload/modulepreload.html 39/55
+  - link rel=modulepreload with submodules: assert_equals: resources/module2.js expected 0 but got 1
+  - link rel=modulepreload with non-script-like as= value (image): promise_test: Unhandled rejection with value: object "[object Event]"
+  - link rel=modulepreload with non-script-like as= value (xslt): promise_test: Unhandled rejection with value: object "[object Event]"
+  - and 13 more
+preload/onerror-event.html 0/1
+  - Makes sure that preloaded resources trigger the onerror event: Uncaught Error: assert_unreached: invalid mime type should not fire error event Reached unreachable code
+preload/onload-event.html 1/1
+preload/preconnect-onerror-event.html 0/0 [no result; http://web-platform.test:8000/preload/preconnect-onerror-event.html]
+preload/preconnect.html 1/1
+preload/prefetch-accept.html 0/1 [timeout]
+  - Document prefetch should send the exact Accept header as navigation: Test timed out
+preload/prefetch-cache.html 0/4 [timeout]
+  - Prefetch should populate the HTTP cache: Test timed out
+  - Prefetch should respect cache-control: no-cache: 
+  - Prefetch should respect cache-control: no-store: 
+  - and 1 more
+preload/prefetch-document.html 0/5 [timeout]
+  - same origin document prefetch without 'as' should be consumed: Test timed out
+  - same-site different-origin document prefetch without 'as' should not be consumed: 
+  - different-site document prefetch without 'as' should not be consumed: 
+  - and 2 more
+preload/prefetch-events.html 2/13
+  - Prefetch should fire the load event: assert_equals: expected "load" but got "timeout"
+  - Cross-origin prefetch should fire the load event: assert_equals: expected "load" but got "timeout"
+  - Prefetch should fire the load event for 404: assert_equals: expected "load" but got "timeout"
+  - and 8 more
+preload/prefetch-headers.https.html 0/3 [timeout]
+  - Prefetch should include Sec-Purpose=prefetch and Sec-Fetch-Dest=empty headers: Test timed out
+  - Prefetch should not include proprietary headers (X-moz/Purpose): 
+  - Prefetch should respect CORS mode: 
+preload/prefetch-load-event.html 1/1
+preload/prefetch-time-to-fetch.https.html 0/2
+  - Changing a prefetch href should trigger a fetch: assert_array_equals: expected property 0 to be "load" but got "timeout" (expected array ["load", "load"] got ["timeout", "timeout"])
+  - Changing a prefetch crossorigin attribute does not trigger a fetch: assert_array_equals: expected property 0 to be "load" but got "timeout" (expected array ["load", "timeout"] got ["timeout", "timeout"])
+preload/prefetch-types.https.html 0/25 [timeout]
+  - Prefetch as= should work when consumed as  (https://web-platform.test:8443): Test timed out
+  - Prefetch as= should work when consumed as image (https://web-platform.test:8443): 
+  - Prefetch as= should work when consumed as script (https://web-platform.test:8443): 
+  - and 22 more
+preload/preload-connect-to-doc.html 3/5
+  - preload link should be fetched when attached a shadow DOM: assert_array_equals: expected property 2 to be "loaded" but got "timeout" (expected array ["constructed", "connected", "loaded"] got ["constructed", "connected", "timeout"])
+  - preload links from DocumentFragment only work when attached: assert_true: expected true got false
+preload/preload-crossorigin-fetch.sub.html 10/20 [timeout]
+  - Dynamic preload crossorigin=anonymous with ACAO:* fires load: 
+  - Dynamic preload crossorigin=anonymous with ACAO:* and ACAC:true fires load: 
+  - Dynamic preload crossorigin=anonymous with ACAO:origin only fires load: 
+  - and 7 more
+preload/preload-csp.sub.html 0/1
+  - Preload requests are blocked by CSP.: assert_false: Preload with href http://web-platform.test:8000/preload/resources/stash-put.py?key=4d6f2ce9-2ac2-407e-9bcd-eec4abd284be, type undefined and key 4d6f2ce9-2ac2-407e-9bcd-eec4abd284be shoul
+preload/preload-default-csp.sub.html 0/1
+  - Preload requests are blocked by CSP ("default-src 'none').: assert_false: expected false got true
+preload/preload-dynamic-csp.html 1/1
+preload/preload-error.sub.html 36/68
+  - success (image): main: assert_less_than_equal: http://web-platform.test:8000/preload/resources/square.png?label=image should be downloaded from network at most once expected a number less than or equal to 1 but got 2
+  - 404 (image): main: assert_less_than_equal: http://web-platform.test:8000/preload/resources/square.png?pipe=status%28404%29&label=image should be downloaded from network at most once expected a number less than or equal 
+  - CORS-error (image): main: assert_greater_than: http://not-web-platform.test:8000/preload/resources/square.png?label=image should be loaded expected a number greater than 0 but got 0
+  - and 29 more
+preload/preload-font-crossorigin.html 0/4 [timeout]
+  - Same origin font preload with crossorigin attribute: 
+  - Same origin font preload without crossorigin attribute: 
+  - Cross origin font preload with crossorigin attribute: 
+  - and 1 more
+preload/preload-imagesrcset-in-markup.html 0/2
+  - Preload in markup with href and imagesrcset (w descriptors) does not fetch href: step_wait_func: a w-descriptor candidate should be preloaded Timed out waiting on condition
+  - Preload in markup with href and imagesrcset (x descriptors) does not fetch href: step_wait_func: an x-descriptor candidate should be preloaded Timed out waiting on condition
+preload/preload-imagesrcset-no-href.html 0/0 [no result; http://web-platform.test:8000/preload/preload-imagesrcset-no-href.html]
+preload/preload-imagesrcset-selection.html 0/0 [no result; http://web-platform.test:8000/preload/preload-imagesrcset-selection.html]
+preload/preload-invalid-resources.html 2/2
+preload/preload-link-cached-stylesheet-different-doc.html 1/1
+preload/preload-nonce.sub.html 2/2
+preload/preload-referrer-policy.html 0/0 [no result; http://web-platform.test:8000/preload/preload-referrer-policy.html]
+preload/preload-resource-match.https.html 0/58 [timeout]
+  - Loading image (same-origin) with link (same-origin) should reuse the preloaded response: Test timed out
+  - Loading image (no-cors) with link (no-cors) should reuse the preloaded response: 
+  - Loading image (no-cors) with link (anonymous) should discard the preloaded response: 
+  - and 55 more
+preload/preload-strict-dynamic.sub.html 1/3 [timeout]
+  - static-no-nonce: assert_true: sawViolation expected true got false
+  - dynamic: Test timed out
+preload/preload-time-to-fetch.https.html 4/10
+  - Changing a preload "as" from a previously non-matching destination should trigger a fetch: assert_array_equals: expected property 1 to be "load" but got "timeout" (expected array ["load", "load"] got ["load", "timeout"])
+  - Changing a preload "type" (non-matching->matching) should trigger a fetch: assert_array_equals: expected property 0 to be "timeout" but got "load" (expected array ["timeout", "load"] got ["load", "load"])
+  - Removing a preload non-matching "type" should trigger a fetch: assert_array_equals: expected property 0 to be "timeout" but got "load" (expected array ["timeout", "load"] got ["load", "load"])
+  - and 3 more
+preload/preload-type-match.html 20/45
+  - Preload with {as=image; type=} should load when retrieved resource is a png: assert_equals: expected "load" but got "timeout"
+  - Preload with {as=image; type=image/png} should load when retrieved resource is a svg: assert_equals: expected "load" but got "timeout"
+  - Preload with {as=image; type=image/png} should load when retrieved resource is a png: assert_equals: expected "load" but got "timeout"
+  - and 22 more
+preload/preload-with-type.html 0/1
+  - Makes sure that preloaded resources with a type attribute trigger the onload event: Uncaught Error: assert_equals: resources with gibberish type should not be loaded expected 0 but got 5
+preload/preload-with-unsupported-type.html 0/1
+  - Makes sure the resources with an unsupported type attribute should not be loaded: Uncaught Error: assert_false: image should not trigger load event expected false got true
+preload/preload-xhr-redirect.html 1/3 [timeout]
+  - XHR made after a same-origin redirecting link rel=preload has loaded: Test timed out
+  - XHR made immediately after a cross-origin redirecting link rel=preload: 
+preload/preload-xhr.html 1/2 [timeout]
+  - Make an XHR request after loading link rel=preload.: Test timed out
+preload/reflected-as-value.html 8/13
+  - Link preload "as" value for "Image" should be "image".: assert_equals: expected "image" but got "Image"
+  - Link preload "as" value for "images" should be "".: assert_equals: expected "" but got "images"
+  - Link preload "as" value for "scripT" should be "script".: assert_equals: expected "script" but got "scripT"
+  - and 2 more
+preload/single-download-late-used-preload.html 0/1
+  - Ensure preloaded resources are not downloaded again when used: Uncaught Error: assert_equals: expected (string) "image" but got (undefined) undefined
+preload/single-download-preload.html 0/1
+  - Makes sure that preloaded resources are not downloaded again when used: assert_less_than_equal: resources/dummy.js?single-download-preload should be downloaded from network at most once expected a number less than or equal to 1 but got 2
+preload/subresource-integrity-events.html 0/0 [no result; http://web-platform.test:8000/preload/subresource-integrity-events.html]
+preload/subresource-integrity-font.html 0/23 [timeout]
+  - <crossorigin="anonymous"> Same-origin with correct sha256 hash.: 
+  - <crossorigin="anonymous"> Same-origin with correct sha384 hash.: 
+  - <crossorigin="anonymous"> Same-origin with correct sha512 hash.: 
+  - and 20 more
+preload/subresource-integrity-partial-image.html 0/1
+  - <link rel='image'> with progressive image shouldn't crash: assert_unreached: image should load because SRI is not checked Reached unreachable code
+preload/subresource-integrity.html 0/0 [no result; http://web-platform.test:8000/preload/subresource-integrity.html]
+preload/supported-as-values.html?as=image&expected=1 0/1
+  - Test the supported value for <link rel=preload as="...">: assert_equals: expected 1 but got 0
+preload/supported-as-values.html?as=fetch&expected=1 0/1
+  - Test the supported value for <link rel=preload as="...">: assert_equals: expected 1 but got 0
+preload/supported-as-values.html?as=font&expected=1 0/1
+  - Test the supported value for <link rel=preload as="...">: assert_equals: expected 1 but got 0
+preload/supported-as-values.html?as=script&expected=1 0/1
+  - Test the supported value for <link rel=preload as="...">: assert_equals: expected 1 but got 0
+preload/supported-as-values.html?as=style&expected=1 0/1
+  - Test the supported value for <link rel=preload as="...">: assert_equals: expected 1 but got 0
+preload/supported-as-values.html?as=track&expected=1 0/1
+  - Test the supported value for <link rel=preload as="...">: assert_equals: expected 1 but got 0
+preload/supported-as-values.html?as=garbagefoobar&expected=0 1/1
+preload/supported-as-values.html?as=video&expected=0 1/1
+preload/supported-as-values.html?as=audio&expected=0 1/1
+preload/supported-as-values.html?as=object&expected=0 1/1
+preload/supported-as-values.html?as=iframe&expected=0 1/1
+preload/supported-as-values.html?as=worklet&expected=0 1/1
+preload/supported-as-values.html?as=json&expected=0 1/1

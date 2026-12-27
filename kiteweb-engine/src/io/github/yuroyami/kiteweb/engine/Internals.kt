@@ -242,7 +242,19 @@ internal fun Behaviours.internals() {
     h("setIterator") { c -> observers.iterators[c.int(0)]?.let { it.node = node(c, 1); it.isBefore = c.flag(2) }; Undefined }
     h("after") { c -> node(c, 0).next(node(c, 1)) }
     h("before") { c -> val n = node(c, 0); if (n === node(c, 1)) null else { var p = n.previousSibling; if (p == null) n.parent else { while (p!!.lastChild != null) p = p.lastChild; p } } }
-    h("offsetIn") { c -> c.number(2) }
+    // Where a point of the window is in an element: from its padding edge, or from the nearest box around it that has a place of its own.
+    h("offsetIn") { c ->
+        val e = node(c, 0) as KiteElement; val x = c.number(1); val y = c.number(2)
+        val w = page.windows.firstOrNull { it.document === e.ownerDocument && !it.isClosed }
+        val l = w?.geometry?.ready()
+        if (l == null) listOf(x, y, null, null) else {
+            val p = l.inside(e, x, y) ?: (x to y)
+            var n: KiteElement? = e
+            while (n != null) { val s = w.styles.tree.shown(n); if (s != null && !l.isWindow(n) && (s.word(io.github.yuroyami.kiteweb.css.P.POSITION) != "static" || s[io.github.yuroyami.kiteweb.css.P.TRANSFORM].toString() != "none")) break; n = w.styles.tree.flatParent(n) }
+            val b = n?.let { l.rects(it).firstOrNull() }
+            listOf(p.first, p.second, b?.let { x - it.x }, b?.let { y - it.y })
+        }
+    }
     h("console") { c -> page.console(this, c.text(0), c.text(1)); Undefined }
     h("define") { c -> page.elements.define(Definition(c.int(0), c.text(1), c.textOrNull(2), splitWords(c.text(3)).toSet(), c.int(4))); page.elements.runReactions(); Undefined }
     h("definition") { c -> page.elements.definitions[c.text(0)]?.number ?: 0 }

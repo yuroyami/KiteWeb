@@ -43,7 +43,18 @@ internal class Painting(private val window: Window) : PaintSource {
     fun isOverText(x: Double, y: Double): Boolean { var is_ = false; hitTest().at(x, y) { h -> is_ = h.node is KiteText; true }; return is_ }
 
     /** The element in front at a place, among those that a person can reach. */
-    fun element(x: Double, y: Double): KiteElement? { var e: KiteElement? = null; hitTest().at(x, y) { h -> e = (h.node as? KiteElement ?: h.node.parent as? KiteElement)?.takeIf { !window.layers.isInert(it) }; e != null }; return e }
+    fun element(x: Double, y: Double): KiteElement? { var e: KiteElement? = null; hitTest().at(x, y) { h -> e = (h.node as? KiteElement ?: h.node.parent as? KiteElement)?.let { areaOf(it, x, y) }?.takeIf { !window.layers.isInert(it) }; e != null }; return e }
+
+    /** The part of the image map that [e] shows at a place of the window, or [e]. */
+    private fun areaOf(e: KiteElement, x: Double, y: Double): KiteElement {
+        if (!e.isHtml("img") && !e.isHtml("object")) return e
+        val name = e.attribute("usemap")?.substringAfter('#', "")?.ifEmpty { null } ?: return e
+        val map = e.root.descendants.firstOrNull { it is KiteElement && it.isHtml("map") && (it.attribute("name") == name || it.attribute("id") == name) } ?: return e
+        val l = window.geometry.ready(); val (px, py) = l.inside(e, x, y, content = true) ?: return e
+        val size = l.contentBox(e) ?: return e
+        for (a in map.descendants) if (a is KiteElement && a.isHtml("area") && AreaShape.of(a, size.width, size.height)?.has(px, py) == true) return a
+        return e
+    }
 
     /** The elements at a place of the window, from the front to the back, as `elementsFromPoint` gives them for [scope]. */
     fun at(x: Double, y: Double, scope: KiteNode, all: Boolean): List<KiteElement> {
@@ -51,7 +62,7 @@ internal class Painting(private val window: Window) : PaintSource {
         if (!(x >= 0 && y >= 0 && x <= size.first && y <= size.second)) return emptyList()
         val out = LinkedHashSet<KiteElement>()
         hitTest().at(x, y) { h ->
-            val e = h.node as? KiteElement ?: window.styles.tree.flatParent(h.node)
+            val e = (h.node as? KiteElement ?: window.styles.tree.flatParent(h.node))?.let { areaOf(it, x, y) }
             if (e != null && !window.layers.isInert(e)) retarget(e, scope)?.let { out.add(it) }
             !all && out.isNotEmpty()
         }

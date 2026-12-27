@@ -1,0 +1,1053 @@
+# html/semantics/scripting-1 of the Web Platform Tests: 2510 of 4037 tests in 573 files pass. 307 files are clean, 30 gave no result.
+# Made by HostWptTest with the server of the tests. A line with a file gives what passed, the lines below it what did not.
+html/semantics/scripting-1/the-noscript-element/non-html-noscript.html 1/1
+html/semantics/scripting-1/the-script-element/async_001.htm 1/1
+html/semantics/scripting-1/the-script-element/async_002.htm 2/2
+html/semantics/scripting-1/the-script-element/async_003.htm 1/1
+html/semantics/scripting-1/the-script-element/async_004.htm 1/1
+html/semantics/scripting-1/the-script-element/async_005.htm 1/1
+html/semantics/scripting-1/the-script-element/async_006.htm 0/1
+  - dynamically created external script executes asynchronously: assert_equals: expected "321" but got "32"
+html/semantics/scripting-1/the-script-element/async_007.htm 1/1
+html/semantics/scripting-1/the-script-element/async_008.htm 1/1
+html/semantics/scripting-1/the-script-element/async_009.htm 0/1 [timeout]
+  - Document.write() silently fails from an Async script: assert_equals: expected Element node <span id="writtenText"></span> but got null
+html/semantics/scripting-1/the-script-element/async_010.htm 1/1
+html/semantics/scripting-1/the-script-element/async_011.htm 1/1
+html/semantics/scripting-1/the-script-element/attr-script-fetchpriority.html 2/2
+html/semantics/scripting-1/the-script-element/change-src-attr-prepare-a-script.html 0/1 [timeout]
+  - Mutating `src` attribute from an already-valid value does 'prepare' the script: Test timed out
+html/semantics/scripting-1/the-script-element/changing-src.html 1/1
+html/semantics/scripting-1/the-script-element/classic-external-unknown-scheme.html 0/1
+  - classic-external-unknown-scheme: Uncaught Error: assert_equals: expected 8 but got 6
+html/semantics/scripting-1/the-script-element/css-module/charset-2.html 0/0 [error: Uncaught SyntaxError: unexpected token in expression: '#test']
+html/semantics/scripting-1/the-script-element/css-module/charset-bom.html 0/0 [error: Uncaught SyntaxError: expecting ';']
+html/semantics/scripting-1/the-script-element/css-module/charset.html 0/0 [error: Uncaught SyntaxError: unexpected token in expression: '#test']
+html/semantics/scripting-1/the-script-element/css-module/content-type-checking.html 2/6 [error: Uncaught TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/serve-with-content-type.py?fn=css-module/resources/should-not-be-loaded.js&ct=application/javascript]
+  - text/css: assert_unreached: Reached unreachable code
+  - text/css;boundary=something: assert_unreached: Reached unreachable code
+  - text/css;foo=bar: assert_unreached: Reached unreachable code
+  - and 1 more
+html/semantics/scripting-1/the-script-element/css-module/cors-crossorigin-requests.html 1/3
+  - Imported CSS module, cross-origin with CORS: assert_equals: Unexpected _log value expected "imported CSS: #test { background-color: rgb(255, 0, 0); }" but got "SyntaxError"
+  - Imported CSS module with parse error, cross-origin, with CORS: assert_equals: Unexpected _log value expected "imported CSS rules count: 0" but got "SyntaxError"
+html/semantics/scripting-1/the-script-element/css-module/credentials.sub.html 0/1
+  - CSS Modules should be loaded with or without the credentials based on the same-origin-ness and the crossOrigin attribute: assert_equals: Descendant CSS modules should be loaded with the credentials when the crossOrigin attribute is not specified and the target is same-origin expected (boolean) true but got (undefined) un
+html/semantics/scripting-1/the-script-element/css-module/css-module-parse-error.html 0/3
+  - CSS module with parse errors imports successfully with empty rules.: promise_test: Unhandled rejection with value: object "SyntaxError: unexpected token in expression: '}'"
+  - Repeated import of parse-error CSS module returns same sheet.: promise_test: Unhandled rejection with value: object "SyntaxError: unexpected token in expression: '}'"
+  - CSS module with partially malformed CSS imports with valid rules.: promise_test: Unhandled rejection with value: object "SyntaxError: unexpected token in expression: '#test4'"
+html/semantics/scripting-1/the-script-element/css-module/css-module-worker-test.html 1/3
+  - A static import CSS Module within a web worker should not load and should not attempt to fetch the module.: assert_equals: Shouldn't have tried fetching CSS module in worker expected 0 but got 1
+  - A dynamic import CSS Module within a web worker should not load and should not attempt to fetch the module.: assert_equals: Shouldn't have tried fetching CSS module in worker expected 0 but got 1
+html/semantics/scripting-1/the-script-element/css-module/import-css-module-basic.html 0/0 [error: Uncaught SyntaxError: unexpected token in expression: '#test']
+html/semantics/scripting-1/the-script-element/css-module/import-css-module-dynamic.html 0/2
+  - Load a CSS module with dynamic import(): promise_test: Unhandled rejection with value: object "SyntaxError: unexpected token in expression: '#test'"
+  - Ensure that loading a CSS module with dymnamic import() fails without a type attribute: promise_rejects_js: Attempting to import() a CSS module without a type attribute should fail function "function() { throw e; }" threw object "SyntaxError: unexpected token in expression: '#test'" ("Sy
+html/semantics/scripting-1/the-script-element/css-module/integrity.html 0/0 [error: Uncaught SyntaxError: unexpected token in expression: '#test']
+html/semantics/scripting-1/the-script-element/css-module/load-error-events.html 4/8 [error: Uncaught SyntaxError: unexpected token in expression: '#test']
+  - inline, 200, parser-inserted: assert_unreached: Error event should not be fired. Reached unreachable code
+  - src, 200, parser-inserted: assert_unreached: Error event should not be fired. Reached unreachable code
+  - src, 200, not parser-inserted: assert_unreached: Error event should not be fired. Reached unreachable code
+  - and 1 more
+html/semantics/scripting-1/the-script-element/css-module/redirect-relative-urls.html 0/0 [error: Uncaught SyntaxError: unexpected token in expression: '#target']
+html/semantics/scripting-1/the-script-element/css-module/redirect.html 0/3
+  - A CSS module fetched through a redirect loads and applies: promise_test: Unhandled rejection with value: object "SyntaxError: unexpected token in expression: '#target'"
+  - Repeated import of a redirecting URL returns the same CSSStyleSheet: promise_test: Unhandled rejection with value: object "SyntaxError: unexpected token in expression: '#target'"
+  - A redirecting URL and its target are distinct module map entries: promise_test: Unhandled rejection with value: object "SyntaxError: unexpected token in expression: '#target'"
+html/semantics/scripting-1/the-script-element/css-module/referrer-policies.sub.html 0/0 [error: Uncaught SyntaxError: unexpected token in expression: '.']
+html/semantics/scripting-1/the-script-element/css-module/relative-urls.html 0/0 [error: Uncaught SyntaxError: unexpected token in expression: '#target']
+html/semantics/scripting-1/the-script-element/css-module/repeated-import.html 0/3
+  - CSS Module repeated imports: assert_equals: Import should have attempted to fetch again after network error expected "1" but got "0"
+  - CSS Module repeated serial imports: assert_unreached: CSS module should load successfully on multiple imports Reached unreachable code
+  - CSS Module repeated parallel imports: assert_unreached: CSS module should load successfully on parallel imports Reached unreachable code
+html/semantics/scripting-1/the-script-element/css-module/script-element-css-src.html 1/1 [error: Uncaught SyntaxError: unexpected token in expression: '#test']
+html/semantics/scripting-1/the-script-element/data-url.html 0/1
+  - Test data URL and scripts errors: assert_not_equals: got disallowed value 0
+html/semantics/scripting-1/the-script-element/dynamically-created-defer-script.html 1/1
+html/semantics/scripting-1/the-script-element/emptyish-script-elements.html 7/7
+html/semantics/scripting-1/the-script-element/execution-timing/001.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/002.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/003.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/004.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/005.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/006.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/007.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/008.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/009.html 0/1
+  -  scheduler: document.write external - multiple with doc.write: assert_array_equals: expected property 4 to be "document.write external script" but got "external script after doc write" (expected array ["inline script #1", "end script #1", "external script #1", "e
+html/semantics/scripting-1/the-script-element/execution-timing/010.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/011.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/012.html 0/1
+  -  scheduler: document.write external and onload events : assert_array_equals: expected property 5 to be "document.write external script" but got "external script after doc write" (expected array ["inline script #1", "end script #1", "external script #1", "i
+html/semantics/scripting-1/the-script-element/execution-timing/013.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/014.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/015.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/015a.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/016.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/017.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/018.html 0/1 [timeout]
+  -  scheduler: DOM added scripts and doc.write: 
+html/semantics/scripting-1/the-script-element/execution-timing/019.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/020.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/021.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/022.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/023.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/024.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/025.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/026.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/027.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/028.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/030.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/031.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/032.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/033.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/034.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/035.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/036.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/037.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/038.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/039.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/040.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/041.html 0/1
+  -  scheduler: document.write scripts that write scripts: assert_array_equals: lengths differ, expected array ["inline script #1", "inline with doc.write #1", "end inline with doc.write", "end script #1", "include-4 before doc write", "include-4 after doc wr
+html/semantics/scripting-1/the-script-element/execution-timing/046.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/047.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/048.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/049.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/050.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/051.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/052.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/053.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/056.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/057.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/058.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/059.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/060.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/061.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/062.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/063.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/064.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/065.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/066.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/067.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/068.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/069.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/070.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/071.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/072.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/073.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/074.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/075.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/076.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/077.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/078.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/079.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/081.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/082.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/083.html 0/1
+  -  scheduler: event listener defined by script in a document in history: assert_array_equals: lengths differ, expected array ["inline script #1", "IFRAME script", "end script #1", "event: foo", "event: foo", "inline script #2"] length 6, got ["inline script #1", "IFRAME sc
+html/semantics/scripting-1/the-script-element/execution-timing/084.html 0/1
+  -  scheduler: event listener defined by script in a removed IFRAME: assert_array_equals: lengths differ, expected array ["inline script #1", "IFRAME script", "end script #1", "event: foo", "inline script #2"] length 5, got ["inline script #1", "IFRAME script", "end sc
+html/semantics/scripting-1/the-script-element/execution-timing/085.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/086.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/087.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/088.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/089.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/090.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/091.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/092.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/094.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/095.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/096.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/097.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/099.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/101.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/102.html 0/1
+  -  scheduler: defer script after initial onload event: assert_array_equals: lengths differ, expected array ["inline script #1", "external script #1", "external script #2"] length 3, got ["inline script #1"] length 1  assert_array_equals: lengths differ, e
+html/semantics/scripting-1/the-script-element/execution-timing/103.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/104.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/105.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/106-defer-import.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/106-defer-noimport.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/106-external-import.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/106-external-module-import.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/106-external-module-noimport.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/106-external-noimport.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/106-import-xhtml.xhtml 0/0 [error: Uncaught TypeError: not a function]
+html/semantics/scripting-1/the-script-element/execution-timing/106-import.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/106-module-import.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/106-module-noimport.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/106-noimport-xhtml.xhtml 0/0 [error: Uncaught TypeError: not a function]
+html/semantics/scripting-1/the-script-element/execution-timing/106-noimport.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/107-import.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/107-noimport.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/108.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/109.html 0/1
+  -  scheduler: javascript URL in iframe, src set via DOM: assert_array_equals: lengths differ, expected array ["inline script #1", "inline script #2", "inline script #3", "JS URL", "iframe onload"] length 5, got ["inline script #1", "inline script #2", "inli
+html/semantics/scripting-1/the-script-element/execution-timing/110.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/111.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/112.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/113.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/114.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/115.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/116.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/117.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/118.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/119.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/120.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/121.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/122.html 1/2
+  - Reinserted script async IDL attribute: assert_true: expected true got false
+html/semantics/scripting-1/the-script-element/execution-timing/123.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/124.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/125.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/126.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/127.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/128.html 0/1
+  - scheduler: appending script element to script : assert_array_equals: expected property 1 to be "inline script #2" but got "inline script #3" (expected array ["inline script #1", "inline script #2", "end inline script #2", "inline script #3", "end i
+html/semantics/scripting-1/the-script-element/execution-timing/129.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/130.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/131.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/132.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/133.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/134.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/135.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/136.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/137.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/138.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/139.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/140.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/141.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/142.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/143.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/144.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/145.html 0/1
+  - scheduler: SVG inline script adding text to empty script : assert_array_equals: lengths differ, expected array ["inline script #1"] length 1, got [] length 0
+html/semantics/scripting-1/the-script-element/execution-timing/146-href.html 0/1
+  - scheduler: SVG script adding src attribute : assert_array_equals: lengths differ, expected array ["external script #1"] length 1, got [] length 0
+html/semantics/scripting-1/the-script-element/execution-timing/146.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/147.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/148.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/149.html 6/12
+  - for='window' event='load' parser inserted does not execute: assert_unreached: Reached unreachable code
+  - for='window' event='onpageshow' parser inserted does not execute: assert_unreached: Reached unreachable code
+  - for='document' event='onload' parser inserted does not execute: assert_unreached: Reached unreachable code
+  - and 3 more
+html/semantics/scripting-1/the-script-element/execution-timing/150-import-xhtml.xhtml 0/0 [error: Uncaught TypeError: not a function]
+html/semantics/scripting-1/the-script-element/execution-timing/150-import.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/150-noimport-xhtml.xhtml 0/0 [error: Uncaught TypeError: not a function]
+html/semantics/scripting-1/the-script-element/execution-timing/150-noimport.html 1/1
+html/semantics/scripting-1/the-script-element/execution-timing/non-external-no-import.html 1/1
+html/semantics/scripting-1/the-script-element/fetch-src/alpha/base.html 1/1
+html/semantics/scripting-1/the-script-element/fetch-src/empty-set-while-connected.html 2/2
+html/semantics/scripting-1/the-script-element/fetch-src/empty-with-base.html 1/1
+html/semantics/scripting-1/the-script-element/fetch-src/empty.html 1/1
+html/semantics/scripting-1/the-script-element/fetch-src/failure.html 1/1
+html/semantics/scripting-1/the-script-element/fetch-src/whitespace-with-base-module.html 1/1
+html/semantics/scripting-1/the-script-element/fetch-src/whitespace-with-base.html 1/1
+html/semantics/scripting-1/the-script-element/historical.html 6/6
+html/semantics/scripting-1/the-script-element/import-attributes/dynamic-import-with-attributes-argument.any.html 1/3
+  - Dynamic import with an unsupported import attribute should fail: assert_unreached: Should have rejected: Dynamic import with an unsupported import attribute should fail Reached unreachable code
+  - Dynamic import with an unsupported type attribute should fail: assert_unreached: Should have rejected: Dynamic import with an unsupported type attribute should fail Reached unreachable code
+html/semantics/scripting-1/the-script-element/import-attributes/dynamic-import-with-attributes-argument.any.worker.html 1/3
+  - Dynamic import with an unsupported import attribute should fail: assert_unreached: Should have rejected: Dynamic import with an unsupported import attribute should fail Reached unreachable code
+  - Dynamic import with an unsupported type attribute should fail: assert_unreached: Should have rejected: Dynamic import with an unsupported type attribute should fail Reached unreachable code
+html/semantics/scripting-1/the-script-element/import-attributes/empty-attributes-clause.html 1/1
+html/semantics/scripting-1/the-script-element/import-attributes/invalid-import-errors-order.html 0/1
+  - Test that the errors order for invalid import declarations is specifier, then attribute key, and then type attribute value.: assert_equals: expected 3 but got 5
+html/semantics/scripting-1/the-script-element/import-attributes/invalid-type-attribute-error.html 1/1
+html/semantics/scripting-1/the-script-element/import-attributes/unsupported-attribute.html 0/1
+  - Test that invalid module attribute leads to SyntaxError on window.: assert_equals: expected function "function SyntaxError() {     [native code] }" but got function "function TypeError() {     [native code] }"
+html/semantics/scripting-1/the-script-element/json-module/charset-2.html 0/0 [error: Uncaught TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/serve-with-content-type.py?fn=json-module/windows-1250.json&ct=text/json%3Bcharset=windows-1250]
+html/semantics/scripting-1/the-script-element/json-module/charset-bom.any.html 1/3
+  - UTF-16BE BOM should result in parse error in JSON module script: assert_unreached: Should have rejected: Expected parse error from UTF-16BE BOM Reached unreachable code
+  - UTF-16LE BOM should result in parse error in JSON module script: assert_unreached: Should have rejected: Expected parse error from UTF-16LE BOM Reached unreachable code
+html/semantics/scripting-1/the-script-element/json-module/charset-bom.any.worker.html 1/3
+  - UTF-16BE BOM should result in parse error in JSON module script: assert_unreached: Should have rejected: Expected parse error from UTF-16BE BOM Reached unreachable code
+  - UTF-16LE BOM should result in parse error in JSON module script: assert_unreached: Should have rejected: Expected parse error from UTF-16LE BOM Reached unreachable code
+html/semantics/scripting-1/the-script-element/json-module/charset.html 0/0 [error: Uncaught TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/serve-with-content-type.py?fn=json-module/utf-8.json&ct=text/json%3Bcharset=utf-8]
+html/semantics/scripting-1/the-script-element/json-module/cors-crossorigin-requests.html 1/3
+  - Imported JSON module, cross-origin with CORS: assert_equals: Unexpected _log value expected "imported JSON: 42" but got "TypeError"
+  - Imported JSON module with parse error, cross-origin, with CORS: assert_equals: Unexpected _log value expected "SyntaxError" but got "TypeError"
+html/semantics/scripting-1/the-script-element/json-module/credentials.sub.html 0/1
+  - JSON Modules should be loaded with or without the credentials based on the same-origin-ness and the crossOrigin attribute: assert_equals: Descendant JSON modules should be loaded with the credentials when the crossOrigin attribute is not specified and the target is same-origin expected (boolean) true but got (undefined) u
+html/semantics/scripting-1/the-script-element/json-module/http-accept-header.sub.html 0/0 [error: Uncaught TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/json-module/http-accept-header-checker.py]
+html/semantics/scripting-1/the-script-element/json-module/integrity.html 0/0 [error: Uncaught TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/json-module/data.json]
+html/semantics/scripting-1/the-script-element/json-module/invalid-content-type.any.html 17/106
+  - Try importing JSON module with MIME type application/json+protobuf: assert_unreached: Should have rejected: Import of a JSON module with MIME type application/json+protobuf should fail Reached unreachable code
+  - Try importing JSON module with MIME type application/json+blah: assert_unreached: Should have rejected: Import of a JSON module with MIME type application/json+blah should fail Reached unreachable code
+  - Try importing JSON module with MIME type text/x-json: assert_unreached: Should have rejected: Import of a JSON module with MIME type text/x-json should fail Reached unreachable code
+  - and 86 more
+html/semantics/scripting-1/the-script-element/json-module/invalid-content-type.any.worker.html 17/106
+  - Try importing JSON module with MIME type application/json+protobuf: assert_unreached: Should have rejected: Import of a JSON module with MIME type application/json+protobuf should fail Reached unreachable code
+  - Try importing JSON module with MIME type application/json+blah: assert_unreached: Should have rejected: Import of a JSON module with MIME type application/json+blah should fail Reached unreachable code
+  - Try importing JSON module with MIME type text/x-json: assert_unreached: Should have rejected: Import of a JSON module with MIME type text/x-json should fail Reached unreachable code
+  - and 86 more
+html/semantics/scripting-1/the-script-element/json-module/json-module-service-worker-test.https.html 0/3
+  - Javascript importing JSON Module should load within the context of a service worker: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'register' of undefined"
+  - Trying to register a service worker with a top-level JSON Module should fail: cannot read property 'register' of undefined
+  - JSON Module dynamic import should not load within the context of a service worker: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'register' of undefined"
+html/semantics/scripting-1/the-script-element/json-module/load-error-events.html 4/8 [error: Uncaught TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/json-module/module.json]
+  - inline, 200, parser-inserted: assert_unreached: Load event should not be fired. Reached unreachable code
+  - src, 200, parser-inserted: assert_true: Load event should be fired after script execution expected true got false
+  - src, 200, not parser-inserted: assert_true: Load event should be fired after script execution expected true got false
+  - and 1 more
+html/semantics/scripting-1/the-script-element/json-module/module.html 0/1 [error: Uncaught TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/json-module/module.json]
+  - JSON modules: 
+html/semantics/scripting-1/the-script-element/json-module/non-object.any.html 5/5
+html/semantics/scripting-1/the-script-element/json-module/non-object.any.worker.html 5/5
+html/semantics/scripting-1/the-script-element/json-module/parse-error.html 0/1
+  - JSON modules: parse error: assert_true: SyntaxError expected true got false
+html/semantics/scripting-1/the-script-element/json-module/referrer-policies.sub.html 0/0 [error: Uncaught TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/json-module/referrer-checker.py?name=sameNoReferrerPolicy]
+html/semantics/scripting-1/the-script-element/json-module/repeated-imports.any.html 3/8
+  - Importing a specifier that previously failed due to an incorrect type attribute can succeed if the correct attribute is later given: promise_rejects_js: Dynamic import of a JSON module without a type attribute should fail function "function() { throw e; }" threw object "SyntaxError: expecting ';'" ("SyntaxError") expected instance 
+  - Importing a specifier that previously succeeded with the correct type attribute should fail if the incorrect attribute is later given: promise_rejects_js: Dynamic import should fail with the type attribute missing even if the same specifier previously succeeded function "function() { throw e; }" threw object "SyntaxError: expecting '
+  - An import should succeed even if the same specifier/module type pair previously failed due to a MIME type mismatch: promise_rejects_js: Dynamic import of JSON with a JS type content should fail function "function() { throw e; }" threw object "SyntaxError: unexpected token: 'export'" ("SyntaxError") expected instanc
+  - and 2 more
+html/semantics/scripting-1/the-script-element/json-module/repeated-imports.any.worker.html 3/8
+  - Importing a specifier that previously failed due to an incorrect type attribute can succeed if the correct attribute is later given: promise_rejects_js: Dynamic import of a JSON module without a type attribute should fail function "function() { throw e; }" threw object "SyntaxError: expecting ';'" ("SyntaxError") expected instance 
+  - Importing a specifier that previously succeeded with the correct type attribute should fail if the incorrect attribute is later given: promise_rejects_js: Dynamic import should fail with the type attribute missing even if the same specifier previously succeeded function "function() { throw e; }" threw object "SyntaxError: expecting '
+  - An import should succeed even if the same specifier/module type pair previously failed due to a MIME type mismatch: promise_rejects_js: Dynamic import of JSON with a JS type content should fail function "function() { throw e; }" threw object "SyntaxError: unexpected token: 'export'" ("SyntaxError") expected instanc
+  - and 2 more
+html/semantics/scripting-1/the-script-element/json-module/script-element-json-src.html 1/1 [error: Uncaught SyntaxError: expecting ';']
+html/semantics/scripting-1/the-script-element/json-module/valid-content-type.html 0/8 [error: Uncaught TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/serve-with-content-type.py?fn=json-module/module.json&ct=text/html%2Bxml%2Bjson]
+  - text/json: 
+  - application/json: 
+  - text/html+json: 
+  - and 5 more
+html/semantics/scripting-1/the-script-element/load-error-events-1.html 11/11
+html/semantics/scripting-1/the-script-element/load-error-events-2.html 1/1
+html/semantics/scripting-1/the-script-element/load-error-events-3.html 1/1
+html/semantics/scripting-1/the-script-element/microtasks/checkpoint-after-window-onerror-module.html 1/2
+  - Promise resolved during event handlers other than error: assert_array_equals: expected property 1 to be "handler 1 promise" but got "handler 2" (expected array ["handler 1", "handler 1 promise", "handler 2", "handler 2 promise"] got ["handler 1", "handler 2
+html/semantics/scripting-1/the-script-element/microtasks/checkpoint-after-window-onerror.html 1/2
+  - Promise resolved during event handlers other than error: assert_array_equals: expected property 1 to be "handler 1 promise" but got "handler 2" (expected array ["handler 1", "handler 1 promise", "handler 2", "handler 2 promise"] got ["handler 1", "handler 2
+html/semantics/scripting-1/the-script-element/microtasks/checkpoint-after-workerglobalscope-onerror-module.html 1/2
+  - Promise resolved during event handlers other than error: assert_array_equals: expected property 1 to be "handler 1 promise" but got "handler 2" (expected array ["handler 1", "handler 1 promise", "handler 2", "handler 2 promise"] got ["handler 1", "handler 2
+html/semantics/scripting-1/the-script-element/microtasks/checkpoint-after-workerglobalscope-onerror.html 1/2
+  - Promise resolved during event handlers other than error: assert_array_equals: expected property 1 to be "handler 1 promise" but got "handler 2" (expected array ["handler 1", "handler 1 promise", "handler 2", "handler 2 promise"] got ["handler 1", "handler 2
+html/semantics/scripting-1/the-script-element/microtasks/checkpoint-importScripts.any.worker.html 1/1
+html/semantics/scripting-1/the-script-element/microtasks/evaluation-order-1-nothrow-importScripts.any.worker.html 1/1
+html/semantics/scripting-1/the-script-element/microtasks/evaluation-order-1-throw-importScripts.any.worker.html 1/1
+html/semantics/scripting-1/the-script-element/microtasks/evaluation-order-1.html 4/4
+html/semantics/scripting-1/the-script-element/microtasks/evaluation-order-2.html 1/1
+html/semantics/scripting-1/the-script-element/microtasks/evaluation-order-3.html 1/1
+html/semantics/scripting-1/the-script-element/microtasks/evaluation-order-4.html 1/1
+html/semantics/scripting-1/the-script-element/module-script-disabled-scripting.html 1/1
+html/semantics/scripting-1/the-script-element/module/charset-01.html 6/6
+html/semantics/scripting-1/the-script-element/module/charset-02.html 1/3
+  - UTF-16 module script with UTF-16BE BOM: assert_equals: Should result in compile error because of UTF-16BE BOM expected (undefined) undefined but got (string) "三村かな子"
+  - UTF-16 module script with UTF-16LE BOM: assert_equals: Should result in compile error because of UTF-16LE BOM expected (undefined) undefined but got (string) "三村かな子"
+html/semantics/scripting-1/the-script-element/module/charset-03.html 4/4
+html/semantics/scripting-1/the-script-element/module/choice-of-error-1.html 0/1
+  - Parse errors in different files should be reported depending on different roots: assert_equals: expected (number) 1 but got (string) "unexpected"
+html/semantics/scripting-1/the-script-element/module/choice-of-error-2.html 1/1
+html/semantics/scripting-1/the-script-element/module/choice-of-error-3.html 1/1
+html/semantics/scripting-1/the-script-element/module/compilation-error-1.html 0/1
+  - Test that syntax errors lead to SyntaxError events on window, and that exceptions are remembered.: assert_equals: expected 5 but got 10
+html/semantics/scripting-1/the-script-element/module/compilation-error-2.html 0/1
+  - Test that syntax errors lead to SyntaxError events on window, and that exceptions are remembered.: assert_equals: expected 5 but got 10
+html/semantics/scripting-1/the-script-element/module/concurrent-failed-imports.html 1/2
+  - A joined <script type=module> load is notified with its own fetch result even if a sibling's error handler re-inserts a script for the same specifier: assert_equals: script #3 should perform a fresh fetch and load, since the failed fetch was not cached expected "load" but got "error"
+html/semantics/scripting-1/the-script-element/module/credentials.sub.html 0/1
+  - Modules should be loaded with or without the credentials based on the same-origin-ness and the crossOrigin attribute: assert_equals: Modules should be loaded with the credentials when the crossOrigin attribute is specified with "use-credentials" as its value and the target is cross-origin expected "found" but got "no
+html/semantics/scripting-1/the-script-element/module/crossorigin.html 8/8
+html/semantics/scripting-1/the-script-element/module/currentScript-null.html 1/1
+html/semantics/scripting-1/the-script-element/module/custom-element-exception.html 1/1
+html/semantics/scripting-1/the-script-element/module/duplicated-imports-1.html 1/1
+html/semantics/scripting-1/the-script-element/module/duplicated-imports-2.html 1/1
+html/semantics/scripting-1/the-script-element/module/dynamic-import/alpha/base-url-worker-importScripts.html 2/4
+  - Relative URL-like from same-origin importScripts(): assert_equals: expected "gamma/import.js" but got "beta/import.js"
+  - Relative URL-like from cross-origin importScripts(): assert_equals: Relative URL-like specifier resolution should fail expected "(unreached)" but got "beta/import.js"
+html/semantics/scripting-1/the-script-element/module/dynamic-import/alpha/base-url-worker.sub.html 1/2
+  - Relative URL-like from worker top-level script: assert_equals: expected "gamma/import.js" but got "beta/import.js"
+html/semantics/scripting-1/the-script-element/module/dynamic-import/alpha/base-url.sub.html 4/8
+  - Relative URL-like from same origin classic <script>: assert_equals: expected "gamma/import.js" but got "beta/import.js"
+  - Relative URL-like from cross origin classic <script> without crossorigin attribute: assert_equals: Relative URL-like specifier resolution should fail expected "(unreached)" but got "beta/import.js"
+  - Relative URL-like from cross origin classic <script> with crossorigin attribute: assert_equals: expected "gamma/import.js" but got "beta/import.js"
+  - and 1 more
+html/semantics/scripting-1/the-script-element/module/dynamic-import/blob-url-workers.window.html 2/3
+  - A blob URL created in a window agent can be imported from a worker: assert_true: expected true got false
+html/semantics/scripting-1/the-script-element/module/dynamic-import/blob-url.any.html 5/6
+  - Revoking a blob URL immediately after calling import will not fail: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: blob:http://web-platform.test:8000/f6de3a48-3ab6-4229-9f42-024dc9c3665f"
+html/semantics/scripting-1/the-script-element/module/dynamic-import/blob-url.any.worker.html 5/6
+  - Revoking a blob URL immediately after calling import will not fail: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: blob:http://web-platform.test:8000/cb9dc78b-df6a-4cc5-96f9-38bd26625ee5"
+html/semantics/scripting-1/the-script-element/module/dynamic-import/code-cache-base-url.html 0/6
+  - alpha - Function: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/dynamic
+  - alpha - eval: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/dynamic
+  - beta - Function: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/dynamic
+  - and 3 more
+html/semantics/scripting-1/the-script-element/module/dynamic-import/code-cache-nonce.html 0/3
+  - First dynamic import should use nonce=abc: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/imports
+  - Second dynamic import should use nonce=def: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/imports
+  - Third dynamic import should use nonce=ghi: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/imports
+html/semantics/scripting-1/the-script-element/module/dynamic-import/concurrent-failed-imports.any.html 1/2
+  - A joined import is notified with its own fetch result even if a sibling's rejection handler re-imports the same specifier: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module-fetch-t
+html/semantics/scripting-1/the-script-element/module/dynamic-import/concurrent-failed-imports.any.worker.html 1/2
+  - A joined import is notified with its own fetch result even if a sibling's rejection handler re-imports the same specifier: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module-fetch-t
+html/semantics/scripting-1/the-script-element/module/dynamic-import/delay-load-event.html 1/1
+html/semantics/scripting-1/the-script-element/module/dynamic-import/dynamic-imports-credentials-setTimeout.sub.html 10/12
+  - Cross-origin dynamic import from setTimeout(string) from classic script (crossOrigin=use-credentials): assert_equals: cookie expected "found" but got "not found"
+  - Cross-origin dynamic import from setTimeout(string) from module script (crossOrigin=use-credentials): assert_equals: cookie expected "found" but got "not found"
+html/semantics/scripting-1/the-script-element/module/dynamic-import/dynamic-imports-credentials.sub.html 10/12
+  - Cross-origin dynamic import from classic script (crossOrigin=use-credentials): assert_equals: cookie expected "found" but got "not found"
+  - Cross-origin dynamic import from module script (crossOrigin=use-credentials): assert_equals: cookie expected "found" but got "not found"
+html/semantics/scripting-1/the-script-element/module/dynamic-import/dynamic-imports-fetch-error.sub.html 12/16 [error: Unhandled rejection: invalid export syntax]
+  - import() must reject when there is a wrong MIME type: promise_rejects_js: function "function() { throw e; }" threw object "SyntaxError: invalid export syntax" ("SyntaxError") expected instance of function "function TypeError() {     [native code] }" ("Ty
+  - import() must reject with a different error object for each import when there is a wrong MIME type: promise_rejects_js: It must reject the first time function "function() { throw e; }" threw object "SyntaxError: invalid export syntax" ("SyntaxError") expected instance of function "function TypeError
+  - import() must reject when there is a wrong MIME type of a dependency: promise_rejects_js: function "function() { throw e; }" threw object "SyntaxError: invalid export syntax" ("SyntaxError") expected instance of function "function TypeError() {     [native code] }" ("Ty
+  - and 1 more
+html/semantics/scripting-1/the-script-element/module/dynamic-import/dynamic-imports-script-error.html 6/11 [error: Uncaught SyntaxError: Could not find export 'default' in module 'http://web-platform.test:8000/html/semantics/scripting-1/the-sc']
+  - import() must reject when there is a instantiation error: Test timed out
+  - import() must reject with different error objects for each import when there is a instantiation error: 
+  - import() must reject when there is a evaluation error: 
+  - and 2 more
+html/semantics/scripting-1/the-script-element/module/dynamic-import/dynamic-imports.html 1/1
+html/semantics/scripting-1/the-script-element/module/dynamic-import/inline-event-handler.html 1/1
+html/semantics/scripting-1/the-script-element/module/dynamic-import/microtasks/basic.any.html 1/3
+  - import() should not drain the microtask queue if it fails during specifier resolution: assert_less_than: expected a number less than 1000 but got 1000
+  - import() should not drain the microtask queue when loading an already loaded module: assert_less_than: expected a number less than 1000 but got 1000
+html/semantics/scripting-1/the-script-element/module/dynamic-import/microtasks/basic.any.worker.html 1/3
+  - import() should not drain the microtask queue if it fails during specifier resolution: assert_less_than: expected a number less than 1000 but got 1000
+  - import() should not drain the microtask queue when loading an already loaded module: assert_less_than: expected a number less than 1000 but got 1000
+html/semantics/scripting-1/the-script-element/module/dynamic-import/microtasks/css-import-in-worker.any.worker.html 0/1
+  - import() should not drain the microtask queue if it fails because of the 'type: css' attribute in a worker: assert_unreached: Should have rejected: import() should reject Reached unreachable code
+html/semantics/scripting-1/the-script-element/module/dynamic-import/microtasks/with-import-assertions.any.html 0/1
+  - import() should not drain the microtask queue if it fails while validating the 'type' attribute: assert_unreached: Should have rejected: import() should reject Reached unreachable code
+html/semantics/scripting-1/the-script-element/module/dynamic-import/microtasks/with-import-assertions.any.worker.html 0/1
+  - import() should not drain the microtask queue if it fails while validating the 'type' attribute: assert_unreached: Should have rejected: import() should reject Reached unreachable code
+html/semantics/scripting-1/the-script-element/module/dynamic-import/propagate-nonce-external-classic.html 0/1
+  - Dynamically imported module should eval when imported from script w/ a valid nonce.: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/imports
+html/semantics/scripting-1/the-script-element/module/dynamic-import/propagate-nonce-external-module.html 0/1
+  - Dynamically imported module should eval when imported from script w/ a valid nonce.: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/imports
+html/semantics/scripting-1/the-script-element/module/dynamic-import/propagate-nonce-inline-classic.html 0/1
+  - Dynamically imported module should eval when imported from script w/ a valid nonce.: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/imports
+html/semantics/scripting-1/the-script-element/module/dynamic-import/propagate-nonce-inline-module.html 0/1
+  - Dynamically imported module should eval when imported from script w/ a valid nonce.: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/imports
+html/semantics/scripting-1/the-script-element/module/dynamic-import/repeated-imports.any.html 2/4
+  - An import should succeed even if the same specifier/type attribute pair previously failed due to a MIME type mismatch: promise_rejects_js: Dynamic import of JS with a JSON type response should fail function "function() { throw e; }" threw object "SyntaxError: expecting ';'" ("SyntaxError") expected instance of functio
+  - An import should succeed even if the same specifier/type pair previously failed due to a network error (e.g. 404): assert_equals: expected "1" but got "0"
+html/semantics/scripting-1/the-script-element/module/dynamic-import/repeated-imports.any.worker.html 2/4
+  - An import should succeed even if the same specifier/type attribute pair previously failed due to a MIME type mismatch: promise_rejects_js: Dynamic import of JS with a JSON type response should fail function "function() { throw e; }" threw object "SyntaxError: expecting ';'" ("SyntaxError") expected instance of functio
+  - An import should succeed even if the same specifier/type pair previously failed due to a network error (e.g. 404): assert_equals: expected "1" but got "0"
+html/semantics/scripting-1/the-script-element/module/dynamic-import/shared-dependency-repeated-import.https.html 0/1
+  - Module shared dependency import: assert_equals: Shared dependency should be requested only once expected "1" but got "0"
+html/semantics/scripting-1/the-script-element/module/dynamic-import/string-compilation-base-url-external-classic.html 2/5
+  - setTimeout should successfully import: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/imports-a.js?label=setTimeout"
+  - eval should successfully import: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/imports-a.js?label=eval"
+  - Function should successfully import: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/imports-a.js?label=Function"
+html/semantics/scripting-1/the-script-element/module/dynamic-import/string-compilation-base-url-external-module.html 2/5
+  - setTimeout should successfully import: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/imports-a.js?label=setTimeout"
+  - eval should successfully import: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/imports-a.js?label=eval"
+  - Function should successfully import: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/imports-a.js?label=Function"
+html/semantics/scripting-1/the-script-element/module/dynamic-import/string-compilation-base-url-inline-classic.html 2/5
+  - setTimeout should successfully import: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/imports-a.js?label=setTimeout"
+  - eval should successfully import: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/imports-a.js?label=eval"
+  - the Function constructor should successfully import: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/imports-a.js?label=the%20Function%20construct
+html/semantics/scripting-1/the-script-element/module/dynamic-import/string-compilation-base-url-inline-module.html 2/5
+  - setTimeout should successfully import: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/imports-a.js?label=setTimeout"
+  - eval should successfully import: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/imports-a.js?label=eval"
+  - the Function constructor should successfully import: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/imports-a.js?label=the%20Function%20construct
+html/semantics/scripting-1/the-script-element/module/dynamic-import/string-compilation-classic.html 5/5
+html/semantics/scripting-1/the-script-element/module/dynamic-import/string-compilation-module.html 5/5
+html/semantics/scripting-1/the-script-element/module/dynamic-import/string-compilation-nonce-classic.html 2/6
+  - setTimeout must inherit the nonce from the triggering script, thus execute: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/imports
+  - direct eval must inherit the nonce from the triggering script, thus execute: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/imports
+  - indirect eval must inherit the nonce from the triggering script, thus execute: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/imports
+  - and 1 more
+html/semantics/scripting-1/the-script-element/module/dynamic-import/string-compilation-nonce-module.html 2/6
+  - setTimeout must inherit the nonce from the triggering script, thus execute: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/imports
+  - direct eval must inherit the nonce from the triggering script, thus execute: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/imports
+  - indirect eval must inherit the nonce from the triggering script, thus execute: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/imports
+  - and 1 more
+html/semantics/scripting-1/the-script-element/module/dynamic-import/string-compilation-of-promise-result.html 2/4
+  - Evaled the script via eval, successful import: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/imports-a.js?1"
+  - Evaled the script via Function, successful import: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/imports-a.js?2"
+html/semantics/scripting-1/the-script-element/module/dynamic-import/string-compilation-other-document.html 2/5
+  - eval should successfully import: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/dynamic
+  - setTimeout should successfully import: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/dynamic
+  - the Function constructor should successfully import: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/dynamic
+html/semantics/scripting-1/the-script-element/module/dynamic-import/v8-code-cache.html 0/10
+  - text/javascript: Run #1: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/imports
+  - text/javascript: Run #2: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/imports
+  - text/javascript: Run #3: promise_test: Unhandled rejection with value: object "TypeError: Failed to fetch dynamically imported module: http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/imports
+  - and 7 more
+html/semantics/scripting-1/the-script-element/module/error-and-slow-dependency.html 1/1
+html/semantics/scripting-1/the-script-element/module/error-type-1.html 0/1
+  - network error has higher priority than parse error: assert_equals: expected 3 but got 4
+html/semantics/scripting-1/the-script-element/module/error-type-2.html 0/1
+  - parse error has higher priority than instantiation error: assert_equals: expected (number) 2 but got (string) "unexpected"
+html/semantics/scripting-1/the-script-element/module/error-type-3.html 1/1
+html/semantics/scripting-1/the-script-element/module/errorhandling.html 3/5 [error: Uncaught SyntaxError: invalid export syntax]
+  - IFrame test: 'iframe_parseError_Dependent': assert_equals: Unexpected _errorReported value expected "error" but got "error,error"
+  - IFrame test: 'iframe_parseError_DependentMultiple': assert_equals: Unexpected _errorReported value expected "error,error" but got "error,error,error,error"
+html/semantics/scripting-1/the-script-element/module/evaluation-error-1.html 1/1
+html/semantics/scripting-1/the-script-element/module/evaluation-error-2.html 1/1
+html/semantics/scripting-1/the-script-element/module/evaluation-error-3.html 1/1
+html/semantics/scripting-1/the-script-element/module/evaluation-error-4.html 1/1
+html/semantics/scripting-1/the-script-element/module/evaluation-error-5.html 0/1
+  - Test for the inline module script error that reports wrong line : assert_equals: expected 16 but got 1
+html/semantics/scripting-1/the-script-element/module/execorder.html 6/6
+html/semantics/scripting-1/the-script-element/module/fetch-error-1.html 1/1
+html/semantics/scripting-1/the-script-element/module/fetch-error-2.html 1/1
+html/semantics/scripting-1/the-script-element/module/import-meta/import-meta-resolve-importmap.html 4/4
+html/semantics/scripting-1/the-script-element/module/import-meta/import-meta-resolve-multiple-scripts.html 3/3
+html/semantics/scripting-1/the-script-element/module/import-meta/import-meta-url.html 6/6
+html/semantics/scripting-1/the-script-element/module/import-subgraph-404.html 1/1
+html/semantics/scripting-1/the-script-element/module/imports.html 5/5
+html/semantics/scripting-1/the-script-element/module/inactive-context-import.html 1/1
+html/semantics/scripting-1/the-script-element/module/inline-async-execorder.html 0/1
+  - Inline async module script execution order: assert_array_equals: lengths differ, expected array ["fast", "fast", "fast", "slow", "slow", "slow"] length 6, got ["fast", "fast", "fast", "slow"] length 4
+html/semantics/scripting-1/the-script-element/module/inline-async-inserted-execorder.html 1/1
+html/semantics/scripting-1/the-script-element/module/inline-async-onload.html 1/1
+html/semantics/scripting-1/the-script-element/module/inline-defer-onload.html 1/1
+html/semantics/scripting-1/the-script-element/module/inline-no-async-onload.html 1/1
+html/semantics/scripting-1/the-script-element/module/instantiation-error-1.html 0/1
+  - Test that missing exports lead to SyntaxError events on window and load events on script: assert_array_equals: lengths differ, expected array ["Uncaught SyntaxError: Could not find export 'default' in module 'http://web-platform.test:8000/html/semantics/scripting-1/the-sc'", 1, "Uncaught S
+html/semantics/scripting-1/the-script-element/module/instantiation-error-2.html 0/1
+  - Test that missing exports lead to SyntaxError events on window and load events on script: assert_array_equals: lengths differ, expected array ["Uncaught SyntaxError: Could not find export 'default' in module 'http://web-platform.test:8000/html/semantics/scripting-1/the-sc'", 1, "Uncaught S
+html/semantics/scripting-1/the-script-element/module/instantiation-error-3.html 0/1
+  - Test that unresolvable cycles lead to SyntaxError events on window and load events on script: assert_equals: Log length expected 6 but got 5
+html/semantics/scripting-1/the-script-element/module/instantiation-error-4.html 0/1
+  - Test that loading a graph in which a module is already errored results in an error.: assert_not_equals: Instantiation error objects for different root scripts got disallowed value "Uncaught SyntaxError: Could not find export 'something' in module 'http://web-platform.test:8000/html/se
+html/semantics/scripting-1/the-script-element/module/instantiation-error-5.html 0/1
+  - Test that loading a graph in which a module is already errored results an error.: assert_not_equals: Instantiation error objects for different root scripts got disallowed value "Uncaught SyntaxError: Could not find export 'something' in module 'http://web-platform.test:8000/html/se
+html/semantics/scripting-1/the-script-element/module/instantiation-error-6.html 1/1
+html/semantics/scripting-1/the-script-element/module/instantiation-error-7.html 1/1
+html/semantics/scripting-1/the-script-element/module/instantiation-error-8.html 1/1
+html/semantics/scripting-1/the-script-element/module/integrity.html 3/3
+html/semantics/scripting-1/the-script-element/module/late-namespace-request.html 1/1
+html/semantics/scripting-1/the-script-element/module/late-star-export-request.html 1/1
+html/semantics/scripting-1/the-script-element/module/load-error-events-inline.html 4/8
+  - src, 200, parser-inserted, defer, no async: assert_unreached: Load event should not be fired. Reached unreachable code
+  - src, 200, parser-inserted, no defer, async: assert_unreached: Load event should not be fired. Reached unreachable code
+  - src, 200, not parser-inserted, no defer, no async, no non-blocking: assert_unreached: Load event should not be fired. Reached unreachable code
+  - and 1 more
+html/semantics/scripting-1/the-script-element/module/load-error-events.html 8/8
+html/semantics/scripting-1/the-script-element/module/module-import-referrer-base-url.html 1/2
+  - Static imports from inline modules in a document with a base URL override: assert_equals: Referrer should be the inline module script's base URL expected "http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/resources/" but got "http://web-platf
+html/semantics/scripting-1/the-script-element/module/module-import-referrer.html 2/4
+  - Static imports from external modules: assert_equals: Referrer should be the importer module URL expected "http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/module-import-referrer.js" but got "http://web-pl
+  - Dynamic imports from external modules: assert_equals: Referrer should be the document URL expected "http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/module-import-referrer.js" but got "http://web-platform.
+html/semantics/scripting-1/the-script-element/module/module-in-xhtml.xhtml 1/1
+html/semantics/scripting-1/the-script-element/module/module-vs-script-1.html 1/1
+html/semantics/scripting-1/the-script-element/module/module-vs-script-2.html 1/1
+html/semantics/scripting-1/the-script-element/module/modulepreload-cross-origin-referrerpolicy.sub.html 7/7
+html/semantics/scripting-1/the-script-element/module/modulepreload-inline-referrerpolicy.html 0/1
+  - Inline modulepreload elements should respect the referrerpolicy attribute: assert_equals: Modulepreload with no referrerpolicy should use expected referrer expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/html/semantics/scripting-1/the-script-
+html/semantics/scripting-1/the-script-element/module/modulepreload-referrer-check.html 1/1
+html/semantics/scripting-1/the-script-element/module/modulepreload-referrerpolicy.html 4/7
+  - Modulepreload with no-referrer policy should not send referrer: assert_equals: Modulepreload with no-referrer policy should not send referrer expected "" but got "http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/modulepreload-refe
+  - Modulepreload with origin policy should send origin-only referrer: assert_equals: Modulepreload with origin policy should send origin-only referrer expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/html/semantics/scripting-1/the-script-
+  - Modulepreload with strict-origin policy should send origin-only referrer: assert_equals: Modulepreload with strict-origin policy should send origin-only referrer expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/html/semantics/scripting-1/the-
+html/semantics/scripting-1/the-script-element/module/nested-imports.html 1/1
+html/semantics/scripting-1/the-script-element/module/nomodule-attribute.html 1/1
+html/semantics/scripting-1/the-script-element/module/referrer-no-referrer.sub.html 0/6
+  - Importing a same-origin top-level script with the no-referrer policy.: assert_equals: Referrer should not be sent for the same-origin top-level script. expected "" but got "http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/referrer-no-ref
+  - Importing a remote-origin top-level script with the no-referrer policy.: assert_equals: Referrer should not be sent for the remote-origin top-level script. expected "" but got "http://web-platform.test:8000/"
+  - Importing a same-origin descendant script from a same-origin top-level script with the no-referrer policy.: assert_equals: Referrer should not be sent for the same-origin descendant script. expected "" but got "http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/referrer-no-re
+  - and 3 more
+html/semantics/scripting-1/the-script-element/module/referrer-origin-when-cross-origin.sub.html 3/6
+  - Importing a same-origin descendant script from a same-origin top-level script with the origin-when-cross-origin policy.: assert_equals: Full referrer should be sent for same-origin descendant scriptimported by same-origin top-level script. expected "http://web-platform.test:8000/html/semantics/scripting-1/the-script-ele
+  - Importing a remote-origin descendant script from a remote-origin top-level script with the origin-when-cross-origin policy.: assert_equals: Full referrer should be sent for the remote-origin descendant script imported from a remote-origin top-level script. expected "http://www1.web-platform.test:8000/html/semantics/scriptin
+  - Importing a same-origin descendant script from a remote-origin top-level script with the origin-when-cross-origin policy.: assert_equals: Referrer should be stripped to the origin for the same-origin descendant script imported by remote-origin top-level script. expected "http://www1.web-platform.test:8000/" but got "http:
+html/semantics/scripting-1/the-script-element/module/referrer-origin.sub.html 2/6
+  - Importing a same-origin top-level script with the origin policy.: assert_equals: Referrer should be sent for the same-origin top-level script. expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/html/semantics/scripting-1/the-script-elem
+  - Importing a same-origin descendant script from a same-origin top-level script with the origin policy.: assert_equals: Referrer should be sent for the same-origin descendant script. expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/html/semantics/scripting-1/the-script-ele
+  - Importing a remote-origin descendant script from a remote-origin top-level script with the origin policy.: assert_equals: Referrer should be sent for the remote-origin descendant script. expected "http://www1.web-platform.test:8000/" but got "http://web-platform.test:8000/"
+  - and 1 more
+html/semantics/scripting-1/the-script-element/module/referrer-policy-for-descendants.sub.html 1/9
+  - Parent module delivered with `no-referrer-when-downgrade` policy importing a same-origin descendant script.: assert_equals: Descendant referrer should be the parent's full URL. expected "http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/resources/import-referrer-checker.sub.j
+  - Parent module delivered with `origin` policy importing a same-origin descendant script.: assert_equals: Descendant referrer should be the parent's origin. expected "http://web-platform.test:8000/" but got "http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/
+  - Parent module delivered with `same-origin` policy importing a same-origin descendant script.: assert_equals: Descendant referrer should be the parent's full URL. expected "http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/resources/import-referrer-checker.sub.j
+  - and 5 more
+html/semantics/scripting-1/the-script-element/module/referrer-same-origin.sub.html 1/6
+  - Importing a remote-origin top-level script with the same-origin policy.: assert_equals: Referrer should not be sent for the remote-origin top-level script. expected "" but got "http://web-platform.test:8000/"
+  - Importing a same-origin descendant script from a same-origin top-level script with the same-origin policy.: assert_equals: Referrer should be sent for the same-origin descendant script. expected "http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/resources/import-referrer-che
+  - Importing a remote-origin descendant script from a same-origin top-level script with the same-origin policy.: assert_equals: Referrer should not be sent for the remote-origin descendant script. expected "" but got "http://web-platform.test:8000/"
+  - and 2 more
+html/semantics/scripting-1/the-script-element/module/referrer-strict-policies.sub.html 0/1
+  - The strict-* referrer policies compare the trustworthiness of a request's referrer string against its URL: assert_equals: A document with the strict-origin referrer policy served over HTTP, imports an module script over HTTP, that imports a descendant script over HTTP. The request for the descendant script
+html/semantics/scripting-1/the-script-element/module/referrer-unsafe-url.sub.html 1/6
+  - Importing a remote-origin top-level script with the unsafe-url policy.: assert_equals: Referrer should be sent for the remote-origin top-level script. expected "http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/referrer-unsafe-url.sub.html
+  - Importing a same-origin descendant script from a same-origin top-level script with the unsafe-url policy.: assert_equals: Referrer should be sent for the same-origin descendant script. expected "http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/resources/import-referrer-che
+  - Importing a remote-origin descendant script from a same-origin top-level script with the unsafe-url policy.: assert_equals: Referrer should be sent for the remote-origin descendant script. expected "http://web-platform.test:8000/html/semantics/scripting-1/the-script-element/module/resources/import-remote-ori
+  - and 2 more
+html/semantics/scripting-1/the-script-element/module/script-for-event.html 18/18
+html/semantics/scripting-1/the-script-element/module/shared-dependency-repeated-import.https.html 0/1
+  - Module shared dependency import: assert_equals: Shared dependency should be requested only once expected "1" but got "0"
+html/semantics/scripting-1/the-script-element/module/single-evaluation-1.html 1/1
+html/semantics/scripting-1/the-script-element/module/single-evaluation-2.html 1/1
+html/semantics/scripting-1/the-script-element/module/slow-cycle.html 1/1
+html/semantics/scripting-1/the-script-element/module/specifier-error.html 0/1
+  - Test that invalid module specifier leads to TypeError on window.: assert_equals: expected 1 but got 2
+html/semantics/scripting-1/the-script-element/module/top-level-await/sibling-imports-not-blocked.any.html 2/2
+html/semantics/scripting-1/the-script-element/module/top-level-await/sibling-imports-not-blocked.any.worker.html 2/2
+html/semantics/scripting-1/the-script-element/module/type.html 3/6
+  - type="module ": assert_unreached: Unexpectedly evaluated Reached unreachable code
+  - type=" module": assert_unreached: Unexpectedly evaluated Reached unreachable code
+  - type=" module ": assert_unreached: Unexpectedly evaluated Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents-during-evaluation.html 1/1
+html/semantics/scripting-1/the-script-element/moving-between-documents/after-prepare-createHTMLDocument-fetch-error-external-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/after-prepare-createHTMLDocument-fetch-error-external-module.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/after-prepare-createHTMLDocument-parse-error-external-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/after-prepare-createHTMLDocument-parse-error-external-module.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/after-prepare-createHTMLDocument-success-external-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/after-prepare-createHTMLDocument-success-external-module.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/after-prepare-iframe-fetch-error-external-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/after-prepare-iframe-fetch-error-external-module.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/after-prepare-iframe-parse-error-external-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/after-prepare-iframe-parse-error-external-module.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/after-prepare-iframe-parse-error-inline-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/after-prepare-iframe-success-external-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/after-prepare-iframe-success-external-module.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/after-prepare-iframe-success-inline-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-createHTMLDocument-fetch-error-external-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-createHTMLDocument-fetch-error-external-module.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-createHTMLDocument-parse-error-external-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-createHTMLDocument-parse-error-external-module.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-createHTMLDocument-parse-error-inline-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-createHTMLDocument-parse-error-inline-module.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-createHTMLDocument-success-empty-src-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-createHTMLDocument-success-empty-src-module.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-createHTMLDocument-success-external-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-createHTMLDocument-success-external-module.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-createHTMLDocument-success-inline-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-createHTMLDocument-success-inline-module.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-iframe-fetch-error-external-classic.html 4/5
+  - <script> error: Move fetch-error external classic script to iframe before-prepare: assert_unreached: Script error event fired unexpectedly Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-iframe-fetch-error-external-module.html 4/5
+  - <script> error: Move fetch-error external module script to iframe before-prepare: assert_unreached: Script error event fired unexpectedly Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-iframe-parse-error-external-classic.html 3/5
+  - <script> load: Move parse-error external classic script to iframe before-prepare: assert_unreached: Script load event fired unexpectedly Reached unreachable code
+  - window error: Move parse-error external classic script to iframe before-prepare: assert_unreached: Window error event shouldn't fired on destination window Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-iframe-parse-error-external-module.html 3/5
+  - <script> error: Move parse-error external module script to iframe before-prepare: assert_unreached: Script error event fired unexpectedly Reached unreachable code
+  - window error: Move parse-error external module script to iframe before-prepare: assert_unreached: Window error event shouldn't fired on destination window Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-iframe-parse-error-inline-classic.html 4/5
+  - window error: Move parse-error inline classic script to iframe before-prepare: assert_unreached: Window error event shouldn't fired on destination window Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-iframe-parse-error-inline-module.html 3/5
+  - <script> error: Move parse-error inline module script to iframe before-prepare: assert_unreached: Script error event fired unexpectedly Reached unreachable code
+  - window error: Move parse-error inline module script to iframe before-prepare: assert_unreached: Window error event shouldn't fired on destination window Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-iframe-success-empty-src-classic.html 4/5
+  - <script> error: Move success empty-src classic script to iframe before-prepare: assert_unreached: Script error event fired unexpectedly Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-iframe-success-empty-src-module.html 4/5
+  - <script> error: Move success empty-src module script to iframe before-prepare: assert_unreached: Script error event fired unexpectedly Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-iframe-success-external-classic.html 3/5
+  - Eval: Move success external classic script to iframe before-prepare: assert_false: The script must not have executed in destination window expected false got "executed"
+  - <script> load: Move success external classic script to iframe before-prepare: assert_unreached: Script load event fired unexpectedly Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-iframe-success-external-module.html 3/5
+  - Eval: Move success external module script to iframe before-prepare: assert_false: The script must not have executed in destination window expected false got "executed"
+  - <script> load: Move success external module script to iframe before-prepare: assert_unreached: Script load event fired unexpectedly Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-iframe-success-inline-classic.html 4/5
+  - Eval: Move success inline classic script to iframe before-prepare: assert_false: The script must not have executed in destination window expected false got "executed"
+html/semantics/scripting-1/the-script-element/moving-between-documents/before-prepare-iframe-success-inline-module.html 3/5
+  - Eval: Move success inline module script to iframe before-prepare: assert_false: The script must not have executed in destination window expected false got "executed"
+  - <script> load: Move success inline module script to iframe before-prepare: assert_unreached: Script load event fired unexpectedly Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents/move-back-createHTMLDocument-fetch-error-external-classic.html 4/5
+  - <script> error: Move fetch-error external classic script to createHTMLDocument move-back: assert_unreached: Script error event fired unexpectedly Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents/move-back-createHTMLDocument-fetch-error-external-module.html 4/5
+  - <script> error: Move fetch-error external module script to createHTMLDocument move-back: assert_unreached: Script error event fired unexpectedly Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents/move-back-createHTMLDocument-parse-error-external-classic.html 3/5
+  - <script> load: Move parse-error external classic script to createHTMLDocument move-back: assert_unreached: Script load event fired unexpectedly Reached unreachable code
+  - window error: Move parse-error external classic script to createHTMLDocument move-back: assert_unreached: Window error event shouldn't fired on source window Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents/move-back-createHTMLDocument-parse-error-external-module.html 3/5
+  - <script> error: Move parse-error external module script to createHTMLDocument move-back: assert_unreached: Script error event fired unexpectedly Reached unreachable code
+  - window error: Move parse-error external module script to createHTMLDocument move-back: assert_unreached: Window error event shouldn't fired on source window Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents/move-back-createHTMLDocument-success-external-classic.html 3/5
+  - Eval: Move success external classic script to createHTMLDocument move-back: assert_false: The script must not have executed in source window expected false got "executed"
+  - <script> load: Move success external classic script to createHTMLDocument move-back: assert_unreached: Script load event fired unexpectedly Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents/move-back-createHTMLDocument-success-external-module.html 3/5
+  - Eval: Move success external module script to createHTMLDocument move-back: assert_false: The script must not have executed in source window expected false got "executed"
+  - <script> load: Move success external module script to createHTMLDocument move-back: assert_unreached: Script load event fired unexpectedly Reached unreachable code
+html/semantics/scripting-1/the-script-element/moving-between-documents/move-back-iframe-fetch-error-external-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/move-back-iframe-fetch-error-external-module.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/move-back-iframe-parse-error-external-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/move-back-iframe-parse-error-external-module.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/move-back-iframe-parse-error-inline-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/move-back-iframe-success-external-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/move-back-iframe-success-external-module.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/move-back-iframe-success-inline-classic.html 5/5
+html/semantics/scripting-1/the-script-element/moving-between-documents/ordering/delay-load-event-1.html 2/2
+html/semantics/scripting-1/the-script-element/moving-between-documents/ordering/delay-load-event-2.html 2/2
+html/semantics/scripting-1/the-script-element/moving-between-documents/ordering/in-order.html 1/1
+html/semantics/scripting-1/the-script-element/moving-between-documents/ordering/parser-blocking.html 1/1
+html/semantics/scripting-1/the-script-element/muted-errors.sub.html 1/7
+  - Errors for cross-origin script should be muted: assert_equals: expected "Script error." but got "Uncaught fox"
+  - Errors for cross-origin script should be muted even if the script is once loaded as same-origin: assert_equals: expected "Script error." but got "Uncaught fox"
+  - Errors for same-origin scripts redirected to a cross-origin url and redirected back to same-origin should be muted: assert_equals: expected "Script error." but got "Uncaught fox"
+  - and 3 more
+html/semantics/scripting-1/the-script-element/nomodule-reflect.html 10/10
+html/semantics/scripting-1/the-script-element/nomodule-set-on-async-classic-script.html 2/2
+html/semantics/scripting-1/the-script-element/nomodule-set-on-external-module-script.html 1/1
+html/semantics/scripting-1/the-script-element/nomodule-set-on-inline-classic-scripts.html 4/4
+html/semantics/scripting-1/the-script-element/nomodule-set-on-inline-module-script.html 1/1
+html/semantics/scripting-1/the-script-element/nomodule-set-on-synchronously-loaded-classic-scripts.html 2/2
+html/semantics/scripting-1/the-script-element/promise-reject-and-remove.html 1/1
+html/semantics/scripting-1/the-script-element/remove-src-attr-prepare-a-script.html 1/1
+html/semantics/scripting-1/the-script-element/script-charset-01.html 6/6
+html/semantics/scripting-1/the-script-element/script-charset-02.html 3/3
+html/semantics/scripting-1/the-script-element/script-charset-03.html 0/1
+  - Script changing @charset: assert_equals: expected "śćążź" but got "\ufffd湿\ufffd"
+html/semantics/scripting-1/the-script-element/script-crossorigin-network.sub.html 7/8
+  - cross-origin use-credentials mixed case: assert_true: credentials included (credentialsMode include) expected true got false
+html/semantics/scripting-1/the-script-element/script-crossorigin.html 1/1
+html/semantics/scripting-1/the-script-element/script-defer-xhtml.xhtml 1/1
+html/semantics/scripting-1/the-script-element/script-defer.html 1/1
+html/semantics/scripting-1/the-script-element/script-error-status-fires-error.html 2/2
+html/semantics/scripting-1/the-script-element/script-for-event-xhtml.xhtml 0/1
+  - Scripts with for and event attributes should not run.: assert_false: Script was unexpectedly run. expected false got true
+html/semantics/scripting-1/the-script-element/script-for-event.html 5/18
+  - Script 0: assert_equals: script for="wİndow" event="onload" expected false but got true
+  - Script 1: assert_equals: script for="window" event="onload x" expected false but got true
+  - Script 2: assert_equals: script for="window" event="onload(x" expected false but got true
+  - and 10 more
+html/semantics/scripting-1/the-script-element/script-noembed-noframes-iframe.xhtml 0/0 [error: Uncaught TypeError: not a function]
+html/semantics/scripting-1/the-script-element/script-not-executed-after-shutdown.html 1/1
+html/semantics/scripting-1/the-script-element/script-not-found-not-executed.html 2/2
+html/semantics/scripting-1/the-script-element/script-onerror-insertion-point-1.html 0/1
+  - Test that the insertion point is defined in the error event of a parser-inserted script that actually started a fetch (but just had it fail).: assert_equals: expected "Some text" but got "Some "
+html/semantics/scripting-1/the-script-element/script-onerror-insertion-point-2.html 1/1
+html/semantics/scripting-1/the-script-element/script-onload-insertion-point.html 0/1
+  - Test that the insertion point is defined in the load event of a parser-inserted script.: assert_equals: expected "Some text" but got "Some te\n"
+html/semantics/scripting-1/the-script-element/script-onload-string.html 1/1
+html/semantics/scripting-1/the-script-element/script-referrerpolicy-idl.html 1/1
+html/semantics/scripting-1/the-script-element/script-supports.html 5/5
+html/semantics/scripting-1/the-script-element/script-text-modifications-csp.html 1/1
+html/semantics/scripting-1/the-script-element/script-text-modifications.html 1/1
+html/semantics/scripting-1/the-script-element/script-text-xhtml.xhtml 1/1
+html/semantics/scripting-1/the-script-element/script-text.html 6/6
+html/semantics/scripting-1/the-script-element/script-type-and-language-empty.html 4/4
+html/semantics/scripting-1/the-script-element/script-type-and-language-js-svg.svg 283/456
+  - Script should run with language=" ": assert_equals: expected true but got false
+  - Script should run with language="javascript1.6": assert_equals: expected true but got false
+  - Script should run with language="javascript1.7": assert_equals: expected true but got false
+  - and 170 more
+html/semantics/scripting-1/the-script-element/script-type-and-language-js-xhtml.xhtml 456/456
+html/semantics/scripting-1/the-script-element/script-type-and-language-js.html 456/456
+html/semantics/scripting-1/the-script-element/script-type-and-language-with-params.html 3/3
+html/semantics/scripting-1/the-script-element/script-type-whitespace.html 1/5
+  - Script shouldn't run with type="text/javascript&#x000B;" (parser-inserted): assert_false: expected false got true
+  - Script shouldn't run with type="text/javascript&#x00A0;" (parser-inserted): assert_false: expected false got true
+  - Script shouldn't run with type="text/javascript&#x1680;" (parser-inserted): assert_false: expected false got true
+  - and 1 more
+html/semantics/scripting-1/the-script-element/scripting-enabled.html 1/1
+html/semantics/scripting-1/the-script-element/src-empty-or-invalid-error-event-queued.html 4/4
+html/semantics/scripting-1/the-script-element/svg-script-fragment-parsed-not-executed-on-clone.html 2/4
+  - A fragment-parsed SVG <script> does not execute when cloned into the document: assert_equals: Cloned fragment-parsed SVG script must not execute when inserted expected (undefined) undefined but got (boolean) true
+  - Deep-cloning a subtree containing a fragment-parsed SVG <script> does not execute it: assert_equals: Deep-cloned subtree containing a fragment-parsed SVG script must not execute expected (undefined) undefined but got (boolean) true
+html/semantics/scripting-1/the-script-element/text-module/charset-2.html 0/0 [error: Uncaught SyntaxError: unexpected character]
+html/semantics/scripting-1/the-script-element/text-module/charset-bom.any.html 0/3
+  - UTF-8 BOM should be stripped when decoding text module script: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - UTF-16BE with BOM should be parsed as UTF-8: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - UTF-16LE with BOM should be parsed as UTF-8: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+html/semantics/scripting-1/the-script-element/text-module/charset-bom.any.worker.html 0/3
+  - UTF-8 BOM should be stripped when decoding text module script: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - UTF-16BE with BOM should be parsed as UTF-8: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - UTF-16LE with BOM should be parsed as UTF-8: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+html/semantics/scripting-1/the-script-element/text-module/charset.html 0/0 [error: Uncaught SyntaxError: expecting ';']
+html/semantics/scripting-1/the-script-element/text-module/cors-crossorigin-requests.html 1/2
+  - Imported text module, cross-origin with CORS: assert_equals: Unexpected _log value expected "imported text: text file\n" but got "SyntaxError"
+html/semantics/scripting-1/the-script-element/text-module/credentials.sub.html 0/1
+  - Text Modules should be loaded with or without the credentials based on the same-origin-ness and the crossOrigin attribute: assert_equals: Descendant text modules should be loaded with the credentials when the crossOrigin attribute is not specified and the target is same-origin expected (string) "request had cookies" but g
+html/semantics/scripting-1/the-script-element/text-module/http-accept-header.sub.html 0/0 [error: Uncaught SyntaxError: unexpected token in expression: '*']
+html/semantics/scripting-1/the-script-element/text-module/ignore-content-type.any.html 0/106
+  - Import of a text module with MIME type  should succeed: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - Import of a text module with MIME type text should succeed: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - Import of a text module with MIME type text/plain should succeed: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - and 103 more
+html/semantics/scripting-1/the-script-element/text-module/ignore-content-type.any.worker.html 0/106
+  - Import of a text module with MIME type  should succeed: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - Import of a text module with MIME type text should succeed: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - Import of a text module with MIME type text/plain should succeed: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - and 103 more
+html/semantics/scripting-1/the-script-element/text-module/ignore-extension.any.html 0/4
+  - Extension: file: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - Extension: file.js: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - Extension: file.json: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - and 1 more
+html/semantics/scripting-1/the-script-element/text-module/ignore-extension.any.worker.html 0/4
+  - Extension: file: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - Extension: file.js: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - Extension: file.json: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - and 1 more
+html/semantics/scripting-1/the-script-element/text-module/integrity.html 0/0 [error: Uncaught SyntaxError: expecting ';']
+html/semantics/scripting-1/the-script-element/text-module/large-import.window.html 0/1
+  - Importing a large text module: promise_test: Unhandled rejection with value: object "ReferenceError: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx is not defined"
+html/semantics/scripting-1/the-script-element/text-module/load-error-events.html 4/8 [error: Uncaught SyntaxError: expecting ';']
+  - inline, 200, parser-inserted: assert_unreached: Error event should not be fired. Reached unreachable code
+  - src, 200, parser-inserted: assert_unreached: Error event should not be fired. Reached unreachable code
+  - src, 200, not parser-inserted: assert_unreached: Error event should not be fired. Reached unreachable code
+  - and 1 more
+html/semantics/scripting-1/the-script-element/text-module/module.html 0/1 [error: Uncaught SyntaxError: expecting ';']
+  - Text modules: assert_unreached: [object Event] Reached unreachable code
+html/semantics/scripting-1/the-script-element/text-module/referrer-policies.sub.html 0/0 [error: Uncaught SyntaxError: unexpected token in expression: '']
+html/semantics/scripting-1/the-script-element/text-module/repeated-imports.any.html 1/7
+  - Importing a specifier that previously failed due to an incorrect type attribute can succeed if the correct attribute is later given: promise_rejects_js: Dynamic import of a text module without a type attribute should fail function "function() { throw e; }" threw object "SyntaxError: expecting ';'" ("SyntaxError") expected instance 
+  - Importing a specifier that previously succeeded with the correct type attribute should fail if the incorrect attribute is later given: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - Two modules of different type with the same specifier can load if the server changes its responses (first text, then JS): promise_test: Unhandled rejection with value: object "ReferenceError: hello is not defined"
+  - and 3 more
+html/semantics/scripting-1/the-script-element/text-module/repeated-imports.any.worker.html 1/7
+  - Importing a specifier that previously failed due to an incorrect type attribute can succeed if the correct attribute is later given: promise_rejects_js: Dynamic import of a text module without a type attribute should fail function "function() { throw e; }" threw object "SyntaxError: expecting ';'" ("SyntaxError") expected instance 
+  - Importing a specifier that previously succeeded with the correct type attribute should fail if the incorrect attribute is later given: promise_test: Unhandled rejection with value: object "SyntaxError: expecting ';'"
+  - Two modules of different type with the same specifier can load if the server changes its responses (first text, then JS): promise_test: Unhandled rejection with value: object "ReferenceError: hello is not defined"
+  - and 3 more
+html/semantics/scripting-1/the-script-element/text-module/script-element-json-src.html 1/1 [error: Uncaught SyntaxError: expecting ';']
+html/semantics/scripting-1/the-script-element/text-module/service-worker-test.https.html 0/3
+  - Javascript importing text module should load within the context of a service worker: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'register' of undefined"
+  - Trying to register a service worker with a top-level text module should fail: cannot read property 'register' of undefined
+  - Text module dynamic import should not load within the context of a service worker: promise_test: Unhandled rejection with value: object "TypeError: cannot read property 'register' of undefined"
+html/semantics/scripting-1/the-template-element/additions-to-parsing-xhtml-documents/node-document.html 0/3 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - Parsing XHTML: Node's node document must be set to that of the element to which it will be appended. Test empty template: newXHTMLDocument is not defined
+  - Parsing XHTML: Node's node document must be set to that of the element to which it will be appended. Test not empty template: newXHTMLDocument is not defined
+  - Parsing XHTML: Node's node document must be set to that of the element to which it will be appended. Test nested templates: newXHTMLDocument is not defined
+html/semantics/scripting-1/the-template-element/additions-to-parsing-xhtml-documents/tag-name.xhtml 1/1
+html/semantics/scripting-1/the-template-element/additions-to-parsing-xhtml-documents/template-child-nodes.html 0/2 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - Child nodes of template element in XHTML documents must be appended to template content: newXHTMLDocument is not defined
+  - Child nodes of nested template element in XHTML documents must be appended to template content: newXHTMLDocument is not defined
+html/semantics/scripting-1/the-template-element/additions-to-serializing-xhtml-documents/outerhtml.html 0/3
+  - Template contents should be serialized instead of template element if serializing template element: newXHTMLDocument is not defined
+  - Template contents should be serialized instead of template element if serializing template element. Test nested template: newXHTMLDocument is not defined
+  - Template contents should be serialized instead of template element if serializing template element. Test serializing whole document: newXHTMLDocument is not defined
+html/semantics/scripting-1/the-template-element/additions-to-the-steps-to-clone-a-node/template-clone-children.html 0/3
+  - Clone template node. Test call to cloneNode(true): newHTMLDocument is not defined
+  - Clone template node. Test call to cloneNode() with the default parameter (false by default): newHTMLDocument is not defined
+  - Clone template node. Test call to cloneNode(false): newHTMLDocument is not defined
+html/semantics/scripting-1/the-template-element/additions-to-the-steps-to-clone-a-node/templates-copy-document-owner.html 0/4 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - ownerDocument of cloned template content is set to template content owner. Test cloning with children: newHTMLDocument is not defined
+  - ownerDocument of cloned template content is set to template content owner. Test cloning without children: newHTMLDocument is not defined
+  - ownerDocument of cloned template content is set to template content owner. Test cloneNode() with no arguments (false by default): newHTMLDocument is not defined
+  - and 1 more
+html/semantics/scripting-1/the-template-element/definitions/template-contents-owner-document-type.html 0/0 [error: Uncaught ReferenceError: testInIFrame is not defined]
+html/semantics/scripting-1/the-template-element/definitions/template-contents-owner-test-001.html 0/2
+  - Test the template contents owner document when enclosing document has no browsing content. Template element is created by createElement(): newHTMLDocument is not defined
+  - Test the template contents owner document when enclosing document has no browsing content. Template element is created by innerHTML: newHTMLDocument is not defined
+html/semantics/scripting-1/the-template-element/definitions/template-contents-owner-test-002.html 0/0 [error: Uncaught ReferenceError: testInIFrame is not defined]
+html/semantics/scripting-1/the-template-element/definitions/template-contents.html 0/5 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - The template contents must be a DocumentFragment (empty template): newHTMLDocument is not defined
+  - The template contents must be a DocumentFragment (non empty template): newHTMLDocument is not defined
+  - The template contents must be a DocumentFragment (non empty template containing div which is an Element instance): newHTMLDocument is not defined
+  - and 2 more
+html/semantics/scripting-1/the-template-element/innerhtml-on-templates/innerhtml.html 0/3 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - innerHTML of template element replaces all referenced by the content attribute: newHTMLDocument is not defined
+  - innerHTML of template element replaces all referenced by the content attribute. Test empty HTML string: newHTMLDocument is not defined
+  - innerHTML of template element replaces all referenced by the content attribute. Test nested template: newHTMLDocument is not defined
+html/semantics/scripting-1/the-template-element/reflect-html-for.html 403/403
+html/semantics/scripting-1/the-template-element/serializing-html-templates/outerhtml.html 0/3
+  - Template contents should be serialized instead of template element if serializing template element: newHTMLDocument is not defined
+  - Template contents should be serialized instead of template element if serializing template element. Test nested template: newHTMLDocument is not defined
+  - Template contents should be serialized instead of template element if serializing template element. Test serializing whole document: newHTMLDocument is not defined
+html/semantics/scripting-1/the-template-element/template-element/content-attribute.html 0/5 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - Content attribute of template element is read-only. Test empty template: newHTMLDocument is not defined
+  - Content attribute of template element is read-only. Test not empty template populated by appendchild(): newHTMLDocument is not defined
+  - Content attribute of template element is read-only. Test not empty template populated by innerHTML: newHTMLDocument is not defined
+  - and 2 more
+html/semantics/scripting-1/the-template-element/template-element/node-document-changes.html 0/3 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - Changing of template element's node document. Test that ownerDocument of an empty template and its content changes: newHTMLDocument is not defined
+  - Changing of template element's node document. Test that ownerDocument of a not empty template and its content changes: newHTMLDocument is not defined
+  - Changing of template element's node document. Test that ownerDocument of nested template and its content changes: newHTMLDocument is not defined
+html/semantics/scripting-1/the-template-element/template-element/template-as-a-descendant.html 0/0 [error: Uncaught ReferenceError: newHTMLDocument is not defined]
+html/semantics/scripting-1/the-template-element/template-element/template-content-hierarcy.html 2/3
+  - Template content should throw exception when its ancestor in a different document but connected via host is being append.: assert_equals: expected Document node with 2 children but got Document node with 0 children
+html/semantics/scripting-1/the-template-element/template-element/template-content-node-document.html 0/2 [error: Uncaught ReferenceError: testInIFrame is not defined]
+  - Node document of the template content attribute must be template contents owner. Nested template element created by createElement: newHTMLDocument is not defined
+  - Node document of the template content attribute must be template contents owner. Nested template element created by innerHTML: newHTMLDocument is not defined
+html/semantics/scripting-1/the-template-element/template-element/template-content.html 0/0 [error: Uncaught ReferenceError: HTML5_ELEMENTS is not defined]
+html/semantics/scripting-1/the-template-element/template-element/template-descendant-body.html 0/0 [error: Uncaught ReferenceError: testInIFrame is not defined]
+html/semantics/scripting-1/the-template-element/template-element/template-descendant-frameset.html 0/0 [error: Uncaught ReferenceError: testInIFrame is not defined]
+html/semantics/scripting-1/the-template-element/template-element/template-descendant-head.html 0/0 [error: Uncaught ReferenceError: testInIFrame is not defined]
+html/semantics/scripting-1/the-template-element/template-for/chained-streaming-templates-with-custom-element.html 0/1
+  - Chained streaming templates and OwnerDocument: assert_true: Custom element constructor should run expected true got undefined
+html/semantics/scripting-1/the-template-element/template-for/stream-append-has-invalidation.html 0/1
+  - :has() invalidation when streaming <template for>: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+html/semantics/scripting-1/the-template-element/template-for/stream-append-positional-pseudo-class-invalidation.html 0/1
+  - Positional pseudo-class invalidation when streaming <template for>: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+html/semantics/scripting-1/the-template-element/template-for/stream-append-with-template-for.html 0/1
+  - streamAppendHTMLUnsafe applies <template for>: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+html/semantics/scripting-1/the-template-element/template-for/stream-head-scope.html 0/13
+  - streamHTMLUnsafe targeting body does not patch markers in head: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - streamHTMLUnsafe targeting body patches markers in body without touching head: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - streamAppendHTMLUnsafe targeting body does not patch markers in head: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 10 more
+html/semantics/scripting-1/the-template-element/template-for/template-for-adopt-node.html 0/3
+  - Adopting a detached container from createHTMLDocument preserves its patch markers: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Adopting a detached container from an iframe preserves its patch markers: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Moving a container from createHTMLDocument into the document preserves its patch markers: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+html/semantics/scripting-1/the-template-element/template-for/template-for-adoption-agency-moved-target.html 0/1
+  - adoption agency does not re-insert an element into the patch target it contains: assert_equals: #t is not in the document expected null but got Element node <div id="t"><?marker name="x"?></div>
+html/semantics/scripting-1/the-template-element/template-for/template-for-append-element.html 0/1
+  - <template for> appending element: assert_equals: expected "Some<span> </span><span>content</span>" but got "Some<?start name=\"p\"?>"
+html/semantics/scripting-1/the-template-element/template-for/template-for-append-text-and-element.html 0/1
+  - <template for> with text: assert_equals: expected "Some content" but got "Some"
+html/semantics/scripting-1/the-template-element/template-for/template-for-append-to-head.html 0/1
+  - HTML partial updates - append to head: assert_equals: expected (string) "added" but got (undefined) undefined
+html/semantics/scripting-1/the-template-element/template-for/template-for-body-scope.html 6/8
+  - appendHTMLUnsafe on the document's body does not patch markers in head: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - innerHTML on a detached body patches markers within the fragment: assert_equals: expected "<div>new</div>" but got "<div><?start name=\"x\"?>old<?end ?></div><template for=\"x\">new</template>"
+html/semantics/scripting-1/the-template-element/template-for/template-for-case-sensitive-dom-inserted.html 0/1
+  - marker/end/start PI targets are parsed as lower case, but attributes are case-sensitive: assert_equals: expected "<?Start name=\"a\"?><?End ?><?MARKER name=\"b\"?><?marKER name=\"c\"?><?marker Name=\"z\"?>def" but got "<?Start name=\"a\"?><?End ?><?MARKER name=\"b\"?><?marKER name=\"c\"?>
+html/semantics/scripting-1/the-template-element/template-for/template-for-case-sensitive.html 0/1
+  - marker/end/start PI targets, attributes and their values are case-sensitive: assert_equals: expected "Ef" but got ""
+html/semantics/scripting-1/the-template-element/template-for/template-for-complexity.html 1/3
+  - Document-level <template for> lookup across a large DOM should not be O(n^2): assert_equals: All 8000 matched placeholders should be patched without timing out expected 8000 but got 0
+  - Fragment <template for> lookup via setHTMLUnsafe across a large DOM should not be O(n^2): assert_equals: All 5000 fragment placeholders should be patched without timing out expected 5000 but got 0
+html/semantics/scripting-1/the-template-element/template-for/template-for-cross-document-dynamic-markup-insertion.html 0/17
+  - document.open() on scope's node document throws InvalidStateError in pagehide when patch target moved to another document: cannot read property 'contentWindow' of null
+  - document.open() throws InvalidStateError on scope's node document (and not the initial document) during streamAppendHTMLUnsafe() after cross-document : promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - document.write() on scope's node document throws InvalidStateError in pagehide when patch target moved to another document: cannot read property 'contentWindow' of null
+  - and 14 more
+html/semantics/scripting-1/the-template-element/template-for/template-for-cross-document-pagehide-parser-document.html 0/5
+  - document.open() on parser's Document throws InvalidStateError in pagehide when patch target moved to another document: cannot read property 'contentWindow' of null
+  - document.write() on parser's Document throws InvalidStateError in pagehide when patch target moved to another document: cannot read property 'contentWindow' of null
+  - document.writeln() on parser's Document throws InvalidStateError in pagehide when patch target moved to another document: cannot read property 'contentWindow' of null
+  - and 2 more
+html/semantics/scripting-1/the-template-element/template-for/template-for-duplicate-scope-and-mutations.html 0/6
+  - Out-of-scope marker with duplicate name does not shadow an in-scope marker: assert_equals: expected "inside-new" but got "inside-old"
+  - Reordering duplicate markers before <template for> patches the new first marker in tree order: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - Mutating marker PI data updates <template for> target resolution: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+html/semantics/scripting-1/the-template-element/template-for/template-for-empty-hash.html 0/1
+  - empty hash matches marker without name attribute: assert_equals: expected "ab" but got ""
+html/semantics/scripting-1/the-template-element/template-for/template-for-empty.html 0/1
+  - A template with an empty for attribute is ignored and attached to the DOM: assert_equals: sanity check: <template for> is supported expected "New" but got "Old"
+html/semantics/scripting-1/the-template-element/template-for/template-for-eof.html 0/1
+  - EOF should finalize patching: assert_equals: expected "New content" but got "Old content"
+html/semantics/scripting-1/the-template-element/template-for/template-for-foster-parenting.html 0/6
+  - Foster parenting inside <template for> keeps content in the target (iframe): assert_equals: markers should be removed expected 0 but got 2
+  - Foster parenting inside <template for> keeps content in the target (innerHTML): assert_equals: markers should be removed expected 0 but got 2
+  - Foster parenting inside <template for> keeps content in the target (stream): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 3 more
+html/semantics/scripting-1/the-template-element/template-for/template-for-gradual-append.html 0/1
+  - Multiple <template for>: assert_array_equals: expected property 1 to be "A" but got "Loading..." (expected array ["Loading...", "A", "AB", "ABC", "ABD", "ABCD"] got ["Loading...", "Loading...", "Loading...", "Loading...", "Lo
+html/semantics/scripting-1/the-template-element/template-for/template-for-html-setters.html 8/28
+  - Setter innerHTML should patch targets inside the fragment: assert_equals: Inner target should be patched expected "New content" but got "DIV content"
+  - Setter outerHTML should patch targets inside the fragment: assert_equals: Inner target should be patched expected "New content" but got "DIV content"
+  - Setter setHTMLUnsafe should patch targets inside the fragment: assert_equals: Inner target should be patched expected "New content" but got "DIV content"
+  - and 17 more
+html/semantics/scripting-1/the-template-element/template-for/template-for-innerHTML-ambiguous.html 0/1
+  - <template for> in innerHTML patching inner element: assert_equals: expected "New content" but got "Old content in innerHTML"
+html/semantics/scripting-1/the-template-element/template-for/template-for-innerHTML-outside.html 1/1
+html/semantics/scripting-1/the-template-element/template-for/template-for-innerHTML-within.html 0/1
+  - <template for> in innerHTML patching inner element: assert_equals: expected "New content" but got "Old content in innerHTML"
+html/semantics/scripting-1/the-template-element/template-for/template-for-insert-adjacent-html.html 2/4
+  - beforeend patches a marker inside the inserted fragment: assert_equals: expected "new" but got "old"
+  - afterbegin patches a marker inside the inserted fragment: assert_equals: expected "new" but got "old"
+html/semantics/scripting-1/the-template-element/template-for/template-for-invalid.html 1/1
+html/semantics/scripting-1/the-template-element/template-for/template-for-invokes-pagehide-with-end.html 0/1
+  - Patching only removes elements that were present when patching is prepared (with <?end>): assert_equals: expected "inserted-in-pagehide" but got "before-iframe"
+html/semantics/scripting-1/the-template-element/template-for/template-for-invokes-pagehide-without-end.html 0/1
+  - Patching only removes elements that were present when patching is prepared: assert_equals: expected "inserted-in-pagehide" but got "before-iframe"
+html/semantics/scripting-1/the-template-element/template-for/template-for-malformed-marker.html 0/7
+  - Duplicate name pseudo-attribute matches neither name: not a function
+  - Junk after a well-formed pseudo-attribute invalidates the marker: not a function
+  - Junk before a well-formed pseudo-attribute invalidates the marker: not a function
+  - and 4 more
+html/semantics/scripting-1/the-template-element/template-for/template-for-marker-malformed-attributes.html 1/2
+  - Markers whose data doesn't match the pseudo-attribute grammar have no name: assert_equals: expected "d" but got ""
+html/semantics/scripting-1/the-template-element/template-for/template-for-move-cross-document.html 0/1
+  - Moving the target to another document while appending redirects parser output there: assert_equals: target was moved out of this document expected null but got Element node <div id="target"><?start name="results"?>Loading...<?end ...
+html/semantics/scripting-1/the-template-element/template-for/template-for-move-end-while-appending.html 0/1
+  - Multiple <template for>: assert_array_equals: lengths differ, expected array ["Loading...", "A", "Ab", "Abc", "Abc", "Adbc", "Adbc", "AdbcE", "AdbcE", "AdbcFE", "AdbcFE", "AdbcFEG"] length 12, got ["Loading..."] length 1
+html/semantics/scripting-1/the-template-element/template-for/template-for-move-marker-while-appending.html 0/1
+  - Multiple <template for>: assert_array_equals: lengths differ, expected array ["0  1", "0 A 1", "0 Ab 1", "0 Abc 1", "0 Abc 1", "0 Adbc 1", "0 Adbc 1", "0 Adbc 1E", "0 Adbc 1E", "0 Adbc 1FE", "0 Adbc 1FE", "0 Adbc 1FEG"] lengt
+html/semantics/scripting-1/the-template-element/template-for/template-for-move-start-while-appending.html 0/1
+  - HTML partial updates - move <?start> while appending has no effect: assert_array_equals: lengths differ, expected array ["0  1", "0 a", "0 ab", "0 abc", "0 abc", "0 abcd", "0 abcd", "0 abcde", "0 abcde", "0 abcdef", "0 abcdef"] length 11, got ["0  1"] length 1
+html/semantics/scripting-1/the-template-element/template-for/template-for-move-while-appending.html 0/1
+  - Multiple <template for>: assert_array_equals: lengths differ, expected array ["ref Loading...", "ref A", "Before ref A", "Before ref AB", "Before AB", "Before ABC", "Before ABC", "Before ABCD", "Before ABCD", "Before ABCDE", 
+html/semantics/scripting-1/the-template-element/template-for/template-for-multiple-cases.html 30/414
+  - Simple replacement with only start - innerHTML : assert_equals: expected "<div>New content</div>" but got "<div><?start name=\"p\"?>Old content</div><template for=\"p\">New content</template>"
+  - Simple replacement with only start - innerHTML with 2 chunks: assert_equals: expected "<div>New content</div>" but got "<div><?start name=\"p\"?>Old content</div><template for=\"p\">New content</template>"
+  - Simple replacement with only start - innerHTML with 4 chunks: assert_equals: expected "<div>New content</div>" but got "<div><?start name=\"p\"?>Old content</div><template for=\"p\">New content</template>"
+  - and 381 more
+html/semantics/scripting-1/the-template-element/template-for/template-for-multiple.html 0/1
+  - Multiple <template for>: assert_equals: expected "New P1" but got "Old P1"
+html/semantics/scripting-1/the-template-element/template-for/template-for-mutation-records.html 0/1
+  - HTML partial updates - mutation records for removal: assert_equals: expected 1 but got 6
+html/semantics/scripting-1/the-template-element/template-for/template-for-namespace-customized-builtin.html 0/3
+  - Customized built-in <template for> does not patch, but one with an undefined 'is' value does (document parsing): assert_not_equals: unregistered 'is' attribute does not apply as a custom element, so patching succeeds got disallowed value null
+  - Customized built-in <template for> does not patch, but one with an undefined 'is' value does (fragment parsing): assert_not_equals: unregistered 'is' attribute still patches in fragment parsing got disallowed value null
+  - Customized built-in <template for> uses the template's own custom element registry: assert_false: global customized built-in definition must not apply inside null-registry shadow root expected false got true
+html/semantics/scripting-1/the-template-element/template-for/template-for-namespace.html 2/17
+  - <template for> content gets the SVG or MathML namespace of its patch target, with foreign tag and attribute adjustments: assert_not_equals: got disallowed value null
+  - Direct-child CDATA sections inside <template for> follow target parser namespace: assert_equals: expected "<raw>&text</raw>" but got ""
+  - SVG <template for> pushes 'in body' template insertion mode and restores outer mode on </template>: assert_not_equals: got disallowed value null
+  - and 12 more
+html/semantics/scripting-1/the-template-element/template-for/template-for-navigateerror-dynamic-markup-insertion.html 0/9 [timeout]
+  - Removing an iframe with an ongoing navigation fires navigateerror synchronously: Test timed out
+  - document.open() in navigateerror throws InvalidStateError during prepare content patching: 
+  - document.open() in navigateerror throws InvalidStateError on the parser's Document and scope's node document when the patch target moved to another do: 
+  - and 6 more
+html/semantics/scripting-1/the-template-element/template-for/template-for-nested-patch.html 0/3
+  - Nested <template for> patches via the shared target (iframe): assert_equals: both the outer and inner markers should be removed expected 0 but got 2
+  - Nested <template for> patches via the shared target (innerHTML): assert_equals: both the outer and inner markers should be removed expected 0 but got 2
+  - Nested <template for> patches via the shared target (stream): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+html/semantics/scripting-1/the-template-element/template-for/template-for-only-html-001.html 0/1
+  - HTML partial updates: template with contentmethod does not work in XHTML: assert_not_equals: got disallowed value null
+html/semantics/scripting-1/the-template-element/template-for/template-for-pagehide-dynamic-markup-insertion.html 0/8
+  - document.open() in pagehide throws InvalidStateError during prepare content patching (via streamAppendHTMLUnsafe): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - document.open() in pagehide throws InvalidStateError during prepare content patching (via document.write): assert_true: pagehide should have fired expected true got false
+  - document.write() in pagehide throws InvalidStateError during prepare content patching (via streamAppendHTMLUnsafe): promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - and 5 more
+html/semantics/scripting-1/the-template-element/template-for/template-for-parsing-only.html 4/4
+html/semantics/scripting-1/the-template-element/template-for/template-for-prepend-element.html 0/1
+  - <template for> prepend element: assert_equals: expected "Some content" but got "content"
+html/semantics/scripting-1/the-template-element/template-for/template-for-prepend-text.html 0/1
+  - <template for> prepend text: assert_equals: expected "Some content" but got " content"
+html/semantics/scripting-1/the-template-element/template-for/template-for-replace-children-with-element.html 0/1
+  - <template for> replace children with element: assert_equals: id expected "stuff" but got ""
+html/semantics/scripting-1/the-template-element/template-for/template-for-replace-children-with-text.html 0/1
+  - <template for> replace children with text: assert_equals: expected "New content" but got "Old content"
+html/semantics/scripting-1/the-template-element/template-for/template-for-replace.html 0/3
+  - <template for> replace: cannot read property 'textContent' of null
+  - <template for> should work when chunked: cannot read property 'innerText' of null
+  - <template for> should work when elements are sliced in the middle: cannot read property 'textContent' of null
+html/semantics/scripting-1/the-template-element/template-for/template-for-reverse.html 1/1
+html/semantics/scripting-1/the-template-element/template-for/template-for-sanitization.html 0/4
+  - <template for> is sanitized away with removeElements when streaming: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - <template for> is sanitized away with removeAttributes when streaming: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+  - <template for> is sanitized away with removeElements in a fragment: assert_equals: expected "<?marker name=\"p\"?>" but got "<?marker name=\"p\"?><template for=\"p\">New content</template>"
+  - and 1 more
+html/semantics/scripting-1/the-template-element/template-for/template-for-sanitizer-config.html 0/11
+  - setHTMLUnsafe: removeElements for an element inside the template still patches: assert_equals: target is patched expected "<i>italic</i>" but got "<?marker name=\"x\"?>"
+  - setHTMLUnsafe: replaceWithChildrenElements for an element inside the template still patches: assert_equals: target is patched expected "bold<i>italic</i>" but got "<?marker name=\"x\"?>"
+  - setHTMLUnsafe: removeAttributes for an attribute inside the template still patches: assert_equals: target is patched expected "<b>bold</b><i>italic</i>" but got "<?marker name=\"x\"?>"
+  - and 8 more
+html/semantics/scripting-1/the-template-element/template-for/template-for-scoped-custom-element-registry.html 0/5
+  - Patched element in the light tree uses the global registry (control): assert_true: expected true got false
+  - Patched element inside a declarative shadow root with a null registry is not upgraded by the global registry: assert_equals: expected (object) null but got (undefined) undefined
+  - setHTMLUnsafe on a shadow root with a scoped registry: patched element uses the scoped registry: Illegal constructor
+  - and 2 more
+html/semantics/scripting-1/the-template-element/template-for/template-for-script-children.html 0/1
+  - HTML partial updates - a script inside a patch should execute: assert_equals: expected "window.state = 'patched';" but got "\n    window.state = \"init\";\n    "
+html/semantics/scripting-1/the-template-element/template-for/template-for-script-eval.html 0/1
+  - HTML partial updates - template for can create a new executable script: assert_equals: expected "patched" but got "init"
+html/semantics/scripting-1/the-template-element/template-for/template-for-script-replace.html 0/1
+  - HTML partial updates - a script replaced with a patch should execute: assert_equals: expected "window.state = 'patched';" but got "\n    window.state = \"init\";\n    "
+html/semantics/scripting-1/the-template-element/template-for/template-for-scripting-nested.html 1/1
+html/semantics/scripting-1/the-template-element/template-for/template-for-shadow-nested.html 0/1
+  - <template contentmethod> inside a <template shadowrootmode><div> should apply directly to its target: assert_equals: expected "New content" but got "Old content in shadow DOM"
+html/semantics/scripting-1/the-template-element/template-for/template-for-shadow-root.html 0/2
+  - markers are respected in declarative shadow root: assert_equals: expected "abc" but got "b"
+  - markers are respected in imperative shadow root with streaming: promise_test: Unhandled rejection with value: object "TypeError: not a function"
+html/semantics/scripting-1/the-template-element/template-for/template-for-shadow.html 0/1
+  - <template contentmethod> inside a <template shadowrootmode> should apply directly to its target: assert_equals: expected "New content" but got "Old content in shadow DOM"
+html/semantics/scripting-1/the-template-element/template-for/template-for-shadowrootmode-not-attached.html 0/8
+  - Host that can't have a shadow root: patches: assert_equals: content is patched into the marker's parent expected "content" but got ""
+  - Host that already has a shadow root: patches: assert_equals: content is patched into the marker's parent expected "content" but got ""
+  - innerHTML (declarative shadow roots disallowed): patches: assert_equals: content is patched into the marker's parent expected "content" but got ""
+  - and 5 more
+html/semantics/scripting-1/the-template-element/template-for/template-for-style-in-head.html 0/1
+  - HTML partial updates - patch updates style with plain text: cannot read property 'firstElementChild' of null
+html/semantics/scripting-1/the-template-element/template-for/template-for-style.html 0/1
+  - HTML partial updates - patch updates style with plain text: assert_equals: expected "rgb(100, 0, 100)" but got "rgb(0, 0, 0)"
+html/semantics/scripting-1/the-template-element/template-for/template-for-superseded-by-shadowrootmode.html 1/1
+html/semantics/scripting-1/the-template-element/template-for/template-for-supersedes-invalid-shadowrootmode.html 0/1
+  - HTML partial updates: invalid shadowrootmode superseded by for: assert_equals: expected "Inside" but got "Unchanged"
+html/semantics/scripting-1/the-template-element/template-for/template-for-title.html 0/1
+  - HTML partial updates - update title: assert_equals: expected "New title" but got "HTML partial updates - update title"
+html/semantics/scripting-1/the-template-element/template-for/template-for-unclosed-content.html 0/10
+  - Unclosed element in <template for> with <?start>/<?end> still removes markers (iframe): assert_equals: no <?start>/<?end> processing instructions should remain expected 0 but got 2
+  - Unclosed element in <template for> with <?marker> still removes markers (iframe): assert_equals: no <?marker> processing instruction should remain expected 0 but got 1
+  - Unclosed element in <template for> with <?start>/<?end> still removes markers (innerHTML): assert_equals: no <?start>/<?end> processing instructions should remain expected 0 but got 2
+  - and 7 more
